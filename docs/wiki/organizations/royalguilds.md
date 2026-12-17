@@ -44,6 +44,32 @@ The makers of Baekje. Six royal guilds, one family’s monopoly: the swords, bro
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[guild-sword|The Sword Guild]]
+- [[guild-silk|The Silk Guild]]
+- [[guild-builders|The Builders’ Guild]]
+- [[wa|Yamato]]
+- [[nation-yamato|the East]]
+- [[baekyeonsu|Baek Yeonsu]]
+- [[guild-founders|The Founders’ Guild]]
+- [[baekmaesun|Baek Maesun]]
+- [[asuka|Asuka]]
+- [[abiji|Abiji]]
+- [[nation-silla|Silla]]
+- [[stonepagoda|The Stone Pagoda]]
+- [[incenseburner|The Gilt-Bronze Incense Burner of Baekje]]
+- [[relic-chiljido|Seven-Branched Sword of Geunchogo]]
+- [[gujincheon|Gu Jincheon]]
+- [[sabi|Sabi]]
+- [[guild-tile|The Tile Masters]]
+- [[guild-painters|The Painters’ Guild]]
+- [[sobi|Queen Buyeo]]
+- [[eightclans|The Eight Great Clans]]
+- [[deer_rock|Deer Rock]]
+- [[kingmu|King Mu]]
+
 ## In the story (2 episodes)
 
 - The Chunchu Era: Wonhyo

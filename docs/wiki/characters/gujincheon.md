@@ -47,6 +47,19 @@ Crossbow master (노사) of Silla, of the eighth rank (사찬). He built the cro
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[munmu|King Munmu]]
+- [[yushin|Kim Yushin]]
+- [[chunchu|King Muyeol]]
+- [[relic-chunbono|Thousand-Pace Crossbow]]
+- [[nation-baekje|Baekje]]
+- [[changan|Chang’an]]
+- [[wonhyo|Wonhyo]]
+- [[westerncourt|The Western Court]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (4 episodes)

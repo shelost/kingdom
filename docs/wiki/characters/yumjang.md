@@ -34,6 +34,11 @@ Harmony Councillor — not to be confused with Radiance’s Yumjong; the minutes
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yumjong|Yumjong]]
+- [[sunduk|Queen Sunduk]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Gi

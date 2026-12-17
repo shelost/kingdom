@@ -62,6 +62,17 @@ Jumong’s son — born Go, crowned Buyeo — who went south and named a kingdom
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[baduk|Baduk]]
+- [[sobi|Queen Buyeo]]
+- [[sosuno|Sosuno]]
+- [[biryu|Biryu]]
+- [[wirye|Wirye]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (5 episodes)

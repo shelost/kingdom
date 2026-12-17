@@ -26,6 +26,14 @@ Yamato washes the pollution away. A god came back from the land of the dead and 
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[samhan|Samhan]]
+- [[baekgang|White River]]
+- [[gut|Gŭt]]
+- [[wa|Yamato]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

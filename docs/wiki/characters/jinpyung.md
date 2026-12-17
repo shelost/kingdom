@@ -58,6 +58,18 @@ wiki: /wiki?id=jinpyung
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[dongnyun|Crown Prince Dongnyun]]
+- [[jinji|Kim Saryun]]
+- [[dohwa|Dohwa]]
+- [[yongsu|Kim Yongsu]]
+- [[chunmyung|Princess Chunmyung]]
+- [[sukhuljong|Prince Suul]]
+- [[nation-gaya|Gaya]]
+- [[sunduk|Queen Sunduk]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (7 episodes)

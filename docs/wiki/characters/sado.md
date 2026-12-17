@@ -31,6 +31,12 @@ Queen of the Cloud King, mother of Jinji; the one who decided when her son had s
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinheung|Kim Sumek]]
+- [[jinji|Kim Saryun]]
+- [[hwarang|The Hwarang]]
+
 ### Often in the same episodes
 
 - [[animal-damul|Damul]] (2 episodes)

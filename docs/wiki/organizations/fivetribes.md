@@ -41,6 +41,25 @@ Five animal roofs of Jolbon. The crow and the four ka â€” horse, cow, pig, dog â
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[nation-jolbon|Buyeo]]
+- [[jumong|Jumong]]
+- [[nation-goguryeo|Goguryeo]]
+- [[yeontabal|Yeon Tabal]]
+- [[sobi|Queen Buyeo]]
+- [[horsechief|Horse Ka]]
+- [[cowchief|Cow Ka]]
+- [[pigchief|Pig Ka]]
+- [[dogchief|Dog Ka]]
+- [[gesomun|Yeon Gesomun]]
+- [[highsummit|The High Summit]]
+- [[westcmd|Wang Humsong]]
+- [[southcmd|Yu Deha]]
+- [[northcmd|Myunglim Ul]]
+- [[gusesa|Yeon Gusesa]]
+- [[nation-joseon|Joseon]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (5 episodes)

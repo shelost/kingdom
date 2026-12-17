@@ -26,6 +26,15 @@ Three thousand li of weak water. The Western Heavens as water — everything in 
 
 - [[western_flower_field|Western Flower Field]]
 
+### Named in its entry
+
+- [[bari|Bari]]
+- [[western_flower_field|Western Flower Field]]
+- [[sara|Hallakgungi]]
+- [[mujangsung|Mujangsung]]
+- [[three_colored_rivers|Three Colored Rivers]]
+- [[heaven|Sky]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

@@ -44,6 +44,15 @@ Stone bridge over Hwangcheon. West of the Moon Palace, over the Hwangcheon ditch
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[resource-stone|Stone]]
+- [[moon_palace|Moon Palace]]
+- [[jinpyung|King Jinpyung]]
+- [[tomb-oneung|Oneung: the Five Tombs of Hyukgose]]
+- [[yongsu|Kim Yongsu]]
+- [[chunmyung|Princess Chunmyung]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

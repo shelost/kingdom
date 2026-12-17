@@ -51,6 +51,13 @@ General (장군). Commands Silla’s right column at the Yellow Mountain, and se
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[hwangsan|Yellow Mountain]]
+- [[gyebek|Gyebek]]
+- [[gwanchang|Gwanchang]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Hwangsan Field

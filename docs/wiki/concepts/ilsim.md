@@ -32,6 +32,22 @@ Wonhyo’s One Mind. One mind, two gates — the books say Ilsim, the road says 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[wonhyo|Wonhyo]]
+- [[musok|Musok]]
+- [[buddhism|Buddhism]]
+- [[buddha|The Buddha]]
+- [[shaman|The Shaman]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[munmu|King Munmu]]
+- [[bidam|Bidam]]
+- [[euija|King Euija]]
+- [[nation-tang|the West]]
+- [[pyongyang|Pyongyang]]
+
 ## In the story (2 episodes)
 
 - Silla-Tang War: Go Anseung, Munmu

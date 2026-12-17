@@ -24,6 +24,10 @@ Fifth of the six. One pull of air. Then she is not a picture.
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[bari|Bari]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

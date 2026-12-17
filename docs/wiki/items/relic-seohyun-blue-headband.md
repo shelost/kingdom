@@ -36,6 +36,18 @@ Sky-blue silk tied across the brow. Gaya blood. Silla blue. The first Kim the st
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[heaven|Sky]]
+- [[nation-gaya|Gaya]]
+- [[nation-silla|Silla]]
+- [[relic-muryuk-cone-helm|Cone Helmet of Muryuk]]
+- [[seohyeon|Kim Seohyun]]
+- [[yushin|Kim Yushin]]
+- [[chunchu_study|Chunchu’s Study]]
+- [[muryuk|Kim Muryuk]]
+- [[chunchu|King Muyeol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

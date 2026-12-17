@@ -51,6 +51,25 @@ Born from the egg at Najung — bright light ruling the world, not luck.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[alpyung|Alpyung]]
+- [[sobuldori|Sobuldori]]
+- [[jibekho|Jibekho]]
+- [[gurema|Gurema]]
+- [[jita|Jita]]
+- [[hojin|Hojin]]
+- [[surabol|Surabol]]
+- [[alyoung|Lady Alyoung]]
+- [[suhoryong|Suhoryong]]
+- [[alyoung_well|Alyoung Well]]
+- [[namhae|King Namhae]]
+- [[bonerank|The Bone Rank System]]
+- [[yushin|Kim Yushin]]
+- [[clan-geumgwan-kim|Gaya Kim]]
+- [[foundingsix|The Six Elders]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (4 episodes)

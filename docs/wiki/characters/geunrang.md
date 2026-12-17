@@ -37,6 +37,12 @@ Hwarang. Told him to tell the king. Or run. Stood in the gate and watched him wa
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[jinpyung|King Jinpyung]]
+- [[geomgun|Gumgun]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Bupmin

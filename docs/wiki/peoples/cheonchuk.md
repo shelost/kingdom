@@ -33,6 +33,19 @@ The Land of Earth. Chunchuk · India, in the word Hyecho put on his book: the Fi
 
 - [[buddhism|Buddhism]]
 
+### Named in its entry
+
+- [[hwa|Huaxia]]
+- [[nation-silla|Silla]]
+- [[southern-seas|Namyang]]
+- [[jinpyung|King Jinpyung]]
+- [[buddha|The Buddha]]
+- [[lang-sanskrit|Sanskrit and the Indian vernaculars]]
+- [[heaven|Sky]]
+- [[northern-nomads|Bukjuk]]
+- [[heohwangok|Queen Hu]]
+- [[nation-gaya|Gaya]]
+
 ## In the story (3 episodes)
 
 - The Chunchu Era: Seung

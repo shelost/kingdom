@@ -44,6 +44,12 @@ Prince of Goguryeo. He said he was sick. The spring was loud. The chair was a li
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[suchun|King Suchun]]
+- [[sobal|Prince Sobal]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

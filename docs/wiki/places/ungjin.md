@@ -29,6 +29,13 @@ City / Fortress. Ungjin. Euija fled here when Sabi fell, and its guardian Ye Sik
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[euija|King Euija]]
+- [[sabi|Sabi]]
+- [[yesikjin|Ye Sikjin]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (7 episodes)

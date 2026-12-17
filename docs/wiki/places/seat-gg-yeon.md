@@ -24,6 +24,12 @@ Great house · seat. 淵: a seat placed by reading the record.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[pyongyang|Pyongyang]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

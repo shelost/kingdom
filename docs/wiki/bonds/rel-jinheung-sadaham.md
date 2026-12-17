@@ -41,6 +41,12 @@ Get up. Or don’t. In the Cloud King’s episode he is only a hwarang. His name
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinheung|Kim Sumek]]
+- [[daegaya|Great Gaya]]
+- [[sadaham|Sadaham]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

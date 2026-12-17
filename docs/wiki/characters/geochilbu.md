@@ -36,6 +36,14 @@ The Cloud King’s old general, made High Councillor in the year of the new king
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinheung|Kim Sumek]]
+- [[harmonycouncil|The Harmony Council]]
+- [[nation-silla|Silla]]
+- [[han|Hangaram]]
+- [[jinji|Kim Saryun]]
+
 ### Often in the same episodes
 
 - [[animal-damul|Damul]] (2 episodes)

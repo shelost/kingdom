@@ -21,6 +21,15 @@ Mahan does not ride. They do not ride their oxen or their horses. They keep them
 - Nature: RECORD: on Mahan, “they do not know how to ride oxen or horses; their oxen and horses are all used up in sending off the dead” (不知乘牛馬 牛馬盡於送死, Records of the Three Kingdoms 30). NOT CLEAN: the north rode, and Baekje, which grew out of Mahan, rode by the fifth century. INVENTION: none in the record; the scenes are the chronicle’s.
 - Region: south.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-baekje|Baekje]]
+- [[threehan|The Three Han]]
+- [[era-three|Three Kingdoms]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

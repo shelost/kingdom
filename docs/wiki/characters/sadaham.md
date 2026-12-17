@@ -55,6 +55,14 @@ God of the Hwarang. God of the Hwarang — First Class, conqueror of Gaya at fif
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[hwarang|The Hwarang]]
+- [[isabu|Isa]]
+- [[daegaya|Great Gaya]]
+- [[mugwan|Mugwan]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (7 episodes)

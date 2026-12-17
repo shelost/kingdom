@@ -39,6 +39,14 @@ Opposite banks at Bekgang. One kneels into Tang’s ledger; one sails a restorat
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[baekgang|White River]]
+- [[yung|Prince Yung]]
+- [[pung|Prince Pung]]
+- [[restorationarmy|Baekje Restoration Army]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

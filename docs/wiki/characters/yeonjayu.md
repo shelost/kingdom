@@ -48,6 +48,15 @@ Grand Commander (막리지) of Goguryeo. The bald crow who held the first chair,
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gusesa|Yeon Gusesa]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[namseng|Yeon Namseng]]
+- [[yeontaejo|Yeon Tejo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

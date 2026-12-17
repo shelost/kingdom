@@ -19,6 +19,13 @@ Bulim’s tongue. Greek in the east of Rome, where Latin had given way. The lear
 
 - Nature: The Tang called the Eastern Roman Empire Fulin, Bulim in Korean. It called itself Roman, and spoke Greek.
 
+## Links
+
+### Named in its entry
+
+- [[bullim|Bulim]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

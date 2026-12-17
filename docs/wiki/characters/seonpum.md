@@ -48,6 +48,12 @@ Pajinchan — Councillor of Ocean Trade (파진찬). Fourth of seventeen — pur
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jayi|Jahee]]
+- [[yushin|Kim Yushin]]
+- [[munmu|King Munmu]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Jahee

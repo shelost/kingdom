@@ -30,6 +30,20 @@ The Northern Nomads. The old Northern Plains: steppe riders and forest hunters n
 - 727: Hyecho: Turkish kings rule Gandhara, Kapisa and Zabul.
 - 732: Kül Tegin inscription: Goguryeo, as Bökli, among the eastern peoples at a Turk funeral.
 
+## Links
+
+### Named in its entry
+
+- [[hwa|Huaxia]]
+- [[samhan|Samhan]]
+- [[braidedhair|The Wound Braid]]
+- [[khitan|Khitan]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[nation-tang|the West]]
+- [[mohe|Malgal]]
+- [[lang-turks|Old Turkic]]
+
 ## In the story (5 episodes)
 
 - The Three Kingdoms: High Summit

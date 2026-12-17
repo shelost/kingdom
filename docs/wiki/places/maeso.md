@@ -25,6 +25,11 @@ City / Fortress. Maeso Fortress. In the ninth month of 675 Silla broke the Weste
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[event-maeso|Battle of Maeso]]
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Maeso

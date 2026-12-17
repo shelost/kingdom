@@ -25,6 +25,14 @@ The south Kyushu tongue. Unrecorded. Satsuma, the old Hayato country, is still t
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[hayato|Hayato]]
+- [[lang-yamato|Old Japanese]]
+- [[kumaso|Kumaso]]
+- [[wa|Yamato]]
+- [[nation-yamato|the East]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

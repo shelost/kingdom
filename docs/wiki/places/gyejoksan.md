@@ -30,6 +30,15 @@ The stone fort on Cockspur Mountain above Hanbat. A ring of dressed stone on the
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[usul|Usul (Hanbat)]]
+- [[tanhyeon|Charcoal Pass]]
+- [[gyebek|Gyebek]]
+- [[era-three|Three Kingdoms]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -49,6 +49,12 @@ Nando. He can see. He cannot shoot. He talks in numbers.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwadeok|Hwaduk]]
+- [[begun|Begun]]
+- [[hwarang|The Hwarang]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Bupmin

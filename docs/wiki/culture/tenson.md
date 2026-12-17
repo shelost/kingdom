@@ -26,6 +26,18 @@ Yamato’s own coming-down. Amaterasu’s grandson comes down to a peak in Hyuga
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[samhan|Samhan]]
+- [[chunchu|King Muyeol]]
+- [[asuka|Asuka]]
+- [[heaven|Sky]]
+- [[wa|Yamato]]
+- [[descentfromheaven|Descent from Heaven]]
+- [[nation-gaya|Gaya]]
+- [[suro|King Suro]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

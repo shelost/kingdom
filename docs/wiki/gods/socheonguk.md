@@ -24,6 +24,10 @@ God of the hunt. Ate the plough ox. Then ate somebody else’s.
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[godfather|God]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Bonpuri

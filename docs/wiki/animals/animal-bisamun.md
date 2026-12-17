@@ -34,6 +34,12 @@ Bidam’s war horse. Named for the guardian king of the north; will not be led b
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[bidam|Bidam]]
+- [[beadsovergold|Beads over Gold]]
+- [[radiance|Radiance Fortress]]
+
 ### Often in the same episodes
 
 - [[bidam|Bidam]] (3 episodes)

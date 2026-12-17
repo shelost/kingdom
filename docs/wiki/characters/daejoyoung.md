@@ -32,6 +32,13 @@ Founder of Balhae. The boy who repeated what the fields would not forget.
 
 - [docs/characters/daejoyoung.md](../../characters/daejoyoung.md): weapon, grip, steed, armour, colours, marks, what never appears.
 
+## Links
+
+### Named in its entry
+
+- [[gulgul|Gulgul]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (1 episode)
 
 - Epilogue: Balhae

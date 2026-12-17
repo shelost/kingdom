@@ -39,6 +39,13 @@ wiki: /wiki?id=sinmun
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[munmu|King Munmu]]
+- [[jayi|Jahee]]
+- [[suhoryong|Suhoryong]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: King of Samhan

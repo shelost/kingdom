@@ -33,6 +33,15 @@ The bird that lives in the sun. A black crow with three legs inside a gold disc:
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[sword-gesomun|The Five Crow Blades]]
+- [[haemosu|Haemosu]]
+- [[steppedtombs|Goguryeo’s Stepped Stone Tombs]]
+- [[hwa|Huaxia]]
+- [[han|Hangaram]]
+
 ## In the story (2 episodes)
 
 - The Three Kingdoms: King Gwanggeto

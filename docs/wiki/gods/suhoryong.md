@@ -32,6 +32,17 @@ Guardian Dragon of Baekje. He keeps the White River. He does not keep the king.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[baekgang|White River]]
+- [[nation-baekje|Baekje]]
+- [[incenseburner|The Gilt-Bronze Incense Burner of Baekje]]
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[sobi|Queen Buyeo]]
+- [[sabi|Sabi]]
+- [[gyebek|Gyebek]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (4 episodes)

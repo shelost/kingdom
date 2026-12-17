@@ -20,6 +20,13 @@ Felt tents north of the Liao. Horse tribes — the steppe roof before the Turks,
 - Arc: Xianbei tents mark the early centuries; by the fifth the Khitan and Turks take the reader’s eye. The map still names them while they stand.
 - Nature: Felt-and-horse people of the grass north of the Liao. The roof that precedes the Turks in this chronicle’s northern band.
 
+## Links
+
+### Named in its entry
+
+- [[northern-nomads|Bukjuk]]
+- [[khitan|Khitan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

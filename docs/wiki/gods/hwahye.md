@@ -40,6 +40,10 @@ River-daughter · eldest. Habek’s first daughter — dives first, leaves the s
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[habek|Habek]]
+
 ### Often in the same episodes
 
 - [[clan-buyeo|Buyeo]] (2 episodes)

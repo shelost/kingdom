@@ -28,6 +28,13 @@ Man of the northern tribe. Court shoes in the river mud. He had come to find a k
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[changjori|Changjori]]
+- [[dolgo|Prince Dolgo]]
+- [[micheon|King Micheon]]
+- [[biryu|Biryu]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

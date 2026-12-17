@@ -52,6 +52,15 @@ King of Goguryeo. He watched his uncles die, and spent the crown killing anyone 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[suchun|King Suchun]]
+- [[dalga|Dalga]]
+- [[dolgo|Prince Dolgo]]
+- [[changjori|Changjori]]
+- [[micheon|King Micheon]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

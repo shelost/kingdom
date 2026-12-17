@@ -45,6 +45,13 @@ Where the grass turns to sand. The east-sea quay beyond Surabol — Chunchu ride
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[chunchu|King Muyeol]]
+- [[munmu|King Munmu]]
+- [[jayi|Jahee]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Queen Sunduk

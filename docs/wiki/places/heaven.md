@@ -29,6 +29,13 @@ Court of the Creator. Hannim’s seat above 삼계 — not a peer of the three c
 - [[rel-hwanin-hwanung|Hannim & Hwanung]]
 - [[western_palace|Western Sky Kingdom]]
 
+### Named in its entry
+
+- [[hwanin|Hannim]]
+- [[four_divisions|The Three Realms]]
+- [[samhan|Samhan]]
+- [[western_flower_field|Western Flower Field]]
+
 ## In the story (42 episodes)
 
 - The Three Kingdoms: Queen Sunduk, King Jinhung, Deer Rock Council, High Summit

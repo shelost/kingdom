@@ -54,6 +54,17 @@ Bidam’s mother. Three kings’ rooms. Then one late son.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[bidam|Bidam]]
+- [[sadaham|Sadaham]]
+- [[jinheung|Kim Sumek]]
+- [[jinji|Kim Saryun]]
+- [[jinpyung|King Jinpyung]]
+- [[sukwon|Biryun]]
+- [[yongsu|Kim Yongsu]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (3 episodes)

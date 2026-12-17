@@ -57,6 +57,18 @@ Senior Minister (좌평) — the house elder. The Satek house-head — berths, f
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ministersassembly|The Ministers’ Assembly]]
+- [[clan-satek|Satek]]
+- [[elderyunbi|Elder Yunbi]]
+- [[ministersatek|Minister Satek]]
+- [[queensatek|Queen Satek]]
+- [[gyogi|Prince Gyogi]]
+- [[kimi|Kimi]]
+- [[euija|King Euija]]
+- [[gyebek|Gyebek]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (8 episodes)

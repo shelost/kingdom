@@ -52,6 +52,10 @@ Jwapyung (좌평). Told the king the truth and starved in prison for it.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ministersassembly|The Ministers’ Assembly]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (9 episodes)

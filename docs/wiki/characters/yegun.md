@@ -29,6 +29,14 @@ Ye Sikjin’s elder brother, who went out to look at the weather and came back d
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[yesikjin|Ye Sikjin]]
+- [[nation-tang|the West]]
+- [[ungjin|Bear Fortress]]
+- [[nation-yamato|the East]]
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Buyeo Euija

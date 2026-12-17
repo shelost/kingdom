@@ -24,6 +24,11 @@ the East’s scholar of the continent, Chunchu’s host in the East.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[chunchu|King Muyeol]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Gi

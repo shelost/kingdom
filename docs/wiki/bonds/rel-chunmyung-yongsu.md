@@ -42,6 +42,14 @@ In here you’re mine. She followed him down the culvert. Then she proposed.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[ghost_bridge|Ghost Bridge]]
+- [[moon_palace|Moon Palace]]
+- [[jinpyung|King Jinpyung]]
+- [[sunduk|Queen Sunduk]]
+- [[chunchu|King Muyeol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -49,6 +49,15 @@ The reforming king who heard Silla out, and would not fill the sea with ships.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[nation-tang|the West]]
+- [[chunchu|King Muyeol]]
+- [[tsukushi|Tsukushi]]
+- [[baekgang|White River]]
+
 ### Often in the same episodes
 
 - [[bidam|Bidam]] (2 episodes)

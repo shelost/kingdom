@@ -32,6 +32,12 @@ Square earth mound · tomb. Square earth mound, c. 357. Dong Shou or King Gogugw
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gogugwon|King Gogugwon]]
+- [[nation-goguryeo|Goguryeo]]
+- [[steppedtombs|Goguryeo’s Stepped Stone Tombs]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

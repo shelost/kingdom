@@ -30,6 +30,13 @@ City / Fortress. The last Gaya kingdom, taken by Jinhung and the young Hwarang S
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[jinheung|Kim Sumek]]
+- [[hwarang|The Hwarang]]
+- [[sadaham|Sadaham]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (5 episodes)

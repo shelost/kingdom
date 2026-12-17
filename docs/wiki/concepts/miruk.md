@@ -26,6 +26,13 @@ The one who is supposed to come. Maitreya — a future the living keep trying to
 
 - [[buddhistgods|Buddhist Gods]]
 
+### Named in its entry
+
+- [[buddha|The Buddha]]
+- [[buddhistgods|Buddhist Gods]]
+- [[samhan|Samhan]]
+- [[amitabha|Amitabha]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Seung

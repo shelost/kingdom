@@ -38,6 +38,13 @@ Told a farmer the Son of Heaven was calling — and sent him to history.
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[jesus|Jesus Christ]]
+- [[heaven|Sky]]
+- [[xuerengui|Xue Rengui]]
+- [[taizong|The Second Emperor]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Emperor

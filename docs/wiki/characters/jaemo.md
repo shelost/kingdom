@@ -29,6 +29,11 @@ The salt partner who kept the measure honest, including with kings.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[micheon|King Micheon]]
+- [[chunnyun|The Magistrate]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

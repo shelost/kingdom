@@ -40,6 +40,14 @@ Pasa Isagum, 5th of Silla. Let Suro count a border, then took both roofs anyway.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[suro|King Suro]]
+- [[sound_kingdom|Sound Kingdom]]
+- [[siljik|Straight Vale]]
+- [[apdok|Held Watch]]
+
 ### Often in the same episodes
 
 - [[jayi|Jahee]] (3 episodes)

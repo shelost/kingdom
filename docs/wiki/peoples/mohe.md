@@ -31,6 +31,12 @@ Seven rivers of the northeast forest. River tribes — the name the Sui books ke
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gulgul|Gulgul]]
+- [[suksin|Sukshin]]
+- [[gesomun|Yeon Gesomun]]
+
 ## In the story (16 episodes)
 
 - The Three Kingdoms: Commander Yeon, Five Tribes, High Summit

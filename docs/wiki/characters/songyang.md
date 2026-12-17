@@ -24,6 +24,19 @@ King of the Pine Kingdom. King of 소나무 나라 — yielded the pine roof so 
 
 - 37 BC: Loses the pine-yard shaft to Jumong; 소나무 나라 yields, and the three friends return.
 
+## Links
+
+### Named in its entry
+
+- [[pine_kingdom|Pine Kingdom]]
+- [[jumong|Jumong]]
+- [[nation-jolbon|Buyeo]]
+- [[oi|Oi]]
+- [[mari|Mari]]
+- [[hyupbo|Hyupbo]]
+- [[sosuno|Sosuno]]
+- [[yeontabal|Yeon Tabal]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Jumong

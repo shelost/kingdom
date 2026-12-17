@@ -23,6 +23,22 @@ Idiom â€” the life-reflection asked at the end. One question at the threshold â€
 - Asked at every threshold Kangrim keeps for the court of judgment.
 - Becomes the name for a final life-reflection.
 
+## Links
+
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[kangrim|Kangrim]]
+- [[yumla|Yumla]]
+- [[daebyeol|Daebyul]]
+- [[underworld|Underworld]]
+- [[haewonmek|Haewonmek]]
+- [[relic-kangrim-crimson-warrant|Crimson Warrant of Kangrim]]
+- [[daeya|Daeya]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

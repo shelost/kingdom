@@ -29,6 +29,13 @@ The chair Yeon puts above the Summit. Yeon Gesomun — Grand Commander was the o
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[gusesa|Yeon Gusesa]]
+- [[dosuryu|Yeon Soryu]]
+- [[bojang|King Bojang]]
+
 ## In the story (1 episode)
 
 - The Fall of Goguryeo: Yeon Gesomun

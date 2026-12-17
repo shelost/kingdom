@@ -33,6 +33,10 @@ The young Satek who chose the king over his clan.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-satek|Satek]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (8 episodes)

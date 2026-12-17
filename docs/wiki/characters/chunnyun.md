@@ -37,6 +37,14 @@ Master of the thousand-year house. Bought a pregnant woman. Waited fifteen years
 - [[swinyun|The Second Daughter]] (Daughter)
 - [[sipnyun|The Third Daughter]] (Daughter)
 
+### Named in its entry
+
+- [[wongang|Wonganghami]]
+- [[sipnyun|The Third Daughter]]
+- [[bloodhounds|The Bloodhounds]]
+- [[sara|Hallakgungi]]
+- [[hwandudaedo|Gorikal]]
+
 ### Often in the same episodes
 
 - [[alji|Kim Alji]] (2 episodes)

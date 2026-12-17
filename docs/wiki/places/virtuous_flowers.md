@@ -35,6 +35,14 @@ Gyebek’s cliff — later, Falling Flowers. The lip above the Baengma at Sabi. 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[gyebek|Gyebek]]
+- [[baekgang|White River]]
+- [[sabi|Sabi]]
+- [[nation-baekje|Baekje]]
+- [[hwangsan|Yellow Mountain]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Buyeo Euija

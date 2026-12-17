@@ -114,6 +114,35 @@ King Muyeol, 29th of Silla. “I am the goal. Everything else is scenery.”
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[nation-goguryeo|Goguryeo]]
+- [[daeya|Daeya]]
+- [[bonerank|The Bone Rank System]]
+- [[sunduk|Queen Sunduk]]
+- [[gotaso|Gotaso]]
+- [[event-daeya|Siege of Daeya]]
+- [[gesomun|Yeon Gesomun]]
+- [[yumjong|Yumjong]]
+- [[bidam|Bidam]]
+- [[taizong|The Second Emperor]]
+- [[changan|Chang’an]]
+- [[lang-persian|Persian and Sogdian]]
+- [[ongunhae|On Gunhae]]
+- [[royalsecretariat|The Royal Secretariat]]
+- [[harmonycouncil|The Harmony Council]]
+- [[sabi|Sabi]]
+- [[euija|King Euija]]
+- [[kangrim|Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[underworld|Underworld]]
+- [[sobyeol|Sobyul]]
+- [[living_world|Living World]]
+- [[hwarang|The Hwarang]]
+
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (34 episodes)

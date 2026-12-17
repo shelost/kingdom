@@ -38,6 +38,13 @@ Pig-ka chieftain of Jolbon. Heavy man, full pens, the roof that eats first and a
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[nation-jolbon|Buyeo]]
+- [[yeontabal|Yeon Tabal]]
+- [[cowchief|Cow Ka]]
+- [[jumong|Jumong]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Jumong

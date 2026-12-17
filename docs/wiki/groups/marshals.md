@@ -29,6 +29,13 @@ Head of the Hwarang. Kim Yushin — 국선 for the reigns he serves, and the yar
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[yushin|Kim Yushin]]
+- [[queenwon|Queen Won]]
+- [[pyongyang|Pyongyang]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (2 episodes)

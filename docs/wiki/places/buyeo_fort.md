@@ -24,6 +24,11 @@ City / Fortress. The northern end of the thousand-li wall, on the old Buyeo plai
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sobi|Queen Buyeo]]
+- [[xuerengui|Xue Rengui]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: The Stele

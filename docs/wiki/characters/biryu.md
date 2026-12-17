@@ -42,6 +42,13 @@ Sosuno’s son from her first marriage — Chose the salt marshes of Michuhol, a
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[michuhol|Michuhol]]
+- [[sosuno|Sosuno]]
+- [[jumong|Jumong]]
+- [[onjo|Onjo]]
+
 ### Often in the same episodes
 
 - [[jumong|Jumong]] (3 episodes)

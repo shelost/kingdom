@@ -30,6 +30,14 @@ City / Fortress. Goguryeo’s Grand Academy on its walled hill in Pyongyang, whe
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[pyongyang|Pyongyang]]
+- [[gesomun|Yeon Gesomun]]
+- [[gungnae|Gungnae Fortress]]
+- [[jangsu|King Jangsu]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Yeon Namseng

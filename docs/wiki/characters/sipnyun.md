@@ -36,6 +36,12 @@ Third daughter of the magistrate. Said buy her. Said work her. Lived to point at
 - [[beknyun|The First Daughter]] (Sister)
 - [[swinyun|The Second Daughter]] (Sister)
 
+### Named in its entry
+
+- [[chunnyun|The Magistrate]]
+- [[wongang|Wonganghami]]
+- [[sara|Hallakgungi]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

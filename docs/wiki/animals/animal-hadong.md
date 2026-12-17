@@ -35,6 +35,13 @@ Kim Chunchu’s road horse. A diplomat’s horse, named for summer and winter �
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[moon_palace|Moon Palace]]
+- [[yushin|Kim Yushin]]
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (2 episodes)

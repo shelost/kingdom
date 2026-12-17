@@ -26,6 +26,12 @@ The last of the three. Red water just before the flower fields — the last rive
 
 - [[western_flower_field|Western Flower Field]]
 
+### Named in its entry
+
+- [[three_colored_rivers|Three Colored Rivers]]
+- [[yaksu|Ocean of Life]]
+- [[sara|Hallakgungi]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Grim Reaper

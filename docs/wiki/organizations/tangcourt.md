@@ -41,6 +41,13 @@ Chang’an’s departments and throne. Emperor above Zhongshu legislative, Menxi
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[changan|Chang’an]]
+- [[taizong|The Second Emperor]]
+- [[gaozong|The Third Emperor]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

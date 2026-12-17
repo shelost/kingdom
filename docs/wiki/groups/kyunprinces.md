@@ -29,6 +29,20 @@ Kyun Hwon’s five sons. Singum, Yang'gum, Yong'gum, Gumgang, Nung'ye — five s
 - [[geumgang|Kyun Gumgang]]
 - [[neungye|Kyun Nung'ye]]
 
+### Nation
+
+- [[nation-later-baekje|Later Baekje]]
+
+### Named in its entry
+
+- [[kyunhwon|Kyun Hwon]]
+- [[singeom|Kyun Singum]]
+- [[yanggeom|Kyun Yang'gum]]
+- [[yonggeom|Kyun Yong'gum]]
+- [[geumgang|Kyun Gumgang]]
+- [[neungye|Kyun Nung'ye]]
+- [[aebok|Kyun Aebok]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

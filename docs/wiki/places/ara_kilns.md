@@ -30,6 +30,16 @@ Where Gaya fired its stoneware. Tunnel kilns climbing a hillside in Haman, where
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[ara|Water Gaya]]
+- [[nakdong|Nakdong]]
+- [[tomb-gyodong|Gyo-dong and Songhyeon-dong Tombs (Bihwa Gaya)]]
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[wheelcup|Gaya’s Cups on Wheels]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

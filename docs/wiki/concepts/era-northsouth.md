@@ -26,6 +26,15 @@ Two crowns, one peninsula. Silla in the south. A Goguryeo sentence, still walkin
 - 698: Balhae rises.
 - 800: The map’s last era ends. The balance does not.
 
+## Links
+
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gibeolpo|Final Ford]]
+- [[daedong|Paesu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

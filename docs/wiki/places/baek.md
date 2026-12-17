@@ -26,6 +26,10 @@ The first of the three. White water on the road west — the first river a livin
 
 - [[western_flower_field|Western Flower Field]]
 
+### Named in its entry
+
+- [[three_colored_rivers|Three Colored Rivers]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Grim Reaper

@@ -37,6 +37,18 @@ The county of the big field, on Baekje’s eastern road. Usul County, at the cro
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[sabi|Sabi]]
+- [[ungjin|Bear Fortress]]
+- [[tanhyeon|Charcoal Pass]]
+- [[gyebek|Gyebek]]
+- [[clan-ahn|Ahn]]
+- [[yuseong|Yuseong Hot Spring]]
+- [[nation-silla|Silla]]
+- [[gyejoksan|Gyejoksan Fortress]]
+
 ### Often in the same episodes
 
 - [[chunbok|Satek Chunbok]] (2 episodes)

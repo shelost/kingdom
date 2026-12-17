@@ -30,6 +30,16 @@ wiki: /wiki?id=sound_kingdom
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[threehan|The Three Han]]
+- [[surabol|Surabol]]
+- [[suro|King Suro]]
+- [[nation-silla|Silla]]
+- [[siljik|Straight Vale]]
+- [[nation-gaya|Gaya]]
+- [[apdok|Held Watch]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Sound Kingdom

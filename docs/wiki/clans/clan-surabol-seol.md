@@ -29,6 +29,11 @@ Sul line of Myunghwalsan · Seupbi-bu. Hojin’s house — wet rites, six hearth
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hojin|Hojin]]
+- [[surabol|Surabol]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Emperor

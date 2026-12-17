@@ -34,6 +34,12 @@ Kim Yushin’s war horse. The spare from the royal stable that took the Nangbi t
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[nangbi|Nangbi Fortress]]
+- [[queenwon|Queen Won]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

@@ -35,6 +35,15 @@ Elemental Minister. The first of Hwanung’s three ministers. He goes down ahead
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[hwanung|Hwanung]]
+- [[nation-joseon|Joseon]]
+- [[usa|Usa]]
+- [[unsa|Unsa]]
+- [[hwanin|Hannim]]
+- [[divineministers|The Elemental Ministers]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Heaven–Earth King

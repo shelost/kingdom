@@ -46,6 +46,20 @@ Yeon Gesomun’s five ring-pommel swords. Four crow blades in a fan on his back 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[gusesa|Yeon Gusesa]]
+- [[nation-tang|the West]]
+- [[samjogo|The Three-Legged Crow]]
+- [[northcmd|Myunglim Ul]]
+- [[khitan|Khitan]]
+- [[phrase-yeons-banquet|Yeon's Banquet]]
+- [[southcmd|Yu Deha]]
+- [[yushin|Kim Yushin]]
+- [[westcmd|Wang Humsong]]
+- [[highsummit|The High Summit]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: High Summit

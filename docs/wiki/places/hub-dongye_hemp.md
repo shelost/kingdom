@@ -18,6 +18,16 @@ Hemp · resource source. Hemp: hemp cloth (sambe), silk. Record.
 
 - Arc: “They know how to sow hemp, rear silkworms and make cloth” (Records of the Three Kingdoms, Dongye). Hemp cloth (sambe) was the coarse wear and the tax of the Samhan.
 
+## Links
+
+### Named in its entry
+
+- [[resource-hemp|Hemp]]
+- [[clothmoney|Cloth Money]]
+- [[era-three|Three Kingdoms]]
+- [[dongye|East Ye]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -44,6 +44,14 @@ House-proud, sharp-tongued — the feud’s best memory and worst manners.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[elderyunbi|Elder Yunbi]]
+- [[eldersatek|Elder Satek]]
+- [[euija|King Euija]]
+- [[clan-satek|Satek]]
+- [[sateksondung|Satek Sondung]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -32,6 +32,14 @@ Round earth mound · tomb. Round earth mound, c. 189. Queen Hu, the princess fro
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[heohwangok|Queen Hu]]
+- [[suro|King Suro]]
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[nation-joseon|Joseon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

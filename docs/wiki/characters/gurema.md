@@ -39,6 +39,13 @@ Chief of Musan Daesu-chon · Jeomnyang-bu. The Son of Musan — old hall, old ho
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jesus|Jesus Christ]]
+- [[surabol|Surabol]]
+- [[clan-surabol-son|Surabol Son]]
+- [[hyukgose|Hyukgosé]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Park Hyukgosé

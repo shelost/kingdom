@@ -27,6 +27,17 @@ Parent, sibling, child. Each great kingdom has a lesser kin it cannot leave alon
 - 532: Geumgwan Gaya surrenders to Silla.
 - 562: Daegaya falls. The last of Gaya is gone.
 
+## Links
+
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[sobi|Queen Buyeo]]
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[nation-baekje|Baekje]]
+- [[nation-tamla|Tamla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

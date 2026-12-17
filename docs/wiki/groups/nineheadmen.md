@@ -30,6 +30,12 @@ The nine gan who raised the egg at Gujibong. Ado, Yeodo, Pido, Odo, Yusu, Yucheo
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[descentfromheaven|Descent from Heaven]]
+- [[eggbirth|Founders Born of Eggs]]
+- [[suro|King Suro]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

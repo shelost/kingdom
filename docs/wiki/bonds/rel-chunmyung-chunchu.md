@@ -41,6 +41,13 @@ Still bigger than you in this hall. She gave up a crown for his father and never
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunmyung|Princess Chunmyung]]
+- [[clan-gyeongju-kim|Silla Kim]]
+- [[daeya|Daeya]]
+- [[chunchu|King Muyeol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -24,6 +24,17 @@ A castle lord at Wonju. He lends a monk a start, and loses him.
 
 - 891: Gung Ye passes through his yard and does not stay.
 
+## Links
+
+### Nation
+
+- [[nation-goryeo|Goryeo]] (came in to Goryeo)
+
+### Named in its entry
+
+- [[gungye|Gung Ye]]
+- [[yanggil|Yang Gil]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -38,6 +38,10 @@ Goddess of Mt. Taebek · Mother of Joseon. She stood under the birch until he fo
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[paektu|Mt. Taebek]]
+
 ### Often in the same episodes
 
 - [[dangun|Dangun]] (2 episodes)

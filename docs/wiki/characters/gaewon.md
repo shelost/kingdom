@@ -53,6 +53,12 @@ Youngest son with Munhee’s name on the slip — the one who outlives the rest.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munhee|Munhee]]
+- [[harmonycouncil|The Harmony Council]]
+- [[sinmun|Kim Jeongmyeong]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Kim Chunchu

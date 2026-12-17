@@ -59,6 +59,17 @@ Third of the five — crown prince via Ungo’s rooms, not an Eight-Clan sleeve.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ungo|Queen Ungo]]
+- [[euija|King Euija]]
+- [[clan-satek|Satek]]
+- [[yung|Prince Yung]]
+- [[sabi|Sabi]]
+- [[baekgang|White River]]
+- [[clan-jinmo|Jinmo]]
+- [[nation-baekje|Baekje]]
+
 ### Often in the same episodes
 
 - [[yung|Prince Yung]] (5 episodes)

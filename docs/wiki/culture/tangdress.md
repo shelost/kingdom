@@ -26,6 +26,16 @@ The round collar and the black futou. In 649 Silla’s officials put on Tang’s
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[chunchu|King Muyeol]]
+- [[changan|Chang’an]]
+- [[tomb-jindeokneung|Tomb of Queen Jinduk]]
+- [[taizong|The Second Emperor]]
+- [[hwangseong_ironworks|Hwangseong-dong Iron Works]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Royal Secretariat

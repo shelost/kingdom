@@ -33,6 +33,10 @@ River. The Salsu. Ulchi Munduk drowned an entire Western host here in 612 — an
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[munduk|Ulchi Munduk]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (3 episodes)

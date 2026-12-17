@@ -32,6 +32,18 @@ wiki: /wiki?id=apdok
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[threehan|The Three Han]]
+- [[surabol|Surabol]]
+- [[siljik|Straight Vale]]
+- [[wonhyo|Wonhyo]]
+- [[ilsim|Ilsim]]
+- [[yushin|Kim Yushin]]
+- [[sound_kingdom|Sound Kingdom]]
+- [[pasa|Pasa Isagum]]
+
 ### Often in the same episodes
 
 - [[suro|King Suro]] (2 episodes)

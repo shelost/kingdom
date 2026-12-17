@@ -33,6 +33,17 @@ Round earth mound · tomb. Round earth mound, c. 420. The kings of Ara Gaya. Unk
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[ara|Water Gaya]]
+- [[nation-gaya|Gaya]]
+- [[nation-baekje|Baekje]]
+- [[sabi|Sabi]]
+- [[wa|Yamato]]
+- [[ironmoney|Iron Money]]
+- [[samhan|Samhan]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

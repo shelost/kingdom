@@ -38,6 +38,13 @@ Harbour. Final Ford, at the mouth of the Geum. Sunchung died in prison begging E
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[baekgang|White River]]
+- [[seongchung|Sunchung]]
+- [[euija|King Euija]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (4 episodes)

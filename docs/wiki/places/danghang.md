@@ -29,6 +29,13 @@ Harbour. Silla’s only harbour to the West, Tianzhu and the western regions. Eu
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[euija|King Euija]]
+- [[gesomun|Yeon Gesomun]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

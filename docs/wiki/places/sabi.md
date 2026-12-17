@@ -60,6 +60,11 @@ City / Fortress. Capital of the Heavenly Deer. Euija seats forty-one of his own 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[euija|King Euija]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (23 episodes)

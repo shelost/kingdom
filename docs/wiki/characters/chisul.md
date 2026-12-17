@@ -39,6 +39,14 @@ Wanted one night. Got a cell. Waited on the ridge until she was stone.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jesang|Park Momal]]
+- [[moon_palace|Moon Palace]]
+- [[chisullyeong|Chisullyeong]]
+- [[nation-yamato|the East]]
+- [[nulji|Nulji Isagum]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Momal

@@ -30,6 +30,13 @@ Watchword of the court that changed its name. A country drops the name its neigh
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[hwa|Huaxia]]
+- [[wa|Yamato]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

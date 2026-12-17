@@ -35,6 +35,35 @@ A merchant’s son at Songak. The gate at Cheorwon opens, and he counts who is a
 
 ## Links
 
+### Family
+
+- [[yuchungung|Yoo Chun-Gung]]
+- [[odaryeon|Oh Daryeon]]
+- [[yugungdal|Yuh Gung-Dal]]
+- [[hwangbojegong|Hwangbo Jegong]]
+- [[kimeokryeom|Kim Eok-ryeom]]
+- [[yudeokyeong|Yoo Deok-yeong]]
+- [[pyeongjun|Pyeong Jun]]
+- [[wanggyeong|Wang Gyeong]]
+- [[yugeumpil|Yu Gumpil]]
+- [[myeongpil|Myeong-pil]]
+- [[imeon|Im Eon]]
+- [[honggyu|Hong Gyu]]
+- [[yiwonhap|Rhie Won]]
+- [[wangye|Wang Ye]]
+- [[wanggyu|Wang Gyu]]
+- [[parkyounggyu|Park Young-Gyu]]
+- [[wangyu|Wang Yu]]
+- [[kimhaengpa|Kim Haeng-pa]]
+- [[ganggiju|Gang Gi-ju]]
+- [[yeongjang|Yeong-jang]]
+- [[sunhaeng|Sun-haeng]]
+- [[parkjiyun|Pak Ji-Yun]]
+- [[hongyu|Hong Yu]]
+- [[parksumun|Pak Su-mun]]
+- [[parksugyeong|Pak Su-gyeong]]
+- [[seonpil|Seon-pil]]
+
 ### Holds
 
 - [[relic-jumong-bow|Mulberry Bow of Jumong]]
@@ -43,6 +72,23 @@ A merchant’s son at Songak. The gate at Cheorwon opens, and he counts who is a
 ### Nation
 
 - [[nation-goguryeo|Goguryeo]]
+
+### Named in its entry
+
+- [[ilsim|Ilsim]]
+- [[jumong|Jumong]]
+- [[yeontabal|Yeon Tabal]]
+- [[threegreatsins|The Three Great Sins]]
+- [[godking|The God King]]
+- [[nation-tamla|Tamla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[imperialarmada|the Imperial Armada]]
+- [[nation-yamato|the East]]
+- [[gyeongsun|King Gyeongsun]]
+- [[nation-silla|Silla]]
+- [[kyunhwon|Kyun Hwon]]
+- [[singeom|Kyun Singum]]
+- [[relic-jumong-bow|Mulberry Bow of Jumong]]
 
 ## Rules
 

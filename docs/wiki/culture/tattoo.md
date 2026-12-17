@@ -21,6 +21,18 @@ Ink on the skin, from Mahan to the Wa. The men of the south coast mark their bod
 - Nature: RECORD: Records of the Three Kingdoms 30 says that among the Mahan “the men now and then tattoo themselves” (其男子時時有文身), and that the people of Byeonjin, who live near the Wa, “also tattoo”. Of the Wa it says that “men great and small all tattoo their faces and bodies” (男子無大小皆黥面文身), to ward off the great fish when they dive. NOT SHARED BY CHINA: there, tattooing was a punishment (黥) and the mark of a criminal. INVENTION: the patterns the chronicle gives the Gaya fishermen.
 - Region: south.
 
+## Links
+
+### Named in its entry
+
+- [[threehan|The Three Han]]
+- [[nation-yamato|the East]]
+- [[nation-gaya|Gaya]]
+- [[baekgang|White River]]
+- [[nation-tang|the West]]
+- [[era-three|Three Kingdoms]]
+- [[pyeondu|The Bound Head]]
+
 ## In the story (2 episodes)
 
 - The Chunchu Era: Suro

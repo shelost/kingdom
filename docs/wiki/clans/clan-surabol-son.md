@@ -29,6 +29,11 @@ Son line of Musan · Jeomnyang-bu. Gurema’s house — Musan hall, oldest pride
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[gurema|Gurema]]
+- [[surabol|Surabol]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (3 episodes)

@@ -27,6 +27,14 @@ Pyramids by the Yalu. Cut stone in steps, seven high, with the king’s chamber 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[amnok|Amnok]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gungnae|Gungnae Fortress]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[nation-taebong|Taebong]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

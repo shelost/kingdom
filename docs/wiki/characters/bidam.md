@@ -82,6 +82,27 @@ High Councillor (상대등) of Silla. “If only three of the Sacred Bone remain
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[harmonycouncil|The Harmony Council]]
+- [[nation-silla|Silla]]
+- [[sukwon|Biryun]]
+- [[mishil|Mishil]]
+- [[jinji|Kim Saryun]]
+- [[chunchu|King Muyeol]]
+- [[hwarang|The Hwarang]]
+- [[yushin|Kim Yushin]]
+- [[alchun|Alchun]]
+- [[sunduk|Queen Sunduk]]
+- [[phrase-one-oh-eight|The One Hundred and Eight]]
+- [[nation-gaya|Gaya]]
+- [[yongsu|Kim Yongsu]]
+- [[nation-baekje|Baekje]]
+- [[jade_gate_valley|Jade Gate Valley]]
+- [[jinduk|Queen Jinduk]]
+- [[queenwon|Queen Won]]
+- [[miruk|Miruk]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (18 episodes)

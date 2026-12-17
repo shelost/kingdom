@@ -18,6 +18,16 @@ Resource. hemp cloth (sambe), silk. Sources: Dongye hemp fields.
 
 - Arc: Hemp cloth (sambe) clothed the common people of the Samhan, undyed and white, while rulers wore dyed silk. The Samguk Sagi (32 CE) tells of the weaving contest of Silla’s women that is the old root of Chuseok. What is ours: The fields on the map stand at the great weaving districts the chronicle names.
 
+## Links
+
+### Named in its entry
+
+- [[clothmoney|Cloth Money]]
+- [[hub-dongye_hemp|Dongye hemp fields]]
+- [[samhan|Samhan]]
+- [[gabae|Gabae, the Weaving Contest]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

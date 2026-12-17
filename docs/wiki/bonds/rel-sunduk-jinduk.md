@@ -41,6 +41,15 @@ Two queens, one house. Sister crowns; one dies in the crisis, one finishes the s
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinpyung|King Jinpyung]]
+- [[sunduk|Queen Sunduk]]
+- [[bidam|Bidam]]
+- [[jinduk|Queen Jinduk]]
+- [[nation-tang|the West]]
+- [[chunchu|King Muyeol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

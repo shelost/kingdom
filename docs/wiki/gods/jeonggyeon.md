@@ -34,6 +34,14 @@ Goddess of Mt. Gaya. Let the sky kneel on her ridge — and kept him until morni
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[heaven|Sky]]
+- [[ibiga|Ibiga]]
+- [[suro|King Suro]]
+- [[ijinasi|King Ijinasi]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

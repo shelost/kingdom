@@ -29,6 +29,11 @@ City / Fortress. Ara (아라) is the old word for water. The horse Gaya on the b
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[samhan|Samhan]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

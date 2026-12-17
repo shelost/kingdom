@@ -44,6 +44,16 @@ The wife who would not come down. A standing rock on Chisul ridge, east of Surab
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chisullyeong|Chisullyeong]]
+- [[surabol|Surabol]]
+- [[jesang|Park Momal]]
+- [[nation-yamato|the East]]
+- [[munmu|King Munmu]]
+- [[jayi|Jahee]]
+- [[chisul|Lady Chisul]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

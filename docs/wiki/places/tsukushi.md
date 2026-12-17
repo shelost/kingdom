@@ -25,6 +25,11 @@ Harbour. the East’s harbour on the strait, where the relief fleets for Baekje 
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[nation-baekje|Baekje]]
+
 ## In the story (1 episode)
 
 - The Fall of Goguryeo: White River

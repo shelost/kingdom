@@ -24,6 +24,13 @@ wiki: /wiki?id=event-dosal
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[unsang|Unsang]]
+- [[nation-silla|Silla]]
+- [[yushin|Kim Yushin]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Royal Secretariat

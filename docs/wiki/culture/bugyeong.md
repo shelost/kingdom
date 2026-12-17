@@ -27,6 +27,13 @@ Every house its own storehouse. No great granary: a little raised barn behind ea
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-tang|the West]]
+- [[anak_farmstead|A Goguryeo Farmstead]]
+- [[era-three|Three Kingdoms]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

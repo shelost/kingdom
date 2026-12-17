@@ -25,6 +25,11 @@ City / Fortress. The hill fort where King Muyeol stops in 660 and hands the fiel
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[yushin|Kim Yushin]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -29,6 +29,15 @@ Four Great Weapons · 槍. The spear, king of the hundred weapons — white lacq
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[qiang|Qiang]]
+- [[innerroom|Lamp, Table and Mirror]]
+- [[taizong|The Second Emperor]]
+- [[fourdragons|The Four Dragons]]
+- [[qibiheli|White Dragon]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

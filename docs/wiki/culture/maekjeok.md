@@ -21,6 +21,18 @@ The Maek roast. Meat seasoned before it meets the fire, and each man cuts his ow
 - Nature: RECORD: the Shiming (釋名, about 200) says of maekjeok: “the whole beast is roasted, and each cuts it with his own knife; it comes from the Hu and the Maek” (貊炙 全體炙之 各自以刀割 出於胡貊之爲也). The Soushen ji (搜神記, 4th century) lists “the Qiang stew and the Maek roast” among the foreign foods that the Jin court took up from the Taishi years (265–274). READING: that the Maek (貊) here are the Buyeo–Goguryeo people, and that the roast was seasoned before cooking, the root later writers give for neobiani and bulgogi; neither is in the old texts. INVENTION: the chronicle’s feasts.
 - Region: north.
 
+## Links
+
+### Named in its entry
+
+- [[hwadeok|Hwaduk]]
+- [[nation-goguryeo|Goguryeo]]
+- [[namhan|The Southerners (Namhan)]]
+- [[nation-tang|the West]]
+- [[pyongyang|Pyongyang]]
+- [[qiang|Qiang]]
+- [[sobi|Queen Buyeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

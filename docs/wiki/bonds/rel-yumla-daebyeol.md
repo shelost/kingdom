@@ -35,6 +35,17 @@ Ruler and judge. Big Star keeps 저승; Yumla keeps the sentence.
 
 - [[underworld|Underworld]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[daebyeol|Daebyul]]
+- [[underworld|Underworld]]
+- [[yumla|Yumla]]
+- [[saja|The Death Messengers]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

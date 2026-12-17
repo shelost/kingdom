@@ -35,6 +35,14 @@ The ten who walked south with Onjo. Ogan and Maryeo, and eight the annal did not
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[onjo|Onjo]]
+- [[ogan|Ogan]]
+- [[maryeo|Maryeo]]
+- [[wirye|Wirye]]
+- [[nation-baekje|Baekje]]
+
 ## In the story (1 episode)
 
 - Prologue: Back When Tigers Smoked

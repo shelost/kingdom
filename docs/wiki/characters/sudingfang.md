@@ -51,6 +51,18 @@ The Red Fowl. The Red Fowl: took three kingdoms’ capitals in one career.
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[northern-nomads|Bukjuk]]
+- [[nation-baekje|Baekje]]
+- [[gaozong|The Third Emperor]]
+- [[taizong|The Second Emperor]]
+- [[ashinasheer|Red Dragon]]
+- [[pyongyang|Pyongyang]]
+- [[gesomun|Yeon Gesomun]]
+- [[baekgang|White River]]
+- [[sabi|Sabi]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (5 episodes)

@@ -31,6 +31,18 @@ Soft black cap of the Tang court. Black gauze and two tails: the cap of a man wh
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[westerncourt|The Western Court]]
+- [[changan|Chang’an]]
+- [[samhan|Samhan]]
+- [[clothing-jougwan|Jougwan]]
+- [[chunchu|King Muyeol]]
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[surabol|Surabol]]
+- [[sangtu|Sangtu]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Royal Secretariat

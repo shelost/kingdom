@@ -40,6 +40,12 @@ The same ground twice. One wrote Tanhyun and Final Ford. The other said: same as
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[gibeolpo|Final Ford]]
+- [[seongchung|Sunchung]]
+- [[heungsu|Hungsu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

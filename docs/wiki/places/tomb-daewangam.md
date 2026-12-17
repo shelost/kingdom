@@ -33,6 +33,18 @@ Tomb in the sea · tomb. Tomb in the sea, c. 681. King Munmu. Confirmed.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munmu|King Munmu]]
+- [[chunchu|King Muyeol]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[suhoryong|Suhoryong]]
+- [[nation-silla|Silla]]
+- [[sinmun|Kim Jeongmyeong]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

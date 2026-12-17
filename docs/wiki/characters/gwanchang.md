@@ -52,6 +52,17 @@ Hwarang of Yellow Mountain. Sixteen at the Yellow Mountain — released once, an
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[hwangsan|Yellow Mountain]]
+- [[pumil|Kim Pumil]]
+- [[sadaham|Sadaham]]
+- [[nation-baekje|Baekje]]
+- [[gyebek|Gyebek]]
+- [[nation-silla|Silla]]
+- [[bangul|Bangul]]
+
 ### Often in the same episodes
 
 - [[bangul|Bangul]] (2 episodes)

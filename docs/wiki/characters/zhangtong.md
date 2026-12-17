@@ -23,6 +23,13 @@ Governor of Lelang. Held a Chinese seal for a court that had stopped answering.
 
 - 313: Leaves Lelang with the families who choose the west.
 
+## Links
+
+### Named in its entry
+
+- [[nakrang|Nakrang]]
+- [[micheon|King Micheon]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

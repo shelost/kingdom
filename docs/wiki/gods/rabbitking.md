@@ -26,6 +26,11 @@ Father of the Sky Princess. Keeps the clouds, and one red rabbit.
 
 - [[samsin|Samsin]] (Daughter)
 
+### Named in its entry
+
+- [[samsin|Samsin]]
+- [[living_world|Living World]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Goddess Supreme

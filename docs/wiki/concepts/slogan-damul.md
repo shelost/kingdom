@@ -29,6 +29,15 @@ Watchword of the war party. Four words on a red cap. Goguryeo needed one, and ha
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[songyang|Song Yang]]
+- [[jumong|Jumong]]
+- [[animal-damul|Damul]]
+- [[clothing-jougwan|Jougwan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

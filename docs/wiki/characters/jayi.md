@@ -55,6 +55,13 @@ Queen Jayi. “The ocean does not care what bone you were born with — only whe
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munmu|King Munmu]]
+- [[seonpum|Kim Sunpum]]
+- [[yearning_stone|Yearning Stone of Chisul]]
+- [[samhan|Samhan]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (8 episodes)

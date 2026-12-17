@@ -46,6 +46,18 @@ Land of the Dead. Big Star’s realm — judgment, ledger, and borders no living
 - [[hell-dosi|Raging Winds]]
 - [[hell-odo|Pitch Black Darkness]]
 
+### Named in its entry
+
+- [[daebyeol|Daebyul]]
+- [[yumla|Yumla]]
+- [[kangrim|Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[samhan|Samhan]]
+- [[sobyeol|Sobyul]]
+- [[heaven|Sky]]
+- [[surabol|Surabol]]
+- [[sabi|Sabi]]
+
 ### Often in the same episodes
 
 - [[kangrim|Kangrim]] (7 episodes)

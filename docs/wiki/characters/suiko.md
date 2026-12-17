@@ -44,6 +44,12 @@ Empress of the East. She kept the East while the men of the house were still kil
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[sunduk|Queen Sunduk]]
+- [[saimei|The Eastern Empress]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

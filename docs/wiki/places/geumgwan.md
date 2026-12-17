@@ -32,6 +32,12 @@ City / Fortress. Founded in 42 by Suro, who hatched from one of six eggs. Its la
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[suro|King Suro]]
+- [[nation-silla|Silla]]
+- [[yushin|Kim Yushin]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (4 episodes)

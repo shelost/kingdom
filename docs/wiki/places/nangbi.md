@@ -29,6 +29,11 @@ City / Fortress. Where a young Kim Yushin rides into the Goguryeo line alone, th
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

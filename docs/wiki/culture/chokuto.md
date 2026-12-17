@@ -26,6 +26,20 @@ The Yamato straight sword. Straight, single-edged, shorter than the Samhan sword
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[jian|Jian]]
+- [[samhan|Samhan]]
+- [[abe|Abe no Hirafu]]
+- [[sevenstarsblade|The Seven Stars on the Blade]]
+- [[nation-baekje|Baekje]]
+- [[nation-gaya|Gaya]]
+- [[baekgang|White River]]
+- [[kofun|The Keyhole Mounds]]
+- [[asuka|Asuka]]
+- [[lang-yamato|Old Japanese]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

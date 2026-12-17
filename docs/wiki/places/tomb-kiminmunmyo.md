@@ -34,6 +34,18 @@ Round earth mound · tomb. Round earth mound, c. 695. Kim Inmun. Speculation.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[inmun|Kim Inmun]]
+- [[changan|Chang’an]]
+- [[nation-silla|Silla]]
+- [[westerncourt|The Western Court]]
+- [[sudingfang|Red Fowl]]
+- [[nation-baekje|Baekje]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[munmu|King Munmu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

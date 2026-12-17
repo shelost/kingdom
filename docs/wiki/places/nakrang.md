@@ -30,6 +30,13 @@ The commandery Hodong unseats. 樂浪 — music and waves. A Han commandery on t
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[hodong|Hodong]]
+- [[samhan|Samhan]]
+- [[daedong|Paesu]]
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (4 episodes)

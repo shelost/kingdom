@@ -25,6 +25,13 @@ Manifesto nobody signed. You have nothing to lose but the ceiling over the sixth
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[eastmarket|East Market]]
+- [[nation-silla|Silla]]
+- [[wonhyo|Wonhyo]]
+- [[xuejitou|Sul Gedu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

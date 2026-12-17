@@ -50,6 +50,14 @@ Demigod-touched heir — found the broken sword, took his father’s throne.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sobi|Queen Buyeo]]
+- [[jumong|Jumong]]
+- [[onjo|Onjo]]
+- [[biryu|Biryu]]
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[amnok|Amnok]] (2 episodes)

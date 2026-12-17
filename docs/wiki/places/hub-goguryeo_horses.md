@@ -24,6 +24,14 @@ Horses · resource source. Horses: horses, red jade, sable. A reading.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[resource-horse|Horses]]
+- [[sobi|Queen Buyeo]]
+- [[gaemamusa|Gaema Musa]]
+- [[nation-goguryeo|Goguryeo]]
+- [[animal-gwahama|Gwahama]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Five Tribes

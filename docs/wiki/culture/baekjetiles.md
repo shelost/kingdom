@@ -27,6 +27,21 @@ The softest lotus, and a landscape underfoot. Baekje taught Japan to roof a temp
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[wa|Yamato]]
+- [[sabi|Sabi]]
+- [[tiles|Roof Tiles]]
+- [[sobi|Queen Buyeo]]
+- [[samhan|Samhan]]
+- [[stonepagoda|The Stone Pagoda]]
+- [[iksan|Iksan]]
+- [[guild-tile|The Tile Masters]]
+- [[guild-builders|The Builders’ Guild]]
+- [[asuka|Asuka]]
+- [[manamun|Manamun]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

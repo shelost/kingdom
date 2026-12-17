@@ -19,6 +19,16 @@ The things of the inner room. A clay lamp, gilt scissors to trim its wick, a low
 - Arc: The inner room is where the chronicle’s women hold court: the lamp trimmed with gilt scissors, a lacquer table set for one guest, the mirror that shows a queen her face the morning of a coup. Lamplight is costly; to keep a lamp burning late is a sign of rank or of trouble.
 - Nature: FINDS: clay oil lamps on tall pierced stands come from Silla and Gaya tombs. The gilt-bronze wick scissors from Wolji (Silla, 7th–8th century), about 25.5 cm long with half-round walls on the blades to catch the burnt wick, are the finest of their kind. Lacquer bowls, plates and fragments of low tables come from Silla, Baekje and Gaya tombs and from Wolji. King Muryeong’s tomb (Baekje, 525) gave bronze mirrors with a band of beasts round the back. Seated life on the warm floor means low tables, not high ones. READING: the table’s form, built after later soban and the lacquer finds; the mirror’s stand. INVENTION: none intended.
 
+## Links
+
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[wolji|Wolji]]
+- [[nation-baekje|Baekje]]
+- [[ondol|Gudeul]]
+
 ## In the story (48 episodes)
 
 - The Three Kingdoms: Queen Sunduk, Harmony Council, King Jinhung, Prince Euija, Deer Rock Council, Five Tribes, High Summit

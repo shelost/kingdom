@@ -33,6 +33,13 @@ Son of King Ugu. The king’s son, who started sleeping somewhere else.
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[ugeo|King Ugeo]]
+- [[han|Hangaram]]
+- [[choi|Choi]]
+- [[samhan|Samhan]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Dangun

@@ -36,6 +36,10 @@ Elder sister of Munhee. Dreamed she drowned the capital, and sold the dream for 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munhee|Munhee]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

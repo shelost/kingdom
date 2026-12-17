@@ -18,6 +18,16 @@ Resource. sable, fox, marten pelts. Sources: Northern furs.
 
 - Arc: The Records of the Three Kingdoms say the great men of Buyeo wore fox, lynx and sable. Sable from the northern forests and the Malgal lands was a tribute good that Goguryeo traded south. What is ours: The drying racks are our drawing.
 
+## Links
+
+### Named in its entry
+
+- [[hub-goguryeo_furs|Northern furs]]
+- [[era-three|Three Kingdoms]]
+- [[sobi|Queen Buyeo]]
+- [[mohe|Malgal]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

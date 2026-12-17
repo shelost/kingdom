@@ -48,6 +48,11 @@ Took in the exiled Yuhwa, and raised the boy who would outgrow his kingdom.
 
 - [[nation-buyeo|Buyeo]]
 
+### Named in its entry
+
+- [[yuhwa|Lady Yuhwa]]
+- [[sobi|Queen Buyeo]]
+
 ### Often in the same episodes
 
 - [[clan-buyeo|Buyeo]] (2 episodes)

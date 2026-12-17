@@ -32,6 +32,13 @@ Commander of the relief army. Surrendered at Stallion Mountain and was made the 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[jupil|Stallion Mountain]]
+- [[nation-tang|the West]]
+- [[goyeonsu|Go Yunsu]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Stallion Mountain

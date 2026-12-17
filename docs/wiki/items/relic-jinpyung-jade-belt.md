@@ -39,6 +39,18 @@ The belt heaven sent down to Silla. An angel brought it. The last king of Silla 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[jinpyung|King Jinpyung]]
+- [[godfather|God]]
+- [[heaven|Sky]]
+- [[buddha|The Buddha]]
+- [[nation-goguryeo|Goguryeo]]
+- [[tomb-seondeokneung|Tomb of Queen Sunduk]]
+- [[gyeongsun|King Gyeongsun]]
+- [[wanggun|Wang Geon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

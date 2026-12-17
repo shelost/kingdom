@@ -51,6 +51,21 @@ The Flowering Knights. Boarding hall and officer factory of Sillaâ€™s noblemen â
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[harmonycouncil|The Harmony Council]]
+- [[yushin|Kim Yushin]]
+- [[bidam|Bidam]]
+- [[alchun|Alchun]]
+- [[pumsuk|Kim Pumsuk]]
+- [[daeya|Daeya]]
+- [[jinheung|Kim Sumek]]
+- [[sunduk|Queen Sunduk]]
+- [[gwanchang|Gwanchang]]
+- [[bangul|Bangul]]
+- [[hwangsan|Yellow Mountain]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (25 episodes)

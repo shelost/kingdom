@@ -20,6 +20,20 @@ Tax, pay and price, counted in bolts. Hemp for everyone, ramie for the fine, sil
 - Arc: The people wear their money. A farmer’s white jacket and the bolts he owes the state are the same hemp, and the white of the Samhan begins as tax cloth bleached in the sun. In the chronicle the clerk at the fort counts bolts against his tablet, a widow pays her husband’s debt in ramie, and Silla’s envoys carry bolts to Chang’an as gifts.
 - Nature: RECORD: Book of Sui 81 on Goguryeo: a household pays five bolts of cloth and five seok of grain a year; wanderers pay once in three years, ten of them sharing one bolt of fine cloth. Book of Zhou on Baekje: taxes in cloth, silk, silk thread, hemp and rice. Records of the Three Kingdoms 30: the Han grow hemp and weave cloth, and a Goguryeo groom leaves “money and silk” at the bride’s house. Tang law (唐六典 3) measures silk by the 匹 of four zhang and hemp by the 端 of five. READING: the Samhan kingdoms’ own bolt length and width are not recorded; the hall follows Tang’s, about 53 cm wide and twelve metres long. The fold is ours.
 
+## Links
+
+### Named in its entry
+
+- [[resource-hemp|Hemp]]
+- [[samhan|Samhan]]
+- [[nation-silla|Silla]]
+- [[changan|Chang’an]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[era-three|Three Kingdoms]]
+- [[han|Hangaram]]
+- [[nation-tang|the West]]
+
 ## In the story (12 episodes)
 
 - The Five Precepts: Momal, King Euija, Ulbul

@@ -17,6 +17,10 @@ Okcheon.
 
 ## Links
 
+### Nation
+
+- [[nation-goryeo|Goryeo]] (came in to Goryeo)
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

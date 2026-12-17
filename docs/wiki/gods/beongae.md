@@ -38,6 +38,14 @@ Elemental Warrior. Married to the lightning. He always comes after her, and loud
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[nation-tamla|Tamla]]
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[divinewarriors|The Elemental Warriors]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[byeorak|Byurak]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Heaven–Earth King

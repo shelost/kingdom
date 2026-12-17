@@ -30,6 +30,19 @@ One eye covered. He borrows a hundred men and forgets to bring them back.
 - 901: Founds Tebong (Later Goguryeo) at Songak.
 - 918: Overthrown and killed by his generals.
 
+## Links
+
+### Nation
+
+- [[nation-goryeo|Goryeo]] (came in to Goryeo)
+
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[yanggil|Yang Gil]]
+- [[wonhyo|Wonhyo]]
+- [[nation-taebong|Taebong]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

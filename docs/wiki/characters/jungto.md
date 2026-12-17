@@ -47,6 +47,16 @@ Gesomun’s brother — raised Yeon Namgun and Yeon Namsan softer than the heir 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[namgun|Yeon Namgun]]
+- [[namsan|Yeon Namsan]]
+- [[namseng|Yeon Namseng]]
+- [[sooyoung|Yeon Sooyoung]]
+- [[nation-silla|Silla]]
+- [[ansung|Go Ansung]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (2 episodes)

@@ -41,6 +41,12 @@ Took five thousand horse onto ground he never looked at — eighteen thousand lo
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[jian|Jian]]
+- [[hwando|Hwando]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: King Dongcheon

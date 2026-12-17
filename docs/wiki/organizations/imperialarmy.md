@@ -40,6 +40,19 @@ The emperor’s host. Steel helms, vermilion cloth — the army the armada carri
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[tangexpedition|the West Eastern Expedition]]
+- [[taizong|The Second Emperor]]
+- [[lishiji|Blue Dragon]]
+- [[sudingfang|Red Fowl]]
+- [[xuerengui|Xue Rengui]]
+- [[pangxiaotai|White Tiger]]
+- [[imperialarmada|the Imperial Armada]]
+- [[ansi|Ansi]]
+- [[clan-baek|Bek]]
+- [[pyongyang|Pyongyang]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: High Summit

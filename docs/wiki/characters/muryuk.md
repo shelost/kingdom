@@ -68,6 +68,21 @@ Last prince of Golden Gaya — traded a kingdom so his blood could keep a sword.
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[geumgwan|Golden Gaya]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[guhae|Kim Guhae]]
+- [[ayang|Princess Ayang]]
+- [[daegaya|Great Gaya]]
+- [[sadaham|Sadaham]]
+- [[seohyeon|Kim Seohyun]]
+- [[nation-gaya|Gaya]]
+- [[hwarang|The Hwarang]]
+- [[yushin|Kim Yushin]]
+- [[kangrim|Kangrim]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (7 episodes)

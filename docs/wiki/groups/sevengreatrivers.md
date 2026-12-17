@@ -32,6 +32,21 @@ The seven waters that write Samhan’s map. Duck Green, Bean-Full, Great River, 
 - [[baekgang|White River]]
 - [[nakdong|Nakdong]]
 
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[amnok|Amnok]]
+- [[duman|Duman]]
+- [[han|Hangaram]]
+- [[baekgang|White River]]
+- [[nakdong|Nakdong]]
+- [[daedong|Paesu]]
+- [[imjin|Imjin]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[pyongyang|Pyongyang]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

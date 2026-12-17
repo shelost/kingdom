@@ -45,6 +45,13 @@ King of Goguryeo. Came south to finish his father’s map. A stray arrow finishe
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[micheon|King Micheon]]
+- [[nation-baekje|Baekje]]
+- [[pyongyang|Pyongyang]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: King Gunchogo

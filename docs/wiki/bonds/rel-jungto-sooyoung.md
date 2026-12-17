@@ -39,6 +39,16 @@ The softer Yeon roof. Brother and sister who raised Yeon Namgun and Yeon Namsan 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[namgun|Yeon Namgun]]
+- [[namsan|Yeon Namsan]]
+- [[namseng|Yeon Namseng]]
+- [[jungto|Yeon Jungto]]
+- [[sooyoung|Yeon Sooyoung]]
+- [[surabol|Surabol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

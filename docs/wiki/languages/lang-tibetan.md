@@ -19,6 +19,15 @@ The Tubo tongue. Spelled with a script made in the 7th century, and spelled the 
 
 - Nature: Tubo rose under Songtsen Gampo, took a Tang bride in 641 and a script from India. The spelling froze while the speech moved on.
 
+## Links
+
+### Named in its entry
+
+- [[tubo|Tobun]]
+- [[eastern_harbor|Eastern Harbour]]
+- [[nation-tang|the West]]
+- [[cheonchuk|Chunchuk]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

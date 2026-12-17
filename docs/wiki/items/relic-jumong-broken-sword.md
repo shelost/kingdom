@@ -36,6 +36,12 @@ Half a sword under a pine on seven-ridged stone. He left half a sword for a son 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[sobi|Queen Buyeo]]
+- [[nation-jolbon|Buyeo]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Onjo

@@ -72,6 +72,14 @@ Queen Munmyung. “Sew the life you mean to keep.”
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[nation-silla|Silla]]
+- [[munmu|King Munmu]]
+- [[gotaso|Gotaso]]
+- [[samhan|Samhan]]
+
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (16 episodes)

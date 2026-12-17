@@ -41,6 +41,17 @@ Two king-breakers at one table. One killed his king. The other envied him for it
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[highsummit|The High Summit]]
+- [[euija|King Euija]]
+- [[nation-silla|Silla]]
+- [[danghang|Danghang Fortress]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[pyongyang|Pyongyang]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

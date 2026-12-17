@@ -45,6 +45,12 @@ The goblin who took human shape and ran off as a fox; in truth the Ghost Childre
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[ghostchildren|The Ghost Children]]
+- [[yongsu|Kim Yongsu]]
+- [[ghost_bridge|Ghost Bridge]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (5 episodes)

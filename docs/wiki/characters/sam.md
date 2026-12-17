@@ -32,6 +32,13 @@ Minister of Nigye. The minister who did not bother with the road — he sent men
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[han|Hangaram]]
+- [[noin|Noin]]
+- [[ugeo|King Ugeo]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

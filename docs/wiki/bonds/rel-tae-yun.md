@@ -39,6 +39,16 @@ Second and fourth. Jinmo ledger and Hae salt — Prince Yun is Buyeo Yun, not Ye
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-jinmo|Jinmo]]
+- [[clan-hae|Hae]]
+- [[yun|Prince Yun]]
+- [[gesomun|Yeon Gesomun]]
+- [[yung|Prince Yung]]
+- [[hyo|Prince Hyo]]
+- [[tae|Prince Tae]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

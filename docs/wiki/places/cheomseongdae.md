@@ -37,6 +37,14 @@ Observatory of Surabol. Queen Sunduk’s star tower — where the Divine Country
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[sunduk|Queen Sunduk]]
+- [[nation-silla|Silla]]
+- [[heaven|Sky]]
+- [[bonerank|The Bone Rank System]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -31,6 +31,18 @@ Song of the Silla ranks. The modern word read backwards. It unified the south, a
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[sabi|Sabi]]
+- [[pyongyang|Pyongyang]]
+- [[sinmun|Kim Jeongmyeong]]
+- [[nation-tang|the West]]
+- [[chunchu|King Muyeol]]
+- [[yushin|Kim Yushin]]
+- [[samhan|Samhan]]
+- [[era-northsouth|Northern and Southern]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

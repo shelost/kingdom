@@ -25,6 +25,10 @@ City / Fortress. The salt marshes Biryu chose over his brother’s ground — an
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[biryu|Biryu]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Onjo

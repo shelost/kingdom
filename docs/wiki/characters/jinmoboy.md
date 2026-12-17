@@ -33,6 +33,13 @@ A clan boy who loses his grandfather’s incense burner in the river and gives a
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[baekgang|White River]]
+- [[clan-jinmo|Jinmo]]
+- [[incenseburner|The Gilt-Bronze Incense Burner of Baekje]]
+- [[gyebek|Gyebek]]
+
 ### Often in the same episodes
 
 - [[clan-baek|Bek]] (2 episodes)

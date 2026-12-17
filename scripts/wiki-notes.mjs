@@ -78,6 +78,7 @@ const LINKS = [
 	['maker', 'Made by'],
 	['made', 'Made'],
 	['nation', 'Nation'],
+	['mention', 'Named in its entry'],
 	['scene', 'Often in the same episodes'],
 	['note', 'Written links']
 ];
@@ -101,7 +102,7 @@ try {
 }
 process.exit(exitCode);
 
-function build({ PROFILES, nameOf, colorOf }, { kindOf, episodeCount, lifespanOf }, FACTS, chapters) {
+function build({ PROFILES, nameOf, colorOf }, { kindOf, episodeCount, lifespanOf, linkSegments }, FACTS, chapters) {
 	const CANON = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/lib/data/visual-canon.json'), 'utf8'));
 	const byId = new Map(PROFILES.map((p) => [p.id, p]));
 	const shelfOf = (p) => SHELF[kindOf(p)] ?? 'other';
@@ -133,17 +134,35 @@ function build({ PROFILES, nameOf, colorOf }, { kindOf, episodeCount, lifespanOf
 		add(a, type, b, label);
 		add(b, REVERSE[type] ?? type, a, type === 'between' ? label : '');
 	};
+	/** `kingdom` values whose note is not `nation-<kingdom>`. */
+	const KINGDOM_NOTE = { laterbaekje: 'nation-later-baekje', underworld: 'underworld' };
 	const nationIds = new Set(PROFILES.filter((p) => kindOf(p) === 'nation').map((p) => p.id));
 	for (const p of PROFILES) {
 		for (const f of p.family ?? []) add(p.id, 'family', f.id, f.role ?? '');
+		/* The hojok lords gave Wang Geon his twenty-nine wives (src/lib/hojokCast.ts). */
+		if (p.hojokOrder != null) both(p.id, 'family', 'wanggun', 'father-in-law (hojok lord)');
+		/* A lord of the Later Three Kingdoms with no kingdom of his own came in to Goryeo. */
+		if (p.kingdom === 'other' && p.tags?.includes('l3k')) add(p.id, 'nation', 'nation-goryeo', 'came in to Goryeo');
 		for (const g of [...(p.groups ?? []), ...(p.orgs ?? []), ...(p.clans ?? []), p.clan, p.tribe].filter(Boolean)) both(p.id, 'member', g);
 		for (const c of p.career ?? []) if (c.org) both(p.id, 'member', c.org);
 		for (const where of [p.cityId, p.placeId].filter(Boolean)) both(p.id, 'place', where);
 		for (const o of p.owners ?? []) both(p.id, 'owner', o);
 		for (const m of p.madeBy ?? []) both(p.id, 'maker', m);
 		if (p.between) for (const b of p.between) both(p.id, 'between', b, p.bond ?? p.tie ?? '');
-		const nation = p.kingdom && (nationIds.has(p.kingdom) ? p.kingdom : nationIds.has(`nation-${p.kingdom}`) ? `nation-${p.kingdom}` : null);
+		const nation = p.kingdom && (KINGDOM_NOTE[p.kingdom] ?? (nationIds.has(p.kingdom) ? p.kingdom : nationIds.has(`nation-${p.kingdom}`) ? `nation-${p.kingdom}` : null));
 		if (nation && kindOf(p) !== 'nation') add(p.id, 'nation', nation);
+	}
+	/* Every other entry its own text names, as the wiki page links them inline (linkSegments). */
+	const prose = (p) => {
+		const t = (v) => (typeof v === 'string' ? v : (v?.en ?? ''));
+		return [p.title, p.tagline, p.arc, t(p.summary), p.nature, t(p.dynamic), p.object, p.quote && t(p.quote), ...(p.events ?? []).map((e) => e.label), ...(p.career ?? []).map((c) => c.title)]
+			.filter((x) => typeof x === 'string' && x)
+			.join(' \n ');
+	};
+	for (const p of PROFILES) {
+		const text = prose(p);
+		if (!text) continue;
+		for (const seg of linkSegments(text, p.id)) if (seg.id) add(p.id, 'mention', seg.id);
 	}
 	/** Nations, ideas and tongues are in nearly every episode; they would crowd out the people. */
 	const NO_SCENE = new Set(['nation', 'concept', 'culture', 'language', 'people', 'tribe']);
@@ -283,7 +302,7 @@ function build({ PROFILES, nameOf, colorOf }, { kindOf, episodeCount, lifespanOf
 		seen.add(key);
 		links.push([x, y, TYPES.indexOf(type)]);
 	};
-	const ORDER = ['family', 'between', 'bond', 'owner', 'maker', 'place', 'member', 'note', 'nation', 'scene'];
+	const ORDER = ['family', 'between', 'bond', 'owner', 'maker', 'place', 'member', 'note', 'nation', 'mention', 'scene'];
 	for (const type of ORDER) {
 		for (const [a, t] of edges) {
 			const m = type === 'note' ? null : t.get(type);

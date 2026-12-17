@@ -46,6 +46,27 @@ Judge. Class II — judge within 저승, not its king. Daebyul keeps the dark; Y
 - [[deathgods|The Death Gods]]
 - [[four_divisions|The Three Realms]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[underworld|Underworld]]
+- [[daebyeol|Daebyul]]
+- [[kangrim|Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[sasu|Snake River]]
+- [[gesomun|Yeon Gesomun]]
+- [[bari|Bari]]
+- [[yongnyeo|Gusamsin]]
+- [[haemosu|Haemosu]]
+- [[ibiga|Ibiga]]
+- [[samsin|Samsin]]
+- [[heaven|Sky]]
+- [[samhan|Samhan]]
+- [[salsu|Salsu]]
+
 ### Often in the same episodes
 
 - [[kangrim|Kangrim]] (8 episodes)

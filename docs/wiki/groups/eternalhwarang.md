@@ -30,6 +30,14 @@ The flower knights the age remembers. Yushin, Alchun, and Bidam â€” Class 51 (ì˜
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[alchun|Alchun]]
+- [[bidam|Bidam]]
+- [[hwarang|The Hwarang]]
+- [[surabol|Surabol]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (3 episodes)

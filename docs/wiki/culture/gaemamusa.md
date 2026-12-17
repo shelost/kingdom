@@ -31,6 +31,20 @@ Armoured riders on armoured horses. Man and horse both in iron scales, the long 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[qiang|Qiang]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-tang|the West]]
+- [[ansi|Ansi]]
+- [[dao|Dao]]
+- [[steppedtombs|Goguryeo’s Stepped Stone Tombs]]
+- [[nation-gaya|Gaya]]
+- [[nation-silla|Silla]]
+- [[wa|Yamato]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[hwa|Huaxia]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Hodong

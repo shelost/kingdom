@@ -30,6 +30,10 @@ Arrow-poison hunters of the northeastern timber. Forest tribes — earth-roofed 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[mohe|Malgal]]
+
 ## In the story (2 episodes)
 
 - The Five Precepts: Ulbul

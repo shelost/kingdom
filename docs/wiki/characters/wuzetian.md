@@ -60,6 +60,15 @@ Empress of the West. The concubine who outlasted an emperor — and then wore th
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[nation-silla|Silla]]
+- [[taizong|The Second Emperor]]
+- [[chunchu|King Muyeol]]
+- [[gaozong|The Third Emperor]]
+- [[nation-baekje|Baekje]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (3 episodes)

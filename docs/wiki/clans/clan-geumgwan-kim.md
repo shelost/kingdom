@@ -40,6 +40,19 @@ Kim line from Golden Gaya (Suro). Last princely blood of Gaya — Yushin’s edg
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[geumgwan|Golden Gaya]]
+- [[suro|King Suro]]
+- [[nation-gaya|Gaya]]
+- [[yushin|Kim Yushin]]
+- [[nation-silla|Silla]]
+- [[heohwangok|Queen Hu]]
+- [[ijinasi|King Ijinasi]]
+- [[muryuk|Kim Muryuk]]
+- [[seohyeon|Kim Seohyun]]
+- [[munhee|Munhee]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Harmony Council

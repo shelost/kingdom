@@ -43,6 +43,13 @@ Beopheung’s brother — the father who never wore the crown his sons would.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[beopheung|King Buphung]]
+- [[jijeung|King Jijeung]]
+- [[jinheung|Kim Sumek]]
+- [[sukhuljong|Prince Suul]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Seohyun

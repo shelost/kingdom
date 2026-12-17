@@ -46,6 +46,10 @@ Fourth son — a rank, a campaign, and not much else written down.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munhee|Munhee]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Kim Chunchu

@@ -51,6 +51,12 @@ Sixth son — the one who writes the column down.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[pyongyang|Pyongyang]]
+- [[intae|Kim Intae]]
+- [[yushin|Kim Yushin]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Kim Chunchu

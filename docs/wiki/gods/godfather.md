@@ -32,6 +32,14 @@ The Father — first person of the Trinity. Class S — the Father. Not Hannim u
 
 - [[christiangods|The Trinity]]
 
+### Named in its entry
+
+- [[christiangods|The Trinity]]
+- [[hwanin|Hannim]]
+- [[bullim|Bulim]]
+- [[samhan|Samhan]]
+- [[hamseokheon|Ham Seok-heon]]
+
 ## In the story (2 episodes)
 
 - Goguryeo–Tang War: Jumong

@@ -42,6 +42,30 @@ The Third Emperor’s beast generals. White Tiger, Red Fowl, Blue Dragon, Black 
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[gaozong|The Third Emperor]]
+- [[pangxiaotai|White Tiger]]
+- [[sudingfang|Red Fowl]]
+- [[lishiji|Blue Dragon]]
+- [[liurengui|Black Tortoise]]
+- [[gesomun|Yeon Gesomun]]
+- [[sasu|Snake River]]
+- [[salsu|Salsu]]
+- [[xuerengui|Xue Rengui]]
+- [[jupil|Stallion Mountain]]
+- [[nation-baekje|Baekje]]
+- [[baekgang|White River]]
+- [[pyongyang|Pyongyang]]
+- [[ashinasheer|Red Dragon]]
+- [[zhangsunwuji|Black Dragon]]
+- [[era-three|Three Kingdoms]]
+- [[gunbian|Staff and Mace]]
+- [[sword-lishiji|Green Dragon crescent blade]]
+- [[qiang|Qiang]]
+- [[ji|Ji]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (5 episodes)

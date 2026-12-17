@@ -31,6 +31,11 @@ Round earth mound · tomb. Round earth mound, c. 450. The lords of Dara (unknown
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[hwang-river|Yellow River]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

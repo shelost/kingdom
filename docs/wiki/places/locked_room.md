@@ -42,6 +42,13 @@ Suul’s house apart. The room her father locked. Lightning takes the door. She 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sukhuljong|Prince Suul]]
+- [[nation-gaya|Gaya]]
+- [[heaven|Sky]]
+- [[manmyung|Manmyung]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Seohyun

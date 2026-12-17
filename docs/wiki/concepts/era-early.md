@@ -25,6 +25,14 @@ Before the commanderies. One old story, and a lot of room.
 - 400 BC: The map opens here.
 - 108 BC: The commanderies come. The age ends.
 
+## Links
+
+### Named in its entry
+
+- [[nation-joseon|Joseon]]
+- [[samhan|Samhan]]
+- [[hansagun|The Four Han Commanderies]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

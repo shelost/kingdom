@@ -31,6 +31,17 @@ The Buddha of Infinite Light. Class I — the Pure Land name Samhan mouths call 
 
 - [[buddhistgods|Buddhist Gods]]
 
+### Named in its entry
+
+- [[buddha|The Buddha]]
+- [[samhan|Samhan]]
+- [[miruk|Miruk]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[nation-tang|the West]]
+- [[bari|Bari]]
+- [[ilsim|Ilsim]]
+
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (2 episodes)

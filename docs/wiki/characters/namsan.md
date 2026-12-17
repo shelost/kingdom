@@ -46,6 +46,16 @@ wiki: /wiki?id=namsan
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[namgun|Yeon Namgun]]
+- [[jungto|Yeon Jungto]]
+- [[sooyoung|Yeon Sooyoung]]
+- [[gesomun|Yeon Gesomun]]
+- [[surabol|Surabol]]
+- [[nation-silla|Silla]]
+- [[pyongyang|Pyongyang]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (6 episodes)

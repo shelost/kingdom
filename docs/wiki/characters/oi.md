@@ -26,6 +26,16 @@ Took the ridge, not the shells — ended up in the Pine Kingdom until Jumong too
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[pine_kingdom|Pine Kingdom]]
+- [[jumong|Jumong]]
+- [[sobi|Queen Buyeo]]
+- [[yeontabal|Yeon Tabal]]
+- [[mari|Mari]]
+- [[hyupbo|Hyupbo]]
+- [[sosuno|Sosuno]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (8 episodes)

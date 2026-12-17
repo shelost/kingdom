@@ -36,6 +36,19 @@ Five roofs under pine. Tabal’s packed-earth country — crow largest among fiv
 
 - [[yeontabal|Yeon Tabal]]
 
+### Named in its entry
+
+- [[yeontabal|Yeon Tabal]]
+- [[fivetribes|The Five Tribes]]
+- [[nation-goguryeo|Goguryeo]]
+- [[jumong|Jumong]]
+- [[gesomun|Yeon Gesomun]]
+- [[highsummit|The High Summit]]
+- [[jolbon|Buyeo]]
+- [[sobi|Queen Buyeo]]
+- [[songyang|Song Yang]]
+- [[pine_kingdom|Pine Kingdom]]
+
 ## In the story (2 episodes)
 
 - The Three Kingdoms: Five Tribes

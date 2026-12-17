@@ -37,6 +37,18 @@ The revival that would not be a district. Ansung, Gum Mojam, and Go Yunmu — a 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[ansung|Go Ansung]]
+- [[mojam|Gum Mojam]]
+- [[goyunmu|Go Yunmu]]
+- [[nation-goguryeo|Goguryeo]]
+- [[pyongyang|Pyongyang]]
+- [[nation-tang|the West]]
+- [[amnok|Amnok]]
+- [[nation-silla|Silla]]
+- [[event-ogol|Raid on Ogol Fortress]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

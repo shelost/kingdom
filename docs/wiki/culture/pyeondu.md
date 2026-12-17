@@ -21,6 +21,13 @@ A Jinhan custom. When a child is born they press its head with a stone, to make 
 - Nature: RECORD: “When a child is born they press its head with a stone, wishing it to be narrow. Today the people of Jinhan all have narrow heads.” The same passage says the men and women near the Wa tattoo their bodies. FINDS: a few shaped skulls from the Yean-ri graves at Gimhae, all women, of the fourth century. It was never everyone, whatever the record says.
 - Region: south.
 
+## Links
+
+### Named in its entry
+
+- [[threehan|The Three Han]]
+- [[nation-yamato|the East]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

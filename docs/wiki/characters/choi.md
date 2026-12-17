@@ -33,6 +33,12 @@ Son of Noin. Noin’s son, who went into the starving lanes and asked who they w
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[noin|Noin]]
+- [[janghang|Prince Jang Hang]]
+- [[samhan|Samhan]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (5 episodes)

@@ -24,6 +24,11 @@ Summit of Mt. Jiri. Jirisan’s summit at 1,915 m, where the Holy Mother’s shr
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jirisan|Mt. Jiri]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

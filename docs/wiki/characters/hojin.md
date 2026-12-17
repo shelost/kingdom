@@ -39,6 +39,13 @@ Chief of Myunghwalsan Goya-chon · Seupbi-bu. The Sul of Myunghwalsan — Seupbi
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[harmonycouncil|The Harmony Council]]
+- [[clan-surabol-seol|Surabol Sul]]
+- [[hyukgose|Hyukgosé]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Park Hyukgosé

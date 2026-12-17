@@ -26,6 +26,12 @@ East Ye — tiger, ridge-fine, tenth-month heaven. 東濊. Same stock as Gogurye
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[hanrites|The Sowing and Harvest Rites]]
+- [[suro|King Suro]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

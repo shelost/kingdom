@@ -26,6 +26,16 @@ One of the Three Capitals. Goguryeo’s own Hanseong, at Jaeryeong in Hwanghae, 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[pyongyang|Pyongyang]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[gungnae|Gungnae Fortress]]
+- [[han|Hangaram]]
+- [[imjin|Imjin]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (2 episodes)

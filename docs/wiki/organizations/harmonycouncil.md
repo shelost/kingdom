@@ -57,6 +57,21 @@ Silla’s unanimous council of Councillors. Six Councillors (대등) under a Hig
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[jinji|Kim Saryun]]
+- [[clan-gyeongju-kim|Silla Kim]]
+- [[sunduk|Queen Sunduk]]
+- [[bidam|Bidam]]
+- [[jinduk|Queen Jinduk]]
+- [[chunchu|King Muyeol]]
+- [[royalsecretariat|The Royal Secretariat]]
+- [[phrase-harmony-veto|Harmony Veto]]
+- [[supum|Kim Supum]]
+- [[euljae|Euljé]]
+- [[queenwon|Queen Won]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (13 episodes)

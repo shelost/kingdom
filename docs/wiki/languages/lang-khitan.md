@@ -19,6 +19,14 @@ A sister of Mongolian. Para-Mongolic: an extinct sister branch, not Mongolian’
 
 - Nature: The Khitan were Tang’s neighbours on the Liao and later Goguryeo’s foes and Balhae’s killers. Their own scripts come only in the tenth century.
 
+## Links
+
+### Named in its entry
+
+- [[khitan|Khitan]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

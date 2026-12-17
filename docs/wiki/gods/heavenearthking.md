@@ -52,6 +52,17 @@ Retired Class I — once held all three realms under Hannim. Class I · retired 
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[hwanin|Hannim]]
+- [[chongmyeong|Lady of Wisdom]]
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[nation-tamla|Tamla]]
+- [[four_divisions|The Three Realms]]
+- [[western_flower_field|Western Flower Field]]
+
 ### Often in the same episodes
 
 - [[daebyeol|Daebyul]] (3 episodes)

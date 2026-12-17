@@ -29,6 +29,15 @@ Four Beast Weapons · 蛇矛. A blade that waves like a snake and forks at the t
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[sword-pangxiaotai|Iron mace of the White Tiger]]
+- [[qiang|Qiang]]
+- [[era-three|Three Kingdoms]]
+- [[liurengui|Black Tortoise]]
+- [[nation-baekje|Baekje]]
+- [[baekgang|White River]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

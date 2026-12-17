@@ -41,6 +41,14 @@ The youngest of the three brothers — and the last Sacred Bone father Silla wou
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[dongnyun|Crown Prince Dongnyun]]
+- [[jinpyung|King Jinpyung]]
+- [[wolmyeong|Lady Wolmyeong]]
+- [[jinduk|Queen Jinduk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -34,6 +34,13 @@ Bidam’s fellow conspirator at the Fortress of Radiance — the quieter name on
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[bidam|Bidam]]
+- [[radiance|Radiance Fortress]]
+- [[chunchu|King Muyeol]]
+- [[yushin|Kim Yushin]]
+
 ### Often in the same episodes
 
 - [[bidam|Bidam]] (4 episodes)

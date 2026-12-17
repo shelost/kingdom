@@ -31,6 +31,11 @@ Round earth mound · tomb. Round earth mound, c. 400. The lords of Bihwa Gaya (u
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

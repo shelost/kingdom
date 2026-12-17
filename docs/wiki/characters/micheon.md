@@ -62,6 +62,19 @@ King of Goguryeo. ……Just a salt merchant. Took the last Chinese city on the 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[suchun|King Suchun]]
+- [[dolgo|Prince Dolgo]]
+- [[eummo|Ummo]]
+- [[jaemo|Jaemo]]
+- [[changjori|Changjori]]
+- [[jumong|Jumong]]
+- [[chunnyun|The Magistrate]]
+- [[nakrang|Nakrang]]
+- [[hansagun|The Four Han Commanderies]]
+
 ### Often in the same episodes
 
 - [[dosuryu|Yeon Soryu]] (2 episodes)

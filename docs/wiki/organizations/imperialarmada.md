@@ -38,6 +38,21 @@ The emperor’s tower-ships. Plain deep-red sails, no emblem — a city wall on 
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[sudingfang|Red Fowl]]
+- [[gibeolpo|Final Ford]]
+- [[liurengui|Black Tortoise]]
+- [[baekgang|White River]]
+- [[tangexpedition|the West Eastern Expedition]]
+- [[changan|Chang’an]]
+- [[taizong|The Second Emperor]]
+- [[nation-goguryeo|Goguryeo]]
+- [[clan-baek|Bek]]
+- [[sabi|Sabi]]
+- [[nation-yamato|the East]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

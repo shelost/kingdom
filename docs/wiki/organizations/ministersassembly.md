@@ -47,6 +47,16 @@ Baekje’s majority cabinet on Deer Rock. Eight 좌평 four-and-four beside the 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[deer_rock|Deer Rock]]
+- [[nation-silla|Silla]]
+- [[harmonycouncil|The Harmony Council]]
+- [[euija|King Euija]]
+- [[surabol|Surabol]]
+- [[ministersatek|Minister Satek]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (11 episodes)

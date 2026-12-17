@@ -54,6 +54,39 @@ The men who opened the door from inside. Every kingdom in this chronicle fell, o
 - [[yung|Prince Yung]]
 - [[namseng|Yeon Namseng]]
 
+### Named in its entry
+
+- [[nation-joseon|Joseon]]
+- [[han|Hangaram]]
+- [[nation-silla|Silla]]
+- [[daeya|Daeya]]
+- [[nation-tang|the West]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[imperialarmy|the Imperial Army]]
+- [[pyongyang|Pyongyang]]
+- [[sam|Sam]]
+- [[noin|Noin]]
+- [[choi|Choi]]
+- [[janghang|Prince Jang Hang]]
+- [[gumil|Gumil]]
+- [[mochuk|Mochuk]]
+- [[sabi|Sabi]]
+- [[yesikjin|Ye Sikjin]]
+- [[euija|King Euija]]
+- [[sudingfang|Red Fowl]]
+- [[sangji|Hukchi Sangji]]
+- [[sateksangya|Satek Sangya]]
+- [[yung|Prince Yung]]
+- [[ungjin|Bear Fortress]]
+- [[namseng|Yeon Namseng]]
+- [[jungto|Yeon Jungto]]
+- [[shinsung|Shinsung]]
+- [[yomyo|Yomyo]]
+- [[daeto|Deto]]
+- [[kimpunghun|Kim Punghun]]
+- [[cheonseong|Chun Fortress]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -37,6 +37,13 @@ General of Baekje. Took seven forts. Lost them to a rumour.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[event-dosal|Battle of Dosal]]
+- [[nation-silla|Silla]]
+- [[yushin|Kim Yushin]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Royal Secretariat

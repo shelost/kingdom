@@ -29,6 +29,12 @@ One of the Eight Great Clans. Coast salt — Prince Yun’s maternal hook.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[eightclans|The Eight Great Clans]]
+- [[yun|Prince Yun]]
+- [[shaman|The Shaman]]
+
 ### Often in the same episodes
 
 - [[sobi|Queen Buyeo]] (5 episodes)

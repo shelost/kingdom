@@ -18,6 +18,17 @@ Resource. granite for pagodas, tombs and walls. Sources: Hwangdeung granite, Nam
 
 - Arc: Granite for stone pagodas (Mireuksa at Iksan, 7th century), for Seokguram’s hall and its images, for fortress walls, tombs and bridges. The Gaya and Silla stoneworkers cut it with iron wedges. What is ours: The quarries on the map are signs where the great monuments’ stone is thought to have come from.
 
+## Links
+
+### Named in its entry
+
+- [[hub-hwangdeung_stone|Hwangdeung granite]]
+- [[hub-namsan_stone|Namsan granite]]
+- [[hub-jian_stone|Gungnae stone]]
+- [[stonepagoda|The Stone Pagoda]]
+- [[iksan|Iksan]]
+- [[threepairs|The Three Pairs]]
+
 ## In the story (6 episodes)
 
 - The Three Kingdoms: Deer Rock Council, Commander Yeon

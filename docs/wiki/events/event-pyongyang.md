@@ -24,6 +24,17 @@ wiki: /wiki?id=event-pyongyang
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[lishiji|Blue Dragon]]
+- [[xuerengui|Xue Rengui]]
+- [[liurengui|Black Tortoise]]
+- [[pyongyang|Pyongyang]]
+- [[yushin|Kim Yushin]]
+- [[namgun|Yeon Namgun]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

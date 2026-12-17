@@ -50,6 +50,12 @@ Sixty-four fortresses, and a stele to list them.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[khitan|Khitan]]
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (2 episodes)

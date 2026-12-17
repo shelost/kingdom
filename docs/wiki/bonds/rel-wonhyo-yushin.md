@@ -39,6 +39,14 @@ The marshal’s unread picture. Tang sends a riddle; the street monk reads it.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[yushin|Kim Yushin]]
+- [[wonhyo|Wonhyo]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

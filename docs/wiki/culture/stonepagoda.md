@@ -31,6 +31,20 @@ Baekje builds a wooden tower in stone. The pagodas of China and Yamato are of wo
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[hwa|Huaxia]]
+- [[nation-yamato|the East]]
+- [[sabi|Sabi]]
+- [[nation-tang|the West]]
+- [[iksan|Iksan]]
+- [[sobi|Queen Buyeo]]
+- [[sudingfang|Red Fowl]]
+- [[queenwon|Queen Won]]
+- [[sunhwa|Princess Sunhwa]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

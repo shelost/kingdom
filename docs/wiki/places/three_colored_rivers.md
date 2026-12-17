@@ -26,6 +26,18 @@ White · yellow · red on the living lip. Three waters bow the living lip of the
 
 - [[western_flower_field|Western Flower Field]]
 
+### Named in its entry
+
+- [[baek|White River]]
+- [[hwang-river|Yellow River]]
+- [[jeok|Red River]]
+- [[bari|Bari]]
+- [[living_world|Living World]]
+- [[western_flower_field|Western Flower Field]]
+- [[hwa|Huaxia]]
+- [[underworld|Underworld]]
+- [[yaksu|Ocean of Life]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

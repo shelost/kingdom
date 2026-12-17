@@ -36,6 +36,13 @@ Goddess of Mt. Hyullé · The quiet sister. Quiet at the water’s edge — and 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[samsin|Samsin]]
+- [[yushin|Kim Yushin]]
+- [[narim|Narim]]
+- [[golhwa|Golhwa]]
+
 ### Often in the same episodes
 
 - [[golhwa|Golhwa]] (7 episodes)

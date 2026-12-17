@@ -25,6 +25,14 @@ One of the Eight Great Clans. One of the eight sleeves on Deer Rock.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[eightclans|The Eight Great Clans]]
+- [[deer_rock|Deer Rock]]
+- [[shaman|The Shaman]]
+- [[usul|Usul (Hanbat)]]
+- [[tanhyeon|Charcoal Pass]]
+
 ### Often in the same episodes
 
 - [[clan-baek|Bek]] (2 episodes)

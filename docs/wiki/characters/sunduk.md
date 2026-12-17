@@ -75,6 +75,18 @@ wiki: /wiki?id=sunduk
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[yushin|Kim Yushin]]
+- [[chunmyung|Princess Chunmyung]]
+- [[ghostchildren|The Ghost Children]]
+- [[yongsu|Kim Yongsu]]
+- [[daeya|Daeya]]
+- [[chunchu|King Muyeol]]
+- [[nation-baekje|Baekje]]
+- [[bidam|Bidam]]
+
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (22 episodes)

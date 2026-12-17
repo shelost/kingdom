@@ -57,6 +57,13 @@ Namseng — 男生 — “a son is born”: the name his parents gave when the h
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[nation-goguryeo|Goguryeo]]
+- [[samsin|Samsin]]
+- [[jungto|Yeon Jungto]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (8 episodes)

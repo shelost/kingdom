@@ -20,6 +20,11 @@ The magistrate’s hunting pair. Older than the roof. One thousand li. Ten thous
 
 ## Links
 
+### Named in its entry
+
+- [[chunnyun|The Magistrate]]
+- [[sara|Hallakgungi]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (2 episodes)

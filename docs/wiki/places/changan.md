@@ -35,6 +35,11 @@ City / Fortress. the Western capital, largest city on earth. Chunchu wins his al
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[euija|King Euija]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (15 episodes)

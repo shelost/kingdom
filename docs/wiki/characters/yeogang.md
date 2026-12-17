@@ -25,6 +25,12 @@ Officer of Yodong, of Ye blood. Carried the mallet that missed one emperor, and 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[yodong|Yodong]]
+- [[nation-tang|the West]]
+- [[taizong|The Second Emperor]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Yodong

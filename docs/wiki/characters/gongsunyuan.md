@@ -25,6 +25,13 @@ King of Yan. Lord of Liaodong who sold his friendship to everyone, then crowned 
 - 237: Calls himself King of Yan.
 - 238: Killed at the Liang River as Xiangping falls.
 
+## Links
+
+### Named in its entry
+
+- [[simayi|Sima Yi]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: King Dongcheon

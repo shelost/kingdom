@@ -33,6 +33,19 @@ Round earth mound · tomb. Round earth mound, c. 661. King Muyeol (Kim Chunchu).
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-yamato|the East]]
+- [[nation-tang|the West]]
+- [[nation-baekje|Baekje]]
+- [[munmu|King Munmu]]
+- [[samhan|Samhan]]
+- [[isabu|Isa]]
+- [[sabi|Sabi]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

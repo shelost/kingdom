@@ -90,6 +90,32 @@ King Euija, 31st Eraha of Baekje. “Find what they fear. Weave it into a story.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[sunhwa|Princess Sunhwa]]
+- [[queensatek|Queen Satek]]
+- [[gyogi|Prince Gyogi]]
+- [[kimi|Kimi]]
+- [[gesomun|Yeon Gesomun]]
+- [[jumong|Jumong]]
+- [[shaman|The Shaman]]
+- [[gyebek|Gyebek]]
+- [[clan-satek|Satek]]
+- [[nation-yamato|the East]]
+- [[kingmu|King Mu]]
+- [[event-daeya|Siege of Daeya]]
+- [[chunchu|King Muyeol]]
+- [[nation-goguryeo|Goguryeo]]
+- [[ministersassembly|The Ministers’ Assembly]]
+- [[seongchung|Sunchung]]
+- [[sabi|Sabi]]
+- [[ungjin|Bear Fortress]]
+- [[nation-tang|the West]]
+- [[changan|Chang’an]]
+- [[nation-later-baekje|Later Baekje]]
+
 ### Often in the same episodes
 
 - [[sabi|Sabi]] (23 episodes)

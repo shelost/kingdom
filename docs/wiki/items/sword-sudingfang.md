@@ -29,6 +29,15 @@ Four Beast Weapons · 雙股劍. Two slender swords made as one — half a guard
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[sword-pangxiaotai|Iron mace of the White Tiger]]
+- [[era-three|Three Kingdoms]]
+- [[nation-baekje|Baekje]]
+- [[qiang|Qiang]]
+- [[xuerengui|Xue Rengui]]
+- [[ji|Ji]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

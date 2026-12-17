@@ -53,6 +53,25 @@ Kingdom of Jumong. People of Jumong — five commanderies that were five animal 
 - [[bojang|King Bojang]]
 - [[jangsu|King Jangsu]]
 
+### Named in its entry
+
+- [[fivetribes|The Five Tribes]]
+- [[jumong|Jumong]]
+- [[samjogo|The Three-Legged Crow]]
+- [[nation-jolbon|Buyeo]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[nation-tang|the West]]
+- [[taizong|The Second Emperor]]
+- [[ansi|Ansi]]
+- [[gesomun|Yeon Gesomun]]
+- [[pyongyang|Pyongyang]]
+- [[highsummit|The High Summit]]
+- [[dosuryu|Yeon Soryu]]
+- [[baduk|Baduk]]
+- [[gogugwon|King Gogugwon]]
+- [[salsu|Salsu]]
+- [[nation-silla|Silla]]
+
 ## In the story (56 episodes)
 
 - Prologue: Back When Tigers Smoked

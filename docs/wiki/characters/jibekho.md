@@ -39,6 +39,13 @@ Chief of Chuisan Jinji-chon · Bonpi-bu. The Jung of Chuisan — Bonpi-bu and th
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinji|Kim Saryun]]
+- [[clan-surabol-jeong|Surabol Jung]]
+- [[surabol|Surabol]]
+- [[hyukgose|Hyukgosé]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Park Hyukgosé

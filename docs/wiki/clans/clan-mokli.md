@@ -29,6 +29,15 @@ One of the Eight Great Clans. Timber and eastern berths — Pung’s maternal lo
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[eightclans|The Eight Great Clans]]
+- [[resource-timber|Timber]]
+- [[pung|Prince Pung]]
+- [[nation-yamato|the East]]
+- [[sobi|Queen Buyeo]]
+- [[shaman|The Shaman]]
+
 ### Often in the same episodes
 
 - [[clan-baek|Bek]] (2 episodes)

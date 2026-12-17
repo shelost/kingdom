@@ -24,6 +24,12 @@ City / Fortress. A cliff fort east of Yodong. Yeon’s riders break out and put 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[yodong|Yodong]]
+- [[gesomun|Yeon Gesomun]]
+- [[qiang|Qiang]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

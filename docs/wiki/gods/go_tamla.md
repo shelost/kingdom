@@ -36,6 +36,12 @@ First king of Tamla. First king of Tamla. He climbed out of the hollow. He did n
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[nation-tamla|Tamla]]
+- [[nation-yamato|the East]]
+- [[baduk|Baduk]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Three Princes

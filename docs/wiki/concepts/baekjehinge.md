@@ -31,6 +31,16 @@ A northern house on southern ground. Buyeo blood in the palace, Mahan rice in th
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[sobi|Queen Buyeo]]
+- [[threehan|The Three Han]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[kingsung|King Sung]]
+- [[onjo|Onjo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

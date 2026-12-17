@@ -25,6 +25,12 @@ The household of the Anak murals. A farm on the Anak plain whose yard follows th
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[siru|The Siru and the Hearth]]
+- [[era-three|Three Kingdoms]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Five Tribes

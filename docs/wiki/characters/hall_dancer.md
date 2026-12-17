@@ -18,6 +18,12 @@ Banquet dancer of the thousand-year house. Asked what was wrong. Heard the rule.
 
 - Nature: One of the magistrate’s dancing girls — the one who usually gets his eye. Stops mid-turn when he goes cold, asks why, and hears that forced yes tastes like ash.
 
+## Links
+
+### Named in its entry
+
+- [[chunnyun|The Magistrate]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

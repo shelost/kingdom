@@ -30,6 +30,14 @@ Choi line of Dolsan · Saryang-bu. Sobuldori’s house — Alchun’s ancestor, 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[choi|Choi]]
+- [[sobuldori|Sobuldori]]
+- [[alchun|Alchun]]
+- [[surabol|Surabol]]
+- [[hwarang|The Hwarang]]
+
 ### Often in the same episodes
 
 - [[choi|Choi]] (2 episodes)

@@ -25,6 +25,13 @@ Servant, prisoner, and the quietest weapon in the war. Sent back into Baekje as 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[sabi|Sabi]]
+- [[imja|Imja]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

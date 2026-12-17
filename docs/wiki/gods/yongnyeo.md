@@ -31,6 +31,22 @@ Goddess of Death & Return. Samsin keeps the living children. Gusamsin keeps the 
 
 - [[deathgods|The Death Gods]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[samsin|Samsin]]
+- [[dragonking|Dragon King]]
+- [[living_world|Living World]]
+- [[kangrim|Kangrim]]
+- [[gotaso|Gotaso]]
+- [[nation-yamato|the East]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[yumla|Yumla]]
+- [[bari|Bari]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Goddess Supreme

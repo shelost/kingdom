@@ -32,6 +32,18 @@ The Sky’s court, ranked. Hannim above. Three realms beneath him. The sun stops
 - [[sobyeol|Sobyul]]
 - [[sara|Hallakgungi]]
 
+### Named in its entry
+
+- [[heaven|Sky]]
+- [[hwanin|Hannim]]
+- [[four_divisions|The Three Realms]]
+- [[sobyeol|Sobyul]]
+- [[daebyeol|Daebyul]]
+- [[sara|Hallakgungi]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[haemosu|Haemosu]]
+- [[relic-haemosu-five-dragon-chariot|Five-Dragon Chariot of Haemosu]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

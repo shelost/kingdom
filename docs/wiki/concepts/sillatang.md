@@ -26,6 +26,18 @@ The bargain that unified Samhan. The alliance that destroyed two kingdoms, then 
 - 668: Goguryeo falls.
 - 676: Silla expels the West.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[chunchu|King Muyeol]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[taizong|The Second Emperor]]
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Sunchung

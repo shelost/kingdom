@@ -31,6 +31,22 @@ A shamanic rite that works a Gȧap. Knife, drum, song. The mudang crosses a Gȧa
 
 - [[musok|Musok]]
 
+### Named in its entry
+
+- [[gap|Gȧap]]
+- [[bari|Bari]]
+- [[samsin|Samsin]]
+- [[kangrim|Kangrim]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gukmu|The Gukmu]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[musok|Musok]]
+- [[gap-birth-death|Birth–Death Gȧap]]
+- [[yongnyeo|Gusamsin]]
+- [[gesomun|Yeon Gesomun]]
+- [[gaps|The Gȧaps]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

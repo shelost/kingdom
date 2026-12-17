@@ -35,6 +35,14 @@ King of Nakrang. Kept a drum that screamed when enemies came. His daughter stopp
 
 - [[nakrangso|The Princess]] (Daughter)
 
+### Named in its entry
+
+- [[nakrang|Nakrang]]
+- [[choi|Choi]]
+- [[nation-goguryeo|Goguryeo]]
+- [[hodong|Hodong]]
+- [[daemusin|King Daemusin]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Hodong

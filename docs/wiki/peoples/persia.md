@@ -28,6 +28,19 @@ The Land of Fire. Pasa · Ērān, 𐭠𐭩𐭫𐭠𐭭 in its own Pahlavi. Conqu
 - 651: The last Sasanian king is killed. Daesik takes the plateau.
 - 727: Hyecho: Persia is swallowed. Persians still sail to Sri Lanka, Kunlun and Guangzhou.
 
+## Links
+
+### Named in its entry
+
+- [[pasa|Pasa Isagum]]
+- [[lang-persian|Persian and Sogdian]]
+- [[daesik|Daesik]]
+- [[nation-baekje|Baekje]]
+- [[hwadeok|Hwaduk]]
+- [[southern-seas|Namyang]]
+- [[hwa|Huaxia]]
+- [[samhan|Samhan]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Heaven–Earth King

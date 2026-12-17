@@ -30,6 +30,12 @@ City / Fortress. the East’s court. Jesang walks into it as a traitor and asks 
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[jesang|Park Momal]]
+- [[chunchu|King Muyeol]]
+
 ### Often in the same episodes
 
 - [[abe|Abe no Hirafu]] (2 episodes)

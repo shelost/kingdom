@@ -34,6 +34,13 @@ Heavenly horse of Najung. Knelt and wept beside a purple egg at Najung, then ros
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[eggbirth|Founders Born of Eggs]]
+- [[heaven|Sky]]
+- [[alpyung|Alpyung]]
+- [[hyukgose|Hyukgosé]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (2 episodes)

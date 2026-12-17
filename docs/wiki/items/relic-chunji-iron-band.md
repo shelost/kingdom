@@ -35,6 +35,14 @@ The band he set on a rich man, then took back up. He set it on a rich man’s he
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[chunchu_study|Chunchu’s Study]]
+- [[nation-gaya|Gaya]]
+- [[heaven|Sky]]
+- [[godking|The God King]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

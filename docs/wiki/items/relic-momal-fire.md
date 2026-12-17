@@ -34,6 +34,14 @@ The blue fire that burned Park Jesang. They lit him. The fire went blue. Then th
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jesang|Park Momal]]
+- [[tsushima|Mountain Island]]
+- [[nation-yamato|the East]]
+- [[nation-silla|Silla]]
+- [[nulji|Nulji Isagum]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

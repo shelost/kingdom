@@ -30,6 +30,18 @@ The six a later hall would hang. Chunchu, Yushin, Bupmin. Euija, Gyebek. Gesomun
 - [[munmu|King Munmu]]
 - [[gyebek|Gyebek]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[yushin|Kim Yushin]]
+- [[munmu|King Munmu]]
+- [[euija|King Euija]]
+- [[gyebek|Gyebek]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -59,6 +59,27 @@ Monk · Layman of Small Lineage. One Mind in the marketplace — the monk who qu
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[ilsim|Ilsim]]
+- [[hwa|Huaxia]]
+- [[apdok|Held Watch]]
+- [[nation-tang|the West]]
+- [[uisang|Uisang]]
+- [[nation-goguryeo|Goguryeo]]
+- [[yushin|Kim Yushin]]
+- [[munmu|King Munmu]]
+- [[nation-baekje|Baekje]]
+- [[surabol|Surabol]]
+- [[yoseok|Princess Yoseok]]
+- [[seolchong|Seol Chong]]
+- [[musok|Musok]]
+- [[buddha|The Buddha]]
+- [[shaman|The Shaman]]
+- [[gotaso|Gotaso]]
+- [[jade_gate_valley|Jade Gate Valley]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (5 episodes)

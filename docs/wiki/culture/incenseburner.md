@@ -32,6 +32,13 @@ A mountain of the immortals, with a phoenix on top. A dragon holds up a lotus; t
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[sabi|Sabi]]
+- [[nation-tang|the West]]
+- [[sobi|Queen Buyeo]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Prince Euija

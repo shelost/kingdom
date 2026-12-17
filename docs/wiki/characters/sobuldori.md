@@ -39,6 +39,15 @@ Chief of Dolsan Goheo-chon · Saryang-bu. The Choi of Dolsan — elder whose lin
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[choi|Choi]]
+- [[surabol|Surabol]]
+- [[hyukgose|Hyukgosé]]
+- [[clan-surabol-choi|Surabol Choi]]
+- [[alchun|Alchun]]
+- [[hwarang|The Hwarang]]
+
 ### Often in the same episodes
 
 - [[choi|Choi]] (2 episodes)

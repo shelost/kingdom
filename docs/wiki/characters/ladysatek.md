@@ -41,6 +41,15 @@ Harbour pride in a red sleeve — the feud’s sharpest niece.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[yunbihana|Lady Yunbi]]
+- [[clan-satek|Satek]]
+- [[euija|King Euija]]
+- [[eldersatek|Elder Satek]]
+- [[queenwon|Queen Won]]
+- [[ministersassembly|The Ministers’ Assembly]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

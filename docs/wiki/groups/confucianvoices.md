@@ -29,6 +29,12 @@ Duty before the seal. Yushin — rites, rank, the queen’s arithmetic.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[queenwon|Queen Won]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

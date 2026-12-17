@@ -39,6 +39,15 @@ Two eggs, two valleys. Brothers from the ridge night — Golden Gaya and Great G
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[geumgwan|Golden Gaya]]
+- [[daegaya|Great Gaya]]
+- [[ibiga|Ibiga]]
+- [[jeonggyeon|Lady of the Right View]]
+- [[suro|King Suro]]
+- [[ijinasi|King Ijinasi]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

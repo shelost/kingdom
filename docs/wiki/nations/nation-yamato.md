@@ -37,6 +37,13 @@ The eastern court across the strait. Rising sun, cherry weather, and sea lanes t
 - [[nintoku|Nintoku]]
 - [[katsuragi|Katsuragi no Sotsuhiko]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[samhan|Samhan]]
+- [[nation-tang|the West]]
+
 ## In the story (22 episodes)
 
 - The Three Kingdoms: Prince Euija, Five Tribes, High Summit, King Gwanggeto

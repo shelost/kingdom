@@ -18,6 +18,14 @@ Resource. mandarins for tribute. Sources: Tamna oranges.
 
 - Arc: Jeju’s mandarins are attested as tribute to the Goryeo court (11th century), after the age this chronicle tells. What is ours: Earlier Tamna tribute of oranges is the chronicle’s inference; the orchard is a sign, not a record.
 
+## Links
+
+### Named in its entry
+
+- [[hub-tamna_citrus|Tamna oranges]]
+- [[nation-tamla|Tamla]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (3 episodes)
 
 - The Three Kingdoms: Queen Sunduk

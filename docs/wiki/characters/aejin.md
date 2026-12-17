@@ -33,6 +33,11 @@ The fishwife of Ajinpo who hauled in a chest and kept what was inside.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[ajinpo|Ajinpo]]
+- [[talhae|Suk Talhae]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Talhae

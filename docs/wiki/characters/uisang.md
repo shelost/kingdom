@@ -41,6 +41,12 @@ Bupmin’s first friend. He goes when the other one turns around.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munmu|King Munmu]]
+- [[wonhyo|Wonhyo]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

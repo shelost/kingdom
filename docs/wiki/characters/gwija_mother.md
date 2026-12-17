@@ -38,6 +38,12 @@ The rock lady of the goblin song; in truth a mother whose three elder children S
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sukhuljong|Prince Suul]]
+- [[jinji|Kim Saryun]]
+- [[yongsu|Kim Yongsu]]
+
 ### Often in the same episodes
 
 - [[animal-damul|Damul]] (2 episodes)

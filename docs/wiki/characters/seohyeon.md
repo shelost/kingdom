@@ -68,6 +68,16 @@ Yushin’s father — first Kim the steam loved (김 = steam).
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[manmyung|Manmyung]]
+- [[sukhuljong|Prince Suul]]
+- [[steam_cavern|Steam Cavern]]
+- [[mannogun|Manno]]
+- [[hwarang|The Hwarang]]
+- [[event-daeya|Siege of Daeya]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (6 episodes)

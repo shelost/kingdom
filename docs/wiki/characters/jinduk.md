@@ -65,6 +65,14 @@ wiki: /wiki?id=jinduk
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[sunduk|Queen Sunduk]]
+- [[chunchu|King Muyeol]]
+- [[ongunhae|On Gunhae]]
+- [[royalsecretariat|The Royal Secretariat]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (10 episodes)

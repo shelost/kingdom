@@ -32,6 +32,19 @@ wiki: /wiki?id=buddha
 
 - [[buddhistgods|Buddhist Gods]]
 
+### Named in its entry
+
+- [[buddhistgods|Buddhist Gods]]
+- [[samhan|Samhan]]
+- [[sabi|Sabi]]
+- [[surabol|Surabol]]
+- [[wonhyo|Wonhyo]]
+- [[miruk|Miruk]]
+- [[cheonchuk|Chunchuk]]
+- [[hwanin|Hannim]]
+- [[four_divisions|The Three Realms]]
+- [[gesomun|Yeon Gesomun]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (5 episodes)

@@ -29,6 +29,26 @@ The Southern Seafarers. Namyang · Southern Seas · दक्षिणसाग�
 - 691: Yijing: two Silla monks sail to Srivijaya and Barus, fall ill, and die.
 - 727: Hyecho: Persians sail the Southern Sea and buy gold in the Kunlun countries.
 
+## Links
+
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[nation-silla|Silla]]
+- [[lang-malay|Old Malay and the southern tongues]]
+- [[clothing-futou|Futou]]
+- [[clothing-jougwan|Jougwan]]
+- [[nation-baekje|Baekje]]
+- [[wa|Yamato]]
+- [[sobi|Queen Buyeo]]
+- [[samhan|Samhan]]
+- [[lang-sanskrit|Sanskrit and the Indian vernaculars]]
+- [[changan|Chang’an]]
+- [[lang-persian|Persian and Sogdian]]
+- [[cheonchuk|Chunchuk]]
+- [[nation-yamato|the East]]
+- [[kingsung|King Sung]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

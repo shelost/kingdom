@@ -59,6 +59,16 @@ Prince of Baekje. Queen Satek’s son — the younger brother the eight houses p
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[queensatek|Queen Satek]]
+- [[euija|King Euija]]
+- [[kimi|Kimi]]
+- [[wa|Yamato]]
+- [[queenwon|Queen Won]]
+- [[clan-satek|Satek]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (2 episodes)

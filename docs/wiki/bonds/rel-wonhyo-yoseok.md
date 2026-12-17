@@ -35,6 +35,15 @@ The monk and the widowed princess. A song about an axe — a son who writes Kore
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[wonhyo|Wonhyo]]
+- [[heaven|Sky]]
+- [[chunchu|King Muyeol]]
+- [[yoseok|Princess Yoseok]]
+- [[seolchong|Seol Chong]]
+- [[ilsim|Ilsim]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

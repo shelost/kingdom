@@ -36,6 +36,13 @@ wiki: /wiki?id=yuri_isageum
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[queenwon|Queen Won]]
+- [[namhae|King Namhae]]
+- [[talhae|Suk Talhae]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Talhae

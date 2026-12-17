@@ -29,6 +29,11 @@ Idiom — an endurance trial meant to test someone. An arduous wait designed to 
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[kugatachi|Kugatachi, the Trial by Boiling Water]]
+- [[ungnyeo|Ungnyeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

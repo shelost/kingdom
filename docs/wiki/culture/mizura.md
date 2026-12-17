@@ -26,6 +26,20 @@ The Yamato man’s hair, looped at each ear. Parted in the middle and tied in tw
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[samhan|Samhan]]
+- [[abe|Abe no Hirafu]]
+- [[baekgang|White River]]
+- [[chunchu|King Muyeol]]
+- [[asuka|Asuka]]
+- [[pung|Prince Pung]]
+- [[nation-baekje|Baekje]]
+- [[easterncourt|The Eastern Court]]
+- [[kofun|The Keyhole Mounds]]
+- [[shotoku|Prince Shōtoku]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -19,6 +19,12 @@ The Göktürks’ tongue. Cut in runes on the stones of the Orkhon. The story sp
 
 - Nature: The Turks held the steppe from the Altai to the Liao, broke in 630 and rose again in 682. Their own voice survives on stones cut a century later, in a runic script of their own.
 
+## Links
+
+### Named in its entry
+
+- [[northern-nomads|Bukjuk]]
+
 ## In the story (3 episodes)
 
 - The Three Kingdoms: High Summit

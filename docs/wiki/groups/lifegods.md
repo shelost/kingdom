@@ -26,6 +26,15 @@ Sobyul’s retinue in the land of the living. Haemosu, Ibiga, Samsin — sun, sk
 - [[ibiga|Ibiga]]
 - [[samsin|Samsin]]
 
+### Named in its entry
+
+- [[sobyeol|Sobyul]]
+- [[haemosu|Haemosu]]
+- [[ibiga|Ibiga]]
+- [[samsin|Samsin]]
+- [[living_world|Living World]]
+- [[heaven|Sky]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

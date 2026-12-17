@@ -39,6 +39,15 @@ Mother and the late crown prince. A Silla princess’s son — the houses never 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[sunhwa|Princess Sunhwa]]
+- [[queensatek|Queen Satek]]
+- [[gyogi|Prince Gyogi]]
+- [[euija|King Euija]]
+- [[clan-satek|Satek]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

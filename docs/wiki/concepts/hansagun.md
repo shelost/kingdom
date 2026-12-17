@@ -25,6 +25,18 @@ The wall in the middle. Four Chinese outposts that sat on the peninsula for four
 - 108 BC: Wiman Joseon falls. The four commanderies are set.
 - 313: Goguryeo takes Nakrang. The wall comes down.
 
+## Links
+
+### Named in its entry
+
+- [[yemaek|The Northerners (Yemaek)]]
+- [[samhan|Samhan]]
+- [[han|Hangaram]]
+- [[nation-joseon|Joseon]]
+- [[nakrang|Nakrang]]
+- [[nation-goguryeo|Goguryeo]]
+- [[pyongyang|Pyongyang]]
+
 ## In the story (3 episodes)
 
 - Goguryeo–Tang War: Hodong

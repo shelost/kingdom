@@ -32,6 +32,18 @@ Round earth mound · tomb. Round earth mound, c. 199. King Suro (legend). Legend
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[suro|King Suro]]
+- [[descentfromheaven|Descent from Heaven]]
+- [[heaven|Sky]]
+- [[eggbirth|Founders Born of Eggs]]
+- [[nation-gaya|Gaya]]
+- [[tomb-heohwangokneung|Tomb of Queen Hu (Heo Hwang-ok)]]
+- [[samhan|Samhan]]
+- [[yushin|Kim Yushin]]
+- [[nation-joseon|Joseon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -60,6 +60,17 @@ White Tiger II. White-robed general — farmer, fangtian ji, the West’s unsung
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[ji|Ji]]
+- [[nation-tang|the West]]
+- [[taizong|The Second Emperor]]
+- [[jupil|Stallion Mountain]]
+- [[pyongyang|Pyongyang]]
+- [[maeso|Maeso]]
+- [[pangxiaotai|White Tiger]]
+- [[sasu|Snake River]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (8 episodes)

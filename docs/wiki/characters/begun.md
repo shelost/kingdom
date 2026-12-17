@@ -50,6 +50,12 @@ Gukseon. Gukseon at fourteen. Blind at fifteen. The bow still listens.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jehu|Jehu]]
+- [[cheon|Kim Cheon]]
+- [[hwarang|The Hwarang]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Bupmin

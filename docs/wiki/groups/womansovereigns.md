@@ -38,6 +38,17 @@ Five women who held a throne. Wu Zhao, Sungman, and Takara in front. Dukman and 
 - [[suiko|Empress Suiko]]
 - [[wuzetian|Wu Zetian]]
 
+### Named in its entry
+
+- [[wuzetian|Wu Zetian]]
+- [[jinduk|Queen Jinduk]]
+- [[saimei|The Eastern Empress]]
+- [[sunduk|Queen Sunduk]]
+- [[suiko|Empress Suiko]]
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

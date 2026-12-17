@@ -25,6 +25,21 @@ Question of every crowd, in three kingdoms. The one slogan that crosses thirteen
 - 656: Baekje: Sunchung dies in prison.
 - 666: Goguryeo: Yeon Gesomun’s sons turn on each other.
 
+## Links
+
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[bidam|Bidam]]
+- [[nation-baekje|Baekje]]
+- [[seongchung|Sunchung]]
+- [[euija|King Euija]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[namseng|Yeon Namseng]]
+- [[nation-tang|the West]]
+- [[sunduk|Queen Sunduk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

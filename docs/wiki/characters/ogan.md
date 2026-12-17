@@ -38,6 +38,13 @@ Attendant of Onjo. One of two names the record kept from the ten who walked sout
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[onjo|Onjo]]
+- [[tenattendants|The Ten Attendants]]
+- [[maryeo|Maryeo]]
+- [[wirye|Wirye]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Onjo

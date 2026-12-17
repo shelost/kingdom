@@ -30,6 +30,18 @@ What the Daeya garrison calls home. Hell has a king who judges the dead. Silla d
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[daeya|Daeya]]
+- [[nation-silla|Silla]]
+- [[bonerank|The Bone Rank System]]
+- [[xuejitou|Sul Gedu]]
+- [[pumsuk|Kim Pumsuk]]
+- [[gumil|Gumil]]
+- [[nation-baekje|Baekje]]
+- [[jukjuk|Jukjuk]]
+- [[yumla|Yumla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

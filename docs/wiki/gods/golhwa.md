@@ -36,6 +36,13 @@ Goddess of Mt. Golhwa · Youngest of the three. Youngest — body talk, bad joke
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[samsin|Samsin]]
+- [[hwadeok|Hwaduk]]
+- [[yushin|Kim Yushin]]
+- [[narim|Narim]]
+
 ### Often in the same episodes
 
 - [[narim|Narim]] (8 episodes)

@@ -43,6 +43,21 @@ The orphans of the purge, under the west wall. Forty masks in a storehouse below
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[jinji|Kim Saryun]]
+- [[harmonycouncil|The Harmony Council]]
+- [[sukhuljong|Prince Suul]]
+- [[gildal|Gildal]]
+- [[nation-silla|Silla]]
+- [[yongsu|Kim Yongsu]]
+- [[duduri|Duduri]]
+- [[ghost_bridge|Ghost Bridge]]
+- [[chunmyung|Princess Chunmyung]]
+- [[gwija_elder|The One-Eyed Elder]]
+- [[gwija_mother|The Mother in the Reeds]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (4 episodes)

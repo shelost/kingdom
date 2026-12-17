@@ -25,6 +25,13 @@ Favourite of King Bojang. Takes the blue cloth, drinks both cups, tells a story 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[bojang|King Bojang]]
+- [[nation-goguryeo|Goguryeo]]
+- [[chunchu|King Muyeol]]
+- [[pyongyang|Pyongyang]]
+
 ## In the story (1 episode)
 
 - Iron Will: The Cut

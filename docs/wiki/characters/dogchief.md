@@ -38,6 +38,11 @@ Dog-ka chieftain of Jolbon. White-fur eldest — counts winters, not miracles.
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[nation-jolbon|Buyeo]]
+- [[yeontabal|Yeon Tabal]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Jumong

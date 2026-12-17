@@ -39,6 +39,13 @@ Princess of Nakrang. Cut the drum that kept her father alive, because a boy aske
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[hodong|Hodong]]
+- [[okjeo|Wet Fields]]
+- [[daemusin|King Daemusin]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (2 episodes)

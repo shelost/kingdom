@@ -20,6 +20,20 @@ The ones sent to fetch the dead. A black hat, a red warrant with a name on it, a
 - Arc: In the chronicle they are the Land of the Dead’s officers: Kangrim at their head, his warrant in his sleeve. The living call them 저승사자; the court calls him 강림.
 - Nature: LEGEND (the bonpuri of Jeju, Chasa bonpuri): the death-messenger Kangrim is sent from the Land of the Dead with a red warrant (적패지) to fetch a soul, and the messengers go in threes. The tall black gat they wear on the stage and screen is later. INVENTION: the chronicle’s messengers, their hat and Kangrim’s red skein.
 
+## Links
+
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[relic-kangrim-crimson-warrant|Crimson Warrant of Kangrim]]
+- [[underworld|Underworld]]
+- [[kangrim|Kangrim]]
+- [[nation-tamla|Tamla]]
+- [[relic-kangrim-red-string|Red String of Kangrim]]
+
 ## In the story (5 episodes)
 
 - Goguryeo–Tang War: Haemosu

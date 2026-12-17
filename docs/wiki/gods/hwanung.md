@@ -54,6 +54,13 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[hwanin|Hannim]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[dangun|Dangun]]
+- [[ungnyeo|Ungnyeo]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (6 episodes)

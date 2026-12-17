@@ -25,6 +25,18 @@ Land of the Living. Little Star’s realm — warm, badly governed, and the side
 
 - [[dragon_palace|Eastern Sea Kingdom]]
 
+### Named in its entry
+
+- [[sobyeol|Sobyul]]
+- [[four_divisions|The Three Realms]]
+- [[hwanin|Hannim]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[ibiga|Ibiga]]
+- [[haemosu|Haemosu]]
+- [[samsin|Samsin]]
+- [[nation-tamla|Tamla]]
+- [[samhan|Samhan]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (4 episodes)

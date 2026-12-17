@@ -59,6 +59,15 @@ King of Bodeok. The royal on Saya Island — crowned for a revival, kept for a f
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[mojam|Gum Mojam]]
+- [[munmu|King Munmu]]
+- [[nation-goguryeo|Goguryeo]]
+- [[jungto|Yeon Jungto]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Go Anseung

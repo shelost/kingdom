@@ -33,6 +33,12 @@ City / Fortress. Baekje’s first capital, founded by Onjo — and by the 640s t
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[onjo|Onjo]]
+- [[samhan|Samhan]]
+
 ## In the story (3 episodes)
 
 - The Three Kingdoms: King Gunchogo

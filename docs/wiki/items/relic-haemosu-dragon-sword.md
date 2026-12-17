@@ -36,6 +36,15 @@ The sun’s blade, left where the sun left it. The sun carries it. No king after
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[descentfromheaven|Descent from Heaven]]
+- [[jumong|Jumong]]
+- [[godking|The God King]]
+- [[threegreatsins|The Three Great Sins]]
+- [[hwandudaedo|Gorikal]]
+- [[sobi|Queen Buyeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

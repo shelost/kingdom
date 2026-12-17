@@ -33,6 +33,12 @@ Round earth mound · tomb. Round earth mound, c. 420. The kings of Daegaya. Unkn
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[nation-silla|Silla]]
+- [[yushin|Kim Yushin]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

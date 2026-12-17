@@ -28,6 +28,10 @@ Wears the bird. Does not speak the court’s tongue.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Wa

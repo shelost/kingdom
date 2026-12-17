@@ -48,6 +48,35 @@ The Three Hans. Joseon is the old name of this world. Goguryeo, Baekje, Silla an
 - [[nation-taebong|Taebong]]
 - [[nation-goryeo|Goryeo]]
 
+### Named in its entry
+
+- [[nation-joseon|Joseon]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[sobi|Queen Buyeo]]
+- [[clothing-jougwan|Jougwan]]
+- [[clothing-antler-crown|Antler Crown]]
+- [[clothing-gilt-hood|Gilt Hood]]
+- [[clothing-leaf-crown|Leaf Crown]]
+- [[clothing-tree-crown|Tree Crown]]
+- [[hwa|Huaxia]]
+- [[surabol|Surabol]]
+- [[buddhism|Buddhism]]
+- [[pyongyang|Pyongyang]]
+- [[sabi|Sabi]]
+- [[era-three|Three Kingdoms]]
+- [[nation-jolbon|Buyeo]]
+- [[nation-tamla|Tamla]]
+- [[dangun|Dangun]]
+- [[nation-tang|the West]]
+- [[gaozong|The Third Emperor]]
+- [[asadal|Asadal]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[nation-yamato|the East]]
+- [[tomb-jindeokneung|Tomb of Queen Jinduk]]
+
 ## In the story (38 episodes)
 
 - Prologue: Back When Tigers Smoked

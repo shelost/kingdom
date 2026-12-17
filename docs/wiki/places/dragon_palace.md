@@ -25,6 +25,11 @@ The dragon’s hall. The Dragon King’s hall under the east sea, at the other e
 
 - [[living_world|Living World]]
 
+### Named in its entry
+
+- [[dragonking|Dragon King]]
+- [[living_world|Living World]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Goddess Supreme

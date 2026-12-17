@@ -35,6 +35,13 @@ The gold measure that gave back the dead. It measured a life and gave it back. T
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hyukgose|Hyukgosé]]
+- [[nation-silla|Silla]]
+- [[relic-chunbono|Thousand-Pace Crossbow]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -34,6 +34,15 @@ Gyebek’s war horse. The fastest horse in Samhan, and the one thing Gyebek owns
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[gyebek|Gyebek]]
+- [[samhan|Samhan]]
+- [[nation-tang|the West]]
+- [[ungjin|Bear Fortress]]
+- [[nation-silla|Silla]]
+- [[hwangsan|Yellow Mountain]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (3 episodes)

@@ -35,6 +35,16 @@ Royal Guild of painters. They paint the temples, the tombs and the lacquer, and 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[innerroom|Lamp, Table and Mirror]]
+- [[pantheon|The Pantheon]]
+- [[wa|Yamato]]
+- [[nation-baekje|Baekje]]
+- [[nation-yamato|the East]]
+- [[insa|Insa]]
+- [[incenseburner|The Gilt-Bronze Incense Burner of Baekje]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

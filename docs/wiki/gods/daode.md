@@ -31,6 +31,14 @@ Third of the Three Pure Ones. Class S — Daode Tianzun. Laozi raised to the Pur
 
 - [[daoistgods|Daoist Gods]]
 
+### Named in its entry
+
+- [[daoistgods|Daoist Gods]]
+- [[samhan|Samhan]]
+- [[nation-tang|the West]]
+- [[daoism|Daoism]]
+- [[gesomun|Yeon Gesomun]]
+
 ### Often in the same episodes
 
 - [[buddha|The Buddha]] (2 episodes)

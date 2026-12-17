@@ -25,6 +25,12 @@ The tongue of the north-east of Honshu. Unknown: Ainu, an Ainu-like speech, or a
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[lang-yamato|Old Japanese]]
+- [[emishi|Emishi]]
+- [[nation-yamato|the East]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

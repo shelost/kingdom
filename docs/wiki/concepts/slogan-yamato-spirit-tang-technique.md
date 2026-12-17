@@ -31,6 +31,13 @@ Watchword of the Eastern Prince’s reformers. Keep the heart, copy the law code
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[wa|Yamato]]
+- [[lang-yamato|Old Japanese]]
+- [[nation-yamato|the East]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

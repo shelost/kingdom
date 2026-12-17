@@ -30,6 +30,12 @@ Brought the Analects across the water. The east is still copying his hand.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[chunchu|King Muyeol]]
+- [[pung|Prince Pung]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Muryuk

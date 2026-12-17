@@ -47,6 +47,14 @@ Hwarang of the western hills. Asked for a rule a layman could keep. Kept the fou
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[chuhang|Chuhang]]
+- [[amak|Amak Fortress]]
+- [[nation-silla|Silla]]
+- [[gap|Gȧap]]
+
 ### Often in the same episodes
 
 - [[amak|Amak Fortress]] (2 episodes)

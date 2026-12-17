@@ -25,6 +25,20 @@ The whole of Samhan strategy, on one line. Three kingdoms, one river. Whoever ho
 - 553: Silla takes the river from its own ally.
 - 554: King Sung of Baekje dies at Gwansan.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[han|Hangaram]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gaero|King Gaero]]
+- [[nation-silla|Silla]]
+- [[kingsung|King Sung]]
+- [[event-danghang|Siege of Danghang]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

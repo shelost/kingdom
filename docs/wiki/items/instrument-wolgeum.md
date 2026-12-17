@@ -30,6 +30,13 @@ Round moon lute. A full moon on a stick — painted on the walls of Goguryeo tom
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[steppedtombs|Goguryeo’s Stepped Stone Tombs]]
+- [[nation-silla|Silla]]
+- [[bidam|Bidam]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

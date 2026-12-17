@@ -36,6 +36,11 @@ City / Fortress. The border fortress lost in the eighth month of 642. Chunchu’
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[gotaso|Gotaso]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (17 episodes)

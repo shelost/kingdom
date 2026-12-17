@@ -47,6 +47,14 @@ Senior Minister — coast road and salt quiet. Four hundred years in — still c
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[euija|King Euija]]
+- [[clan-satek|Satek]]
+- [[sabi|Sabi]]
+- [[eldersatek|Elder Satek]]
+- [[gyebek|Gyebek]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (8 episodes)

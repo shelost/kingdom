@@ -24,6 +24,14 @@ Horses · resource source. Horses: horses, red jade, sable. Record.
 
 - [[nation-buyeo|Buyeo]]
 
+### Named in its entry
+
+- [[resource-horse|Horses]]
+- [[sobi|Queen Buyeo]]
+- [[era-three|Three Kingdoms]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

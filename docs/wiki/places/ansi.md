@@ -34,6 +34,10 @@ City / Fortress. The wall that stopped an emperor. Its commander — unnamed in 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+
 ### Often in the same episodes
 
 - [[taizong|The Second Emperor]] (5 episodes)

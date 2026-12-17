@@ -34,6 +34,11 @@ The Second Emperor’s horse of two pretenders. Finished the charge with five ar
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+- [[lang-turks|Old Turkic]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

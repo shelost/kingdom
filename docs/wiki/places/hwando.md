@@ -25,6 +25,10 @@ City / Fortress. The mountain fort above Gungnae. It burns in 244, after a king 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gungnae|Gungnae Fortress]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: King Dongcheon

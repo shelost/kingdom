@@ -44,6 +44,18 @@ Royal house of Baekje. The kings’ surname — fifty sons, five who matter, one
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[euija|King Euija]]
+- [[yung|Prince Yung]]
+- [[tae|Prince Tae]]
+- [[hyo|Prince Hyo]]
+- [[yun|Prince Yun]]
+- [[pung|Prince Pung]]
+- [[sobi|Queen Buyeo]]
+- [[shaman|The Shaman]]
+- [[nation-tamla|Tamla]]
+
 ### Often in the same episodes
 
 - [[sobi|Queen Buyeo]] (5 episodes)

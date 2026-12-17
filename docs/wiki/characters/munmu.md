@@ -102,6 +102,28 @@ wiki: /wiki?id=munmu
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[chunchu|King Muyeol]]
+- [[gesomun|Yeon Gesomun]]
+- [[euija|King Euija]]
+- [[jayi|Jahee]]
+- [[yearning_stone|Yearning Stone of Chisul]]
+- [[gotaso|Gotaso]]
+- [[hwarang|The Hwarang]]
+- [[yushin|Kim Yushin]]
+- [[pumsuk|Kim Pumsuk]]
+- [[steam_cavern|Steam Cavern]]
+- [[bidam|Bidam]]
+- [[samhan|Samhan]]
+- [[pyongyang|Pyongyang]]
+- [[nation-goguryeo|Goguryeo]]
+- [[wonhyo|Wonhyo]]
+- [[ilsim|Ilsim]]
+- [[dangun|Dangun]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (29 episodes)

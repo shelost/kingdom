@@ -29,6 +29,13 @@ Idiom — the hard sentence spoken to both walls. Admonish the loyalist and the 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[alchun|Alchun]]
+- [[yushin|Kim Yushin]]
+- [[bidam|Bidam]]
+- [[harmonycouncil|The Harmony Council]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

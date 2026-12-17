@@ -51,6 +51,13 @@ The empress who mobilised the East for Baekje — and died on the way.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[nation-baekje|Baekje]]
+- [[easterncourt|The Eastern Court]]
+- [[chunchu|King Muyeol]]
+
 ### Often in the same episodes
 
 - [[abe|Abe no Hirafu]] (2 episodes)

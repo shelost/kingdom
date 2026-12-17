@@ -43,6 +43,14 @@ God of the Amnok River. Ruled a river the way kings rule borders — and cast ou
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[godfather|God]]
+- [[amnok|Amnok]]
+- [[yuhwa|Lady Yuhwa]]
+- [[jumong|Jumong]]
+- [[haemosu|Haemosu]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Haemosu

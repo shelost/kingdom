@@ -26,6 +26,12 @@ The middle of the three. Yellow water between the White and the Red on the road 
 
 - [[western_flower_field|Western Flower Field]]
 
+### Named in its entry
+
+- [[three_colored_rivers|Three Colored Rivers]]
+- [[hwa|Huaxia]]
+- [[underworld|Underworld]]
+
 ### Often in the same episodes
 
 - [[alji|Kim Alji]] (2 episodes)

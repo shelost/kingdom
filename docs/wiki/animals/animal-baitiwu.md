@@ -34,6 +34,11 @@ The Second Emperor’s horse in the west. Ran two hundred li in one night and pu
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

@@ -25,6 +25,13 @@ The rabbit’s clouds. The Rabbit King’s palace, on the clouds, at the west en
 
 - [[heaven|Sky]]
 
+### Named in its entry
+
+- [[rabbitking|Rabbit King]]
+- [[living_world|Living World]]
+- [[samsin|Samsin]]
+- [[dragonking|Dragon King]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Goddess Supreme

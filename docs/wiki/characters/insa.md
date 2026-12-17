@@ -32,6 +32,14 @@ Guildmaster of the Painters (화부 공장). The gods of Yamato have his family�
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[guild-painters|The Painters’ Guild]]
+- [[royalguilds|The Royal Guilds]]
+- [[nation-yamato|the East]]
+- [[euija|King Euija]]
+- [[sabi|Sabi]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -27,6 +27,18 @@ Baekje and Silla, for the Han. It begins with a wedding and ends with one.
 - 553: Silla keeps the Han.
 - 554: Gwansan. The marriage is the bill. The alliance is over.
 
+## Links
+
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[han|Hangaram]]
+- [[kingsung|King Sung]]
+- [[jinheung|Kim Sumek]]
+- [[innerroom|Lamp, Table and Mirror]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

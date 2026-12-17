@@ -39,6 +39,15 @@ The coat and the small boat. One sat in the high cap. One went home.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[ongunhae|On Gunhae]]
+- [[nation-tang|the West]]
+- [[chunchu|King Muyeol]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[jinduk|Queen Jinduk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

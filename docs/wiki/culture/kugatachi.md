@@ -26,6 +26,16 @@ Yamato settles a lie with a cauldron. Each man swears by the gods and puts his h
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[siru|The Siru and the Hearth]]
+- [[pantheon|The Pantheon]]
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[asuka|Asuka]]
+- [[wa|Yamato]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

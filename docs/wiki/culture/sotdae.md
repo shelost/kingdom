@@ -20,6 +20,18 @@ The bird on the pole. A tall pole at the edge of the village with a wooden bird 
 - Nature: FINDS: a bronze of about the third century BCE found at Daejeon shows a man ploughing on one face and, on the other, two birds sitting on a forked tree. Wooden birds cut for pole tops have come out of wet ground of the same age. RECORD: the great tree of the sodo, with its bells and drum. LATER: villages across the south raised a pole with one to three wooden ducks at the entrance, beside the jangseung, into the twentieth century, and called it sotdae, jimdae or byeoksu. READING: that these are one custom two thousand years long. The name sotdae itself is not written down before Joseon.
 - Region: south.
 
+## Links
+
+### Named in its entry
+
+- [[heaven|Sky]]
+- [[threehan|The Three Han]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[usul|Usul (Hanbat)]]
+- [[sodo|Sodo]]
+- [[nation-joseon|Joseon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -36,6 +36,14 @@ The official with a steady hand who wrote one letter too many.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[ungjin|Bear Fortress]]
+- [[munmu|King Munmu]]
+- [[xuerengui|Xue Rengui]]
+- [[nation-tang|the West]]
+- [[yushin|Kim Yushin]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (3 episodes)

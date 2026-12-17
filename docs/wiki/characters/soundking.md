@@ -30,6 +30,13 @@ Kan of the Sound Kingdom. Hid Tamhari. Would not send him. Lost the roof for it.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sound_kingdom|Sound Kingdom]]
+- [[tamhari|Tamhari]]
+- [[suro|King Suro]]
+- [[pasa|Pasa Isagum]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Sound Kingdom

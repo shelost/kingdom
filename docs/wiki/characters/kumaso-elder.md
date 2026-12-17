@@ -28,6 +28,10 @@ Votes for fire. The green wood refuses him.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[heaven|Sky]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Wa

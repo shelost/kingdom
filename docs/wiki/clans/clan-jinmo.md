@@ -30,6 +30,13 @@ One of the Eight Great Clans. Prestige house — Prince Tae’s maternal whisper
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[eightclans|The Eight Great Clans]]
+- [[tae|Prince Tae]]
+- [[euija|King Euija]]
+- [[shaman|The Shaman]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (4 episodes)

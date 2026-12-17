@@ -18,6 +18,13 @@ Harbour. The Ningbo coast, the Southern coast’s sea gate to the east. Baekje c
 
 - Arc: The Ningbo coast, the Southern coast’s sea gate to the east. Baekje celadon and the fine Yue ware of its tombs came this way (the Chinese ware is RECORD, dug at Hanseong and Gongju; the route is a reading).
 
+## Links
+
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[lang-tang|Tang speech]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Three Princes

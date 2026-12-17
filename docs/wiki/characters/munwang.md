@@ -53,6 +53,14 @@ Third son — the first Silla man left standing in the West.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[munhee|Munhee]]
+- [[inmun|Kim Inmun]]
+- [[changan|Chang’an]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Kim Chunchu

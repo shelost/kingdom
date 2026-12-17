@@ -43,6 +43,20 @@ The cave in the gorge of the three mountains. Where the valleys of Mount Narim, 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[narim|Narim]]
+- [[hyulle|Hyullé]]
+- [[golhwa|Golhwa]]
+- [[nation-silla|Silla]]
+- [[yushin|Kim Yushin]]
+- [[seohyeon|Kim Seohyun]]
+- [[muryuk|Kim Muryuk]]
+- [[dangun|Dangun]]
+- [[daeya|Daeya]]
+- [[suro|King Suro]]
+- [[munmu|King Munmu]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (2 episodes)

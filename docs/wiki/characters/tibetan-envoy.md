@@ -18,6 +18,13 @@ Speaks for a Tsenpo who finished gathering the plateau.
 
 - 648: In Chang’an, tells Chunchu how the Tsenpo united the plateau and won a bride from the emperor’s own house, and that no army frightens the plateau.
 
+## Links
+
+### Named in its entry
+
+- [[changan|Chang’an]]
+- [[chunchu|King Muyeol]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

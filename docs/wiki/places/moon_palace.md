@@ -45,6 +45,12 @@ Building. Surabol’s moonlit court rooms. Nulji names Jesang a traitor here, lo
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[nulji|Nulji Isagum]]
+- [[jesang|Park Momal]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (13 episodes)

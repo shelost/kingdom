@@ -29,6 +29,12 @@ Man of the eastern tribe. The one who remembered a boy smaller than a frog.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[jobul|Jobul]]
+- [[micheon|King Micheon]]
+- [[biryu|Biryu]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

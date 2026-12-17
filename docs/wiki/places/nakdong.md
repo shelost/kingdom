@@ -34,6 +34,12 @@ One of the Seven Great Rivers. East of the Garak — the long southern water the
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sevengreatrivers|The Seven Great Rivers]]
+- [[nation-gaya|Gaya]]
+- [[geumgwan|Golden Gaya]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Jeon

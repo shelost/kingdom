@@ -25,6 +25,13 @@ One of the Eight Great Clans. One of the eight sleeves on Deer Rock.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[eightclans|The Eight Great Clans]]
+- [[deer_rock|Deer Rock]]
+- [[euija|King Euija]]
+- [[shaman|The Shaman]]
+
 ### Often in the same episodes
 
 - [[clan-buyeo|Buyeo]] (3 episodes)

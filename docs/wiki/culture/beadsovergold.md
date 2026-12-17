@@ -21,6 +21,15 @@ What the Han count as treasure. They sew beads to their clothes and hang them at
 - Nature: RECORD: “They treasure beads, sewing them onto their clothes as ornament or hanging them from the neck and ears. They do not hold gold, silver or patterned silk to be precious.” (以瓔珠爲財寶 … 不以金銀錦繡爲珍.) FINDS: the graves agree. Glass, carnelian, crystal and jade beads by the thousand, and hardly a grain of gold, in the same ground where three centuries later Silla buries its kings under gold crowns.
 - Region: south.
 
+## Links
+
+### Named in its entry
+
+- [[han|Hangaram]]
+- [[resource-gold|Gold]]
+- [[samhan|Samhan]]
+- [[nation-silla|Silla]]
+
 ## In the story (15 episodes)
 
 - The Three Kingdoms: Jade Gate Valley, Prince Euija

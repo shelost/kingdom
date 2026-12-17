@@ -25,6 +25,13 @@ The Hwarang code. Loyalty, filial duty, faith between friends, no retreat, and m
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[gwanchang|Gwanchang]]
+- [[gyebek|Gyebek]]
+- [[nation-baekje|Baekje]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Bupmin

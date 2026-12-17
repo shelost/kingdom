@@ -50,6 +50,18 @@ The sage king of Sabi, who gave his daughter to a friend and marched when the fr
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[sabi|Sabi]]
+- [[nation-gaya|Gaya]]
+- [[nation-baekje|Baekje]]
+- [[jinheung|Kim Sumek]]
+- [[nation-silla|Silla]]
+- [[han|Hangaram]]
+- [[relic-muryuk-cone-helm|Cone Helmet of Muryuk]]
+- [[dodo|Dodo]]
+- [[gwansan|Gwansan Fortress]]
+
 ### Often in the same episodes
 
 - [[dodo|Dodo]] (3 episodes)

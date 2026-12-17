@@ -53,6 +53,19 @@ Grand Commander (막리지), then Eastern Commander (대가). The old crow of th
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gusesa|Yeon Gusesa]]
+- [[highsummit|The High Summit]]
+- [[nangbi|Nangbi Fortress]]
+- [[pyongyang|Pyongyang]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[han|Hangaram]]
+- [[yushin|Kim Yushin]]
+- [[nation-yamato|the East]]
+- [[dosuryu|Yeon Soryu]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (3 episodes)

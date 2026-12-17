@@ -37,6 +37,12 @@ The peach-blossom woman who told a king no, and kept her word to him after he di
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinji|Kim Saryun]]
+- [[yongsu|Kim Yongsu]]
+- [[jinpyung|King Jinpyung]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

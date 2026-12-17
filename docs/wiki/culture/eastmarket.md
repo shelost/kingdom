@@ -26,6 +26,17 @@ The one great market of Surabol. No coin. Cloth, grain and iron, weighed and mea
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[jijeung|King Jijeung]]
+- [[chunchu|King Muyeol]]
+- [[changan|Chang’an]]
+- [[nation-silla|Silla]]
+- [[clothmoney|Cloth Money]]
+- [[nation-tang|the West]]
+- [[lang-yamato|Old Japanese]]
+
 ## In the story (2 episodes)
 
 - The Chunchu Era: Muryuk, Royal Secretariat

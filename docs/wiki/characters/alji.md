@@ -39,6 +39,15 @@ The boy in the golden box — first of the Gyungju Kim.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[clan-gyeongju-kim|Silla Kim]]
+- [[talhae|Suk Talhae]]
+- [[nation-silla|Silla]]
+- [[pasa|Pasa Isagum]]
+- [[tomb-michuneung|Tomb of King Michu]]
+- [[resource-gold|Gold]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (9 episodes)

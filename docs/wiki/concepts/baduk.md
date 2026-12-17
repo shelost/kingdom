@@ -20,6 +20,13 @@ The encircling game. Black and white stones. A board that outlasts a crown.
 - Arc: Samhan halls know the board before they know every Tang name for it. Generals argue handicaps. Kings lose evenings. The chronicle treats a baduk game as a room where rank can wait.
 - Nature: Baduk — go. Two players lay stones to surround territory. Courts keep a board the way they keep a map: quiet, ruthless, and longer than a speech.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-tang|the West]]
+
 ## In the story (48 episodes)
 
 - The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley, Prince Euija, Deer Rock Council, King Gunchogo, Commander Yeon

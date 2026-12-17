@@ -26,6 +26,21 @@ Daebyulâ€™s quiet court inside the land of the dead. Yumla, Bari, and Gusamsin â
 - [[yumla|Yumla]]
 - [[bari|Bari]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[daebyeol|Daebyul]]
+- [[yumla|Yumla]]
+- [[bari|Bari]]
+- [[yongnyeo|Gusamsin]]
+- [[shaman|The Shaman]]
+- [[haemosu|Haemosu]]
+- [[ibiga|Ibiga]]
+- [[samsin|Samsin]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

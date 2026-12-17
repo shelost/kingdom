@@ -53,6 +53,23 @@ First Premier (중시) of the Royal Secretariat. True Bone Hwarang of Class 74 �
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[royalsecretariat|The Royal Secretariat]]
+- [[hwarang|The Hwarang]]
+- [[pumsuk|Kim Pumsuk]]
+- [[jukjuk|Jukjuk]]
+- [[hwarang_yard|Hwarang Yard]]
+- [[surabol|Surabol]]
+- [[daeya|Daeya]]
+- [[chunchu|King Muyeol]]
+- [[munmu|King Munmu]]
+- [[event-dosal|Battle of Dosal]]
+- [[unsang|Unsang]]
+- [[harmonycouncil|The Harmony Council]]
+- [[changan|Chang’an]]
+- [[yushin|Kim Yushin]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (6 episodes)

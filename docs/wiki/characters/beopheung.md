@@ -46,6 +46,11 @@ wiki: /wiki?id=beopheung
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[geumgwan|Golden Gaya]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (3 episodes)

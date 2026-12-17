@@ -28,6 +28,12 @@ Jumong’s first wife, who raised his heir alone in Buyeo.
 
 - [[nation-buyeo|Buyeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[sobi|Queen Buyeo]]
+- [[innerroom|Lamp, Table and Mirror]]
+
 ### Often in the same episodes
 
 - [[amnok|Amnok]] (2 episodes)

@@ -49,6 +49,26 @@ Land of the Heavenly Deer. Land of the Heavenly Deer — most refined of the thr
 - [[pung|Prince Pung]]
 - [[gaero|King Gaero]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[onjo|Onjo]]
+- [[jumong|Jumong]]
+- [[nation-goguryeo|Goguryeo]]
+- [[buddhism|Buddhism]]
+- [[nation-silla|Silla]]
+- [[han|Hangaram]]
+- [[restorationarmy|Baekje Restoration Army]]
+- [[baekgang|White River]]
+- [[eightclans|The Eight Great Clans]]
+- [[ministersassembly|The Ministers’ Assembly]]
+- [[sobi|Queen Buyeo]]
+- [[clan-satek|Satek]]
+- [[elderyunbi|Elder Yunbi]]
+- [[wirye|Wirye]]
+- [[pyongyang|Pyongyang]]
+- [[sabi|Sabi]]
+
 ## In the story (69 episodes)
 
 - Prologue: Back When Tigers Smoked

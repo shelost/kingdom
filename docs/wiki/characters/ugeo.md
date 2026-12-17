@@ -37,6 +37,11 @@ The last king of Old Joseon, betrayed from inside his own walls.
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[nation-joseon|Joseon]]
+- [[han|Hangaram]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Dangun

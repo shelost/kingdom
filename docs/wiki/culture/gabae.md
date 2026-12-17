@@ -27,6 +27,12 @@ The first Hangawi. Two princesses lead the women of the six quarters in a month 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[yuri|King Yuri]]
+- [[clothmoney|Cloth Money]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Talhae

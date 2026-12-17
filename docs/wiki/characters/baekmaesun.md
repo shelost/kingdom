@@ -34,6 +34,15 @@ Master of pagoda finials (노반박사), of the rank jangdeok. Sent to Yamato in
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[guild-founders|The Founders’ Guild]]
+- [[nation-yamato|the East]]
+- [[wa|Yamato]]
+- [[nation-baekje|Baekje]]
+- [[asuka|Asuka]]
+- [[baekyeonsu|Baek Yeonsu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

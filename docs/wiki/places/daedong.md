@@ -34,6 +34,12 @@ One of the Seven Great Rivers. Pyongyang’s north-bank water — 패수 in the 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sevengreatrivers|The Seven Great Rivers]]
+- [[pyongyang|Pyongyang]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Go Anseung

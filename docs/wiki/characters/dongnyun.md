@@ -49,6 +49,13 @@ Crown Prince of Silla. The eldest. The chair was his. Then it wasn’t.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[jinheung|Kim Sumek]]
+- [[manho|Lady Manho]]
+- [[jinji|Kim Saryun]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: King Jinhung

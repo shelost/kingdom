@@ -39,6 +39,16 @@ Retired prior and the mother of the twins. He kept both ledgers; she kept the ho
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[heavenearthking|Heaven–Earth King]]
+- [[chongmyeong|Lady of Wisdom]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[heaven|Sky]]
+- [[living_world|Living World]]
+- [[underworld|Underworld]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

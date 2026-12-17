@@ -42,6 +42,15 @@ Named “bamboo” by his father — break, never bend.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[daeya|Daeya]]
+- [[hwarang|The Hwarang]]
+- [[yunchung|Yunchung]]
+- [[pumsuk|Kim Pumsuk]]
+- [[surabol|Surabol]]
+- [[jukji|Kim Jukji]]
+
 ### Often in the same episodes
 
 - [[bonerank|The Bone Rank System]] (2 episodes)

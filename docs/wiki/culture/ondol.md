@@ -21,6 +21,18 @@ The warm floor. Fire under the stones. People sit, eat and sleep on the floor, a
 - Nature: RECORD: the Old Book of Tang says of Goguryeo that in winter the people “all make long pits, and light a slow fire under them for warmth” (冬月皆作長坑 下燃熅火以取暖). FINDS: stone flues along the walls of houses in Goguryeo forts and in the Samhan villages; early gudeul heated a strip along one or two walls, and whole heated floors came later. PARTLY SHARED: north China’s kang heats a raised brick bed, not the floor; Japan never took it. INVENTION: none in the form.
 - Region: north.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[changan|Chang’an]]
+- [[hwadeok|Hwaduk]]
+- [[hwa|Huaxia]]
+- [[wa|Yamato]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

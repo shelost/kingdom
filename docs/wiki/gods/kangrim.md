@@ -54,6 +54,32 @@ Reaper. “One question, then we walk.”
 - [[relic-kangrim-red-string|Red String of Kangrim]]
 - [[relic-kangrim-crimson-warrant|Crimson Warrant of Kangrim]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[yumla|Yumla]]
+- [[daebyeol|Daebyul]]
+- [[underworld|Underworld]]
+- [[relic-kangrim-crimson-warrant|Crimson Warrant of Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[gut|Gŭt]]
+- [[mujangsung|Mujangsung]]
+- [[animal-samjogo|Samjogo]]
+- [[gotaso|Gotaso]]
+- [[daeya|Daeya]]
+- [[pumsuk|Kim Pumsuk]]
+- [[jukjuk|Jukjuk]]
+- [[bidam|Bidam]]
+- [[sunduk|Queen Sunduk]]
+- [[hwangsan|Yellow Mountain]]
+- [[gyebek|Gyebek]]
+- [[chunchu|King Muyeol]]
+- [[gesomun|Yeon Gesomun]]
+- [[sasu|Snake River]]
+
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (15 episodes)

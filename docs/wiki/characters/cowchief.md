@@ -38,6 +38,12 @@ Cow-ka chieftain of Jolbon. Youngest of the four roofs that are not crow — kee
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[nation-jolbon|Buyeo]]
+- [[yeontabal|Yeon Tabal]]
+- [[fivetribes|The Five Tribes]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Jumong

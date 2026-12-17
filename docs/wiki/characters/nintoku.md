@@ -41,6 +41,16 @@ King of Wa. Lent a traitor a fleet. Got a burned man back instead of a capital.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[jesang|Park Momal]]
+- [[surabol|Surabol]]
+- [[katsuragi|Katsuragi no Sotsuhiko]]
+- [[tsushima|Mountain Island]]
+- [[nation-silla|Silla]]
+- [[hwadeok|Hwaduk]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Momal

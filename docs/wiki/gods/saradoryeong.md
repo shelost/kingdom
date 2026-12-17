@@ -33,6 +33,16 @@ Retired Class I — former master of the Western Flower Field. Class I · retire
 - [[sara|Hallakgungi]] (Son)
 - [[wongang|Wonganghami]] (Wife)
 
+### Named in its entry
+
+- [[western_flower_field|Western Flower Field]]
+- [[sara|Hallakgungi]]
+- [[imjin|Imjin]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[four_divisions|The Three Realms]]
+- [[hwanin|Hannim]]
+- [[jacheongbi|Jachungbi]]
+
 ### Often in the same episodes
 
 - [[han|Hangaram]] (2 episodes)

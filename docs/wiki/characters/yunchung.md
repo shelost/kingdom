@@ -42,6 +42,16 @@ The general Euija trusted with ten thousand men and Daeya.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[euija|King Euija]]
+- [[daeya|Daeya]]
+- [[seongchung|Sunchung]]
+- [[sabi|Sabi]]
+- [[chunchu|King Muyeol]]
+- [[phrase-daeya-incident|Daeya Incident]]
+- [[event-daeya|Siege of Daeya]]
+
 ### Often in the same episodes
 
 - [[daeya|Daeya]] (7 episodes)

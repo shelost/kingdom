@@ -29,6 +29,10 @@ The landlord who worked a prince and never asked the name.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[micheon|King Micheon]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

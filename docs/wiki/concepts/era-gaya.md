@@ -34,6 +34,17 @@ The iron league sings once more. Between two hegemonies, the smallest crowns hav
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[geumgwan|Golden Gaya]]
+- [[daegaya|Great Gaya]]
+- [[nation-gaya|Gaya]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[resource-iron|Iron]]
+- [[han|Hangaram]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

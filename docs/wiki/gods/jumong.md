@@ -73,6 +73,19 @@ Demigod founder of Goryeo. Demigod — the archer who crossed the river on fish 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[haemosu|Haemosu]]
+- [[nation-jolbon|Buyeo]]
+- [[sosuno|Sosuno]]
+- [[yeontabal|Yeon Tabal]]
+- [[pine_kingdom|Pine Kingdom]]
+- [[oi|Oi]]
+- [[mari|Mari]]
+- [[hyupbo|Hyupbo]]
+- [[fivetribes|The Five Tribes]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (6 episodes)

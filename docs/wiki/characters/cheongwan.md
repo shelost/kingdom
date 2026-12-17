@@ -25,6 +25,12 @@ Courtesan of Surabol. Her lantern was already lifted when the horse brought him 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[yushin|Kim Yushin]]
+- [[animal-hanbyul|Hanbyul]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Jeon

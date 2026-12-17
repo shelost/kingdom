@@ -30,6 +30,15 @@ The first great seal — raised by Heaven–Earth King. When two suns and two mo
 
 - [[gaps|The Gȧaps]]
 
+### Named in its entry
+
+- [[heavenearthking|Heaven–Earth King]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[gap|Gȧap]]
+- [[hwanin|Hannim]]
+- [[four_divisions|The Three Realms]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

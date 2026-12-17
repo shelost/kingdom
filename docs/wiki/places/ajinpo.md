@@ -29,6 +29,11 @@ Harbour. The fishing cove east of Surabol. Grandma Ajin rows out here and hauls 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[aejin|Grandma Ajin]]
+
 ### Often in the same episodes
 
 - [[han|Hangaram]] (2 episodes)

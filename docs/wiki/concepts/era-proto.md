@@ -28,6 +28,18 @@ The three, still small. The kingdoms are born. The middle of the peninsula belon
 - 18 BC: Baekje is founded at Wirye.
 - 313: The commanderies are pushed out. The age ends.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[nation-jolbon|Buyeo]]
+- [[wirye|Wirye]]
+- [[hansagun|The Four Han Commanderies]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

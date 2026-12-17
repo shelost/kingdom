@@ -26,6 +26,17 @@ The Chinese bun, and the Tang court’s towering hair. A man’s knot under blac
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[westerncourt|The Western Court]]
+- [[samhan|Samhan]]
+- [[changan|Chang’an]]
+- [[surabol|Surabol]]
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[taizong|The Second Emperor]]
+- [[lang-tibetan|Old Tibetan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

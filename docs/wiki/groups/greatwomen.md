@@ -27,6 +27,14 @@ The founding mothers of the kingdoms. Alyoung, Sosuno, Hu — the three women at
 - [[sosuno|Sosuno]]
 - [[alyoung|Lady Alyoung]]
 
+### Named in its entry
+
+- [[alyoung|Lady Alyoung]]
+- [[sosuno|Sosuno]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[nation-gaya|Gaya]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -42,6 +42,16 @@ Captain of the Left Militant Guard. A Silla man of the sixth head rank who saile
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[jesus|Jesus Christ]]
+- [[heaven|Sky]]
+- [[nation-tang|the West]]
+- [[taizong|The Second Emperor]]
+- [[nation-goguryeo|Goguryeo]]
+- [[jupil|Stallion Mountain]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Stallion Mountain

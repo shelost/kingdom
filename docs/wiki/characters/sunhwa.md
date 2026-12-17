@@ -54,6 +54,18 @@ Euija’s mother — the Silla princess the Baekje houses never forgave.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[jinpyung|King Jinpyung]]
+- [[queensatek|Queen Satek]]
+- [[gyogi|Prince Gyogi]]
+- [[euija|King Euija]]
+- [[jolbon_well|The Well]]
+- [[kingmu|King Mu]]
+- [[clan-satek|Satek]]
+
 ### Often in the same episodes
 
 - [[queenwon|Queen Won]] (3 episodes)

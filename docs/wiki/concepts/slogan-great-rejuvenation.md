@@ -31,6 +31,13 @@ Watchword of the Second Emperor’s court. One word changed. There is no nation 
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+- [[slogan-damul|Make Goguryeo Great Again]]
+- [[hwa|Huaxia]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

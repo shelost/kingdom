@@ -52,6 +52,14 @@ Daehyeong of Surim. The flag of the Goryeo Revival — until the royal he crowne
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[pyongyang|Pyongyang]]
+- [[ansung|Go Ansung]]
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Go Anseung

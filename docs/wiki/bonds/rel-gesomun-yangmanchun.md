@@ -39,6 +39,13 @@ Supreme Commander and Ansi’s wall. One remakes the court; one proves the wall 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[ansi|Ansi]]
+- [[yangmanchun|The Guardian]]
+- [[taizong|The Second Emperor]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

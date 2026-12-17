@@ -29,6 +29,15 @@ Kan of Straight Vale. Lost the count, then bowed so he would not be next.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[siljik|Straight Vale]]
+- [[sound_kingdom|Sound Kingdom]]
+- [[suro|King Suro]]
+- [[pasa|Pasa Isagum]]
+- [[soundking|Tachu Kan]]
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Sound Kingdom

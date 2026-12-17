@@ -46,6 +46,12 @@ One of the Seven Great Rivers. Habek’s river — duck-head green. Tang clerks 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sevengreatrivers|The Seven Great Rivers]]
+- [[habek|Habek]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[mari|Mari]] (4 episodes)

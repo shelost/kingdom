@@ -40,6 +40,13 @@ Prince of Silla. The Wa hostage. Took the small boat. Did not want to.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[jesang|Park Momal]]
+- [[nulji|Nulji Isagum]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Momal

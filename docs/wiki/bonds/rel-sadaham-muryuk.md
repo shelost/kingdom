@@ -40,6 +40,12 @@ Mothers’ wombs. He asks what a country is for. The general does not say his na
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[daegaya|Great Gaya]]
+- [[sadaham|Sadaham]]
+- [[muryuk|Kim Muryuk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

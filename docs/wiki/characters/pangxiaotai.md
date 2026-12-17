@@ -48,6 +48,15 @@ The White Tiger. The White Tiger, drowned at the Snake River with his thirteen s
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[sasu|Snake River]]
+- [[gaozong|The Third Emperor]]
+- [[salsu|Salsu]]
+- [[gesomun|Yeon Gesomun]]
+- [[xuerengui|Xue Rengui]]
+- [[jupil|Stallion Mountain]]
+
 ### Often in the same episodes
 
 - [[munmu|King Munmu]] (7 episodes)

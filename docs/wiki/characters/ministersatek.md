@@ -51,6 +51,15 @@ Prime Minister (상좌평) — the political Satek. Elder Satek’s kinsman — 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ministersassembly|The Ministers’ Assembly]]
+- [[clan-satek|Satek]]
+- [[eldersatek|Elder Satek]]
+- [[gyebek|Gyebek]]
+- [[euija|King Euija]]
+- [[nation-tamla|Tamla]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (4 episodes)

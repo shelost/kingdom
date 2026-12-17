@@ -24,6 +24,13 @@ wiki: /wiki?id=event-daeya
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yunchung|Yunchung]]
+- [[daeya|Daeya]]
+- [[pumsuk|Kim Pumsuk]]
+- [[chunchu|King Muyeol]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Gotaso

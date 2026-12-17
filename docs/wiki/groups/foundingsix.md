@@ -42,6 +42,22 @@ The six village chiefs who raised the egg-born king. Alpyung, Sobuldori, Jibekho
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[alpyung|Alpyung]]
+- [[sobuldori|Sobuldori]]
+- [[jibekho|Jibekho]]
+- [[gurema|Gurema]]
+- [[jita|Jita]]
+- [[hojin|Hojin]]
+- [[alchun|Alchun]]
+- [[jinji|Kim Saryun]]
+- [[hyukgose|Hyukgosé]]
+- [[surabol|Surabol]]
+- [[yushin|Kim Yushin]]
+- [[clan-geumgwan-kim|Gaya Kim]]
+- [[choi|Choi]]
+
 ### Often in the same episodes
 
 - [[bidam|Bidam]] (4 episodes)

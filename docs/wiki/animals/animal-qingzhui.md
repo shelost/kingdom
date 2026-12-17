@@ -34,6 +34,10 @@ The Second Emperor’s horse at Hulao. Five arrows at Hulao — every one from b
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

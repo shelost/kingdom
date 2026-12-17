@@ -38,6 +38,20 @@ The northern river-capital. Gumwa’s timber yard — the roof that sheltered Yu
 - [[geumwa|King Gumwa]]
 - [[buyeojashin|Buyeo Jashin]]
 
+### Named in its entry
+
+- [[yuhwa|Lady Yuhwa]]
+- [[habek|Habek]]
+- [[jumong|Jumong]]
+- [[daeso|Deso]]
+- [[ladyye|Lady Ye]]
+- [[nation-goguryeo|Goguryeo]]
+- [[galsa|Galsa]]
+- [[buyeojashin|Buyeo Jashin]]
+- [[samhan|Samhan]]
+- [[sobi|Queen Buyeo]]
+- [[nation-jolbon|Buyeo]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Haemosu

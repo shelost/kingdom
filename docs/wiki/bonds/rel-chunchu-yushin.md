@@ -42,6 +42,17 @@ Brother-in-law and marshal. Politics and the sword — one house, two careers.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[yushin|Kim Yushin]]
+- [[munhee|Munhee]]
+- [[bidam|Bidam]]
+- [[nation-tang|the West]]
+- [[nation-baekje|Baekje]]
+- [[gotaso|Gotaso]]
+- [[sabi|Sabi]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

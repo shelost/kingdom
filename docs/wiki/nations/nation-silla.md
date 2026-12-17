@@ -44,6 +44,22 @@ The Divine Country. The Divine Country — smallest of the three, and the one le
 - [[pasa|Pasa Isagum]]
 - [[nulji|Nulji Isagum]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[buddhism|Buddhism]]
+- [[sunduk|Queen Sunduk]]
+- [[chunchu|King Muyeol]]
+- [[munmu|King Munmu]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[bonerank|The Bone Rank System]]
+- [[harmonycouncil|The Harmony Council]]
+- [[hwarang|The Hwarang]]
+- [[surabol|Surabol]]
+- [[hyukgose|Hyukgosé]]
+- [[geumgwan|Golden Gaya]]
+
 ## In the story (75 episodes)
 
 - Prologue: Back When Tigers Smoked

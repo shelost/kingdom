@@ -34,6 +34,15 @@ Pear-bodied lute. The Tang court’s lute; Silla built its own five-string cousi
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[tangcourt|the West Court]]
+- [[nation-silla|Silla]]
+- [[changan|Chang’an]]
+- [[xueliu|Lady Liu]]
+- [[nation-tang|the West]]
+- [[xuerengui|Xue Rengui]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

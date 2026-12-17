@@ -19,6 +19,15 @@ The Malgal tongue. Almost nothing of it survives. It was probably Tungusic, the 
 
 - Nature: The Malgal were the forest peoples of Manchuria, in seven tribes in the Tang histories. The Sumo on the Songhua founded Balhae with Goguryeo’s remnants in 698; the Heishui of the far north-east are held to be forebears of the Jurchen.
 
+## Links
+
+### Named in its entry
+
+- [[mohe|Malgal]]
+- [[northern-nomads|Bukjuk]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Commander Yeon

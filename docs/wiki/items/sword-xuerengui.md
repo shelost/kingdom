@@ -29,6 +29,14 @@ Lü Bu’s halberd · 方天畫戟. No ring pommel at all — the fangtian ji, t
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[ji|Ji]]
+- [[xuerengui|Xue Rengui]]
+- [[taizong|The Second Emperor]]
+- [[jupil|Stallion Mountain]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Stallion Mountain

@@ -40,6 +40,18 @@ Royal Guild of temple carpenters and masons. Wood without a nail. Stone cut like
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[resource-stone|Stone]]
+- [[nation-baekje|Baekje]]
+- [[wa|Yamato]]
+- [[nation-silla|Silla]]
+- [[abiji|Abiji]]
+- [[stonepagoda|The Stone Pagoda]]
+- [[nation-yamato|the East]]
+- [[asuka|Asuka]]
+- [[kingmu|King Mu]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Buyeo Euija

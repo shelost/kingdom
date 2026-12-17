@@ -30,6 +30,10 @@ The island that bowed to wooden lions. 于山. Ulleung, out past the east sea. T
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[isabu|Isa]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Sound Kingdom

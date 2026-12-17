@@ -45,6 +45,14 @@ King of Baekje. The king who ran from Hansung, and died at the foot of his own m
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[jangsu|King Jangsu]]
+- [[nation-goguryeo|Goguryeo]]
+- [[pyongyang|Pyongyang]]
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Gaero

@@ -37,6 +37,14 @@ Goddess of the five grains. Cut her hair to get into the room, then walked west 
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[mundoryeong|Mun Doryung]]
+- [[western_flower_field|Western Flower Field]]
+- [[sara|Hallakgungi]]
+- [[saradoryeong|Sara]]
+- [[nation-tamla|Tamla]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Bonpuri

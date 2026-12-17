@@ -47,6 +47,14 @@ Yellow-sleeve border officer — caste fury that opened Daeya’s gates.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[daeya|Daeya]]
+- [[heaven|Sky]]
+- [[yunchung|Yunchung]]
+- [[mochuk|Mochuk]]
+- [[chunchu|King Muyeol]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (5 episodes)

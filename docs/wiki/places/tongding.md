@@ -25,6 +25,10 @@ River. A garrison on the upper Liao with an unwatched ford. In the fourth month 
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[lishiji|Blue Dragon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

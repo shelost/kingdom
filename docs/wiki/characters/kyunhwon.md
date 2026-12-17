@@ -48,6 +48,23 @@ Ajagae’s son. He leaves Sangju a soldier and comes back a king.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ajagae|Yi Ajagé]]
+- [[queenwon|Queen Won]]
+- [[sabi|Sabi]]
+- [[nation-baekje|Baekje]]
+- [[threegreatsins|The Three Great Sins]]
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[nation-silla|Silla]]
+- [[wanggun|Wang Geon]]
+- [[nation-goguryeo|Goguryeo]]
+- [[qiang|Qiang]]
+- [[singeom|Kyun Singum]]
+- [[baekjeshaman|Baekje Shaman]]
+- [[nation-later-baekje|Later Baekje]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -21,6 +21,17 @@ Belt wrestling. Two men, a grip on each other’s belt and thigh band, and the f
 - Nature: FINDS: the Gakjeochong, “the tomb of the wrestlers” in Ji’an (fifth century), is named for its mural of two men gripping each other in loincloths and topknots, one with a great hooked nose, while an old man watches by a tree. RECORD: wrestling (角抵) is recorded across East Asia; the grip on a cloth band round the thigh is the Korean form that comes down to the present. NOT CLEAN: China and Yamato both wrestled (the Nihon Shoki’s sumai). INVENTION: the festival bouts in the chronicle.
 - Region: north.
 
+## Links
+
+### Named in its entry
+
+- [[kangrim|Kangrim]]
+- [[samhan|Samhan]]
+- [[gungnae|Gungnae Fortress]]
+- [[hwa|Huaxia]]
+- [[nation-yamato|the East]]
+- [[wa|Yamato]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Eight Great Clans

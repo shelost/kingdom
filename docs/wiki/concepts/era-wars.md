@@ -28,6 +28,22 @@ The war the book is about. From the queen’s crown to the Final Ford.
 - 668: Pyongyang falls.
 - 676: Final Ford. The West pulls back.
 
+## Links
+
+### Named in its entry
+
+- [[queenwon|Queen Won]]
+- [[gibeolpo|Final Ford]]
+- [[daeya|Daeya]]
+- [[sabi|Sabi]]
+- [[pyongyang|Pyongyang]]
+- [[nation-tang|the West]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[daedong|Paesu]]
+- [[tomb-seondeokneung|Tomb of Queen Sunduk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

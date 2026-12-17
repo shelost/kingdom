@@ -30,6 +30,17 @@ The border of 이승 and 저승 — set by Daebyul and Sobyul. After the flower 
 
 - [[gaps|The Gȧaps]]
 
+### Named in its entry
+
+- [[living_world|Living World]]
+- [[underworld|Underworld]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[gap|Gȧap]]
+- [[kangrim|Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[gut|Gŭt]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

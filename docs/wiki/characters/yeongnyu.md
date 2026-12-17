@@ -48,6 +48,10 @@ wiki: /wiki?id=yeongnyu
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (5 episodes)

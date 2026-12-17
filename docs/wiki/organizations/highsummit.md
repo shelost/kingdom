@@ -48,6 +48,15 @@ Goguryeo’s council of Commanders. Commanders (대가) under a Grand Commander 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gusesa|Yeon Gusesa]]
+- [[fivetribes|The Five Tribes]]
+- [[central|Central]]
+- [[gesomun|Yeon Gesomun]]
+- [[dosuryu|Yeon Soryu]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (8 episodes)

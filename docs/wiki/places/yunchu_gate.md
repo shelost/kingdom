@@ -26,6 +26,14 @@ The way in. Just past the Samdo. The island still says this gate has no sun.
 
 - [[underworld|Underworld]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[kangrim|Kangrim]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Grim Reaper

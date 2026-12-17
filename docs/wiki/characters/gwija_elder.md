@@ -38,6 +38,13 @@ The old tree spirit of the reeds; in truth a palace door guard whose eye Suul’
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sukhuljong|Prince Suul]]
+- [[yongsu|Kim Yongsu]]
+- [[jinji|Kim Saryun]]
+- [[ghostchildren|The Ghost Children]]
+
 ### Often in the same episodes
 
 - [[animal-damul|Damul]] (2 episodes)

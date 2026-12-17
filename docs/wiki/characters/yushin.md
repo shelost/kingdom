@@ -109,6 +109,34 @@ Marshal of Silla. “In all this world, wouldn’t it be good to have one person
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[sunduk|Queen Sunduk]]
+- [[queenwon|Queen Won]]
+- [[bidam|Bidam]]
+- [[phrase-one-oh-eight|The One Hundred and Eight]]
+- [[hwarang|The Hwarang]]
+- [[hwangsan|Yellow Mountain]]
+- [[alchun|Alchun]]
+- [[nangbi|Nangbi Fortress]]
+- [[nation-goguryeo|Goguryeo]]
+- [[steam_cavern|Steam Cavern]]
+- [[nation-baekje|Baekje]]
+- [[munmu|King Munmu]]
+- [[seohyeon|Kim Seohyun]]
+- [[yumjong|Yumjong]]
+- [[jinduk|Queen Jinduk]]
+- [[munhee|Munhee]]
+- [[chunchu|King Muyeol]]
+- [[gyebek|Gyebek]]
+- [[wonhyo|Wonhyo]]
+- [[nation-tang|the West]]
+- [[daebyeol|Daebyul]]
+- [[underworld|Underworld]]
+- [[harmonycouncil|The Harmony Council]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (34 episodes)

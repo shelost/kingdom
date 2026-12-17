@@ -50,6 +50,17 @@ The Black Tortoise. The Black Tortoise: burned four hundred eastern ships at the
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[baekgang|White River]]
+- [[gaozong|The Third Emperor]]
+- [[taizong|The Second Emperor]]
+- [[zhangsunwuji|Black Dragon]]
+- [[nation-baekje|Baekje]]
+- [[nation-yamato|the East]]
+- [[sudingfang|Red Fowl]]
+- [[pyongyang|Pyongyang]]
+
 ### Often in the same episodes
 
 - [[munmu|King Munmu]] (5 episodes)

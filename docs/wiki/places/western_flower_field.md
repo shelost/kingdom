@@ -41,6 +41,26 @@ Hallakgungi’s rows. The Gardener’s realm — past the living map. Resurrecti
 - [[hwang-river|Yellow River]]
 - [[jeok|Red River]]
 
+### Named in its entry
+
+- [[sara|Hallakgungi]]
+- [[four_divisions|The Three Realms]]
+- [[samhan|Samhan]]
+- [[hwa|Huaxia]]
+- [[tubo|Tobun]]
+- [[cheonchuk|Chunchuk]]
+- [[pasa|Pasa Isagum]]
+- [[bullim|Bulim]]
+- [[threefold_path|Three Way Path]]
+- [[suchun|King Suchun]]
+- [[mujangsung|Mujangsung]]
+- [[yaksu|Ocean of Life]]
+- [[underworld|Underworld]]
+- [[saradoryeong|Sara]]
+- [[jacheongbi|Jachungbi]]
+- [[flower_cliff|Flower Cliff]]
+- [[hwanin|Hannim]]
+
 ### Often in the same episodes
 
 - [[kangrim|Kangrim]] (5 episodes)

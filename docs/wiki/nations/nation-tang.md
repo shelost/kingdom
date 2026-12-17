@@ -33,6 +33,17 @@ The empire of the west. The emperor’s armada and army — tower-ships with pla
 
 - [[hwa|Huaxia]]
 
+### Named in its entry
+
+- [[changan|Chang’an]]
+- [[taizong|The Second Emperor]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gaozong|The Third Emperor]]
+- [[nation-silla|Silla]]
+- [[northern-nomads|Bukjuk]]
+- [[pyongyang|Pyongyang]]
+- [[samhan|Samhan]]
+
 ## In the story (45 episodes)
 
 - The Three Kingdoms: Harmony Council, Eight Great Clans, Commander Yeon, Five Tribes, High Summit

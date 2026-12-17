@@ -30,6 +30,14 @@ Surabol’s word for luck. Sacred-bone spoon, true-bone spoon, head-rank spoon. 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[nation-silla|Silla]]
+- [[hyukgose|Hyukgosé]]
+- [[jinduk|Queen Jinduk]]
+- [[chunchu|King Muyeol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

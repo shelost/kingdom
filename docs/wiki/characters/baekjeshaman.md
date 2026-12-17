@@ -22,6 +22,26 @@ The mudang who kept the grudge. Old, half gone, and still angry at the three men
 
 - 900: Meets Kyun Hwon in ruined Sabi and says the three charges.
 
+## Links
+
+### Nation
+
+- [[nation-later-baekje|Later Baekje]]
+
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[kyunhwon|Kyun Hwon]]
+- [[sabi|Sabi]]
+- [[nation-baekje|Baekje]]
+- [[chunchu|King Muyeol]]
+- [[threegreatsins|The Three Great Sins]]
+- [[nation-tamla|Tamla]]
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[samhan|Samhan]]
+- [[godking|The God King]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -29,6 +29,18 @@ The Land of Metal. Daesik · the Arabs, العرب. Hyecho writes them 大寔.
 - 727: Hyecho: the Arabs, once Persia’s camel-herders, rebelled and swallowed it.
 - 751: Talas: Go Seonji’s Tang army meets the Abbasid army and loses.
 
+## Links
+
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[lang-persian|Persian and Sogdian]]
+- [[nation-silla|Silla]]
+- [[persia|Pasa]]
+- [[nation-goguryeo|Goguryeo]]
+- [[baduk|Baduk]]
+- [[imperialarmy|the Imperial Army]]
+
 ## In the story (2 episodes)
 
 - The Chunchu Era: Tang

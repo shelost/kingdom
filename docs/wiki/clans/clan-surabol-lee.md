@@ -29,6 +29,12 @@ Lee line of Alchun · Geupnyang-bu. Alpyung’s house — first dig at Najung, f
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[alchun|Alchun]]
+- [[alpyung|Alpyung]]
+- [[surabol|Surabol]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Talhae

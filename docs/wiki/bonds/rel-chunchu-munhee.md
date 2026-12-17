@@ -40,6 +40,21 @@ The dream, the skirt, the torn coat. She bought a drowned capital and sewed her 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munhee|Munhee]]
+- [[bohee|Bohee]]
+- [[chunchu|King Muyeol]]
+- [[sukhuljong|Prince Suul]]
+- [[seohyeon|Kim Seohyun]]
+- [[manmyung|Manmyung]]
+- [[yongsu|Kim Yongsu]]
+- [[sunduk|Queen Sunduk]]
+- [[chunmyung|Princess Chunmyung]]
+- [[yushin|Kim Yushin]]
+- [[munmu|King Munmu]]
+- [[gotaso|Gotaso]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

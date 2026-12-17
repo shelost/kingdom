@@ -32,6 +32,13 @@ Buddhist aristocracy’s quiet knife — the monk who opened Pyongyang from with
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[pyongyang|Pyongyang]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[daoism|Daoism]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (3 episodes)

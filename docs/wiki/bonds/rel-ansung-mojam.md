@@ -40,6 +40,13 @@ Revival royal and the general who crowned him. Graves or households — the tent
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[mojam|Gum Mojam]]
+- [[ansung|Go Ansung]]
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

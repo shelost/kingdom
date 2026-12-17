@@ -25,6 +25,15 @@ The yearly 정자. A small 정자 between 이승, 저승, and 서천꽃밭 — n
 - The yearly 정자: a small octagonal Korean pavilion with RED timber posts and rail, a teal-green giwa roof, sitting on a spit of earth in THREE-COLOR water — vermilion on one side (이승), deep blue on another (저승), sage-green on the third (서천꽃밭). Keep this exact pavilion. Otherworld: symbolic sky (flat cream or crushed black), no sun, no moon, no weather dump, never the modern city skyline on the board.
 - Board: `/pl_three_realms_pavillion.png`.
 
+## Links
+
+### Named in its entry
+
+- [[living_world|Living World]]
+- [[underworld|Underworld]]
+- [[western_flower_field|Western Flower Field]]
+- [[hwanin|Hannim]]
+
 ## In the story (1 episode)
 
 - Epilogue: Three Realms

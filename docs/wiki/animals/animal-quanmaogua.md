@@ -34,6 +34,10 @@ The Second Emperor’s horse at the Ming River. Nine arrows, six in front and th
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

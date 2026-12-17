@@ -68,6 +68,19 @@ wiki: /wiki?id=jinheung
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[sukhuljong|Prince Suul]]
+- [[nation-baekje|Baekje]]
+- [[kingsung|King Sung]]
+- [[nation-gaya|Gaya]]
+- [[han|Hangaram]]
+- [[daegaya|Great Gaya]]
+- [[sadaham|Sadaham]]
+- [[dongnyun|Crown Prince Dongnyun]]
+- [[jinji|Kim Saryun]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (11 episodes)

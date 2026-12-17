@@ -41,6 +41,18 @@ Royal Guild of blades and armour. Iron folded a hundred times. Gold hammered int
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[resource-iron|Iron]]
+- [[resource-gold|Gold]]
+- [[nation-baekje|Baekje]]
+- [[relic-chiljido|Seven-Branched Sword of Geunchogo]]
+- [[nation-yamato|the East]]
+- [[hwandudaedo|Gorikal]]
+- [[gwangmo|Gwangmo]]
+- [[sword-gyebek|Phoenix blade]]
+- [[gyebek|Gyebek]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Gyebek

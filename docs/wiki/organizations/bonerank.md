@@ -56,6 +56,16 @@ Silla’s hereditary caste order. Birth decides everything — office, house wid
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[foundingsix|The Six Elders]]
+- [[choi|Choi]]
+- [[sunduk|Queen Sunduk]]
+- [[chunchu|King Muyeol]]
+- [[daeya|Daeya]]
+- [[pumsuk|Kim Pumsuk]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (5 episodes)

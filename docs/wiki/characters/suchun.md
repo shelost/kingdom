@@ -53,6 +53,13 @@ King of Goguryeo. He offered his brothers a chair. Then he took their heads to t
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[ilu|Prince Ilu]]
+- [[sobal|Prince Sobal]]
+- [[bongsang|King Bongsang]]
+
 ## In the story (2 episodes)
 
 - The Five Precepts: Ulbul

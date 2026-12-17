@@ -31,6 +31,15 @@ The Son — second person of the Trinity. Class S — the Son. The Name Breaking
 
 - [[christiangods|The Trinity]]
 
+### Named in its entry
+
+- [[christiangods|The Trinity]]
+- [[christianity|Christianity]]
+- [[hamseokheon|Ham Seok-heon]]
+- [[godfather|God]]
+- [[holyspirit|Holy Spirit]]
+- [[samhan|Samhan]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (7 episodes)

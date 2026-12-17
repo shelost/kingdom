@@ -31,6 +31,15 @@ Crown of the Gaya kings. Grass in gold: the plainest crown on the peninsula, fro
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[samhan|Samhan]]
+- [[geumgwan|Golden Gaya]]
+- [[nation-silla|Silla]]
+- [[resource-gold|Gold]]
+- [[beadsovergold|Beads over Gold]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

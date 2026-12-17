@@ -25,6 +25,11 @@ City / Fortress. The northern kingdom Jumong fled, and where Lady Ye raised his 
 
 - [[nation-buyeo|Buyeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[ladyye|Lady Ye]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Haemosu

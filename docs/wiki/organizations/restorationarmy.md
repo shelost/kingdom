@@ -40,6 +40,18 @@ The army that tried to un-fall Baekje. Pungjang’s banner over Juryu — five f
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[pung|Prince Pung]]
+- [[boksin|Gwishil Boksin]]
+- [[dochim|Dochim]]
+- [[sateksangya|Satek Sangya]]
+- [[nation-yamato|the East]]
+- [[sabi|Sabi]]
+- [[sangji|Hukchi Sangji]]
+- [[baekgang|White River]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

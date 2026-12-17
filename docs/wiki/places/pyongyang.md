@@ -61,6 +61,20 @@ City / Fortress. Red Sun’s capital — Goguryeo’s seat. Yeon Gesomun butcher
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[jangsu|King Jangsu]]
+- [[gungnae|Gungnae Fortress]]
+- [[anhak_palace|Anhak Palace]]
+- [[taehak|The Tehak]]
+- [[nation-tang|the West]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[nation-yamato|the East]]
+- [[fivetribes|The Five Tribes]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (25 episodes)

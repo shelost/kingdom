@@ -39,6 +39,11 @@ Chancellor (대대로) under the Supreme Commander. Old Yeon friend — Chancell
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[highsummit|The High Summit]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (11 episodes)

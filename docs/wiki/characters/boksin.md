@@ -47,6 +47,15 @@ BRA’s best general — raised the country twice, could not share the crown onc
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[restorationarmy|Baekje Restoration Army]]
+- [[clan-gwishil|Gwishil]]
+- [[dochim|Dochim]]
+- [[sabi|Sabi]]
+- [[pung|Prince Pung]]
+- [[nation-yamato|the East]]
+
 ### Often in the same episodes
 
 - [[sabi|Sabi]] (4 episodes)

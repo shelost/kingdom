@@ -23,6 +23,13 @@ A Wei officer from the coast who dug the ditches at Xiangping, and never wrote d
 
 - 238: At the siege of Xiangping; befriends a Goguryeo captain.
 
+## Links
+
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gongsunyuan|Gongsun Yuan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

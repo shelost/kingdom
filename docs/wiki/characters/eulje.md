@@ -43,6 +43,13 @@ High Councillor (상대등) of the Harmony Council. The boy with the brush at Ji
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[harmonycouncil|The Harmony Council]]
+- [[jinji|Kim Saryun]]
+- [[sunduk|Queen Sunduk]]
+- [[supum|Kim Supum]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

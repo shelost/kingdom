@@ -36,6 +36,14 @@ Goddess of Mt. Narim · Eldest of the three. Eldest of the three — house rules
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[samsin|Samsin]]
+- [[surabol|Surabol]]
+- [[seohyeon|Kim Seohyun]]
+- [[golhwa|Golhwa]]
+- [[hyulle|Hyullé]]
+
 ### Often in the same episodes
 
 - [[golhwa|Golhwa]] (8 episodes)

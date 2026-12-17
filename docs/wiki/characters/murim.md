@@ -34,6 +34,11 @@ Harmony Councillor — one of the six sleeves in the Sungman vote.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinduk|Queen Jinduk]]
+- [[bidam|Bidam]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (4 episodes)

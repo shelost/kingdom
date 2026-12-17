@@ -38,6 +38,14 @@ Years of quiet rooms — then a name that sounds like relief.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[namseng|Yeon Namseng]]
+- [[gesomun|Yeon Gesomun]]
+- [[jungto|Yeon Jungto]]
+- [[sooyoung|Yeon Sooyoung]]
+- [[samsin|Samsin]]
+
 ### Often in the same episodes
 
 - [[dosuryu|Yeon Soryu]] (3 episodes)

@@ -30,6 +30,13 @@ One of the Seven Great Rivers. The north-east wall — beans-full by the hanja, 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sevengreatrivers|The Seven Great Rivers]]
+- [[lang-mohe|Malgal (Mohe)]]
+- [[nation-yamato|the East]]
+- [[northern-nomads|Bukjuk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

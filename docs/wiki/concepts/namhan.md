@@ -25,6 +25,16 @@ Silla, Gaya, Tamla. The rice, iron and sea peoples of the south, who count wealt
 - 57 BC: Silla is founded among the Jinhan, under a white horse and an egg.
 - 42: Gaya’s first king is born from a golden egg.
 
+## Links
+
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[nation-tamla|Tamla]]
+- [[han|Hangaram]]
+- [[threehan|The Three Han]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Momal

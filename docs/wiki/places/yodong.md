@@ -29,6 +29,10 @@ City / Fortress. The great western fortress guarding the Liao. Taizong storms it
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (3 episodes)

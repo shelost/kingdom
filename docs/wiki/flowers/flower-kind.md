@@ -24,6 +24,11 @@ It grew itself, opposite the worst one. An orange heart on a black stem. It bite
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[flower-ghoul|Ruin-Human]]
+- [[saradoryeong|Sara]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

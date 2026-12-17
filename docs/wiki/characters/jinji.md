@@ -48,6 +48,13 @@ wiki: /wiki?id=jinji
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[harmonycouncil|The Harmony Council]]
+- [[jinheung|Kim Sumek]]
+- [[mishil|Mishil]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (5 episodes)

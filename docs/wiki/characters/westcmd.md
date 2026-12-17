@@ -47,6 +47,14 @@ Western Commander. Has held the Liao against the Han all his life, mostly by not
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[han|Hangaram]]
+- [[taizong|The Second Emperor]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[sword-gesomun|The Five Crow Blades]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (4 episodes)

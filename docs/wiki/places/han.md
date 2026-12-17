@@ -30,6 +30,14 @@ One of the Seven Great Rivers. Hangaram — the great water. Goguryeo said Arisu
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sevengreatrivers|The Seven Great Rivers]]
+- [[nation-goguryeo|Goguryeo]]
+- [[samhan|Samhan]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (8 episodes)

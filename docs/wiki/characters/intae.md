@@ -51,6 +51,12 @@ Fifth son — seven thousand men at Sabi, and no reward from the West.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sabi|Sabi]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Kim Chunchu

@@ -18,6 +18,13 @@ Carries a letter ten winters old, and a strip of his mother’s carpet.
 
 - 648: In Chang’an, tells Chunchu that nothing on earth is finished, and shows him the one wrong thread in his mother’s carpet.
 
+## Links
+
+### Named in its entry
+
+- [[changan|Chang’an]]
+- [[chunchu|King Muyeol]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

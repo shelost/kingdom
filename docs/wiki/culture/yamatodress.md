@@ -26,6 +26,22 @@ Twelve caps of colour, and clothes cut like Goguryeo’s. Rank by the colour of 
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-yamato|the East]]
+- [[samhan|Samhan]]
+- [[nation-tang|the West]]
+- [[chunchu|King Muyeol]]
+- [[asuka|Asuka]]
+- [[nation-baekje|Baekje]]
+- [[changan|Chang’an]]
+- [[pung|Prince Pung]]
+- [[nation-silla|Silla]]
+- [[easterncourt|The Eastern Court]]
+- [[wa|Yamato]]
+- [[steppedtombs|Goguryeo’s Stepped Stone Tombs]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

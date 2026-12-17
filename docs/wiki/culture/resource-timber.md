@@ -18,6 +18,16 @@ Resource. beams, ship hulls, charcoal. Sources: Amnok timber, Taebaek timber.
 
 - Arc: Every hall, ship and charcoal furnace ran on wood. Baekje’s carpenter Abiji raised Hwangnyongsa’s nine-storey pagoda for Silla in 645 (Samguk Yusa); the east coast’s pines and the Taebaek ranges supplied the beams. Charcoal fed the iron smelters. What is ours: The camps and groves on the map are signs set where the forests and the sources agree, not surveyed points.
 
+## Links
+
+### Named in its entry
+
+- [[hub-yalu_timber|Amnok timber]]
+- [[hub-taebaek_timber|Taebaek timber]]
+- [[nation-baekje|Baekje]]
+- [[abiji|Abiji]]
+- [[nation-silla|Silla]]
+
 ## In the story (4 episodes)
 
 - The Three Kingdoms: High Summit

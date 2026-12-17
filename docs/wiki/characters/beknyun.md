@@ -30,6 +30,11 @@ First daughter of the magistrate. Said don’t buy her. Watched anyway.
 - [[swinyun|The Second Daughter]] (Sister)
 - [[sipnyun|The Third Daughter]] (Sister)
 
+### Named in its entry
+
+- [[chunnyun|The Magistrate]]
+- [[wongang|Wonganghami]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

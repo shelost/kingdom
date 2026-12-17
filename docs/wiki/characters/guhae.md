@@ -57,6 +57,19 @@ Last king of Golden Gaya. Promised his youngest son everything the sun touched, 
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[geumgwan|Golden Gaya]]
+- [[nation-silla|Silla]]
+- [[suro|King Suro]]
+- [[ibiga|Ibiga]]
+- [[heohwangok|Queen Hu]]
+- [[beopheung|King Buphung]]
+- [[muryuk|Kim Muryuk]]
+- [[surabol|Surabol]]
+- [[nation-gaya|Gaya]]
+- [[harmonycouncil|The Harmony Council]]
+
 ### Often in the same episodes
 
 - [[heohwangok|Queen Hu]] (2 episodes)

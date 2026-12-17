@@ -35,6 +35,13 @@ A gate at Sangju. The jars are afraid of him. His son is not.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[kyunhwon|Kyun Hwon]]
+- [[queenwon|Queen Won]]
+- [[wanggun|Wang Geon]]
+- [[sangtu|Sangtu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

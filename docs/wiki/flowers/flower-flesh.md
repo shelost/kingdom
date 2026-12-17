@@ -24,6 +24,10 @@ Second of the six. The flesh climbs back onto the bone.
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[flower-bone|Bone-Hone]]
+
 ### Often in the same episodes
 
 - [[alji|Kim Alji]] (2 episodes)

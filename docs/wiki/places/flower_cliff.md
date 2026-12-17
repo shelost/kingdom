@@ -28,6 +28,11 @@ Mountain. A cliff-edge inside the Western Flower Field — not the field itself;
 
 - [[rel-euija-maids|Euija & the Court Maids]]
 
+### Named in its entry
+
+- [[western_flower_field|Western Flower Field]]
+- [[sara|Hallakgungi]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

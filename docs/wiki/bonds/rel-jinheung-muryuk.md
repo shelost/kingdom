@@ -41,6 +41,15 @@ Unnamed until his own episode. The general in the ditch. A Gaya prince. Not yet.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[jinheung|Kim Sumek]]
+- [[daegaya|Great Gaya]]
+- [[nation-silla|Silla]]
+- [[sadaham|Sadaham]]
+- [[muryuk|Kim Muryuk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

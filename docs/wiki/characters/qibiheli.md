@@ -50,6 +50,16 @@ The White Dragon. The White Dragon: a Tiele chieftain, speared at Begam and back
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[taizong|The Second Emperor]]
+- [[nation-goguryeo|Goguryeo]]
+- [[qiang|Qiang]]
+- [[ashinasheer|Red Dragon]]
+- [[gaozong|The Third Emperor]]
+- [[pyongyang|Pyongyang]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (5 episodes)

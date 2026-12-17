@@ -59,6 +59,15 @@ Gave up her claim, and gave Silla its greatest king instead.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[yongsu|Kim Yongsu]]
+- [[ghostchildren|The Ghost Children]]
+- [[chunchu|King Muyeol]]
+- [[sunduk|Queen Sunduk]]
+- [[daeya|Daeya]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (11 episodes)

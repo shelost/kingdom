@@ -28,6 +28,16 @@ Three Pure Ones, then the Jade Emperor. Primordial, Treasure, Way — and the de
 - [[jadeemperor|Jade Emperor]]
 - [[daoism|Daoism]]
 
+### Named in its entry
+
+- [[jadeemperor|Jade Emperor]]
+- [[nation-tang|the West]]
+- [[gesomun|Yeon Gesomun]]
+- [[yuanshi|Primordial Lord]]
+- [[lingbao|Treasure Lord]]
+- [[daode|Way Lord]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

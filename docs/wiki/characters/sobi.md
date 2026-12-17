@@ -51,6 +51,14 @@ Junior queen of Silla. King Sung’s daughter — the gift that was a girl, and 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[kingsung|King Sung]]
+- [[nation-baekje|Baekje]]
+- [[jinheung|Kim Sumek]]
+- [[innerroom|Lamp, Table and Mirror]]
+
 ### Often in the same episodes
 
 - [[sabi|Sabi]] (8 episodes)

@@ -35,6 +35,15 @@ The island in the strait. 對馬. A mountain in the water between Silla and Wa. 
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[jesang|Park Momal]]
+- [[surabol|Surabol]]
+- [[hwadeok|Hwaduk]]
+- [[miseheun|Mihae]]
+
 ### Often in the same episodes
 
 - [[asuka|Asuka]] (2 episodes)

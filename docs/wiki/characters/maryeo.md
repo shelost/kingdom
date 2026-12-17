@@ -38,6 +38,13 @@ Attendant of Onjo. The other named man of the ten — horse in the name, south i
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[onjo|Onjo]]
+- [[ogan|Ogan]]
+- [[tenattendants|The Ten Attendants]]
+- [[wirye|Wirye]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Onjo

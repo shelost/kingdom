@@ -37,6 +37,11 @@ wiki: /wiki?id=munduk
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[salsu|Salsu]]
+- [[han|Hangaram]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Eulji Mundeok

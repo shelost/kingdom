@@ -25,6 +25,12 @@ City / Fortress. Base of the Baekje restoration. Prince Pung moved off it agains
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[pung|Prince Pung]]
+- [[boksin|Gwishil Boksin]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: King Pungjang

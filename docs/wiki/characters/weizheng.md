@@ -38,6 +38,10 @@ The minister who told the emperor the truth two hundred times and lived.
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[dosuryu|Yeon Soryu]] (2 episodes)

@@ -19,6 +19,13 @@ The Xianbei tongue. The Tuoba and the Tang’s grandmothers. The language is los
 
 - Nature: The Xianbei founded the Northern Wei, and the Tang’s house married into their line for generations. Their speech was gone from the courts by the time the Tang rose.
 
+## Links
+
+### Named in its entry
+
+- [[xianbei|Xianbei]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

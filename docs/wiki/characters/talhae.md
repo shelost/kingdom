@@ -38,6 +38,24 @@ wiki: /wiki?id=talhae
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[queenwon|Queen Won]]
+- [[nation-yamato|the East]]
+- [[ajinpo|Ajinpo]]
+- [[aejin|Grandma Ajin]]
+- [[suro|King Suro]]
+- [[hwadeok|Hwaduk]]
+- [[heohwangok|Queen Hu]]
+- [[hogong|Hogong]]
+- [[namhae|King Namhae]]
+- [[surabol|Surabol]]
+- [[byeonhaniron|The Iron of Byeonhan]]
+- [[moon_palace|Moon Palace]]
+- [[alji|Kim Alji]]
+
 ### Often in the same episodes
 
 - [[ajinpo|Ajinpo]] (2 episodes)

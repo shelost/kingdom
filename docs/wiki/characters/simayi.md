@@ -24,6 +24,14 @@ Grand Commandant of Wei. The most patient man of his century. He let the rain do
 
 - 238: Takes Xiangping from Gongsun Yuan, with Goguryeo riders beside him.
 
+## Links
+
+### Named in its entry
+
+- [[gongsunyuan|Gongsun Yuan]]
+- [[nation-goguryeo|Goguryeo]]
+- [[taizong|The Second Emperor]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: King Dongcheon

@@ -34,6 +34,15 @@ Yeon Gesomun’s war stallion. Gesomun’s war stallion — named for winning ba
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[nation-goguryeo|Goguryeo]]
+- [[animal-hadong|Hadong]]
+- [[animal-bisamun|Bisamun]]
+- [[event-sasu|Battle of Snake River]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

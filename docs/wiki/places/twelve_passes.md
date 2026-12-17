@@ -26,6 +26,13 @@ Twelve gates on the hard road west. Twelve mountain mouths at the end of the roa
 
 - [[western_flower_field|Western Flower Field]]
 
+### Named in its entry
+
+- [[three_colored_rivers|Three Colored Rivers]]
+- [[gut|Gŭt]]
+- [[bari|Bari]]
+- [[underworld|Underworld]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

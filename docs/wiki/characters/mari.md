@@ -26,6 +26,16 @@ Counted the quiet gate, then the ridge — held in the Pine Kingdom until the sh
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[pine_kingdom|Pine Kingdom]]
+- [[jumong|Jumong]]
+- [[songyang|Song Yang]]
+- [[yeontabal|Yeon Tabal]]
+- [[fivetribes|The Five Tribes]]
+- [[oi|Oi]]
+- [[hyupbo|Hyupbo]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (9 episodes)

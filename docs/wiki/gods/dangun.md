@@ -56,6 +56,19 @@ King of Joseon. Demigod — Grandson of Heaven; first earthly steward of the man
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[nation-joseon|Joseon]]
+- [[hwanin|Hannim]]
+- [[heaven|Sky]]
+- [[hwanung|Hwanung]]
+- [[kumaso-elder|The Bear]]
+- [[asadal|Asadal]]
+- [[yushin|Kim Yushin]]
+- [[munmu|King Munmu]]
+- [[ungnyeo|Ungnyeo]]
+- [[steam_cavern|Steam Cavern]]
+
 ### Often in the same episodes
 
 - [[munmu|King Munmu]] (4 episodes)

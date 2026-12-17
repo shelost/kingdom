@@ -20,6 +20,21 @@ Iron for the head, from the four shores. Silla rivets upright plates; Goguryeo p
 - Arc: In the chronicle a helmet tells a rider’s country before his banner does. The relic hall stands them all in one row so a reader learns them at a glance.
 - Nature: FINDS: Samhan helmets are built of long iron plates riveted upright into a bowl (종장판주), with a neck guard of lames; they come from the tombs of Silla and Gaya above all. Goguryeo’s are painted in the tomb murals, some with horns or a crest of wings. Tang’s are a round bowl with flaps at the ears; Yamato’s have a prow at the front (衝角付冑). NOT CLEAN: the entry is filed as Korean because most of its pieces are; the Tang and Yamato helmets are their own, and their notes say so. INVENTION: the named helmets of Eulji, Yeon Gesomun and Gyebek.
 
+## Links
+
+### Named in its entry
+
+- [[resource-iron|Iron]]
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[samhan|Samhan]]
+- [[ironmoney|Iron Money]]
+- [[nation-gaya|Gaya]]
+- [[gesomun|Yeon Gesomun]]
+- [[gyebek|Gyebek]]
+
 ## In the story (11 episodes)
 
 - The Three Kingdoms: King Jinhung

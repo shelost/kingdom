@@ -25,6 +25,13 @@ Dolmens · tomb. Dolmens, c. 1000 BCE. Bronze Age chiefs. Unknown.
 - 1000 BC: Dolmens are raised along the hill foot, through the first millennium BCE.
 - 2000: Listed as World Heritage with Hwasun and Ganghwa.
 
+## Links
+
+### Named in its entry
+
+- [[goindol|Dolmens]]
+- [[resource-bronze|Bronze]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

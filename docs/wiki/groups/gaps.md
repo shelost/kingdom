@@ -28,6 +28,24 @@ Named barriers between realms. Heaven–Earth · Over–Under · Birth–Death �
 - [[gap-human-spirit|Human–Spirit Gȧap]]
 - [[gap-human-nature|Human–Nature Gȧap]]
 
+### Named in its entry
+
+- [[heaven|Sky]]
+- [[gap|Gȧap]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[gap-heaven-earth|Heaven–Earth Gȧap]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[gap-over-under|Overworld–Underworld Gȧap]]
+- [[living_world|Living World]]
+- [[underworld|Underworld]]
+- [[gap-human-spirit|Human–Spirit Gȧap]]
+- [[gap-human-nature|Human–Nature Gȧap]]
+- [[gap-birth-death|Birth–Death Gȧap]]
+- [[samsin|Samsin]]
+- [[yongnyeo|Gusamsin]]
+- [[gut|Gŭt]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

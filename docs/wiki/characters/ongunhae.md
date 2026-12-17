@@ -49,6 +49,17 @@ Vice admiral and attendant of Kim Chunchu — posthumous Deachan. He sat in the 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[jinduk|Queen Jinduk]]
+- [[threeloyalists|The Three Loyalists of Silla]]
+- [[jesang|Park Momal]]
+- [[gildal|Gildal]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (2 episodes)

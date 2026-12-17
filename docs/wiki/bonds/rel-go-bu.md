@@ -39,6 +39,12 @@ Princes of the hollow. Third and first of the surname lines — same breath from
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[jolbon_well|The Well]]
+- [[baduk|Baduk]]
+- [[nation-tamla|Tamla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

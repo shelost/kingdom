@@ -32,6 +32,13 @@ General of Silla. Took an island with wooden lions, and Gaya with a white banner
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[usan|Usan]]
+- [[sadaham|Sadaham]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (5 episodes)

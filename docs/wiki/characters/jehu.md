@@ -40,6 +40,10 @@ Promised in a courtyard. Stalls a prefect with a calendar. Runs in silk.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[begun|Begun]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Bupmin

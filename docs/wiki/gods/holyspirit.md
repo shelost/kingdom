@@ -31,6 +31,14 @@ The Spirit — third person of the Trinity. Class S — the Spirit. The breath t
 
 - [[christiangods|The Trinity]]
 
+### Named in its entry
+
+- [[christiangods|The Trinity]]
+- [[hamseokheon|Ham Seok-heon]]
+- [[godfather|God]]
+- [[jesus|Jesus Christ]]
+- [[christianity|Christianity]]
+
 ### Often in the same episodes
 
 - [[boksin|Gwishil Boksin]] (2 episodes)

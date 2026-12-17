@@ -31,6 +31,14 @@ First sword of the High Summit. Yeon Jayu, Yeon Tejo, Yeon Gusesa — the chair 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[highsummit|The High Summit]]
+- [[yeonjayu|Yeon Jayu]]
+- [[yeontaejo|Yeon Tejo]]
+- [[gusesa|Yeon Gusesa]]
+- [[gesomun|Yeon Gesomun]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

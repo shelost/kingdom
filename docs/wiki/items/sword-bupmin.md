@@ -29,6 +29,15 @@ Ring-pommel blade. Silla three-ring sword — three rings joined as a clover at 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[hwandudaedo|Gorikal]]
+- [[chunchu|King Muyeol]]
+- [[munmu|King Munmu]]
+- [[stonemoundtombs|Silla’s Stone-Mound Tombs]]
+- [[tomb-noseori|Noseo-ri Crown Tombs]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

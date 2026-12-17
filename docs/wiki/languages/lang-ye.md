@@ -19,6 +19,14 @@ The east coast’s speech. Close kin of Goguryeo’s tongue, say the Chinese rec
 
 - Nature: Okjeo and Dongye held the long east coast between the mountains and the sea. Both were taken under Goguryeo, and their tongue is known only as “like Goguryeo’s”.
 
+## Links
+
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[dongye|East Ye]]
+- [[okjeo|Wet Fields]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

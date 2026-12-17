@@ -41,6 +41,15 @@ Harmony Councillor — counted among the six when Sungman’s name circled the r
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinduk|Queen Jinduk]]
+- [[gildal|Gildal]]
+- [[jinpyung|King Jinpyung]]
+- [[sukhuljong|Prince Suul]]
+- [[chunchu|King Muyeol]]
+- [[yongsu|Kim Yongsu]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (5 episodes)

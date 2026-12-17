@@ -35,6 +35,12 @@ Elemental Warrior. Told to burn a gate. The gate was touching the roof, and the 
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[beadsovergold|Beads over Gold]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (12 episodes)

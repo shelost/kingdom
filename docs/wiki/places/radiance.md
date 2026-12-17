@@ -38,6 +38,11 @@ City / Fortress. The mountain fort just east of Surabol, close enough to see the
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[bidam|Bidam]]
+
 ### Often in the same episodes
 
 - [[bidam|Bidam]] (5 episodes)

@@ -52,6 +52,17 @@ Satek steel at the restoration table — berth money turned field general.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-satek|Satek]]
+- [[restorationarmy|Baekje Restoration Army]]
+- [[boksin|Gwishil Boksin]]
+- [[dochim|Dochim]]
+- [[pung|Prince Pung]]
+- [[nation-tang|the West]]
+- [[baekgang|White River]]
+- [[eldersatek|Elder Satek]]
+
 ### Often in the same episodes
 
 - [[boksin|Gwishil Boksin]] (2 episodes)

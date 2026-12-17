@@ -19,6 +19,16 @@ Pasa’s tongues. Middle Persian at the Sasanians’ court and Sogdian on the Si
 
 - Nature: Sasanian Persia fell to the Arabs in 651, and its heirs sought refuge at the Tang court. Sogdian merchants kept the Silk Road moving and filled the markets of Chang’an.
 
+## Links
+
+### Named in its entry
+
+- [[pasa|Pasa Isagum]]
+- [[persia|Pasa]]
+- [[daesik|Daesik]]
+- [[westerncourt|The Western Court]]
+- [[changan|Chang’an]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

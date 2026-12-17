@@ -47,6 +47,11 @@ wiki: /wiki?id=bojang
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[baduk|Baduk]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (5 episodes)

@@ -44,6 +44,15 @@ Warden of the northern border. A Mohe boy Yeon pulled from the snow — and late
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[mohe|Malgal]]
+- [[gesomun|Yeon Gesomun]]
+- [[daejoyoung|Dae Joyoung]]
+- [[pyongyang|Pyongyang]]
+- [[nation-goguryeo|Goguryeo]]
+- [[clothing-flame-crown|Flame Crown]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (9 episodes)

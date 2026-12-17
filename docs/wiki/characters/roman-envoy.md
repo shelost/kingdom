@@ -18,6 +18,14 @@ Speaks for the half of Rome that is still Rome, and will tell you about the othe
 
 - 648: In Chang’an, tells Chunchu how Rome hired its barbarians and lost half a country, and to trust no ally all the way.
 
+## Links
+
+### Named in its entry
+
+- [[bullim|Bulim]]
+- [[changan|Chang’an]]
+- [[chunchu|King Muyeol]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

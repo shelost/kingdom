@@ -34,6 +34,16 @@ The ridge that waited. A shore ridge east of Surabol. Jesang’s wife climbs it 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[jesang|Park Momal]]
+- [[nation-yamato|the East]]
+- [[yearning_stone|Yearning Stone of Chisul]]
+- [[munmu|King Munmu]]
+- [[jayi|Jahee]]
+- [[chisul|Lady Chisul]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Momal

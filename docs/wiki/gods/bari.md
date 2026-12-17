@@ -34,6 +34,23 @@ Guide. Class II — the road under Daebyul. Every shaman after her walks somethi
 - [[musokvoices|Musok Voices]]
 - [[deathgods|The Death Gods]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[daebyeol|Daebyul]]
+- [[shaman|The Shaman]]
+- [[mujangsung|Mujangsung]]
+- [[underworld|Underworld]]
+- [[kangrim|Kangrim]]
+- [[yumla|Yumla]]
+- [[yongnyeo|Gusamsin]]
+- [[haemosu|Haemosu]]
+- [[ibiga|Ibiga]]
+- [[samsin|Samsin]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

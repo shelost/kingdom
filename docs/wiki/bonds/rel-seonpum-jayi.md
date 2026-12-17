@@ -39,6 +39,12 @@ Harbour father, tide daughter. Ocean Trade raises the girl who corrects a prince
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[seonpum|Kim Sunpum]]
+- [[jayi|Jahee]]
+- [[munmu|King Munmu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

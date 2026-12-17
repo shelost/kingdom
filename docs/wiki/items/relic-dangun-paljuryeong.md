@@ -37,6 +37,17 @@ Bronze ritual bell of Old Joseon. Eight beads. One sun. Heaven’s noise on eart
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[resource-bronze|Bronze]]
+- [[nation-joseon|Joseon]]
+- [[beadsovergold|Beads over Gold]]
+- [[heaven|Sky]]
+- [[hwanung|Hwanung]]
+- [[ungnyeo|Ungnyeo]]
+- [[dangun|Dangun]]
+- [[munmu|King Munmu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

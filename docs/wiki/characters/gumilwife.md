@@ -44,6 +44,11 @@ A commoner woman at a border feast — and the spark that burns down three kingd
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[pumsuk|Kim Pumsuk]]
+- [[daeya|Daeya]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (7 episodes)

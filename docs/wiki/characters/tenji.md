@@ -49,6 +49,14 @@ Sent forty thousand men to the White River and lost them.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[baekgang|White River]]
+- [[easterncourt|The Eastern Court]]
+- [[chunchu|King Muyeol]]
+- [[nation-baekje|Baekje]]
+- [[nation-yamato|the East]]
+
 ### Often in the same episodes
 
 - [[abe|Abe no Hirafu]] (2 episodes)

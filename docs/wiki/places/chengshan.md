@@ -25,6 +25,11 @@ Harbour. The easternmost cape of Shandong, where the land points at Samhan. Su D
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[sudingfang|Red Fowl]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

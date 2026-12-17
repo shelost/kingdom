@@ -52,6 +52,17 @@ The wall-climbing cousin — street volume for a house that pretends it only vot
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-satek|Satek]]
+- [[euija|King Euija]]
+- [[ministersatek|Minister Satek]]
+- [[eldersatek|Elder Satek]]
+- [[deer_rock|Deer Rock]]
+- [[yunbihana|Lady Yunbi]]
+- [[elderyunbi|Elder Yunbi]]
+- [[chunbok|Satek Chunbok]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Deer Rock Council

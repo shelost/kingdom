@@ -36,6 +36,13 @@ Guildmistress of the Silk Guild (주부 공장). She decides what colour power i
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[guild-silk|The Silk Guild]]
+- [[royalguilds|The Royal Guilds]]
+- [[nation-yamato|the East]]
+- [[euija|King Euija]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

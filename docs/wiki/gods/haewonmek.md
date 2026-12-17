@@ -57,6 +57,37 @@ Reaper. The other 해 — younger, night-road, none of the chariot’s heat.
 
 - [[sword-haewonmek|Dark-Light Sword]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[daebyeol|Daebyul]]
+- [[underworld|Underworld]]
+- [[haemosu|Haemosu]]
+- [[kangrim|Kangrim]]
+- [[relic-haemosu-five-dragon-chariot|Five-Dragon Chariot of Haemosu]]
+- [[jumong|Jumong]]
+- [[daeya|Daeya]]
+- [[pumsuk|Kim Pumsuk]]
+- [[gotaso|Gotaso]]
+- [[hwangsan|Yellow Mountain]]
+- [[gyebek|Gyebek]]
+- [[gesomun|Yeon Gesomun]]
+- [[salsu|Salsu]]
+- [[chunchu|King Muyeol]]
+- [[relic-kangrim-crimson-warrant|Crimson Warrant of Kangrim]]
+- [[phrase-kangrims-question|Kangrim's Question]]
+- [[saja|The Death Messengers]]
+- [[animal-samjogo|Samjogo]]
+- [[queensatek|Queen Satek]]
+- [[yumjong|Yumjong]]
+- [[bidam|Bidam]]
+- [[sunduk|Queen Sunduk]]
+- [[nation-tamla|Tamla]]
+- [[sasu|Snake River]]
+
 ### Often in the same episodes
 
 - [[kangrim|Kangrim]] (9 episodes)

@@ -34,6 +34,12 @@ Cavern. Where Go, Yang, and Bu rose from the ground — Tamla’s founding hole,
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[baduk|Baduk]]
+- [[nation-tamla|Tamla]]
+- [[nation-gaya|Gaya]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

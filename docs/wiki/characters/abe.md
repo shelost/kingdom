@@ -43,6 +43,14 @@ the East’s admiral of the cold north, sent west as rear general for Baekje.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[emishi|Emishi]]
+- [[tsukushi|Tsukushi]]
+
 ### Often in the same episodes
 
 - [[pung|Prince Pung]] (3 episodes)

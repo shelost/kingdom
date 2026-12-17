@@ -28,6 +28,10 @@ Blind, and not sentimental about a princess at the door.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[ondal|Ondal]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

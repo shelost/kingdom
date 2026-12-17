@@ -27,6 +27,14 @@ Silla’s fourteen-sided drinking die. Throw it, and do what the face says: danc
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[wolji|Wolji]]
+- [[munmu|King Munmu]]
+- [[nation-baekje|Baekje]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

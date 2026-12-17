@@ -25,6 +25,12 @@ Harbour. A beach where the Imjin meets the Han. Xue Rengui lands his horses here
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[imjin|Imjin]]
+- [[han|Hangaram]]
+- [[xuerengui|Xue Rengui]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Maeso

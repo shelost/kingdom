@@ -49,6 +49,16 @@ Yushin's nephew · Hwarang. Yushin’s nephew — first to ride alone into the B
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[hwarang|The Hwarang]]
+- [[nation-baekje|Baekje]]
+- [[mugwan|Mugwan]]
+- [[sadaham|Sadaham]]
+- [[hwangsan|Yellow Mountain]]
+- [[gwanchang|Gwanchang]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (2 episodes)

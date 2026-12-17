@@ -36,6 +36,24 @@ The new option, then the air. A pagoda beside the huts. A state faith by the nex
 - [[buddhistgods|Buddhist Gods]]
 - [[buddhistvoices|Buddhist Voices]]
 
+### Named in its entry
+
+- [[musok|Musok]]
+- [[shaman|The Shaman]]
+- [[wonhyo|Wonhyo]]
+- [[ilsim|Ilsim]]
+- [[buddha|The Buddha]]
+- [[miruk|Miruk]]
+- [[kingforall|The King for All]]
+- [[godking|The God King]]
+- [[amitabha|Amitabha]]
+- [[bidam|Bidam]]
+- [[beadsovergold|Beads over Gold]]
+- [[munmu|King Munmu]]
+- [[nation-tang|the West]]
+- [[mudang|Mudang]]
+- [[confucianism|Confucianism]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

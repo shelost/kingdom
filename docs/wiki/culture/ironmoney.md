@@ -27,6 +27,19 @@ Plates of iron that markets counted like coin. Flat, waisted plates of forged ir
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[era-three|Three Kingdoms]]
+- [[threehan|The Three Han]]
+- [[hwa|Huaxia]]
+- [[byeonhaniron|The Iron of Byeonhan]]
+- [[threepairs|The Three Pairs]]
+- [[stonemoundtombs|Silla’s Stone-Mound Tombs]]
+- [[tomb-noseori|Noseo-ri Crown Tombs]]
+
 ## In the story (2 episodes)
 
 - The Five Precepts: Sadaham

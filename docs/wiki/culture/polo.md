@@ -26,6 +26,18 @@ The Tang court’s game on horseback. Riders with crooked sticks after a ball th
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[tangcourt|the West Court]]
+- [[changan|Chang’an]]
+- [[gyuku|Gyuku]]
+- [[samhan|Samhan]]
+- [[westerncourt|The Western Court]]
+- [[taizong|The Second Emperor]]
+- [[persia|Pasa]]
+- [[central|Central]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

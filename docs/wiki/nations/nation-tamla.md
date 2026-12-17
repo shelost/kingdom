@@ -37,6 +37,23 @@ The orange island. Island of three princes, five grains, and the myths that name
 
 - [[yuridora|Yuri Dora]]
 
+### Named in its entry
+
+- [[four_divisions|The Three Realms]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[hwanin|Hannim]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[sara|Hallakgungi]]
+- [[kangrim|Kangrim]]
+- [[nation-baekje|Baekje]]
+- [[haenyeo|The Divers]]
+- [[sulmun|Sulmun]]
+- [[living_world|Living World]]
+- [[jacheongbi|Jachungbi]]
+- [[western_flower_field|Western Flower Field]]
+- [[gyebek|Gyebek]]
+
 ## In the story (11 episodes)
 
 - The Three Kingdoms: Queen Sunduk

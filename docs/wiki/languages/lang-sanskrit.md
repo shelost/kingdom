@@ -19,6 +19,16 @@ The learned tongue of Cheonchuk. Sanskrit for the sutras and Prakrits in the str
 
 - Nature: Cheonchuk is the land of the Buddha and of Nalanda, where Xuanzang studied from 637 to 642. Sanskrit stands to Korean Buddhism as Greek stands to English thought.
 
+## Links
+
+### Named in its entry
+
+- [[cheonchuk|Chunchuk]]
+- [[samhan|Samhan]]
+- [[buddha|The Buddha]]
+- [[buddhism|Buddhism]]
+- [[lang-greek|Greek]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

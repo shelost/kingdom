@@ -25,6 +25,10 @@ Harbour. Donglai, the Shandong port the fleets sail from. The West put to sea he
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -35,6 +35,11 @@ The Second Emperor’s most loyal warrior. The most loyal warrior the emperor ev
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+- [[chunchu|King Muyeol]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Tang

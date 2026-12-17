@@ -84,6 +84,24 @@ Royal Kim line of Silla (Alji). Alji’s house. Sacred Bone queens, then the Tru
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[alji|Kim Alji]]
+- [[samhan|Samhan]]
+- [[jinpyung|King Jinpyung]]
+- [[sunduk|Queen Sunduk]]
+- [[jinduk|Queen Jinduk]]
+- [[chunchu|King Muyeol]]
+- [[munmu|King Munmu]]
+- [[hyukgose|Hyukgosé]]
+- [[alyoung|Lady Alyoung]]
+- [[jinheung|Kim Sumek]]
+- [[gotaso|Gotaso]]
+- [[munhee|Munhee]]
+- [[clan-geumgwan-kim|Gaya Kim]]
+- [[geumgwan|Golden Gaya]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (2 episodes)

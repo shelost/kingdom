@@ -32,6 +32,15 @@ Goddess of Mt. Halla. Class III of Tamla — piled the sea into a mountain, and 
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[nation-tamla|Tamla]]
+- [[living_world|Living World]]
+- [[four_divisions|The Three Realms]]
+- [[halla|Mount Halla]]
+- [[sobyeol|Sobyul]]
+- [[siru|The Siru and the Hearth]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Three Princes

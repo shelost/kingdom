@@ -20,6 +20,16 @@ Steam, not the frying pan: how the Samhan cook grain. A pot with holes in its fl
 - Arc: In the chronicle every house has its stove against the wall, and the smoke runs under the floor before it leaves. Steamed grain is what a soldier dreams of on a long march, and rice cake is what a family makes for a feast and for the dead. The women of a house are judged by their stove; a bride’s first siru of tteok is watched by her mother-in-law.
 - Nature: FINDS: the siru, an earthenware steamer whose floor is pierced with steam holes, is among the commonest pots in Three Kingdoms houses, forts and kilns, in every kingdom; the southern ones carry two bull-horn handles. Goguryeo sites give clay stoves with a fire mouth, a pot hole and a chimney at the back, and the iron stove from Unsan Yongho-dong tomb 1 copies one in metal. FINDS: the Anak tomb 3 mural (357) paints a kitchen with a woman at the stove and a steamer on it; its east side chamber shows a mill-house with a treadmill pestle and the well with its sweep. Hand querns (saddle stones) come down from the Neolithic. NOT THE SAMHAN’S ALONE: China steamed in a zeng (甑) too; the peninsula kept steaming grain and rice cake (떡) at the centre of its table. READING: the date when the rotary quern reached the peninsula; the measures of each hall piece. INVENTION: none in the forms.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[era-three|Three Kingdoms]]
+- [[nation-goguryeo|Goguryeo]]
+- [[jolbon_well|The Well]]
+- [[hwa|Huaxia]]
+
 ## In the story (11 episodes)
 
 - The Three Kingdoms: Queen Sunduk

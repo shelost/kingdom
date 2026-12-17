@@ -32,6 +32,12 @@ Gumwa’s younger son — the smile that shrinks when Jumong hits the mark.
 
 - [[nation-buyeo|Buyeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[sobi|Queen Buyeo]]
+- [[daeso|Deso]]
+
 ### Often in the same episodes
 
 - [[clan-buyeo|Buyeo]] (2 episodes)

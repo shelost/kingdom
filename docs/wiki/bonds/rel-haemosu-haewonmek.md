@@ -36,6 +36,18 @@ Same 해, split roads. One 해 drives the sun’s chariot; the younger took the 
 
 - [[amnok|Amnok]]
 
+### Named in its entry
+
+- [[relic-haemosu-five-dragon-chariot|Five-Dragon Chariot of Haemosu]]
+- [[daebyeol|Daebyul]]
+- [[haewonmek|Haewonmek]]
+- [[sobyeol|Sobyul]]
+- [[yumla|Yumla]]
+- [[living_world|Living World]]
+- [[underworld|Underworld]]
+- [[jumong|Jumong]]
+- [[haemosu|Haemosu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

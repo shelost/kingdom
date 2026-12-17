@@ -34,6 +34,14 @@ One desk, magenta lamp, the kingdom in ledgers. Kim Chunchu’s private study in
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[innerroom|Lamp, Table and Mirror]]
+- [[chunchu|King Muyeol]]
+- [[surabol|Surabol]]
+- [[royalsecretariat|The Royal Secretariat]]
+- [[munhee|Munhee]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

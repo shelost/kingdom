@@ -39,6 +39,18 @@ Brothers after the blades. One opens the gate to Tang; one stays to lose the cit
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[namseng|Yeon Namseng]]
+- [[gesomun|Yeon Gesomun]]
+- [[namgun|Yeon Namgun]]
+- [[namsan|Yeon Namsan]]
+- [[jungto|Yeon Jungto]]
+- [[sooyoung|Yeon Sooyoung]]
+- [[surabol|Surabol]]
+- [[chunchu|King Muyeol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

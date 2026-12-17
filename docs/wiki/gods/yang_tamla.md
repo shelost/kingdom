@@ -35,6 +35,11 @@ Divine prince of Samsunghyul · Yang line. Demigod — first of the three to nam
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[nation-tamla|Tamla]]
+- [[baduk|Baduk]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Three Princes

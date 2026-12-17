@@ -41,6 +41,14 @@ Harbour ledgers, rain, a queen. She corrected his sums. He kept her tide. The se
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[munmu|King Munmu]]
+- [[jayi|Jahee]]
+- [[seonpum|Kim Sunpum]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -24,6 +24,13 @@ First of the six that raise the dead. Laid on the bones. The stem is a bone.
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[saradoryeong|Sara]]
+- [[sara|Hallakgungi]]
+- [[jacheongbi|Jachungbi]]
+- [[bari|Bari]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

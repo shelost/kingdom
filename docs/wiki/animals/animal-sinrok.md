@@ -37,6 +37,18 @@ Guardian deer of Baekje. The guardian deer that led Onjo and Biryu south — and
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[onjo|Onjo]]
+- [[biryu|Biryu]]
+- [[nation-jolbon|Buyeo]]
+- [[michuhol|Michuhol]]
+- [[wirye|Wirye]]
+- [[sara|Hallakgungi]]
+- [[chunnyun|The Magistrate]]
+- [[baekgang|White River]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (2 episodes)

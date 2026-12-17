@@ -58,6 +58,25 @@ Councillor (대등) of Silla. “Why is it always the most ignorant in a country
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[harmonycouncil|The Harmony Council]]
+- [[nation-silla|Silla]]
+- [[sobuldori|Sobuldori]]
+- [[clan-surabol-choi|Surabol Choi]]
+- [[bidam|Bidam]]
+- [[yushin|Kim Yushin]]
+- [[hwarang_yard|Hwarang Yard]]
+- [[sunduk|Queen Sunduk]]
+- [[jade_gate_valley|Jade Gate Valley]]
+- [[gap|Gȧap]]
+- [[nation-gaya|Gaya]]
+- [[euljae|Euljé]]
+- [[nation-baekje|Baekje]]
+- [[royalsecretariat|The Royal Secretariat]]
+- [[chunchu|King Muyeol]]
+- [[hwarang|The Hwarang]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (17 episodes)

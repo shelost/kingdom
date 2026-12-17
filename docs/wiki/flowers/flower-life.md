@@ -24,6 +24,11 @@ One bloom, one person. Samsin sets it on the mother. It dies when they do.
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[samsin|Samsin]]
+- [[kangrim|Kangrim]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Goddess Supreme

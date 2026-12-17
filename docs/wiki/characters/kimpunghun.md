@@ -34,6 +34,14 @@ The executed noble’s son who piloted the Western fleet onto his own coast.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[changan|Chang’an]]
+- [[xuerengui|Xue Rengui]]
+- [[nation-tang|the West]]
+- [[munmu|King Munmu]]
+- [[cheonseong|Chun Fortress]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (3 episodes)

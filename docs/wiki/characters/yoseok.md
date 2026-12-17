@@ -53,6 +53,11 @@ The widow in the stone palace. She came anyway.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[wonhyo|Wonhyo]]
+- [[seolchong|Seol Chong]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Kim Chunchu

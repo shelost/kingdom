@@ -44,6 +44,12 @@ Temple-trained, clan-ignored — the monk who raised an army from leftovers.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[boksin|Gwishil Boksin]]
+- [[restorationarmy|Baekje Restoration Army]]
+- [[nation-baekje|Baekje]]
+
 ### Often in the same episodes
 
 - [[boksin|Gwishil Boksin]] (2 episodes)

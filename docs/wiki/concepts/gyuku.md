@@ -26,6 +26,11 @@ The horse-ball ranking. Jangsi, mogu, gumun — Surabol’s scoreboard with hors
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (9 episodes)
 
 - The Three Kingdoms: Queen Sunduk

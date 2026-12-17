@@ -26,6 +26,13 @@ Last out with the spare string — pine-kingdom guest until Jumong won the yard.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[nation-jolbon|Buyeo]]
+- [[songyang|Song Yang]]
+- [[yeontabal|Yeon Tabal]]
+
 ### Often in the same episodes
 
 - [[clan-buyeo|Buyeo]] (2 episodes)

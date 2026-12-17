@@ -49,6 +49,17 @@ The Black Dragon. The Black Dragon: the empress’s brother, the emperor’s old
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[jupil|Stallion Mountain]]
+- [[taizong|The Second Emperor]]
+- [[liurengui|Black Tortoise]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[goyeonsu|Go Yunsu]]
+- [[gaozong|The Third Emperor]]
+- [[wuzetian|Wu Zetian]]
+
 ### Often in the same episodes
 
 - [[ashinasheer|Red Dragon]] (2 episodes)

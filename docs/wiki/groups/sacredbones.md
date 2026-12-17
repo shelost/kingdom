@@ -30,6 +30,12 @@ The last women of the Sacred Bone. Dukman, Sungman, Chunmyung — the three Sacr
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sunduk|Queen Sunduk]]
+- [[jinduk|Queen Jinduk]]
+- [[chunmyung|Princess Chunmyung]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

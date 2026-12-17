@@ -26,6 +26,19 @@ A long peerage. No one is senior. That is the whole era.
 - 612: The West dies at the Salsu.
 - 642: Daeya falls. The peer years end.
 
+## Links
+
+### Named in its entry
+
+- [[daeya|Daeya]]
+- [[nation-silla|Silla]]
+- [[han|Hangaram]]
+- [[nation-baekje|Baekje]]
+- [[sabi|Sabi]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-tang|the West]]
+- [[salsu|Salsu]]
+
 ## In the story (1 episode)
 
 - Prologue: Back When Tigers Smoked

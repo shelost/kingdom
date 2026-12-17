@@ -39,6 +39,23 @@ The Second Emperor’s dragon generals. White, Red, Blue, and Black Dragons — 
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+- [[nation-goguryeo|Goguryeo]]
+- [[ashinasheer|Red Dragon]]
+- [[zhangsunwuji|Black Dragon]]
+- [[qibiheli|White Dragon]]
+- [[lishiji|Blue Dragon]]
+- [[jupil|Stallion Mountain]]
+- [[qiang|Qiang]]
+- [[lang-turks|Old Turkic]]
+- [[gaozong|The Third Emperor]]
+- [[fourbeasts|The Four Beasts]]
+- [[northern-nomads|Bukjuk]]
+- [[sword-qibiheli|Spear of the White Dragon]]
+- [[jian|Jian]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

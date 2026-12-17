@@ -37,6 +37,24 @@ The two reapers. One office in the street — two names who argue at every door.
 
 - [[underworld|Underworld]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[kangrim|Kangrim]]
+- [[phrase-kangrims-question|Kangrim's Question]]
+- [[haewonmek|Haewonmek]]
+- [[daeya|Daeya]]
+- [[gotaso|Gotaso]]
+- [[pumsuk|Kim Pumsuk]]
+- [[hwangsan|Yellow Mountain]]
+- [[gyebek|Gyebek]]
+- [[salsu|Salsu]]
+- [[gesomun|Yeon Gesomun]]
+- [[sasu|Snake River]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Snake River

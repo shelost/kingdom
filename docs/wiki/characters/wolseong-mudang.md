@@ -24,6 +24,13 @@ Eighty, paid by four kings, and in no hurry for a fifth.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[moon_palace|Moon Palace]]
+- [[shaman|The Shaman]]
+- [[gujincheon|Gu Jincheon]]
+- [[animal-hangyul|Hangyul]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Jeon

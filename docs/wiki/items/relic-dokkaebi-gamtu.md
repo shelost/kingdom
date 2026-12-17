@@ -36,6 +36,13 @@ The goblins’ cap that hides whatever is under it. Nobody can see what is under
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yongsu|Kim Yongsu]]
+- [[sukhuljong|Prince Suul]]
+- [[surabol|Surabol]]
+- [[ghostchildren|The Ghost Children]]
+
 ### Often in the same episodes
 
 - [[animal-damul|Damul]] (2 episodes)

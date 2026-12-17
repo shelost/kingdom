@@ -30,6 +30,10 @@ Second daughter of the magistrate. Said don’t buy her. Looked away.
 - [[beknyun|The First Daughter]] (Sister)
 - [[sipnyun|The Third Daughter]] (Sister)
 
+### Named in its entry
+
+- [[chunnyun|The Magistrate]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

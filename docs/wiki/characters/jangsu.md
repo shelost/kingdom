@@ -46,6 +46,17 @@ King of Goryeo. Gwanggaeto’s son — let one Silla prince go because the ask w
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[nation-silla|Silla]]
+- [[bokho|Bohae]]
+- [[nulji|Nulji Isagum]]
+- [[jesang|Park Momal]]
+- [[han|Hangaram]]
+- [[gaero|King Gaero]]
+
 ## In the story (2 episodes)
 
 - The Five Precepts: Momal, Gaero

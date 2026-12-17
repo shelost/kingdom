@@ -31,6 +31,18 @@ Feather cap of Samhan. Two feathers on a black cap, and every foreign court knew
 - [[seohyeon|Kim Seohyun]]
 - [[muryuk|Kim Muryuk]]
 
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[nation-gaya|Gaya]]
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[innerroom|Lamp, Table and Mirror]]
+- [[sangtu|Sangtu]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

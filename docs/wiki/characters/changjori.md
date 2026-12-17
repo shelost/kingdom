@@ -35,6 +35,14 @@ Prime minister of Goguryeo. The man who put a branch in his cap and hoped the ot
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[dalga|Dalga]]
+- [[dolgo|Prince Dolgo]]
+- [[biryu|Biryu]]
+- [[micheon|King Micheon]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

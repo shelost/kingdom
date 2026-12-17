@@ -33,6 +33,12 @@ The guardian of Bear Fortress who handed his king to the West.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ungjin|Bear Fortress]]
+- [[nation-tang|the West]]
+- [[euija|King Euija]]
+
 ### Often in the same episodes
 
 - [[chunbok|Satek Chunbok]] (4 episodes)

@@ -55,6 +55,12 @@ River nymph · Habek’s youngest daughter. Habek’s daughter, cast out for the
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[habek|Habek]]
+- [[haemosu|Haemosu]]
+- [[jumong|Jumong]]
+
 ### Often in the same episodes
 
 - [[jumong|Jumong]] (3 episodes)

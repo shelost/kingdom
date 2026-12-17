@@ -39,6 +39,12 @@ Brother and the dream-buyer. He gives the marshal’s house a queen’s sister-i
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munhee|Munhee]]
+- [[yushin|Kim Yushin]]
+- [[chunchu|King Muyeol]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

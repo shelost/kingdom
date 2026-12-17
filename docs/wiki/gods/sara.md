@@ -53,6 +53,24 @@ The Gardener. Class I of 삼계 — active flower-warden after Father Sara retir
 - [[musokgods|Musok Gods]]
 - [[four_divisions|The Three Realms]]
 
+### Named in its entry
+
+- [[four_divisions|The Three Realms]]
+- [[saradoryeong|Sara]]
+- [[living_world|Living World]]
+- [[jacheongbi|Jachungbi]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[hwanin|Hannim]]
+- [[western_flower_field|Western Flower Field]]
+- [[underworld|Underworld]]
+- [[chunnyun|The Magistrate]]
+- [[twelve_passes|Twelve Mountain Passes]]
+- [[three_colored_rivers|Three Colored Rivers]]
+- [[wongang|Wonganghami]]
+- [[mundoryeong|Mun Doryung]]
+- [[gotaso|Gotaso]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (4 episodes)

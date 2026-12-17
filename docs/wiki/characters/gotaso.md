@@ -61,6 +61,13 @@ A love-obsessed girl of fourteen. Her father would burn kingdoms to bring her ho
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[pumsuk|Kim Pumsuk]]
+- [[daeya|Daeya]]
+- [[western_flower_field|Western Flower Field]]
+- [[sara|Hallakgungi]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (11 episodes)

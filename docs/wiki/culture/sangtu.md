@@ -20,6 +20,17 @@ The Samhan man’s topknot. The hair is never cut. It is wound up on the crown, 
 - Arc: Hair is a gift from the parents and is not cut. A boy’s is let down and braided; on the day he is a man it is twisted, wound up on the crown and bound with white cloth, and from then on he is counted. The jougwan sits over it, its feathers standing up from the knot. In the chronicle a man whose topknot is cut has lost his place, and no one needs to be told what it means. In the attire hall the topknot is the default head of every Samhan man.
 - Nature: RECORD: the account of the Han in Records of the Three Kingdoms 30 says the men go “bare-headed, with the topknot showing” (魁頭露紒), which struck the Chinese writer as wild. The Shiji says that when Wiman came east to Old Joseon he “wound his hair up in a topknot and put on the clothes of the barbarians” (魋結蠻夷服): the topknot was how he passed for one of them. FINDS: the Goguryeo tomb murals show it on wrestlers, hunters and servants, bare or under the feather cap. NOT THE SAMHAN’S ALONE: Chinese men also gathered their hair on the crown, but kept it under a cap or the futou; going out with the knot bare was what marked the Samhan. INVENTION: the chronicle’s reading of it as a vow, and the strip of white cloth that binds the knot at its foot in every picture and model: no record gives the binding a colour, and white is the Samhan people’s own (the author’s rule, 2026-12-07).
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[han|Hangaram]]
+- [[era-three|Three Kingdoms]]
+- [[nation-joseon|Joseon]]
+- [[nation-goguryeo|Goguryeo]]
+- [[clothing-jougwan|Jougwan]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Munmu

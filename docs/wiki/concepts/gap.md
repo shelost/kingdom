@@ -31,6 +31,22 @@ A spiritual barrier between realms. Always Gȧap. Pronounced Gawp. The wall a gu
 
 - [[musok|Musok]]
 
+### Named in its entry
+
+- [[gut|Gŭt]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[gap-heaven-earth|Heaven–Earth Gȧap]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[gap-over-under|Overworld–Underworld Gȧap]]
+- [[living_world|Living World]]
+- [[underworld|Underworld]]
+- [[gap-human-spirit|Human–Spirit Gȧap]]
+- [[gap-human-nature|Human–Nature Gȧap]]
+- [[gap-birth-death|Birth–Death Gȧap]]
+- [[samsin|Samsin]]
+- [[yongnyeo|Gusamsin]]
+
 ## In the story (13 episodes)
 
 - The Three Kingdoms: Jade Gate Valley

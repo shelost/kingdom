@@ -49,6 +49,18 @@ The Red Dragon. The Red Dragon: a prince of the Turkic royal house, riding for t
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[lang-turks|Old Turkic]]
+- [[northern-nomads|Bukjuk]]
+- [[nation-tang|the West]]
+- [[taizong|The Second Emperor]]
+- [[hwanung|Hwanung]]
+- [[han|Hangaram]]
+- [[jupil|Stallion Mountain]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gaozong|The Third Emperor]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (3 episodes)

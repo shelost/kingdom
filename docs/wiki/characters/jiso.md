@@ -41,6 +41,15 @@ Queen dowager of Silla. Beopheung’s daughter; she held the crown until her boy
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[beopheung|King Buphung]]
+- [[ipjong|Galmunwang Ipjong]]
+- [[jinheung|Kim Sumek]]
+- [[sukhuljong|Prince Suul]]
+- [[manho|Lady Manho]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: King Jinhung

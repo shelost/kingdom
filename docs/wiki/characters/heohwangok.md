@@ -56,6 +56,10 @@ First queen of Golden Gaya. Sailed in from a country nobody had heard of, and ke
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[geumgwan|Golden Gaya]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (5 episodes)

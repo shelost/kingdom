@@ -26,6 +26,17 @@ Gate Guardian. Armed monk at the gate of the western heavens. Drink, then walk.
 - Keeps the gate of the western heavens, and the spring on that threshold.
 - Fights Kangrim for days. Loses the gate when Kangrim drinks, then crawls under the glaive.
 
+## Links
+
+### Named in its entry
+
+- [[hwadeok|Hwaduk]]
+- [[bari|Bari]]
+- [[kangrim|Kangrim]]
+- [[yaksu|Ocean of Life]]
+- [[tattoo|The Tattooed South]]
+- [[beadsovergold|Beads over Gold]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Grim Reaper

@@ -44,6 +44,26 @@ The iron confederacy. Not one crown — a league of iron harbours and hill court
 - [[heohwangok|Queen Hu]]
 - [[guhae|Kim Guhae]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[ibiga|Ibiga]]
+- [[jeonggyeon|Lady of the Right View]]
+- [[suro|King Suro]]
+- [[ijinasi|King Ijinasi]]
+- [[heohwangok|Queen Hu]]
+- [[geumgwan|Golden Gaya]]
+- [[daegaya|Great Gaya]]
+- [[ara|Water Gaya]]
+- [[yushin|Kim Yushin]]
+- [[jinheung|Kim Sumek]]
+- [[sadaham|Sadaham]]
+- [[nakdong|Nakdong]]
+- [[resource-iron|Iron]]
+- [[nation-yamato|the East]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (36 episodes)
 
 - The Three Kingdoms: Harmony Council, King Jinhung, Deer Rock Council, Commander Yeon, High Summit, King Gwanggeto

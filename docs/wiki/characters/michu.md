@@ -34,6 +34,12 @@ wiki: /wiki?id=michu
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[alji|Kim Alji]]
+- [[tomb-michuneung|Tomb of King Michu]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Alji

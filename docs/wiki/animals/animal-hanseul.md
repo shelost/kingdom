@@ -36,6 +36,17 @@ Kim Yushin’s last horse. The last horse Yushin names — white against Gyebek�
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[gyebek|Gyebek]]
+- [[chwiri|Prosperity Mountain]]
+- [[animal-hangyul|Hangyul]]
+- [[hwangsan|Yellow Mountain]]
+- [[animal-gomanari|Gomanari]]
+- [[pyongyang|Pyongyang]]
+- [[animal-hanbyul|Hanbyul]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Jeon

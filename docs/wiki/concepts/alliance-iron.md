@@ -26,6 +26,17 @@ Goguryeo and Silla. A rescue with a master attached.
 - 418: Jesang brings the brothers home. The subject starts to stand up.
 - 433: Silla turns to Baekje. The iron is finished.
 
+## Links
+
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[nation-baekje|Baekje]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[jesang|Park Momal]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -28,6 +28,15 @@ Father, Spirit, Son. God, Holy Spirit, Jesus Christ — Class S together.
 - [[jesus|Jesus Christ]]
 - [[christianity|Christianity]]
 
+### Named in its entry
+
+- [[godfather|God]]
+- [[holyspirit|Holy Spirit]]
+- [[jesus|Jesus Christ]]
+- [[christianity|Christianity]]
+- [[hwanin|Hannim]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

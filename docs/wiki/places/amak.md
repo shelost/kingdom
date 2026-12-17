@@ -30,6 +30,10 @@ City / Fortress. The pass-fort on the Unbong saddle. In 602 Silla thought it had
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[chuhang|Chuhang]] (2 episodes)

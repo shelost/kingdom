@@ -50,6 +50,15 @@ Nulji Isagum, 19th of Silla. Had two brothers in other countries, and one man wh
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[jesang|Park Momal]]
+- [[bokho|Bohae]]
+- [[miseheun|Mihae]]
+- [[nation-yamato|the East]]
+- [[heaven|Sky]]
+
 ### Often in the same episodes
 
 - [[han|Hangaram]] (2 episodes)

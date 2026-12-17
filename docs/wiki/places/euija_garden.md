@@ -35,6 +35,14 @@ The pine, the board, the jar. The walled rear garden of the Sabi palace. One old
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[sabi|Sabi]]
+- [[euija|King Euija]]
+- [[deer_rock|Deer Rock]]
+- [[kingmu|King Mu]]
+- [[innerroom|Lamp, Table and Mirror]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Prince Euija

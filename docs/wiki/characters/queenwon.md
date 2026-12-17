@@ -47,6 +47,13 @@ Queen of Goryeo. First hall. The story that puts Hodong on the floor.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[hodong|Hodong]]
+- [[daemusin|King Daemusin]]
+- [[nakrang|Nakrang]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (13 episodes)

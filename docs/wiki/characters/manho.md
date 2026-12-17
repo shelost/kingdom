@@ -40,6 +40,15 @@ Ipjong’s daughter, Dongnyun’s wife — mother of the three brothers who spli
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[ipjong|Galmunwang Ipjong]]
+- [[dongnyun|Crown Prince Dongnyun]]
+- [[jinheung|Kim Sumek]]
+- [[sukhuljong|Prince Suul]]
+- [[baekban|Kim Baekban]]
+- [[gukban|Kim Gukban]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Harmony Council

@@ -34,6 +34,15 @@ wiki: /wiki?id=namhae
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[shaman|The Shaman]]
+- [[hyukgose|Hyukgosé]]
+- [[alyoung|Lady Alyoung]]
+- [[yuri_isageum|Nuri Isageum]]
+- [[talhae|Suk Talhae]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Talhae

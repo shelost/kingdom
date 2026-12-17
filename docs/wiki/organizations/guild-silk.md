@@ -35,6 +35,13 @@ Royal Guild of silk, dye and the needle. Purple for the six top ranks, crimson f
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[wa|Yamato]]
+- [[nation-yamato|the East]]
+- [[mojin|Mojin]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: King Muyeol

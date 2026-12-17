@@ -40,6 +40,17 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[heaven|Sky]]
+- [[godfather|God]]
+- [[sobyeol|Sobyul]]
+- [[living_world|Living World]]
+- [[haemosu|Haemosu]]
+- [[samsin|Samsin]]
+- [[jeonggyeon|Lady of the Right View]]
+- [[nation-gaya|Gaya]]
+
 ### Often in the same episodes
 
 - [[bidam|Bidam]] (2 episodes)

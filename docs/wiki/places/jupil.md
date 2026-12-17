@@ -33,6 +33,11 @@ Mountain. Stallion Mountain. Taizong destroys a Goguryeo field army here in the 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[taizong|The Second Emperor]]
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (3 episodes)

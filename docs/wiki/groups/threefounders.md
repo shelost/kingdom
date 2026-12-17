@@ -27,6 +27,18 @@ Founders of the Three Kingdoms. Hyukgosé, Jumong, Onjo — the three founders o
 - [[onjo|Onjo]]
 - [[hyukgose|Hyukgosé]]
 
+### Named in its entry
+
+- [[era-three|Three Kingdoms]]
+- [[hyukgose|Hyukgosé]]
+- [[jumong|Jumong]]
+- [[onjo|Onjo]]
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[foundingsix|The Six Elders]]
+- [[sobi|Queen Buyeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

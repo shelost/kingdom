@@ -35,6 +35,26 @@ The Eastern Islands. The islands east of Samhan. Yamato · 왜국 until 670, whe
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-yamato|the East]]
+- [[resource-gold|Gold]]
+- [[clothing-jougwan|Jougwan]]
+- [[asuka|Asuka]]
+- [[nation-baekje|Baekje]]
+- [[buddhism|Buddhism]]
+- [[port-naniwa|Naniwa]]
+- [[sabi|Sabi]]
+- [[easterncourt|The Eastern Court]]
+- [[hwa|Huaxia]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[nation-tang|the West]]
+- [[jesus|Jesus Christ]]
+- [[heaven|Sky]]
+- [[hwanung|Hwanung]]
+- [[munmu|King Munmu]]
+
 ## In the story (3 episodes)
 
 - The Five Precepts: King Euija

@@ -27,6 +27,11 @@ Gumil’s fellow yellow-sleeve at Daeya — treason as the only promotion left.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[gumil|Gumil]]
+- [[daeya|Daeya]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

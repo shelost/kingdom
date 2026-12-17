@@ -34,6 +34,15 @@ Second son of the last Gaya king — learned the Surabol accent first.
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[surabol|Surabol]]
+- [[guhae|Kim Guhae]]
+- [[noribu|Kim Nori]]
+- [[nation-silla|Silla]]
+- [[muryuk|Kim Muryuk]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Muryuk

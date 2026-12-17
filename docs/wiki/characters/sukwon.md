@@ -56,6 +56,17 @@ Bidam’s father. “Rather a righteous traitor than an unrighteous king.”
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinji|Kim Saryun]]
+- [[jinheung|Kim Sumek]]
+- [[mishil|Mishil]]
+- [[bidam|Bidam]]
+- [[yongsu|Kim Yongsu]]
+- [[hwarang|The Hwarang]]
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

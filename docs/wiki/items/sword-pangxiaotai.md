@@ -29,6 +29,15 @@ Four Beast Weapons · 鐵鞭. The iron mace — eleven joints like a bamboo cane
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[gunbian|Staff and Mace]]
+- [[gaozong|The Third Emperor]]
+- [[fourbeasts|The Four Beasts]]
+- [[sasu|Snake River]]
+- [[pangxiaotai|White Tiger]]
+- [[era-three|Three Kingdoms]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

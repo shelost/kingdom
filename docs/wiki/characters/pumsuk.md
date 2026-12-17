@@ -52,6 +52,16 @@ Guardian of Daeya Fortress. A Surabol noble boy — still startled by a woman wh
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[event-daeya|Siege of Daeya]]
+- [[surabol|Surabol]]
+- [[munmu|King Munmu]]
+- [[hwarang_yard|Hwarang Yard]]
+- [[gotaso|Gotaso]]
+- [[daeya|Daeya]]
+- [[hwarang|The Hwarang]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (7 episodes)

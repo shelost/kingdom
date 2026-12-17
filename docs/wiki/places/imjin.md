@@ -30,6 +30,11 @@ One of the Seven Great Rivers. The ford you face — 더덜나루 in the old ton
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sevengreatrivers|The Seven Great Rivers]]
+- [[han|Hangaram]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (2 episodes)

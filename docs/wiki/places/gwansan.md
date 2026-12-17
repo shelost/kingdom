@@ -33,6 +33,13 @@ City / Fortress. Where Jinhung’s betrayal ended: King Sung of Baekje was caugh
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[jinheung|Kim Sumek]]
+- [[kingsung|King Sung]]
+- [[nation-baekje|Baekje]]
+- [[dodo|Dodo]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

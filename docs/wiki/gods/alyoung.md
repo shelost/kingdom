@@ -44,6 +44,13 @@ First queen of Surabol. Born from a Chicken Dragon’s rib at Alyungjung — mat
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[alyoung_well|Alyoung Well]]
+- [[hyukgose|Hyukgosé]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[han|Hangaram]] (2 episodes)

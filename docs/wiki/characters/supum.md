@@ -37,6 +37,14 @@ High Councillor (상대등) of the Harmony Council. Succeeds Eulje in the first 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[harmonycouncil|The Harmony Council]]
+- [[euljae|Euljé]]
+- [[jinduk|Queen Jinduk]]
+- [[queenwon|Queen Won]]
+- [[bidam|Bidam]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Gi

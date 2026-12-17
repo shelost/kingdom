@@ -29,6 +29,12 @@ Mountain. The pass on Baekje’s eastern door. Sunchung begged from prison that 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[seongchung|Sunchung]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[chunbok|Satek Chunbok]] (2 episodes)

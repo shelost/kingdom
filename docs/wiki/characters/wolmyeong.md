@@ -30,6 +30,11 @@ Gukban’s wife, Jinduk’s mother — Park clan, named in the annals and almost
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[gukban|Kim Gukban]]
+- [[jinduk|Queen Jinduk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

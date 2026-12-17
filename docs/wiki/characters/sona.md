@@ -26,6 +26,13 @@ He had already chosen a battlefield death. The hemp picked the day.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[clothmoney|Cloth Money]]
+- [[nation-baekje|Baekje]]
+- [[mohe|Malgal]]
+- [[munmu|King Munmu]]
+
 ## In the story (1 episode)
 
 - Tales: Changhae Yeoksa

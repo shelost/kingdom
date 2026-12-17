@@ -42,6 +42,16 @@ One of the Three Capitals. Goguryeo’s capital from the year 3 until 427, then 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[hwando|Hwando]]
+- [[amnok|Amnok]]
+- [[jangsu|King Jangsu]]
+- [[pyongyang|Pyongyang]]
+- [[hanrites|The Sowing and Harvest Rites]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (3 episodes)

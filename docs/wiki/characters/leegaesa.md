@@ -32,6 +32,10 @@ The Summit’s mouth the day the word traitor was first set on Yeon’s name; he
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+
 ## In the story (1 episode)
 
 - Iron Will: The Revolt

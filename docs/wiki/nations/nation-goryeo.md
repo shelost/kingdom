@@ -37,6 +37,18 @@ Wang Gun’s kingdom. The crown that finishes the three charges. Songak is the c
 
 - [[samhan|Samhan]]
 
+### Named in its entry
+
+- [[wanggun|Wang Geon]]
+- [[threegreatsins|The Three Great Sins]]
+- [[imperialarmada|the Imperial Armada]]
+- [[nation-yamato|the East]]
+- [[gyeongsun|King Gyeongsun]]
+- [[kyunhwon|Kyun Hwon]]
+- [[singeom|Kyun Singum]]
+- [[nation-tamla|Tamla]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

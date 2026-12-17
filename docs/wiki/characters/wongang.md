@@ -36,6 +36,16 @@ Hallakgungi’s mother. Left at the magistrate’s house. Said no from loyalty f
 - [[saradoryeong|Sara]] (Husband)
 - [[sara|Hallakgungi]] (Son)
 
+### Named in its entry
+
+- [[sara|Hallakgungi]]
+- [[chunnyun|The Magistrate]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[sipnyun|The Third Daughter]]
+- [[saradoryeong|Sara]]
+- [[three_colored_rivers|Three Colored Rivers]]
+- [[baduk|Baduk]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

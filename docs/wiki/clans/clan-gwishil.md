@@ -29,6 +29,14 @@ House of Gwishil Boksin. Not Eight-Clan furniture — the muscle that builds the
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[boksin|Gwishil Boksin]]
+- [[restorationarmy|Baekje Restoration Army]]
+- [[deer_rock|Deer Rock]]
+- [[sabi|Sabi]]
+- [[shaman|The Shaman]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

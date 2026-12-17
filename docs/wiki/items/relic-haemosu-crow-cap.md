@@ -36,6 +36,17 @@ Crow feathers of the sun. Heaven’s hat. It does not come back to confirm a kin
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[heaven|Sky]]
+- [[samjogo|The Three-Legged Crow]]
+- [[yuhwa|Lady Yuhwa]]
+- [[micheon|King Micheon]]
+- [[gesomun|Yeon Gesomun]]
+- [[sadaham|Sadaham]]
+- [[godking|The God King]]
+- [[nation-jolbon|Buyeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

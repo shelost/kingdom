@@ -27,6 +27,19 @@ The older divide, long before 1945. Two peoples on one peninsula, split by a Chi
 - 632: A queen takes the southern throne. The north laughs.
 - 668: The north falls to a southern king. The south has its answer.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-baekje|Baekje]]
+- [[han|Hangaram]]
+- [[yemaek|The Northerners (Yemaek)]]
+- [[sobi|Queen Buyeo]]
+- [[nation-goguryeo|Goguryeo]]
+- [[threehan|The Three Han]]
+- [[hansagun|The Four Han Commanderies]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

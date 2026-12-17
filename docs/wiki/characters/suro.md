@@ -58,6 +58,10 @@ Founder of Golden Gaya. Came out of the first egg, and walked down to the beach 
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[geumgwan|Golden Gaya]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (5 episodes)

@@ -31,6 +31,16 @@ The wooden warrant where the next name rises in red. Nobody writes the name. It 
 
 - [[kangrim|Kangrim]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[nation-tamla|Tamla]]
+- [[underworld|Underworld]]
+- [[kangrim|Kangrim]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

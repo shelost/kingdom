@@ -35,6 +35,13 @@ Guildmaster of the Builders (사공부 공장). Silla asked Baekje for a pagoda.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[guild-builders|The Builders’ Guild]]
+- [[royalguilds|The Royal Guilds]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Kim Yongsu

@@ -24,6 +24,12 @@ The end of a row, and of a line. A family turns on its own meat.
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[sara|Hallakgungi]]
+- [[chunnyun|The Magistrate]]
+- [[jacheongbi|Jachungbi]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

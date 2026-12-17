@@ -29,6 +29,10 @@ City / Fortress. Star Gaya (星山, the Star Mountain), the Gaya nearest the eas
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

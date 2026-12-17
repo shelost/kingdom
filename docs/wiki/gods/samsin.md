@@ -47,6 +47,28 @@ Goddess of Life & Birth. Was the Sky Princess. Beat the Dragon Lady. Opens the b
 - [[pantheon|The Pantheon]]
 - [[four_divisions|The Three Realms]]
 
+### Named in its entry
+
+- [[yongnyeo|Gusamsin]]
+- [[rabbitking|Rabbit King]]
+- [[living_world|Living World]]
+- [[dragonking|Dragon King]]
+- [[flower-life|Life Flower]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[western_flower_field|Western Flower Field]]
+- [[kangrim|Kangrim]]
+- [[narim|Narim]]
+- [[hyulle|Hyullé]]
+- [[golhwa|Golhwa]]
+- [[sobyeol|Sobyul]]
+- [[ibiga|Ibiga]]
+- [[haemosu|Haemosu]]
+- [[pantheon|The Pantheon]]
+- [[yumla|Yumla]]
+- [[suhoryong|Suhoryong]]
+- [[queenwon|Queen Won]]
+- [[four_divisions|The Three Realms]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (5 episodes)

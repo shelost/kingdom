@@ -33,6 +33,13 @@ A fox the houses invented later. The houses later put a pale fox on Yuhwa’s ro
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[yuhwa|Lady Yuhwa]]
+- [[habek|Habek]]
+- [[haemosu|Haemosu]]
+- [[animal-samjogo|Samjogo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -29,6 +29,12 @@ Four Great Weapons · 劍. The straight sword, gentleman of the hundred weapons 
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[sword-qibiheli|Spear of the White Dragon]]
+- [[jian|Jian]]
+- [[jupil|Stallion Mountain]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

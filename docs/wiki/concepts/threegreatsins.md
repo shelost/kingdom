@@ -33,6 +33,27 @@ The first crown’s mission, and the king still owed. They had the work. A secon
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[baekjeshaman|Baekje Shaman]]
+- [[sabi|Sabi]]
+- [[nation-silla|Silla]]
+- [[chunchu|King Muyeol]]
+- [[nation-tamla|Tamla]]
+- [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[samhan|Samhan]]
+- [[kingforall|The King for All]]
+- [[godking|The God King]]
+- [[wanggun|Wang Geon]]
+- [[nation-goguryeo|Goguryeo]]
+- [[imperialarmada|the Imperial Armada]]
+- [[gyeongsun|King Gyeongsun]]
+- [[kyunhwon|Kyun Hwon]]
+- [[nation-later-baekje|Later Baekje]]
+- [[singeom|Kyun Singum]]
+- [[era-three|Three Kingdoms]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

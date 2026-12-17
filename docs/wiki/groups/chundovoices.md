@@ -30,6 +30,12 @@ Teacher and rising. Choe Je-u, Jeon Bong-jun — the name and the spring.
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[choejeu|Choe Je-u]]
+- [[jeonbongjun|Jeon Bong-jun]]
+- [[chundo|Chundo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

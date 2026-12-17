@@ -44,6 +44,13 @@ Prince of Goguryeo. The brother people smiled for. His king called that treason.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[bongsang|King Bongsang]]
+- [[suchun|King Suchun]]
+- [[micheon|King Micheon]]
+
 ### Often in the same episodes
 
 - [[alji|Kim Alji]] (2 episodes)

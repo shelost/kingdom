@@ -26,6 +26,22 @@ The south before the kingdoms. Seventy-eight small countries south of the comman
 - 246: The Han chiefs attack the commandery at Giri. The governor of Daifang is killed; the Han are broken.
 - 280: About now the account of the Han is written down in the Records of the Three Kingdoms.
 
+## Links
+
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[era-three|Three Kingdoms]]
+- [[han|Hangaram]]
+- [[beadsovergold|Beads over Gold]]
+- [[ironmoney|Iron Money]]
+- [[nation-tang|the West]]
+- [[samhan|Samhan]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-joseon|Joseon]]
+
 ## In the story (5 episodes)
 
 - The Five Precepts: Momal

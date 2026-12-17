@@ -65,6 +65,20 @@ First of the five — Satek’s eldest, stripped of the crown-prince mark.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-satek|Satek]]
+- [[euija|King Euija]]
+- [[ungo|Queen Ungo]]
+- [[hyo|Prince Hyo]]
+- [[sabi|Sabi]]
+- [[gotaso|Gotaso]]
+- [[munmu|King Munmu]]
+- [[baekgang|White River]]
+- [[pung|Prince Pung]]
+- [[yun|Prince Yun]]
+- [[nation-baekje|Baekje]]
+
 ### Often in the same episodes
 
 - [[sabi|Sabi]] (8 episodes)

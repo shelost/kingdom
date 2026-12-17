@@ -39,6 +39,17 @@ First wife’s son. The heir from Buyeo who costs Sosuno a kingdom.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sobi|Queen Buyeo]]
+- [[sosuno|Sosuno]]
+- [[ladyye|Lady Ye]]
+- [[jumong|Jumong]]
+- [[onjo|Onjo]]
+- [[biryu|Biryu]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

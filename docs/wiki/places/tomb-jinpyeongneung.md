@@ -32,6 +32,17 @@ Round earth mound · tomb. Round earth mound, c. 632. King Jinpyung. Speculation
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinpyung|King Jinpyung]]
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[tomb-seondeokneung|Tomb of Queen Sunduk]]
+- [[chunchu|King Muyeol]]
+- [[yushin|Kim Yushin]]
+- [[sunduk|Queen Sunduk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

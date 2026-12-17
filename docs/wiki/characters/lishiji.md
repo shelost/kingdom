@@ -54,6 +54,14 @@ The Blue Dragon. The Blue Dragon: the old marshal who served both dragon and bea
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[pyongyang|Pyongyang]]
+- [[taizong|The Second Emperor]]
+- [[gaozong|The Third Emperor]]
+- [[fourdragons|The Four Dragons]]
+- [[fourbeasts|The Four Beasts]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (6 episodes)

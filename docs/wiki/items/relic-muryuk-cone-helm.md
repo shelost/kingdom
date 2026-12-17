@@ -35,6 +35,18 @@ Tall steel cone, purple plume. It stayed on through the surrender. It came off f
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[daegaya|Great Gaya]]
+- [[heaven|Sky]]
+- [[chunchu_study|Chunchu’s Study]]
+- [[seohyeon|Kim Seohyun]]
+- [[godking|The God King]]
+- [[nation-gaya|Gaya]]
+- [[chunchu|King Muyeol]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (8 episodes)

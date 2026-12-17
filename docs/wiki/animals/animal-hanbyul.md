@@ -33,6 +33,11 @@ Kim Yushin’s first horse. Yushin’s first horse; took a sleeping rider where 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[cheongwan|Chungwan]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Jeon

@@ -26,6 +26,15 @@ The spear. The weapon that actually wins the battles. Every army of the age is m
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[ansi|Ansi]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[samhan|Samhan]]
+- [[nation-yamato|the East]]
+- [[era-three|Three Kingdoms]]
+
 ## In the story (26 episodes)
 
 - The Three Kingdoms: Jade Gate Valley

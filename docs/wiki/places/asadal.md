@@ -25,6 +25,12 @@ City / Fortress. Dangun’s city, and later Wanggum — the capital of Old Joseo
 
 - [[rel-hwanung-ungnyeo|Hwanung & Ungnyeo]]
 
+### Named in its entry
+
+- [[dangun|Dangun]]
+- [[nation-joseon|Joseon]]
+- [[han|Hangaram]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Dangun

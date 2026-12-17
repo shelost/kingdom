@@ -27,6 +27,17 @@ The short horn bow of the north. Short enough to shoot from a horse turned backw
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[lang-buyeo|Buyeo language]]
+- [[jumong|Jumong]]
+- [[hwarang|The Hwarang]]
+- [[era-three|Three Kingdoms]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nakrang|Nakrang]]
+- [[hwa|Huaxia]]
+- [[samhan|Samhan]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Emperor

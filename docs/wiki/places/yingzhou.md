@@ -25,6 +25,10 @@ City / Fortress. The empire’s last walled town before the Liao — old Liuchen
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - Epilogue: Four Dragons

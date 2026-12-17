@@ -38,6 +38,19 @@ The defenders in the Hall of Heroes. The short list of men who stopped an empire
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[munduk|Ulchi Munduk]]
+- [[nation-tang|the West]]
+- [[han|Hangaram]]
+- [[yangmanchun|The Guardian]]
+- [[taizong|The Second Emperor]]
+- [[gesomun|Yeon Gesomun]]
+- [[namseng|Yeon Namseng]]
+- [[ansi|Ansi]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

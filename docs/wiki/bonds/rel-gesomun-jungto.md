@@ -40,6 +40,16 @@ The strict brother and the soft. One house, two roofs — the drill hall and the
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[namseng|Yeon Namseng]]
+- [[jungto|Yeon Jungto]]
+- [[namgun|Yeon Namgun]]
+- [[namsan|Yeon Namsan]]
+- [[nation-silla|Silla]]
+- [[resource-iron|Iron]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

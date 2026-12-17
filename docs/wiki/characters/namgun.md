@@ -50,6 +50,18 @@ wiki: /wiki?id=namgun
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[jungto|Yeon Jungto]]
+- [[sooyoung|Yeon Sooyoung]]
+- [[namseng|Yeon Namseng]]
+- [[gesomun|Yeon Gesomun]]
+- [[pyongyang|Pyongyang]]
+- [[nation-silla|Silla]]
+- [[gungye|Gung Ye]]
+- [[wanggun|Wang Geon]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (7 episodes)

@@ -32,6 +32,15 @@ The old name, worn again. Kyun Hwon calls the southwest Baekje, and for thirty-s
 
 - [[samhan|Samhan]]
 
+### Named in its entry
+
+- [[kyunhwon|Kyun Hwon]]
+- [[nation-baekje|Baekje]]
+- [[nakdong|Nakdong]]
+- [[wanggun|Wang Geon]]
+- [[suhoryong|Suhoryong]]
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Buyeo Euija

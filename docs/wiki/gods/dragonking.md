@@ -27,6 +27,12 @@ Father of the Dragon Lady. He keeps the sea, and tells her to eat.
 
 - [[yongnyeo|Gusamsin]] (Daughter)
 
+### Named in its entry
+
+- [[yongnyeo|Gusamsin]]
+- [[nation-yamato|the East]]
+- [[living_world|Living World]]
+
 ### Often in the same episodes
 
 - [[kangrim|Kangrim]] (2 episodes)

@@ -54,6 +54,13 @@ Third Emperor of the West (Gaozong). Decent, earnest — filling shoes that were
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[chunchu|King Muyeol]]
+- [[taizong|The Second Emperor]]
+- [[gap|Gȧap]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (7 episodes)

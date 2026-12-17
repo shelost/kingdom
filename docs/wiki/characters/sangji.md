@@ -47,6 +47,15 @@ Held Imjon for the BRA — then won the West’s wars until the West invented a 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[restorationarmy|Baekje Restoration Army]]
+- [[nation-tang|the West]]
+- [[sabi|Sabi]]
+- [[clan-satek|Satek]]
+- [[elderyunbi|Elder Yunbi]]
+- [[imjon|Imjon Fortress]]
+
 ### Often in the same episodes
 
 - [[liurengui|Black Tortoise]] (3 episodes)

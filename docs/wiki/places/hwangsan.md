@@ -37,6 +37,10 @@ Mountain. Field of the disputed blade — Yellow Mountain, where Hundred-Victori
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[gyebek|Gyebek]]
+
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (8 episodes)

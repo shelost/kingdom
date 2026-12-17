@@ -41,6 +41,37 @@ The huts, beside the temples. The norm of the first book. The Old Gods, by the e
 - [[gap|Gȧap]]
 - [[gut|Gŭt]]
 
+### Named in its entry
+
+- [[bari|Bari]]
+- [[samsin|Samsin]]
+- [[kangrim|Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gukmu|The Gukmu]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-baekje|Baekje]]
+- [[shaman|The Shaman]]
+- [[sobi|Queen Buyeo]]
+- [[nation-silla|Silla]]
+- [[nation-tamla|Tamla]]
+- [[sabi|Sabi]]
+- [[euija|King Euija]]
+- [[wonhyo|Wonhyo]]
+- [[ilsim|Ilsim]]
+- [[buddha|The Buddha]]
+- [[kyunhwon|Kyun Hwon]]
+- [[gut|Gŭt]]
+- [[gap|Gȧap]]
+- [[buddhism|Buddhism]]
+- [[hwanin|Hannim]]
+- [[hwanung|Hwanung]]
+- [[dangun|Dangun]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[sara|Hallakgungi]]
+- [[nation-tang|the West]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Wa

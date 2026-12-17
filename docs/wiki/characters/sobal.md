@@ -44,6 +44,12 @@ Prince of Goguryeo. One eye, a loud spring, and a chair that was never empty.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[suchun|King Suchun]]
+- [[ilu|Prince Ilu]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

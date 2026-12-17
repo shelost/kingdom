@@ -40,6 +40,15 @@ Queen consort of Silla. Jinpyung’s queen — named for the Buddha’s mother, 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[jinpyung|King Jinpyung]]
+- [[buddha|The Buddha]]
+- [[sunduk|Queen Sunduk]]
+- [[chunmyung|Princess Chunmyung]]
+- [[sunhwa|Princess Sunhwa]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

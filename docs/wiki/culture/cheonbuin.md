@@ -26,6 +26,14 @@ What Hwanung brought down from Heaven. Three seals of Heaven, never named: the c
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[hwanung|Hwanung]]
+- [[heaven|Sky]]
+- [[relic-dangun-paljuryeong|Octagonal Bell of Hwanung]]
+- [[hwanin|Hannim]]
+- [[nation-joseon|Joseon]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Dangun

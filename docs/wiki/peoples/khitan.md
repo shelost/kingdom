@@ -30,6 +30,12 @@ Riders of the Shira Muren. Steppe tribes — steal horses, sell them back, and k
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gwanggaeto|King Gwanggeto]]
+- [[nation-tang|the West]]
+
 ## In the story (5 episodes)
 
 - The Three Kingdoms: High Summit, King Gwanggeto

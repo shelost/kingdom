@@ -34,6 +34,21 @@ The Way Yeon tried to import. A Tang shelf. Yeon brings it against the monks. It
 - [[daoistgods|Daoist Gods]]
 - [[daoistvoices|Daoist Voices]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gukmu|The Gukmu]]
+- [[daoistgods|Daoist Gods]]
+- [[yuanshi|Primordial Lord]]
+- [[lingbao|Treasure Lord]]
+- [[daode|Way Lord]]
+- [[jadeemperor|Jade Emperor]]
+- [[musok|Musok]]
+- [[buddhism|Buddhism]]
+- [[pyongyang|Pyongyang]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Yeon Namseng

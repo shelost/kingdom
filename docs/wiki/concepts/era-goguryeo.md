@@ -33,6 +33,15 @@ The north writes the list. A century in which the other two arrange themselves a
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[gaero|King Gaero]]
+- [[nation-baekje|Baekje]]
+- [[jangsu|King Jangsu]]
+- [[gwanggaeto|King Gwanggeto]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

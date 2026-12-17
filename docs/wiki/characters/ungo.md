@@ -52,6 +52,18 @@ Euija’s wife, Hyo’s mother — consort rooms against the Satek sleeve.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[euija|King Euija]]
+- [[hyo|Prince Hyo]]
+- [[clan-satek|Satek]]
+- [[queensatek|Queen Satek]]
+- [[courtmaid|The Court Maids]]
+- [[clan-jinmo|Jinmo]]
+- [[elderyunbi|Elder Yunbi]]
+- [[yung|Prince Yung]]
+- [[shaman|The Shaman]]
+
 ### Often in the same episodes
 
 - [[chunbok|Satek Chunbok]] (4 episodes)

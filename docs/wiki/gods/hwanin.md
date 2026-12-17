@@ -46,6 +46,19 @@ Creator · Lord of Heaven · King of Kings. Class S — the Creator. The Big Man
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[four_divisions|The Three Realms]]
+- [[living_world|Living World]]
+- [[sobyeol|Sobyul]]
+- [[underworld|Underworld]]
+- [[daebyeol|Daebyul]]
+- [[western_flower_field|Western Flower Field]]
+- [[sara|Hallakgungi]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[hwanung|Hwanung]]
+- [[heaven|Sky]]
+
 ### Often in the same episodes
 
 - [[alji|Kim Alji]] (2 episodes)

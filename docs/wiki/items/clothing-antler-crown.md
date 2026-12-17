@@ -35,6 +35,13 @@ Gold cap ornaments of the Baekje kings. Black silk, and two gold antlers for the
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[resource-gold|Gold]]
+- [[nation-baekje|Baekje]]
+- [[sabi|Sabi]]
+- [[euija|King Euija]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

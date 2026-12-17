@@ -40,6 +40,12 @@ River-daughter · second. The middle sister — laughs, then follows Hwonhwa und
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[hwahye|Hwonhwa]]
+- [[habek|Habek]]
+- [[yuhwa|Lady Yuhwa]]
+
 ### Often in the same episodes
 
 - [[clan-buyeo|Buyeo]] (2 episodes)

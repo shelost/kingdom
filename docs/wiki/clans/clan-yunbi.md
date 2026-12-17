@@ -31,6 +31,17 @@ One of the Eight Great Clans. Harbour arithmetic and a different 연 — never Y
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[eightclans|The Eight Great Clans]]
+- [[gesomun|Yeon Gesomun]]
+- [[elderyunbi|Elder Yunbi]]
+- [[yunbihana|Lady Yunbi]]
+- [[yun|Prince Yun]]
+- [[sobi|Queen Buyeo]]
+- [[nation-goguryeo|Goguryeo]]
+- [[shaman|The Shaman]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (4 episodes)

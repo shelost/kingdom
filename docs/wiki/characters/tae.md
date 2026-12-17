@@ -54,6 +54,18 @@ Second of the five — Jinmo’s quiet claim beside Satek’s eldest.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-jinmo|Jinmo]]
+- [[clan-satek|Satek]]
+- [[euija|King Euija]]
+- [[yung|Prince Yung]]
+- [[hyo|Prince Hyo]]
+- [[ungo|Queen Ungo]]
+- [[sabi|Sabi]]
+- [[nation-tang|the West]]
+- [[queenwon|Queen Won]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (4 episodes)

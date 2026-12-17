@@ -34,6 +34,12 @@ Suro’s man. Did the ugly job. Ran to the wrong roof.
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[suro|King Suro]]
+- [[soundking|Tachu Kan]]
+- [[pasa|Pasa Isagum]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Sound Kingdom

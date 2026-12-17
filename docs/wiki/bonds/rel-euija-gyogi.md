@@ -40,6 +40,17 @@ The waiting heir and the Satek favourite. Younger, purer Baekje blood — until 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-satek|Satek]]
+- [[nation-baekje|Baekje]]
+- [[gyogi|Prince Gyogi]]
+- [[queensatek|Queen Satek]]
+- [[kimi|Kimi]]
+- [[euija|King Euija]]
+- [[sunhwa|Princess Sunhwa]]
+- [[nation-yamato|the East]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

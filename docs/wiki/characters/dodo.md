@@ -27,6 +27,11 @@ The slave who beheaded a king, as the rank system watched.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[kingsung|King Sung]]
+- [[gwansan|Gwansan Fortress]]
+
 ### Often in the same episodes
 
 - [[jinheung|Kim Sumek]] (4 episodes)

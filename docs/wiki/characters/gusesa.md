@@ -49,6 +49,13 @@ Grand Commander (막리지) of Goguryeo. Stone Haetae of Goryeo — Grand Comman
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[central|Central]]
+- [[sword-gesomun|The Five Crow Blades]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (8 episodes)

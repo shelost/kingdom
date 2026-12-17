@@ -35,6 +35,13 @@ Divine prince of Samsunghyul · Bu line. Demigod — third from the well; calves
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[jolbon_well|The Well]]
+- [[nation-tamla|Tamla]]
+- [[baduk|Baduk]]
+- [[nation-yamato|the East]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Three Princes

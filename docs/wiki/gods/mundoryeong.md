@@ -28,6 +28,10 @@ The boy from the sky. Sat beside her for three years and noticed on the last nig
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[heaven|Sky]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Bonpuri

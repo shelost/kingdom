@@ -41,6 +41,15 @@ Wa captain. Sent with the traitor’s fleet. Caught the man who had already fini
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[nintoku|Nintoku]]
+- [[jesang|Park Momal]]
+- [[surabol|Surabol]]
+- [[tsushima|Mountain Island]]
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Momal

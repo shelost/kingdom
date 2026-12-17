@@ -55,6 +55,25 @@ Lord of the south shore. Brought both princes home. Asked to be named a traitor 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hyukgose|Hyukgosé]]
+- [[heaven|Sky]]
+- [[nulji|Nulji Isagum]]
+- [[nation-silla|Silla]]
+- [[jangsu|King Jangsu]]
+- [[samhan|Samhan]]
+- [[nation-yamato|the East]]
+- [[asuka|Asuka]]
+- [[miseheun|Mihae]]
+- [[tsushima|Mountain Island]]
+- [[chisullyeong|Chisullyeong]]
+- [[threeloyalists|The Three Loyalists of Silla]]
+- [[ongunhae|On Gunhae]]
+- [[gildal|Gildal]]
+- [[bokho|Bohae]]
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (4 episodes)

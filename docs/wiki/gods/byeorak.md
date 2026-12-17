@@ -38,6 +38,14 @@ Elemental Warrior. Married to the thunder, and already on her side of the field 
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[divinewarriors|The Elemental Warriors]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[resource-gold|Gold]]
+- [[beongae|Uré]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Heaven–Earth King

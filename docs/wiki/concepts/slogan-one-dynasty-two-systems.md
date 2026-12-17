@@ -33,6 +33,17 @@ Promise of the Eastern Protectorate. Your chiefs keep their seals. The seals are
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[pyongyang|Pyongyang]]
+- [[mojam|Gum Mojam]]
+- [[nation-tang|the West]]
+- [[nation-baekje|Baekje]]
+- [[ungjin|Bear Fortress]]
+- [[yung|Prince Yung]]
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

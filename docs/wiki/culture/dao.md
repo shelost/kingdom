@@ -26,6 +26,14 @@ The Chinese single-edged blade. Tang’s soldier carries the straight hengdao; t
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[ansi|Ansi]]
+- [[han|Hangaram]]
+- [[nation-goguryeo|Goguryeo]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

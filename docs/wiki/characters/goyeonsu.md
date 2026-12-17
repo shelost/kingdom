@@ -35,6 +35,15 @@ Commander of the relief army. Marched to save Ansi with tens of thousands, and w
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[ansi|Ansi]]
+- [[nation-goguryeo|Goguryeo]]
+- [[jupil|Stallion Mountain]]
+- [[taizong|The Second Emperor]]
+- [[gohyejin|Go Hyejin]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[ansi|Ansi]] (3 episodes)

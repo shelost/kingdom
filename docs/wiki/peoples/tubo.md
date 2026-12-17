@@ -28,6 +28,20 @@ The Land of Air. Tobun · Tibet, as Yijing and Hyecho name it. A plateau world o
 - 670: Tibet defeats Tang at the Dafei River. Tang armies thin on the peninsula.
 - 727: Hyecho: felt tents, ice mountains, and lands under Tibet. He says they do not know the Buddha’s law.
 
+## Links
+
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[northern-nomads|Bukjuk]]
+- [[buddha|The Buddha]]
+- [[nation-silla|Silla]]
+- [[cheonchuk|Chunchuk]]
+- [[changan|Chang’an]]
+- [[lang-tibetan|Old Tibetan]]
+- [[hwa|Huaxia]]
+- [[samhan|Samhan]]
+
 ## In the story (3 episodes)
 
 - The Chunchu Era: Tang

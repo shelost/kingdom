@@ -47,6 +47,12 @@ Hwarang of the western hills. Named the hard precept in the monk’s room, and k
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[gwisan|Gwisan]]
+- [[amak|Amak Fortress]]
+
 ### Often in the same episodes
 
 - [[amak|Amak Fortress]] (2 episodes)

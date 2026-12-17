@@ -17,6 +17,14 @@ Whoever has to carry the news, and say it out loud.
 
 - Arc: Not one person but a role — the rider who reaches Surabol with Daeya’s fall, the man who bursts into Yeon’s quarters, the voice that must tell a king what he does not want to hear.
 
+## Links
+
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[daeya|Daeya]]
+- [[gesomun|Yeon Gesomun]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

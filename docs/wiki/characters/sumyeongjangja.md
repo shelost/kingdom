@@ -35,6 +35,13 @@ The scoundrel. The richest man under two suns — lends one measure, collects tw
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[chongmyeong|Lady of Wisdom]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Heaven–Earth King

@@ -29,6 +29,17 @@ The three who fled Buyeo with him, and the three he met on the way. Oi, Mari, Hy
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sobi|Queen Buyeo]]
+- [[oi|Oi]]
+- [[mari|Mari]]
+- [[hyupbo|Hyupbo]]
+- [[jumong|Jumong]]
+- [[clothmoney|Cloth Money]]
+- [[nation-jolbon|Buyeo]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

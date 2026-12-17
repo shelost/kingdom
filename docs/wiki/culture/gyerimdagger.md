@@ -20,6 +20,15 @@ A jewelled dagger from the far west, in a Silla grave. Gold, garnets and a scabb
 - Arc: The chronicle uses it as proof that Silla’s gold road ran far past Chang’an.
 - Nature: FINDS: found in 1973 in tomb 14 on Gyerim-ro, Gyeongju: a short dagger in a gold scabbard set with garnets in cloisonné cells, 36 cm long. Treasure 635. NOT CLEAN: it was not made in Silla or China; its goldwork matches pieces from Kazakhstan and the Black Sea, and it came east along the steppe. It is filed here with no origin flag because none of the three fits.
 
+## Links
+
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[resource-gold|Gold]]
+- [[changan|Chang’an]]
+- [[hwa|Huaxia]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

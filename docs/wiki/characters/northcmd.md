@@ -47,6 +47,12 @@ Northern Commander. Holds the steppe edge against the Khitans. Wants horses, not
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[gesomun|Yeon Gesomun]]
+- [[sword-gesomun|The Five Crow Blades]]
+
 ### Often in the same episodes
 
 - [[gusesa|Yeon Gusesa]] (4 episodes)

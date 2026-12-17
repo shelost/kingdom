@@ -29,6 +29,11 @@ Idiom — a rivalry that will not resolve. Tied forever — and neither will let
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[bidam|Bidam]]
+
 ## In the story (3 episodes)
 
 - The Three Kingdoms: Harmony Council

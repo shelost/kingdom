@@ -38,6 +38,11 @@ Jumong and Sosuno’s yard. A packed-earth well-yard — the ledger and the long
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[sosuno|Sosuno]]
+
 ### Often in the same episodes
 
 - [[mari|Mari]] (6 episodes)

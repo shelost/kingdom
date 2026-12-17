@@ -34,6 +34,19 @@ Expeditionary command against Samhan. The emperor’s eastward stack — Imperia
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[imperialarmada|the Imperial Armada]]
+- [[imperialarmy|the Imperial Army]]
+- [[changan|Chang’an]]
+- [[sudingfang|Red Fowl]]
+- [[gibeolpo|Final Ford]]
+- [[pyongyang|Pyongyang]]
+- [[liurengui|Black Tortoise]]
+- [[baekgang|White River]]
+- [[lishiji|Blue Dragon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

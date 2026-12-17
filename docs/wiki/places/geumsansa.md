@@ -30,6 +30,17 @@ The temple that kept a king. Geumsansa, south of Sabi. A mountain temple. Later,
 
 - [[sabi|Sabi]]
 
+### Nation
+
+- [[nation-later-baekje|Later Baekje]]
+
+### Named in its entry
+
+- [[sabi|Sabi]]
+- [[nation-baekje|Baekje]]
+- [[kyunhwon|Kyun Hwon]]
+- [[singeom|Kyun Singum]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

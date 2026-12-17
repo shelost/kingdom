@@ -38,6 +38,23 @@ Mulberry recurve the hall could not bend. Tabal could not pull the string. A mer
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[yeontabal|Yeon Tabal]]
+- [[haemosu|Haemosu]]
+- [[gesomun|Yeon Gesomun]]
+- [[pyongyang|Pyongyang]]
+- [[munmu|King Munmu]]
+- [[nation-goguryeo|Goguryeo]]
+- [[wanggun|Wang Geon]]
+- [[godking|The God King]]
+- [[relic-haemosu-dragon-sword|Dragon Sword of Haemosu]]
+- [[relic-yushin-treasure-sword|Treasure Sword of Yushin]]
+- [[nation-silla|Silla]]
+- [[resource-iron|Iron]]
+- [[helmets|Helmets]]
+- [[heavenearthking|Heaven–Earth King]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (2 episodes)

@@ -36,6 +36,18 @@ The sun’s car, drawn by five dragons. He drove it every day of his life and st
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[godfather|God]]
+- [[heaven|Sky]]
+- [[haemosu|Haemosu]]
+- [[jumong|Jumong]]
+- [[era-three|Three Kingdoms]]
+- [[jesus|Jesus Christ]]
+- [[amnok|Amnok]]
+- [[yuhwa|Lady Yuhwa]]
+- [[nation-buyeo|Buyeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

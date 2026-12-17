@@ -30,6 +30,17 @@ Song Yang’s pine roof. Song Yang’s timber country beside Jolbon — pines, p
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[songyang|Song Yang]]
+- [[nation-jolbon|Buyeo]]
+- [[jumong|Jumong]]
+- [[oi|Oi]]
+- [[mari|Mari]]
+- [[hyupbo|Hyupbo]]
+- [[yeontabal|Yeon Tabal]]
+- [[sosuno|Sosuno]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Jumong

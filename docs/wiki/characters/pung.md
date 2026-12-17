@@ -67,6 +67,19 @@ King Pungjang of the Baekje Restoration Army. “Blood remembers a country that 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[restorationarmy|Baekje Restoration Army]]
+- [[euija|King Euija]]
+- [[clan-mokli|Mokli]]
+- [[nation-yamato|the East]]
+- [[sabi|Sabi]]
+- [[boksin|Gwishil Boksin]]
+- [[yung|Prince Yung]]
+- [[baekgang|White River]]
+- [[nation-baekje|Baekje]]
+- [[chunchu|King Muyeol]]
+
 ### Often in the same episodes
 
 - [[sabi|Sabi]] (8 episodes)

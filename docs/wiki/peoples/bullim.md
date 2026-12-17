@@ -33,6 +33,18 @@ The Land of Water. Bulim · Rome, which Hyecho calls Great Fulin. Daqin is the o
 
 - [[christianity|Christianity]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[samhan|Samhan]]
+- [[hwa|Huaxia]]
+- [[cheonchuk|Chunchuk]]
+- [[changan|Chang’an]]
+- [[daesik|Daesik]]
+- [[persia|Pasa]]
+- [[northern-nomads|Bukjuk]]
+- [[han|Hangaram]]
+
 ## In the story (3 episodes)
 
 - The Chunchu Era: Tang

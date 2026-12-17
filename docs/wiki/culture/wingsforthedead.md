@@ -20,6 +20,16 @@ How Byeonhan buries. They send off the dead with the feathers of great birds, so
 - Nature: RECORD: “They send off the dead with the feathers of great birds. The meaning is that they wish the dead to fly up.” (以大鳥羽送死 其意欲使死者飛揚.) FINDS: duck-shaped vessels of soft grey ware in the third-century graves of Jinhan and Byeonhan, filled through the back and poured from the tail at the burial; later, in Gaya and Silla, pots shaped as horses, boats, wheels and riders, all of them ways of going.
 - Region: south.
 
+## Links
+
+### Named in its entry
+
+- [[threehan|The Three Han]]
+- [[bari|Bari]]
+- [[kangrim|Kangrim]]
+- [[nation-gaya|Gaya]]
+- [[threepairs|The Three Pairs]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -36,6 +36,17 @@ Straw merchant hat of the salt years. A prince’s silk came off. This stayed on
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[dolgo|Prince Dolgo]]
+- [[micheon|King Micheon]]
+- [[jaemo|Jaemo]]
+- [[biryu|Biryu]]
+- [[changjori|Changjori]]
+- [[jumong|Jumong]]
+- [[gesomun|Yeon Gesomun]]
+- [[pyongyang|Pyongyang]]
+
 ## In the story (1 episode)
 
 - Iron Will: The Revolt

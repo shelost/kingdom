@@ -53,6 +53,21 @@ Fourth of the five — Hae salt; not Yung, not Yunbi, not Yeon Gesomun.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-hae|Hae]]
+- [[yung|Prince Yung]]
+- [[elderyunbi|Elder Yunbi]]
+- [[gesomun|Yeon Gesomun]]
+- [[euija|King Euija]]
+- [[hyo|Prince Hyo]]
+- [[pung|Prince Pung]]
+- [[nation-baekje|Baekje]]
+- [[clan-yunbi|Yunbi]]
+- [[pyongyang|Pyongyang]]
+- [[nation-goguryeo|Goguryeo]]
+- [[sabi|Sabi]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (4 episodes)

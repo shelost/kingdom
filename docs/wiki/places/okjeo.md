@@ -26,6 +26,13 @@ East-sea pantry of Goguryeo. 沃沮 — wet, fertile marsh. Villages, not a grea
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[hodong|Hodong]]
+- [[nakrang|Nakrang]]
+- [[dongchun|King Dongchun]]
+
 ### Often in the same episodes
 
 - [[nakrang|Nakrang]] (2 episodes)

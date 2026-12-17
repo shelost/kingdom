@@ -60,9 +60,12 @@ node scripts/wiki-notes.mjs --check    # exit 1 if anything is out of date
 | Where / Here | `cityId`, `placeId` | `place` |
 | Held by / Holds | `owners` | `owner` |
 | Made by / Made | `madeBy` | `maker` |
-| Nation | `kingdom` | `nation` |
+| Nation | `kingdom` (a Later Three Kingdoms lord with no kingdom of his own is tied to Goryeo; a hojok lord is family to Wang Geon) | `nation` |
+| Named in its entry | every other entry its own text names (title, tagline, summary, arc, events), found the way the wiki page links them inline | `mention` |
 | Often in the same episodes | the six entries sharing the most episodes (two or more) | `scene` |
 | (Rules, With others) | `[[links]]` written by hand | `note` |
+
+Every entry but one (Janggi, the board game, which nothing names yet) has at least one link. The graph at `/wiki/graph` sizes each dot by its number of links, as Obsidian does, and pulls every entry toward its nation, so Silla, Goguryeo and Baekje sit as three large hubs with their people around them.
 
 ## Carrying it to another world
 

@@ -27,6 +27,16 @@ The mouths that keep the huts. Bari, the Gukmu, Gesomun — knife, crown mouth, 
 - [[bari|Bari]]
 - [[musok|Musok]]
 
+### Named in its entry
+
+- [[musok|Musok]]
+- [[bari|Bari]]
+- [[gukmu|The Gukmu]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-goguryeo|Goguryeo]]
+- [[shaman|The Shaman]]
+- [[jolbon|Buyeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

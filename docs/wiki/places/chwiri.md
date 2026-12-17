@@ -29,6 +29,10 @@ Mountain. A hill outside Bear Ford. In 665 the empire makes the two men who rule
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ungjin|Bear Fortress]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (3 episodes)

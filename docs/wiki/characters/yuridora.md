@@ -39,6 +39,16 @@ King of the orange island, who keeps the men Baekje cannot kill and tells them s
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[nation-tamla|Tamla]]
+- [[nation-baekje|Baekje]]
+- [[gyebek|Gyebek]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[kangrim|Kangrim]]
+- [[nation-silla|Silla]]
+- [[boksin|Gwishil Boksin]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (8 episodes)

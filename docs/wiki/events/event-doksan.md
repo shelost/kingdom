@@ -23,6 +23,11 @@ wiki: /wiki?id=event-doksan
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[alchun|Alchun]]
+- [[nation-baekje|Baekje]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Jade Gate Valley

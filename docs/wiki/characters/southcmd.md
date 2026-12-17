@@ -47,6 +47,14 @@ Southern Commander. Fights Baekje with one hand and Silla with the other; the ki
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[samhan|Samhan]]
+- [[gesomun|Yeon Gesomun]]
+- [[sword-gesomun|The Five Crow Blades]]
+
 ### Often in the same episodes
 
 - [[dosuryu|Yeon Soryu]] (3 episodes)

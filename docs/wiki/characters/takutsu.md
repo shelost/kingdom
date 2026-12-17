@@ -37,6 +37,12 @@ Died at the White River shouting Kudara’s name.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[baekgang|White River]]
+- [[gudeurae|Gudeurae]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[pung|Prince Pung]] (4 episodes)

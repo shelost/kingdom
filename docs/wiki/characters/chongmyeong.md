@@ -45,6 +45,13 @@ Mother of Daebyul and Sobyul. Too poor to feed a god, too proud to say so — sh
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[heavenearthking|Heaven–Earth King]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Heaven–Earth King

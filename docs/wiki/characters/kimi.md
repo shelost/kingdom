@@ -54,6 +54,14 @@ Naejwapyŏng (내좌평). Gyogi’s ear in the Assembly — white hair, red silk
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[gyogi|Prince Gyogi]]
+- [[euija|King Euija]]
+- [[wa|Yamato]]
+- [[clan-satek|Satek]]
+- [[ministersassembly|The Ministers’ Assembly]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (2 episodes)

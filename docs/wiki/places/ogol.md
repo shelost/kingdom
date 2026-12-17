@@ -25,6 +25,12 @@ City / Fortress. Crow-Bone Fortress, on the mountain road from the Amnok to Ansi
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[amnok|Amnok]]
+- [[ansi|Ansi]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

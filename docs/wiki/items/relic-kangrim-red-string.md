@@ -31,6 +31,18 @@ The skein his wife wound. One length bound a judge. The rest he winds at every q
 
 - [[kangrim|Kangrim]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[godking|The God King]]
+- [[kangrim|Kangrim]]
+- [[gyebek|Gyebek]]
+- [[gesomun|Yeon Gesomun]]
+- [[yushin|Kim Yushin]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

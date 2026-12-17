@@ -20,6 +20,10 @@ One of the two men outside Yeon’s door — comedy until the blood.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

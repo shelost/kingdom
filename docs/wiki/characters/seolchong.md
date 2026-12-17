@@ -37,6 +37,14 @@ Scholar — systematizer of Idu. Wonhyo’s son — the Confucian who wrote Kore
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[lang-idu|Idu and Hyangchal]]
+- [[wonhyo|Wonhyo]]
+- [[yoseok|Princess Yoseok]]
+- [[nation-silla|Silla]]
+- [[ilsim|Ilsim]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

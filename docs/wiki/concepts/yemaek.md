@@ -25,6 +25,19 @@ Buyeo, Goguryeo, Baekje. The horse and bow peoples of the north, with a long mem
 - 37 BC: Jumong founds Goguryeo at Jolbon, leaving Buyeo behind.
 - 18 BC: Onjo founds Baekje at Wirye, among the southern Han.
 
+## Links
+
+### Named in its entry
+
+- [[sobi|Queen Buyeo]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[jumong|Jumong]]
+- [[onjo|Onjo]]
+- [[nation-jolbon|Buyeo]]
+- [[wirye|Wirye]]
+- [[samhan|Samhan]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Onjo

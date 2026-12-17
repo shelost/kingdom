@@ -33,6 +33,11 @@ Assembly stone of the Eight Clans. Where Baekje’s Great Clans sit and unseat k
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[euija|King Euija]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (7 episodes)

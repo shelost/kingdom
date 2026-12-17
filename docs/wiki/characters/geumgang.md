@@ -40,6 +40,11 @@ wiki: /wiki?id=geumgang
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[kyunhwon|Kyun Hwon]]
+- [[sangtu|Sangtu]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (2 episodes)

@@ -18,6 +18,18 @@ Resource. horses, red jade, sable. Sources: Buyeo horse plains, Tamna pastures, 
 
 - Arc: Goguryeo and Buyeo bred the horse the armoured cavalry (gaema musa) rode, and the small “under-the-fruit-tree” horse that the Wei records mention for Ye and Goguryeo. Tamna’s horse pastures on Halla’s slopes are known from later centuries, under Mongol rule. What is ours: Tamna’s pastures here stand a little off Halla’s summit, so the holy peak stays in view.
 
+## Links
+
+### Named in its entry
+
+- [[hub-buyeo_horses|Buyeo horse plains]]
+- [[hub-tamna_horses|Tamna pastures]]
+- [[hub-goguryeo_horses|Goguryeo horse runs]]
+- [[nation-goguryeo|Goguryeo]]
+- [[sobi|Queen Buyeo]]
+- [[gaemamusa|Gaema Musa]]
+- [[nation-tamla|Tamla]]
+
 ## In the story (11 episodes)
 
 - The Three Kingdoms: Jade Gate Valley, High Summit

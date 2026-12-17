@@ -38,6 +38,24 @@ The ones who crossed over and stayed. They laid down their arms, took the other 
 - [[gohyejin|Go Hyejin]]
 - [[muryuk|Kim Muryuk]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[nation-silla|Silla]]
+- [[changan|Chang’an]]
+- [[nation-goguryeo|Goguryeo]]
+- [[jupil|Stallion Mountain]]
+- [[nation-baekje|Baekje]]
+- [[pyongyang|Pyongyang]]
+- [[muryuk|Kim Muryuk]]
+- [[geumgwan|Golden Gaya]]
+- [[goyeonsu|Go Yunsu]]
+- [[gohyejin|Go Hyejin]]
+- [[munsa|Buyeo Munsa]]
+- [[sabi|Sabi]]
+- [[namsan|Yeon Namsan]]
+- [[inmun|Kim Inmun]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

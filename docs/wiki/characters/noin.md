@@ -33,6 +33,13 @@ Minister of Joseon. Went over the wall to the Han, and died on the road before h
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[nation-joseon|Joseon]]
+- [[han|Hangaram]]
+- [[ugeo|King Ugeo]]
+- [[choi|Choi]]
+
 ### Often in the same episodes
 
 - [[queenwon|Queen Won]] (4 episodes)

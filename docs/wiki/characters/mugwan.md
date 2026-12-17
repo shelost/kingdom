@@ -45,6 +45,13 @@ Hwarang of the First Class. Sadaham’s sworn friend of the First Class — died
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[sadaham|Sadaham]]
+- [[nation-gaya|Gaya]]
+- [[daegaya|Great Gaya]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (6 episodes)

@@ -26,6 +26,19 @@ The straight double-edged sword. Two edges and a point. By the seventh century t
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[haemosu|Haemosu]]
+- [[haewonmek|Haewonmek]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[samhan|Samhan]]
+- [[nation-joseon|Joseon]]
+- [[nation-baekje|Baekje]]
+- [[relic-chiljido|Seven-Branched Sword of Geunchogo]]
+- [[hwa|Huaxia]]
+- [[suhoryong|Suhoryong]]
+
 ## In the story (2 episodes)
 
 - Epilogue: Four Dragons

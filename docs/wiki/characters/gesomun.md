@@ -87,6 +87,35 @@ Supreme Commander (대막리지) of Goguryeo. “No one is coming to save the �
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-tang|the West]]
+- [[jumong|Jumong]]
+- [[haemosu|Haemosu]]
+- [[yeontabal|Yeon Tabal]]
+- [[baduk|Baduk]]
+- [[daoism|Daoism]]
+- [[pyongyang|Pyongyang]]
+- [[nation-baekje|Baekje]]
+- [[yun|Prince Yun]]
+- [[gusesa|Yeon Gusesa]]
+- [[yushin|Kim Yushin]]
+- [[highsummit|The High Summit]]
+- [[micheon|King Micheon]]
+- [[gukmu|The Gukmu]]
+- [[sword-gesomun|The Five Crow Blades]]
+- [[jolbon|Buyeo]]
+- [[chunchu|King Muyeol]]
+- [[taizong|The Second Emperor]]
+- [[event-ansi|Siege of Ansi]]
+- [[pangxiaotai|White Tiger]]
+- [[sasu|Snake River]]
+- [[kangrim|Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[yumla|Yumla]]
+- [[salsu|Salsu]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (25 episodes)

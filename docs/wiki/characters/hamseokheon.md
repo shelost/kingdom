@@ -36,6 +36,11 @@ The seed’s voice. A Quaker desk. No pulpit. No seal.
 
 - [[nation-joseon|Joseon]]
 
+### Named in its entry
+
+- [[christianity|Christianity]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

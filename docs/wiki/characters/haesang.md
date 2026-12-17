@@ -29,6 +29,14 @@ Silla merchant of the southern roads. Brings the horizon home — spices, script
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[surabol|Surabol]]
+- [[lang-persian|Persian and Sogdian]]
+- [[event-danghang|Siege of Danghang]]
+- [[cheonchuk|Chunchuk]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Gi

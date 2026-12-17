@@ -34,6 +34,13 @@ The man from the East with a gourd at his belt, who lost his house and kept his 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-yamato|the East]]
+- [[hyukgose|Hyukgosé]]
+- [[threehan|The Three Han]]
+- [[talhae|Suk Talhae]]
+
 ### Often in the same episodes
 
 - [[han|Hangaram]] (3 episodes)

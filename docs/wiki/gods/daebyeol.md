@@ -55,6 +55,27 @@ Lord of the Death Realm. Class I of 삼계 — inherited 저승 after Father ret
 - [[musokgods|Musok Gods]]
 - [[four_divisions|The Three Realms]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[four_divisions|The Three Realms]]
+- [[underworld|Underworld]]
+- [[living_world|Living World]]
+- [[chongmyeong|Lady of Wisdom]]
+- [[resource-iron|Iron]]
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[sobyeol|Sobyul]]
+- [[haewonmek|Haewonmek]]
+- [[yumla|Yumla]]
+- [[kangrim|Kangrim]]
+- [[nation-tamla|Tamla]]
+- [[gyebek|Gyebek]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[yushin|Kim Yushin]]
+
 ### Often in the same episodes
 
 - [[sobyeol|Sobyul]] (4 episodes)

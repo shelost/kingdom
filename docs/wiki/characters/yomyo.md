@@ -27,6 +27,12 @@ The general who opened Pyongyang’s gates alongside the monk Shinsung.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[pyongyang|Pyongyang]]
+- [[shinsung|Shinsung]]
+- [[nation-tang|the West]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

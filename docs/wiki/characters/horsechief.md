@@ -39,6 +39,11 @@ Horse-ka chieftain of Jolbon. First of the four ka — few words, red sash, the 
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[nation-jolbon|Buyeo]]
+- [[fivetribes|The Five Tribes]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Jumong

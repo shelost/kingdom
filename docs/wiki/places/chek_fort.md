@@ -25,6 +25,13 @@ City / Fortress. The Yeon home fortress, seat of the Eastern Commandery, by the 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[duman|Duman]]
+- [[pyongyang|Pyongyang]]
+- [[mohe|Malgal]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

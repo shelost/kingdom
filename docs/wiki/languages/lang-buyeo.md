@@ -25,6 +25,14 @@ Buyeo’s tongue. The mother speech of Goguryeo’s and Baekje’s royal houses,
 
 - [[nation-buyeo|Buyeo]]
 
+### Named in its entry
+
+- [[sobi|Queen Buyeo]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-baekje|Baekje]]
+- [[jumong|Jumong]]
+- [[baekjehinge|Baekje, the Hinge]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

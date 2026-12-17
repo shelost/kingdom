@@ -31,6 +31,17 @@ Sosuno’s first husband. Sosuno’s first husband and Biryu’s father: Hae Bur
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[sosuno|Sosuno]]
+- [[biryu|Biryu]]
+- [[haeburu|Hae Buru]]
+- [[nation-baekje|Baekje]]
+- [[sobi|Queen Buyeo]]
+- [[yeontabal|Yeon Tabal]]
+- [[nation-jolbon|Buyeo]]
+- [[jumong|Jumong]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

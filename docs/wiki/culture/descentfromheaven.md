@@ -20,6 +20,21 @@ The first king is sent down. Hwanung comes down to the sandalwood on Taebek, Hae
 - Arc: Every royal line of the Samhan says it came down from the sky, and the chronicle takes them at their word. It is also the great longing of the story: kings who came from Heaven and cannot return there, and a promise, older than any of them, of one who will.
 - Nature: LEGEND, AS RECORDED: Hwanung, son of the Lord of Heaven, comes down with three thousand followers to the sacred sandalwood on Mount Taebek (Samguk Yusa, quoting the Gogi). Haemosu, Son of Heaven, comes down to Buyeo in a chariot of five dragons, with a hundred followers on white swans (Yi Gyubo’s Lay of King Dongmyeong, after the lost Old Samguk Sagi). At Gujibong a purple rope comes down from the sky to a gold box of six eggs, and Suro is the first to hatch (Samguk Yusa, Garak). NOT CHINA’S PATTERN: Chinese founders are given the Mandate; they do not come down. INVENTION: the chronicle’s telling.
 
+## Links
+
+### Named in its entry
+
+- [[hwanung|Hwanung]]
+- [[haemosu|Haemosu]]
+- [[relic-haemosu-five-dragon-chariot|Five-Dragon Chariot of Haemosu]]
+- [[suro|King Suro]]
+- [[samhan|Samhan]]
+- [[heaven|Sky]]
+- [[godfather|God]]
+- [[sobi|Queen Buyeo]]
+- [[jumong|Jumong]]
+- [[eggbirth|Founders Born of Eggs]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Heaven–Earth King

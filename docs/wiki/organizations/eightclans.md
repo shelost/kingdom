@@ -47,6 +47,24 @@ The noble houses of Baekje. Eight families who own the king by owning his sonsâ€
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[clan-jinmo|Jinmo]]
+- [[clan-satek|Satek]]
+- [[elderyunbi|Elder Yunbi]]
+- [[clan-mokli|Mokli]]
+- [[clan-hae|Hae]]
+- [[clan-baek|Bek]]
+- [[clan-guk|Guk]]
+- [[clan-ahn|Ahn]]
+- [[ministersassembly|The Ministersâ€™ Assembly]]
+- [[deer_rock|Deer Rock]]
+- [[sobi|Queen Buyeo]]
+- [[euija|King Euija]]
+- [[ministersatek|Minister Satek]]
+- [[queenwon|Queen Won]]
+
 ## In the story (1 episode)
 
 - The Three Kingdoms: Eight Great Clans

@@ -39,6 +39,11 @@ Moon pond of the palace. The pond by Wolseong — colonnades, still water, the o
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[sunduk|Queen Sunduk]]
+
 ## In the story (1 episode)
 
 - Iron Will: The Morning Star

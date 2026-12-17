@@ -30,6 +30,18 @@ Two bands under the huts. Hannim, Hwanung, Dangun — then Daebyul, Sobyul, Hall
 - [[sara|Hallakgungi]]
 - [[musok|Musok]]
 
+### Named in its entry
+
+- [[musok|Musok]]
+- [[hwanin|Hannim]]
+- [[hwanung|Hwanung]]
+- [[dangun|Dangun]]
+- [[daebyeol|Daebyul]]
+- [[sobyeol|Sobyul]]
+- [[sara|Hallakgungi]]
+- [[four_divisions|The Three Realms]]
+- [[bari|Bari]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

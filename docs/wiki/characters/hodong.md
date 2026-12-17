@@ -45,6 +45,15 @@ Prince of Goryeo. Wrote one letter. It opened a country and closed his life.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[daemusin|King Daemusin]]
+- [[nakrang|Nakrang]]
+- [[okjeo|Wet Fields]]
+- [[queenwon|Queen Won]]
+- [[jumong|Jumong]]
+
 ### Often in the same episodes
 
 - [[jumong|Jumong]] (2 episodes)

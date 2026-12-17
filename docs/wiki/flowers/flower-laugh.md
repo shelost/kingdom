@@ -24,6 +24,12 @@ A flower for the living. They laugh until they cannot stand.
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[resource-gold|Gold]]
+- [[sara|Hallakgungi]]
+- [[chunnyun|The Magistrate]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Gardener

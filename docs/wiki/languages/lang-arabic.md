@@ -19,6 +19,14 @@ The Daesik’s tongue. The Quran’s Arabic, spoken in the Hejaz. The Tang calle
 
 - Nature: The Arabs came out of the Hejaz within a generation of 632 and held Syria, Egypt and Persia by 651. In the same year they sent an embassy to the Tang.
 
+## Links
+
+### Named in its entry
+
+- [[daesik|Daesik]]
+- [[nation-tang|the West]]
+- [[persia|Pasa]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

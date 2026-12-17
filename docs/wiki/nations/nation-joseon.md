@@ -38,6 +38,15 @@ The first name of the mandate. Old Joseon — Asadal’s court, and the word lat
 - [[jun|King Jun]]
 - [[ugeo|King Ugeo]]
 
+### Named in its entry
+
+- [[asadal|Asadal]]
+- [[dangun|Dangun]]
+- [[heaven|Sky]]
+- [[han|Hangaram]]
+- [[wanggun|Wang Geon]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## In the story (2 episodes)
 
 - Silla-Tang War: Park Hyukgosé, Dangun

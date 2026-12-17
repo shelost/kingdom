@@ -25,6 +25,12 @@ Korean speech in Chinese characters. How Silla wrote its own tongue before Hangu
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[lang-hanmun|Literary Chinese]]
+- [[hyangga|Hyangga]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -31,6 +31,20 @@ Banner of the fleet for the White River. One character from the original. A resc
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[baekgang|White River]]
+- [[nation-baekje|Baekje]]
+- [[wa|Yamato]]
+- [[nation-tang|the West]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[nation-yamato|the East]]
+- [[pung|Prince Pung]]
+- [[easterncourt|The Eastern Court]]
+- [[heaven|Sky]]
+- [[liurengui|Black Tortoise]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

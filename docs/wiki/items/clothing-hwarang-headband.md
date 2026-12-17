@@ -35,6 +35,14 @@ Headband of the Hwarang. A crescent moon on the forehead, and tails long enough 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[nation-silla|Silla]]
+- [[yushin|Kim Yushin]]
+- [[bidam|Bidam]]
+- [[sangtu|Sangtu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

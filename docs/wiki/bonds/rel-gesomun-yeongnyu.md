@@ -39,6 +39,14 @@ Banquet and the emptied summit. The king kept the final vote; his general took t
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[yeongnyu|King Youngryu]]
+- [[gesomun|Yeon Gesomun]]
+- [[highsummit|The High Summit]]
+- [[sword-gesomun|The Five Crow Blades]]
+- [[phrase-yeons-banquet|Yeon's Banquet]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

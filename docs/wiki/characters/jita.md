@@ -39,6 +39,18 @@ Chief of Gumsan Gari-chon · Hangi-bu. The Bae of Gumsan — Hangi-bu and the hi
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[clan-surabol-bae|Surabol Bae]]
+- [[surabol|Surabol]]
+- [[resource-gold|Gold]]
+- [[hyukgose|Hyukgosé]]
+- [[alpyung|Alpyung]]
+- [[sobuldori|Sobuldori]]
+- [[jibekho|Jibekho]]
+- [[gurema|Gurema]]
+- [[hojin|Hojin]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Park Hyukgosé

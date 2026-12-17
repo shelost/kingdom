@@ -40,6 +40,15 @@ Revenge and the poured cup. One private injury; eighteen years; a king made to p
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[gotaso|Gotaso]]
+- [[daeya|Daeya]]
+- [[chunchu|King Muyeol]]
+- [[euija|King Euija]]
+- [[nation-baekje|Baekje]]
+- [[sabi|Sabi]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

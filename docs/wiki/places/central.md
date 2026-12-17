@@ -38,6 +38,16 @@ City / Fortress. Seat of the Central Commandery, one of Goguryeo’s Five: the r
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[pyongyang|Pyongyang]]
+- [[gusesa|Yeon Gusesa]]
+- [[gesomun|Yeon Gesomun]]
+- [[highsummit|The High Summit]]
+- [[fivetribes|The Five Tribes]]
+- [[daedong|Paesu]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)

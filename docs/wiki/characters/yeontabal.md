@@ -46,6 +46,17 @@ Chieftain of Jolbon. Suspicious of an exile — until that exile split his arrow
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[nation-jolbon|Buyeo]]
+- [[mohe|Malgal]]
+- [[khitan|Khitan]]
+- [[samhan|Samhan]]
+- [[sobi|Queen Buyeo]]
+- [[nation-joseon|Joseon]]
+- [[sosuno|Sosuno]]
+- [[gesomun|Yeon Gesomun]]
+
 ### Often in the same episodes
 
 - [[jumong|Jumong]] (3 episodes)

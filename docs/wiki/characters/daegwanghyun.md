@@ -25,6 +25,19 @@ Balhae’s last crown prince. When the north falls, he walks south.
 - 925: Buyeo Fortress falls.
 - 926: Balhae ends. He brings what is left south.
 
+## Links
+
+### Nation
+
+- [[nation-goryeo|Goryeo]] (came in to Goryeo)
+
+### Named in its entry
+
+- [[khitan|Khitan]]
+- [[wanggun|Wang Geon]]
+- [[bonerank|The Bone Rank System]]
+- [[buyeo_fort|Buyeo Fortress]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

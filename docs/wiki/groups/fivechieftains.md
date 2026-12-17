@@ -38,6 +38,18 @@ Five animal roofs that vote Jumong king. Crow, horse, cow, pig, dog — five pea
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-jolbon|Buyeo]]
+- [[yeontabal|Yeon Tabal]]
+- [[fivetribes|The Five Tribes]]
+- [[horsechief|Horse Ka]]
+- [[cowchief|Cow Ka]]
+- [[pigchief|Pig Ka]]
+- [[dogchief|Dog Ka]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

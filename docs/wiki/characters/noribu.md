@@ -38,6 +38,14 @@ Eldest son of the last Gaya king — learned the Silla bow in a week.
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[nation-silla|Silla]]
+- [[guhae|Kim Guhae]]
+- [[muryuk|Kim Muryuk]]
+- [[jinji|Kim Saryun]]
+
 ### Often in the same episodes
 
 - [[harmonycouncil|The Harmony Council]] (3 episodes)

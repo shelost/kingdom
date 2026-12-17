@@ -36,6 +36,24 @@ Four directional 대가 and the Grand Commander. Four directional 대가 and the
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[highsummit|The High Summit]]
+- [[gusesa|Yeon Gusesa]]
+- [[fivetribes|The Five Tribes]]
+- [[nation-jolbon|Buyeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-yamato|the East]]
+- [[sword-gesomun|The Five Crow Blades]]
+- [[westcmd|Wang Humsong]]
+- [[nation-tang|the West]]
+- [[cowchief|Cow Ka]]
+- [[southcmd|Yu Deha]]
+- [[pigchief|Pig Ka]]
+- [[northcmd|Myunglim Ul]]
+- [[dogchief|Dog Ka]]
+- [[horsechief|Horse Ka]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

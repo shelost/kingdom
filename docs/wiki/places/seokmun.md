@@ -29,6 +29,11 @@ River. Sukmun. Silla’s costly defeat in the eighth month of 672, early in the 
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[changan|Chang’an]] (2 episodes)

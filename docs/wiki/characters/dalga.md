@@ -45,6 +45,12 @@ Lord of the Peace of the Realm. The uncle the country said first. That was enoug
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[suchun|King Suchun]]
+- [[suksin|Sukshin]]
+- [[bongsang|King Bongsang]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Ulbul

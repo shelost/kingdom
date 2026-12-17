@@ -39,6 +39,13 @@ The banquet hall Yeon clears in 642. Goguryeo’s royal feast hall: red timber p
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[nation-goguryeo|Goguryeo]]
+- [[highsummit|The High Summit]]
+- [[jangsu|King Jangsu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

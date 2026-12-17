@@ -46,6 +46,14 @@ Jumong Cavern — where the holy king prayed. Every northern vow begins in the c
 
 - [[nation-jolbon|Buyeo]]
 
+### Named in its entry
+
+- [[jumong|Jumong]]
+- [[nation-goguryeo|Goguryeo]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-jolbon|Buyeo]]
+- [[pyongyang|Pyongyang]]
+
 ### Often in the same episodes
 
 - [[clan-hae|Hae]] (2 episodes)

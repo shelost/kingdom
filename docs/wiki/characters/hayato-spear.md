@@ -28,6 +28,11 @@ Falcons on his chest, and a word for fire.
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[nation-silla|Silla]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Wa

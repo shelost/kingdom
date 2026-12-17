@@ -36,6 +36,24 @@ The Western Empire. Huaxia · 서토. Dynasties change. The civilizational world
 - [[confucianism|Confucianism]]
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[clothing-futou|Futou]]
+- [[nation-silla|Silla]]
+- [[munmu|King Munmu]]
+- [[samhan|Samhan]]
+- [[changan|Chang’an]]
+- [[clothing-jougwan|Jougwan]]
+- [[nation-baekje|Baekje]]
+- [[persia|Pasa]]
+- [[nation-yamato|the East]]
+- [[buddhism|Buddhism]]
+- [[lang-tibetan|Old Tibetan]]
+- [[chunchu|King Muyeol]]
+- [[lang-persian|Persian and Sogdian]]
+- [[tomb-jindeokneung|Tomb of Queen Jinduk]]
+
 ## In the story (3 episodes)
 
 - The Three Kingdoms: King Gwanggeto

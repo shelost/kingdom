@@ -33,6 +33,14 @@ Round earth mound · tomb. Round earth mound, c. 4. Hyukgose and four more. Lege
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hyukgose|Hyukgosé]]
+- [[heaven|Sky]]
+- [[alyoung|Lady Alyoung]]
+- [[nation-silla|Silla]]
+- [[stonemoundtombs|Silla’s Stone-Mound Tombs]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Talhae

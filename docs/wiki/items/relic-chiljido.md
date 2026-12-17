@@ -35,6 +35,15 @@ Six branches off one blade, gold down the spine. Baekje forges it. The East keep
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[pyongyang|Pyongyang]]
+- [[gyeonggeunchogo|King Gunchogo]]
+- [[samhan|Samhan]]
+- [[nation-yamato|the East]]
+- [[gogugwon|King Gogugwon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

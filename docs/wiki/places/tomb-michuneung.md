@@ -32,6 +32,12 @@ Round earth mound · tomb. Round earth mound, c. 284. King Michu (13th). Specula
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[michu|King Michu]]
+- [[yushin|Kim Yushin]]
+- [[stonemoundtombs|Silla’s Stone-Mound Tombs]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Alji

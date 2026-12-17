@@ -28,6 +28,10 @@ River. Two hundred li of marsh between the empire and the wall. The Western host
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (6 episodes)

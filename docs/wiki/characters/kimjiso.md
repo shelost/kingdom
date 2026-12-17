@@ -49,6 +49,11 @@ Munhee’s youngest daughter — married to the marshal, still coming home.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[munhee|Munhee]]
+- [[yushin|Kim Yushin]]
+
 ### Often in the same episodes
 
 - [[munmu|King Munmu]] (3 episodes)

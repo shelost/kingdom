@@ -40,6 +40,16 @@ Father and the restoration prince. Fifth of the five — Mokli berth, then Yamat
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-mokli|Mokli]]
+- [[nation-yamato|the East]]
+- [[pung|Prince Pung]]
+- [[euija|King Euija]]
+- [[sabi|Sabi]]
+- [[restorationarmy|Baekje Restoration Army]]
+- [[boksin|Gwishil Boksin]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

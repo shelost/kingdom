@@ -26,6 +26,15 @@ Right paradise · left hell · middle Seocheon. Past the Far Lands the road spli
 
 - [[western_flower_field|Western Flower Field]]
 
+### Named in its entry
+
+- [[suchun|King Suchun]]
+- [[bari|Bari]]
+- [[western_flower_field|Western Flower Field]]
+- [[living_world|Living World]]
+- [[mujangsung|Mujangsung]]
+- [[heaven|Sky]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Grim Reaper

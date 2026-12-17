@@ -63,6 +63,25 @@ The Cloud King’s brother and High Councillor, who would not have a Gaya son-in
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinheung|Kim Sumek]]
+- [[harmonycouncil|The Harmony Council]]
+- [[nation-gaya|Gaya]]
+- [[ipjong|Galmunwang Ipjong]]
+- [[muryuk|Kim Muryuk]]
+- [[seohyeon|Kim Seohyun]]
+- [[jinji|Kim Saryun]]
+- [[ghostchildren|The Ghost Children]]
+- [[jinpyung|King Jinpyung]]
+- [[yongsu|Kim Yongsu]]
+- [[gildal|Gildal]]
+- [[surabol|Surabol]]
+- [[chunmyung|Princess Chunmyung]]
+- [[kingsung|King Sung]]
+- [[munhee|Munhee]]
+- [[manmyung|Manmyung]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (6 episodes)

@@ -41,6 +41,17 @@ Guildmaster of the Sword Guild (도부 공장). He folds the iron a hundred time
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[guild-sword|The Sword Guild]]
+- [[royalguilds|The Royal Guilds]]
+- [[nation-baekje|Baekje]]
+- [[euija|King Euija]]
+- [[relic-chiljido|Seven-Branched Sword of Geunchogo]]
+- [[gyebek|Gyebek]]
+- [[sabi|Sabi]]
+- [[sword-gyebek|Phoenix blade]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Gyebek

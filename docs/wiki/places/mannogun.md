@@ -40,6 +40,13 @@ County of the first Kim house. A wooden wall, a granary, a leaking office — wh
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[manmyung|Manmyung]]
+- [[seohyeon|Kim Seohyun]]
+- [[yushin|Kim Yushin]]
+- [[surabol|Surabol]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Seohyun

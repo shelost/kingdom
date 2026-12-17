@@ -71,6 +71,15 @@ Second Emperor of the West (Taizong). “A woman king… those Samhan barbarians
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[nation-tang|the West]]
+- [[samhan|Samhan]]
+- [[chunchu|King Muyeol]]
+- [[liurengui|Black Tortoise]]
+- [[nation-goguryeo|Goguryeo]]
+- [[ansi|Ansi]]
+
 ### Often in the same episodes
 
 - [[pyongyang|Pyongyang]] (15 episodes)

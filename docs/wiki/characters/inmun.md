@@ -54,6 +54,16 @@ Chunchu’s other son — present in the West, mostly absent from the page on pu
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[nation-tang|the West]]
+- [[munmu|King Munmu]]
+- [[changan|Chang’an]]
+- [[munhee|Munhee]]
+- [[surabol|Surabol]]
+- [[nation-silla|Silla]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (5 episodes)

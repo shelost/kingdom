@@ -61,6 +61,19 @@ General of Baekje. “I gave my word.”
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[euija|King Euija]]
+- [[gyejoksan|Gyejoksan Fortress]]
+- [[nation-tamla|Tamla]]
+- [[seongchung|Sunchung]]
+- [[heungsu|Hungsu]]
+- [[eldersatek|Elder Satek]]
+- [[elderyunbi|Elder Yunbi]]
+- [[hwangsan|Yellow Mountain]]
+- [[rel-kangrim-haewonmek|Kangrim & Haewonmek]]
+
 ### Often in the same episodes
 
 - [[sabi|Sabi]] (22 episodes)

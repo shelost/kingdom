@@ -54,6 +54,13 @@ Yushin's son · Hwarang. Came home alive from Stone Gate. In his father’s hous
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[hwarang|The Hwarang]]
+- [[seokmun|Stone Gate]]
+- [[innerroom|Lamp, Table and Mirror]]
+
 ### Often in the same episodes
 
 - [[munmu|King Munmu]] (4 episodes)

@@ -34,6 +34,10 @@ Harmony Councillor — his sleeve rose with the others until one hand stayed dow
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinduk|Queen Jinduk]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (5 episodes)

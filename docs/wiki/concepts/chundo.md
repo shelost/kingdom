@@ -34,6 +34,15 @@ Eastern Learning, then the Way of Heaven. A dead teacher’s name in the countie
 - [[samhan|Samhan]]
 - [[chundovoices|Chundo Voices]]
 
+### Named in its entry
+
+- [[choejeu|Choe Je-u]]
+- [[jeonbongjun|Jeon Bong-jun]]
+- [[hwa|Huaxia]]
+- [[wa|Yamato]]
+- [[nation-tang|the West]]
+- [[heaven|Sky]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

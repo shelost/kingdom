@@ -33,6 +33,14 @@ Four cardinal blades and the Grand Commander Blade. Named Goguryeo swords — ob
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[sword-gesomun|The Five Crow Blades]]
+- [[nation-goguryeo|Goguryeo]]
+- [[highsummit|The High Summit]]
+- [[gusesa|Yeon Gusesa]]
+- [[gesomun|Yeon Gesomun]]
+
 ## In the story (1 episode)
 
 - Iron Will: The Revolt

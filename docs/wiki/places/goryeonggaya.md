@@ -25,6 +25,12 @@ City / Fortress. Old Peace Gaya (古寧, Goryeong), the quiet Gaya far up the Na
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[nakdong|Nakdong]]
+- [[daegaya|Great Gaya]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

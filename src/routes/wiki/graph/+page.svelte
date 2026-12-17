@@ -38,6 +38,9 @@
 		{ id: 'other', en: 'Other', ko: '기타', color: '#999999' }
 	];
 	const COLOR = new Map(SHELVES.map((s) => [s.id, s.color]));
+	/** Rest length and pull of each kind of link: kin and bonds hold close, a nation holds loosely, so its people cluster round it. */
+	const LINK_DISTANCE: Record<string, number> = { family: 22, between: 22, owner: 22, maker: 26, place: 30, member: 34, note: 30, nation: 70, mention: 46, scene: 52 };
+	const LINK_STRENGTH: Record<string, number> = { family: 0.5, between: 0.5, owner: 0.5, maker: 0.4, place: 0.3, member: 0.2, note: 0.3, nation: 0.12, mention: 0.06, scene: 0.04 };
 	const LINK_TYPES: { id: string; en: string; ko: string; on: boolean }[] = [
 		{ id: 'family', en: 'Family', ko: '가족', on: true },
 		{ id: 'between', en: 'Bonds', ko: '관계', on: true },
@@ -46,8 +49,9 @@
 		{ id: 'place', en: 'Where', ko: '장소', on: true },
 		{ id: 'member', en: 'Belongs to', ko: '소속', on: true },
 		{ id: 'note', en: 'Written links', ko: '손으로 쓴 링크', on: true },
-		{ id: 'scene', en: 'Same episodes', ko: '같은 회차', on: true },
-		{ id: 'nation', en: 'Nation', ko: '나라', on: false }
+		{ id: 'nation', en: 'Nation', ko: '나라', on: true },
+		{ id: 'mention', en: 'Named in its entry', ko: '본문에 나옴', on: true },
+		{ id: 'scene', en: 'Same episodes', ko: '같은 회차', on: true }
 	];
 
 	let ko = $derived(koChrome());
@@ -91,7 +95,7 @@
 	onMount(() => {
 		import('$lib/data/wiki-graph.json').then((m) => {
 			const g = m.default as unknown as Raw;
-			nodes = g.nodes.map(([id, name, ko, shelf, , eps], i) => ({ i, id, name, ko, shelf, eps, r: 2.2 + Math.sqrt(eps) * 1.35 }));
+			nodes = g.nodes.map(([id, name, ko, shelf, , eps], i) => ({ i, id, name, ko, shelf, eps, r: 3 }));
 			links = g.links.map(([a, b, t]) => ({ source: nodes[a], target: nodes[b], type: g.types[t] }));
 			raw = g;
 		});
@@ -134,6 +138,13 @@
 			keep = local;
 			ls = ls.filter((l) => keep.has(l.source) && keep.has(l.target));
 		}
+		/* As in Obsidian, a dot grows with its links: Silla, Goguryeo and Baekje become the three hubs. */
+		const deg = new Map<N, number>();
+		for (const l of ls) {
+			deg.set(l.source, (deg.get(l.source) ?? 0) + 1);
+			deg.set(l.target, (deg.get(l.target) ?? 0) + 1);
+		}
+		for (const n of keep) n.r = 2.5 + Math.sqrt(deg.get(n) ?? 0) * 1.15;
 		shown = { nodes: [...keep], links: ls };
 		start(f ?? null);
 	});
@@ -149,25 +160,78 @@
 		if (f) {
 			f.fx = 0;
 			f.fy = 0;
-		}
+		} else seed(ns, ls);
 		sim = forceSimulation<N, L>(ns)
-			.force('link', forceLink<N, L>(ls).distance((l) => (l.type === 'scene' ? 70 : 42) * (local ? 2.4 : 1)).strength((l) => (l.type === 'scene' ? 0.08 : 0.35)))
-			.force('charge', forceManyBody<N>().strength(local ? -420 : -38).distanceMax(local ? 600 : 380))
-			.force('x', forceX<N>(0).strength(local ? 0.02 : 0.045))
-			.force('y', forceY<N>(0).strength(local ? 0.02 : 0.045))
-			.force('collide', forceCollide<N>((n) => n.r + 1.5))
-			.alphaDecay(0.03)
+			.force(
+				'link',
+				forceLink<N, L>(ls)
+					.distance((l) => (LINK_DISTANCE[l.type] ?? 30) * (local ? 2.2 : 1) + l.source.r + l.target.r)
+					.strength((l) => (LINK_STRENGTH[l.type] ?? 0.3) * (local || (l.type !== 'mention' && l.type !== 'scene') ? 1 : 0.08))
+			)
+			.force('charge', forceManyBody<N>().strength((n) => (local ? -380 : -40) - n.r * n.r * (local ? 0.5 : 1.6)).distanceMax(local ? 700 : 900))
+			.force('x', forceX<N>(0).strength(local ? 0.02 : 0.012))
+			.force('y', forceY<N>(0).strength(local ? 0.02 : 0.012))
+			.force('collide', forceCollide<N>((n) => n.r + 2))
+			.force('home', local ? null : clusterForce(ns, ls))
+			.alphaDecay(0.02)
 			.on('tick', draw);
 		if (!zoomer && canvas) {
 			zoomer = d3zoom<HTMLCanvasElement, unknown>()
 				.scaleExtent([0.05, 8])
+				/* A press on a dot drags the dot (below); anywhere else pans. */
+				.filter((ev: MouseEvent) => !ev.button && !(ev.type === 'mousedown' && nodeAt(ev)))
 				.on('zoom', (e) => {
 					transform = e.transform;
 					draw();
 				});
 			select(canvas).call(zoomer);
 		}
-		if (canvas && zoomer) select(canvas).call(zoomer.transform, zoomIdentity.translate(w / 2, h / 2).scale(local ? 1 : 0.45));
+		if (canvas && zoomer) select(canvas).call(zoomer.transform, zoomIdentity.translate(w / 2, h / 2).scale(local ? 0.9 : 0.28));
+	}
+
+	/* The first time the whole graph is laid out, the nations start apart and each entry starts by its own. */
+	let seeded = false;
+	function seed(ns: N[], ls: L[]) {
+		if (seeded) return;
+		seeded = true;
+		const hubs = ns.filter((n) => n.shelf === 'nations').sort((a, b) => b.r - a.r);
+		hubs.forEach((h, i) => {
+			const a = (i / hubs.length) * Math.PI * 2 - Math.PI / 2;
+			const d = i < 3 ? 520 : 900;
+			h.x = Math.cos(a + (i < 3 ? 0 : 0.5)) * d;
+			h.y = Math.sin(a + (i < 3 ? 0 : 0.5)) * d;
+		});
+		/* The three kingdoms take the corners of a triangle. */
+		hubs.slice(0, 3).forEach((h, i) => {
+			const a = (i / 3) * Math.PI * 2 - Math.PI / 2;
+			h.x = Math.cos(a) * 680;
+			h.y = Math.sin(a) * 680;
+		});
+		const home = new Map<N, N>();
+		for (const l of ls) if (l.type === 'nation' && !home.has(l.source)) home.set(l.source, l.target);
+		for (const n of ns) {
+			if (n.shelf === 'nations') continue;
+			const h = home.get(n);
+			const a = Math.random() * Math.PI * 2;
+			const d = Math.random() * 160;
+			n.x = (h?.x ?? 0) + Math.cos(a) * d;
+			n.y = (h?.y ?? 0) + Math.sin(a) * d;
+		}
+	}
+
+	/* Each entry leans toward its nation, so Silla, Goguryeo and Baekje gather their own clusters. */
+	function clusterForce(ns: N[], ls: L[]) {
+		const home = new Map<N, N>();
+		for (const l of ls) if (l.type === 'nation' && !home.has(l.source)) home.set(l.source, l.target);
+		const force = (alpha: number) => {
+			for (const n of ns) {
+				const h = home.get(n);
+				if (!h || h === n) continue;
+				n.vx! += (h.x! - n.x!) * 0.16 * alpha;
+				n.vy! += (h.y! - n.y!) * 0.16 * alpha;
+			}
+		};
+		return force;
 	}
 
 	function css(name: string, fallback: string) {
@@ -185,7 +249,7 @@
 		c.translate(transform.x, transform.y);
 		c.scale(transform.k, transform.k);
 		const lit = hover ?? focus;
-		const near = lit ? (adj.get(lit) ?? new Set()) : null;
+		const near = lit ? (adj.get(lit) ?? new Set<N>()) : null;
 		const fg = css('--fg', '#ece9e4');
 		const faint = css('--fg-faint', '#7f7a72');
 
@@ -193,15 +257,14 @@
 		for (const l of shown.links) {
 			const on = lit && (l.source === lit || l.target === lit);
 			c.strokeStyle = on ? COLOR.get(lit!.shelf)! : faint;
-			c.globalAlpha = lit ? (on ? 0.9 : 0.06) : l.type === 'scene' ? 0.18 : 0.32;
+			c.globalAlpha = on ? 0.9 : l.type === 'scene' || l.type === 'mention' ? 0.16 : 0.3;
 			c.beginPath();
 			c.moveTo(l.source.x!, l.source.y!);
 			c.lineTo(l.target.x!, l.target.y!);
 			c.stroke();
 		}
 		for (const n of shown.nodes) {
-			const dim = lit && n !== lit && !near!.has(n);
-			c.globalAlpha = dim ? 0.15 : 1;
+			c.globalAlpha = 1;
 			c.fillStyle = COLOR.get(n.shelf) ?? '#999';
 			c.beginPath();
 			c.arc(n.x!, n.y!, n.r, 0, Math.PI * 2);
@@ -216,13 +279,13 @@
 		c.fillStyle = fg;
 		c.textAlign = 'center';
 		c.textBaseline = 'top';
-		const size = 11 / transform.k;
+		const size = 11 / Math.min(transform.k, 1.5);
 		c.font = `${size}px system-ui, sans-serif`;
 		for (const n of shown.nodes) {
-			const show = n === lit || near?.has(n) || n.r * transform.k > 4.5 || transform.k > 1.6;
+			const show = n === lit || near?.has(n) || n.r * transform.k > 3.2 || transform.k > 1.6;
+			c.font = `${n.r > 14 ? 600 : 400} ${n.r > 14 ? size * 1.5 : size}px system-ui, sans-serif`;
 			if (!show) continue;
-			const dim = lit && n !== lit && !near!.has(n);
-			c.globalAlpha = dim ? 0.12 : n === lit ? 1 : 0.85;
+			c.globalAlpha = n === lit ? 1 : 0.85;
 			c.fillText(ko && n.ko ? n.ko : n.name, n.x!, n.y! + n.r + 2 / transform.k);
 		}
 		c.globalAlpha = 1;
@@ -241,7 +304,40 @@
 		return best;
 	}
 
+	/* Drag a dot and the graph follows it, as in Obsidian; a press without a drag opens the entry. */
+	let dragging: { n: N; x: number; y: number; moved: boolean } | null = null;
+	function onDown(ev: PointerEvent) {
+		const n = nodeAt(ev);
+		if (!n || ev.button) return;
+		dragging = { n, x: ev.clientX, y: ev.clientY, moved: false };
+		canvas?.setPointerCapture(ev.pointerId);
+		n.fx = n.x;
+		n.fy = n.y;
+		sim?.alphaTarget(0.25).restart();
+	}
+	function onDrag(ev: PointerEvent) {
+		if (!dragging || !canvas) return;
+		if (Math.hypot(ev.clientX - dragging.x, ev.clientY - dragging.y) > 4) dragging.moved = true;
+		const rect = canvas.getBoundingClientRect();
+		const [x, y] = transform.invert([ev.clientX - rect.left, ev.clientY - rect.top]);
+		dragging.n.fx = x;
+		dragging.n.fy = y;
+	}
+	function onUp(ev: PointerEvent) {
+		if (!dragging) return;
+		const { n, moved } = dragging;
+		dragging = null;
+		canvas?.releasePointerCapture(ev.pointerId);
+		sim?.alphaTarget(0);
+		if (n !== focus) {
+			n.fx = null;
+			n.fy = null;
+		}
+		if (!moved) open(n.id);
+	}
+
 	function onMove(ev: MouseEvent) {
+		if (dragging) return;
 		const n = nodeAt(ev);
 		if (n !== hover) {
 			hover = n;
@@ -303,10 +399,10 @@
 				bind:this={canvas}
 				onmousemove={onMove}
 				onmouseleave={() => ((hover = null), draw())}
-				onclick={(e) => {
-					const n = nodeAt(e);
-					if (n) open(n.id);
-				}}
+				onpointerdown={onDown}
+				onpointermove={onDrag}
+				onpointerup={onUp}
+				onpointercancel={onUp}
 				aria-label={ko ? '위키 연결도' : 'Graph of the wiki'}
 			></canvas>
 			{#if !raw}<p class="loading">{ko ? '불러오는 중…' : 'Loading…'}</p>{/if}

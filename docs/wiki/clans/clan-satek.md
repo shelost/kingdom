@@ -38,6 +38,20 @@ One of the Eight Great Clans. Queen’s sleeve and Prime Minister’s chair — 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[eightclans|The Eight Great Clans]]
+- [[ministersassembly|The Ministers’ Assembly]]
+- [[euija|King Euija]]
+- [[queensatek|Queen Satek]]
+- [[ministersatek|Minister Satek]]
+- [[gyogi|Prince Gyogi]]
+- [[kimi|Kimi]]
+- [[yung|Prince Yung]]
+- [[deer_rock|Deer Rock]]
+- [[shaman|The Shaman]]
+- [[queenwon|Queen Won]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (11 episodes)

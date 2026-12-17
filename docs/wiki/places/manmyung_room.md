@@ -33,6 +33,14 @@ The one room at Manno with a door that shuts. Manmyung and Seohyun’s room in t
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[mannogun|Manno]]
+- [[manmyung|Manmyung]]
+- [[seohyeon|Kim Seohyun]]
+- [[innerroom|Lamp, Table and Mirror]]
+- [[yushin|Kim Yushin]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

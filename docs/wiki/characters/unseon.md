@@ -14,6 +14,12 @@ A name at Anbyeon. The annals do not give him a surname.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
+## Links
+
+### Nation
+
+- [[nation-goryeo|Goryeo]] (came in to Goryeo)
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

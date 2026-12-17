@@ -49,6 +49,14 @@ Gesomun and Jungto’s sister — the aunt who fed Yeon Namgun and Yeon Namsan w
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[jungto|Yeon Jungto]]
+- [[namgun|Yeon Namgun]]
+- [[namsan|Yeon Namsan]]
+- [[namseng|Yeon Namseng]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -39,6 +39,12 @@ Sun and river court. One stops the chariot; one casts out a daughter.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[habek|Habek]]
+- [[jumong|Jumong]]
+- [[yuhwa|Lady Yuhwa]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

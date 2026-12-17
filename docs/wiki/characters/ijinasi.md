@@ -46,6 +46,12 @@ Founder of Great Gaya. The other egg — Suro’s brother, who walked a differen
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[daegaya|Great Gaya]]
+- [[suro|King Suro]]
+- [[geumgwan|Golden Gaya]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Suro

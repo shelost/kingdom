@@ -30,6 +30,15 @@ wiki: /wiki?id=siljik
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[threepairs|The Three Pairs]]
+- [[suro|King Suro]]
+- [[nation-silla|Silla]]
+- [[nation-gaya|Gaya]]
+- [[sound_kingdom|Sound Kingdom]]
+- [[pasa|Pasa Isagum]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Sound Kingdom

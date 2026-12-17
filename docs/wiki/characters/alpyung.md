@@ -39,6 +39,14 @@ Chief of Alchun Yangsan-chon · Geupnyang-bu. First of the six — the Lee of Al
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[alchun|Alchun]]
+- [[foundingsix|The Six Elders]]
+- [[clan-surabol-lee|Surabol Lee]]
+- [[surabol|Surabol]]
+- [[hyukgose|Hyukgosé]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Park Hyukgosé

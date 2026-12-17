@@ -41,6 +41,16 @@ Emperor and the son who finishes. One fails at Ansi; one finishes Baekje and Gog
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[ansi|Ansi]]
+- [[nation-baekje|Baekje]]
+- [[nation-goguryeo|Goguryeo]]
+- [[taizong|The Second Emperor]]
+- [[gaozong|The Third Emperor]]
+- [[chunchu|King Muyeol]]
+- [[munmu|King Munmu]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

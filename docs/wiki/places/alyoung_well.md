@@ -29,6 +29,12 @@ Cavern. The well where a Chicken Dragon left a girl in the earth: Alyoung, Hyukg
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[alyoung|Lady Alyoung]]
+- [[hyukgose|Hyukgosé]]
+- [[tomb-oneung|Oneung: the Five Tombs of Hyukgose]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Park Hyukgosé

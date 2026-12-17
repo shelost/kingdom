@@ -51,6 +51,18 @@ Queen consort — Gyogi’s mother. Gyogi’s mother — the true Baekje sleeve 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[euija|King Euija]]
+- [[kingmu|King Mu]]
+- [[clan-satek|Satek]]
+- [[gyogi|Prince Gyogi]]
+- [[nation-silla|Silla]]
+- [[eldersatek|Elder Satek]]
+- [[wa|Yamato]]
+- [[kimi|Kimi]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (3 episodes)

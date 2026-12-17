@@ -52,6 +52,14 @@ City / Fortress. Capital of the Divine Country. Queen Sunduk is crowned here in 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sunduk|Queen Sunduk]]
+- [[bidam|Bidam]]
+- [[radiance|Radiance Fortress]]
+- [[munmu|King Munmu]]
+- [[samhan|Samhan]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (30 episodes)

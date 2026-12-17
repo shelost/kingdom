@@ -34,6 +34,16 @@ One of the Seven Great Rivers. Mouth where four fleets burned — pale water at 
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[sevengreatrivers|The Seven Great Rivers]]
+- [[sabi|Sabi]]
+- [[geumgang|Kyun Gumgang]]
+- [[nation-tang|the West]]
+- [[nation-silla|Silla]]
+- [[nation-baekje|Baekje]]
+- [[nation-yamato|the East]]
+
 ### Often in the same episodes
 
 - [[sabi|Sabi]] (10 episodes)

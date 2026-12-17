@@ -35,6 +35,17 @@ Three-legged crow, guardian of Goguryeo. The three-legged crow that walked Yuhwa
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[samjogo|The Three-Legged Crow]]
+- [[yuhwa|Lady Yuhwa]]
+- [[haemosu|Haemosu]]
+- [[jumong|Jumong]]
+- [[amnok|Amnok]]
+- [[pyongyang|Pyongyang]]
+- [[kangrim|Kangrim]]
+
 ### Often in the same episodes
 
 - [[alji|Kim Alji]] (2 episodes)

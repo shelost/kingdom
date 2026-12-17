@@ -39,6 +39,14 @@ Crown-prince swap. Eldest stripped; younger crowned — brothers become factions
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[euija|King Euija]]
+- [[yung|Prince Yung]]
+- [[hyo|Prince Hyo]]
+- [[clan-satek|Satek]]
+- [[ungo|Queen Ungo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

@@ -29,6 +29,18 @@ The river gate of Sabi. The landing on the Baengma under Sabi’s western walls,
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[sabi|Sabi]]
+- [[baekgang|White River]]
+- [[nation-yamato|the East]]
+- [[nation-tang|the West]]
+- [[nation-baekje|Baekje]]
+- [[nation-silla|Silla]]
+- [[sobi|Queen Buyeo]]
+- [[lang-yamato|Old Japanese]]
+- [[samhan|Samhan]]
+
 ### Often in the same episodes
 
 - [[abe|Abe no Hirafu]] (2 episodes)

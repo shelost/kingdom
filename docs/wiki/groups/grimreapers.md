@@ -25,6 +25,19 @@ The fetch-officers of the dead. Kangrim and Haewonmek — the two reapers who wa
 - [[kangrim|Kangrim]]
 - [[haewonmek|Haewonmek]]
 
+### Nation
+
+- [[underworld|Underworld]]
+
+### Named in its entry
+
+- [[kangrim|Kangrim]]
+- [[haewonmek|Haewonmek]]
+- [[rel-kangrim-haewonmek|Kangrim & Haewonmek]]
+- [[living_world|Living World]]
+- [[daebyeol|Daebyul]]
+- [[yumla|Yumla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

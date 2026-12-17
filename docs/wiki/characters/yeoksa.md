@@ -25,6 +25,10 @@ Strongman of the Blue Sea · Yeo Yongsa of Gangneung. Born in a bucket, and swun
 
 - [[yeoksa-granny|Yeoksa’s Granny]] (Foster mother)
 
+### Named in its entry
+
+- [[zhangliang|Zhang Liang]]
+
 ## In the story (1 episode)
 
 - Tales: Changhae Yeoksa

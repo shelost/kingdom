@@ -24,6 +24,14 @@ Holy cave · Goguryeo’s Suhyeol shrine. The great cave east of the capital whe
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[suhyeol|Gukdong Daehyeol]]
+- [[hanrites|The Sowing and Harvest Rites]]
+- [[gungnae|Gungnae Fortress]]
+- [[pantheon|The Pantheon]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

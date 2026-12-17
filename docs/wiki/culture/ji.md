@@ -26,6 +26,19 @@ The Chinese halberd. A spear with a blade at its side. By Tang it stands at the 
 
 - [[nation-tang|the West]]
 
+### Named in its entry
+
+- [[qiang|Qiang]]
+- [[nation-tang|the West]]
+- [[xuerengui|Xue Rengui]]
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[samhan|Samhan]]
+- [[changan|Chang’an]]
+- [[han|Hangaram]]
+- [[sword-xuerengui|Fangtian ji]]
+- [[era-three|Three Kingdoms]]
+
 ## In the story (4 episodes)
 
 - Goguryeo–Tang War: Emperor, Stallion Mountain

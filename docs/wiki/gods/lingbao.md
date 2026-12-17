@@ -31,6 +31,16 @@ Second of the Three Pure Ones. Class S — Lingbao Tianzun. The middle of the Th
 
 - [[daoistgods|Daoist Gods]]
 
+### Named in its entry
+
+- [[daoistgods|Daoist Gods]]
+- [[yuanshi|Primordial Lord]]
+- [[daode|Way Lord]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-tang|the West]]
+- [[samhan|Samhan]]
+- [[gesomun|Yeon Gesomun]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

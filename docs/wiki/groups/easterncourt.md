@@ -35,6 +35,15 @@ Three seats across the strait when Chunchu visits. Kōtoku at the centre. Kazura
 
 - [[nation-yamato|the East]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[kotoku|King Kōtoku]]
+- [[tenji|The Eastern Prince]]
+- [[saimei|The Eastern Empress]]
+- [[nation-yamato|the East]]
+- [[nation-silla|Silla]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

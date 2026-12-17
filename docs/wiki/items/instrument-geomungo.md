@@ -34,6 +34,11 @@ Six-string black crane zither of Goguryeo. Built from a Chinese qin nobody could
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[dosuryu|Yeon Soryu]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Bihyung

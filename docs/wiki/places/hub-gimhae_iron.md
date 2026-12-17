@@ -24,6 +24,16 @@ Iron · resource source. Iron: iron ingots (cheoljeong), blades, mail. Record.
 
 - [[nation-gaya|Gaya]]
 
+### Named in its entry
+
+- [[resource-iron|Iron]]
+- [[byeonhaniron|The Iron of Byeonhan]]
+- [[nation-gaya|Gaya]]
+- [[nation-silla|Silla]]
+- [[samhan|Samhan]]
+- [[nation-yamato|the East]]
+- [[era-three|Three Kingdoms]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

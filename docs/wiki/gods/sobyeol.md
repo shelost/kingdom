@@ -58,6 +58,23 @@ Lord of the Life Realm. Class I of 삼계 — cheated for the living world after
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[four_divisions|The Three Realms]]
+- [[living_world|Living World]]
+- [[resource-iron|Iron]]
+- [[sumyeongjangja|Sumyung Jangja]]
+- [[daebyeol|Daebyul]]
+- [[samhan|Samhan]]
+- [[nation-tamla|Tamla]]
+- [[descentfromheaven|Descent from Heaven]]
+- [[haemosu|Haemosu]]
+- [[gyebek|Gyebek]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[ibiga|Ibiga]]
+- [[samsin|Samsin]]
+- [[chunchu|King Muyeol]]
+
 ### Often in the same episodes
 
 - [[daebyeol|Daebyul]] (4 episodes)

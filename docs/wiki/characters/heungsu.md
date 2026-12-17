@@ -50,6 +50,14 @@ Jwapyung (좌평). The exiled loyalist whose last advice arrived too late.
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[ministersassembly|The Ministers’ Assembly]]
+- [[seongchung|Sunchung]]
+- [[gyebek|Gyebek]]
+- [[nation-silla|Silla]]
+- [[baekgang|White River]]
+
 ### Often in the same episodes
 
 - [[clan-satek|Satek]] (7 episodes)

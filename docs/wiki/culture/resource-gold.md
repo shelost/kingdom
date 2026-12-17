@@ -18,6 +18,17 @@ Resource. gold crowns and fittings. Sources: Silla gold washings, Hyeongsan gold
 
 - Arc: Silla’s signature. The great crowns and belts of the Gyeongju tombs (Hwangnam Daechong, Geumgwanchong, Cheonmachong) are beaten and cut gold, and ninth-century Arab geographers named Silla as a land rich in gold. The metal came largely from alluvial sands in the rivers round Gyeongju, from Bonghwa and from Ulsan. What is ours: The outcrops and ingots on the map are ours; the places are the leading readings of where Silla’s gold was washed.
 
+## Links
+
+### Named in its entry
+
+- [[hub-silla_gold|Silla gold washings]]
+- [[hub-hyeongsan_gold|Hyeongsan gold washings]]
+- [[hub-namcheon_gold|Namcheon gold washings]]
+- [[nation-silla|Silla]]
+- [[stonemoundtombs|Silla’s Stone-Mound Tombs]]
+- [[tomb-noseori|Noseo-ri Crown Tombs]]
+
 ## In the story (11 episodes)
 
 - The Three Kingdoms: High Summit

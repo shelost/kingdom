@@ -34,6 +34,14 @@ Mountain. A fold in the hills west of Surabol with a polite name. In the winter 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[surabol|Surabol]]
+- [[nation-baekje|Baekje]]
+- [[event-doksan|Siege of Doksan Fortress]]
+- [[alchun|Alchun]]
+- [[bidam|Bidam]]
+
 ### Often in the same episodes
 
 - [[alchun|Alchun]] (2 episodes)

@@ -66,6 +66,17 @@ wiki: /wiki?id=kingmu
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[nation-baekje|Baekje]]
+- [[euija|King Euija]]
+- [[nation-silla|Silla]]
+- [[sunhwa|Princess Sunhwa]]
+- [[gyogi|Prince Gyogi]]
+- [[queensatek|Queen Satek]]
+- [[amak|Amak Fortress]]
+- [[jade_gate_valley|Jade Gate Valley]]
+
 ### Often in the same episodes
 
 - [[euija|King Euija]] (5 episodes)

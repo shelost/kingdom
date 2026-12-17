@@ -31,6 +31,11 @@ Crown of the Goguryeo kings. A ring of fire for the children of the sun.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[steppedtombs|Goguryeo’s Stepped Stone Tombs]]
+
 ## In the story (1 episode)
 
 - Epilogue: Balhae

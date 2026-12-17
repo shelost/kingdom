@@ -47,6 +47,14 @@ Royal Kim daughter who married the Gaya boy at the gate.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-gaya|Gaya]]
+- [[seohyeon|Kim Seohyun]]
+- [[sukhuljong|Prince Suul]]
+- [[yushin|Kim Yushin]]
+- [[mannogun|Manno]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (3 episodes)

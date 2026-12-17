@@ -39,6 +39,11 @@ Palace attendant. They offered more. He laughed. He went back to their wine.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[hwarang|The Hwarang]]
+- [[geunrang|Gunrang]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Bupmin

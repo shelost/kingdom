@@ -39,6 +39,14 @@ Father and the Jinmo second. Second son, second house — counted, rarely crowne
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[clan-jinmo|Jinmo]]
+- [[tae|Prince Tae]]
+- [[yung|Prince Yung]]
+- [[clan-satek|Satek]]
+- [[euija|King Euija]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

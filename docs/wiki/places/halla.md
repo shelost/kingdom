@@ -29,6 +29,10 @@ Mountain. The island’s sacred peak — Sulmun’s apron-work; oreum holes stil
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[sulmun|Sulmun]]
+
 ## In the story (1 episode)
 
 - The Fall of Baekje: Three Princes

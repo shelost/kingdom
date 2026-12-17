@@ -34,6 +34,14 @@ High Councillor (상대등) of the Harmony Council. Elderly statesman — High C
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[harmonycouncil|The Harmony Council]]
+- [[bidam|Bidam]]
+- [[alchun|Alchun]]
+- [[supum|Kim Supum]]
+- [[hwarang|The Hwarang]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (4 episodes)

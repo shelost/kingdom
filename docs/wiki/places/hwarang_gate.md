@@ -37,6 +37,12 @@ The yard’s timber gate. Biryun walks Bidam this far and no further. Chunchu as
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[sukwon|Biryun]]
+- [[bidam|Bidam]]
+- [[chunchu|King Muyeol]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (6 episodes)

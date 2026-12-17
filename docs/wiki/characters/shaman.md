@@ -31,6 +31,17 @@ Reader of the nine signs. A Tamla shaman Euija hired for the morning — she bel
 
 - [[nation-tamla|Tamla]]
 
+### Named in its entry
+
+- [[nation-tamla|Tamla]]
+- [[euija|King Euija]]
+- [[heaven|Sky]]
+- [[sabi|Sabi]]
+- [[hyo|Prince Hyo]]
+- [[bari|Bari]]
+- [[sobi|Queen Buyeo]]
+- [[queenwon|Queen Won]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (3 episodes)

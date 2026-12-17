@@ -75,6 +75,23 @@ Son of King Jinji · called Bihyung. Yongsu for Silla, Kogasi for the lane, Bihy
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[jinji|Kim Saryun]]
+- [[nation-silla|Silla]]
+- [[gildal|Gildal]]
+- [[jinpyung|King Jinpyung]]
+- [[chunmyung|Princess Chunmyung]]
+- [[ghostchildren|The Ghost Children]]
+- [[ghost_bridge|Ghost Bridge]]
+- [[chunchu|King Muyeol]]
+- [[sukhuljong|Prince Suul]]
+- [[hwarang|The Hwarang]]
+- [[surabol|Surabol]]
+- [[sunduk|Queen Sunduk]]
+- [[gotaso|Gotaso]]
+- [[kangrim|Kangrim]]
+
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (10 episodes)

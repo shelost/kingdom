@@ -41,6 +41,19 @@ Chunchu’s instrument of direct rule. Never Enough — the West’s three depar
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[chunchu|King Muyeol]]
+- [[nation-tang|the West]]
+- [[nation-silla|Silla]]
+- [[jukji|Kim Jukji]]
+- [[jinheung|Kim Sumek]]
+- [[jinduk|Queen Jinduk]]
+- [[queenwon|Queen Won]]
+- [[surabol|Surabol]]
+- [[changan|Chang’an]]
+- [[harmonycouncil|The Harmony Council]]
+
 ## In the story (1 episode)
 
 - The Chunchu Era: Royal Secretariat

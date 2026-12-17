@@ -64,6 +64,20 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[relic-haemosu-five-dragon-chariot|Five-Dragon Chariot of Haemosu]]
+- [[ibiga|Ibiga]]
+- [[samsin|Samsin]]
+- [[jumong|Jumong]]
+- [[sobyeol|Sobyul]]
+- [[heavenearthking|Heaven–Earth King]]
+- [[descentfromheaven|Descent from Heaven]]
+- [[heaven|Sky]]
+- [[yuhwa|Lady Yuhwa]]
+- [[sobi|Queen Buyeo]]
+- [[haewonmek|Haewonmek]]
+
 ### Often in the same episodes
 
 - [[mari|Mari]] (4 episodes)

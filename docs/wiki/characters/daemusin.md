@@ -48,6 +48,14 @@ Third king of Goryeo. Yuri’s son — took Nakrang with a letter his boy wrote.
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[nakrang|Nakrang]]
+- [[jumong|Jumong]]
+- [[hodong|Hodong]]
+- [[okjeo|Wet Fields]]
+
 ## In the story (1 episode)
 
 - Goguryeo–Tang War: Hodong

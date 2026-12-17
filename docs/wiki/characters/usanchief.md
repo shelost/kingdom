@@ -29,6 +29,11 @@ Trusted the cliffs until the lions came off the ships.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[usan|Usan]]
+- [[isabu|Isa]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Sound Kingdom

@@ -27,6 +27,14 @@ Buddha, Amitabha, Miruk. The one who came, the Pure Land Name, and the one still
 - [[miruk|Miruk]]
 - [[buddhism|Buddhism]]
 
+### Named in its entry
+
+- [[buddha|The Buddha]]
+- [[amitabha|Amitabha]]
+- [[miruk|Miruk]]
+- [[buddhism|Buddhism]]
+- [[samhan|Samhan]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

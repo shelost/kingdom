@@ -42,6 +42,14 @@ Clan of Yeon Tabal → Gesomun. Salt, iron, and crow-stamped blades — the hall
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[yeontabal|Yeon Tabal]]
+- [[gesomun|Yeon Gesomun]]
+- [[nation-jolbon|Buyeo]]
+- [[fivetribes|The Five Tribes]]
+- [[highsummit|The High Summit]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (7 episodes)

@@ -21,6 +21,20 @@ The cut of Samhan clothes. A short belted jacket over wide trousers: clothes for
 - Nature: RECORD: the Goguryeo murals show men and women alike in a hip-length jacket (襦) crossed to the left or right and tied with a belt, over wide trousers (袴) gathered at the ankle; women add a long pleated skirt. The Liang envoy paintings show the same cut on the envoys of Baekje and Goguryeo. NOT SHARED: China’s dress was the long robe, and the trousers were a horseman’s; the Wei book says the Wa wrapped a single cloth. Yamato took up the jacket and pleated skirt later, and the Takamatsuzuka women (about 700) look like Goguryeo’s. INVENTION: the colours of each kingdom’s.
 - Region: north.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-silla|Silla]]
+- [[nation-tang|the West]]
+- [[steppedtombs|Goguryeo’s Stepped Stone Tombs]]
+- [[nation-baekje|Baekje]]
+- [[hwa|Huaxia]]
+- [[nation-yamato|the East]]
+- [[yamatodress|Yamato Court Dress]]
+
 ## In the story (9 episodes)
 
 - The Three Kingdoms: Eight Great Clans

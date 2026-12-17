@@ -34,6 +34,12 @@ River. Where Yeon Gesomun destroyed the White Tiger’s army in the second month
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[pangxiaotai|White Tiger]]
+- [[nation-goguryeo|Goguryeo]]
+
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (2 episodes)

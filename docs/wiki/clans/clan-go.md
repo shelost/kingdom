@@ -48,6 +48,17 @@ Royal Go house of Goguryeo. Hae Jumong takes Go at the founding — until Yeon m
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[nation-goguryeo|Goguryeo]]
+- [[jumong|Jumong]]
+- [[baduk|Baduk]]
+- [[gesomun|Yeon Gesomun]]
+- [[yeongnyu|King Youngryu]]
+- [[bojang|King Bojang]]
+- [[sosuno|Sosuno]]
+- [[nation-joseon|Joseon]]
+
 ## In the story (1 episode)
 
 - Haedong Jeungja: Onjo

@@ -48,6 +48,12 @@ The bands’ training ground at the foot of Namsan. Packed earth, a painted wall
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[yushin|Kim Yushin]]
+- [[bidam|Bidam]]
+- [[phrase-one-oh-eight|The One Hundred and Eight]]
+
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (18 episodes)

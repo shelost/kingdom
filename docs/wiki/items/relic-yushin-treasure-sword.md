@@ -39,6 +39,14 @@ Ritual blade of the Kim house. The fish sword fights. This one keeps the house. 
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[muryuk|Kim Muryuk]]
+- [[seohyeon|Kim Seohyun]]
+- [[yushin|Kim Yushin]]
+- [[nation-gaya|Gaya]]
+- [[sevenstarsblade|The Seven Stars on the Blade]]
+
 ## In the story (1 episode)
 
 - Silla-Tang War: Kim Yushin

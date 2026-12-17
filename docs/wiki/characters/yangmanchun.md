@@ -55,6 +55,17 @@ Guardian of Ansi Fortress. Wall that stopped an emperor — refused Yeon, refuse
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[gesomun|Yeon Gesomun]]
+- [[nation-tang|the West]]
+- [[ansi|Ansi]]
+- [[chek_fort|Chek Fortress]]
+- [[pyongyang|Pyongyang]]
+- [[highsummit|The High Summit]]
+- [[taizong|The Second Emperor]]
+- [[westcmd|Wang Humsong]]
+
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (5 episodes)

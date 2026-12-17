@@ -20,6 +20,12 @@ Marquis of Liu · Zifang (子房). A nobleman of Han who knocked on the First Em
 - Lived: ? – 186 BCE.
 - Arc: Shiji, Hereditary House of the Marquis of Liu: his family served Han for five generations; Qin ended it; he spent the fortune on finding a strongman and had a 120-jin iron mallet made. At Bolangsha, 218 BC, it hit a spare carriage. He took another name and hid in Xiapi, and later became Gaozu’s counsellor. The Korean tales place the meeting with the strongman at Gangneung.
 
+## Links
+
+### Named in its entry
+
+- [[samhan|Samhan]]
+
 ## In the story (1 episode)
 
 - Tales: Changhae Yeoksa

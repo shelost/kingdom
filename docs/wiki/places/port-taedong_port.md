@@ -24,6 +24,11 @@ Harbour. The river mouth below Pyongyang where Goguryeo’s sea road to Shandong
 
 - [[nation-goguryeo|Goguryeo]]
 
+### Named in its entry
+
+- [[pyongyang|Pyongyang]]
+- [[nation-goguryeo|Goguryeo]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

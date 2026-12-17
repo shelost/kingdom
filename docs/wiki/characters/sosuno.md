@@ -53,6 +53,15 @@ Founded one kingdom with her husband, then walked south and founded another with
 
 - [[nation-baekje|Baekje]]
 
+### Named in its entry
+
+- [[yeontabal|Yeon Tabal]]
+- [[qiang|Qiang]]
+- [[jumong|Jumong]]
+- [[nation-goguryeo|Goguryeo]]
+- [[nation-jolbon|Buyeo]]
+- [[nation-baekje|Baekje]]
+
 ### Often in the same episodes
 
 - [[clan-buyeo|Buyeo]] (3 episodes)

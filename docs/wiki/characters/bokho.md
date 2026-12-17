@@ -39,6 +39,15 @@ Prince of Silla. The Goguryeo hostage. Came home first.
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[nation-silla|Silla]]
+- [[nation-goguryeo|Goguryeo]]
+- [[jesang|Park Momal]]
+- [[nulji|Nulji Isagum]]
+- [[moon_palace|Moon Palace]]
+- [[nation-yamato|the East]]
+
 ## In the story (1 episode)
 
 - The Five Precepts: Momal

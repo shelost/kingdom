@@ -30,6 +30,18 @@ Goddesses of Mt. Narim, Mt. Hyullé and Mt. Golhwa. Narim, Golhwa, and Hyullé �
 
 - [[nation-silla|Silla]]
 
+### Named in its entry
+
+- [[narim|Narim]]
+- [[hyulle|Hyullé]]
+- [[golhwa|Golhwa]]
+- [[nation-silla|Silla]]
+- [[steam_cavern|Steam Cavern]]
+- [[samsin|Samsin]]
+- [[surabol|Surabol]]
+- [[yushin|Kim Yushin]]
+- [[seohyeon|Kim Seohyun]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
