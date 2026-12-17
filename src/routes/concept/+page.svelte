@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { dev } from '$app/environment';
 	import { resolve } from '$app/paths';
+	import { masonry } from '$lib/masonry';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { byId } from '$lib/people';
@@ -132,24 +133,66 @@
 		}
 		return out;
 	});
-	/** Story order: one hall per age, and inside it one wall per sub-era. Unplaced pictures hang last. */
-	type Wall = { key: string; sub: ConceptSub | null; items: ConceptArt[] };
-	type Hall = { key: string; era: ConceptEra | null; count: number; walls: Wall[] };
-	const journey = $derived.by(() => {
-		const halls: Hall[] = [];
+	/** Story order is one continuous wall; the ages are a table of contents on its edge. */
+	type Mark = { key: string; label: string; span?: string; subs: { key: string; label: string }[]; count: number };
+	const marks = $derived.by(() => {
+		const out: Mark[] = [];
 		for (const a of shown) {
 			const at = conceptPlace(a);
 			const era = at.era < 0 ? null : CONCEPT_ERAS[at.era];
+			const key = era?.id ?? 'unplaced';
+			let m = out.at(-1);
+			if (!m || m.key !== key) {
+				out.push((m = { key, label: era ? (ko ? era.ko : era.en) : ko ? '때를 모르는 그림' : 'Not yet placed', span: era?.span, subs: [], count: 0 }));
+			}
+			m.count++;
 			const sub = era && at.sub >= 0 ? era.subs![at.sub] : null;
-			let hall = halls.at(-1);
-			if (!hall || hall.era !== era) halls.push((hall = { key: era?.id ?? 'unplaced', era, count: 0, walls: [] }));
-			let wall = hall.walls.at(-1);
-			if (!wall || wall.sub !== sub) hall.walls.push((wall = { key: `${hall.key}/${sub?.id ?? 'all'}`, sub, items: [] }));
-			wall.items.push(a);
-			hall.count++;
+			if (sub && !m.subs.some((x) => x.key === `${key}/${sub.id}`)) m.subs.push({ key: `${key}/${sub.id}`, label: ko ? sub.ko : sub.en });
 		}
-		return halls;
+		return out;
 	});
+	/** For each picture in `shown`, the mark and sub-mark it hangs under. */
+	const keysOf = $derived(
+		shown.map((a) => {
+			const at = conceptPlace(a);
+			const era = at.era < 0 ? null : CONCEPT_ERAS[at.era];
+			const sub = era && at.sub >= 0 ? era.subs![at.sub] : null;
+			return { era: era?.id ?? 'unplaced', sub: sub ? `${era!.id}/${sub.id}` : null };
+		})
+	);
+	let tops = $state<number[]>([]);
+	let gridEl = $state<HTMLElement | null>(null);
+	let scrollY = $state(0);
+	let viewH = $state(800);
+	/** Where each mark starts on the page, from the first of its pictures in the wall. */
+	const anchors = $derived.by(() => {
+		const at = new Map<string, number>();
+		keysOf.forEach((k, i) => {
+			const y = tops[i];
+			if (y == null) return;
+			for (const key of [k.era, k.sub]) if (key && (at.get(key) ?? Infinity) > y) at.set(key, y);
+		});
+		return at;
+	});
+	const gridTop = () => (gridEl ? gridEl.getBoundingClientRect().top + window.scrollY : 0);
+	/** The mark whose pictures are crossing the upper part of the screen. */
+	const here = $derived.by(() => {
+		const y = scrollY; // the dependency: the wall's top moves with every scroll
+		const line = viewH * 0.35 - (y >= 0 && gridEl ? gridEl.getBoundingClientRect().top : 0);
+		let cur = marks[0]?.key ?? '';
+		let sub = '';
+		for (const m of marks) {
+			if ((anchors.get(m.key) ?? Infinity) <= line) cur = m.key;
+		}
+		const m = marks.find((x) => x.key === cur);
+		for (const x of m?.subs ?? []) if ((anchors.get(x.key) ?? Infinity) <= line) sub = x.key;
+		return { era: cur, sub };
+	});
+	function goTo(key: string) {
+		const y = anchors.get(key);
+		if (y == null) return;
+		window.scrollTo({ top: gridTop() + y - 70, behavior: 'smooth' });
+	}
 
 	const countOf = (k: ConceptKind) => hung.filter((a) => a.kind === k).length;
 
@@ -332,7 +375,7 @@
 	}
 </script>
 
-<svelte:window onpointerup={onup} onpointercancel={onup} />
+<svelte:window onpointerup={onup} onpointercancel={onup} bind:scrollY bind:innerHeight={viewH} />
 
 <svelte:head>
 	<title>{ko ? '콘셉트 아트' : 'Concept'} · King for All</title>
@@ -344,11 +387,11 @@
 	/>
 </svelte:head>
 
-{#snippet wall(items: ConceptArt[])}
-	<ul class="grid">
+{#snippet wall(items: ConceptArt[], onlayout?: (tops: number[], node: HTMLElement) => void)}
+	<ul class="grid" use:masonry={{ onlayout }}>
 		{#each items as a (a.id)}
 			{@const src = conceptSrc(a)}
-			<li>
+			<li data-ratio={a.ratio ?? 0.8}>
 				<button
 					type="button"
 					class="tile"
@@ -464,29 +507,10 @@
 	{:else if !shown.length}
 		<p class="none">{ko ? '이 갈래에는 아직 그림이 없다.' : 'Nothing under this heading yet.'}</p>
 	{:else if order === 'time'}
-		{#each journey as hall (hall.key)}
-			<section class="hall">
-				<header class="age">
-					{#if hall.era}
-						<p class="cycle">{ko ? hall.era.cycleKo : hall.era.cycle}</p>
-						<h2>
-							{ko ? hall.era.ko : hall.era.en}
-							<span class="ep-year">{hall.era.span}</span>
-							<span class="ep-year">{hall.count}</span>
-						</h2>
-						<p class="age-line">{ko ? hall.era.lineKo : hall.era.line}</p>
-					{:else}
-						<h2>{ko ? '때를 모르는 그림' : 'Not yet placed'} <span class="ep-year">{hall.count}</span></h2>
-					{/if}
-				</header>
-				{#each hall.walls as w (w.key)}
-					{#if w.sub}
-						<h3 class="sub">{ko ? w.sub.ko : w.sub.en}</h3>
-					{/if}
-					{@render wall(w.items)}
-				{/each}
-			</section>
-		{/each}
+		{@render wall(shown, (t, node) => {
+			tops = t;
+			gridEl = node;
+		})}
 	{:else if order === 'theme' || order === 'nation' || order === 'person'}
 		{#each tagged as g (g.key)}
 			<h2 class="ep">{g.label} <span class="ep-year">{g.items.length}</span></h2>
@@ -506,6 +530,27 @@
 			{/if}
 			{@render wall(g.items)}
 		{/each}
+	{/if}
+
+	{#if order === 'time' && marks.length > 1}
+		<nav class="ages" aria-label={ko ? '시대' : 'Ages'}>
+			{#each marks as m (m.key)}
+				<div class="stop" class:on={here.era === m.key}>
+					<button type="button" class="mark" onclick={() => goTo(m.key)} aria-current={here.era === m.key ? 'true' : undefined}>
+						<span class="name">{m.label}</span>
+						<span class="dash"></span>
+					</button>
+					{#if here.era === m.key}
+						{#each m.subs as x (x.key)}
+							<button type="button" class="mark small" class:on={here.sub === x.key} onclick={() => goTo(x.key)}>
+								<span class="name">{x.label}</span>
+								<span class="dash"></span>
+							</button>
+						{/each}
+					{/if}
+				</div>
+			{/each}
+		</nav>
 	{/if}
 </main>
 
@@ -692,51 +737,6 @@
 		color: var(--fg-strong);
 	}
 
-	.hall {
-		margin-top: 2.6rem;
-	}
-
-	.age,
-	.sub {
-		margin-inline: clamp(0.6rem, 1.2vw, 1.1rem);
-	}
-
-	.age h2 {
-		display: flex;
-		align-items: baseline;
-		gap: 0.6rem;
-		margin: 0;
-		font-family: var(--serif);
-		font-size: 1.35rem;
-		font-weight: 500;
-		color: var(--fg-strong);
-	}
-
-	.cycle {
-		margin: 0 0 0.15rem;
-		font-family: var(--ui);
-		font-size: 0.66rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--fg-dim);
-	}
-
-	.age-line {
-		max-width: 46rem;
-		margin: 0.2rem 0 0;
-		font-family: var(--serif);
-		font-size: 0.85rem;
-		color: var(--fg-dim);
-	}
-
-	.sub {
-		margin-block: 1.3rem 0.6rem;
-		font-family: var(--serif);
-		font-size: 0.92rem;
-		font-weight: 500;
-		color: var(--fg-strong);
-	}
-
 	.ep a {
 		color: inherit;
 		text-decoration: none;
@@ -764,9 +764,9 @@
 
 
 
+	/* The wall is laid out by the masonry action: each tile sits at its own left/top. */
 	.grid {
-		columns: 5 17rem;
-		column-gap: 0;
+		position: relative;
 		margin: 0.9rem 0 0;
 		padding: 0;
 		list-style: none;
@@ -774,9 +774,16 @@
 	}
 
 	.grid li {
+		position: absolute;
 		overflow: hidden;
-		break-inside: avoid;
-		margin: 0 0 -0.5px; /* a hair of overlap hides the seam between rows */
+	}
+
+	.grid:not(:global(.ready)) li {
+		visibility: hidden;
+	}
+
+	.grid li .tile {
+		height: 100%;
 	}
 
 	/* The picture under the pointer grows a little; the rest of the wall stays as it is. */
@@ -794,6 +801,116 @@
 				animation-timeline: view();
 				animation-range: entry 0% entry 35%;
 			}
+		}
+	}
+
+	/* The ages: a table of contents on the right edge, over the wall, quiet until it is pointed at. */
+	.ages {
+		position: fixed;
+		z-index: 20;
+		top: 50%;
+		right: 0.5rem;
+		translate: 0 -50%;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.1rem;
+		padding: 0.4rem 0.2rem 0.4rem 0.6rem;
+		border-radius: 10px;
+		background: radial-gradient(ellipse at right, rgb(0 0 0 / 0.28), transparent 70%);
+		transition:
+			background 240ms ease,
+			backdrop-filter 240ms ease;
+	}
+
+	.ages:hover,
+	.ages:focus-within {
+		background: rgb(0 0 0 / 0.55);
+		backdrop-filter: blur(10px);
+	}
+
+	.stop {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+	}
+
+	.mark {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.18rem 0.2rem;
+		border: 0;
+		background: none;
+		color: rgb(255 255 255 / 0.5);
+		font-family: var(--ui);
+		font-size: 0.68rem;
+		text-align: right;
+		cursor: pointer;
+		text-shadow:
+			0 0 3px rgb(0 0 0 / 0.95),
+			0 0 10px rgb(0 0 0 / 0.8);
+	}
+
+	.mark.small {
+		font-size: 0.62rem;
+		color: rgb(255 255 255 / 0.4);
+	}
+
+	.name {
+		max-width: 15rem;
+		opacity: 0;
+		translate: 6px 0;
+		transition:
+			opacity 220ms ease,
+			translate 260ms cubic-bezier(0.2, 0.8, 0.3, 1);
+	}
+
+	.dash {
+		flex: none;
+		width: 10px;
+		height: 2px;
+		border-radius: 2px;
+		background: rgb(255 255 255 / 0.32);
+		box-shadow: 0 0 4px rgb(0 0 0 / 0.6);
+		transition:
+			width 220ms ease,
+			background 220ms ease;
+	}
+
+	.small .dash {
+		width: 6px;
+	}
+
+	.mark:hover .dash,
+	.stop.on > .mark .dash,
+	.mark.small.on .dash {
+		width: 18px;
+		background: rgb(255 255 255 / 0.9);
+	}
+
+	.stop.on > .mark,
+	.mark.small.on,
+	.mark:hover {
+		color: #fff;
+	}
+
+	/* The age you are in names itself, faintly; the whole list opens on hover. */
+	.stop.on > .mark .name,
+	.mark.small.on .name {
+		opacity: 0.7;
+		translate: 0;
+	}
+
+	.ages:hover .name,
+	.ages:focus-within .name {
+		opacity: 1;
+		translate: 0;
+	}
+
+	@media (max-width: 760px) {
+		.ages {
+			display: none;
 		}
 	}
 
@@ -821,7 +938,8 @@
 	.missing {
 		display: block;
 		width: 100%;
-		height: auto;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	.missing {
