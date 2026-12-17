@@ -612,7 +612,8 @@
 		"year": 905,
 		"url": "https://cdn.midjourney.com/0cd0258e-0514-4c4d-b7e9-d283db9d29d4/0_3.png",
 		"ratio": 2.333,
-		"file": "gungye-proclaims-maitreya-01.jpg"
+		"file": "gungye-proclaims-maitreya-01.jpg",
+		"grade": 2
 	},
 	{
 		"id": "yuhwa-moonlit-river-01",
@@ -683,7 +684,8 @@
 		"year": 905,
 		"url": "https://cdn.midjourney.com/2e43d22e-1029-4131-9b45-bf1cfd28050a/0_0.png",
 		"ratio": 2.333,
-		"file": "gungye-burning-palace-01.jpg"
+		"file": "gungye-burning-palace-01.jpg",
+		"grade": 2
 	},
 	{
 		"id": "haemosu-carries-yuhwa-01",
@@ -707,7 +709,8 @@
 		"episode": "Harmony Council",
 		"url": "https://cdn.midjourney.com/3e978da8-e0fb-4902-b2c4-710cc9709b31/0_2.png",
 		"ratio": 1.784,
-		"file": "bidam-harmony-council-01.jpg"
+		"file": "bidam-harmony-council-01.jpg",
+		"grade": 4
 	},
 	{
 		"id": "bidam-harmony-council-02",
@@ -848,7 +851,8 @@
 		"episode": "Suro",
 		"url": "https://cdn.midjourney.com/64561129-c93e-49c7-a87c-d7fa6816c0de/0_0.png",
 		"ratio": 2.333,
-		"file": "hu-princess-in-purple-01.jpg"
+		"file": "hu-princess-in-purple-01.jpg",
+		"grade": 2
 	},
 	{
 		"id": "second-emperor-below-ansi-01",
@@ -978,7 +982,8 @@
 		"episode": "King Euija",
 		"url": "https://cdn.midjourney.com/a86220ec-c794-4bab-b57b-424ff13d1371/0_3.png",
 		"ratio": 2.333,
-		"file": "euija-rock-above-river-01.jpg"
+		"file": "euija-rock-above-river-01.jpg",
+		"grade": 2
 	},
 	{
 		"id": "gwanggeto-frozen-ridge-01",
@@ -1096,7 +1101,8 @@
 		"episode": "Dangun",
 		"url": "https://cdn.midjourney.com/ca050fde-c1a0-482c-8a3c-841e9de393b5/0_0.png",
 		"ratio": 2.333,
-		"file": "dangun-boy-sandalwood-01.jpg"
+		"file": "dangun-boy-sandalwood-01.jpg",
+		"grade": 4
 	},
 	{
 		"id": "dangun-boy-sandalwood-02",
@@ -1200,7 +1206,8 @@
 		"episode": "Seohyun",
 		"url": "https://cdn.midjourney.com/ef1a964e-01bc-432e-9cd2-dbb84163f923/0_2.png",
 		"ratio": 2.333,
-		"file": "seohyun-manmyung-run-01.jpg"
+		"file": "seohyun-manmyung-run-01.jpg",
+		"grade": 4
 	},
 	{
 		"id": "munhee-torn-coat-string-01",
@@ -1212,7 +1219,8 @@
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/f102aa08-3460-473d-9ecc-8c02872e3ff8/0_0.png",
 		"ratio": 1.784,
-		"file": "munhee-torn-coat-string-01.jpg"
+		"file": "munhee-torn-coat-string-01.jpg",
+		"hidden": true
 	},
 	{
 		"id": "munhee-torn-coat-string-02",
@@ -1247,7 +1255,8 @@
 		"year": 901,
 		"url": "https://cdn.midjourney.com/f443beb0-70fb-4826-9e7a-46c65fdc549e/0_2.png",
 		"ratio": 1.784,
-		"file": "gungye-slashes-portrait-01.jpg"
+		"file": "gungye-slashes-portrait-01.jpg",
+		"grade": 1
 	},
 	{
 		"id": "munhee-needle-02",
@@ -1259,7 +1268,8 @@
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/f4a1d906-dae0-4192-a69c-5fef7b7b8547/0_2.png",
 		"ratio": 1.784,
-		"file": "munhee-needle-02.jpg"
+		"file": "munhee-needle-02.jpg",
+		"grade": 4
 	},
 	{
 		"id": "munhee-needle-03",
@@ -1350,7 +1360,8 @@
 		"person": "bidam",
 		"year": 647,
 		"file": "bidam-horse-vigil-01.jpg",
-		"ratio": 2
+		"ratio": 2,
+		"grade": 1
 	},
 	{
 		"id": "three-divine-warriors-01",
@@ -1358,6 +1369,7 @@
 		"kind": "scene",
 		"subject": "Three warriors striking at once with lightning, water and fire",
 		"file": "three-divine-warriors-01.jpg",
-		"ratio": 1.497
+		"ratio": 1.497,
+		"grade": 3
 	}
 ]
