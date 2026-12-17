@@ -774,12 +774,8 @@
 		margin: 0 0 -0.5px; /* a hair of overlap hides the seam between rows */
 	}
 
-	/* The pointer picks one picture out of the wall; the rest sink back. */
+	/* The picture under the pointer grows a little; the rest of the wall stays as it is. */
 	@media (hover: hover) {
-		.grid:has(.tile:hover) .tile:not(:hover) img {
-			filter: brightness(0.55) saturate(0.85);
-		}
-
 		.tile:hover img {
 			scale: 1.025;
 		}
