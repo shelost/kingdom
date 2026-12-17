@@ -41,7 +41,6 @@
 		"kind": "scene",
 		"subject": "Samjogo, the three-legged sun crow, over a red field",
 		"year": -59,
-		"episode": "Haemosu",
 		"era": "descent",
 		"sub": "north",
 		"themes": [
@@ -112,7 +111,6 @@
 		"subject": "Kim Yushin as a boy in a dark cave as starlight enters his sword",
 		"person": "yushin",
 		"year": 611,
-		"episode": "Jeon",
 		"themes": [
 			"training",
 			"omen"
@@ -136,7 +134,7 @@
 		"subject": "King Euija beside the gilt-bronze incense burner at night",
 		"person": "euija",
 		"year": 641,
-		"episode": "King Euija",
+		"episode": "Buyeo Euija",
 		"themes": [
 			"court"
 		],
@@ -218,7 +216,7 @@
 		"kind": "scene",
 		"subject": "War junks crossing the Yellow Sea",
 		"year": 660,
-		"episode": "Sunchung",
+		"episode": "Hwangsan Field",
 		"themes": [
 			"war",
 			"sea",
@@ -452,7 +450,6 @@
 		"subject": "Kim Yushin praying with his sword in a shaft of teal light",
 		"person": "yushin",
 		"year": 611,
-		"episode": "Jeon",
 		"themes": [
 			"training"
 		],
@@ -474,7 +471,6 @@
 		"subject": "A light shaft and red petals",
 		"person": "yushin",
 		"year": 611,
-		"episode": "Jeon",
 		"themes": [
 			"training"
 		],
@@ -559,7 +555,6 @@
 		"subject": "Bidam and a Silla swordsman clashing in a misty forest",
 		"person": "bidam",
 		"year": 647,
-		"episode": "Gyul",
 		"themes": [
 			"war",
 			"training"
@@ -582,7 +577,6 @@
 		"subject": "A red streak along the blades",
 		"person": "bidam",
 		"year": 647,
-		"episode": "Gyul",
 		"themes": [
 			"war",
 			"training"
@@ -652,7 +646,6 @@
 		"subject": "Kim Yushin in a gilt helmet on a misty shore",
 		"person": "yushin",
 		"year": 660,
-		"episode": "Hwangsan Field",
 		"themes": [
 			"war",
 			"sea"
@@ -675,7 +668,6 @@
 		"subject": "A sun flare, with troops in the haze",
 		"person": "yushin",
 		"year": 660,
-		"episode": "Hwangsan Field",
 		"themes": [
 			"war",
 			"sea"
@@ -744,7 +736,6 @@
 		"subject": "The emperor under a coiling gold dragon",
 		"person": "taizong",
 		"year": 643,
-		"episode": "Emperor",
 		"themes": [
 			"court",
 			"foreign"
@@ -936,7 +927,7 @@
 		"subject": "Jumong drawing his bow in darkness",
 		"person": "jumong",
 		"year": -37,
-		"episode": "Jumong",
+		"episode": "Haemosu",
 		"era": "descent",
 		"sub": "north",
 		"themes": [
@@ -1008,7 +999,7 @@
 		"subject": "Bidam on a dark hill with his rebels as a star falls",
 		"person": "bidam",
 		"year": 647,
-		"episode": "Gyul",
+		"episode": "Jeon",
 		"themes": [
 			"war",
 			"omen"
@@ -1223,7 +1214,7 @@
 		"subject": "Jumong crossing the river on a bridge of turtles and fish",
 		"person": "jumong",
 		"year": -37,
-		"episode": "Jumong",
+		"episode": "Haemosu",
 		"era": "descent",
 		"sub": "north",
 		"themes": [
@@ -1249,7 +1240,7 @@
 		"subject": "Jumong crossing the river on a bridge of turtles and fish",
 		"person": "jumong",
 		"year": -37,
-		"episode": "Jumong",
+		"episode": "Haemosu",
 		"era": "descent",
 		"sub": "north",
 		"themes": [
@@ -1370,7 +1361,6 @@
 		"subject": "Bidam and Queen Sunduk in a bamboo grove in the rain",
 		"person": "bidam",
 		"year": 647,
-		"episode": "Jeon",
 		"themes": [
 			"love"
 		],
@@ -1489,7 +1479,6 @@
 		"kind": "character",
 		"subject": "Sunduk on a stone bridge under plum blossom at night",
 		"person": "sunduk",
-		"episode": "Kim Yongsu",
 		"era": "queen",
 		"sub": "court",
 		"themes": [
@@ -1754,7 +1743,6 @@
 		"subject": "Yeon Namseng on his knees on a frozen riverbank",
 		"person": "namseng",
 		"year": 666,
-		"episode": "Yeon Namgun",
 		"themes": [
 			"war"
 		],
@@ -1800,7 +1788,6 @@
 		"subject": "Bidam practising with the sword on the palace terrace at dawn",
 		"person": "bidam",
 		"year": 647,
-		"episode": "Jeon",
 		"themes": [
 			"training"
 		],
@@ -1840,7 +1827,6 @@
 		"kind": "scene",
 		"subject": "Princess Bari on the road west into the land of the dead",
 		"person": "bari",
-		"episode": "Bonpuri",
 		"era": "folk",
 		"sub": "dead",
 		"themes": [
@@ -2490,7 +2476,6 @@
 		"kind": "scene",
 		"subject": "The elder of the Satek house sealing a document",
 		"year": 620,
-		"episode": "Eight Great Clans",
 		"era": "hwarang",
 		"sub": "abroad",
 		"themes": [
@@ -2557,7 +2542,6 @@
 		"subject": "Sosuno binding young Jumong’s cut",
 		"person": "sosuno",
 		"year": -37,
-		"episode": "Jumong",
 		"era": "descent",
 		"sub": "north",
 		"themes": [
@@ -2617,7 +2601,8 @@
 		"ratio": 2,
 		"file": "bidam-horse-vigil-01.jpg",
 		"grade": 1,
-		"model": "Midjourney"
+		"model": "Midjourney",
+		"episode": "Gyul"
 	},
 	{
 		"id": "three-divine-warriors-01",
@@ -2681,7 +2666,8 @@
 		"url": "https://cdn.midjourney.com/c7e9398b-9fcf-466a-bd98-896811c351c7/0_1.png",
 		"ratio": 2.335,
 		"file": "golhwa-hot-spring-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Dragon Flower Order"
 	},
 	{
 		"id": "yuhwa-sews-by-lamplight-01",
@@ -2704,7 +2690,8 @@
 		"url": "https://cdn.midjourney.com/481fdd55-0ad7-4daa-9469-db15711c54d4/0_1.png",
 		"ratio": 2.335,
 		"file": "yuhwa-sews-by-lamplight-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Haemosu"
 	},
 	{
 		"id": "three-sisters-warn-yushin-01",
@@ -2789,7 +2776,8 @@
 		"ratio": 2.335,
 		"file": "samsin-in-her-garden-01.jpg",
 		"grade": 2,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Goddess Supreme"
 	},
 	{
 		"id": "samsin-in-her-garden-02",
@@ -2809,7 +2797,8 @@
 		"url": "https://cdn.midjourney.com/152dd8d5-a725-42fe-b1dc-a527e16cf5b5/0_2.png",
 		"ratio": 2.335,
 		"file": "samsin-in-her-garden-02.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Goddess Supreme"
 	},
 	{
 		"id": "hwarang-flutes-sacred-mountains-01",
@@ -2986,7 +2975,8 @@
 		"url": "https://cdn.midjourney.com/fc99299e-0c98-4d0e-a226-8428a80b524d/0_3.png",
 		"ratio": 2.335,
 		"file": "white-robed-general-at-ansi-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Stallion Mountain"
 	},
 	{
 		"id": "wolf-mother-of-the-turks-01",
@@ -3022,7 +3012,8 @@
 		"url": "https://cdn.midjourney.com/3ba41998-49bd-4f9b-8e9c-86eace6e9f76/0_3.png",
 		"ratio": 2.335,
 		"file": "three-gods-rise-from-tamla-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Three Princes"
 	},
 	{
 		"id": "royal-funeral-seorabeol-01",
@@ -3108,7 +3099,8 @@
 		"url": "https://cdn.midjourney.com/f1208a21-186f-48e5-b5a2-c16863dd281b/0_1.png",
 		"ratio": 2.335,
 		"file": "gyebek-exile-on-tamla-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Yuri Dora"
 	},
 	{
 		"id": "bidam-night-waterfall-01",
@@ -3262,7 +3254,8 @@
 		"url": "https://cdn.midjourney.com/e4ed960a-5501-4b77-9e3d-3093add56fea/0_2.png",
 		"ratio": 1.5,
 		"file": "gusamsin-underworld-gate-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Goddess Supreme"
 	},
 	{
 		"id": "yushin-seven-stars-on-his-back-03",
@@ -3308,7 +3301,8 @@
 		"url": "https://cdn.midjourney.com/581e8384-a9ea-4166-aae0-afb20040a7bd/0_2.png",
 		"ratio": 2.335,
 		"file": "gyebek-exile-on-tamla-02.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Yuri Dora"
 	},
 	{
 		"id": "gyebek-exile-on-tamla-03",
@@ -3331,7 +3325,8 @@
 		"url": "https://cdn.midjourney.com/581e8384-a9ea-4166-aae0-afb20040a7bd/0_0.png",
 		"ratio": 2.335,
 		"file": "gyebek-exile-on-tamla-03.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Yuri Dora"
 	},
 	{
 		"id": "bidam-night-waterfall-02",
@@ -3369,7 +3364,8 @@
 		"url": "https://cdn.midjourney.com/52c0eec4-32d1-45d0-9eee-4eeda3a478a6/0_3.png",
 		"ratio": 2.335,
 		"file": "opening-of-heaven-and-earth-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "silencing-of-the-animals-01",
@@ -3384,7 +3380,8 @@
 		"url": "https://cdn.midjourney.com/c2e4c962-503c-4154-89e3-4648d62c3c2c/0_3.png",
 		"ratio": 2.335,
 		"file": "silencing-of-the-animals-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "barrier-people-and-spirits-01",
@@ -3400,7 +3397,8 @@
 		"url": "https://cdn.midjourney.com/65d66341-cd53-44da-9ba5-fa6ca252dde2/0_3.png",
 		"ratio": 2.335,
 		"file": "barrier-people-and-spirits-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "barrier-people-and-spirits-02",
@@ -3416,7 +3414,8 @@
 		"url": "https://cdn.midjourney.com/65d66341-cd53-44da-9ba5-fa6ca252dde2/0_2.png",
 		"ratio": 2.335,
 		"file": "barrier-people-and-spirits-02.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "heaven-earth-king-descends-01",
@@ -3436,7 +3435,8 @@
 		"url": "https://cdn.midjourney.com/1d14b7c2-601f-4e78-a3eb-e2a947431cba/0_2.png",
 		"ratio": 2.335,
 		"file": "heaven-earth-king-descends-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "heaven-earth-king-descends-02",
@@ -3456,7 +3456,8 @@
 		"url": "https://cdn.midjourney.com/1d14b7c2-601f-4e78-a3eb-e2a947431cba/0_0.png",
 		"ratio": 2.335,
 		"file": "heaven-earth-king-descends-02.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "twins-shoot-the-extra-sun-01",
@@ -3476,7 +3477,8 @@
 		"url": "https://cdn.midjourney.com/7d7302c4-985a-46d9-9423-674a0cb7a0ae/0_2.png",
 		"ratio": 2.335,
 		"file": "twins-shoot-the-extra-sun-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "twins-shoot-the-extra-sun-02",
@@ -3496,7 +3498,8 @@
 		"url": "https://cdn.midjourney.com/7d7302c4-985a-46d9-9423-674a0cb7a0ae/0_1.png",
 		"ratio": 2.335,
 		"file": "twins-shoot-the-extra-sun-02.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "gesomun-faces-the-reapers-01",
@@ -3521,7 +3524,8 @@
 		"url": "https://cdn.midjourney.com/b87a6a49-1bf1-40ab-a72c-1329220941e7/0_3.png",
 		"ratio": 2.335,
 		"file": "gesomun-faces-the-reapers-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Snake River"
 	},
 	{
 		"id": "gesomun-fights-the-reapers-01",
@@ -3546,7 +3550,8 @@
 		"url": "https://cdn.midjourney.com/b87a6a49-1bf1-40ab-a72c-1329220941e7/0_2.png",
 		"ratio": 2.335,
 		"file": "gesomun-fights-the-reapers-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Snake River"
 	},
 	{
 		"id": "jumong-and-sosuno-ride-01",
@@ -3570,7 +3575,8 @@
 		"url": "https://cdn.midjourney.com/53557ce9-640d-402e-9178-3684b062f6fc/0_2.png",
 		"ratio": 2.335,
 		"file": "jumong-and-sosuno-ride-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"episode": "Jumong"
 	},
 	{
 		"id": "dano-ssireum-01",
@@ -3619,7 +3625,8 @@
 		"url": "https://cdn.midjourney.com/01c6472a-4e3a-46d2-b687-140652665321/0_0.png",
 		"ratio": 2.335,
 		"file": "sumyung-jangja-ninth-storehouse-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "two-hounds-in-the-rainstorm-01",
@@ -3635,7 +3642,8 @@
 		"url": "https://cdn.midjourney.com/ea188fa8-4536-44b5-8815-5b2579f29bc3/0_1.png",
 		"ratio": 2.335,
 		"file": "two-hounds-in-the-rainstorm-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Gardener"
 	},
 	{
 		"id": "two-hounds-in-the-rainstorm-02",
@@ -3674,7 +3682,8 @@
 		"url": "https://cdn.midjourney.com/5c9aa885-f870-417e-945c-9e2586f367d3/0_1.png",
 		"ratio": 1.5,
 		"file": "ungnyeo-hundredth-morning-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Dangun"
 	},
 	{
 		"id": "sandalwood-tree-streamers-01",
@@ -3698,7 +3707,8 @@
 		"ratio": 2.335,
 		"file": "sandalwood-tree-streamers-01.jpg",
 		"person": "ungnyeo",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Dangun"
 	},
 	{
 		"id": "sandalwood-tree-streamers-02",
@@ -3722,7 +3732,8 @@
 		"ratio": 2.335,
 		"file": "sandalwood-tree-streamers-02.jpg",
 		"person": "ungnyeo",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Dangun"
 	},
 	{
 		"id": "yuhwa-egg-buyeo-stable-01",
@@ -3747,7 +3758,8 @@
 		"url": "https://cdn.midjourney.com/bbd58b97-0011-4d20-9a80-684f8caf6feb/0_3.png",
 		"ratio": 2.335,
 		"file": "yuhwa-egg-buyeo-stable-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Haemosu"
 	},
 	{
 		"id": "najeong-white-horse-egg-02",
@@ -3962,7 +3974,8 @@
 		"url": "https://cdn.midjourney.com/67a57dd5-00e4-4337-90cb-9ec95cfb6403/0_1.png",
 		"ratio": 1.5,
 		"file": "jumong-timber-hall-jolbon-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Jumong"
 	},
 	{
 		"id": "suro-pours-tea-01",
@@ -4027,7 +4040,8 @@
 		"url": "https://cdn.midjourney.com/730bc0fd-e3af-43df-b2e7-de29ba7f3c1a/0_2.png",
 		"ratio": 2.335,
 		"file": "maeso-riders-on-the-ridge-01.jpg",
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"episode": "Maeso"
 	},
 	{
 		"id": "gibeolpo-fleet-01",
@@ -4047,7 +4061,8 @@
 		"url": "https://cdn.midjourney.com/519434c1-9b7e-4dd6-9477-32fef8e753c9/0_2.png",
 		"ratio": 2.335,
 		"file": "gibeolpo-fleet-01.jpg",
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"episode": "Gibulpo"
 	},
 	{
 		"id": "siege-of-ansi-01",
@@ -4071,7 +4086,8 @@
 		"people": [
 			"taizong"
 		],
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Lord of Ansi"
 	},
 	{
 		"id": "hwangsan-baekje-general-01",
@@ -4158,7 +4174,8 @@
 		"url": "https://cdn.midjourney.com/65fd40f8-3fca-4105-9813-f86311f7bd9a/0_3.png",
 		"ratio": 2.335,
 		"file": "gwanggeto-conqueror-king-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "King Gwanggeto"
 	},
 	{
 		"id": "jolbon-first-capital-01",
@@ -4199,7 +4216,8 @@
 		"url": "https://cdn.midjourney.com/d9081b52-1e49-4b93-bb07-757f0276494d/0_3.png",
 		"ratio": 2.335,
 		"file": "wa-fleet-sails-01.jpg",
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"episode": "White River"
 	},
 	{
 		"id": "silla-nine-storey-pagoda-01",
@@ -4260,7 +4278,8 @@
 		"url": "https://cdn.midjourney.com/f0a57205-71bf-4ddc-8594-45762b4e220e/0_3.png",
 		"ratio": 2.335,
 		"file": "chunchu-before-gesomun-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "The Cut"
 	},
 	{
 		"id": "chunchu-before-gesomun-02",
@@ -4283,7 +4302,8 @@
 		"url": "https://cdn.midjourney.com/f0a57205-71bf-4ddc-8594-45762b4e220e/0_0.png",
 		"ratio": 2.335,
 		"file": "chunchu-before-gesomun-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "The Cut"
 	},
 	{
 		"id": "gotaso-chooses-pumsuk-01",
@@ -4306,7 +4326,8 @@
 		"url": "https://cdn.midjourney.com/35390d19-01f3-4880-b74f-409131733cbc/0_3.png",
 		"ratio": 1.5,
 		"file": "gotaso-chooses-pumsuk-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Gotaso"
 	},
 	{
 		"id": "jinduk-at-the-loom-01",
@@ -4328,7 +4349,8 @@
 		"url": "https://cdn.midjourney.com/9f5e77c4-ef76-42fd-a343-e322facc70a4/0_1.png",
 		"ratio": 1.5,
 		"file": "jinduk-at-the-loom-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Royal Secretariat"
 	},
 	{
 		"id": "kangrim-gate-western-heavens-01",
@@ -4370,7 +4392,8 @@
 		"url": "https://cdn.midjourney.com/0c866066-21ee-4301-babb-9651cdb83b04/0_0.png",
 		"ratio": 2.335,
 		"file": "onjo-founds-baekje-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Onjo"
 	},
 	{
 		"id": "munmu-sea-tomb-01",
@@ -4392,7 +4415,8 @@
 		"url": "https://cdn.midjourney.com/b7266ce7-337c-4f87-8d05-7269277fced5/0_2.png",
 		"ratio": 2.335,
 		"file": "munmu-sea-tomb-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "King of Samhan"
 	},
 	{
 		"id": "munmu-sea-tomb-02",
@@ -4414,7 +4438,8 @@
 		"url": "https://cdn.midjourney.com/b7266ce7-337c-4f87-8d05-7269277fced5/0_0.png",
 		"ratio": 2.335,
 		"file": "munmu-sea-tomb-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "King of Samhan"
 	},
 	{
 		"id": "gyebek-charges-on-gomanari-01",
@@ -4436,7 +4461,8 @@
 		"url": "https://cdn.midjourney.com/688c15bb-6e07-46a5-9c9d-021b17ecb492/0_0.png",
 		"ratio": 2.335,
 		"file": "gyebek-charges-on-gomanari-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Cheonbok"
 	},
 	{
 		"id": "yushin-on-the-white-horse-01",
@@ -4504,7 +4530,8 @@
 		"url": "https://cdn.midjourney.com/1bd81db5-ac57-478f-9b02-fc6161aa2ec9/0_2.png",
 		"ratio": 2.335,
 		"file": "jumong-shoots-from-the-saddle-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Jumong"
 	},
 	{
 		"id": "munduk-at-the-salsu-01",
@@ -4528,7 +4555,8 @@
 		"url": "https://cdn.midjourney.com/70634ee3-8ff7-41ba-859f-0873f21fb91d/0_1.png",
 		"ratio": 2.335,
 		"file": "munduk-at-the-salsu-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Eulji Mundeok"
 	},
 	{
 		"id": "red-dragon-01",
@@ -4575,7 +4603,8 @@
 		"url": "https://cdn.midjourney.com/b1021cb3-8600-4b3d-a084-80f2997e7b95/0_2.png",
 		"ratio": 0.667,
 		"file": "blue-dragon-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yodong"
 	},
 	{
 		"id": "blue-dragon-02",
@@ -4598,7 +4627,8 @@
 		"url": "https://cdn.midjourney.com/b1021cb3-8600-4b3d-a084-80f2997e7b95/0_0.png",
 		"ratio": 0.667,
 		"file": "blue-dragon-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yodong"
 	},
 	{
 		"id": "black-dragon-01",
@@ -4779,7 +4809,8 @@
 		"url": "https://cdn.midjourney.com/2462e683-3685-43d2-b02d-d88ca16a5281/0_1.png",
 		"ratio": 1.5,
 		"file": "yushin-falling-star-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Jeon"
 	},
 	{
 		"id": "march-first-seoul-01",
@@ -5718,7 +5749,8 @@
 		"url": "https://cdn.midjourney.com/bf74eace-7d1b-4354-b24b-59c00bd484e4/0_1.png",
 		"ratio": 1.5,
 		"file": "sea-tomb-gameunpo-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King of Samhan"
 	},
 	{
 		"id": "wonhyos-night-01",
@@ -5740,7 +5772,8 @@
 		"url": "https://cdn.midjourney.com/726ca8db-7327-4066-9673-4789583e9aa6/0_3.png",
 		"ratio": 1.5,
 		"file": "wonhyos-night-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Wonhyo"
 	},
 	{
 		"id": "the-first-hwarang-01",
@@ -5757,7 +5790,8 @@
 		"url": "https://cdn.midjourney.com/7939f415-5ba9-4af2-bce2-663180be44a8/0_0.png",
 		"ratio": 1.5,
 		"file": "the-first-hwarang-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King Jinhung"
 	},
 	{
 		"id": "king-on-the-peak-01",
@@ -5779,7 +5813,8 @@
 		"url": "https://cdn.midjourney.com/8d453fa0-cbe0-4601-980d-f3d65867cb27/0_2.png",
 		"ratio": 1.5,
 		"file": "king-on-the-peak-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King Jinhung"
 	},
 	{
 		"id": "the-capital-moves-01",
@@ -5885,7 +5920,8 @@
 		"url": "https://cdn.midjourney.com/62f79687-3f43-47c2-9a33-4d6be09226e1/0_0.png",
 		"ratio": 1.5,
 		"file": "man-on-the-water-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Munmu"
 	},
 	{
 		"id": "the-name-surabol-673-01",
@@ -5909,7 +5945,8 @@
 		"url": "https://cdn.midjourney.com/816be3eb-d07d-4b2f-a118-604bc2c98942/0_0.png",
 		"ratio": 1.5,
 		"file": "the-name-surabol-673-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Kim Yushin"
 	},
 	{
 		"id": "sea-tomb-east-sea-01",
@@ -5931,7 +5968,8 @@
 		"url": "https://cdn.midjourney.com/9184d9fd-f185-4c39-bfb1-4b123e0404d8/0_0.png",
 		"ratio": 1.5,
 		"file": "sea-tomb-east-sea-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King of Samhan"
 	},
 	{
 		"id": "sea-tomb-east-sea-02",
@@ -5953,7 +5991,8 @@
 		"url": "https://cdn.midjourney.com/9184d9fd-f185-4c39-bfb1-4b123e0404d8/0_3.png",
 		"ratio": 1.5,
 		"file": "sea-tomb-east-sea-02.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King of Samhan"
 	},
 	{
 		"id": "the-mudflats-01",
@@ -5972,7 +6011,8 @@
 		"url": "https://cdn.midjourney.com/a43cabaf-b135-4fee-94e5-f5a1807c5ba4/0_0.png",
 		"ratio": 1.5,
 		"file": "the-mudflats-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gibulpo"
 	},
 	{
 		"id": "the-mudflats-02",
@@ -5991,7 +6031,8 @@
 		"url": "https://cdn.midjourney.com/a43cabaf-b135-4fee-94e5-f5a1807c5ba4/0_1.png",
 		"ratio": 1.5,
 		"file": "the-mudflats-02.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gibulpo"
 	},
 	{
 		"id": "the-mudflats-03",
@@ -6010,7 +6051,8 @@
 		"url": "https://cdn.midjourney.com/a43cabaf-b135-4fee-94e5-f5a1807c5ba4/0_2.png",
 		"ratio": 1.5,
 		"file": "the-mudflats-03.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gibulpo"
 	},
 	{
 		"id": "going-south-01",
@@ -6032,7 +6074,8 @@
 		"url": "https://cdn.midjourney.com/98557e00-c2f4-4920-8a5f-9eba08a2b337/0_0.png",
 		"ratio": 1.5,
 		"file": "going-south-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Go Anseung"
 	},
 	{
 		"id": "the-reply-01",
@@ -6055,7 +6098,8 @@
 		"url": "https://cdn.midjourney.com/393e8921-a0a0-4c4f-98de-e88f95b31e44/0_0.png",
 		"ratio": 1.5,
 		"file": "the-reply-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Xue Rengui"
 	},
 	{
 		"id": "brothers-pyongyang-01",
@@ -6078,7 +6122,8 @@
 		"url": "https://cdn.midjourney.com/3ede6513-a400-454e-8033-35710f24d6f7/0_1.png",
 		"ratio": 1.5,
 		"file": "brothers-pyongyang-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yeon Namsan"
 	},
 	{
 		"id": "the-shut-gate-01",
@@ -6100,7 +6145,8 @@
 		"url": "https://cdn.midjourney.com/83f966e8-affc-4638-a3bb-435826a93e3c/0_0.png",
 		"ratio": 1.5,
 		"file": "the-shut-gate-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yeon Namgun"
 	},
 	{
 		"id": "the-name-pyongyang-665-01",
@@ -6124,7 +6170,8 @@
 		"url": "https://cdn.midjourney.com/d069dae5-ec55-4137-be92-7d1b85e104d9/0_0.png",
 		"ratio": 1.5,
 		"file": "the-name-pyongyang-665-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yeon Gesomun"
 	},
 	{
 		"id": "the-sickbed-juryu-01",
@@ -6145,7 +6192,8 @@
 		"url": "https://cdn.midjourney.com/a4bdd327-1e93-456d-9660-3f18b80b9be7/0_3.png",
 		"ratio": 1.5,
 		"file": "the-sickbed-juryu-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gwisil Boksin"
 	},
 	{
 		"id": "the-name-surabol-661-01",
@@ -6169,7 +6217,8 @@
 		"url": "https://cdn.midjourney.com/e96f625b-cf0d-4592-962f-a53e14414b27/0_0.png",
 		"ratio": 1.5,
 		"file": "the-name-surabol-661-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Kim Chunchu"
 	},
 	{
 		"id": "the-night-flight-01",
@@ -6190,7 +6239,8 @@
 		"url": "https://cdn.midjourney.com/09c21da1-5628-46eb-8a58-a1a80dac817e/0_3.png",
 		"ratio": 1.5,
 		"file": "the-night-flight-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Buyeo Euija"
 	},
 	{
 		"id": "the-white-stag-01",
@@ -6213,7 +6263,8 @@
 		"url": "https://cdn.midjourney.com/3561c030-1b01-43ec-8640-5fc2c688fcc8/0_2.png",
 		"ratio": 1.5,
 		"file": "the-white-stag-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Onjo"
 	},
 	{
 		"id": "toads-in-the-pines-01",
@@ -6230,7 +6281,8 @@
 		"url": "https://cdn.midjourney.com/989b0f2d-8812-4196-9b30-8817ce346ca0/0_0.png",
 		"ratio": 1.5,
 		"file": "toads-in-the-pines-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "The Fall"
 	},
 	{
 		"id": "the-new-assembly-01",
@@ -6251,7 +6303,8 @@
 		"url": "https://cdn.midjourney.com/54eb64c8-62b8-441a-9fb4-24623875b804/0_1.png",
 		"ratio": 1.5,
 		"file": "the-new-assembly-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Cheonbok"
 	},
 	{
 		"id": "the-oranges-01",
@@ -6290,7 +6343,8 @@
 		"url": "https://cdn.midjourney.com/88f66f2c-dda9-4c93-a779-710b8df118b4/0_3.png",
 		"ratio": 1.5,
 		"file": "kangrim-the-gate-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Grim Reaper"
 	},
 	{
 		"id": "sanbangduk-back-to-the-cliff-01",
@@ -6313,7 +6367,8 @@
 		"url": "https://cdn.midjourney.com/5224f3b0-cb54-462a-b9c4-df56d80631db/0_3.png",
 		"ratio": 1.5,
 		"file": "sanbangduk-back-to-the-cliff-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Bonpuri"
 	},
 	{
 		"id": "ninety-nine-rolls-01",
@@ -6332,7 +6387,8 @@
 		"url": "https://cdn.midjourney.com/ecdfe5a1-b626-498f-95ac-b7c3087bd3ef/0_3.png",
 		"ratio": 1.5,
 		"file": "ninety-nine-rolls-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Three Princes"
 	},
 	{
 		"id": "two-suns-01",
@@ -6353,7 +6409,8 @@
 		"url": "https://cdn.midjourney.com/aea85156-08d6-4254-ac6d-cad488f261a1/0_2.png",
 		"ratio": 1.5,
 		"file": "two-suns-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Heaven–Earth King"
 	},
 	{
 		"id": "the-kneeling-horse-01",
@@ -6378,7 +6435,8 @@
 		"url": "https://cdn.midjourney.com/10dcba13-bc2b-4aed-ba98-e19fd899cf80/0_2.png",
 		"ratio": 1.5,
 		"file": "the-kneeling-horse-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Park Hyukgosé"
 	},
 	{
 		"id": "your-sums-are-wrong-01",
@@ -6395,7 +6453,8 @@
 		"url": "https://cdn.midjourney.com/778c71c7-d75e-4d0f-bcb4-4c7d9cac86f4/0_2.png",
 		"ratio": 1.5,
 		"file": "your-sums-are-wrong-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Jahee"
 	},
 	{
 		"id": "the-coronation-654-01",
@@ -6416,7 +6475,8 @@
 		"url": "https://cdn.midjourney.com/3ece8e2e-f0c1-47af-b731-e6cdf2e0e96c/0_3.png",
 		"ratio": 1.5,
 		"file": "the-coronation-654-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "King Muyeol"
 	},
 	{
 		"id": "the-ghost-bridge-01",
@@ -6437,7 +6497,8 @@
 		"url": "https://cdn.midjourney.com/8116fad2-5761-4dcb-8b4a-0bc4262e9892/0_1.png",
 		"ratio": 1.5,
 		"file": "the-ghost-bridge-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Bihyung"
 	},
 	{
 		"id": "the-secretariat-01",
@@ -6454,7 +6515,8 @@
 		"url": "https://cdn.midjourney.com/130acadd-c351-4003-8f02-9c6786f96180/0_1.png",
 		"ratio": 1.5,
 		"file": "the-secretariat-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Royal Secretariat"
 	},
 	{
 		"id": "the-loom-01",
@@ -6475,7 +6537,8 @@
 		"url": "https://cdn.midjourney.com/d0c2f252-cc65-4bed-8936-7907516f279f/0_1.png",
 		"ratio": 1.5,
 		"file": "the-loom-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Royal Secretariat"
 	},
 	{
 		"id": "the-last-morning-01",
@@ -6497,7 +6560,8 @@
 		"url": "https://cdn.midjourney.com/dc80d8a5-cedd-4ffd-bd44-3ec4c52f6927/0_0.png",
 		"ratio": 1.5,
 		"file": "the-last-morning-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Gyul"
 	},
 	{
 		"id": "the-last-morning-02",
@@ -6519,7 +6583,8 @@
 		"url": "https://cdn.midjourney.com/dc80d8a5-cedd-4ffd-bd44-3ec4c52f6927/0_1.png",
 		"ratio": 1.5,
 		"file": "the-last-morning-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Gyul"
 	},
 	{
 		"id": "nightly-tea-01",
@@ -6541,7 +6606,8 @@
 		"url": "https://cdn.midjourney.com/d120b774-686c-46a2-b578-ac51c9129504/0_3.png",
 		"ratio": 1.5,
 		"file": "nightly-tea-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Seung"
 	},
 	{
 		"id": "the-lone-hand-01",
@@ -6558,7 +6624,8 @@
 		"url": "https://cdn.midjourney.com/10cf04c7-9f9d-4cfd-b54b-0fe956311883/0_1.png",
 		"ratio": 1.5,
 		"file": "the-lone-hand-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gi"
 	},
 	{
 		"id": "the-lone-hand-02",
@@ -6575,7 +6642,8 @@
 		"url": "https://cdn.midjourney.com/10cf04c7-9f9d-4cfd-b54b-0fe956311883/0_2.png",
 		"ratio": 1.5,
 		"file": "the-lone-hand-02.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gi"
 	},
 	{
 		"id": "the-lone-hand-03",
@@ -6592,7 +6660,8 @@
 		"url": "https://cdn.midjourney.com/10cf04c7-9f9d-4cfd-b54b-0fe956311883/0_3.png",
 		"ratio": 1.5,
 		"file": "the-lone-hand-03.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gi"
 	},
 	{
 		"id": "the-white-rider-01",
@@ -6615,7 +6684,8 @@
 		"url": "https://cdn.midjourney.com/064f6ed9-2b29-49ad-a976-92de3dbb6fde/0_1.png",
 		"ratio": 1.5,
 		"file": "the-white-rider-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Stallion Mountain"
 	},
 	{
 		"id": "the-borrowed-cloak-01",
@@ -6636,7 +6706,8 @@
 		"url": "https://cdn.midjourney.com/778f0831-88f2-42cb-bee9-92c7892ff066/0_0.png",
 		"ratio": 1.5,
 		"file": "the-borrowed-cloak-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King Dongcheon"
 	},
 	{
 		"id": "the-borrowed-cloak-02",
@@ -6657,7 +6728,8 @@
 		"url": "https://cdn.midjourney.com/778f0831-88f2-42cb-bee9-92c7892ff066/0_2.png",
 		"ratio": 1.5,
 		"file": "the-borrowed-cloak-02.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King Dongcheon"
 	},
 	{
 		"id": "the-gods-bride-01",
@@ -6675,7 +6747,8 @@
 		"url": "https://cdn.midjourney.com/4be9fc96-d145-4d8e-81b4-9f7aa5841ee4/0_2.png",
 		"ratio": 1.5,
 		"file": "the-gods-bride-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yodong"
 	},
 	{
 		"id": "the-plain-tent-01",
@@ -6698,7 +6771,8 @@
 		"url": "https://cdn.midjourney.com/31203f0f-1782-4491-964c-8320f338f616/0_2.png",
 		"ratio": 1.5,
 		"file": "the-plain-tent-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "King Dongcheon"
 	},
 	{
 		"id": "the-report-01",
@@ -6720,7 +6794,8 @@
 		"url": "https://cdn.midjourney.com/ef18de8e-6560-449d-a8bf-7d54113e4455/0_1.png",
 		"ratio": 1.5,
 		"file": "the-report-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Four Dragons"
 	},
 	{
 		"id": "the-crooked-helmet-01",
@@ -6741,7 +6816,8 @@
 		"url": "https://cdn.midjourney.com/a911185b-6abd-48b0-86f1-a3284e88ec6f/0_2.png",
 		"ratio": 1.5,
 		"file": "the-crooked-helmet-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Nangbi"
 	},
 	{
 		"id": "the-crooked-helmet-02",
@@ -6762,7 +6838,8 @@
 		"url": "https://cdn.midjourney.com/a911185b-6abd-48b0-86f1-a3284e88ec6f/0_3.png",
 		"ratio": 1.5,
 		"file": "the-crooked-helmet-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Nangbi"
 	},
 	{
 		"id": "blade-on-the-table-01",
@@ -6785,7 +6862,8 @@
 		"url": "https://cdn.midjourney.com/cbf52865-0602-43ff-9472-2b7650d98ee1/0_0.png",
 		"ratio": 1.5,
 		"file": "blade-on-the-table-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "The Oath"
 	},
 	{
 		"id": "blade-on-the-table-02",
@@ -6808,7 +6886,8 @@
 		"url": "https://cdn.midjourney.com/cbf52865-0602-43ff-9472-2b7650d98ee1/0_2.png",
 		"ratio": 1.5,
 		"file": "blade-on-the-table-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "The Oath"
 	},
 	{
 		"id": "the-empty-saddle-01",
@@ -6830,7 +6909,8 @@
 		"url": "https://cdn.midjourney.com/7e3e355d-08f0-4f4b-a881-c4f500e1d43d/0_2.png",
 		"ratio": 1.5,
 		"file": "the-empty-saddle-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "The Cut"
 	},
 	{
 		"id": "the-inner-room-01",
@@ -6853,7 +6933,8 @@
 		"url": "https://cdn.midjourney.com/745274ed-4504-48bb-898b-0dcaf317d9c7/0_1.png",
 		"ratio": 1.5,
 		"file": "the-inner-room-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Jukjuk"
 	},
 	{
 		"id": "the-inner-room-02",
@@ -6876,7 +6957,8 @@
 		"url": "https://cdn.midjourney.com/745274ed-4504-48bb-898b-0dcaf317d9c7/0_2.png",
 		"ratio": 1.5,
 		"file": "the-inner-room-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Jukjuk"
 	},
 	{
 		"id": "the-cheap-screen-01",
@@ -6920,7 +7002,8 @@
 		"url": "https://cdn.midjourney.com/7bf03c8c-1177-4b59-ae59-45ad2f4e264d/0_2.png",
 		"ratio": 1.5,
 		"file": "the-cheap-screen-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Gumil"
 	},
 	{
 		"id": "the-frog-01",
@@ -6978,7 +7061,8 @@
 		"url": "https://cdn.midjourney.com/c737dd8e-5db5-410f-a3cd-049236ed2e12/0_1.png",
 		"ratio": 1.5,
 		"file": "the-son-who-left-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yeon Namgun"
 	},
 	{
 		"id": "the-cup-01",
@@ -7003,7 +7087,8 @@
 		"url": "https://cdn.midjourney.com/bd0da277-e03f-474d-ab7c-54dd10c75130/0_2.png",
 		"ratio": 1.5,
 		"file": "the-cup-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Buyeo Euija"
 	},
 	{
 		"id": "the-cup-02",
@@ -7028,7 +7113,8 @@
 		"url": "https://cdn.midjourney.com/bd0da277-e03f-474d-ab7c-54dd10c75130/0_3.png",
 		"ratio": 1.5,
 		"file": "the-cup-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Buyeo Euija"
 	},
 	{
 		"id": "gwanchang-rides-out-01",
@@ -7075,7 +7161,8 @@
 		"url": "https://cdn.midjourney.com/35d20527-d31c-4127-b0a3-d7e34d9da8ba/0_3.png",
 		"ratio": 1.5,
 		"file": "the-alliance-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Tang"
 	},
 	{
 		"id": "yushin-burning-kite-02",
@@ -7097,7 +7184,8 @@
 		"url": "https://cdn.midjourney.com/3e73ff02-1250-4438-80cd-87c1184aeca3/0_2.png",
 		"ratio": 1.5,
 		"file": "yushin-burning-kite-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Jeon"
 	},
 	{
 		"id": "the-nine-storeys-01",
@@ -7115,7 +7203,8 @@
 		"url": "https://cdn.midjourney.com/597d4f15-79ad-4d13-b935-c2226e3709eb/0_0.png",
 		"ratio": 1.5,
 		"file": "the-nine-storeys-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Kim Yongsu"
 	},
 	{
 		"id": "the-earth-mound-01",
@@ -7133,7 +7222,8 @@
 		"url": "https://cdn.midjourney.com/520639fd-ebfa-4dc2-b03c-02b225541e51/0_2.png",
 		"ratio": 1.5,
 		"file": "the-earth-mound-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Lord of Ansi"
 	},
 	{
 		"id": "the-earth-mound-02",
@@ -7151,7 +7241,8 @@
 		"url": "https://cdn.midjourney.com/520639fd-ebfa-4dc2-b03c-02b225541e51/0_3.png",
 		"ratio": 1.5,
 		"file": "the-earth-mound-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Lord of Ansi"
 	},
 	{
 		"id": "the-retreat-salsu-01",
@@ -7173,7 +7264,8 @@
 		"url": "https://cdn.midjourney.com/8e2c4234-028e-4bd4-81d4-856930a6b70f/0_1.png",
 		"ratio": 1.5,
 		"file": "the-retreat-salsu-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Eulji Mundeok"
 	},
 	{
 		"id": "the-last-sea-battle-01",
@@ -7192,7 +7284,8 @@
 		"url": "https://cdn.midjourney.com/d1ba4771-ba69-4def-bf0f-8238a086fdc9/0_0.png",
 		"ratio": 1.5,
 		"file": "the-last-sea-battle-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gibulpo"
 	},
 	{
 		"id": "the-last-sea-battle-02",
@@ -7211,7 +7304,8 @@
 		"url": "https://cdn.midjourney.com/d1ba4771-ba69-4def-bf0f-8238a086fdc9/0_1.png",
 		"ratio": 1.5,
 		"file": "the-last-sea-battle-02.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Gibulpo"
 	},
 	{
 		"id": "the-horses-maeso-01",
@@ -7229,7 +7323,8 @@
 		"url": "https://cdn.midjourney.com/a62dece7-0aee-473c-a02b-cc750b6b9c5f/0_1.png",
 		"ratio": 1.5,
 		"file": "the-horses-maeso-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Maeso"
 	},
 	{
 		"id": "the-friends-01",
@@ -7741,7 +7836,8 @@
 		"url": "https://cdn.midjourney.com/c800a5ca-f6f9-4516-a3f5-bff89477dd9b/0_1.png",
 		"ratio": 1.5,
 		"file": "gwansan-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "King Seong"
 	},
 	{
 		"id": "a-country-is-a-story-01",
@@ -7762,7 +7858,8 @@
 		"url": "https://cdn.midjourney.com/3d45b4e7-8026-416b-8f8b-cd8873c6e9b4/0_2.png",
 		"ratio": 1.5,
 		"file": "a-country-is-a-story-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "King Euija"
 	},
 	{
 		"id": "gotaso-chooses-01",
@@ -7784,7 +7881,8 @@
 		"url": "https://cdn.midjourney.com/3e378ede-861c-426b-b68f-72a021498ea0/0_0.png",
 		"ratio": 1.5,
 		"file": "gotaso-chooses-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Gotaso"
 	},
 	{
 		"id": "deer-rock-at-dawn-01",
@@ -7802,7 +7900,8 @@
 		"url": "https://cdn.midjourney.com/08e20631-93a4-4db1-8edd-56eb852f9318/0_0.png",
 		"ratio": 1.5,
 		"file": "deer-rock-at-dawn-01.jpg",
-		"model": "Midjourney V9.0"
+		"model": "Midjourney V9.0",
+		"episode": "Deer Rock Council"
 	},
 	{
 		"id": "jinheung-the-cloud-01",
@@ -7824,7 +7923,8 @@
 		"url": "https://cdn.midjourney.com/942b3798-f23f-4d17-b2a5-e538faae29aa/0_3.png",
 		"ratio": 1.5,
 		"file": "jinheung-the-cloud-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "King Jinhung"
 	},
 	{
 		"id": "no-name-a-memory-01",
@@ -7846,7 +7946,8 @@
 		"url": "https://cdn.midjourney.com/e70cd4e0-77dd-4263-bf9a-81ac37a423e9/0_2.png",
 		"ratio": 1.5,
 		"file": "no-name-a-memory-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Prince Euija"
 	},
 	{
 		"id": "the-diving-boy-01",
@@ -7867,7 +7968,8 @@
 		"url": "https://cdn.midjourney.com/239432cf-bfd7-4b67-844e-98697939d50f/0_3.png",
 		"ratio": 1.5,
 		"file": "the-diving-boy-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Prince Euija"
 	},
 	{
 		"id": "do-you-like-the-name-01",
@@ -7889,7 +7991,8 @@
 		"url": "https://cdn.midjourney.com/5bd0c625-5699-4e30-872a-1bc79ed90fbd/0_3.png",
 		"ratio": 1.5,
 		"file": "do-you-like-the-name-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Prince Euija"
 	},
 	{
 		"id": "night-on-the-bank-01",
@@ -7911,7 +8014,8 @@
 		"url": "https://cdn.midjourney.com/bd49774c-83bc-4d97-bf0c-e4fe7627b0a6/0_0.png",
 		"ratio": 1.5,
 		"file": "night-on-the-bank-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Prince Euija"
 	},
 	{
 		"id": "the-rear-garden-01",
@@ -7933,7 +8037,8 @@
 		"url": "https://cdn.midjourney.com/3116f39f-c1fe-40c6-b64b-ecc917073828/0_0.png",
 		"ratio": 1.5,
 		"file": "the-rear-garden-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Prince Euija"
 	},
 	{
 		"id": "the-last-oath-01",
@@ -7955,7 +8060,8 @@
 		"url": "https://cdn.midjourney.com/78ec5c3b-6fcf-4b66-9332-1b35af76cff2/0_0.png",
 		"ratio": 1.5,
 		"file": "the-last-oath-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Queen Sunduk"
 	},
 	{
 		"id": "the-kings-above-01",
@@ -7977,7 +8083,8 @@
 		"url": "https://cdn.midjourney.com/29b2f944-fa11-4529-bf45-05c9f8d66e75/0_3.png",
 		"ratio": 1.5,
 		"file": "the-kings-above-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Queen Sunduk"
 	},
 	{
 		"id": "the-oaths-01",
@@ -7999,7 +8106,8 @@
 		"url": "https://cdn.midjourney.com/f78b1151-53c4-404d-b71e-bde817616161/0_0.png",
 		"ratio": 1.5,
 		"file": "the-oaths-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Queen Sunduk"
 	},
 	{
 		"id": "coronation-morning-01",
@@ -8020,7 +8128,8 @@
 		"url": "https://cdn.midjourney.com/29fe0443-e9d4-4f98-a8bb-86f1aa6aeaa5/0_0.png",
 		"ratio": 1.5,
 		"file": "coronation-morning-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Queen Sunduk"
 	},
 	{
 		"id": "the-dokkaebi-01",
@@ -8037,7 +8146,8 @@
 		"url": "https://cdn.midjourney.com/3749f190-ac8a-4ec6-bc8e-b0ce9770f809/0_1.png",
 		"ratio": 1.5,
 		"file": "the-dokkaebi-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Queen Sunduk"
 	},
 	{
 		"id": "the-dokkaebi-02",
@@ -8054,7 +8164,8 @@
 		"url": "https://cdn.midjourney.com/3749f190-ac8a-4ec6-bc8e-b0ce9770f809/0_3.png",
 		"ratio": 1.5,
 		"file": "the-dokkaebi-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Queen Sunduk"
 	},
 	{
 		"id": "the-east-star-01",
@@ -8077,7 +8188,8 @@
 		"url": "https://cdn.midjourney.com/8d6c060d-d01e-4c39-8af1-4a6cbb3160ca/0_3.png",
 		"ratio": 1.5,
 		"file": "the-east-star-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "The Morning Star"
 	},
 	{
 		"id": "second-emperor-night-before-ansi-01",
@@ -8100,7 +8212,8 @@
 		"url": "https://cdn.midjourney.com/87599fd1-6832-4a6b-b6ff-6bd41ce87f93/0_1.png",
 		"ratio": 1.5,
 		"file": "second-emperor-night-before-ansi-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Lord of Ansi"
 	},
 	{
 		"id": "white-robed-general-at-ansi-02",
@@ -8123,7 +8236,8 @@
 		"url": "https://cdn.midjourney.com/8d54fd32-2aac-4d05-a740-bf246aef60ed/0_3.png",
 		"ratio": 1.5,
 		"file": "white-robed-general-at-ansi-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Stallion Mountain"
 	},
 	{
 		"id": "black-dragon-war-map-01",
@@ -8169,7 +8283,8 @@
 		"url": "https://cdn.midjourney.com/0388c113-048c-4b2e-8813-688fcc561c7f/0_0.png",
 		"ratio": 0.667,
 		"file": "black-tortoise-at-the-prow-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "White River"
 	},
 	{
 		"id": "white-dragon-qibi-heli-01",
@@ -8215,7 +8330,8 @@
 		"url": "https://cdn.midjourney.com/2d4840d9-71b7-47f4-9929-62b19f0eb462/0_1.png",
 		"ratio": 0.667,
 		"file": "black-tortoise-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "White River"
 	},
 	{
 		"id": "blue-dragon-03",
@@ -8238,7 +8354,8 @@
 		"url": "https://cdn.midjourney.com/c314a670-caf7-44d9-bcbe-fb7834975cbd/0_1.png",
 		"ratio": 0.667,
 		"file": "blue-dragon-03.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Yodong"
 	},
 	{
 		"id": "black-dragon-02",
@@ -8261,7 +8378,8 @@
 		"url": "https://cdn.midjourney.com/50c3506f-ecac-41b4-862b-e232a179b48a/0_2.png",
 		"ratio": 0.667,
 		"file": "black-dragon-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Emperor"
 	},
 	{
 		"id": "kangrim-meets-mujangsung-01",
@@ -8282,7 +8400,8 @@
 		"url": "https://cdn.midjourney.com/90215678-1f5e-46a6-8a4b-cf07dc536c27/0_1.png",
 		"ratio": 2.335,
 		"file": "kangrim-meets-mujangsung-01.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"episode": "Grim Reaper"
 	},
 	{
 		"id": "jumong-buyeo-hunt-01",
@@ -8290,7 +8409,7 @@
 		"kind": "scene",
 		"subject": "A vast autumn plain below forested hills, the tiny archer Jumong on a galloping horse loosing an arrow, a tiny herd of deer running",
 		"person": "jumong",
-		"episode": "Jumong",
+		"episode": "Haemosu",
 		"era": "descent",
 		"sub": "north",
 		"themes": [
@@ -8328,7 +8447,8 @@
 		"url": "https://cdn.midjourney.com/08dfd83f-a2b0-4da6-aabe-04b46fd5ca98/0_1.png",
 		"ratio": 2.335,
 		"file": "onjo-founds-wiryeseong-01.jpg",
-		"model": "Midjourney V7.0"
+		"model": "Midjourney V7.0",
+		"episode": "Onjo"
 	},
 	{
 		"id": "wang-geon-fleet-naju-01",
@@ -8444,7 +8564,8 @@
 		"url": "https://cdn.midjourney.com/d2ace45b-8354-4a11-a60d-9edbda32ec17/0_3.png",
 		"ratio": 2.335,
 		"file": "talhae-charcoal-trick-01.jpg",
-		"model": "Midjourney V7.0"
+		"model": "Midjourney V7.0",
+		"episode": "Talhae"
 	},
 	{
 		"id": "sunlight-follows-yuhwa-01",
@@ -8669,7 +8790,7 @@
 		"kind": "scene",
 		"subject": "Above the tiled roofs of the Gaya palace, a golden hawk and a dark eagle locked in a mid-air fight, feathers flying",
 		"person": "suro",
-		"episode": "Suro",
+		"episode": "Talhae",
 		"era": "descent",
 		"sub": "gaya",
 		"themes": [
@@ -8718,7 +8839,6 @@
 		"kind": "scene",
 		"subject": "In the stone courtyard of the Gaya palace, bare-chested Suro in wide dark trousers swings an iron sword in a wide arc, no shirt",
 		"person": "suro",
-		"episode": "Suro",
 		"era": "descent",
 		"sub": "gaya",
 		"themes": [
@@ -8765,7 +8885,6 @@
 		"kind": "scene",
 		"subject": "At the edge of a clear mountain river below Gaya, bare-chested Suro stands waist-deep in the water, his bare broad back and shoulders wet",
 		"person": "suro",
-		"episode": "Suro",
 		"era": "descent",
 		"sub": "gaya",
 		"themes": [
@@ -8860,7 +8979,6 @@
 		"kind": "scene",
 		"subject": "In a smoky Gaya iron workshop, Suro hammers a glowing iron sword blade on the anvil, upper body bare, sweat on his broad muscular back and arms",
 		"person": "suro",
-		"episode": "Suro",
 		"era": "descent",
 		"sub": "gaya",
 		"themes": [
@@ -8898,7 +9016,8 @@
 		"url": "https://cdn.midjourney.com/a288a3df-3937-49c8-bd99-ca726a62fcb6/0_1.png",
 		"ratio": 2.335,
 		"file": "gyerim-forest-of-the-rooster-01.jpg",
-		"model": "Midjourney V7.0"
+		"model": "Midjourney V7.0",
+		"episode": "Alji"
 	},
 	{
 		"id": "gyerim-forest-of-the-rooster-02",
@@ -8921,7 +9040,8 @@
 		"url": "https://cdn.midjourney.com/a288a3df-3937-49c8-bd99-ca726a62fcb6/0_2.png",
 		"ratio": 2.335,
 		"file": "gyerim-forest-of-the-rooster-02.jpg",
-		"model": "Midjourney V7.0"
+		"model": "Midjourney V7.0",
+		"episode": "Alji"
 	},
 	{
 		"id": "bear-heart-pool-01",
@@ -8953,7 +9073,6 @@
 		"kind": "scene",
 		"subject": "Suro stands waist deep in a green mountain pool under a small waterfall, upper body bare, his broad muscular back and shoulders to us",
 		"person": "suro",
-		"episode": "Suro",
 		"era": "descent",
 		"sub": "gaya",
 		"themes": [
