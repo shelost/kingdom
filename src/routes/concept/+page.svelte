@@ -13,10 +13,14 @@
 	import { episodes, episodeTitleSlug } from '$lib/reading.svelte';
 	import {
 		CONCEPT_ART,
+		CONCEPT_COLUMNS,
 		CONCEPT_ERAS,
 		CONCEPT_KINDS,
 		CONCEPT_NATIONS,
+		CONCEPT_PERIODS,
 		CONCEPT_THEMES,
+		conceptColumn,
+		conceptPeriod,
 		conceptPlace,
 		conceptSrc,
 		type ConceptArt,
@@ -72,6 +76,7 @@
 	let theme = $state('');
 	let nation = $state('');
 	let who = $state('');
+	let period = $state('');
 	const peopleOf = (a: ConceptArt) => a.people ?? (a.person ? [a.person] : []);
 	const picked = $derived(
 		hung.filter(
@@ -79,9 +84,98 @@
 				(tab === 'all' || a.kind === tab) &&
 				(!theme || a.themes?.includes(theme)) &&
 				(!nation || a.nations?.includes(nation)) &&
-				(!who || peopleOf(a).includes(who))
+				(!who || peopleOf(a).includes(who)) &&
+				(!period || conceptPeriod(a) === period)
 		)
 	);
+	const filtersOn = $derived([theme, nation, who, period].filter(Boolean).length);
+
+	/** Labels printed on every tile, chosen by the reader and remembered: the period, the age, the nations. */
+	type LabelKey = 'period' | 'age' | 'nation';
+	const LABEL_KEYS: { id: LabelKey; en: string; ko: string; hint: string; hintKo: string }[] = [
+		{ id: 'period', en: 'Period', ko: '시대', hint: 'Three Kingdoms, Goryeo, Joseon…', hintKo: '삼국, 고려, 조선…' },
+		{ id: 'age', en: 'Age in the story', ko: '이야기 속 때', hint: 'The Woman King, Kingfall…', hintKo: '여왕, 왕들의 몰락…' },
+		{ id: 'nation', en: 'Nation', ko: '나라', hint: 'Silla, Tang…', hintKo: '신라, 당…' }
+	];
+	let labels = $state<Record<LabelKey, boolean>>({ period: false, age: false, nation: false });
+	const labelsOn = $derived(LABEL_KEYS.filter((k) => labels[k.id]).length);
+	/** In the nation order: the nations as headed groups, or side-by-side columns for each period. */
+	type Layout = 'groups' | 'columns';
+	let layout = $state<Layout>('groups');
+	onMount(() => {
+		try {
+			const l = JSON.parse(localStorage.getItem('concept-labels') ?? 'null');
+			if (l) labels = { period: !!l.period, age: !!l.age, nation: !!l.nation };
+			const y = localStorage.getItem('concept-layout');
+			if (y === 'groups' || y === 'columns') layout = y;
+		} catch {
+			/* a blocked store keeps the defaults */
+		}
+	});
+	function remember() {
+		try {
+			localStorage.setItem('concept-labels', JSON.stringify(labels));
+			localStorage.setItem('concept-layout', layout);
+		} catch {
+			/* nothing to keep it in */
+		}
+	}
+	const periodOf = (a: ConceptArt) => CONCEPT_PERIODS.find((p) => p.id === conceptPeriod(a));
+	const nationName = (id: string) => {
+		const n = CONCEPT_NATIONS.find((x) => x.id === id);
+		return n ? (ko ? n.ko : n.en) : id;
+	};
+	/** The words printed on a tile, in the order period, age, nation. */
+	function labelsOf(a: ConceptArt): string[] {
+		const out: string[] = [];
+		if (labels.period) {
+			const p = periodOf(a);
+			if (p) out.push(ko ? p.ko : p.en);
+		}
+		if (labels.age) {
+			const e = conceptPlace(a).era;
+			if (e >= 0) out.push(ko ? CONCEPT_ERAS[e].ko : CONCEPT_ERAS[e].en);
+		}
+		if (labels.nation) for (const n of a.nations ?? []) out.push(nationName(n));
+		return out;
+	}
+	/** Close a dropdown when something outside it is pressed. */
+	function outside(e: MouseEvent) {
+		for (const d of document.querySelectorAll<HTMLDetailsElement>('details.pop[open]')) if (!d.contains(e.target as Node)) d.open = false;
+	}
+
+	/**
+	 * Nation view as columns: one block per period, each with the columns that period has (see
+	 * `CONCEPT_COLUMNS`), every column a single stack in story order. Pictures that name no nation, and
+	 * periods with no columns (Myth), hang as a plain wall below or alone.
+	 */
+	const blocks = $derived.by(() => {
+		const sorted = picked.toSorted((a, b) => orderOf(a) - orderOf(b) || yearOf(a) - yearOf(b));
+		const out: {
+			key: string;
+			label: string;
+			span?: string;
+			cols: { id: string; label: string; items: ConceptArt[] }[];
+			loose: ConceptArt[];
+		}[] = [];
+		for (const p of [...CONCEPT_PERIODS, null]) {
+			const items = sorted.filter((a) => (conceptPeriod(a) ?? null) === (p?.id ?? null));
+			if (!items.length) continue;
+			const cols = p ? CONCEPT_COLUMNS[p.id] : undefined;
+			out.push({
+				key: p?.id ?? 'unplaced',
+				label: p ? (ko ? p.ko : p.en) : ko ? '때를 모르는 그림' : 'Not yet placed',
+				span: p?.span,
+				cols: (cols ?? []).map((c) => ({
+					id: c.id,
+					label: ko ? c.ko : c.en,
+					items: items.filter((a) => conceptColumn(a, p!.id) === c.id)
+				})),
+				loose: cols ? items.filter((a) => conceptColumn(a, p!.id) === null) : items
+			});
+		}
+		return out;
+	});
 	const nameOf = (id: string) => {
 		const p = byId.get(id);
 		return p ? (ko ? p.korean : p.name) : id;
@@ -375,7 +469,7 @@
 	}
 </script>
 
-<svelte:window onpointerup={onup} onpointercancel={onup} bind:scrollY bind:innerHeight={viewH} />
+<svelte:window onclick={outside} onpointerup={onup} onpointercancel={onup} bind:scrollY bind:innerHeight={viewH} />
 
 <svelte:head>
 	<title>{ko ? '콘셉트 아트' : 'Concept'} · King for All</title>
@@ -387,51 +481,58 @@
 	/>
 </svelte:head>
 
+{#snippet tile(a: ConceptArt)}
+	{@const src = conceptSrc(a)}
+		<button
+			type="button"
+			class="tile"
+			class:gradable={dev}
+			class:leaving={leaving === a.id}
+			class:picked={menu?.art === a}
+			onclick={() => show(a)}
+			oncontextmenu={(e) => oncontext(e, a)}
+			onpointerdown={(e) => ondown(e, a)}
+			onpointermove={onmove}
+			onpointerup={onup}
+			onpointercancel={onup}
+		>
+			{#if src && !blocked.has(a.id)}
+				<img
+					{src}
+					alt={titleOf(a)}
+					loading="lazy"
+					decoding="async"
+					style:aspect-ratio={a.ratio}
+					onerror={() => (blocked = new Set(blocked).add(a.id))}
+				/>
+			{:else}
+				<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}>
+					{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
+				</span>
+			{/if}
+			{#if labelsOf(a).length}
+				<span class="tags">{#each labelsOf(a) as l, k (k)}<span>{l}</span>{/each}</span>
+			{/if}
+			<span class="cap">
+				<span class="title">{titleOf(a)}</span>
+				<span class="subject">{a.subject}</span>
+				<span class="meta">
+					{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
+					{#if a.grade}
+						<span class="pips" class:pop={just === a.id} role="img" aria-label={ko ? `점수 ${a.grade}` : `Grade ${a.grade} of 5`}>
+							{#each GRADES as n (n)}<i class:on={n <= a.grade}></i>{/each}
+						</span>
+					{/if}
+				</span>
+			</span>
+		</button>
+{/snippet}
+
 {#snippet wall(items: ConceptArt[], onlayout?: (tops: number[], node: HTMLElement) => void)}
 	<ul class="grid" use:masonry={{ onlayout }}>
 		{#each items as a (a.id)}
-			{@const src = conceptSrc(a)}
 			<li data-ratio={a.ratio ?? 0.8}>
-				<button
-					type="button"
-					class="tile"
-					class:gradable={dev}
-					class:leaving={leaving === a.id}
-					class:picked={menu?.art === a}
-					onclick={() => show(a)}
-					oncontextmenu={(e) => oncontext(e, a)}
-					onpointerdown={(e) => ondown(e, a)}
-					onpointermove={onmove}
-					onpointerup={onup}
-					onpointercancel={onup}
-				>
-					{#if src && !blocked.has(a.id)}
-						<img
-							{src}
-							alt={titleOf(a)}
-							loading="lazy"
-							decoding="async"
-							style:aspect-ratio={a.ratio}
-							onerror={() => (blocked = new Set(blocked).add(a.id))}
-						/>
-					{:else}
-						<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}>
-							{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
-						</span>
-					{/if}
-					<span class="cap">
-						<span class="title">{titleOf(a)}</span>
-						<span class="subject">{a.subject}</span>
-						<span class="meta">
-							{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
-							{#if a.grade}
-								<span class="pips" class:pop={just === a.id} role="img" aria-label={ko ? `점수 ${a.grade}` : `Grade ${a.grade} of 5`}>
-									{#each GRADES as n (n)}<i class:on={n <= a.grade}></i>{/each}
-								</span>
-							{/if}
-						</span>
-					</span>
-				</button>
+				{@render tile(a)}
 			</li>
 		{/each}
 	</ul>
@@ -447,9 +548,11 @@
 				? '하늘과 땅이 열린 날부터 북쪽 굴의 마지막 밤까지, 일어난 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'
 				: 'From the opening of heaven and earth to the last night in a northern cave, in the order it happened. These are studies made in Midjourney, not the story’s finished stills.'}
 		</p>
+	</header>
 
-		{#if hung.length}
-			<div class="tabs" role="tablist">
+	{#if hung.length}
+		<div class="bar">
+			<div class="kinds" role="tablist">
 				<button type="button" role="tab" aria-selected={tab === 'all'} onclick={() => (tab = 'all')}>
 					{ko ? '전체' : 'All'} <span class="n">{hung.length}</span>
 				</button>
@@ -458,42 +561,97 @@
 						{ko ? k.ko : k.en} <span class="n">{countOf(k.id)}</span>
 					</button>
 				{/each}
-				<span class="gap"></span>
-				{#each ORDERS as o (o.id)}
-					<button type="button" class="order" aria-pressed={order === o.id} onclick={() => (order = o.id)}>
-						{ko ? o.ko : o.en}
-					</button>
-				{/each}
 			</div>
-			<div class="filters">
-				<select bind:value={theme} aria-label={ko ? '주제' : 'Theme'} class:on={theme}>
-					<option value="">{ko ? '모든 주제' : 'Any theme'}</option>
-					{#each CONCEPT_THEMES as t (t.id)}
-						<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('themes', t.id)}</option>
-					{/each}
-				</select>
-				<select bind:value={nation} aria-label={ko ? '나라' : 'Nation'} class:on={nation}>
-					<option value="">{ko ? '모든 나라' : 'Any nation'}</option>
-					{#each CONCEPT_NATIONS as t (t.id)}
-						{#if tagCount('nations', t.id)}
-							<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('nations', t.id)}</option>
-						{/if}
-					{/each}
-				</select>
-				<select bind:value={who} aria-label={ko ? '인물' : 'Character'} class:on={who}>
-					<option value="">{ko ? '모든 인물' : 'Any character'}</option>
-					{#each cast as c (c.id)}
-						<option value={c.id}>{nameOf(c.id)} · {c.count}</option>
-					{/each}
-				</select>
-				{#if theme || nation || who}
-					<button type="button" class="clear" onclick={() => ((theme = ''), (nation = ''), (who = ''))}>
-						{ko ? '지우기' : 'Clear'} <span class="n">{picked.length}</span>
-					</button>
+
+			<div class="tools">
+				<label class="field">
+					<span>{ko ? '정렬' : 'Order'}</span>
+					<select bind:value={order} aria-label={ko ? '정렬' : 'Order'}>
+						{#each ORDERS as o (o.id)}
+							<option value={o.id}>{ko ? o.ko : o.en}</option>
+						{/each}
+					</select>
+				</label>
+
+				{#if order === 'nation'}
+					<div class="seg" role="group" aria-label={ko ? '나라별 배치' : 'Nation layout'}>
+						<button type="button" aria-pressed={layout === 'groups'} onclick={() => ((layout = 'groups'), remember())}>
+							{ko ? '묶음' : 'Groups'}
+						</button>
+						<button type="button" aria-pressed={layout === 'columns'} onclick={() => ((layout = 'columns'), remember())}>
+							{ko ? '세로단' : 'Columns'}
+						</button>
+					</div>
 				{/if}
+
+				<details class="pop">
+					<summary class:on={filtersOn}>
+						{ko ? '거르기' : 'Filter'}{#if filtersOn}<b>{filtersOn}</b>{/if}
+					</summary>
+					<div class="panel">
+						<label>
+							<span>{ko ? '시대' : 'Period'}</span>
+							<select bind:value={period} class:on={period}>
+								<option value="">{ko ? '모든 시대' : 'Any period'}</option>
+								{#each CONCEPT_PERIODS as p (p.id)}
+									{@const n = hung.filter((a) => conceptPeriod(a) === p.id).length}
+									{#if n}<option value={p.id}>{ko ? p.ko : p.en} · {n}</option>{/if}
+								{/each}
+							</select>
+						</label>
+						<label>
+							<span>{ko ? '주제' : 'Theme'}</span>
+							<select bind:value={theme} class:on={theme}>
+								<option value="">{ko ? '모든 주제' : 'Any theme'}</option>
+								{#each CONCEPT_THEMES as t (t.id)}
+									<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('themes', t.id)}</option>
+								{/each}
+							</select>
+						</label>
+						<label>
+							<span>{ko ? '나라' : 'Nation'}</span>
+							<select bind:value={nation} class:on={nation}>
+								<option value="">{ko ? '모든 나라' : 'Any nation'}</option>
+								{#each CONCEPT_NATIONS as t (t.id)}
+									{#if tagCount('nations', t.id)}
+										<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('nations', t.id)}</option>
+									{/if}
+								{/each}
+							</select>
+						</label>
+						<label>
+							<span>{ko ? '인물' : 'Character'}</span>
+							<select bind:value={who} class:on={who}>
+								<option value="">{ko ? '모든 인물' : 'Any character'}</option>
+								{#each cast as c (c.id)}
+									<option value={c.id}>{nameOf(c.id)} · {c.count}</option>
+								{/each}
+							</select>
+						</label>
+						{#if filtersOn}
+							<button type="button" class="clear" onclick={() => ((theme = ''), (nation = ''), (who = ''), (period = ''))}>
+								{ko ? '모두 지우기' : 'Clear all'} <span class="n">{picked.length}</span>
+							</button>
+						{/if}
+					</div>
+				</details>
+
+				<details class="pop">
+					<summary class:on={labelsOn}>
+						{ko ? '이름표' : 'Labels'}{#if labelsOn}<b>{labelsOn}</b>{/if}
+					</summary>
+					<div class="panel">
+						{#each LABEL_KEYS as k (k.id)}
+							<label class="check">
+								<input type="checkbox" bind:checked={labels[k.id]} onchange={remember} />
+								<span class="what">{ko ? k.ko : k.en}<small>{ko ? k.hintKo : k.hint}</small></span>
+							</label>
+						{/each}
+					</div>
+				</details>
 			</div>
-		{/if}
-	</header>
+		</div>
+	{/if}
 
 	{#if !hung.length}
 		<section class="empty">
@@ -511,6 +669,26 @@
 			tops = t;
 			gridEl = node;
 		})}
+	{:else if order === 'nation' && layout === 'columns'}
+		{#each blocks as b (b.key)}
+			<h2 class="ep">{b.label} {#if b.span}<span class="ep-year">{b.span}</span>{/if}</h2>
+			{#if b.cols.length}
+				<div class="cols" style:--n={b.cols.length}>
+					{#each b.cols as c (c.id)}
+						<section class="col" class:bare={!c.items.length}>
+							<h3>{c.label} <span class="n">{c.items.length}</span></h3>
+							{#each c.items as a (a.id)}
+								<div class="cell" style:aspect-ratio={a.ratio ?? 0.8}>{@render tile(a)}</div>
+							{/each}
+						</section>
+					{/each}
+				</div>
+			{/if}
+			{#if b.loose.length}
+				{#if b.cols.length}<h3 class="loose">{ko ? '나라가 정해지지 않은 그림' : 'No nation named'}</h3>{/if}
+				{@render wall(b.loose)}
+			{/if}
+		{/each}
 	{:else if order === 'theme' || order === 'nation' || order === 'person'}
 		{#each tagged as g (g.key)}
 			<h2 class="ep">{g.label} <span class="ep-year">{g.items.length}</span></h2>
@@ -669,60 +847,317 @@
 		color: var(--fg-dim);
 	}
 
-	.tabs {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-		margin-top: 0.8rem;
+	/* A black page, whatever the site's theme: the pictures are the light. */
+	.concept,
+	.menu,
+	.note {
+		--fg: #e6e1d6;
+		--fg-strong: #f6f1e6;
+		--fg-dim: rgb(255 255 255 / 0.6);
+		--fg-faint: rgb(255 255 255 / 0.4);
+		--hairline: rgb(255 255 255 / 0.16);
+		color-scheme: dark;
 	}
 
-	.tabs button {
-		padding: 0.22rem 0.6rem;
-		border: 1px solid var(--hairline);
-		border-radius: var(--radius-pill);
+	.concept {
+		background: #000;
+		color: var(--fg);
+	}
+
+	:global(html:has(.concept)),
+	:global(body:has(.concept)) {
+		background: #000;
+	}
+
+	/* The bar: kinds on the left as plain words, the few controls on the right. */
+	.bar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.6rem 1.5rem;
+		margin: 1rem clamp(0.6rem, 1.2vw, 1.1rem) 0;
+		padding-bottom: 0.55rem;
+		border-bottom: 1px solid var(--hairline);
+		font-family: var(--ui);
+		font-size: 0.74rem;
+	}
+
+	.kinds {
+		display: flex;
+		gap: 1.1rem;
+	}
+
+	.kinds button {
+		padding: 0.15rem 0;
+		border: 0;
+		border-bottom: 1px solid transparent;
 		background: none;
 		color: var(--fg-dim);
-		font-family: var(--ui);
-		font-size: 0.7rem;
+		font: inherit;
+		cursor: pointer;
+		transition: color 160ms ease;
+	}
+
+	.kinds button:hover {
+		color: var(--fg-strong);
+	}
+
+	.kinds button[aria-selected='true'] {
+		border-bottom-color: var(--fg-strong);
+		color: var(--fg-strong);
+	}
+
+	.kinds .n {
+		margin-left: 0.2rem;
+		opacity: 0.55;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.4rem 1.3rem;
+		color: var(--fg-dim);
+	}
+
+	.field {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.4rem;
+	}
+
+	.field > span,
+	.panel label > span:first-child {
+		color: var(--fg-faint);
+	}
+
+	.tools select,
+	.panel select {
+		padding: 0.1rem 0.15rem;
+		border: 0;
+		border-bottom: 1px solid var(--hairline);
+		border-radius: 0;
+		background: none;
+		color: var(--fg-strong);
+		font: inherit;
 		cursor: pointer;
 	}
 
-	.tabs button[aria-selected='true'] {
-		border-color: var(--fg-strong);
-		color: var(--fg-strong);
+	.panel select:not(.on) {
+		color: var(--fg-dim);
 	}
 
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-		margin-top: 0.45rem;
+	.tools option {
+		background: #111;
+		color: #eee;
 	}
 
-	.filters select,
-	.filters .clear {
-		padding: 0.22rem 0.6rem;
+	.seg {
+		display: inline-flex;
 		border: 1px solid var(--hairline);
 		border-radius: var(--radius-pill);
+		overflow: hidden;
+	}
+
+	.seg button {
+		padding: 0.12rem 0.65rem;
+		border: 0;
 		background: none;
 		color: var(--fg-dim);
-		font-family: var(--ui);
-		font-size: 0.7rem;
+		font: inherit;
 		cursor: pointer;
 	}
 
-	.filters select.on {
-		border-color: var(--fg-strong);
+	.seg button[aria-pressed='true'] {
+		background: rgb(255 255 255 / 0.12);
 		color: var(--fg-strong);
 	}
 
-	.tabs .gap {
-		flex: 1 1 1.5rem;
+	.pop {
+		position: relative;
 	}
 
-	.tabs .order[aria-pressed='true'] {
-		border-color: var(--fg-strong);
+	.pop > summary {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.35rem;
+		list-style: none;
+		cursor: pointer;
+		color: var(--fg-dim);
+		transition: color 160ms ease;
+	}
+
+	.pop > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.pop > summary::after {
+		content: '';
+		width: 0.32rem;
+		height: 0.32rem;
+		border-right: 1px solid currentColor;
+		border-bottom: 1px solid currentColor;
+		rotate: 45deg;
+		translate: 0 -0.12rem;
+		transition: rotate 180ms ease;
+	}
+
+	.pop[open] > summary::after {
+		rotate: 225deg;
+		translate: 0 0.06rem;
+	}
+
+	.pop > summary:hover,
+	.pop[open] > summary,
+	.pop > summary.on {
 		color: var(--fg-strong);
+	}
+
+	.pop > summary b {
+		min-width: 1.05rem;
+		padding: 0 0.3rem;
+		border-radius: var(--radius-pill);
+		background: rgb(255 255 255 / 0.16);
+		font-size: 0.64rem;
+		font-weight: 500;
+		line-height: 1.25rem;
+		text-align: center;
+	}
+
+	.panel {
+		position: absolute;
+		z-index: 30;
+		top: calc(100% + 0.6rem);
+		right: 0;
+		display: grid;
+		gap: 0.7rem;
+		min-width: 15rem;
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--hairline);
+		border-radius: 10px;
+		background: rgb(14 14 14 / 0.96);
+		backdrop-filter: blur(14px);
+		box-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+	}
+
+	.panel label {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.panel select {
+		width: 100%;
+	}
+
+	.panel .check {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.6rem;
+		cursor: pointer;
+		color: var(--fg-strong);
+	}
+
+	.panel .check input {
+		margin-top: 0.15rem;
+		accent-color: #c8962e;
+	}
+
+	.panel .what {
+		display: grid;
+	}
+
+	.panel .what small {
+		color: var(--fg-faint);
+		font-size: 0.68rem;
+	}
+
+	.panel .clear {
+		justify-self: start;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--fg-dim);
+		font: inherit;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+
+	.panel .clear .n {
+		opacity: 0.55;
+	}
+
+	/* The words a reader asked for: period, age, nation, always shown at the top of a tile. */
+	.tags {
+		position: absolute;
+		z-index: 1;
+		inset: 0.45rem 0.45rem auto;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		pointer-events: none;
+	}
+
+	.tags span {
+		padding: 0.12rem 0.5rem;
+		border-radius: var(--radius-pill);
+		background: rgb(0 0 0 / 0.55);
+		backdrop-filter: blur(6px);
+		color: rgb(255 255 255 / 0.9);
+		font-family: var(--ui);
+		font-size: 0.62rem;
+		letter-spacing: 0.02em;
+	}
+
+	/* Nation view as columns: each is one stack of pictures, edge to edge like the wall. */
+	.cols {
+		display: grid;
+		grid-template-columns: repeat(var(--n), minmax(10.5rem, 1fr));
+		overflow-x: auto;
+		background: #000;
+	}
+
+	.col {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	.col h3,
+	.loose {
+		margin: 0;
+		padding: 0.35rem 0.6rem 0.5rem;
+		font-family: var(--ui);
+		font-size: 0.7rem;
+		font-weight: 400;
+		color: var(--fg-dim);
+	}
+
+	.loose {
+		margin-top: 1.4rem;
+		margin-inline: clamp(0.6rem, 1.2vw, 1.1rem);
+		padding-inline: 0;
+	}
+
+	.col h3 .n {
+		margin-left: 0.25rem;
+		opacity: 0.55;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.col.bare h3 {
+		opacity: 0.45;
+	}
+
+	.cell {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.cell .tile {
+		height: 100%;
 	}
 
 	.ep {
@@ -755,11 +1190,6 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.tabs .n {
-		margin-left: 0.25rem;
-		opacity: 0.6;
-		font-variant-numeric: tabular-nums;
-	}
 
 
 
@@ -796,7 +1226,8 @@
 	/* Pictures rise and fade in as the wall scrolls into view (where the browser can scope it). */
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {
-			.grid li {
+			.grid li,
+			.cell {
 				animation: rise linear both;
 				animation-timeline: view();
 				animation-range: entry 0% entry 35%;

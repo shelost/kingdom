@@ -289,7 +289,7 @@ export const CONCEPT_THEMES: ConceptTag[] = [
 	{ id: 'place', en: 'Places', ko: '곳' }
 ];
 export const CONCEPT_NATIONS: ConceptTag[] = [
-	{ id: 'joseon', en: 'Joseon', ko: '조선' },
+	{ id: 'joseon', en: 'Old Joseon', ko: '고조선' },
 	{ id: 'buyeo', en: 'Buyeo', ko: '부여' },
 	{ id: 'goguryeo', en: 'Goguryeo', ko: '고구려' },
 	{ id: 'baekje', en: 'Baekje', ko: '백제' },
@@ -299,9 +299,116 @@ export const CONCEPT_NATIONS: ConceptTag[] = [
 	{ id: 'tamla', en: 'Tamla', ko: '탐라' },
 	{ id: 'balhae', en: 'Balhae', ko: '발해' },
 	{ id: 'taebong', en: 'Taebong', ko: '태봉' },
+	{ id: 'laterbaekje', en: 'Later Baekje', ko: '후백제' },
 	{ id: 'goryeo', en: 'Goryeo', ko: '고려' },
+	{ id: 'joseon-dynasty', en: 'Joseon', ko: '조선' },
 	{ id: 'sui', en: 'Sui', ko: '수' },
 	{ id: 'tang', en: 'Tang', ko: '당' },
 	{ id: 'yamato', en: 'Yamato', ko: '왜' },
 	{ id: 'turks', en: 'The Turks', ko: '돌궐' }
 ];
+
+/**
+ * The historical period a picture belongs to, for its label and for the nation view's columns.
+ * The cut follows the story's own eras (`era-proto`, `era-three`, `era-northsouth`) and the usual
+ * Korean periods after them. An agent's cut (2026-12-17), open to change. A year places a picture
+ * when it has one; myths and folk tales (the primordial and folk ages) are the Myth shelf whatever
+ * their year; a picture with only an age falls back on `CONCEPT_ERA_PERIOD`.
+ */
+export type ConceptPeriod = { id: string; en: string; ko: string; span: string; from?: number; to?: number };
+export const CONCEPT_PERIODS: ConceptPeriod[] = [
+	{ id: 'myth', en: 'Myth', ko: '신화', span: 'Before the count of years' },
+	{ id: 'oldjoseon', en: 'Old Joseon', ko: '고조선', span: '2333 – 108 BC', from: -9999, to: -108 },
+	{ id: 'proto', en: 'Proto–Three Kingdoms', ko: '원삼국', span: '107 BC – AD 99', from: -107, to: 99 },
+	{ id: 'three', en: 'Three Kingdoms', ko: '삼국 시대', span: '100 – 676', from: 100, to: 676 },
+	{ id: 'northsouth', en: 'North–South States', ko: '남북국', span: '677 – 891', from: 677, to: 891 },
+	{ id: 'latethree', en: 'Later Three Kingdoms', ko: '후삼국', span: '892 – 917', from: 892, to: 917 },
+	{ id: 'goryeo', en: 'Goryeo', ko: '고려', span: '918 – 1391', from: 918, to: 1391 },
+	{ id: 'joseon', en: 'Joseon', ko: '조선', span: '1392 – 1909', from: 1392, to: 1909 }
+];
+
+const CONCEPT_ERA_PERIOD: Record<string, string> = {
+	primordial: 'myth',
+	folk: 'myth',
+	firstkingdom: 'oldjoseon',
+	descent: 'proto',
+	tribes: 'proto',
+	kings: 'three',
+	hwarang: 'three',
+	queen: 'three',
+	kingfall: 'three',
+	finalwar: 'three',
+	northsouth: 'northsouth',
+	godking: 'latethree'
+};
+
+/** The id of a picture's period, or null when neither its year nor its age places it. */
+export function conceptPeriod(a: ConceptArt): string | null {
+	if (a.era === 'primordial' || a.era === 'folk') return 'myth';
+	if (a.year != null) {
+		const p = CONCEPT_PERIODS.find((x) => x.from != null && a.year! >= x.from && a.year! <= x.to!);
+		if (p) return p.id;
+	}
+	return (a.era && CONCEPT_ERA_PERIOD[a.era]) || null;
+}
+
+/**
+ * The nation view's columns, which change with the period: three Korean kingdoms, the other Korean
+ * lands and the foreign nations in the age of the Three Kingdoms; Silla and Balhae after the wars;
+ * and so on. A period with no entry here (Myth) has no nations to sort.
+ */
+export type ConceptColumn = { id: string; en: string; ko: string; nations?: string[]; rest?: 'korean' | 'foreign' };
+const OTHER_KOREAN: ConceptColumn = { id: 'korean', en: 'Other Korean lands', ko: '그 밖의 땅', rest: 'korean' };
+const FOREIGN: ConceptColumn = { id: 'foreign', en: 'Foreign nations', ko: '바깥 나라', rest: 'foreign' };
+export const CONCEPT_COLUMNS: Record<string, ConceptColumn[]> = {
+	oldjoseon: [{ id: 'joseon', en: 'Old Joseon', ko: '고조선', nations: ['joseon'] }, OTHER_KOREAN, FOREIGN],
+	proto: [
+		{ id: 'buyeo', en: 'Buyeo', ko: '부여', nations: ['buyeo'] },
+		{ id: 'goguryeo', en: 'Goguryeo', ko: '고구려', nations: ['goguryeo'] },
+		{ id: 'south', en: 'The South', ko: '남쪽', nations: ['baekje', 'silla', 'gaya'] },
+		OTHER_KOREAN,
+		FOREIGN
+	],
+	three: [
+		{ id: 'goguryeo', en: 'Goguryeo', ko: '고구려', nations: ['goguryeo'] },
+		{ id: 'baekje', en: 'Baekje', ko: '백제', nations: ['baekje'] },
+		{ id: 'silla', en: 'Silla', ko: '신라', nations: ['silla'] },
+		OTHER_KOREAN,
+		FOREIGN
+	],
+	northsouth: [
+		{ id: 'silla', en: 'Silla', ko: '신라', nations: ['silla'] },
+		{ id: 'balhae', en: 'Balhae', ko: '발해', nations: ['balhae'] },
+		OTHER_KOREAN,
+		FOREIGN
+	],
+	latethree: [
+		{ id: 'silla', en: 'Silla', ko: '신라', nations: ['silla'] },
+		{ id: 'laterbaekje', en: 'Later Baekje', ko: '후백제', nations: ['laterbaekje'] },
+		{ id: 'taebong', en: 'Taebong', ko: '태봉', nations: ['taebong'] },
+		OTHER_KOREAN,
+		FOREIGN
+	],
+	goryeo: [{ id: 'goryeo', en: 'Goryeo', ko: '고려', nations: ['goryeo'] }, OTHER_KOREAN, FOREIGN],
+	joseon: [{ id: 'joseon', en: 'Joseon', ko: '조선', nations: ['joseon-dynasty'] }, OTHER_KOREAN, FOREIGN]
+};
+
+/** Which side of the border a nation tag stands on. */
+const FOREIGN_NATIONS = new Set(['sui', 'tang', 'yamato', 'turks']);
+
+/**
+ * The column of a period a picture stands in: the first of its nations that has a column of its own
+ * (Silla over Tang in a Silla scene), else the other Korean lands, else the foreign nations.
+ * Null when it names no nation.
+ */
+export function conceptColumn(a: ConceptArt, periodId: string): string | null {
+	const cols = CONCEPT_COLUMNS[periodId];
+	const nations = a.nations ?? [];
+	if (!cols || !nations.length) return null;
+	for (const n of nations) {
+		const own = cols.find((c) => c.nations?.includes(n));
+		if (own) return own.id;
+	}
+	const rest = nations.some((n) => !FOREIGN_NATIONS.has(n)) ? 'korean' : 'foreign';
+	return cols.find((c) => c.rest === rest)?.id ?? cols.find((c) => c.rest)?.id ?? null;
+}
