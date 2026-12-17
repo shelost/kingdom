@@ -14,8 +14,8 @@
 	import { openLightbox } from '$lib/imageLightbox.svelte';
 	import { deleteGalleryItems, editUi, permanentlyDeleteImage } from '$lib/editUi.svelte';
 	import type { GalleryDeleteItem } from '$lib/galleryDelete';
-	import { ensureStars, isStarred } from '$lib/imageStarsUi.svelte';
-	import { openImageMenu } from '$lib/imageMenu.svelte';
+	import { ensureStars, isStarred, toggleStar } from '$lib/imageStarsUi.svelte';
+	import { downloadImage } from '$lib/imageMenu.svelte';
 	import {
 		PIC_SOURCES,
 		conceptPictures,
@@ -507,7 +507,7 @@
 
 	function openMenu(a: Picture, x: number, y: number) {
 		const w = 216;
-		const h = pictureEdits.editor ? 290 : 170;
+		const h = (pictureEdits.editor ? 290 : 170) + (editUi.enabled ? 110 : 0);
 		const left = Math.max(8, Math.min(x, innerWidth - w - 8));
 		const top = Math.max(8, Math.min(y, innerHeight - h - 8));
 		hot = null;
@@ -571,29 +571,23 @@
 	});
 
 	function oncontext(e: MouseEvent, a: Picture) {
-		if (a.still && stillMenu(e, a)) return;
 		e.preventDefault();
 		if (!menu) openMenu(a, e.clientX, e.clientY);
 	}
 
-	/** In edit mode a still opens the site's image menu (star, download, delete), as it does everywhere. */
-	function stillMenu(e: MouseEvent, a: Picture): boolean {
-		const s = a.still!;
-		if (!editUi.enabled || !s.starKey) return false;
-		const locked = isStarred(s.starKey);
-		return openImageMenu(e, {
-			label: a.id,
-			src: s.src,
-			starKey: s.starKey,
-			remove:
-				locked || s.kind === 'l3k'
-					? undefined
-					: () => {
-							const item = deleteItemOf(a);
-							if (item) permanentlyDeleteImage(item);
-						},
-			removeHint: locked ? 'Starred stills cannot be deleted' : undefined
-		});
+	/* Stills share the concept pictures' menu. In edit mode it also stars a still (a starred file is
+	   never deleted or overwritten), downloads it, and deletes its file for good. */
+	function starStill(a: Picture) {
+		if (!armed || !a.still?.starKey) return;
+		closeMenu();
+		const on = toggleStar(a.still.starKey);
+		say(on ? (ko ? '별표했다. 이 그림은 지워지지 않는다.' : 'Starred: this still is kept for good.') : ko ? '별표를 뺐다.' : 'Star taken off.');
+	}
+	function deleteStill(a: Picture) {
+		if (!armed) return;
+		closeMenu();
+		const item = deleteItemOf(a);
+		if (item) permanentlyDeleteImage(item);
 	}
 
 	/** A finger held still on a picture opens the same menu (iOS sends no contextmenu). */
@@ -1494,11 +1488,29 @@
 				<span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
 				{ko ? '원본 크기로 열기' : 'Open full size'}
 			</a>
+			{#if editUi.enabled}
+				{#if a.still.starKey}
+					<button type="button" role="menuitem" class="row" onclick={() => starStill(a)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{isStarred(a.still.starKey) ? 'lock_open' : 'lock'}</span>
+						{isStarred(a.still.starKey) ? (ko ? '별표 빼기' : 'Unstar the file') : ko ? '별표 (지우지 않게)' : 'Star the file (never delete)'}
+					</button>
+				{/if}
+				<button type="button" role="menuitem" class="row" onclick={() => (closeMenu(), a.still && downloadImage(a.still.src))}>
+					<span class="material-symbols-outlined" aria-hidden="true">download</span>
+					{ko ? '내려받기' : 'Download'}
+				</button>
+			{/if}
 		{/if}
 		{#if pictureEdits.editor}
 			<button type="button" role="menuitem" class="row danger" onclick={() => remove(a)}>
 				<span class="material-symbols-outlined" aria-hidden="true">delete</span>
 				{ko ? '이 그림 내리기' : 'Remove from the page'}
+			</button>
+		{/if}
+		{#if editUi.enabled && a.still && deleteItemOf(a) && !isStarred(a.still.starKey)}
+			<button type="button" role="menuitem" class="row danger" onclick={() => deleteStill(a)}>
+				<span class="material-symbols-outlined" aria-hidden="true">delete_forever</span>
+				{ko ? '파일을 영구히 지우기' : 'Delete the file for good'}
 			</button>
 		{/if}
 	</div>
