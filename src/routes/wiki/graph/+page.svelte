@@ -3,6 +3,8 @@
 	 * The wiki as a graph, after Obsidian's graph view: every entry a dot, every [[link]] in its note
 	 * (docs/wiki/<shelf>/<id>.md) a line. Built by scripts/wiki-notes.mjs into wiki-graph.json.
 	 * `?id=` opens the local graph around one entry; `depth` widens it to two steps.
+	 * A bond (a relationship entry) is drawn as the line between its two people, not as a dot:
+	 * the line is the entry, and hovering or clicking it opens the bond.
 	 */
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -12,34 +14,39 @@
 	import { select } from 'd3-selection';
 	import { zoom as d3zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
+	import WikiPeek from '$lib/components/WikiPeek.svelte';
 	import { koChrome } from '$lib/uiLang';
 
 	type Raw = { types: string[]; nodes: [string, string, string, string, string, number][]; links: [number, number, number][] };
 	type N = { i: number; id: string; name: string; ko: string; shelf: string; eps: number; r: number; x?: number; y?: number; vx?: number; vy?: number; fx?: number | null; fy?: number | null };
-	type L = { source: N; target: N; type: string };
+	/** `entry` marks a line that is itself a wiki entry: a bond between its two people. */
+	type L = { source: N; target: N; type: string; entry?: N };
 
-	const SHELVES: { id: string; en: string; ko: string; color: string }[] = [
-		{ id: 'characters', en: 'Characters', ko: '인물', color: '#d8b26a' },
-		{ id: 'gods', en: 'Gods', ko: '신', color: '#e07a5f' },
-		{ id: 'places', en: 'Places', ko: '장소', color: '#6fa8dc' },
-		{ id: 'items', en: 'Items', ko: '물건', color: '#c9a0dc' },
-		{ id: 'bonds', en: 'Bonds', ko: '관계', color: '#e88fb0' },
-		{ id: 'groups', en: 'Groups', ko: '무리', color: '#93c47d' },
-		{ id: 'clans', en: 'Clans', ko: '가문', color: '#b6d7a8' },
-		{ id: 'organizations', en: 'Orders', ko: '조직', color: '#76a5af' },
-		{ id: 'nations', en: 'Nations', ko: '나라', color: '#f6b26b' },
-		{ id: 'peoples', en: 'Peoples', ko: '겨레', color: '#ffd966' },
-		{ id: 'animals', en: 'Animals', ko: '동물', color: '#a2c4c9' },
-		{ id: 'flowers', en: 'Flowers', ko: '꽃', color: '#ea9999' },
-		{ id: 'events', en: 'Events', ko: '사건', color: '#cc6666' },
-		{ id: 'concepts', en: 'Ideas', ko: '개념', color: '#b4a7d6' },
-		{ id: 'culture', en: 'Culture', ko: '문화', color: '#d5a6bd' },
-		{ id: 'languages', en: 'Tongues', ko: '말', color: '#9fc5e8' },
-		{ id: 'other', en: 'Other', ko: '기타', color: '#999999' }
+	/** Every dot is a circle; its kind shows as its colour and as the icon before its name (Material Symbols). */
+	const SHELVES: { id: string; en: string; ko: string; color: string; icon: string }[] = [
+		{ id: 'characters', en: 'Characters', ko: '인물', color: '#d8b26a', icon: 'person' },
+		{ id: 'gods', en: 'Gods', ko: '신', color: '#e07a5f', icon: 'auto_awesome' },
+		{ id: 'places', en: 'Places', ko: '장소', color: '#6fa8dc', icon: 'location_on' },
+		{ id: 'items', en: 'Items', ko: '물건', color: '#c9a0dc', icon: 'diamond' },
+		{ id: 'bonds', en: 'Bonds', ko: '관계', color: '#e88fb0', icon: 'favorite' },
+		{ id: 'groups', en: 'Groups', ko: '무리', color: '#93c47d', icon: 'groups' },
+		{ id: 'clans', en: 'Clans', ko: '가문', color: '#b6d7a8', icon: 'family_history' },
+		{ id: 'organizations', en: 'Orders', ko: '조직', color: '#76a5af', icon: 'account_balance' },
+		{ id: 'nations', en: 'Nations', ko: '나라', color: '#f6b26b', icon: 'flag' },
+		{ id: 'peoples', en: 'Peoples', ko: '겨레', color: '#ffd966', icon: 'diversity_3' },
+		{ id: 'animals', en: 'Animals', ko: '동물', color: '#a2c4c9', icon: 'pets' },
+		{ id: 'flowers', en: 'Flowers', ko: '꽃', color: '#ea9999', icon: 'local_florist' },
+		{ id: 'events', en: 'Events', ko: '사건', color: '#cc6666', icon: 'event' },
+		{ id: 'concepts', en: 'Ideas', ko: '개념', color: '#b4a7d6', icon: 'lightbulb' },
+		{ id: 'culture', en: 'Culture', ko: '문화', color: '#d5a6bd', icon: 'palette' },
+		{ id: 'languages', en: 'Tongues', ko: '말', color: '#9fc5e8', icon: 'translate' },
+		{ id: 'other', en: 'Other', ko: '기타', color: '#999999', icon: 'more_horiz' }
 	];
 	const COLOR = new Map(SHELVES.map((s) => [s.id, s.color]));
+	const ICON = new Map(SHELVES.map((s) => [s.id, s.icon]));
+	const ICON_FONT = '"Material Symbols Outlined"';
 	/** Rest length and pull of each kind of link: kin and bonds hold close, a nation holds loosely, so its people cluster round it. */
-	const LINK_DISTANCE: Record<string, number> = { family: 22, between: 22, owner: 22, maker: 26, place: 30, member: 34, note: 30, nation: 70, mention: 46, scene: 52 };
+	const LINK_DISTANCE: Record<string, number> = { family: 22, between: 40, owner: 22, maker: 26, place: 30, member: 34, note: 30, nation: 70, mention: 46, scene: 52 };
 	const LINK_STRENGTH: Record<string, number> = { family: 0.5, between: 0.5, owner: 0.5, maker: 0.4, place: 0.3, member: 0.2, note: 0.3, nation: 0.12, mention: 0.06, scene: 0.04 };
 	const LINK_TYPES: { id: string; en: string; ko: string; on: boolean }[] = [
 		{ id: 'family', en: 'Family', ko: '가족', on: true },
@@ -62,14 +69,26 @@
 	let typesOn = $state(new Set(LINK_TYPES.filter((t) => t.on).map((t) => t.id)));
 	let query = $state('');
 	let hover = $state<N | null>(null);
+	let hoverEdge = $state<L | null>(null);
 	let w = $state(800);
 	let h = $state(600);
 
 	const focusId = $derived(page.url.searchParams.get('id'));
+	/* A click opens the entry's wiki page beside the graph, as the wiki does; closing it keeps the local graph. */
+	let peekShut = $state(false);
+	let peekFull = $state(false);
+	$effect(() => {
+		void focusId;
+		peekShut = false;
+		peekFull = false;
+	});
+	const peeking = $derived(!!focusId && !peekShut);
 	const depth = $derived(page.url.searchParams.get('depth') === '2' ? 2 : 1);
 
 	let nodes: N[] = [];
 	let links: L[] = [];
+	/** Each bond entry and the line that stands for it. */
+	let bondLine = new Map<N, L>();
 	let adj = new Map<N, Set<N>>();
 	let shown = $state.raw<{ nodes: N[]; links: L[] }>({ nodes: [], links: [] });
 	let sim: Simulation<N, L> | null = null;
@@ -77,9 +96,11 @@
 	let zoomer: ReturnType<typeof d3zoom<HTMLCanvasElement, unknown>> | null = null;
 
 	const focus = $derived(raw && focusId ? (nodes.find((n) => n.id === focusId) ?? null) : null);
+	const focusLine = $derived(focus ? (bondLine.get(focus) ?? null) : null);
 	const neighbours = $derived.by(() => {
 		void shown;
 		if (!focus) return [];
+		if (focusLine) return [focusLine.source, focusLine.target];
 		return [...(adj.get(focus) ?? [])].sort((a, b) => b.eps - a.eps || a.name.localeCompare(b.name));
 	});
 	const hits = $derived.by(() => {
@@ -96,9 +117,29 @@
 		import('$lib/data/wiki-graph.json').then((m) => {
 			const g = m.default as unknown as Raw;
 			nodes = g.nodes.map(([id, name, ko, shelf, , eps], i) => ({ i, id, name, ko, shelf, eps, r: 3 }));
-			links = g.links.map(([a, b, t]) => ({ source: nodes[a], target: nodes[b], type: g.types[t] }));
+			/* A bond with its two people becomes the line between them; its other links stay in its note. */
+			const pair = new Map<N, N[]>();
+			for (const [a, b, t] of g.links) {
+				if (g.types[t] !== 'between') continue;
+				const [bond, person] = nodes[a].shelf === 'bonds' ? [nodes[a], nodes[b]] : [nodes[b], nodes[a]];
+				if (bond.shelf === 'bonds' && person.shelf !== 'bonds') (pair.get(bond) ?? pair.set(bond, []).get(bond)!).push(person);
+			}
+			bondLine = new Map();
+			for (const [bond, ps] of pair) if (ps.length === 2) bondLine.set(bond, { source: ps[0], target: ps[1], type: 'between', entry: bond });
+			links = g.links
+				.filter(([a, b]) => !bondLine.has(nodes[a]) && !bondLine.has(nodes[b]))
+				.map(([a, b, t]) => ({ source: nodes[a], target: nodes[b], type: g.types[t] }));
+			links.push(...bondLine.values());
 			raw = g;
 		});
+		/* The icons draw on the canvas only once the font has come. */
+		document.fonts
+			?.load(`16px ${ICON_FONT}`, 'person')
+			.then(() => {
+				iconsReady = [...document.fonts].some((f) => f.family.includes('Material Symbols') && f.status === 'loaded');
+				draw();
+			})
+			.catch(() => {});
 		const ro = new ResizeObserver(() => {
 			if (!wrap) return;
 			w = wrap.clientWidth;
@@ -119,17 +160,20 @@
 		const tOn = typesOn;
 		const fid = focusId;
 		const d = depth;
-		let keep = new Set(nodes.filter((n) => sOn.has(n.shelf)));
-		let ls = links.filter((l) => tOn.has(l.type) && keep.has(l.source) && keep.has(l.target));
+		let keep = new Set(nodes.filter((n) => sOn.has(n.shelf) && !bondLine.has(n)));
+		let ls = links.filter((l) => tOn.has(l.type) && keep.has(l.source) && keep.has(l.target) && (!l.entry || sOn.has('bonds')));
 		adj = new Map();
 		for (const l of ls) {
 			(adj.get(l.source) ?? adj.set(l.source, new Set()).get(l.source)!).add(l.target);
 			(adj.get(l.target) ?? adj.set(l.target, new Set()).get(l.target)!).add(l.source);
 		}
-		const f = fid ? nodes.find((n) => n.id === fid) : null;
+		const picked = fid ? nodes.find((n) => n.id === fid) : null;
+		/* A bond's local graph is its two people and what surrounds them. */
+		const line = picked ? bondLine.get(picked) : undefined;
+		const f = line ? line.source : picked;
 		if (f) {
-			const local = new Set([f]);
-			let ring = [f];
+			const local = new Set(line ? [line.source, line.target] : [f]);
+			let ring = [...local];
 			for (let k = 0; k < d; k++) {
 				const next: N[] = [];
 				for (const n of ring) for (const m of adj.get(n) ?? []) if (!local.has(m)) (local.add(m), next.push(m));
@@ -146,10 +190,10 @@
 		}
 		for (const n of keep) n.r = 2.5 + Math.sqrt(deg.get(n) ?? 0) * 1.15;
 		shown = { nodes: [...keep], links: ls };
-		start(f ?? null);
+		start(f ?? null, line?.target);
 	});
 
-	function start(f: N | null) {
+	function start(f: N | null, g?: N) {
 		sim?.stop();
 		const { nodes: ns, links: ls } = shown;
 		const local = !!f;
@@ -158,9 +202,20 @@
 			n.fy = null;
 		}
 		if (f) {
-			f.fx = 0;
+			f.fx = g ? -90 : 0;
 			f.fy = 0;
-		} else seed(ns, ls);
+			if (g) {
+				g.fx = 90;
+				g.fy = 0;
+			}
+		} else {
+			seed(ns, ls);
+			/* In the whole graph the three kingdoms hold the corners of a triangle, and their people gather round each. */
+			for (const [n, [x, y]] of CORNERS) {
+				n.fx = x;
+				n.fy = y;
+			}
+		}
 		sim = forceSimulation<N, L>(ns)
 			.force(
 				'link',
@@ -186,11 +241,14 @@
 				});
 			select(canvas).call(zoomer);
 		}
-		if (canvas && zoomer) select(canvas).call(zoomer.transform, zoomIdentity.translate(w / 2, h / 2).scale(local ? 0.9 : 0.28));
+		if (canvas && zoomer) select(canvas).call(zoomer.transform, zoomIdentity.translate(local && peeking ? Math.max(w / 2 - 200, w * 0.3) : w / 2, h / 2).scale(local ? 0.9 : 0.28));
 	}
 
 	/* The first time the whole graph is laid out, the nations start apart and each entry starts by its own. */
 	let seeded = false;
+	/** Until the icon font has come, a canvas icon would draw as its name in letters; leave it out. */
+	let iconsReady = false;
+	const CORNERS = new Map<N, [number, number]>();
 	function seed(ns: N[], ls: L[]) {
 		if (seeded) return;
 		seeded = true;
@@ -202,11 +260,14 @@
 			h.y = Math.sin(a + (i < 3 ? 0 : 0.5)) * d;
 		});
 		/* The three kingdoms take the corners of a triangle. */
-		hubs.slice(0, 3).forEach((h, i) => {
-			const a = (i / 3) * Math.PI * 2 - Math.PI / 2;
-			h.x = Math.cos(a) * 680;
-			h.y = Math.sin(a) * 680;
-		});
+		const three = ['nation-silla', 'nation-goguryeo', 'nation-baekje'].map((id) => ns.find((n) => n.id === id)).filter((n): n is N => !!n);
+		/* Goguryeo north, Silla south-east, Baekje south-west, as on the map. */
+		const at: Record<string, number> = { 'nation-goguryeo': -Math.PI / 2, 'nation-silla': Math.PI / 6, 'nation-baekje': (5 * Math.PI) / 6 };
+		for (const h of three) {
+			h.x = Math.cos(at[h.id]) * 620;
+			h.y = Math.sin(at[h.id]) * 620;
+			CORNERS.set(h, [h.x, h.y]);
+		}
 		const home = new Map<N, N>();
 		for (const l of ls) if (l.type === 'nation' && !home.has(l.source)) home.set(l.source, l.target);
 		for (const n of ns) {
@@ -253,11 +314,21 @@
 		const fg = css('--fg', '#ece9e4');
 		const faint = css('--fg-faint', '#7f7a72');
 
-		c.lineWidth = 0.6 / Math.sqrt(transform.k);
+		const thin = 0.6 / Math.sqrt(transform.k);
+		const litLine = hoverEdge ?? focusLine;
+		const bondColor = COLOR.get('bonds')!;
 		for (const l of shown.links) {
 			const on = lit && (l.source === lit || l.target === lit);
-			c.strokeStyle = on ? COLOR.get(lit!.shelf)! : faint;
-			c.globalAlpha = on ? 0.9 : l.type === 'scene' || l.type === 'mention' ? 0.16 : 0.3;
+			if (l.entry) {
+				/* A bond is an entry of its own: drawn thicker, in the bond colour. */
+				c.strokeStyle = bondColor;
+				c.lineWidth = (l === litLine ? 3.2 : 1.6) / Math.sqrt(transform.k);
+				c.globalAlpha = l === litLine ? 1 : on ? 0.95 : 0.6;
+			} else {
+				c.strokeStyle = on ? COLOR.get(lit!.shelf)! : faint;
+				c.lineWidth = thin;
+				c.globalAlpha = on ? 0.9 : l.type === 'scene' || l.type === 'mention' ? 0.16 : 0.3;
+			}
 			c.beginPath();
 			c.moveTo(l.source.x!, l.source.y!);
 			c.lineTo(l.target.x!, l.target.y!);
@@ -269,7 +340,7 @@
 			c.beginPath();
 			c.arc(n.x!, n.y!, n.r, 0, Math.PI * 2);
 			c.fill();
-			if (n === lit) {
+			if (n === lit || (litLine && (n === litLine.source || n === litLine.target))) {
 				c.strokeStyle = fg;
 				c.lineWidth = 1.5 / transform.k;
 				c.stroke();
@@ -283,10 +354,35 @@
 		c.font = `${size}px system-ui, sans-serif`;
 		for (const n of shown.nodes) {
 			const show = n === lit || near?.has(n) || n.r * transform.k > 3.2 || transform.k > 1.6;
-			c.font = `${n.r > 14 ? 600 : 400} ${n.r > 14 ? size * 1.5 : size}px system-ui, sans-serif`;
 			if (!show) continue;
 			c.globalAlpha = n === lit ? 1 : 0.85;
-			c.fillText(ko && n.ko ? n.ko : n.name, n.x!, n.y! + n.r + 2 / transform.k);
+			const big = n.r > 14;
+			const fs = big ? size * 1.5 : size;
+			const label = ko && n.ko ? n.ko : n.name;
+			const font = `${big ? 600 : 400} ${fs}px system-ui, sans-serif`;
+			c.font = font;
+			const tw = c.measureText(label).width;
+			const iw = iconsReady ? fs * 1.15 : 0;
+			const x0 = n.x! - (tw + iw) / 2;
+			const y0 = n.y! + n.r + 2 / transform.k;
+			c.textAlign = 'left';
+			c.font = `${fs}px ${ICON_FONT}`;
+			c.fillStyle = COLOR.get(n.shelf) ?? fg;
+			if (iconsReady) c.fillText(ICON.get(n.shelf) ?? '', x0, y0);
+			c.font = font;
+			c.fillStyle = fg;
+			c.fillText(label, x0 + iw, y0);
+			c.textAlign = 'center';
+		}
+		/* A bond's name sits on its line when it is lit, or once zoomed well in. */
+		c.font = `italic ${size}px system-ui, sans-serif`;
+		c.fillStyle = bondColor;
+		c.textBaseline = 'bottom';
+		for (const l of shown.links) {
+			if (!l.entry || !(l === litLine || transform.k > 2.2)) continue;
+			c.globalAlpha = 1;
+			const e = l.entry;
+			c.fillText(ko && e.ko ? e.ko : e.name, (l.source.x! + l.target.x!) / 2, (l.source.y! + l.target.y!) / 2 - 2 / transform.k);
 		}
 		c.globalAlpha = 1;
 	}
@@ -336,12 +432,32 @@
 		if (!moved) open(n.id);
 	}
 
+	/** The bond line under the pointer, if no dot is. */
+	function edgeAt(ev: MouseEvent): L | null {
+		if (!canvas) return null;
+		const rect = canvas.getBoundingClientRect();
+		const [x, y] = transform.invert([ev.clientX - rect.left, ev.clientY - rect.top]);
+		let best: L | null = null;
+		let bestD = 5 / transform.k;
+		for (const l of shown.links) {
+			if (!l.entry) continue;
+			const ax = l.source.x!, ay = l.source.y!, bx = l.target.x!, by = l.target.y!;
+			const dx = bx - ax, dy = by - ay;
+			const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+			const d = Math.hypot(x - ax - t * dx, y - ay - t * dy);
+			if (d < bestD) (best = l), (bestD = d);
+		}
+		return best;
+	}
+
 	function onMove(ev: MouseEvent) {
 		if (dragging) return;
 		const n = nodeAt(ev);
-		if (n !== hover) {
+		const e = n ? null : edgeAt(ev);
+		if (n !== hover || e !== hoverEdge) {
 			hover = n;
-			if (canvas) canvas.style.cursor = n ? 'pointer' : '';
+			hoverEdge = e;
+			if (canvas) canvas.style.cursor = n || e ? 'pointer' : '';
 			if (!sim || sim.alpha() < 0.02) draw();
 		}
 	}
@@ -386,7 +502,7 @@
 			{#if hits.length}
 				<ul class="hits">
 					{#each hits as n (n.id)}
-						<li><button type="button" onclick={() => open(n.id)}><i style:background={COLOR.get(n.shelf)}></i>{ko && n.ko ? n.ko : n.name}<small>{shelfName(n.shelf)}</small></button></li>
+						<li><button type="button" onclick={() => open(n.id)}><span class="material-symbols-outlined kind" style:color={COLOR.get(n.shelf)} aria-hidden="true">{ICON.get(n.shelf)}</span>{ko && n.ko ? n.ko : n.name}<small>{shelfName(n.shelf)}</small></button></li>
 					{/each}
 				</ul>
 			{/if}
@@ -398,7 +514,12 @@
 			<canvas
 				bind:this={canvas}
 				onmousemove={onMove}
-				onmouseleave={() => ((hover = null), draw())}
+				onmouseleave={() => ((hover = null), (hoverEdge = null), draw())}
+				onclick={(e) => {
+					if (nodeAt(e)) return;
+					const l = edgeAt(e);
+					if (l?.entry) open(l.entry.id);
+				}}
 				onpointerdown={onDown}
 				onpointermove={onDrag}
 				onpointerup={onUp}
@@ -406,8 +527,10 @@
 				aria-label={ko ? '위키 연결도' : 'Graph of the wiki'}
 			></canvas>
 			{#if !raw}<p class="loading">{ko ? '불러오는 중…' : 'Loading…'}</p>{/if}
-			{#if hover && hover !== focus}
-				<p class="tip"><i style:background={COLOR.get(hover.shelf)}></i>{hover.name}{hover.ko ? ` ${hover.ko}` : ''} · {shelfName(hover.shelf)}</p>
+			{#if hoverEdge?.entry && hoverEdge !== focusLine}
+				<p class="tip"><span class="material-symbols-outlined kind" style:color={COLOR.get('bonds')} aria-hidden="true">favorite</span>{hoverEdge.entry.name}{hoverEdge.entry.ko ? ` ${hoverEdge.entry.ko}` : ''} · {shelfName('bonds')}</p>
+			{:else if hover && hover !== focus}
+				<p class="tip"><span class="material-symbols-outlined kind" style:color={COLOR.get(hover.shelf)} aria-hidden="true">{ICON.get(hover.shelf)}</span>{hover.name}{hover.ko ? ` ${hover.ko}` : ''} · {shelfName(hover.shelf)}</p>
 			{/if}
 			<p class="count">{shown.nodes.length} · {shown.links.length}</p>
 		</div>
@@ -415,7 +538,7 @@
 		<aside class="side">
 			{#if focus}
 				<section class="card">
-					<p class="eyebrow"><i style:background={COLOR.get(focus.shelf)}></i>{shelfName(focus.shelf)}</p>
+					<p class="eyebrow"><span class="material-symbols-outlined kind" style:color={COLOR.get(focus.shelf)} aria-hidden="true">{ICON.get(focus.shelf)}</span>{shelfName(focus.shelf)}</p>
 					<h2>{focus.name} {#if focus.ko}<span class="ko">{focus.ko}</span>{/if}</h2>
 					<p class="row">
 						<a href={wikiHref(focus.id)}>{ko ? '위키에서 읽기' : 'Open in the wiki'}</a>
@@ -426,7 +549,7 @@
 					{#if neighbours.length}
 						<ul class="near">
 							{#each neighbours as n (n.id)}
-								<li><button type="button" onclick={() => open(n.id)}><i style:background={COLOR.get(n.shelf)}></i>{ko && n.ko ? n.ko : n.name}</button></li>
+								<li><button type="button" onclick={() => open(n.id)}><span class="material-symbols-outlined kind" style:color={COLOR.get(n.shelf)} aria-hidden="true">{ICON.get(n.shelf)}</span>{ko && n.ko ? n.ko : n.name}</button></li>
 							{/each}
 						</ul>
 					{/if}
@@ -434,8 +557,8 @@
 			{:else}
 				<p class="lede">
 					{ko
-						? '위키의 모든 항목과 그 사이의 모든 링크. 점을 누르면 그 항목 둘레만 보인다.'
-						: 'Every wiki entry, and every link between them. Click a dot to see only what surrounds it.'}
+						? '위키의 모든 항목과 그 사이의 모든 링크. 관계는 두 사람 사이의 분홍 선이다. 점이나 선을 누르면 그 둘레만 보인다.'
+						: 'Every wiki entry, and every link between them. A bond is the pink line between its two people. Click a dot or a line to see only what surrounds it.'}
 				</p>
 			{/if}
 
@@ -443,7 +566,7 @@
 				<legend>{ko ? '항목' : 'Entries'}</legend>
 				{#each SHELVES as s (s.id)}
 					<button type="button" class="chip" class:on={shelvesOn.has(s.id)} aria-pressed={shelvesOn.has(s.id)} onclick={() => (shelvesOn = toggle(shelvesOn, s.id))}
-						><i style:background={s.color}></i>{ko ? s.ko : s.en}</button
+						><span class="material-symbols-outlined kind" style:color={s.color} aria-hidden="true">{s.icon}</span>{ko ? s.ko : s.en}</button
 					>
 				{/each}
 			</fieldset>
@@ -456,6 +579,18 @@
 		</aside>
 	</div>
 </main>
+
+{#if focusId && !peekShut}
+	<WikiPeek
+		docked
+		selectedId={focusId}
+		expanded={peekFull}
+		onBack={() => (peekFull ? (peekFull = false) : (peekShut = true))}
+		onOpen={(id) => open(id)}
+		onExpand={() => (peekFull = true)}
+		onCollapse={() => (peekFull = false)}
+	/>
+{/if}
 
 <style lang="scss">
 	.graph {
@@ -543,13 +678,12 @@
 			font-size: 0.72rem;
 		}
 	}
-	i {
-		display: inline-block;
+	.kind {
 		flex: 0 0 auto;
-		width: 0.55rem;
-		height: 0.55rem;
-		border-radius: 50%;
-		margin-right: 0.35rem;
+		margin-right: 0.3rem;
+		font-size: 1.05em;
+		line-height: 1;
+		vertical-align: -0.15em;
 	}
 	.body {
 		flex: 1 1 auto;
@@ -715,13 +849,13 @@
 		font: inherit;
 		font-size: 0.76rem;
 		cursor: pointer;
-		i {
+		.kind {
 			opacity: 0.35;
 		}
 		&.on {
 			color: var(--fg);
 			border-color: var(--fg-faint);
-			i {
+			.kind {
 				opacity: 1;
 			}
 		}

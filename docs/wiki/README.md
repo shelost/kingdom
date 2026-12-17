@@ -65,7 +65,7 @@ node scripts/wiki-notes.mjs --check    # exit 1 if anything is out of date
 | Often in the same episodes | the six entries sharing the most episodes (two or more) | `scene` |
 | (Rules, With others) | `[[links]]` written by hand | `note` |
 
-Every entry but one (Janggi, the board game, which nothing names yet) has at least one link. The graph at `/wiki/graph` sizes each dot by its number of links, as Obsidian does, and pulls every entry toward its nation, so Silla, Goguryeo and Baekje sit as three large hubs with their people around them.
+Every entry has at least one link (Heewon, 2026-12-17): an entry that still has none after the rules above is joined to the entries its text names in any case, then to its nation, and the script warns about any left over. On the graph at `/wiki/graph` a bond is drawn as the line between its two people, not as a dot, since the bond is the edge; its own other links stay in its note. Every dot is a circle, sized by its number of links as in Obsidian, coloured by shelf, with the shelf's icon before its name. Silla, Goguryeo and Baekje are pinned at three corners in the whole graph, so their entries gather in three clusters. Clicking a dot or a bond line opens the entry's wiki panel beside the graph.
 
 ## Carrying it to another world
 

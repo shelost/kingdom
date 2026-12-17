@@ -180,6 +180,19 @@ function build({ PROFILES, nameOf, colorOf }, { kindOf, episodeCount, lifespanOf
 		for (const [b, n] of top) add(a, 'scene', b, `${n} episodes`);
 	}
 
+	/* No entry stands alone (Heewon, 2026-12-17). One that still has no link either way is joined to
+	   the entries its text names in any case ("gyuku", "baduk"), then to its nation. */
+	const linked = new Set();
+	for (const [a, t] of edges) for (const m of t.values()) for (const b of m.keys()) (linked.add(a), linked.add(b));
+	const words = PROFILES.flatMap((o) => [o.name, ...(o.aliases ?? [])].filter((w) => typeof w === 'string' && w.length >= 4).map((w) => [w.toLowerCase(), o.id]));
+	for (const p of PROFILES) {
+		if (linked.has(p.id)) continue;
+		const text = ` ${prose(p).toLowerCase()} `;
+		for (const [w, id] of words) if (id !== p.id && new RegExp(`[^\\p{L}]${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^\\p{L}]`, 'u').test(text)) add(p.id, 'mention', id);
+		if (!edges.get(p.id)?.size && p.kingdom && p.kingdom !== 'other') add(p.id, 'nation', KINGDOM_NOTE[p.kingdom] ?? `nation-${p.kingdom}`);
+		if (!edges.get(p.id)?.size) console.warn(`  no link at all: ${p.id}`);
+	}
+
 	/* ——— Notes ——— */
 	const want = new Map(); // file → text
 	const handLinks = new Map(); // id → Set(ids)

@@ -20,6 +20,13 @@ The generals’ board. Palace, elephants, cannons — war on a grid.
 - Arc: Where gyuku ranks the body and baduk ranks the silence, janggi ranks the campaign. The board travels with clerks and captains. A lost game is practice for a lost gate.
 - Nature: Janggi — Korean chess. Pieces face each other across a river of lines. A game for men who already think in wings and centers.
 
+## Links
+
+### Named in its entry
+
+- [[gyuku|Gyuku]]
+- [[baduk|Baduk]]
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
