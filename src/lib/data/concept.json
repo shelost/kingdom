@@ -600,7 +600,8 @@
 		"person": "kangrim",
 		"episode": "Grim Reaper",
 		"url": "https://cdn.midjourney.com/02bcc474-d3f6-4d78-8c0c-6ad6478233ca/0_0.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "kangrim-guide-of-the-dead-01.jpg"
 	},
 	{
 		"id": "gungye-proclaims-maitreya-01",
@@ -610,7 +611,8 @@
 		"person": "gungye",
 		"year": 905,
 		"url": "https://cdn.midjourney.com/0cd0258e-0514-4c4d-b7e9-d283db9d29d4/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "gungye-proclaims-maitreya-01.jpg"
 	},
 	{
 		"id": "yuhwa-moonlit-river-01",
@@ -621,7 +623,8 @@
 		"year": -59,
 		"episode": "Haemosu",
 		"url": "https://cdn.midjourney.com/10defbf7-be1e-40b0-9956-0e213365b87e/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "yuhwa-moonlit-river-01.jpg"
 	},
 	{
 		"id": "haemosu-waterfall-01",
@@ -632,7 +635,8 @@
 		"year": -59,
 		"episode": "Haemosu",
 		"url": "https://cdn.midjourney.com/223fdd58-c79b-45d7-8a44-b1aac26a3b9f/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "haemosu-waterfall-01.jpg"
 	},
 	{
 		"id": "haemosu-waterfall-02",
@@ -643,7 +647,8 @@
 		"year": -59,
 		"episode": "Haemosu",
 		"url": "https://cdn.midjourney.com/223fdd58-c79b-45d7-8a44-b1aac26a3b9f/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "haemosu-waterfall-02.jpg"
 	},
 	{
 		"id": "jumong-turtle-bridge-01",
@@ -654,7 +659,8 @@
 		"year": -37,
 		"episode": "Jumong",
 		"url": "https://cdn.midjourney.com/256f1705-1c59-4595-a9b8-62da61797221/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "jumong-turtle-bridge-01.jpg"
 	},
 	{
 		"id": "jumong-turtle-bridge-02",
@@ -665,7 +671,8 @@
 		"year": -37,
 		"episode": "Jumong",
 		"url": "https://cdn.midjourney.com/256f1705-1c59-4595-a9b8-62da61797221/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "jumong-turtle-bridge-02.jpg"
 	},
 	{
 		"id": "gungye-burning-palace-01",
@@ -675,7 +682,8 @@
 		"person": "gungye",
 		"year": 905,
 		"url": "https://cdn.midjourney.com/2e43d22e-1029-4131-9b45-bf1cfd28050a/0_0.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "gungye-burning-palace-01.jpg"
 	},
 	{
 		"id": "haemosu-carries-yuhwa-01",
@@ -686,7 +694,8 @@
 		"year": -59,
 		"episode": "Haemosu",
 		"url": "https://cdn.midjourney.com/3768fdc4-adf1-4aa1-8e86-153f732d08a7/0_0.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "haemosu-carries-yuhwa-01.jpg"
 	},
 	{
 		"id": "bidam-harmony-council-01",
@@ -697,7 +706,8 @@
 		"year": 632,
 		"episode": "Harmony Council",
 		"url": "https://cdn.midjourney.com/3e978da8-e0fb-4902-b2c4-710cc9709b31/0_2.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "bidam-harmony-council-01.jpg"
 	},
 	{
 		"id": "bidam-harmony-council-02",
@@ -708,7 +718,8 @@
 		"year": 632,
 		"episode": "Harmony Council",
 		"url": "https://cdn.midjourney.com/3e978da8-e0fb-4902-b2c4-710cc9709b31/0_3.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "bidam-harmony-council-02.jpg"
 	},
 	{
 		"id": "bidam-sunduk-bamboo-rain-01",
@@ -719,7 +730,8 @@
 		"year": 647,
 		"episode": "Jeon",
 		"url": "https://cdn.midjourney.com/45755a7c-c195-4a20-a8d5-04aad9ea4c77/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "bidam-sunduk-bamboo-rain-01.jpg"
 	},
 	{
 		"id": "hwanung-descent-taebaek-01",
@@ -730,7 +742,8 @@
 		"year": -2333,
 		"episode": "Dangun",
 		"url": "https://cdn.midjourney.com/4e8d687a-774d-436e-a989-3a611cba7fc5/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "hwanung-descent-taebaek-01.jpg"
 	},
 	{
 		"id": "munhee-needle-01",
@@ -741,7 +754,8 @@
 		"year": 625,
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/4f08d17e-9ac4-4206-94ff-b584f49060b3/0_0.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "munhee-needle-01.jpg"
 	},
 	{
 		"id": "dangun-white-robe-sheepskin-01",
@@ -752,7 +766,8 @@
 		"year": -2333,
 		"episode": "Dangun",
 		"url": "https://cdn.midjourney.com/4fca4dcd-0f78-4e7d-b9dd-732ef674cef2/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "dangun-white-robe-sheepskin-01.jpg"
 	},
 	{
 		"id": "haemosu-reaches-yuhwa-01",
@@ -763,7 +778,8 @@
 		"year": -59,
 		"episode": "Haemosu",
 		"url": "https://cdn.midjourney.com/52f83a00-a9ff-416a-b534-1fd0dcaf4ca9/0_1.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "haemosu-reaches-yuhwa-01.jpg"
 	},
 	{
 		"id": "sunduk-plum-blossom-bridge-01",
@@ -773,7 +789,8 @@
 		"person": "sunduk",
 		"episode": "Kim Yongsu",
 		"url": "https://cdn.midjourney.com/5a0370e7-4988-4a83-82f3-9c628a271a3a/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "sunduk-plum-blossom-bridge-01.jpg"
 	},
 	{
 		"id": "wanggun-king-cheorwon-01",
@@ -783,7 +800,8 @@
 		"person": "wanggun",
 		"year": 918,
 		"url": "https://cdn.midjourney.com/5e5bf15f-abff-468b-8714-ad77e5e9d74f/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "wanggun-king-cheorwon-01.jpg"
 	},
 	{
 		"id": "najeong-white-horse-egg-01",
@@ -793,7 +811,8 @@
 		"year": -69,
 		"episode": "Park Hyukgosé",
 		"url": "https://cdn.midjourney.com/620f946d-9116-4a9e-9283-00384662c793/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "najeong-white-horse-egg-01.jpg"
 	},
 	{
 		"id": "red-sail-hu-beach-01",
@@ -804,7 +823,8 @@
 		"year": 48,
 		"episode": "Suro",
 		"url": "https://cdn.midjourney.com/63b0de3a-3369-4a08-9e00-4404a4e58ff7/0_0.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "red-sail-hu-beach-01.jpg"
 	},
 	{
 		"id": "red-sail-hu-beach-02",
@@ -815,7 +835,8 @@
 		"year": 48,
 		"episode": "Suro",
 		"url": "https://cdn.midjourney.com/63b0de3a-3369-4a08-9e00-4404a4e58ff7/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "red-sail-hu-beach-02.jpg"
 	},
 	{
 		"id": "hu-princess-in-purple-01",
@@ -826,7 +847,8 @@
 		"year": 48,
 		"episode": "Suro",
 		"url": "https://cdn.midjourney.com/64561129-c93e-49c7-a87c-d7fa6816c0de/0_0.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "hu-princess-in-purple-01.jpg"
 	},
 	{
 		"id": "second-emperor-below-ansi-01",
@@ -837,7 +859,8 @@
 		"year": 645,
 		"episode": "Lord of Ansi",
 		"url": "https://cdn.midjourney.com/6f139ff2-da68-4455-9a32-4a465526179a/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "second-emperor-below-ansi-01.jpg"
 	},
 	{
 		"id": "dosuryu-stops-laughing-01",
@@ -848,7 +871,8 @@
 		"year": 640,
 		"episode": "The Stele",
 		"url": "https://cdn.midjourney.com/6fa22cd7-538c-4b50-808f-329d0ea002ca/0_1.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "dosuryu-stops-laughing-01.jpg"
 	},
 	{
 		"id": "dosuryu-stops-laughing-02",
@@ -859,7 +883,8 @@
 		"year": 640,
 		"episode": "The Stele",
 		"url": "https://cdn.midjourney.com/6fa22cd7-538c-4b50-808f-329d0ea002ca/0_2.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "dosuryu-stops-laughing-02.jpg"
 	},
 	{
 		"id": "salsu-river-612-01",
@@ -869,7 +894,8 @@
 		"year": 612,
 		"episode": "Eulji Mundeok",
 		"url": "https://cdn.midjourney.com/783dd0cc-b7cb-4a11-b2e6-542ca570f1e9/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "salsu-river-612-01.jpg"
 	},
 	{
 		"id": "sunduk-star-tower-wide-01",
@@ -880,7 +906,8 @@
 		"year": 633,
 		"episode": "Queen Sunduk",
 		"url": "https://cdn.midjourney.com/7dcd18b5-b689-4e33-9edc-957e355f6b36/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "sunduk-star-tower-wide-01.jpg"
 	},
 	{
 		"id": "namseng-frozen-riverbank-01",
@@ -891,7 +918,8 @@
 		"year": 666,
 		"episode": "Yeon Namgun",
 		"url": "https://cdn.midjourney.com/7eb573d3-a754-4160-ba5d-8b0933c1de4b/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "namseng-frozen-riverbank-01.jpg"
 	},
 	{
 		"id": "yushin-burning-kite-01",
@@ -903,7 +931,8 @@
 		"episode": "Jeon",
 		"url": "https://cdn.midjourney.com/8d6e6cc7-0850-47b6-939f-46e696f713bb/0_3.png",
 		"ratio": 2.333,
-		"grade": 5
+		"grade": 5,
+		"file": "yushin-burning-kite-01.jpg"
 	},
 	{
 		"id": "bidam-sword-practice-dawn-01",
@@ -914,7 +943,8 @@
 		"year": 647,
 		"episode": "Jeon",
 		"url": "https://cdn.midjourney.com/9d2b55be-21f2-43e8-83af-1a8a0c022435/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "bidam-sword-practice-dawn-01.jpg"
 	},
 	{
 		"id": "nakhwaam-burning-cliff-01",
@@ -924,7 +954,8 @@
 		"year": 660,
 		"episode": "Buyeo Euija",
 		"url": "https://cdn.midjourney.com/9de549f2-93cc-4896-bf4a-0de78679972b/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "nakhwaam-burning-cliff-01.jpg"
 	},
 	{
 		"id": "bari-western-road-01",
@@ -934,7 +965,8 @@
 		"person": "bari",
 		"episode": "Bonpuri",
 		"url": "https://cdn.midjourney.com/a163914b-0203-46b6-bd16-e6d190238c32/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "bari-western-road-01.jpg"
 	},
 	{
 		"id": "euija-rock-above-river-01",
@@ -945,7 +977,8 @@
 		"year": 645,
 		"episode": "King Euija",
 		"url": "https://cdn.midjourney.com/a86220ec-c794-4bab-b57b-424ff13d1371/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "euija-rock-above-river-01.jpg"
 	},
 	{
 		"id": "gwanggeto-frozen-ridge-01",
@@ -956,7 +989,8 @@
 		"year": 400,
 		"episode": "King Gwanggeto",
 		"url": "https://cdn.midjourney.com/ac8f3b40-a763-4d15-aa48-11a100e1fc1a/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "gwanggeto-frozen-ridge-01.jpg"
 	},
 	{
 		"id": "wanggun-kneels-gungye-01",
@@ -966,7 +1000,8 @@
 		"person": "wanggun",
 		"year": 896,
 		"url": "https://cdn.midjourney.com/b10a1f9b-ff8a-4ccf-a7d3-fb2c34a73ff4/0_0.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "wanggun-kneels-gungye-01.jpg"
 	},
 	{
 		"id": "dangun-asadal-crag-01",
@@ -977,7 +1012,8 @@
 		"year": -2333,
 		"episode": "Dangun",
 		"url": "https://cdn.midjourney.com/b1a226fb-b179-4f3b-bf8b-0bc0d2360cba/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "dangun-asadal-crag-01.jpg"
 	},
 	{
 		"id": "sadaham-basin-rain-01",
@@ -988,7 +1024,8 @@
 		"year": 562,
 		"episode": "Sadaham",
 		"url": "https://cdn.midjourney.com/b233ea29-e715-4b85-8816-b294c7aac020/0_0.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "sadaham-basin-rain-01.jpg"
 	},
 	{
 		"id": "mishil-sadaham-willow-rain-01",
@@ -999,7 +1036,8 @@
 		"year": 562,
 		"episode": "Sadaham",
 		"url": "https://cdn.midjourney.com/b6ab9835-8aef-4aa8-9a91-3eed77f5fda4/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "mishil-sadaham-willow-rain-01.jpg"
 	},
 	{
 		"id": "munhee-fastens-chunchu-coat-01",
@@ -1010,7 +1048,8 @@
 		"year": 642,
 		"episode": "The Cut",
 		"url": "https://cdn.midjourney.com/b6cc5e1a-e2ed-4edd-90fc-b7ac4c3965a0/0_2.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "munhee-fastens-chunchu-coat-01.jpg"
 	},
 	{
 		"id": "six-chiefs-red-egg-01",
@@ -1020,7 +1059,8 @@
 		"year": -57,
 		"episode": "Park Hyukgosé",
 		"url": "https://cdn.midjourney.com/bcbababa-dae6-4f7b-8b15-35491ca1940c/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "six-chiefs-red-egg-01.jpg"
 	},
 	{
 		"id": "gwanchang-walks-back-02",
@@ -1031,7 +1071,8 @@
 		"year": 660,
 		"episode": "Hwangsan Field",
 		"url": "https://cdn.midjourney.com/c13a8f03-1bb5-4aa1-baaa-acd82eab6b06/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "gwanchang-walks-back-02.jpg"
 	},
 	{
 		"id": "haemosu-descends-buyeo-01",
@@ -1042,7 +1083,8 @@
 		"year": -59,
 		"episode": "Haemosu",
 		"url": "https://cdn.midjourney.com/c623a784-8a75-4bb0-97d7-779368b9610c/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "haemosu-descends-buyeo-01.jpg"
 	},
 	{
 		"id": "dangun-boy-sandalwood-01",
@@ -1053,7 +1095,8 @@
 		"year": -2333,
 		"episode": "Dangun",
 		"url": "https://cdn.midjourney.com/ca050fde-c1a0-482c-8a3c-841e9de393b5/0_0.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "dangun-boy-sandalwood-01.jpg"
 	},
 	{
 		"id": "dangun-boy-sandalwood-02",
@@ -1064,7 +1107,8 @@
 		"year": -2333,
 		"episode": "Dangun",
 		"url": "https://cdn.midjourney.com/ca050fde-c1a0-482c-8a3c-841e9de393b5/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "dangun-boy-sandalwood-02.jpg"
 	},
 	{
 		"id": "dragon-king-storm-sea-01",
@@ -1074,7 +1118,8 @@
 		"person": "dragonking",
 		"episode": "Goddess Supreme",
 		"url": "https://cdn.midjourney.com/cd427484-5dba-41cb-a09f-d39171876c6d/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "dragon-king-storm-sea-01.jpg"
 	},
 	{
 		"id": "sadaham-basin-rain-02",
@@ -1085,7 +1130,8 @@
 		"year": 562,
 		"episode": "Sadaham",
 		"url": "https://cdn.midjourney.com/dbb845f1-50f6-411b-9e24-2a39e7173c59/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "sadaham-basin-rain-02.jpg"
 	},
 	{
 		"id": "sadaham-snowy-grave-01",
@@ -1096,7 +1142,8 @@
 		"year": 562,
 		"episode": "Sadaham",
 		"url": "https://cdn.midjourney.com/dd946ff0-ba5b-47f5-8a45-4969873e3598/0_1.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "sadaham-snowy-grave-01.jpg"
 	},
 	{
 		"id": "jukjuk-broken-gate-01",
@@ -1107,7 +1154,8 @@
 		"year": 642,
 		"episode": "Jukjuk",
 		"url": "https://cdn.midjourney.com/e106497b-326c-4d4d-90e0-621c6dc7525d/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "jukjuk-broken-gate-01.jpg"
 	},
 	{
 		"id": "red-sails-dawn-01",
@@ -1118,7 +1166,8 @@
 		"year": 48,
 		"episode": "Suro",
 		"url": "https://cdn.midjourney.com/e695bbae-059d-420d-bed0-cd0d9c19dfda/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "red-sails-dawn-01.jpg"
 	},
 	{
 		"id": "blade-white-gold-light-01",
@@ -1126,7 +1175,8 @@
 		"kind": "scene",
 		"subject": "A sword blade as one line of white-gold light in the dark",
 		"url": "https://cdn.midjourney.com/e709e693-a882-4cfc-af4b-cb6712e8d263/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "blade-white-gold-light-01.jpg"
 	},
 	{
 		"id": "suro-offers-hand-01",
@@ -1137,7 +1187,8 @@
 		"year": 48,
 		"episode": "Suro",
 		"url": "https://cdn.midjourney.com/eb77494d-e39d-44e4-b626-d88cc3b2f028/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "suro-offers-hand-01.jpg"
 	},
 	{
 		"id": "seohyun-manmyung-run-01",
@@ -1148,7 +1199,8 @@
 		"year": 590,
 		"episode": "Seohyun",
 		"url": "https://cdn.midjourney.com/ef1a964e-01bc-432e-9cd2-dbb84163f923/0_2.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "seohyun-manmyung-run-01.jpg"
 	},
 	{
 		"id": "munhee-torn-coat-string-01",
@@ -1159,7 +1211,8 @@
 		"year": 625,
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/f102aa08-3460-473d-9ecc-8c02872e3ff8/0_0.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "munhee-torn-coat-string-01.jpg"
 	},
 	{
 		"id": "munhee-torn-coat-string-02",
@@ -1170,7 +1223,8 @@
 		"year": 625,
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/f102aa08-3460-473d-9ecc-8c02872e3ff8/0_1.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "munhee-torn-coat-string-02.jpg"
 	},
 	{
 		"id": "munhee-torn-coat-string-03",
@@ -1181,7 +1235,8 @@
 		"year": 625,
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/f102aa08-3460-473d-9ecc-8c02872e3ff8/0_3.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "munhee-torn-coat-string-03.jpg"
 	},
 	{
 		"id": "gungye-slashes-portrait-01",
@@ -1191,7 +1246,8 @@
 		"person": "gungye",
 		"year": 901,
 		"url": "https://cdn.midjourney.com/f443beb0-70fb-4826-9e7a-46c65fdc549e/0_2.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "gungye-slashes-portrait-01.jpg"
 	},
 	{
 		"id": "munhee-needle-02",
@@ -1202,7 +1258,8 @@
 		"year": 625,
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/f4a1d906-dae0-4192-a69c-5fef7b7b8547/0_2.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "munhee-needle-02.jpg"
 	},
 	{
 		"id": "munhee-needle-03",
@@ -1213,7 +1270,8 @@
 		"year": 625,
 		"episode": "Munhee",
 		"url": "https://cdn.midjourney.com/f4a1d906-dae0-4192-a69c-5fef7b7b8547/0_3.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "munhee-needle-03.jpg"
 	},
 	{
 		"id": "jachungbi-western-flower-field-01",
@@ -1223,7 +1281,8 @@
 		"person": "jacheongbi",
 		"episode": "Bonpuri",
 		"url": "https://cdn.midjourney.com/f703ce89-36e0-4edc-a1ae-62048de60f68/0_3.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "jachungbi-western-flower-field-01.jpg"
 	},
 	{
 		"id": "satek-seals-document-01",
@@ -1233,7 +1292,8 @@
 		"year": 620,
 		"episode": "Eight Great Clans",
 		"url": "https://cdn.midjourney.com/f87c05e9-d9fe-4bde-884b-62e2a6c7c0c7/0_1.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "satek-seals-document-01.jpg"
 	},
 	{
 		"id": "satek-seals-document-02",
@@ -1243,7 +1303,8 @@
 		"year": 620,
 		"episode": "Eight Great Clans",
 		"url": "https://cdn.midjourney.com/f87c05e9-d9fe-4bde-884b-62e2a6c7c0c7/0_2.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "satek-seals-document-02.jpg"
 	},
 	{
 		"id": "sosuno-binds-jumong-cut-01",
@@ -1254,7 +1315,8 @@
 		"year": -37,
 		"episode": "Jumong",
 		"url": "https://cdn.midjourney.com/f89b4b03-f0d7-4c44-8e43-9f717dea0408/0_1.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "sosuno-binds-jumong-cut-01.jpg"
 	},
 	{
 		"id": "sosuno-binds-jumong-cut-02",
@@ -1265,7 +1327,8 @@
 		"year": -37,
 		"episode": "Jumong",
 		"url": "https://cdn.midjourney.com/f89b4b03-f0d7-4c44-8e43-9f717dea0408/0_3.png",
-		"ratio": 1.784
+		"ratio": 1.784,
+		"file": "sosuno-binds-jumong-cut-02.jpg"
 	},
 	{
 		"id": "dangun-asadal-crag-02",
@@ -1276,6 +1339,25 @@
 		"year": -2333,
 		"episode": "Dangun",
 		"url": "https://cdn.midjourney.com/ff42e531-d548-49e0-8ef5-adc35e1c1c27/0_1.png",
-		"ratio": 2.333
+		"ratio": 2.333,
+		"file": "dangun-asadal-crag-02.jpg"
+	},
+	{
+		"id": "bidam-horse-vigil-01",
+		"title": "Bidam and his horse, the night before",
+		"kind": "character",
+		"subject": "Bidam kneeling with his forehead against his horse’s, a candle on the ground and watch fires across the field",
+		"person": "bidam",
+		"year": 647,
+		"file": "bidam-horse-vigil-01.jpg",
+		"ratio": 2
+	},
+	{
+		"id": "three-divine-warriors-01",
+		"title": "Three divine warriors",
+		"kind": "scene",
+		"subject": "Three warriors striking at once with lightning, water and fire",
+		"file": "three-divine-warriors-01.jpg",
+		"ratio": 1.497
 	}
 ]

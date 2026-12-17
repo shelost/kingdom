@@ -12,6 +12,9 @@
 	import { episodes, episodeTitleSlug } from '$lib/reading.svelte';
 	import { CONCEPT_ART, CONCEPT_KINDS, conceptSrc, type ConceptArt, type ConceptKind } from '$lib/concept';
 
+	/** Entries whose image the browser could not load (Midjourney's CDN refuses other sites). */
+	let blocked = $state(new Set<string>());
+
 	type Tab = 'all' | ConceptKind;
 
 	let tab = $state<Tab>('all');
@@ -302,10 +305,19 @@
 					onpointerup={onup}
 					onpointercancel={onup}
 				>
-					{#if src}
-						<img {src} alt={titleOf(a)} loading="lazy" decoding="async" style:aspect-ratio={a.ratio} />
+					{#if src && !blocked.has(a.id)}
+						<img
+							{src}
+							alt={titleOf(a)}
+							loading="lazy"
+							decoding="async"
+							style:aspect-ratio={a.ratio}
+							onerror={() => (blocked = new Set(blocked).add(a.id))}
+						/>
 					{:else}
-						<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}></span>
+						<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}>
+							{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
+						</span>
 					{/if}
 					<span class="cap">
 						<span class="title">{titleOf(a)}</span>
@@ -478,7 +490,7 @@
 <style>
 	.concept {
 		min-height: 100dvh;
-		padding: 0 0 0;
+		padding: 0;
 	}
 
 	/* Everything but the wall keeps a margin; the pictures run edge to edge. */
@@ -582,7 +594,6 @@
 
 
 
-	/* One unbroken wall: no gutters, no corners. The captions live on the pictures. */
 	.grid {
 		columns: 5 17rem;
 		column-gap: 0;
@@ -593,102 +604,19 @@
 	}
 
 	.grid li {
-		position: relative;
 		overflow: hidden;
 		break-inside: avoid;
-		margin: 0;
-		/* a hair of overlap hides the sub-pixel seam between rows */
-		margin-bottom: -0.5px;
+		margin: 0 0 -0.5px; /* a hair of overlap hides the seam between rows */
 	}
 
-	.tile {
-		display: block;
-		width: 100%;
-		padding: 0;
-		border: 0;
-		background: none;
-		color: inherit;
-		text-align: left;
-		cursor: zoom-in;
-	}
-
-	.tile img,
-	.missing {
-		display: block;
-		width: 100%;
-		height: auto;
-		background: color-mix(in srgb, var(--fg-dim) 12%, transparent);
-	}
-
-	/* The caption sits on the picture's foot and rises into view with the pointer. */
-	.tile {
-		position: relative;
-		overflow: hidden;
-	}
-
-	.cap {
-		position: absolute;
-		inset: auto 0 0 0;
-		display: flex;
-		flex-direction: column;
-		gap: 0.1rem;
-		padding: 2.4rem 0.8rem 0.6rem;
-		background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.35) 55%, transparent);
-		pointer-events: none;
-	}
-
-	.title,
-	.subject {
-		opacity: 0;
-		translate: 0 6px;
-		transition:
-			opacity 240ms ease,
-			translate 320ms cubic-bezier(0.2, 0.8, 0.3, 1);
-	}
-
-	.subject {
-		transition-delay: 40ms;
-	}
-
-	.title {
-		font-family: var(--serif);
-		font-size: 0.82rem;
-		color: #fff;
-	}
-
-	.subject,
-	.made {
-		font-family: var(--ui);
-		font-size: 0.68rem;
-		color: rgb(255 255 255 / 0.72);
-	}
-
+	/* The pointer picks one picture out of the wall; the rest sink back. */
 	@media (hover: hover) {
-		.tile:hover .title,
-		.tile:hover .subject,
-		.tile:focus-visible .title,
-		.tile:focus-visible .subject {
-			opacity: 1;
-			translate: 0;
-		}
-
-		/* The pointer picks one picture out of the wall; the rest sink back. */
 		.grid:has(.tile:hover) .tile:not(:hover) img {
 			filter: brightness(0.55) saturate(0.85);
 		}
 
 		.tile:hover img {
 			scale: 1.025;
-		}
-	}
-
-	@media (hover: none) {
-		.title {
-			opacity: 1;
-			translate: 0;
-		}
-		.subject {
-			display: none;
 		}
 	}
 
@@ -710,16 +638,102 @@
 		}
 	}
 
+	.tile {
+		position: relative;
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		overflow: hidden;
+		background: none;
+		color: inherit;
+		text-align: left;
+		cursor: zoom-in;
+	}
+
+	.tile img,
+	.missing {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.missing {
+		display: grid;
+		place-items: center;
+		padding: 0.75rem;
+		text-align: center;
+		background: color-mix(in srgb, var(--fg-dim) 12%, transparent);
+	}
+
+	.missing-note {
+		font-size: 0.7rem;
+		line-height: 1.35;
+		color: var(--fg-dim);
+	}
+
+	/* The words lie over the foot of the picture, and only while it is pointed at or focused. */
+	.cap {
+		position: absolute;
+		inset: auto 0 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 2.2rem 0.6rem 0.5rem;
+		background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.38) 55%, transparent);
+		opacity: 0;
+		translate: 0 6px;
+		pointer-events: none;
+		transition:
+			opacity 320ms ease,
+			translate 320ms cubic-bezier(0.2, 0.8, 0.3, 1);
+	}
+
+	.tile:focus-visible .cap,
+	.tile.picked .cap {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	@media (hover: hover) {
+		.tile:hover .cap {
+			opacity: 1;
+			translate: 0 0;
+			transition-duration: 180ms;
+		}
+	}
+
+	.title {
+		font-family: var(--serif);
+		font-size: 0.8rem;
+		color: var(--fg-strong);
+	}
+
+	.subject,
+	.made {
+		font-family: var(--ui);
+		font-size: 0.68rem;
+		color: var(--fg-dim);
+	}
+
+	.cap .title {
+		color: #fff;
+	}
+
+	.cap .subject,
+	.cap .when {
+		color: rgb(255 255 255 / 0.78);
+	}
+
+	.cap .pips i:not(.on) {
+		background: rgb(255 255 255 / 0.3);
+	}
+
 	.meta {
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
 		min-height: 0.8rem;
-		color: rgb(255 255 255 / 0.72);
-	}
-
-	.meta .when {
-		color: inherit;
 	}
 
 	/* The grade: five small dots under the caption, as many filled as the grade. */

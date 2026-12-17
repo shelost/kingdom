@@ -458,8 +458,8 @@ const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
 			diagram: 'silla-royal',
 			step: 'house',
 			title: 'The Sukhuljong house · 숙흘종',
-			caption: 'Queen Buyeo sits beside Sumekbu. No child on the tree — the gift was the girl, not a line.',
-			ko: '부여씨가 심맥부 곁에 앉는다. 아이 없이 — 선물은 혈통이 아니라 그 사람이었다.'
+			caption: 'Queen Buyeo sits beside Sumek. No child on the tree — the gift was the girl, not a line.',
+			ko: '부여씨가 심맥 곁에 앉는다. 아이 없이 — 선물은 혈통이 아니라 그 사람이었다.'
 		}
 	],
 	yongsu: [

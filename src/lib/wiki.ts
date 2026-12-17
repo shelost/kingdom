@@ -1853,9 +1853,17 @@ export function compareNames(a: Person, b: Person): number {
  * Eras and alliances read in founding order: `sortWikiEntries` does that, since
  * a pairwise rule that applies to some pairs only leaves the order to the engine.
  */
+/** Royal houses lead their clan lists (Heewon, 2026-12-16). */
+function royalHouseRank(p: Person): number {
+	return p.entity === 'clan' && /\broyal\b/i.test(p.title ?? '') ? 0 : 1;
+}
+
 export function compareWikiEntries(a: Person, b: Person): number {
 	const tier = godTierRank(a) - godTierRank(b);
 	if (tier) return tier;
+
+	const royal = royalHouseRank(a) - royalHouseRank(b);
+	if (royal) return royal;
 
 	const rel = relevanceScore(b) - relevanceScore(a);
 	if (rel) return rel;

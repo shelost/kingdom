@@ -228,9 +228,9 @@ export const THREADS: Thread[] = [
 		id: 'suulbu-busy',
 		batch: 'yongsu',
 		kind: 'foreshadow',
-		head: 'Why is Suulbu already out of patience?',
+		head: 'Why is Suul already out of patience?',
 		ko: '이미 바쁜 노인',
-		note: 'Suulbu scolds a romance as if the girl were the whole problem. His real trouble is still ahead of the reader.',
+		note: 'Suul scolds a romance as if the girl were the whole problem. His real trouble is still ahead of the reader.',
 		beats: [
 			{
 				episode: 'Seohyun',
@@ -542,7 +542,7 @@ export const THREADS: Thread[] = [
 				episode: 'Bihyung',
 				year: '576–654',
 				mark: 'The edge',
-				line: 'Yongsu weeps into Yushin’s sleeve. Suulbu stops his chair at the door: you were never mad.',
+				line: 'Yongsu weeps into Yushin’s sleeve. Suul stops his chair at the door: you were never mad.',
 				stills: ['bh-wedding-sleeve', 'bh-suulbu-chair']
 			}
 		]

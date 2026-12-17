@@ -22,7 +22,7 @@ How to use any of them, from the style rules: show the cost on a person, never i
 
 **What it says:** a country, a loyalty or a name that can be sold becomes a shop. Gaya sold itself and Silla was "shopping".
 - *Beopheung:* "Your father bought you a rank. I am buying a general." / "Bought things stay bought."
-- *Noribu:* "We are something they bought. Father got a good price."
+- *Nori:* "We are something they bought. Father got a good price."
 - The narrator, of Muryuk: "A harbour that sells itself is a shop, and the prince of a shop is a clerk."
 - *Satek:* "There is no price on that man. / Things without a price get removed." Gyebek is what cannot be bought.
 - *Muryuk, of the rope:* "Not mine to sell."

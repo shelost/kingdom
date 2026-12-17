@@ -9,6 +9,7 @@ static/style_battle_*
 static/biyam
 # --- generated: unreferenced static/temp (scripts/sync-temp-deploy.mjs) ---
 static/temp/bh-ghost-bridge.jpg
+static/temp/chiljido-forge.jpg
 static/temp/cover-bidam-gaya.jpg
 static/temp/cover-bihyung-bridge-a.jpg
 static/temp/cover-bihyung-bridge-b.jpg
@@ -51,6 +52,10 @@ static/temp/gyul-yard-cross.jpg
 static/temp/gyul-yard-hold.jpg
 static/temp/gyul-yard-open.jpg
 static/temp/haemosu-sun-chariot.jpg
+static/temp/hallak-3d-back.jpg
+static/temp/hallak-3d-front.jpg
+static/temp/hallak-3d-side.jpg
+static/temp/hallak-3d-threequarter.jpg
 static/temp/hek-beast-tide.jpg
 static/temp/hek-beasts-rain.jpg
 static/temp/hek-bull-lens.jpg
@@ -114,6 +119,11 @@ static/temp/l3k-gongsan.jpg
 static/temp/l3k-jumong-bow-draw.jpg
 static/temp/l3k-jumong-bow-fail.jpg
 static/temp/l3k-lunge.jpg
+static/temp/l3k-meet-euija.jpg
+static/temp/l3k-meet-gyebek.jpg
+static/temp/l3k-meet-jumong.jpg
+static/temp/l3k-meet-namgun.jpg
+static/temp/l3k-meet-unifiers.jpg
 static/temp/l3k-niche.jpg
 static/temp/l3k-ox-yard.jpg
 static/temp/l3k-palm.jpg
@@ -144,6 +154,8 @@ static/temp/mur-walk-ibiga.jpg
 static/temp/mur-walk-suro.jpg
 static/temp/muryuk-ditch-face.jpg
 static/temp/omen-trees-weep.jpg
+static/temp/saingeom-board-alt.png
+static/temp/saingeom-ref.png
 static/temp/samsin-open-breath.jpg
 static/temp/sasu-other-way.jpg
 static/temp/seong-face-bokeh.jpg

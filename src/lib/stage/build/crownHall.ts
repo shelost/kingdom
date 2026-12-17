@@ -2001,7 +2001,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		where: 'The folk tale of the dokkaebi gamtu: a cap that makes whoever wears it unseen. When it is burned and patched with red, the red patch is seen moving on its own, and the thief is caught. The bokbalgun form and the Bihyung story are the chronicle’s',
 		note: 'A bokbalgun like any other, the soft black cap whose crown leans and falls forward over the brow, worn soft and gone brownish, and one square of red cloth stitched onto the side of the crown where an ember once burned through it. Whatever it is held over cannot be seen. Only the patch can.',
 		look: ['The red patch, stitched in pale thread: the one part of it anyone can see', 'An ordinary bokbalgun: nothing on it says goblin', 'Worn soft and brownish, as old black cloth goes'],
-		story: 'The song of Bihyung says he held it over the ghost children when Suulbu’s riders came to the reeds. The true story says there was no cap: there was a post, the king’s own attendant at the king’s door, and the children lived under that. In Korean a gamtu is also an office; to put one on is to take a post.',
+		story: 'The song of Bihyung says he held it over the ghost children when Suul’s riders came to the reeds. The true story says there was no cap: there was a post, the king’s own attendant at the king’s door, and the children lived under that. In Korean a gamtu is also an office; to put one on is to take a post.',
 		yaw: 0.6,
 		make: dokkaebiGamtu
 	},

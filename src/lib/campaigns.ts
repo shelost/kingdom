@@ -242,7 +242,7 @@ export const CAMPAIGNS: Campaign[] = [
 		battle: { en: 'Six commanderies of the lower Han', ko: '한강 하류 6군' },
 		outcome: 'won',
 		sure: 'record',
-		note: 'Seong took back the six commanderies of the lower Han while Silla’s Geochilbu took ten of the upper (Samguk Sagi, 551). Two years later Silla turned on its ally and kept both.'
+		note: 'Seong took back the six commanderies of the lower Han while Silla’s Geochil took ten of the upper (Samguk Sagi, 551). Two years later Silla turned on its ally and kept both.'
 	},
 	{
 		id: 'silla-553',
@@ -270,15 +270,15 @@ export const CAMPAIGNS: Campaign[] = [
 	},
 	{
 		id: 'silla-562',
-		en: 'Isabu and Sadaham end Daegaya',
-		ko: '이사부와 사다함의 대가야 정벌',
+		en: 'Isa and Sadaham end Daegaya',
+		ko: '이사와 사다함의 대가야 정벌',
 		from: 562,
 		side: 'silla',
 		route: [P.gyeongju, P.goryeong],
 		battle: { en: 'Daegaya falls', ko: '대가야 멸망' },
 		outcome: 'won',
 		sure: 'record',
-		note: 'Isabu led, and the fifteen-year-old hwarang Sadaham rode first through the gate with five thousand horse (Samguk Sagi, 562). The last of the Gaya league fell.'
+		note: 'Isa led, and the fifteen-year-old hwarang Sadaham rode first through the gate with five thousand horse (Samguk Sagi, 562). The last of the Gaya league fell.'
 	},
 	{
 		id: 'goguryeo-590',

@@ -12,6 +12,16 @@ Read off the 42 kingdom images Heewon had liked in Midjourney on 2026-12-14 (Que
 - A relic reveal works when it is darkest, lit by the relic's own light.
 - Not liked: relics or buildings that look like 3D renders, letterboxed frames, collages, empty landscapes.
 
+## What the grades say
+
+Read from the grades in `src/lib/data/concept.json` on 2026-12-16 (seven 5s, seven 4s, four 2s, two 1s, two removed). This is an agent's reading of Heewon's grades, not Heewon's words.
+
+- **The 5s are one idea each, readable as a thumbnail.** A single light is the subject and sits at the centre of the layout: the red drum behind the princess (`nakrang-drum-01`), the blade catching starlight (`yushin-sword-stars-01`), the low sun through the horses' legs (`maeso-charge-02`), the one glowing blade in a blue wood (`bidam-forest-duel-02`), the sun behind the crown (`sunduk-golden-hour-02`), the lantern above the hand (`yushin-burning-kite-01`), the pearl between dragon and diver (`undersea-white-dragon-01`).
+- **Two colours, no more:** one warm light against one cool dark, or a single-hue wash. Most of the frame is dark or empty.
+- **Texture of a hand:** broken brushwork, smoke, grain, motion blur, soft focus in the foreground. Depth comes in layers (something blurred in front, the figure, haze behind).
+- **A held moment, not a pose for the viewer.** Figures are turned away, in silhouette, or caught mid-act.
+- **The low grades look like stock anime or a poster.** Flat cel shading with hard outlines and even light (`yushin-snow-gate-01`, `gungye-proclaims-maitreya-01`); a comic-cover face with a glowing eye on black (`gesomun-draws-sword-01`); a hero posing at the camera with several bright props competing (`gwanchang-from-below-01`); a symmetrical figure seen from behind before a building, as in game key art (`gungye-burning-palace-01`); a pretty portrait with no place or event in it (`hu-princess-in-purple-01`). Removed: a figure cut out on white (`swordsman-silver-sword-01`), and two people in flat comic inks with no light source (`munhee-torn-coat-string-01`).
+
 ## 한국어
 
 - 조용하지만 무거운 순간의 사람. 무릎 꿇고, 빌고, 뒤돌아보고, 남의 투구를 벗기는.

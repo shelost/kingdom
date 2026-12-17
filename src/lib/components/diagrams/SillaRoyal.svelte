@@ -31,7 +31,7 @@
 	export const HOUSE_Y = [62, 210, 358, 506, 654, 802, 950, 1098, 1246, 1394];
 
 	export const NODES: Node[] = [
-		{ key: 'jinhung', id: 'jinheung', ko: '김심맥부', en: 'Sumekbu', royal: { ko: '진흥왕', en: 'King Jinhung' }, n: 24, crown: true, x: 330, g: 0, bone: 'sacred' },
+		{ key: 'jinhung', id: 'jinheung', ko: '김심맥', en: 'Sumek', royal: { ko: '진흥왕', en: 'King Jinhung' }, n: 24, crown: true, x: 330, g: 0, bone: 'sacred' },
 		{ key: 'dongnyun', ko: '김동륜', en: 'Dongnyun', born: 550, guess: true, x: 180, g: 1, bone: 'sacred', note: 'died young' },
 		{ key: 'jinji', id: 'jinji', ko: '김사륜', en: 'Saryun', royal: { ko: '진지왕', en: 'King Jinji' }, n: 25, crown: true, x: 470, g: 1, bone: 'sacred', note: 'deposed 579' },
 		{ key: 'biryun', id: 'sukwon', ko: '김비륜', en: 'Biryun', x: 555, g: 1, bone: 'sacred' },
@@ -82,9 +82,9 @@
 		{ key: 'muryuk', id: 'muryuk', ko: '김무력', en: 'Muryuk', x: 1030, g: 2, bone: 'true', line: 'assimilated' },
 		{ key: 'muryuk_wife', ko: '미상', en: 'Unnamed', x: 1160, g: 2, bone: 'true', note: 'Silla' },
 		{ key: 'sado', id: 'sado', ko: '사도', en: 'Sado', royal: { ko: '사도왕후', en: 'Queen Sado' }, x: 70, g: 3, bone: 'sacred' },
-		{ key: 'jinhung', id: 'jinheung', ko: '김심맥부', en: 'Sumekbu', royal: { ko: '진흥왕', en: 'King Jinhung' }, n: 24, crown: true, x: 210, g: 3, bone: 'sacred' },
+		{ key: 'jinhung', id: 'jinheung', ko: '김심맥', en: 'Sumek', royal: { ko: '진흥왕', en: 'King Jinhung' }, n: 24, crown: true, x: 210, g: 3, bone: 'sacred' },
 		{ key: 'sobi', id: 'sobi', ko: '부여씨', en: 'Buyeo', royal: { ko: '소비', en: 'Queen Buyeo' }, x: 340, g: 3, bone: 'true', note: 'Baekje' },
-		{ key: 'suulbu', id: 'sukhuljong', ko: '김수을부', en: 'Suulbu', x: 700, g: 3, bone: 'true', note: '숙흘종' },
+		{ key: 'suulbu', id: 'sukhuljong', ko: '김수을', en: 'Suul', x: 700, g: 3, bone: 'true', note: '숙흘종' },
 		{ key: 'suulbu_wife', ko: '미상', en: 'Unnamed', x: 840, g: 3, bone: 'true' },
 		{ key: 'manho', id: 'manho', ko: '만호', en: 'Manho', royal: { ko: '만호부인', en: 'Lady Manho' }, x: 70, g: 4, bone: 'sacred' },
 		{ key: 'dongnyun', ko: '김동륜', en: 'Dongnyun', born: 550, guess: true, x: 210, g: 4, bone: 'sacred', note: 'died young' },

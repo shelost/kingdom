@@ -972,9 +972,9 @@ export const PLACES: Record<string, Place> = {
 		offMap: true,
 		title: 'The island that bowed to wooden lions',
 		blurb:
-			'于山. Ulleung, out past the east sea. Trusts its cliffs until Isabu beaches wooden lions and says: surrender, or I set these loose.',
-		arc: 'Usan will not bow. Isabu says a siege will not work and a trick will. Wooden lions on the warships. Tribute every year after. The general is already in the book; the island is not.',
-		events: [{ year: 512, label: 'Isabu takes Usan with wooden lions.' }],
+			'于山. Ulleung, out past the east sea. Trusts its cliffs until Isa beaches wooden lions and says: surrender, or I set these loose.',
+		arc: 'Usan will not bow. Isa says a siege will not work and a trick will. Wooden lions on the warships. Tribute every year after. The general is already in the book; the island is not.',
+		events: [{ year: 512, label: 'Isa takes Usan with wooden lions.' }],
 		aliases: ['Usan', '우산', '于山', 'Ulleung', 'Usan-guk']
 	},
 	chisullyeong: {
@@ -2741,11 +2741,11 @@ export const PLACES: Record<string, Place> = {
 		cityId: 'surabol',
 		offMap: true,
 		avatar: '/pl_locked_room.png',
-		title: 'Suulbu’s house apart',
+		title: 'Suul’s house apart',
 		blurb: 'The room her father locked. Lightning takes the door. She crawls out through the drain.',
-		arc: 'Prince Suulbu shuts his daughter in the house apart rather than see her marry a Gaya boy. On the last night the sky picks the door. The cousins run. Manmyung goes out on her elbows, in good silk, in the mud.',
+		arc: 'Prince Suul shuts his daughter in the house apart rather than see her marry a Gaya boy. On the last night the sky picks the door. The cousins run. Manmyung goes out on her elbows, in good silk, in the mud.',
 		events: [{ label: 'Lightning hits the door; she walks out to the lane.' }],
-		aliases: ['The Locked Room', 'the locked room', '별채', 'Suulbu’s house']
+		aliases: ['The Locked Room', 'the locked room', '별채', 'Suul’s house']
 	},
 	ghost_bridge: {
 		id: 'ghost_bridge',

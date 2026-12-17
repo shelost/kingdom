@@ -35,7 +35,9 @@ CANON (how we work), set 2026-12-14. Heewon grades the concept pictures on the p
 
 ## The second batch, by URL
 
-64 more likes were added on 2026-12-14 with a `url` and no `file`: Midjourney's CDN answers a script with 403, so only a browser can fetch them. To save one, open its `url` in a browser, save it as `static/concept/<id>.jpg` (long edge 2048 px at most) and set `file`.
+64 more likes were added on 2026-12-14 with a `url` and no `file`; all 64 were saved to `static/concept/` on 2026-12-16 (fetched in a signed-in Chrome tab on midjourney.com, since the CDN answers anything else with 403). Every entry now has a `file`; keep it that way, since a bare Midjourney URL never shows on the site. To save one, open its `url` in a browser, save it as `static/concept/<id>.jpg` (long edge 2048 px at most) and set `file`.
 
 - The four Gung Ye and two Wang Geon pictures (896 to 918) and the blade of white-gold light have no `episode`: the chronicle has no episode for them yet.
 - Bari's Western Road and Jachungbi's Flower Field sit under "Bonpuri", the Dragon King under "Goddess Supreme", Sunduk on the plum-blossom bridge under "Kim Yongsu". These are an agent's placements, not Heewon's.
+
+To save many at once: download them from midjourney.com into one folder, then `node scripts/concept-import.mjs <folder>`. It matches each entry's job id (and image index) to a file name, writes `static/concept/<id>.jpg` at 2048 px and sets `file` and `ratio`. Until an entry is saved, its tile says so instead of showing a broken image.
