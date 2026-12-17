@@ -1460,7 +1460,7 @@
 			"hat": false
 		},
 		"beongae": {
-			"look": "Ur\u00e9 the Thunder, the thunder envoy, one of the Three Divine Warriors (attached /ch_lightning_general_armor.png): black beard, eyes down, a blue helmet crowned with a trident crest like an admiral's helm. Husband of Byurak the Lightning.",
+			"look": "Ur\u00e9 the Thunder, the thunder envoy, one of the Elemental Warriors (attached /ch_lightning_general_armor.png): black beard, eyes down, a blue helmet crowned with a trident crest like an admiral's helm. Husband of Byurak the Lightning.",
 			"dress": "Steel-blue lamellar over a blue robe, white collar, grey shoulder plates, dark sash, beige skirt. The trident sits on the helmet, not in the hand. Lightning is weather in the fists, not a glow on the skin.",
 			"demeanor": "He waits for his wife's strike, as thunder waits for the flash, then he takes the left.",
 			"carry": "A jagged solid lightning bolt gripped in both fists. That bolt is the weapon. No sword.",
@@ -1471,7 +1471,7 @@
 			]
 		},
 		"byeorak": {
-			"look": "Byurak the Lightning, one of the Three Divine Warriors (attached /ch_thunder_marshal.png): a woman, long black hair in the wind, gold earrings, calm mouth. Wife of Ur\u00e9 the Thunder.",
+			"look": "Byurak the Lightning, one of the Elemental Warriors (attached /ch_thunder_marshal.png): a woman, long black hair in the wind, gold earrings, calm mouth. Wife of Ur\u00e9 the Thunder.",
 			"dress": "Gold-ochre robe, white collar, grey fur at one shoulder, black sash. The bolt she holds is pale and solid, not a halo.",
 			"demeanor": "Already in place. She tells him he is late.",
 			"carry": "A pale solid lightning bolt held across the body like a staff. That bolt is the weapon. No sword.",

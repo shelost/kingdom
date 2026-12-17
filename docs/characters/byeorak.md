@@ -6,7 +6,7 @@ korean: 벼락장군
 
 # Byurak 벼락장군: what always holds
 
-Divine Warrior, Tamla. Read this before writing or drawing Byurak. Wiki profile: `/wiki?id=byeorak`.
+Elemental Warrior, Tamla. Read this before writing or drawing Byurak. Wiki profile: `/wiki?id=byeorak`.
 
 <!-- Built by scripts/character-rules.mjs from visual-canon.json, swords.ts and people.ts. Do not edit above "Also holds": change the source and run the script. -->
 
@@ -21,7 +21,7 @@ Divine Warrior, Tamla. Read this before writing or drawing Byurak. Wiki profile:
 
 ## Face and body
 
-- Byurak the Lightning, one of the Three Divine Warriors (attached /ch_thunder_marshal.png): a woman, long black hair in the wind, gold earrings, calm mouth. Wife of Uré the Thunder.
+- Byurak the Lightning, one of the Elemental Warriors (attached /ch_thunder_marshal.png): a woman, long black hair in the wind, gold earrings, calm mouth. Wife of Uré the Thunder.
 
 ## Headwear, marks and things kept
 

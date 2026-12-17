@@ -6,7 +6,7 @@ korean: 우레사자
 
 # Uré 우레사자: what always holds
 
-Divine Warrior, Tamla. Read this before writing or drawing Uré. Wiki profile: `/wiki?id=beongae`.
+Elemental Warrior, Tamla. Read this before writing or drawing Uré. Wiki profile: `/wiki?id=beongae`.
 
 <!-- Built by scripts/character-rules.mjs from visual-canon.json, swords.ts and people.ts. Do not edit above "Also holds": change the source and run the script. -->
 
@@ -21,7 +21,7 @@ Divine Warrior, Tamla. Read this before writing or drawing Uré. Wiki profile: `
 
 ## Face and body
 
-- Uré the Thunder, the thunder envoy, one of the Three Divine Warriors (attached /ch_lightning_general_armor.png): black beard, eyes down, a blue helmet crowned with a trident crest like an admiral's helm. Husband of Byurak the Lightning.
+- Uré the Thunder, the thunder envoy, one of the Elemental Warriors (attached /ch_lightning_general_armor.png): black beard, eyes down, a blue helmet crowned with a trident crest like an admiral's helm. Husband of Byurak the Lightning.
 
 ## Headwear, marks and things kept
 

@@ -282,7 +282,7 @@ This gives the whole cycle its thematic spine. The story ends with a King for Al
 
 Heaven sends two houses down to set the chaos right.
 
-- **Chunjiwang, the Heaven–Earth King**, comes down with three divine warriors: Byurak the lightning, Uré the thunder and Hwaduk the fire. He beats the Immortal, Sumyung Jangja, who has made himself rich on the confusion, and closes an iron headband on his skull. He fathers twins on an earthly woman, and the twins shoot down the extra sun and moon with arrows of melted iron. (LEGEND: the Jeju *Cheonjiwang bonpuri*.)
+- **Chunjiwang, the Heaven–Earth King**, comes down with three elemental warriors: Byurak the lightning, Uré the thunder and Hwaduk the fire. He beats the Immortal, Sumyung Jangja, who has made himself rich on the confusion, and closes an iron headband on his skull. He fathers twins on an earthly woman, and the twins shoot down the extra sun and moon with arrows of melted iron. (LEGEND: the Jeju *Cheonjiwang bonpuri*.)
 - **Hwanung, the Son of Heaven**, comes down to the holy tree on Mount Taebek with three ministers: Pungbek the wind, Usa the rain and Unsa the clouds, and three thousand followers. He founds Sinsi, the first divine city, and takes charge of "three hundred and sixty human matters". A tiger and a bear ask to become human. The bear endures, becomes Ungnyeo, and bears him a son, Dangun, the first Wanggeom, who founds Joseon. (RECORD as legend: Samguk Yusa 1.)
 
 The two descents are two houses with two jobs. Chunjiwang orders the cosmos; Hwanung founds a people. Tolkien's Valar are one council with divided domains; the Bonpuri Cycle has two lineages, and their difference matters later, when the living world turns out to be governed badly.
@@ -303,7 +303,7 @@ Three realms lie side by side, and a fourth sits above them.
 
 | # | Realm | Who rules, and who serves | What it is |
 | --- | --- | --- | --- |
-| 0 | **Hanul** (하늘), the cloud court | The Heaven–Earth King, retired; Hwanung; the three divine warriors; the three ministers | A round of cloud over the Western Flower Field. A court, not a country. It does not fight over the dead or the living |
+| 0 | **Hanul** (하늘), the cloud court | The Heaven–Earth King, retired; Hwanung; the three elemental warriors; the three ministers | A round of cloud over the Western Flower Field. A court, not a country. It does not fight over the dead or the living |
 | 1 | **The Land of the Living** (이승) | Sobyul. With him Ibiga (sky), Haemosu (sun), Samsin (life). Yuhwa keeps the moon after death | Where the wars are fought |
 | 2 | **The Land of the Dead** (저승) | Daebyul. Yumla judges; Bari walks the road; Gusamsin keeps the children who never reach fifteen; Kangrim and Haewonmek fetch; Taripa tears the clothes and Hyuniong weighs them | The road after death |
 | 3 | **The Western Flower Field** (서천꽃밭) | Hallakgungi, a boy, after his father Sara retired | Flowers of bone, flesh, blood, breath and soul grow beside the flower of extinction. Resurrection and ruin in the same rows |

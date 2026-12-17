@@ -6,7 +6,7 @@ korean: 화덕진군
 
 # Hwaduk 화덕진군: what always holds
 
-Divine Warrior, Tamla. Read this before writing or drawing Hwaduk. Wiki profile: `/wiki?id=hwadeok`.
+Elemental Warrior, Tamla. Read this before writing or drawing Hwaduk. Wiki profile: `/wiki?id=hwadeok`.
 
 <!-- Built by scripts/character-rules.mjs from visual-canon.json, swords.ts and people.ts. Do not edit above "Also holds": change the source and run the script. -->
 

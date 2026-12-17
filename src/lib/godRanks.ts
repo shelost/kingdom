@@ -88,13 +88,13 @@ const POSTS: Record<string, Post> = {
 	ibiga: { dept: 'isung', grade: 3, role: { en: 'Keeper of the Sky', ko: '하늘 담당' } },
 	bari: { dept: 'jeosung', grade: 3, role: { en: 'Guide of the Dead', ko: '망자 인도' } },
 
-	// ── 4급: the divine warriors and ministers ──
-	byeorak: { dept: 'hanul', grade: 4, role: { en: 'Divine Warrior · Thunderbolt', ko: '신장 · 벼락' } },
-	beongae: { dept: 'hanul', grade: 4, role: { en: 'Divine Warrior · Lightning', ko: '신장 · 번개' } },
-	hwadeok: { dept: 'hanul', grade: 4, role: { en: 'Divine Warrior · Fire', ko: '신장 · 불' } },
-	pungbaek: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Wind', ko: '신하 · 바람' } },
-	usa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Rain', ko: '신하 · 비' } },
-	unsa: { dept: 'hanul', grade: 4, role: { en: 'Divine Minister · Clouds', ko: '신하 · 구름' } },
+	// ── 4급: the elemental warriors and ministers ──
+	byeorak: { dept: 'hanul', grade: 4, role: { en: 'Elemental Warrior · Thunderbolt', ko: '신장 · 벼락' } },
+	beongae: { dept: 'hanul', grade: 4, role: { en: 'Elemental Warrior · Lightning', ko: '신장 · 번개' } },
+	hwadeok: { dept: 'hanul', grade: 4, role: { en: 'Elemental Warrior · Fire', ko: '신장 · 불' } },
+	pungbaek: { dept: 'hanul', grade: 4, role: { en: 'Elemental Minister · Wind', ko: '신하 · 바람' } },
+	usa: { dept: 'hanul', grade: 4, role: { en: 'Elemental Minister · Rain', ko: '신하 · 비' } },
+	unsa: { dept: 'hanul', grade: 4, role: { en: 'Elemental Minister · Clouds', ko: '신하 · 구름' } },
 
 	// ── 5급 ─────────────────────────────────────
 	mujangsung: { dept: 'seochun', grade: 5, role: { en: 'Divine Warrior · Gate of the Western Heavens', ko: '신장 · 서천 문지기' } },
