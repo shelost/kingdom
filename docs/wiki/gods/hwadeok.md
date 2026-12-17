@@ -1,0 +1,64 @@
+---
+id: hwadeok
+kind: god
+name: "Hwaduk"
+korean: "화덕진군"
+kingdom: tamla
+aliases: ["Flame Warrior", "Fire Commander", "Hwadeok", "Hwadeok Jingun", "화덕진군", "the fire"]
+wiki: /wiki?id=hwadeok
+---
+
+# Hwaduk 화덕진군
+
+Elemental Warrior. Told to burn a gate. The gate was touching the roof, and the roof was touching a field.
+
+<!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
+
+## What it is
+
+- Arc: 「천지왕본풀이」: ordered to burn Sumyung Jangja’s gate. Burns the gate, the roofs, and a field beside them. Heaven–Earth King takes the rank and does not name another. He leaves the line. The rank he is given afterward is not spoken in this tale.
+- Realm: Hanul · the Heaven–Earth King’s warriors.
+- Nature: Hwadeok Jingun. Red robe, black gat, prayer beads, white eyes with no light in them, fire that does not stop where it is told. He is given one gate. He takes the storehouses and a field that was not in the order. The rank is taken back in the same breath. The next rank is not said.
+
+## Timeline
+
+- Burns past the gate he was given.
+- The rank is taken. The next one is not said.
+
+## Links
+
+### Belongs to
+
+- [[divinewarriors|The Elemental Warriors]]
+
+### Nation
+
+- [[nation-tamla|Tamla]]
+
+### Often in the same episodes
+
+- [[surabol|Surabol]] (12 episodes)
+- [[hwarang|The Hwarang]] (8 episodes)
+- [[bidam|Bidam]] (7 episodes)
+- [[chunchu|King Muyeol]] (7 episodes)
+- [[gesomun|Yeon Gesomun]] (7 episodes)
+- [[moon_palace|Moon Palace]] (7 episodes)
+
+## In the story (19 episodes)
+
+- The Three Kingdoms: Harmony Council, Five Tribes
+- The Five Precepts: Sadaham, Momal, Yeon Namseng
+- Iron Will: Jukjuk, Dragon Flower Order
+- Goguryeo–Tang War: Yodong, Lord of Ansi
+- The Chunchu Era: Suro, Muryuk, Seohyun, Gyul, Wa, Kim Yongsu
+- The Fall of Baekje: Heaven–Earth King, Grim Reaper
+- Silla-Tang War: Talhae
+- Epilogue: Balhae
+
+## Rules
+
+<!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+
+## With others
+
+<!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->

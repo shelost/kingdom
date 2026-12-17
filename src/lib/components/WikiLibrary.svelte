@@ -2,6 +2,7 @@
 	import { reading } from '$lib/readingState.svelte';
 	import { staticAsset } from '$lib/staticAsset.svelte';
 	import { ui } from '$lib/uiLang';
+	import { resolve } from '$app/paths';
 	import {
 		wikiBookCount,
 		WIKI_BOOKS,
@@ -125,6 +126,9 @@
 					<span class="material-symbols-outlined" aria-hidden="true">close</span>
 				</button>
 			{/if}
+			<a class="graph-link" href={resolve('/wiki/graph')} title={ui('Graph')} aria-label={ui('Graph')}>
+				<span class="material-symbols-outlined" aria-hidden="true">hub</span>
+			</a>
 		</div>
 		{#if hiddenHits > 0}
 			<button type="button" class="widen" onclick={() => pick('all')}>
@@ -293,6 +297,23 @@
 		}
 		& .material-symbols-outlined {
 			font-size: 1.15rem;
+		}
+	}
+
+	.graph-link {
+		flex: 0 0 auto;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 50%;
+		color: var(--fg-dim);
+		text-decoration: none;
+		&:hover {
+			color: var(--fg-strong);
+		}
+		& .material-symbols-outlined {
+			font-size: 1.2rem;
 		}
 	}
 
