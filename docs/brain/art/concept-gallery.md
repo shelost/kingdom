@@ -44,7 +44,7 @@ To save many at once: download them from midjourney.com into one folder, then `n
 
 ## Story order: twelve ages, with sub-eras
 
-CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages, each tied to an era of the Bonpuri Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
+CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages (a thirteenth, After the Kingdoms, was added 2026-12-17; see below), each tied to an era of the Bonpuri Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
 
 - The ages and sub-eras are `CONCEPT_ERAS` in `src/lib/concept.ts`.
 - A picture is placed by its `era` and `sub` in `concept.json` when it has them, else by its `year`. Myths, folk gods and undated scenes have no year, so they need `era` (and `sub` where the age has sub-eras).
@@ -80,3 +80,11 @@ CANON (Heewon, 2026-12-17): the right-click (long-press) menu works on the live 
 
 - The prompts are `src/lib/data/concept-prompts.json`, by entry id, loaded only when asked for. Midjourney writes the prompt into every PNG it hands out (a `Description` text chunk), so `node scripts/concept-prompts.mjs <folders>` reads them back out of the downloads; `concept-import.mjs` keeps the prompt of every PNG it imports.
 - Labels must carry the specific context the prompt implies, not just its words: a prompt that says "the Goguryeo prince from the attached images" with the Princess of Nakrang is Hodong, so the title names Hodong (CANON, Heewon 2026-12-17). Use the story, `people.ts` and the image references to name who it is.
+## The third batch: every like, read from the archive
+
+On 2026-12-17 an agent read the whole Midjourney archive through the signed-in site's own list (`/api/imagine`, which marks each liked image in `image_likes`) instead of a list kept by hand. 426 likes in all: the 206 already in `concept.json`, 217 new ones from December 2026, and three older ones that have nothing to do with the story (doodle borders, a webtoon thumbnail), left out. The 217 were labelled from their prompts and uploaded to the bucket; their prompts went into `concept-prompts.json` from the same list.
+
+- **To find new likes next time**, do the same: in a signed-in tab on midjourney.com, page through `/api/imagine?user_id=…&page_size=1000` with its `cursor`, keep the jobs with `image_likes`, and compare job id plus index with the `url`s in `concept.json`.
+- The CDN serves `<job>/0_<index>.webp` at full size as well as `.png`, and starts answering 403 after a burst of quick downloads; fetch one at a time with a pause.
+- **After the Kingdoms** (INVENTION, an agent's, 2026-12-17): many of the new likes are from after 918 (Goryeo, Joseon, March First, Harbin, and the Ham Seok-heon scenes of *Seed*), so a thirteenth age, `after` in `CONCEPT_ERAS`, holds them, with sub-eras Goryeo, Joseon, the empire and the colony, and the republic. The God King now ends at 918. New nations `chosun` (Joseon of 1392, kept apart from Dangun's `joseon`) and `korea` (modern), and a new theme `freedom`.
+- Guesses to check: the Baekje boy of 632 (*No name*, *The diving boy*, *Night on the bank*) is tagged as Gyebek with Euija; the two hwarang under the east star as Yushin; the old king at Gwansan as King Sung.

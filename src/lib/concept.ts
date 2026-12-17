@@ -277,7 +277,25 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		line: 'A monk calls himself the Buddha to come, and his general takes the throne.',
 		lineKo: '한 승려가 스스로 미륵이라 하고, 그의 장수가 왕위에 오른다.',
 		from: 896,
-		to: 9999
+		to: 918
+	},
+	{
+		id: 'after',
+		en: 'After the Kingdoms',
+		ko: '그 뒤의 나라',
+		span: '919 – 1989',
+		cycle: 'After the Cycle',
+		cycleKo: '본풀이 뒤',
+		line: 'Goryeo, Joseon, the colony and the republic: the same land, still waiting for its king.',
+		lineKo: '고려, 조선, 식민지와 공화국. 같은 땅이 아직 제 임금을 기다린다.',
+		from: 919,
+		to: 9999,
+		subs: [
+			{ id: 'goryeo', en: 'Goryeo', ko: '고려', from: 919, to: 1391 },
+			{ id: 'joseon', en: 'Joseon', ko: '조선', from: 1392, to: 1896 },
+			{ id: 'empire', en: 'The empire and the colony', ko: '대한제국과 식민지', from: 1897, to: 1945 },
+			{ id: 'republic', en: 'The republic', ko: '공화국', from: 1946, to: 9999 }
+		]
 	}
 ];
 
@@ -308,7 +326,8 @@ export const CONCEPT_THEMES: ConceptTag[] = [
 	{ id: 'sea', en: 'The sea', ko: '바다' },
 	{ id: 'foreign', en: 'Foreign lands', ko: '바깥 나라' },
 	{ id: 'family', en: 'Home and family', ko: '집과 식구' },
-	{ id: 'place', en: 'Places', ko: '곳' }
+	{ id: 'place', en: 'Places', ko: '곳' },
+	{ id: 'freedom', en: 'Freedom and resistance', ko: '독립과 저항' }
 ];
 export const CONCEPT_NATIONS: ConceptTag[] = [
 	{ id: 'joseon', en: 'Joseon', ko: '조선' },
@@ -322,6 +341,8 @@ export const CONCEPT_NATIONS: ConceptTag[] = [
 	{ id: 'balhae', en: 'Balhae', ko: '발해' },
 	{ id: 'taebong', en: 'Taebong', ko: '태봉' },
 	{ id: 'goryeo', en: 'Goryeo', ko: '고려' },
+	{ id: 'chosun', en: 'Joseon (1392)', ko: '조선 왕조' },
+	{ id: 'korea', en: 'Modern Korea', ko: '근현대 한국' },
 	{ id: 'sui', en: 'Sui', ko: '수' },
 	{ id: 'tang', en: 'Tang', ko: '당' },
 	{ id: 'yamato', en: 'Yamato', ko: '왜' },
