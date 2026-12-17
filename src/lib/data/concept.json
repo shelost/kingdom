@@ -2666,7 +2666,8 @@
 		],
 		"url": "https://cdn.midjourney.com/152dd8d5-a725-42fe-b1dc-a527e16cf5b5/0_3.png",
 		"ratio": 2.335,
-		"file": "samsin-in-her-garden-01.jpg"
+		"file": "samsin-in-her-garden-01.jpg",
+		"grade": 2
 	},
 	{
 		"id": "samsin-in-her-garden-02",
@@ -3096,7 +3097,8 @@
 		],
 		"url": "https://cdn.midjourney.com/e1802ac4-7c4e-4e4e-ade2-8d30e3de80df/0_1.png",
 		"ratio": 2.335,
-		"file": "samsin-western-flower-field-01.jpg"
+		"file": "samsin-western-flower-field-01.jpg",
+		"grade": 5
 	},
 	{
 		"id": "gusamsin-underworld-gate-01",
