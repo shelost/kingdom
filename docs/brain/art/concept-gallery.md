@@ -74,6 +74,17 @@ CANON (Heewon, 2026-12-17): "create a new cloudflare bucket for these concept im
 - New liked batches go straight to the bucket. `static/concept/*.jpg` is in `.gitignore`, so a picture left there is not committed.
 - Renaming an entry's `file` means renaming the object too (put the new name, then delete the old).
 
+## The page: black, one quiet bar, labels, nation columns
+
+CANON (Heewon, 2026-12-17): "the concept page itself should have a black background. simplify the top filters UI to be more elegant. add the option to add labels (like in story order, what specific era its from, like Three Kingdoms, Goryeo, Joseon, etc)", and "in the nation view, add an option to have … separate columns … for the three kingdoms, with other Korean lands being another column and foreign nations being another column so the same 5 columns. adjust accordingly for Silla period, Goryeo, Joseon".
+
+- The page is black whatever the site's theme (`html` and `body` too, while `/concept` is open). Text on it uses its own light colours.
+- The top is one bar: All / Characters / Scenes as plain words on the left; Order (a single menu), Filter and Labels (small dropdowns) on the right. Filter holds period, theme, nation and character and shows how many are on.
+- **Labels** are printed on every tile when switched on, and remembered per browser: the **period** (Three Kingdoms, Goryeo…), the **age** in the story (The Woman King…), the **nations**. Off by default.
+- **Periods** are `CONCEPT_PERIODS` in `src/lib/concept.ts`: Myth, Old Joseon (to 108 BC), Proto–Three Kingdoms (107 BC–AD 99, the story's `era-proto`), Three Kingdoms (100–676), North–South States (677–891), Later Three Kingdoms (892–917), Goryeo (918–1391), Joseon (1392–1909). **INVENTION** as a cut, open to change. A picture's period comes from its year; the primordial and folk ages are always Myth; with only an age it falls back on the age's period.
+- **Nation view, Columns** (a switch beside Order, "Groups" is still the default): one block per period, each with the columns that period has (`CONCEPT_COLUMNS`), every column a single stack in story order. Three Kingdoms: Goguryeo, Baekje, Silla, Other Korean lands, Foreign nations. Proto: Goguryeo, The South, Other (Buyeo sits here), Foreign. North–South: Silla, Balhae, Other, Foreign. Later Three Kingdoms: Silla, Later Baekje, Taebong, Other, Foreign. Goryeo and Joseon: the dynasty, Other, Foreign. A picture stands in the column of the first of its nations that has one of its own (a Silla scene with Tang soldiers is in Silla), else Other Korean lands, else Foreign. Myth has no columns; pictures with no nation tag hang as a plain wall under the period.
+- Two nation tags were added for this: `laterbaekje` and `joseon-dynasty`. The old `joseon` tag is Old Joseon (Dangun's), and is labelled so.
+
 ## The prompt behind each picture
 
 CANON (Heewon, 2026-12-17): the right-click (long-press) menu works on the live site too, and shows the full Midjourney prompt of a picture, copies it, or opens its job on midjourney.com. Grading and removing stay dev-only.
@@ -86,5 +97,5 @@ On 2026-12-17 an agent read the whole Midjourney archive through the signed-in s
 
 - **To find new likes next time**, do the same: in a signed-in tab on midjourney.com, page through `/api/imagine?user_id=…&page_size=1000` with its `cursor`, keep the jobs with `image_likes`, and compare job id plus index with the `url`s in `concept.json`.
 - The CDN serves `<job>/0_<index>.webp` at full size as well as `.png`, and starts answering 403 after a burst of quick downloads; fetch one at a time with a pause.
-- **After the Kingdoms** (INVENTION, an agent's, 2026-12-17): many of the new likes are from after 918 (Goryeo, Joseon, March First, Harbin, and the Ham Seok-heon scenes of *Seed*), so a thirteenth age, `after` in `CONCEPT_ERAS`, holds them, with sub-eras Goryeo, Joseon, the empire and the colony, and the republic. The God King now ends at 918. New nations `chosun` (Joseon of 1392, kept apart from Dangun's `joseon`) and `korea` (modern), and a new theme `freedom`.
+- **After the Kingdoms** (INVENTION, an agent's, 2026-12-17): many of the new likes are from after 918 (Goryeo, Joseon, March First, Harbin, and the Ham Seok-heon scenes of *Seed*), so a thirteenth age, `after` in `CONCEPT_ERAS`, holds them, with sub-eras Goryeo, Joseon, the empire and the colony, and the republic. The God King now ends at 918. New nation `korea` (modern; Joseon of 1392 uses `joseon-dynasty`), a period `modern` (1910 on), and a new theme `freedom`.
 - Guesses to check: the Baekje boy of 632 (*No name*, *The diving boy*, *Night on the bank*) is tagged as Gyebek with Euija; the two hwarang under the east star as Yushin; the old king at Gwansan as King Sung.
