@@ -158,9 +158,16 @@
 		onScrollEl?: (el: HTMLElement | null) => void;
 	} = $props();
 
+	/** The bar gets its hairline only once the page has scrolled under it. */
+	let scrolled = $state(false);
 	function bindScroll(node: HTMLElement) {
 		onScrollEl?.(node);
-		return () => onScrollEl?.(null);
+		const onScroll = () => (scrolled = node.scrollTop > 4);
+		node.addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			node.removeEventListener('scroll', onScroll);
+			onScrollEl?.(null);
+		};
 	}
 
 	let k = $derived({ ...KINGDOMS[entry.kingdom], color: colorOf(entry) });
@@ -574,7 +581,7 @@
 	style:--k2={isBond ? bondB : (entry.colorSecondary ?? k.color)}
 	aria-label="{who} wiki entry"
 >
-	<header class="detail-bar">
+	<header class="detail-bar" class:scrolled>
 		<button type="button" class="icon-btn" onclick={onBack} aria-label="Close">✕</button>
 		{#if entry.main}<span class="badge lead">Lead</span>{/if}
 		<span class="badge">{kindLabel(entry)}</span>
@@ -2436,9 +2443,13 @@
 		align-items: center;
 		flex-shrink: 0;
 		gap: 0.55rem;
-		padding: 0.95rem 1.25rem;
-		border-bottom: 1px solid var(--hairline);
+		padding: 0.85rem 1.25rem;
+		border-bottom: 1px solid transparent;
 		background: transparent;
+		transition: border-color 240ms var(--ease);
+		&.scrolled {
+			border-bottom-color: var(--hairline);
+		}
 		.detail.expanded & {
 			padding-inline: var(--column-pad);
 		}
@@ -2453,10 +2464,10 @@
 		font-size: 0.85rem;
 		color: var(--fg-dim);
 		background: transparent;
-		border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+		border: none;
 		border-radius: 50%;
 		cursor: pointer;
-		transition: background 0.2s var(--ease), color 0.2s var(--ease);
+		transition: background 180ms var(--ease), color 180ms var(--ease);
 		&:hover {
 			background: color-mix(in srgb, var(--fg) 8%, transparent);
 			color: var(--fg-strong);
@@ -2465,16 +2476,17 @@
 
 	.badge {
 		display: inline-block;
-		font-size: 0.62rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--gold);
-		border: 1px solid rgba(216, 178, 106, 0.4);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		color: var(--fg-dim);
+		border: none;
 		border-radius: var(--radius-pill);
-		padding: 0.15rem 0.55rem;
+		padding: 0.22rem 0.7rem;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
 		&.lead {
-			color: var(--fg-strong);
-			border-color: color-mix(in srgb, var(--k) 50%, transparent);
+			color: var(--chip-fg);
+			background: var(--chip-bg);
 		}
 		&.retired-badge {
 			margin-bottom: 0.45rem;
@@ -2533,23 +2545,23 @@
 		align-items: center;
 		gap: 0.3rem;
 		font: inherit;
-		font-size: 0.72rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0;
 		text-decoration: none;
 		color: var(--fg-dim);
 		background: none;
 		border: none;
-		border-radius: var(--radius);
-		padding: 0.4rem 0.55rem;
+		border-radius: var(--radius-pill);
+		padding: 0.4rem 0.75rem;
 		cursor: pointer;
-		transition: color 0.2s var(--ease), background 0.2s var(--ease);
+		transition: color 180ms var(--ease), background 180ms var(--ease);
 		& .material-symbols-outlined {
 			font-size: 1rem;
 		}
 		&:hover, &.expand:hover {
-			color: var(--gold);
-			background: rgba(216, 178, 106, 0.08);
+			color: var(--fg-strong);
+			background: color-mix(in srgb, var(--fg) 7%, transparent);
 		}
 	}
 
@@ -2558,12 +2570,31 @@
 		min-height: 0;
 		overflow-x: hidden;
 		overflow-y: auto;
-		padding: 0 0 4rem;
+		padding: 0 0 5rem;
+		scroll-behavior: smooth;
+		scrollbar-width: thin;
+		scrollbar-color: color-mix(in srgb, var(--fg) 16%, transparent) transparent;
 		-webkit-overflow-scrolling: touch;
 	}
 
 	.expo {
 		padding: 0 var(--column-pad);
+	}
+
+	/* A new entry settles in rather than snapping. */
+	.body {
+		animation: entry-in 320ms var(--ease) both;
+	}
+	@keyframes entry-in {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.body {
+			animation: none;
+		}
 	}
 
 	/* Expanded reads like the chronicle: art and text share one centred 640px column. */
@@ -2862,20 +2893,19 @@
 
 	.stage-gallery {
 		margin: 0 0 1.1rem;
-		padding: 0.95rem 1rem 1rem;
-		border: 1px solid color-mix(in srgb, var(--k) 32%, var(--line));
-		border-radius: var(--card-radius);
-		background: color-mix(in srgb, var(--panel) 88%, var(--k) 12%);
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		background: none;
 	}
 
 	.stage-heading {
 		margin: 0 0 0.65rem;
 		font-family: var(--sans);
-		font-size: 0.68rem;
-		font-weight: 700;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--fg-muted);
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		color: var(--fg-faint);
 	}
 
 	.stage-chips {
@@ -2891,19 +2921,18 @@
 		gap: 0.35rem;
 		width: 5.2rem;
 		padding: 0.45rem 0.35rem 0.5rem;
-		border: 1px solid color-mix(in srgb, var(--k) 22%, var(--line));
-		border-radius: 10px;
-		background: var(--panel);
+		border: none;
+		border-radius: 0.9rem;
+		background: color-mix(in srgb, var(--fg) 3.5%, transparent);
 		cursor: pointer;
 		color: inherit;
 		font: inherit;
-		transition: border-color 180ms ease, box-shadow 180ms ease;
+		transition: background 200ms var(--ease);
 		&:hover {
-			border-color: color-mix(in srgb, var(--k) 45%, var(--line));
+			background: color-mix(in srgb, var(--fg) 7%, transparent);
 		}
 		&.active {
-			border-color: color-mix(in srgb, var(--k) 65%, var(--gold));
-			box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 35%, transparent);
+			background: color-mix(in srgb, var(--k) 18%, transparent);
 		}
 		& img {
 			display: block;
@@ -3007,8 +3036,8 @@
 		font-family: var(--ui);
 		font-size: 0.68rem;
 		font-weight: 650;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-dim);
 		background: color-mix(in srgb, var(--panel) 80%, transparent);
 		border: 1px solid var(--hairline);
@@ -3021,7 +3050,7 @@
 	.name {
 		margin: 0;
 		padding-bottom: 0.4rem;
-		border-bottom: 1px solid var(--hairline);
+		border-bottom: none;
 		font-family: var(--serif);
 		font-size: clamp(2rem, 5vw, 2.6rem);
 		font-weight: 500;
@@ -3046,8 +3075,8 @@
 		font-family: var(--ui);
 		font-size: 0.78rem;
 		font-weight: 650;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-dim);
 	}
 
@@ -3131,18 +3160,17 @@
 		border-radius: 999px;
 		background: color-mix(in srgb, var(--k, currentColor) 12%, transparent);
 		font-size: 0.78rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 	}
 	.props {
 		display: grid;
 		gap: 0;
-		margin: 0 0 1.6rem;
-		padding: 0.35rem 1.1rem;
-		border: 1px solid var(--hairline);
-		border-radius: var(--card-radius);
-		background: color-mix(in srgb, var(--fg) 2.5%, transparent);
-		font-size: 0.86rem;
+		margin: 0 0 2.4rem;
+		padding: 0;
+		border: none;
+		background: none;
+		font-size: 0.88rem;
 		line-height: 1.45;
 		&:empty {
 			display: none;
@@ -3152,18 +3180,18 @@
 			grid-template-columns: 7rem 1fr;
 			gap: 1rem;
 			align-items: baseline;
-			padding: 0.6rem 0;
-			border-bottom: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
+			padding: 0.7rem 0;
+			border-bottom: 1px solid color-mix(in srgb, var(--fg) 5%, transparent);
 			&:last-child {
 				border-bottom: none;
 			}
 		}
 		& dt {
 			margin: 0;
-			font-size: 0.78rem;
-			font-weight: 600;
+			font-size: 0.8rem;
+			font-weight: 500;
 			letter-spacing: var(--tracking-ui);
-			color: var(--fg-dim);
+			color: var(--fg-faint);
 		}
 		& dd {
 			margin: 0;
@@ -3268,8 +3296,8 @@
 
 	.icon-kind {
 		font-size: 0.72em;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-faint);
 	}
 
@@ -3298,9 +3326,9 @@
 		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 		font-size: 0.66rem;
 		font-weight: 400;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.01em;
 		line-height: 1;
-		text-transform: uppercase;
+		text-transform: none;
 		color: var(--fg-dim);
 		background: color-mix(in srgb, var(--chip) 8%, transparent);
 		&::before {
@@ -3318,9 +3346,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		padding: 0.12rem 0.55rem;
+		padding: 0.18rem 0.65rem;
 		border-radius: var(--radius-pill);
-		border: 1px solid var(--chip-line);
+		border: 1px solid transparent;
 		background: var(--chip-bg);
 		color: var(--chip-fg);
 		font-size: 0.85rem;
@@ -3330,11 +3358,9 @@
 		font: inherit;
 		color: var(--chip-fg);
 		cursor: pointer;
-		transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+		transition: background 180ms var(--ease);
 		&:hover {
-			border-color: color-mix(in srgb, var(--k) 65%, transparent);
 			background: color-mix(in srgb, var(--k) 22%, transparent);
-			transform: translateY(-1px);
 		}
 	}
 
@@ -3416,7 +3442,7 @@
 		gap: 0.35rem;
 		align-items: center;
 		& .pill {
-			border-color: color-mix(in srgb, var(--pill, var(--k)) 24%, transparent);
+			border-color: transparent;
 			background: color-mix(in srgb, var(--pill, var(--k)) 13%, transparent);
 			color: color-mix(in srgb, var(--pill, var(--k)) 72%, var(--fg-strong));
 		}
@@ -3459,8 +3485,8 @@
 
 	.first-kind {
 		font-size: 0.78rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-dim);
 	}
 
@@ -3518,8 +3544,8 @@
 		font-family: var(--serif);
 		font-size: 0.72rem;
 		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: #c9a227;
 	}
 
@@ -3543,8 +3569,8 @@
 		gap: 0.35rem;
 		& li {
 			font-size: 0.72rem;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
+			letter-spacing: 0.01em;
+			text-transform: none;
 			color: var(--fg-dim);
 			border: 1px solid var(--hairline);
 			border-radius: var(--radius-pill);
@@ -3554,7 +3580,7 @@
 	}
 
 	section {
-		margin: 0 0 2.2rem;
+		margin: 0 0 2.9rem;
 	}
 
 	/* Wikipedia section heading: serif, ruled underneath. */
@@ -3562,11 +3588,11 @@
 	h2 {
 		display: flex;
 		align-items: baseline;
-		margin: 0 0 0.85rem;
-		padding-bottom: 0.3rem;
-		border-bottom: 1px solid var(--hairline);
+		margin: 0 0 0.9rem;
+		padding-bottom: 0;
+		border-bottom: none;
 		font-family: var(--serif);
-		font-size: 1.3rem;
+		font-size: 1.4rem;
 		font-weight: 500;
 		letter-spacing: -0.02em;
 		line-height: 1.2;
@@ -3896,8 +3922,8 @@
 
 	.rel-meta {
 		font-size: 0.72rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-faint);
 	}
 
@@ -3937,8 +3963,8 @@
 			font: inherit;
 			font-size: 0.62rem;
 			font-weight: 600;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
+			letter-spacing: 0.01em;
+			text-transform: none;
 			color: var(--fg-faint);
 			cursor: pointer;
 			transition: color 0.2s var(--ease), background 0.2s var(--ease);
@@ -4257,8 +4283,8 @@
 		border-radius: var(--radius-pill);
 		font-size: 0.58rem;
 		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: color-mix(in srgb, var(--hw, var(--mk)) 72%, var(--fg));
 		background: color-mix(in srgb, var(--hw, var(--mk)) 14%, transparent);
 		border: 1px solid color-mix(in srgb, var(--hw, var(--mk)) 28%, transparent);
@@ -4292,8 +4318,8 @@
 		padding: 0;
 		list-style: none;
 		& li {
-			padding: 0.28rem 0.65rem;
-			border: 1px solid color-mix(in srgb, var(--k) 35%, var(--hairline));
+			padding: 0.28rem 0.7rem;
+			border: none;
 			border-radius: var(--radius-pill);
 			font-size: 0.72rem;
 			letter-spacing: 0.02em;
@@ -4303,9 +4329,9 @@
 	}
 
 	.chat-prompt details {
-		border: 1px solid var(--hairline);
-		border-radius: var(--radius);
-		background: var(--bg-raised);
+		border: none;
+		border-radius: 0.9rem;
+		background: color-mix(in srgb, var(--fg) 4%, transparent);
 		overflow: hidden;
 	}
 
@@ -4327,16 +4353,14 @@
 	.chat-summary-hint {
 		font-size: 0.72rem;
 		font-weight: 500;
-		color: var(--fg-dim);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		color: var(--fg-faint);
 	}
 
 	.chat-body {
 		display: grid;
 		gap: 0.75rem;
 		padding: 0 1rem 1rem;
-		border-top: 1px solid var(--hairline);
+		border-top: none;
 		padding-top: 0.85rem;
 	}
 
@@ -4551,8 +4575,8 @@
 	.tomb-sure {
 		font-size: 0.72em;
 		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		padding: 0.08em 0.5em;
 		border-radius: 999px;
 		border: 1px solid currentColor;
@@ -4578,8 +4602,8 @@
 		color: #fff;
 		font-size: 0.74em;
 		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 	}
 	.tomb-note-inline {
 		font-size: 0.9em;
@@ -4604,8 +4628,8 @@
 	.lang-badge {
 		font-size: 0.72em;
 		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		padding: 0.12em 0.6em;
 		border-radius: 999px;
 		border: 1px solid currentColor;
@@ -4644,8 +4668,8 @@
 		dt {
 			font-size: 0.74em;
 			font-weight: 700;
-			letter-spacing: 0.05em;
-			text-transform: uppercase;
+			letter-spacing: 0.01em;
+			text-transform: none;
 			opacity: 0.7;
 			margin-bottom: 0.25rem;
 		}

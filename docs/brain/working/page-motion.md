@@ -8,3 +8,12 @@ CANON (how we work). Heewon asked on 2026-12-14 for the whole app to feel animat
 - **Never transform the page's wrapper.** A transform there re-anchors every fixed panel inside it; only single elements move.
 - **Presses and pops** are in `src/app.scss`: anything pressable gives under the press (`scale`, not `transform`), dialogs and opened details pop in. They sit in `:where()`, so a component's own motion always wins.
 - All of it is off when the reader's Animated setting is off, with reduced motion, and inside games.
+
+## The wiki entry is quiet
+
+**CANON** (Heewon, 2026-12-16: "more elegant and simple and smooth"). The wiki entry panel keeps its content and layout but draws as little as it can:
+
+- No boxes around sections, the facts table or the looks; no rules under headings or the name. Space separates sections (about 2.9rem).
+- Chips and pills are soft fills with no outline; hover changes the fill only, nothing jumps.
+- Labels are in sentence case, never small capitals.
+- The top bar gets its hairline only once the entry has scrolled under it. A new entry fades up 6px over 320ms (none under reduced motion).
