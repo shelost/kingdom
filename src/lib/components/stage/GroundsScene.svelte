@@ -1363,7 +1363,7 @@
 
 	/* ---------------------------------------------------------- stills */
 
-	function capture(width = 2400): string | null {
+	function capture(width = 2400, opts?: { plate?: boolean }): string | null {
 		if (!post) return null;
 		const cam = camera.current as THREE.PerspectiveCamera;
 		const prev = renderer.getSize(new THREE.Vector2());
@@ -1371,6 +1371,24 @@
 		const aspect = cam.aspect;
 		const w = Math.round(width);
 		const h = Math.round(width / 2);
+		const plate = !!opts?.plate;
+		const grade = composeLook(lightAt(hour).preset.look, style);
+		let troupeWas = true;
+		let fightWas = true;
+		if (plate && built) {
+			// the empty set, at once: the crowd fades in over seconds, and a plate cannot wait
+			built.setLife({ people: false, boats, snap: true });
+			built.setLayers({ ...layers, myth: false }, true);
+			if (troupe) {
+				troupeWas = troupe.group.visible;
+				troupe.group.visible = false;
+			}
+			if (fight) {
+				fightWas = fight.group.visible;
+				fight.group.visible = false;
+			}
+			post.setLook(composeLook(lightAt(hour).preset.look, 'plate'));
+		}
 		renderer.setPixelRatio(1);
 		renderer.setSize(w, h, false);
 		post.setSize(w, h, 1);
@@ -1388,6 +1406,13 @@
 		cam.aspect = aspect;
 		cam.zoom = lens.z;
 		applyLens(cam);
+		if (plate && built) {
+			built.setLife({ people, boats, snap: true });
+			built.setLayers(layers, true);
+			if (troupe) troupe.group.visible = troupeWas;
+			if (fight) fight.group.visible = fightWas;
+			post.setLook(grade);
+		}
 		// resizing emptied the canvas: draw the live view back at once, not a frame later
 		post.render(0);
 		return url;

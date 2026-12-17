@@ -15186,7 +15186,7 @@ export const GROUPS: Person[] = [
 	},
 	{
 		id: 'divinewarriors',
-		avatar: '/grp_fourfuries.jpg',
+		avatar: '/grp_threewarriors.jpg',
 		name: 'The Three Divine Warriors',
 		korean: '삼신장',
 		hanja: '三神將',
@@ -15195,7 +15195,7 @@ export const GROUPS: Person[] = [
 		title: 'The Heaven–Earth King’s warriors',
 		tagline: 'Byurak, Uré and Hwaduk — the lightning, the thunder and the fire.',
 		arc: 'The storm the Heaven–Earth King brings down on Sumyung Jangja: lightning first, thunder after it, then a fire that will not stop at the gate. In Hanul they stand at his side, as Hwanung’s three ministers stand at Hwanung’s. (The Jeju song 「천지왕본풀이」 has heaven send lightning, thunder and fire on the miser, and the names 벼락장군, 우레사자 and 화덕진군 are old in the rites. Gathering them as three named warriors, and the marriage of the lightning and the thunder, are the chronicle’s.)',
-		stills: ['/pantheon-cloud-storm.jpg', '/pantheon-hek-furies.jpg'],
+		stills: ['/grp_threewarriors.jpg', '/grp_threewarriors-cloud.jpg'],
 		aliases: [
 			'Three Divine Warriors',
 			'The Three Divine Warriors',
@@ -16521,7 +16521,7 @@ const POSTERS_BY_ID: Record<string, string> = {
 	chongmyeong: '/temp/worm-chongmyeong.jpg',
 	mujangsung: '/temp/worm-mujangsung.jpg',
 	sumyeongjangja: '/temp/worm-fb-sumyung.jpg',
-	divinewarriors: '/temp/worm-beongae.jpg',
+	divinewarriors: '/grp_threewarriors-cloud.jpg',
 	chunchu: '/temp/poster_chunchu.jpg',
 	jinduk: '/temp/poster_jinduk.jpg',
 	'tamla': '/temp/poster_tamla.jpg',
