@@ -385,7 +385,6 @@ const FOREIGN: ConceptColumn = { id: 'foreign', en: 'Foreign nations', ko: '바�
 export const CONCEPT_COLUMNS: Record<string, ConceptColumn[]> = {
 	oldjoseon: [{ id: 'joseon', en: 'Old Joseon', ko: '고조선', nations: ['joseon'] }, OTHER_KOREAN, FOREIGN],
 	proto: [
-		{ id: 'buyeo', en: 'Buyeo', ko: '부여', nations: ['buyeo'] },
 		{ id: 'goguryeo', en: 'Goguryeo', ko: '고구려', nations: ['goguryeo'] },
 		{ id: 'south', en: 'The South', ko: '남쪽', nations: ['baekje', 'silla', 'gaya'] },
 		OTHER_KOREAN,
