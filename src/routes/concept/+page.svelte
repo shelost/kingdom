@@ -696,6 +696,11 @@
 		margin-top: 2.6rem;
 	}
 
+	.age,
+	.sub {
+		margin-inline: clamp(0.6rem, 1.2vw, 1.1rem);
+	}
+
 	.age h2 {
 		display: flex;
 		align-items: baseline;
@@ -725,7 +730,7 @@
 	}
 
 	.sub {
-		margin: 1.3rem 0 -0.4rem;
+		margin-block: 1.3rem 0.6rem;
 		font-family: var(--serif);
 		font-size: 0.92rem;
 		font-weight: 500;
