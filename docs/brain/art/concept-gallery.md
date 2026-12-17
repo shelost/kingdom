@@ -120,3 +120,12 @@ On 2026-12-17 an agent read the whole Midjourney archive through the signed-in s
 - **Undo and redo:** ⌘Z and ⇧⌘Z, or the arrows in the bar, for stars, removals, moves and notes alike, for the length of the visit.
 - **The note:** right-click, "Tell it more…" (or N in the menu). `/api/pictures/note` gives a model the picture as it stands, the ids it may use and the characters the note names. What comes back is cleaned to known ids, laid over the picture as one undoable step, and the wall moves it. It uses the server's OpenAI or OpenRouter key. There is none on Heewon's machine, so in dev the card says so.
 - Edits made in dev change the file without reloading the page: `$lib/pictureEditsUi.svelte.ts` takes the file's own updates.
+
+## The Kings tab (2026-12-17)
+
+**CANON** (Heewon, 2026-12-17): a new series, **Kings**, covers 1 and 2 Kings with flashbacks back to Genesis. Its key-moment stills hang on `/images?tab=kings`.
+
+- They live in `src/lib/data/kings.json`, one entry per picture in the concept shape (`id`, `title`, `kind`, `subject`, `year` negative for BC, `file` in the concept bucket or `url`, `ratio`, `model`). Put the files in their own folder in the bucket (`kings/<id>.jpg`).
+- Without an age of the chronicle they hang by year, so the Genesis flashbacks sort before Solomon. Their edits go into `picture-edits.json` as `kings:<id>`.
+
+**RECORD** (concept wall, 2026-12-17): every concept picture's `episode` was checked against story.json. 262 of 422 now name the episode whose events they show. Guesses, later ages and scenes the story does not tell have no episode.
