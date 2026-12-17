@@ -14,6 +14,8 @@
 		CONCEPT_ART,
 		CONCEPT_ERAS,
 		CONCEPT_KINDS,
+		CONCEPT_NATIONS,
+		CONCEPT_THEMES,
 		conceptPlace,
 		conceptSrc,
 		type ConceptArt,
@@ -32,11 +34,14 @@
 	let dialog = $state<HTMLDialogElement | null>(null);
 	const ko = $derived(reading.lang === 'ko');
 
-	type Order = 'added' | 'time' | 'episode' | 'grade';
+	type Order = 'added' | 'time' | 'episode' | 'grade' | 'theme' | 'nation' | 'person';
 	const ORDERS: { id: Order; en: string; ko: string }[] = [
 		{ id: 'time', en: 'Story order', ko: '이야기 순서' },
 		{ id: 'added', en: 'As added', ko: '추가한 순서' },
 		{ id: 'episode', en: 'By episode', ko: '회차별' },
+		{ id: 'theme', en: 'By theme', ko: '주제별' },
+		{ id: 'nation', en: 'By nation', ko: '나라별' },
+		{ id: 'person', en: 'By character', ko: '인물별' },
 		{ id: 'grade', en: 'By grade', ko: '점수순' }
 	];
 	let order = $state<Order>('time');
@@ -62,7 +67,48 @@
 	/** The list as the page holds it: grades and removals change here at once, and are saved to concept.json in dev. */
 	let art = $state<ConceptArt[]>(CONCEPT_ART.map((a) => ({ ...a })));
 	const hung = $derived(art.filter((a) => !a.hidden));
-	const picked = $derived(tab === 'all' ? hung : hung.filter((a) => a.kind === tab));
+	/** Filters on the hidden tags; '' is no filter. */
+	let theme = $state('');
+	let nation = $state('');
+	let who = $state('');
+	const peopleOf = (a: ConceptArt) => a.people ?? (a.person ? [a.person] : []);
+	const picked = $derived(
+		hung.filter(
+			(a) =>
+				(tab === 'all' || a.kind === tab) &&
+				(!theme || a.themes?.includes(theme)) &&
+				(!nation || a.nations?.includes(nation)) &&
+				(!who || peopleOf(a).includes(who))
+		)
+	);
+	const nameOf = (id: string) => {
+		const p = byId.get(id);
+		return p ? (ko ? p.korean : p.name) : id;
+	};
+	/** Every character who is in a picture, most pictured first. */
+	const cast = $derived.by(() => {
+		const n = new Map<string, number>();
+		for (const a of hung) for (const id of peopleOf(a)) n.set(id, (n.get(id) ?? 0) + 1);
+		return [...n].toSorted((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, count }));
+	});
+	const tagCount = (key: 'themes' | 'nations', id: string) => hung.filter((a) => a[key]?.includes(id)).length;
+	/** Sorting by a tag: one group per tag, and a picture hangs in every group it is tagged with. */
+	const tagged = $derived.by(() => {
+		const from =
+			order === 'theme'
+				? CONCEPT_THEMES.map((t) => ({ id: t.id, label: ko ? t.ko : t.en, of: (a: ConceptArt) => a.themes ?? [] }))
+				: order === 'nation'
+					? CONCEPT_NATIONS.map((t) => ({ id: t.id, label: ko ? t.ko : t.en, of: (a: ConceptArt) => a.nations ?? [] }))
+					: order === 'person'
+						? cast.map((c) => ({ id: c.id, label: nameOf(c.id), of: peopleOf }))
+						: [];
+		const out = from
+			.map((g) => ({ key: g.id, label: g.label, items: picked.filter((a) => g.of(a).includes(g.id)) }))
+			.filter((g) => g.items.length);
+		const rest = picked.filter((a) => !from.some((g) => g.of(a).includes(g.id)));
+		if (from.length && rest.length) out.push({ key: '', label: ko ? '그 밖' : 'Untagged', items: rest });
+		return out;
+	});
 	/** The pictures in the chosen order. Ones with no year, or no episode, go last and keep the order they were added in. */
 	const shown = $derived(
 		order === 'time'
@@ -376,6 +422,33 @@
 					</button>
 				{/each}
 			</div>
+			<div class="filters">
+				<select bind:value={theme} aria-label={ko ? '주제' : 'Theme'} class:on={theme}>
+					<option value="">{ko ? '모든 주제' : 'Any theme'}</option>
+					{#each CONCEPT_THEMES as t (t.id)}
+						<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('themes', t.id)}</option>
+					{/each}
+				</select>
+				<select bind:value={nation} aria-label={ko ? '나라' : 'Nation'} class:on={nation}>
+					<option value="">{ko ? '모든 나라' : 'Any nation'}</option>
+					{#each CONCEPT_NATIONS as t (t.id)}
+						{#if tagCount('nations', t.id)}
+							<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('nations', t.id)}</option>
+						{/if}
+					{/each}
+				</select>
+				<select bind:value={who} aria-label={ko ? '인물' : 'Character'} class:on={who}>
+					<option value="">{ko ? '모든 인물' : 'Any character'}</option>
+					{#each cast as c (c.id)}
+						<option value={c.id}>{nameOf(c.id)} · {c.count}</option>
+					{/each}
+				</select>
+				{#if theme || nation || who}
+					<button type="button" class="clear" onclick={() => ((theme = ''), (nation = ''), (who = ''))}>
+						{ko ? '지우기' : 'Clear'} <span class="n">{picked.length}</span>
+					</button>
+				{/if}
+			</div>
 		{/if}
 	</header>
 
@@ -413,6 +486,11 @@
 					{@render wall(w.items)}
 				{/each}
 			</section>
+		{/each}
+	{:else if order === 'theme' || order === 'nation' || order === 'person'}
+		{#each tagged as g (g.key)}
+			<h2 class="ep">{g.label} <span class="ep-year">{g.items.length}</span></h2>
+			{@render wall(g.items)}
 		{/each}
 	{:else}
 		{#each groups as g (g.key)}
@@ -557,6 +635,30 @@
 	}
 
 	.tabs button[aria-selected='true'] {
+		border-color: var(--fg-strong);
+		color: var(--fg-strong);
+	}
+
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		margin-top: 0.45rem;
+	}
+
+	.filters select,
+	.filters .clear {
+		padding: 0.22rem 0.6rem;
+		border: 1px solid var(--hairline);
+		border-radius: var(--radius-pill);
+		background: none;
+		color: var(--fg-dim);
+		font-family: var(--ui);
+		font-size: 0.7rem;
+		cursor: pointer;
+	}
+
+	.filters select.on {
 		border-color: var(--fg-strong);
 		color: var(--fg-strong);
 	}

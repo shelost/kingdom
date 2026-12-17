@@ -23,6 +23,12 @@ export type ConceptArt = {
 	era?: string;
 	/** The sub-era inside that age, by id. */
 	sub?: string;
+	/** Hidden tags, never printed on a tile: what the picture is about (ids in `CONCEPT_THEMES`). */
+	themes?: string[];
+	/** Hidden tags: the nations in it (ids in `CONCEPT_NATIONS`). */
+	nations?: string[];
+	/** Hidden tags: every named character in it, by cast id; `person` is the main one and comes first. */
+	people?: string[];
 	/** The chronicle episode it belongs to, by its English title in story.json: "Hwangsan Field". */
 	episode?: string;
 	/** File name inside `static/concept/`, once the image is saved there: `yushin-oath-01.jpg`. */
@@ -256,3 +262,38 @@ export function conceptPlace(a: ConceptArt): { era: number; sub: number } {
 	if (sub < 0 && a.year != null) sub = subs.findIndex((s) => s.from != null && a.year! >= s.from && a.year! <= (s.to ?? s.from));
 	return { era, sub };
 }
+
+/** The hidden tags of a picture, as the page offers them for sorting and filtering. An agent's list (2026-12-17). */
+export type ConceptTag = { id: string; en: string; ko: string };
+export const CONCEPT_THEMES: ConceptTag[] = [
+	{ id: 'gods', en: 'Gods and spirits', ko: '신과 넋' },
+	{ id: 'war', en: 'War', ko: '싸움' },
+	{ id: 'love', en: 'Love', ko: '사랑' },
+	{ id: 'death', en: 'Death and grief', ko: '죽음과 슬픔' },
+	{ id: 'court', en: 'Court and power', ko: '조정과 권력' },
+	{ id: 'rite', en: 'Rites', ko: '굿과 제사' },
+	{ id: 'founding', en: 'Foundings', ko: '나라를 세움' },
+	{ id: 'training', en: 'Training and exile', ko: '수련과 유배' },
+	{ id: 'omen', en: 'Omens', ko: '징조' },
+	{ id: 'sea', en: 'The sea', ko: '바다' },
+	{ id: 'foreign', en: 'Foreign lands', ko: '바깥 나라' },
+	{ id: 'family', en: 'Home and family', ko: '집과 식구' },
+	{ id: 'place', en: 'Places', ko: '곳' }
+];
+export const CONCEPT_NATIONS: ConceptTag[] = [
+	{ id: 'joseon', en: 'Joseon', ko: '조선' },
+	{ id: 'buyeo', en: 'Buyeo', ko: '부여' },
+	{ id: 'goguryeo', en: 'Goguryeo', ko: '고구려' },
+	{ id: 'baekje', en: 'Baekje', ko: '백제' },
+	{ id: 'silla', en: 'Silla', ko: '신라' },
+	{ id: 'gaya', en: 'Gaya', ko: '가야' },
+	{ id: 'nakrang', en: 'Nakrang', ko: '낙랑' },
+	{ id: 'tamla', en: 'Tamla', ko: '탐라' },
+	{ id: 'balhae', en: 'Balhae', ko: '발해' },
+	{ id: 'taebong', en: 'Taebong', ko: '태봉' },
+	{ id: 'goryeo', en: 'Goryeo', ko: '고려' },
+	{ id: 'sui', en: 'Sui', ko: '수' },
+	{ id: 'tang', en: 'Tang', ko: '당' },
+	{ id: 'yamato', en: 'Yamato', ko: '왜' },
+	{ id: 'turks', en: 'The Turks', ko: '돌궐' }
+];

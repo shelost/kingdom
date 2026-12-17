@@ -55,3 +55,11 @@ CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages
 CANON (Heewon, 2026-12-16): the title and the person of a picture come from the prompt that made it, since the prompt says who everyone is. Do not title a picture from what it looks like when the prompt is known. Use the house names from `src/lib/people.ts` (the Blue Dragon for Li Shiji, Ulchi Munduk, the Eastern Empress, Queen Hu, Seorabeol for Gyeongju). The `subject` line still describes what is in the frame.
 
 The 93 likes of 2026-12-16 were labelled this way from the Midjourney thread's list. Two of them have no age yet (`royal-funeral-seorabeol-01`, `autumn-bluff-seorabeol-01`): the prompt does not say when.
+
+## Hidden tags: theme, nation, characters
+
+CANON (Heewon, 2026-12-17): every concept picture carries tags that are never printed on its tile, and the page sorts and filters by them.
+
+- `themes` (ids in `CONCEPT_THEMES`: gods, war, love, death, court, rite, founding, training, omen, sea, foreign, family, place), `nations` (ids in `CONCEPT_NATIONS`), and `people` (cast ids of everyone named in the picture; `person` is the main one). All three live on the entry in `concept.json`.
+- The page offers By theme, By nation and By character as orders (a picture hangs under every tag it has), and three filters beside them.
+- Tag a picture when you hang it. The theme list is an agent's (INVENTION); add a theme to `CONCEPT_THEMES` rather than leaving a picture untagged. The first tagging was done by rule from titles and prompts, so single tags may be off; correct them in the data.
