@@ -67,7 +67,7 @@
 	let nodes: N[] = [];
 	let links: L[] = [];
 	let adj = new Map<N, Set<N>>();
-	let shown = $state<{ nodes: N[]; links: L[] }>({ nodes: [], links: [] });
+	let shown = $state.raw<{ nodes: N[]; links: L[] }>({ nodes: [], links: [] });
 	let sim: Simulation<N, L> | null = null;
 	let transform: ZoomTransform = zoomIdentity;
 	let zoomer: ReturnType<typeof d3zoom<HTMLCanvasElement, unknown>> | null = null;
@@ -151,8 +151,8 @@
 			f.fy = 0;
 		}
 		sim = forceSimulation<N, L>(ns)
-			.force('link', forceLink<N, L>(ls).distance((l) => (l.type === 'scene' ? 70 : 42) * (local ? 1.6 : 1)).strength((l) => (l.type === 'scene' ? 0.08 : 0.35)))
-			.force('charge', forceManyBody<N>().strength(local ? -260 : -38).distanceMax(local ? 600 : 380))
+			.force('link', forceLink<N, L>(ls).distance((l) => (l.type === 'scene' ? 70 : 42) * (local ? 2.4 : 1)).strength((l) => (l.type === 'scene' ? 0.08 : 0.35)))
+			.force('charge', forceManyBody<N>().strength(local ? -420 : -38).distanceMax(local ? 600 : 380))
 			.force('x', forceX<N>(0).strength(local ? 0.02 : 0.045))
 			.force('y', forceY<N>(0).strength(local ? 0.02 : 0.045))
 			.force('collide', forceCollide<N>((n) => n.r + 1.5))
@@ -219,7 +219,7 @@
 		const size = 11 / transform.k;
 		c.font = `${size}px system-ui, sans-serif`;
 		for (const n of shown.nodes) {
-			const show = n === lit || near?.has(n) || n.r * transform.k > 7 || transform.k > 1.6;
+			const show = n === lit || near?.has(n) || n.r * transform.k > 4.5 || transform.k > 1.6;
 			if (!show) continue;
 			const dim = lit && n !== lit && !near!.has(n);
 			c.globalAlpha = dim ? 0.12 : n === lit ? 1 : 0.85;
