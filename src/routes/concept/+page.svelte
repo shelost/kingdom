@@ -591,7 +591,15 @@
 <style>
 	.concept {
 		min-height: 100dvh;
-		padding: 0 clamp(0.4rem, 0.8vw, 0.75rem) 4rem;
+		padding: 0;
+	}
+
+	/* Everything but the wall keeps a margin; the pictures run edge to edge. */
+	.head,
+	.ep,
+	.none,
+	.empty {
+		margin-inline: clamp(0.6rem, 1.2vw, 1.1rem);
 	}
 
 	.head {
@@ -676,7 +684,8 @@
 		display: flex;
 		align-items: baseline;
 		gap: 0.6rem;
-		margin: 1.6rem 0 -0.4rem;
+		margin-top: 2.2rem;
+		margin-bottom: 0.6rem;
 		font-family: var(--serif);
 		font-size: 0.95rem;
 		font-weight: 500;
@@ -752,15 +761,46 @@
 
 	.grid {
 		columns: 5 17rem;
-		column-gap: 0.4rem;
+		column-gap: 0;
 		margin: 0.9rem 0 0;
 		padding: 0;
 		list-style: none;
+		background: #000;
 	}
 
 	.grid li {
+		overflow: hidden;
 		break-inside: avoid;
-		margin-bottom: 0.4rem;
+		margin: 0 0 -0.5px; /* a hair of overlap hides the seam between rows */
+	}
+
+	/* The pointer picks one picture out of the wall; the rest sink back. */
+	@media (hover: hover) {
+		.grid:has(.tile:hover) .tile:not(:hover) img {
+			filter: brightness(0.55) saturate(0.85);
+		}
+
+		.tile:hover img {
+			scale: 1.025;
+		}
+	}
+
+	/* Pictures rise and fade in as the wall scrolls into view (where the browser can scope it). */
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			.grid li {
+				animation: rise linear both;
+				animation-timeline: view();
+				animation-range: entry 0% entry 35%;
+			}
+		}
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 22px;
+		}
 	}
 
 	.tile {
@@ -916,13 +956,14 @@
 
 	.tile img {
 		transition:
-			scale 260ms cubic-bezier(0.2, 0.8, 0.3, 1),
+			scale 700ms cubic-bezier(0.2, 0.8, 0.3, 1),
+			filter 400ms ease,
 			box-shadow 260ms ease;
 	}
 
 	.tile.picked img {
 		scale: 0.97;
-		box-shadow: 0 0 0 2px var(--grade);
+		box-shadow: inset 0 0 0 2px var(--grade);
 	}
 
 	.tile.leaving {
