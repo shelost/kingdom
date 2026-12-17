@@ -31,7 +31,7 @@ type Current = {
 const fold = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Characters the note names, by full name, Korean name, alias, or a distinctive last word of the name. */
-function namedIn(note: string): string[] {
+export function namedIn(note: string): string[] {
 	const text = ` ${fold(note)} `;
 	const hit = (w: string | undefined) => {
 		if (!w) return false;
