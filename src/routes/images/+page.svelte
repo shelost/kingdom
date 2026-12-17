@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { flip } from 'svelte/animate';
 	import type { Attachment } from 'svelte/attachments';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { dev } from '$app/environment';
@@ -27,6 +28,18 @@
 		type Picture
 	} from '$lib/pictures';
 	import { masonry } from '$lib/masonry';
+	import { applyEdit, type PictureEdit, type Stars } from '$lib/pictureEdits';
+	import {
+		edit as editPictures,
+		flushNow,
+		initPictureEdits,
+		noteToEdit,
+		pictureEdits,
+		redo,
+		signIn,
+		signOut,
+		undo
+	} from '$lib/pictureEditsUi.svelte';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { byId } from '$lib/people';
@@ -111,8 +124,17 @@
 	}
 	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : `${y}`);
 
-	/** The list as the page holds it: grades and removals change here at once, and are saved to concept.json in dev. */
-	let art = $state<Picture[]>(conceptPictures(CONCEPT_ART.map((a) => ({ ...a }))));
+	/*
+	 * Every picture is its base (concept.json, or the chronicle for a still) with Heewon's edits laid
+	 * over it (`picture-edits.json`, through `$lib/pictureEditsUi`): grades, removals, new places and
+	 * labels change here at once and are saved a moment later.
+	 */
+	const artBase = conceptPictures(CONCEPT_ART);
+	const art = $derived(artBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
+	/** Among pictures of one place and year, the edited `rank`, else the place in the list it came in. */
+	const rankOf = (a: Picture) => a.rank ?? baseRank.get(a.key) ?? 0;
+	/** Story order: age and sub-era, then year, then rank. */
+	const byStory = (a: Picture, b: Picture) => orderOf(a) - orderOf(b) || yearOf(a) - yearOf(b) || rankOf(a) - rankOf(b);
 
 	/* The stills come from the facts baked at build, so a reader never downloads the script. In
 	   edit mode the live script is fetched, and the wall then follows this session's edits to it. */
@@ -135,11 +157,15 @@
 		void ensureStars();
 	});
 	const present = <T,>(x: T | null): x is T => x !== null;
-	const stills = $derived([
+	const stillsBase = $derived([
 		...cues.filter((im) => !editUi.removedCueIds.has(im.slot.id)).map(cuePicture).filter(present),
 		...husam.images.map(l3kPicture).filter(present),
 		...orphans.filter((o) => !editUi.removedOrphanIds.has(o.id)).map(orphanPicture).filter(present)
 	]);
+	const stills = $derived(stillsBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
+	const baseRank = $derived(new Map([...artBase.map((p, i) => [p.key, i] as const), ...stillsBase.map((p, i) => [p.key, i] as const)]));
+	/** The picture as it came in, before any edit: an edit that sets a field back to this drops it. */
+	const baseOf = $derived(new Map([...artBase, ...stillsBase].map((p) => [p.ek, p as unknown as Record<string, unknown>])));
 
 	/** Filters; '' is no filter. `source` is a shelf (or "starred") on the stills tab, a model on the concept tab. */
 	let theme = $state('');
@@ -155,7 +181,7 @@
 	const hung = $derived(
 		tab === 'concept'
 			? art.filter((a) => !a.hidden)
-			: stills.filter((a) => (source === 'unused') === (a.source === 'unused'))
+			: stills.filter((a) => !a.hidden && (source === 'unused') === (a.source === 'unused'))
 	);
 	const matchSource = (a: Picture) =>
 		!source || (source === 'starred' ? starred(a) : tab === 'concept' ? a.model === source : a.source === source);
@@ -255,7 +281,7 @@
 	 * periods with no columns (Myth), hang as a plain wall below or alone.
 	 */
 	const blocks = $derived.by(() => {
-		const sorted = picked.toSorted((a, b) => orderOf(a) - orderOf(b) || yearOf(a) - yearOf(b)).slice(0, limit);
+		const sorted = picked.toSorted(byStory).slice(0, limit);
 		const out: {
 			key: string;
 			label: string;
@@ -292,6 +318,8 @@
 		return [...n].toSorted((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, count }));
 	});
 	const tagCount = (key: 'themes' | 'nations', id: string) => hung.filter((a) => a[key]?.includes(id)).length;
+	/** The order the pictures came in, as moved by hand. */
+	const inOrder = $derived(picked.toSorted((a, b) => rankOf(a) - rankOf(b)));
 	/** Sorting by a tag: one group per tag, and a picture hangs in every group it is tagged with. */
 	const tagged = $derived.by(() => {
 		const from =
@@ -303,21 +331,21 @@
 						? cast.map((c) => ({ id: c.id, label: nameOf(c.id), of: peopleOf }))
 						: [];
 		const out = from
-			.map((g) => ({ key: g.id, label: g.label, items: picked.filter((a) => g.of(a).includes(g.id)) }))
+			.map((g) => ({ key: g.id, label: g.label, items: inOrder.filter((a) => g.of(a).includes(g.id)) }))
 			.filter((g) => g.items.length);
-		const rest = picked.filter((a) => !from.some((g) => g.of(a).includes(g.id)));
+		const rest = inOrder.filter((a) => !from.some((g) => g.of(a).includes(g.id)));
 		if (from.length && rest.length) out.push({ key: '', label: ko ? '그 밖' : 'Untagged', items: rest });
 		return out;
 	});
 	/** The pictures in the chosen order. Ones with no year, or no episode, go last and keep the order they were added in. */
 	const shown = $derived(
 		order === 'time'
-			? picked.toSorted((a, b) => orderOf(a) - orderOf(b) || yearOf(a) - yearOf(b))
+			? picked.toSorted(byStory)
 			: order === 'episode'
-				? picked.toSorted((a, b) => placeOf(a) - placeOf(b) || yearOf(a) - yearOf(b))
+				? picked.toSorted((a, b) => placeOf(a) - placeOf(b) || yearOf(a) - yearOf(b) || rankOf(a) - rankOf(b))
 				: order === 'grade'
 					? picked.toSorted((a, b) => (b.grade ?? 0) - (a.grade ?? 0) || yearOf(a) - yearOf(b))
-					: picked
+					: inOrder
 	);
 	/** One group per episode in reading order, when grouping by episode; otherwise a single group with no heading. */
 	const groups = $derived.by(() => {
@@ -403,7 +431,7 @@
 
 	const countOf = (k: ConceptKind) => hung.filter((a) => a.kind === k).length;
 	const tabCount = $derived({
-		stills: stills.filter((a) => a.source !== 'unused').length,
+		stills: stills.filter((a) => a.source !== 'unused' && !a.hidden).length,
 		concept: art.filter((a) => !a.hidden).length
 	});
 
@@ -457,7 +485,7 @@
 	 * the same menu also grades it 1 to 5 or takes it off the page. Keys 1 to 5 grade, 0 clears, P shows the prompt.
 	 */
 	const GRADES = [1, 2, 3, 4, 5] as const;
-	type Grade = (typeof GRADES)[number];
+	type Grade = Stars;
 	let menu = $state<{ art: Picture; x: number; y: number; ox: string; oy: string } | null>(null);
 	let menuEl = $state<HTMLElement | null>(null);
 	let hot = $state<number | null>(null);
@@ -477,24 +505,9 @@
 		noteTimer = setTimeout(() => (note = null), undo ? 7000 : 3500);
 	}
 
-	async function save(a: Picture, change: { grade?: Grade | null; hidden?: boolean }): Promise<boolean> {
-		try {
-			const res = await fetch(resolve('/api/concept'), {
-				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ id: a.id, ...change })
-			});
-			if (!res.ok) throw new Error(String(res.status));
-			return true;
-		} catch {
-			say(ko ? '저장하지 못했다.' : 'Could not save that.');
-			return false;
-		}
-	}
-
 	function openMenu(a: Picture, x: number, y: number) {
 		const w = 216;
-		const h = 150;
+		const h = pictureEdits.editor ? 290 : 170;
 		const left = Math.max(8, Math.min(x, innerWidth - w - 8));
 		const top = Math.max(8, Math.min(y, innerHeight - h - 8));
 		hot = null;
@@ -506,59 +519,55 @@
 		if (armed) menu = null;
 	};
 
-	async function setGrade(a: Picture, g: Grade | null) {
+	/** Change one picture, as one step the editor can undo. */
+	function change(a: Picture, patch: PictureEdit, label: string) {
+		return editPictures([{ key: a.ek, patch, base: baseOf.get(a.ek) }], label);
+	}
+
+	function setGrade(a: Picture, g: Grade | null) {
 		if (!armed) return;
-		const before = a.grade;
 		closeMenu();
-		if (before === (g ?? undefined)) return;
-		a.grade = g ?? undefined;
-		just = a.id;
-		setTimeout(() => just === a.id && (just = null), 700);
-		if (!(await save(a, { grade: g }))) a.grade = before;
+		if ((a.grade ?? null) === g) return;
+		change(a, { grade: g }, g ? `${g} star${g === 1 ? '' : 's'}` : 'Grade cleared');
+		just = a.key;
+		setTimeout(() => just === a.key && (just = null), 700);
 	}
 
 	async function remove(a: Picture) {
 		if (!armed) return;
 		closeMenu();
-		leaving = a.id;
-		try {
-			// before the save: the reload it causes can come back sooner than its answer
-			sessionStorage.setItem(UNDO_KEY, JSON.stringify({ id: a.id, at: Date.now() }));
-		} catch {
-			/* private mode: the offer just does not outlive a reload */
-		}
-		const saved = save(a, { hidden: true });
+		leaving = a.key;
 		await new Promise((r) => setTimeout(r, 280));
-		a.hidden = true;
+		change(a, { hidden: true }, `Removed “${titleOf(a)}”`);
 		leaving = null;
-		if (!(await saved)) {
-			a.hidden = false;
-			sessionStorage.removeItem(UNDO_KEY);
-			return;
-		}
-		offerUndo(a.id);
-	}
-
-	/* Saving rewrites concept.json, and in dev that reloads this page's code under it. The offer to
-	   undo a removal is kept for a few seconds outside the component, so it is still there after. */
-	const UNDO_KEY = 'kingdom:concept-undo';
-	function offerUndo(id: string) {
-		const a = art.find((x) => x.id === id);
-		if (!a) return;
-		say(ko ? `“${titleOf(a)}” 내렸다.` : `Removed “${titleOf(a)}”.`, async () => {
+		say(ko ? `“${titleOf(a)}” 내렸다.` : `Removed “${titleOf(a)}”.`, () => {
 			note = null;
-			sessionStorage.removeItem(UNDO_KEY);
-			a.hidden = false;
-			if (!(await save(a, { hidden: false }))) a.hidden = true;
+			undoStep();
 		});
 	}
+
+	/* Undo and redo, for every change made on this page: ⌘Z and ⇧⌘Z, or the arrows in the bar. */
+	function undoStep() {
+		const step = undo();
+		if (step) say(ko ? `되돌렸다: ${step.label}` : `Undone: ${step.label}`);
+	}
+	function redoStep() {
+		const step = redo();
+		if (step) say(ko ? `다시 했다: ${step.label}` : `Redone: ${step.label}`);
+	}
+	function onwindowkey(e: KeyboardEvent) {
+		if (!pictureEdits.editor || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z') return;
+		const t = e.target as HTMLElement | null;
+		if (t?.closest('input, textarea, [contenteditable="true"]')) return;
+		e.preventDefault();
+		if (e.shiftKey) redoStep();
+		else undoStep();
+	}
 	onMount(() => {
-		try {
-			const kept = JSON.parse(sessionStorage.getItem(UNDO_KEY) ?? 'null') as { id: string; at: number } | null;
-			if (kept && Date.now() - kept.at < 6000) offerUndo(kept.id);
-		} catch {
-			/* nothing kept */
-		}
+		void initPictureEdits();
+		const bye = () => flushNow();
+		addEventListener('pagehide', bye);
+		return () => removeEventListener('pagehide', bye);
 	});
 
 	function oncontext(e: MouseEvent, a: Picture) {
@@ -588,8 +597,8 @@
 	}
 
 	/** A finger held still on a picture opens the same menu (iOS sends no contextmenu). */
-	function ondown(e: PointerEvent, a: Picture) {
-		if (e.pointerType === 'mouse') return;
+	function ondown(e: PointerEvent, a: Picture, group: string) {
+		if (e.pointerType === 'mouse' || e.pointerType === 'pen') return startPress(e, a, group);
 		held = false;
 		downAt = { x: e.clientX, y: e.clientY };
 		clearTimeout(hold);
@@ -613,8 +622,9 @@
 		if (!menu) return;
 		if (e.key === 'Escape') closeMenu();
 		else if (e.key === 'p' || e.key === 'P') void showPrompt(menu.art);
-		else if (dev && !menu.art.still && /^[1-5]$/.test(e.key)) void setGrade(menu.art, Number(e.key) as Grade);
-		else if (dev && !menu.art.still && e.key === '0') void setGrade(menu.art, null);
+		else if (pictureEdits.editor && /^[1-5]$/.test(e.key)) setGrade(menu.art, Number(e.key) as Grade);
+		else if (pictureEdits.editor && e.key === '0') setGrade(menu.art, null);
+		else if (pictureEdits.editor && (e.key === 'n' || e.key === 'N')) openAsk(menu.art);
 		else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 			const items = [...(menuEl?.querySelectorAll<HTMLElement>('button, a') ?? [])];
 			const at = items.indexOf(document.activeElement as HTMLElement);
@@ -654,6 +664,7 @@
 	}
 
 	function show(a: Picture, from?: EventTarget | null) {
+		if (dragged) return;
 		if (held) {
 			held = false;
 			return;
@@ -736,6 +747,276 @@
 		}
 	}
 
+	/*
+	 * Moving a picture by hand (the editor, with a mouse or pen): drag it to a new place in the wall.
+	 * Where it would land shows as a line between two pictures, and a label by the pointer says what
+	 * that place means: the year and age in story order, the nation's column, the group it joins.
+	 * Dropping it gives it that place (and, between two pictures of one place, a `rank` between
+	 * theirs), as one step the editor can undo.
+	 */
+	type Line = { left: number; top: number; width: number; height: number };
+	type Drop = { group: string; prev: Picture | null; next: Picture | null; line: Line; patch: PictureEdit; where: string; detail: string; near: string };
+	let press: { a: Picture; group: string; x: number; y: number } | null = null;
+	let drag = $state<{ a: Picture; group: string; x: number; y: number; target: Drop | null } | null>(null);
+	let dragged = false;
+	let landed = $state<string | null>(null);
+	const columnsView = $derived(order === 'nation' && layout === 'columns');
+	const tagView = $derived(order === 'theme' || (order === 'nation' && !columnsView) || order === 'person');
+	const canDrag = $derived(pictureEdits.editor && order !== 'grade' && !selecting);
+
+	/** The pictures of one group on the page, in their order. */
+	function listFor(group: string): Picture[] {
+		if (columnsView) {
+			const [bk, ck] = group.split('/');
+			const b = blocks.find((x) => x.key === bk);
+			if (!b) return [];
+			return ck === 'loose' ? b.loose : (b.cols.find((c) => c.id === ck)?.items ?? []);
+		}
+		if (tagView) return tagged.find((g) => g.key === group)?.items ?? [];
+		if (order === 'episode') return groups.find((g) => g.key === group)?.items ?? [];
+		return shown;
+	}
+
+	/** What dropping `a` between `prev` and `next` in `group` changes. */
+	function placePatch(a: Picture, group: string, prev: Picture | null, next: Picture | null): PictureEdit {
+		const patch: PictureEdit = {};
+		const placed = order === 'time' || order === 'episode' || columnsView;
+		const samePlace = (p: Picture, q: Picture) =>
+			!placed || (orderOf(p) === orderOf(q) && yearOf(p) === yearOf(q) && (order !== 'episode' || placeOf(p) === placeOf(q)));
+		patch.rank =
+			prev && next && samePlace(prev, next)
+				? (rankOf(prev) + rankOf(next)) / 2
+				: prev
+					? rankOf(prev) + 0.5
+					: next
+						? rankOf(next) - 0.5
+						: rankOf(a);
+		const ref = prev ?? next;
+		if (placed && ref) {
+			patch.year = ref.year ?? null;
+			patch.era = ref.era ?? null;
+			patch.sub = ref.sub ?? null;
+			if (order === 'episode') patch.episode = ref.episode ?? null;
+		}
+		if (columnsView) {
+			const [bk, ck] = group.split('/');
+			const cols = CONCEPT_COLUMNS[bk] ?? [];
+			const col = cols.find((c) => c.id === ck);
+			if (ck === 'loose') patch.nations = null;
+			else if (col?.nations?.length) {
+				const keep = (a.nations ?? []).filter((n) => !cols.some((c) => c.nations?.includes(n)));
+				patch.nations = [col.nations[0], ...keep];
+			}
+			if (!ref && conceptPeriod(a) !== bk) {
+				const p = CONCEPT_PERIODS.find((x) => x.id === bk);
+				if (p?.from != null) Object.assign(patch, { year: p.from, era: null, sub: null });
+			}
+		}
+		if (tagView && drag && group !== drag.group) {
+			const field = order === 'theme' ? 'themes' : order === 'nation' ? 'nations' : 'people';
+			const list = (field === 'people' ? peopleOf(a) : (a[field] ?? [])).filter((x) => x !== drag!.group);
+			if (group) list.unshift(group);
+			patch[field] = list.length ? [...new Set(list)] : null;
+		}
+		return patch;
+	}
+
+	/** The words by the pointer: where the picture would land. */
+	function describe(a: Picture, patch: PictureEdit, group: string, prev: Picture | null, next: Picture | null) {
+		const p = applyEdit(a, patch);
+		const near = prev ? (ko ? `‘${titleOf(prev)}’ 다음` : `after ‘${titleOf(prev)}’`) : next ? (ko ? `‘${titleOf(next)}’ 앞` : `before ‘${titleOf(next)}’`) : '';
+		if (tagView) {
+			const g = tagged.find((x) => x.key === group);
+			const what = order === 'theme' ? (ko ? '주제' : 'Theme') : order === 'nation' ? (ko ? '나라' : 'Nation') : ko ? '인물' : 'Character';
+			return { where: g?.label ?? group, detail: group === drag?.group ? (ko ? '자리만 바꾼다' : 'Same group, new place') : what, near };
+		}
+		if (order === 'added') return { where: ko ? '자리 옮기기' : 'New place', detail: '', near };
+		const at = conceptPlace(p);
+		const era = at.era >= 0 ? CONCEPT_ERAS[at.era] : null;
+		const sub = era && at.sub >= 0 ? era.subs![at.sub] : null;
+		const parts = [era && (ko ? era.ko : era.en), sub && (ko ? sub.ko : sub.en)].filter(Boolean) as string[];
+		if (columnsView) {
+			const [bk, ck] = group.split('/');
+			const col = CONCEPT_COLUMNS[bk]?.find((c) => c.id === ck);
+			parts.unshift(col ? (ko ? col.ko : col.en) : ko ? '나라 없음' : 'No nation');
+		}
+		if (order === 'episode' && p.episode) parts.push(p.episode);
+		return { where: p.year != null ? yearLabel(p.year) : era ? (ko ? era.ko : era.en) : ko ? '때를 모름' : 'No year', detail: parts.join(' · '), near };
+	}
+
+	function dropAt(x: number, y: number): Drop | null {
+		if (!drag) return null;
+		const el = document.elementFromPoint(x, y) as HTMLElement | null;
+		const host = el?.closest<HTMLElement>('[data-group]');
+		if (!el || !host) return drag.target;
+		const group = host.dataset.group ?? '';
+		const list = listFor(group).filter((p) => p.key !== drag!.a.key);
+		const stack = host.classList.contains('col');
+		const cell = el.closest<HTMLElement>('[data-key]');
+		let prev: Picture | null = null;
+		let next: Picture | null = null;
+		let line: Line;
+		if (cell && host.contains(cell)) {
+			const t = list.find((p) => p.key === cell.dataset.key);
+			if (!t) return drag.target; // over itself
+			const r = cell.getBoundingClientRect();
+			const i = list.indexOf(t);
+			const before = stack ? y < r.top + r.height / 2 : x < r.left + r.width / 2;
+			[prev, next] = before ? [list[i - 1] ?? null, t] : [t, list[i + 1] ?? null];
+			line = stack
+				? { left: r.left, top: before ? r.top : r.bottom, width: r.width, height: 0 }
+				: { left: before ? r.left : r.right, top: r.top, width: 0, height: r.height };
+		} else {
+			prev = list.at(-1) ?? null;
+			const last = prev && host.querySelector(`[data-key="${CSS.escape(prev.key)}"]`)?.getBoundingClientRect();
+			const r = host.getBoundingClientRect();
+			line = last
+				? stack
+					? { left: last.left, top: last.bottom, width: last.width, height: 0 }
+					: { left: last.right, top: last.top, width: 0, height: last.height }
+				: { left: r.left, top: r.top + 28, width: r.width, height: 0 };
+		}
+		const patch = placePatch(drag.a, group, prev, next);
+		return { group, prev, next, line, patch, ...describe(drag.a, patch, group, prev, next) };
+	}
+
+	function startPress(e: PointerEvent, a: Picture, group: string) {
+		if (!canDrag || e.button !== 0) return;
+		press = { a, group, x: e.clientX, y: e.clientY };
+	}
+	let scrollFrame = 0;
+	function autoScroll() {
+		scrollFrame = 0;
+		if (!drag) return;
+		const edge = 90;
+		const dy = drag.y < edge ? -(edge - drag.y) : drag.y > innerHeight - edge ? drag.y - (innerHeight - edge) : 0;
+		if (dy) {
+			scrollBy(0, dy / 4);
+			drag.target = dropAt(drag.x, drag.y);
+			scrollFrame = requestAnimationFrame(autoScroll);
+		}
+	}
+	function onwindowmove(e: PointerEvent) {
+		if (drag) {
+			drag.x = e.clientX;
+			drag.y = e.clientY;
+			drag.target = dropAt(e.clientX, e.clientY);
+			if (!scrollFrame) scrollFrame = requestAnimationFrame(autoScroll);
+			return;
+		}
+		if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 7) {
+			drag = { a: press.a, group: press.group, x: e.clientX, y: e.clientY, target: null };
+			press = null;
+			getSelection()?.removeAllRanges();
+		}
+	}
+	function onwindowup() {
+		press = null;
+		if (!drag) return;
+		const d = drag;
+		drag = null;
+		dragged = true;
+		setTimeout(() => (dragged = false), 0);
+		const t = d.target;
+		if (!t) return;
+		const done = change(d.a, t.patch, `${titleOf(d.a)} → ${t.where}`);
+		if (done.length) flash(d.a.key);
+	}
+	function cancelDrag() {
+		press = null;
+		drag = null;
+	}
+	function flash(key: string) {
+		landed = key;
+		setTimeout(() => landed === key && (landed = null), 1600);
+	}
+	/** Bring a picture that just moved into view, once it has slid to its new place. */
+	async function bringIntoView(key: string) {
+		const i = shown.findIndex((p) => p.key === key);
+		if (i >= limit) limit = i + STRETCH;
+		await tick();
+		await new Promise((r) => setTimeout(r, 480));
+		const el = document.querySelector(`[data-key="${CSS.escape(key)}"]`);
+		el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+		flash(key);
+	}
+
+	/*
+	 * A note in words: right-click a picture, "Tell it more", and write what is true of it
+	 * ("this is 660, and it is Gyebek, not Kim Yushin"). A model turns the note into new labels,
+	 * a year and a place; they are laid over the picture as one undoable step, and the wall moves it.
+	 */
+	let ask = $state<{ a: Picture; x: number; y: number; text: string; busy: boolean; error: string } | null>(null);
+	let askEl = $state<HTMLTextAreaElement | null>(null);
+	function openAsk(a: Picture) {
+		const at = menu ?? { x: innerWidth / 2 - 180, y: innerHeight / 3 };
+		armed = true;
+		menu = null;
+		const w = Math.min(380, innerWidth - 16);
+		ask = {
+			a,
+			x: Math.max(8, Math.min(at.x - 40, innerWidth - w - 8)),
+			y: Math.max(8, Math.min(at.y, innerHeight - 260)),
+			text: '',
+			busy: false,
+			error: ''
+		};
+		void tick().then(() => askEl?.focus());
+	}
+	const currentOf = (a: Picture) => ({
+		title: a.title,
+		subject: a.subject,
+		year: a.year,
+		era: a.era,
+		sub: a.sub,
+		episode: a.episode,
+		people: peopleOf(a),
+		nations: a.nations,
+		themes: a.themes,
+		kind: a.kind,
+		source: sourceLabel(a)
+	});
+	async function sendAsk() {
+		if (!ask || ask.busy || !ask.text.trim()) return;
+		ask.busy = true;
+		ask.error = '';
+		const a = ask.a;
+		const text = ask.text.trim();
+		try {
+			const { edit, summary } = await noteToEdit(text, currentOf(a));
+			const done = change(a, edit, summary || (ko ? '메모' : 'Note'));
+			ask = null;
+			say(summary || (ko ? '고쳤다.' : 'Updated.'), done.length ? () => ((note = null), undoStep()) : undefined);
+			if (done.length) await bringIntoView(a.key);
+		} catch (err) {
+			if (ask) {
+				ask.busy = false;
+				ask.error = err instanceof Error ? err.message : String(err);
+			}
+		}
+	}
+	function askKey(e: KeyboardEvent) {
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			if (!ask?.busy) ask = null;
+		} else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+			e.preventDefault();
+			void sendAsk();
+		}
+	}
+
+	/* On the live site, the editor gives a key once (with ?edit=true) and may then change the wall. */
+	let keyText = $state('');
+	let keyError = $state('');
+	async function giveKey(e: SubmitEvent) {
+		e.preventDefault();
+		keyError = '';
+		if (await signIn(keyText)) {
+			keyText = '';
+			say(ko ? '이제 고칠 수 있다.' : 'You can edit now.');
+		} else keyError = ko ? '맞는 열쇠가 아니다.' : 'That is not the key.';
+	}
+
 	function step(by: number) {
 		if (!open) return;
 		const i = shown.indexOf(open);
@@ -748,7 +1029,15 @@
 	}
 </script>
 
-<svelte:window onclick={outside} onpointerup={onup} onpointercancel={onup} bind:scrollY bind:innerHeight={viewH} />
+<svelte:window
+	onclick={outside}
+	onpointerup={() => (onup(), onwindowup())}
+	onpointercancel={() => (onup(), cancelDrag())}
+	onpointermove={onwindowmove}
+	onkeydown={(e) => (drag && e.key === 'Escape' ? cancelDrag() : onwindowkey(e))}
+	bind:scrollY
+	bind:innerHeight={viewH}
+/>
 
 <svelte:head>
 	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : ''} · King for All</title>
@@ -760,17 +1049,21 @@
 	/>
 </svelte:head>
 
-{#snippet tile(a: Picture)}
+{#snippet tile(a: Picture, group: string)}
 	{@const src = pictureSrc(a)}
 		<button
 			type="button"
 			class="tile"
-			class:leaving={leaving === a.id}
+			class:leaving={leaving === a.key}
 			class:picked={menu?.art === a || selected.has(a.key)}
+			class:lifted={drag?.a.key === a.key}
+			class:landed={landed === a.key}
+			class:grab={canDrag}
 			style:--tone={a.still?.tone}
 			onclick={(e) => show(a, e.currentTarget)}
 			oncontextmenu={(e) => oncontext(e, a)}
-			onpointerdown={(e) => ondown(e, a)}
+			ondragstart={(e) => e.preventDefault()}
+			onpointerdown={(e) => ondown(e, a, group)}
 			onpointermove={onmove}
 			onpointerup={onup}
 			onpointercancel={onup}
@@ -805,8 +1098,8 @@
 					{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
 					<span class="src">{sourceLabel(a, ko)}</span>
 					{#if a.grade}
-						<span class="pips" class:pop={just === a.id} role="img" aria-label={ko ? `점수 ${a.grade}` : `Grade ${a.grade} of 5`}>
-							{#each GRADES as n (n)}<i class:on={n <= a.grade}></i>{/each}
+						<span class="pips" class:pop={just === a.key} role="img" aria-label={ko ? `별 ${a.grade}개` : `${a.grade} of 5 stars`}>
+							{#each GRADES as n (n)}<i class:on={n <= a.grade}>★</i>{/each}
 						</span>
 					{/if}
 				</span>
@@ -816,11 +1109,11 @@
 		</button>
 {/snippet}
 
-{#snippet wall(items: Picture[], onlayout?: (tops: number[], node: HTMLElement) => void)}
-	<ul class="grid" use:masonry={{ onlayout }}>
+{#snippet wall(items: Picture[], group: string, onlayout?: (tops: number[], node: HTMLElement) => void)}
+	<ul class="grid" data-group={group} use:masonry={{ onlayout }}>
 		{#each items as a (a.key)}
-			<li data-ratio={a.ratio ?? 0.8}>
-				{@render tile(a)}
+			<li data-ratio={a.ratio ?? 0.8} data-key={a.key}>
+				{@render tile(a, group)}
 			</li>
 		{/each}
 	</ul>
@@ -970,6 +1263,65 @@
 					</div>
 				</details>
 
+				{#if pictureEdits.editor}
+					<div class="history" role="group" aria-label={ko ? '되돌리기' : 'History'}>
+						<button
+							type="button"
+							class="icon-btn"
+							disabled={!pictureEdits.past.length}
+							title={pictureEdits.past.length ? `${ko ? '되돌리기' : 'Undo'}: ${pictureEdits.past.at(-1)?.label} (⌘Z)` : ko ? '되돌릴 것이 없다' : 'Nothing to undo'}
+							aria-label={ko ? '되돌리기' : 'Undo'}
+							onclick={undoStep}
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">undo</span>
+						</button>
+						<button
+							type="button"
+							class="icon-btn"
+							disabled={!pictureEdits.future.length}
+							title={pictureEdits.future.length ? `${ko ? '다시 하기' : 'Redo'}: ${pictureEdits.future.at(-1)?.label} (⇧⌘Z)` : ko ? '다시 할 것이 없다' : 'Nothing to redo'}
+							aria-label={ko ? '다시 하기' : 'Redo'}
+							onclick={redoStep}
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">redo</span>
+						</button>
+						<span
+							class="saved"
+							class:busy={pictureEdits.saving || pictureEdits.pending}
+							class:bad={!!pictureEdits.error || !pictureEdits.canSave}
+							title={pictureEdits.error || (!pictureEdits.canSave ? 'This server cannot save: GITHUB_TOKEN is not set' : '')}
+						>
+							{#if !pictureEdits.canSave}
+								{ko ? '저장 안 됨' : 'Not saving'}
+							{:else if pictureEdits.error}
+								{ko ? '저장 실패, 다시 시도' : 'Save failed, retrying'}
+							{:else if pictureEdits.saving || pictureEdits.pending}
+								{ko ? '저장 중' : 'Saving'}
+							{:else if pictureEdits.past.length}
+								{ko ? '저장됨' : 'Saved'}
+							{/if}
+						</span>
+					</div>
+				{:else if editUi.enabled}
+					<details class="pop key">
+						<summary>
+							<span class="material-symbols-outlined" aria-hidden="true">lock</span>{ko ? '편집' : 'Edit'}
+						</summary>
+						<form class="panel" onsubmit={giveKey}>
+							<label>
+								<span>{ko ? '편집 열쇠' : 'Editor key'}</span>
+								<!-- svelte-ignore a11y_autofocus -->
+								<input type="password" autocomplete="current-password" bind:value={keyText} autofocus />
+							</label>
+							{#if keyError}<p class="key-error" role="alert">{keyError}</p>{/if}
+							<button type="submit" class="clear">{ko ? '들어가기' : 'Sign in'}</button>
+						</form>
+					</details>
+				{/if}
+				{#if pictureEdits.editor && !dev}
+					<button type="button" class="tool-btn" onclick={signOut}>{ko ? '나가기' : 'Sign out'}</button>
+				{/if}
+
 				{#if editUi.enabled && tab === 'stills'}
 					<button type="button" class="tool-btn" class:on={selecting} aria-pressed={selecting} onclick={toggleSelectMode}>
 						{selecting ? (ko ? '끝' : 'Done') : ko ? '고르기' : 'Select'}
@@ -996,7 +1348,7 @@
 	{:else if !shown.length}
 		<p class="none">{ko ? '이 갈래에는 아직 그림이 없다.' : 'Nothing under this heading yet.'}</p>
 	{:else if order === 'time'}
-		{@render wall(shown.slice(0, limit), (t, node) => {
+		{@render wall(shown.slice(0, limit), 'all', (t, node) => {
 			tops = t;
 			gridEl = node;
 		})}
@@ -1006,10 +1358,12 @@
 			{#if b.cols.length}
 				<div class="cols" style:--n={b.cols.length}>
 					{#each b.cols as c (c.id)}
-						<section class="col" class:bare={!c.items.length}>
+						<section class="col" class:bare={!c.items.length} data-group={`${b.key}/${c.id}`}>
 							<h3>{c.label} <span class="n">{c.items.length}</span></h3>
 							{#each c.items as a (a.key)}
-								<div class="cell" style:aspect-ratio={a.ratio ?? 0.8}>{@render tile(a)}</div>
+								<div class="cell" data-key={a.key} style:aspect-ratio={a.ratio ?? 0.8} animate:flip={{ duration: 420 }}>
+									{@render tile(a, `${b.key}/${c.id}`)}
+								</div>
 							{/each}
 						</section>
 					{/each}
@@ -1017,13 +1371,13 @@
 			{/if}
 			{#if b.loose.length}
 				{#if b.cols.length}<h3 class="loose">{ko ? '나라가 정해지지 않은 그림' : 'No nation named'}</h3>{/if}
-				{@render wall(b.loose)}
+				{@render wall(b.loose, `${b.key}/loose`)}
 			{/if}
 		{/each}
 	{:else if order === 'theme' || order === 'nation' || order === 'person'}
 		{#each budget(tagged) as g (g.key)}
 			<h2 class="ep">{g.label} <span class="ep-year">{g.items.length}</span></h2>
-			{@render wall(g.items)}
+			{@render wall(g.items, g.key)}
 		{/each}
 	{:else}
 		{#each budget(groups) as g (g.key)}
@@ -1037,7 +1391,7 @@
 					{/if}
 				</h2>
 			{/if}
-			{@render wall(g.items)}
+			{@render wall(g.items, order === 'episode' ? g.key : 'all')}
 		{/each}
 	{/if}
 
@@ -1082,30 +1436,35 @@
 		onkeydown={menuKey}
 	>
 		<p class="menu-title">{titleOf(a)}</p>
-		{#if dev && !a.still}
-		<div class="grades" role="group" onpointerleave={() => (hot = null)}>
+		{#if pictureEdits.editor}
+		<div class="grades" role="group" aria-label={ko ? '별점' : 'Stars'} onpointerleave={() => (hot = null)}>
 			{#each GRADES as n (n)}
 				<button
 					type="button"
 					role="menuitemradio"
 					aria-checked={a.grade === n}
-					aria-label={ko ? `${n}점` : `Grade ${n}`}
+					aria-label={ko ? `별 ${n}개` : `${n} star${n === 1 ? '' : 's'}`}
 					class:lit={n <= (hot ?? a.grade ?? 0)}
 					style:--i={n}
 					onpointerenter={() => (hot = n)}
 					onfocus={() => (hot = n)}
 					onclick={() => setGrade(a, n)}
 				>
-					{n}
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" /></svg>
 				</button>
 			{/each}
 		</div>
 		{#if a.grade}
 			<button type="button" role="menuitem" class="row" onclick={() => setGrade(a, null)}>
 				<span class="material-symbols-outlined" aria-hidden="true">backspace</span>
-				{ko ? '점수 지우기' : 'Clear grade'}
+				{ko ? '별점 지우기' : 'Clear the stars'}
 			</button>
 		{/if}
+		<button type="button" role="menuitem" class="row ai" onclick={() => openAsk(a)}>
+			<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+			{ko ? '이 그림에 대해 알려 주기' : 'Tell it more…'}
+			<kbd>N</kbd>
+		</button>
 		{/if}
 		<button type="button" role="menuitem" class="row" onclick={() => showPrompt(a)}>
 			<span class="material-symbols-outlined" aria-hidden="true">notes</span>
@@ -1133,11 +1492,72 @@
 				{ko ? '원본 크기로 열기' : 'Open full size'}
 			</a>
 		{/if}
-		{#if dev && !a.still}
+		{#if pictureEdits.editor}
 			<button type="button" role="menuitem" class="row danger" onclick={() => remove(a)}>
 				<span class="material-symbols-outlined" aria-hidden="true">delete</span>
 				{ko ? '이 그림 내리기' : 'Remove from the page'}
 			</button>
+		{/if}
+	</div>
+{/if}
+
+{#if ask}
+	<div class="scrim" role="presentation" onpointerdown={() => !ask?.busy && (ask = null)}></div>
+	<div class="ask" class:busy={ask.busy} style:left="{ask.x}px" style:top="{ask.y}px" role="dialog" aria-label={ko ? '그림에 대해 알려 주기' : 'Tell it more'}>
+		<div class="ask-inner">
+			<p class="ask-head">
+				<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+				<span class="ask-title">{titleOf(ask.a)}</span>
+			</p>
+			<p class="ask-now">
+				{ask.a.year != null ? yearLabel(ask.a.year) : ko ? '때 모름' : 'No year'} · {peopleOf(ask.a).map(nameOf).join(', ') || (ko ? '인물 없음' : 'No one named')}
+			</p>
+			<textarea
+				bind:this={askEl}
+				bind:value={ask.text}
+				rows="3"
+				disabled={ask.busy}
+				placeholder={ko
+					? '예: 사실 660년이고, 김유신이 아니라 계백이다'
+					: 'e.g. This is actually 660, and it shows Gyebek, not Kim Yushin'}
+				onkeydown={askKey}
+			></textarea>
+			{#if ask.error}<p class="ask-error" role="alert">{ask.error}</p>{/if}
+			<div class="ask-foot">
+				<span class="ask-hint">{ask.busy ? (ko ? '읽는 중' : 'Reading the note') : ko ? 'Enter로 보내기' : 'Enter to send · Esc to close'}</span>
+				<button type="button" class="ask-go" disabled={ask.busy || !ask.text.trim()} onclick={sendAsk} aria-label={ko ? '보내기' : 'Send'}>
+					<span class="material-symbols-outlined" aria-hidden="true">{ask.busy ? 'progress_activity' : 'arrow_upward'}</span>
+				</button>
+			</div>
+		</div>
+	</div>
+{/if}
+
+{#if drag}
+	{@const t = drag.target}
+	{#if t}
+		<div
+			class="drop-line"
+			class:across={t.line.height === 0}
+			style:left="{t.line.left}px"
+			style:top="{t.line.top}px"
+			style:width="{t.line.width || 0}px"
+			style:height="{t.line.height || 0}px"
+			aria-hidden="true"
+		></div>
+	{/if}
+	<div class="drag-tag" style:left="{drag.x}px" style:top="{drag.y}px" aria-live="polite">
+		{#if drag.a.still}
+			<img {...storyImg(drag.a.still.src, { kind: 'thumb', alt: '', sizes: '96px', widths: [256] })} />
+		{:else if pictureSrc(drag.a)}
+			<img src={pictureSrc(drag.a)} alt="" />
+		{/if}
+		{#if t}
+			<span class="dt-where">{t.where}</span>
+			{#if t.detail}<span class="dt-detail">{t.detail}</span>{/if}
+			{#if t.near}<span class="dt-near">{t.near}</span>{/if}
+		{:else}
+			<span class="dt-detail">{ko ? '놓을 곳 위로' : 'Over a place to drop it'}</span>
 		{/if}
 	</div>
 {/if}
@@ -1649,6 +2069,17 @@
 		overflow: hidden;
 	}
 
+	/* A picture that moves (dragged, relabelled, or the wall reflowing round it) slides to its new place. */
+	@media (prefers-reduced-motion: no-preference) {
+		.grid:global(.ready) li {
+			transition:
+				left 460ms cubic-bezier(0.2, 0.8, 0.2, 1),
+				top 460ms cubic-bezier(0.2, 0.8, 0.2, 1),
+				width 460ms cubic-bezier(0.2, 0.8, 0.2, 1),
+				height 460ms cubic-bezier(0.2, 0.8, 0.2, 1);
+		}
+	}
+
 	.grid:not(:global(.ready)) li {
 		visibility: hidden;
 	}
@@ -1882,7 +2313,7 @@
 	}
 
 	.cap .pips i:not(.on) {
-		background: rgb(255 255 255 / 0.3);
+		color: rgb(255 255 255 / 0.28);
 	}
 
 	.meta {
@@ -1892,21 +2323,22 @@
 		min-height: 0.8rem;
 	}
 
-	/* The grade: five small dots under the caption, as many filled as the grade. */
+	/* The grade: five small stars under the caption, as many lit as the grade. */
 	.pips {
 		display: inline-flex;
-		gap: 3px;
+		gap: 1px;
 	}
 
 	.pips i {
-		width: 4px;
-		height: 4px;
-		border-radius: 50%;
-		background: color-mix(in srgb, var(--fg-dim) 28%, transparent);
+		font-style: normal;
+		font-size: 0.62rem;
+		line-height: 1;
+		color: color-mix(in srgb, var(--fg-dim) 28%, transparent);
 	}
 
 	.pips i.on {
-		background: var(--grade);
+		color: var(--grade);
+		text-shadow: 0 0 6px color-mix(in srgb, var(--grade) 55%, transparent);
 	}
 
 	.pips.pop i.on {
@@ -2015,14 +2447,13 @@
 	}
 
 	.grades button {
+		display: grid;
+		place-items: center;
 		aspect-ratio: 1;
-		border: 1px solid var(--hairline);
-		border-radius: 50%;
+		padding: 0;
+		border: 0;
 		background: none;
 		color: var(--fg-dim);
-		font-family: var(--serif);
-		font-size: 0.86rem;
-		font-variant-numeric: lining-nums;
 		cursor: pointer;
 		animation: grade-in 320ms cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
 		animation-delay: calc(var(--i) * 28ms + 40ms);
@@ -2041,10 +2472,26 @@
 		}
 	}
 
+	.grades svg {
+		width: 78%;
+		height: 78%;
+		fill: transparent;
+		stroke: currentColor;
+		stroke-width: 1.4;
+		stroke-linejoin: round;
+		transition:
+			fill 140ms ease,
+			stroke 140ms ease,
+			filter 200ms ease;
+	}
+
 	.grades button.lit {
-		border-color: var(--grade);
-		background: var(--grade);
-		color: #fff;
+		color: var(--grade);
+	}
+
+	.grades button.lit svg {
+		fill: var(--grade);
+		filter: drop-shadow(0 0 5px color-mix(in srgb, var(--grade) 60%, transparent));
 	}
 
 	.grades button:hover,
@@ -2053,8 +2500,8 @@
 		outline: none;
 	}
 
-	.grades button[aria-checked='true'] {
-		box-shadow: 0 0 0 2px color-mix(in srgb, var(--grade) 35%, transparent);
+	.grades button[aria-checked='true'] svg {
+		stroke: #fff6dc;
 	}
 
 	.menu .row {
@@ -2425,5 +2872,433 @@
 		background: rgb(255 255 255 / 0.12);
 		color: #f4f1ea;
 		cursor: pointer;
+	}
+
+	/* ---- editing: history, sign-in ---- */
+	.history {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.1rem;
+	}
+
+	.icon-btn {
+		display: grid;
+		place-items: center;
+		width: 1.6rem;
+		height: 1.6rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: var(--fg-dim);
+		cursor: pointer;
+		transition:
+			background 140ms ease,
+			color 140ms ease,
+			opacity 140ms ease;
+	}
+
+	.icon-btn .material-symbols-outlined {
+		font-size: 1.05rem;
+	}
+
+	.icon-btn:hover:not(:disabled) {
+		background: rgb(255 255 255 / 0.1);
+		color: var(--fg-strong);
+	}
+
+	.icon-btn:disabled {
+		opacity: 0.3;
+		cursor: default;
+	}
+
+	.saved {
+		margin-left: 0.35rem;
+		font-size: 0.66rem;
+		color: var(--fg-faint);
+		transition: color 200ms ease;
+	}
+
+	.saved.busy {
+		color: var(--grade);
+		animation: breathe 1.2s ease-in-out infinite;
+	}
+
+	.saved.bad {
+		color: #e07a5f;
+	}
+
+	@keyframes breathe {
+		50% {
+			opacity: 0.45;
+		}
+	}
+
+	.key summary {
+		align-items: center;
+	}
+
+	.key summary .material-symbols-outlined {
+		font-size: 0.9rem;
+	}
+
+	.key input {
+		padding: 0.25rem 0;
+		border: 0;
+		border-bottom: 1px solid var(--hairline);
+		background: none;
+		color: var(--fg-strong);
+		font: inherit;
+		outline: none;
+	}
+
+	.key-error {
+		margin: 0;
+		color: #e07a5f;
+	}
+
+	/* ---- dragging a picture ---- */
+	.tile.lifted {
+		opacity: 0.28;
+		filter: saturate(0.4);
+		transition:
+			opacity 160ms ease,
+			filter 160ms ease;
+	}
+
+	.tile.landed::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		box-shadow: inset 0 0 0 2px var(--grade);
+		pointer-events: none;
+		animation: landed 1.6s ease-out forwards;
+	}
+
+	@keyframes landed {
+		0% {
+			box-shadow:
+				inset 0 0 0 2px var(--grade),
+				inset 0 0 40px color-mix(in srgb, var(--grade) 55%, transparent);
+		}
+		100% {
+			box-shadow:
+				inset 0 0 0 2px transparent,
+				inset 0 0 0 transparent;
+		}
+	}
+
+	:global(body:has(.drag-tag)),
+	:global(body:has(.drag-tag) *) {
+		cursor: grabbing !important;
+		user-select: none;
+	}
+
+	.drop-line {
+		position: fixed;
+		z-index: 70;
+		width: 3px;
+		margin-left: -1.5px;
+		border-radius: 3px;
+		background: #f2c14e;
+		box-shadow:
+			0 0 0 1px rgb(0 0 0 / 0.5),
+			0 0 14px 2px color-mix(in srgb, #f2c14e 70%, transparent);
+		pointer-events: none;
+		transition:
+			left 110ms ease,
+			top 110ms ease,
+			width 110ms ease,
+			height 110ms ease;
+	}
+
+	.drop-line.across {
+		height: 3px !important;
+		margin: -1.5px 0 0;
+	}
+
+	.drop-line::before,
+	.drop-line::after {
+		content: '';
+		position: absolute;
+		width: 9px;
+		height: 9px;
+		border-radius: 50%;
+		background: #f2c14e;
+		left: 50%;
+		translate: -50% -50%;
+	}
+
+	.drop-line::before {
+		top: 0;
+	}
+
+	.drop-line::after {
+		top: 100%;
+	}
+
+	.drop-line.across::before,
+	.drop-line.across::after {
+		top: 50%;
+		left: 0;
+	}
+
+	.drop-line.across::after {
+		left: 100%;
+	}
+
+	.drag-tag {
+		position: fixed;
+		z-index: 71;
+		display: grid;
+		grid-template-columns: auto;
+		justify-items: start;
+		gap: 0.15rem;
+		max-width: 17rem;
+		padding: 0.45rem 0.7rem 0.55rem 0.45rem;
+		border: 1px solid rgb(255 255 255 / 0.16);
+		border-radius: 12px;
+		background: rgb(14 13 12 / 0.82);
+		backdrop-filter: blur(14px) saturate(1.3);
+		box-shadow: 0 18px 50px rgb(0 0 0 / 0.55);
+		color: #f6f1e6;
+		font-family: var(--ui);
+		translate: 18px 18px;
+		pointer-events: none;
+		animation: tag-in 200ms cubic-bezier(0.2, 1.2, 0.3, 1);
+	}
+
+	@keyframes tag-in {
+		from {
+			opacity: 0;
+			scale: 0.8;
+		}
+	}
+
+	.drag-tag img {
+		width: 5.5rem;
+		max-height: 5.5rem;
+		margin-bottom: 0.25rem;
+		border-radius: 7px;
+		object-fit: cover;
+		rotate: -3deg;
+		box-shadow: 0 6px 18px rgb(0 0 0 / 0.5);
+	}
+
+	.dt-where {
+		font-family: var(--serif);
+		font-size: 1.25rem;
+		line-height: 1.1;
+		color: #f2c14e;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+
+	.dt-detail {
+		font-size: 0.72rem;
+		color: rgb(255 255 255 / 0.85);
+	}
+
+	.dt-near {
+		font-size: 0.64rem;
+		color: rgb(255 255 255 / 0.5);
+	}
+
+	/* ---- the note: a glass card with a slowly turning light round its edge ---- */
+	@property --turn {
+		syntax: '<angle>';
+		inherits: false;
+		initial-value: 0deg;
+	}
+
+	.ask {
+		--fg: #e6e1d6;
+		--fg-strong: #f6f1e6;
+		--fg-dim: rgb(255 255 255 / 0.6);
+		position: fixed;
+		z-index: 62;
+		width: min(380px, calc(100vw - 16px));
+		padding: 1.5px;
+		border-radius: 18px;
+		background: conic-gradient(from var(--turn), #f2c14e, #e07a5f, #9b7fd4, #5fb3c8, #f2c14e);
+		box-shadow:
+			0 24px 70px rgb(0 0 0 / 0.6),
+			0 0 40px color-mix(in srgb, #9b7fd4 22%, transparent);
+		animation:
+			ask-in 380ms cubic-bezier(0.2, 1.15, 0.3, 1),
+			turn 5s linear infinite;
+		color-scheme: dark;
+	}
+
+	.ask.busy {
+		animation:
+			ask-in 380ms cubic-bezier(0.2, 1.15, 0.3, 1),
+			turn 1.1s linear infinite;
+	}
+
+	@keyframes turn {
+		to {
+			--turn: 360deg;
+		}
+	}
+
+	@keyframes ask-in {
+		from {
+			opacity: 0;
+			scale: 0.92;
+			translate: 0 10px;
+			filter: blur(6px);
+		}
+	}
+
+	.ask-inner {
+		display: grid;
+		gap: 0.5rem;
+		padding: 0.85rem 0.9rem 0.7rem;
+		border-radius: 16.5px;
+		background: rgb(12 11 10 / 0.94);
+		backdrop-filter: blur(20px);
+	}
+
+	.ask-head {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		margin: 0;
+		font-family: var(--serif);
+		font-size: 0.86rem;
+		color: var(--fg-strong);
+	}
+
+	.ask-head .material-symbols-outlined {
+		font-size: 1.05rem;
+		background: linear-gradient(135deg, #f2c14e, #e07a5f 50%, #9b7fd4);
+		background-clip: text;
+		color: transparent;
+	}
+
+	.ask-title {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.ask-now {
+		margin: -0.2rem 0 0;
+		font-family: var(--ui);
+		font-size: 0.68rem;
+		color: var(--fg-dim);
+	}
+
+	.ask textarea {
+		resize: none;
+		padding: 0.55rem 0.65rem;
+		border: 1px solid rgb(255 255 255 / 0.12);
+		border-radius: 10px;
+		background: rgb(255 255 255 / 0.04);
+		color: var(--fg-strong);
+		font-family: var(--serif);
+		font-size: 0.9rem;
+		line-height: 1.45;
+		outline: none;
+		transition:
+			border-color 160ms ease,
+			background 160ms ease;
+	}
+
+	.ask textarea:focus {
+		border-color: rgb(255 255 255 / 0.28);
+		background: rgb(255 255 255 / 0.06);
+	}
+
+	.ask.busy textarea {
+		color: transparent;
+		background: linear-gradient(100deg, rgb(255 255 255 / 0.04) 30%, rgb(255 255 255 / 0.16) 50%, rgb(255 255 255 / 0.04) 70%) 0 0 / 250% 100%;
+		background-clip: padding-box;
+		text-shadow: 0 0 0 rgb(246 241 230 / 0.55);
+		animation: sheen 1.3s linear infinite;
+	}
+
+	@keyframes sheen {
+		from {
+			background-position: 120% 0;
+		}
+		to {
+			background-position: -120% 0;
+		}
+	}
+
+	.ask-error {
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.7rem;
+		color: #e07a5f;
+	}
+
+	.ask-foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.ask-hint {
+		font-family: var(--ui);
+		font-size: 0.64rem;
+		color: rgb(255 255 255 / 0.4);
+	}
+
+	.ask-go {
+		display: grid;
+		place-items: center;
+		width: 1.9rem;
+		height: 1.9rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: #f6f1e6;
+		color: #111;
+		cursor: pointer;
+		transition:
+			scale 160ms cubic-bezier(0.3, 1.5, 0.5, 1),
+			opacity 160ms ease;
+	}
+
+	.ask-go:hover:not(:disabled) {
+		scale: 1.08;
+	}
+
+	.ask-go:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	.ask.busy .ask-go {
+		opacity: 1;
+	}
+
+	.ask.busy .ask-go .material-symbols-outlined {
+		animation: spin 0.9s linear infinite;
+	}
+
+	@keyframes spin {
+		to {
+			rotate: 360deg;
+		}
+	}
+
+	.menu .row.ai .material-symbols-outlined {
+		opacity: 1;
+		background: linear-gradient(135deg, #f2c14e, #e07a5f 50%, #9b7fd4);
+		background-clip: text;
+		color: transparent;
+	}
+
+	.menu kbd {
+		margin-left: auto;
+		padding: 0 0.3rem;
+		border: 1px solid var(--hairline);
+		border-radius: 4px;
+		font-family: var(--ui);
+		font-size: 0.6rem;
+		color: var(--fg-faint);
 	}
 </style>

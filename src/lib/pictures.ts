@@ -42,6 +42,14 @@ export type StillInfo = {
 export type Picture = ConceptArt & {
 	/** Unique across both tabs. */
 	key: string;
+	/**
+	 * The key its edits are kept under in `picture-edits.json`: `concept:<id>`, `cue:<slot id>`, or
+	 * the file for a God King still or an unused file. Unlike `key`, it does not move when the
+	 * chronicle around a still changes.
+	 */
+	ek: string;
+	/** Hand-set order among pictures of one place and year (see `$lib/pictureEdits`). */
+	rank?: number;
 	source: PicSource;
 	/** The model that made it, when known: "Midjourney V8.2". */
 	model?: string;
@@ -93,7 +101,7 @@ function nationsOf(people: string[]): string[] | undefined {
 }
 
 export function conceptPictures(art: ConceptArt[] = CONCEPT_ART): Picture[] {
-	return art.map((a) => ({ ...a, key: `concept:${a.id}`, source: 'concept' as const, model: a.model ?? 'Midjourney' }));
+	return art.map((a) => ({ ...a, key: `concept:${a.id}`, ek: `concept:${a.id}`, source: 'concept' as const, model: a.model ?? 'Midjourney' }));
 }
 
 export function cuePicture(im: StoryCueImage): Picture | null {
@@ -102,6 +110,7 @@ export function cuePicture(im: StoryCueImage): Picture | null {
 	const src = im.displayArt;
 	return {
 		key: im.key,
+		ek: `cue:${im.slot.id}`,
 		id: im.slot.id,
 		title: im.title,
 		kind: 'scene',
@@ -132,6 +141,7 @@ export function orphanPicture(o: OrphanedImage): Picture | null {
 	if (/nsfw/i.test(`${o.id} ${o.src}`)) return null;
 	return {
 		key: `orphan:${o.src}`,
+		ek: `orphan:${(o.src.split('?')[0] ?? o.src)}`,
 		id: o.id,
 		title: o.id,
 		kind: 'scene',
@@ -155,6 +165,7 @@ export function l3kPicture(still: Still): Picture | null {
 	const id = file.replace(/\.[^.]+$/, '') || 'l3k';
 	return {
 		key: `l3k:${still.src}`,
+		ek: `l3k:${(still.src.split('?')[0] ?? still.src)}`,
 		id,
 		title: still.episode?.trim() || still.caption.trim(),
 		kind: 'scene',
