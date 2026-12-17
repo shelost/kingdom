@@ -5,7 +5,7 @@ eyebrow: Midjourney studies Heewon starred, kept apart from the stills
 order: 20
 ---
 
-**CANON** (Heewon, 2026-12-14): the app has a section called **concept**, at `/concept`, for concept art made in Midjourney. It holds the images Heewon stars there.
+**CANON** (Heewon, 2026-12-14): the app has a section called **concept**, at `/concept`, for concept art made in Midjourney. It holds the images Heewon stars there. **Moved** (Heewon, 2026-12-17): the concept wall is now the Concept tab of `/images`; see "One page for every picture" below.
 
 ## What it is, and is not
 
@@ -99,3 +99,12 @@ On 2026-12-17 an agent read the whole Midjourney archive through the signed-in s
 - The CDN serves `<job>/0_<index>.webp` at full size as well as `.png`, and starts answering 403 after a burst of quick downloads; fetch one at a time with a pause.
 - **After the Kingdoms** (INVENTION, an agent's, 2026-12-17): many of the new likes are from after 918 (Goryeo, Joseon, March First, Harbin, and the Ham Seok-heon scenes of *Seed*), so a thirteenth age, `after` in `CONCEPT_ERAS`, holds them, with sub-eras Goryeo, Joseon, the empire and the colony, and the republic. The God King now ends at 918. New nation `korea` (modern; Joseon of 1392 uses `joseon-dynasty`), a period `modern` (1910 on), and a new theme `freedom`.
 - Guesses to check: the Baekje boy of 632 (*No name*, *The diving boy*, *Night on the bank*) is tagged as Gyebek with Euija; the two hwarang under the east star as Yushin; the old king at Gwansan as King Sung.
+
+## One page for every picture: /images
+
+**CANON** (Heewon, 2026-12-17): the concept wall and the stills are one page, `/images`, styled like the concept wall. It has two tabs, **Stills** (the default) and **Concept** (`/images?tab=concept`). Both tabs share one bar and one set of filters, the concept wall's: order, search, Filter (source or model, kind, period, theme, nation, character) and Labels. `/concept` redirects to the Concept tab (`src/routes/concept/+page.ts`).
+
+- **Every picture is tagged with its source.** On the Concept tab that is the model, read off the prompt by `modelOf` in `scripts/concept-prompts.mjs` (`--v 7` → Midjourney V7, `--niji 6` → Niji 6, no prompt → plain Midjourney) and kept as `model` on each entry. Stills have no recorded model yet, so they are tagged by where they hang: King for All still, The God King still, or Unused file. A cue slot can take `model` (in `ImageSlot`, `src/lib/story.ts`) and then shows it instead. Set it when you paint new stills.
+- The page treats both kinds as one `Picture` type (`src/lib/pictures.ts`): stills are mapped onto the concept fields (year, people, nations, episode), so the same order and filters work on both.
+- Stills of the myths and the BC episodes have no usable year. `EPISODE_AGE` in `pictures.ts` places them in an age and sub-era by episode title. **INVENTION** as a placing, open to change.
+- Stills keep their own tools: the lightbox with episode links, the star, and (in edit mode) select, delete and the image menu. Grading and removal on the Concept tab stay dev-only. The right-click menu (prompt, Midjourney link) works on the live site for both tabs.
