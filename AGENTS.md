@@ -73,4 +73,4 @@ See `README.md` for where things live and how to run, check, test and build (pnp
 - Working in the main checkout: commit straight to `main`.
 - Working in a worktree on its own branch (the desktop app makes one per session): before each commit, merge `main` into your branch. After each commit, bring `main` up to your branch with `git -C <main checkout> merge --ff-only <your branch>`. If `main`'s checkout has uncommitted changes in the files you touched, git refuses; wait for that session to commit, then try again. Never force it, and never stash or commit another session's work without the author's OK.
 - Keep each commit buildable (`pnpm run check`), since everyone builds on `main`.
-- Never push unless the author asks.
+- Ship every change (Heewon, 2026-12-17): once a change is on local `main` and `pnpm run check` passes, push `main` to GitHub so the site deploys. Never force-push, and push nothing else unasked.
