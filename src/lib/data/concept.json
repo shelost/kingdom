@@ -3491,7 +3491,7 @@
 	},
 	{
 		"id": "ungnyeo-hundredth-morning-01",
-		"title": "The hundredth morning at the cave",
+		"title": "Ungnyeo’s hundredth morning: the bear becomes a woman",
 		"kind": "character",
 		"subject": "A woman in a white robe stepping barefoot out of a cave in a snowy hillside, garlic and mugwort at the door, a bear's shape in the dark behind",
 		"person": "ungnyeo",
@@ -3513,7 +3513,7 @@
 	},
 	{
 		"id": "sandalwood-tree-streamers-01",
-		"title": "The sandalwood tree and its paper streamers",
+		"title": "Ungnyeo prays under the sandalwood tree; Hwanung appears in light",
 		"kind": "scene",
 		"subject": "A tall long-haired god in white standing over a woman kneeling in white under a great tree hung with white paper",
 		"era": "primordial",
@@ -3531,11 +3531,12 @@
 		],
 		"url": "https://cdn.midjourney.com/2e713f39-8138-4518-852a-e82baaed6733/0_3.png",
 		"ratio": 2.335,
-		"file": "sandalwood-tree-streamers-01.jpg"
+		"file": "sandalwood-tree-streamers-01.jpg",
+		"person": "ungnyeo"
 	},
 	{
 		"id": "sandalwood-tree-streamers-02",
-		"title": "The sandalwood tree and its paper streamers (variant)",
+		"title": "Ungnyeo prays under the sandalwood tree; Hwanung appears in light (variant)",
 		"kind": "scene",
 		"subject": "A tall god in white and a kneeling woman under a great tree hung with white paper, a valley below",
 		"era": "primordial",
@@ -3553,11 +3554,12 @@
 		],
 		"url": "https://cdn.midjourney.com/2e713f39-8138-4518-852a-e82baaed6733/0_0.png",
 		"ratio": 2.335,
-		"file": "sandalwood-tree-streamers-02.jpg"
+		"file": "sandalwood-tree-streamers-02.jpg",
+		"person": "ungnyeo"
 	},
 	{
 		"id": "yuhwa-egg-buyeo-stable-01",
-		"title": "The glowing egg in the Buyeo stable",
+		"title": "Yuhwa and the glowing egg of Jumong in the Buyeo stable",
 		"kind": "scene",
 		"subject": "A woman in white kneeling by a large glowing egg in the straw of a stable, cattle and guards looking on",
 		"person": "yuhwa",
@@ -3601,7 +3603,7 @@
 	},
 	{
 		"id": "pyeonggang-mountain-hut-01",
-		"title": "Princess Pyeonggang in the mountain hut",
+		"title": "Princess Pyeonggang teaches Ondal to read",
 		"kind": "scene",
 		"subject": "A man and a woman bent over a cloth on a low table in a lamplit workshop, a child asleep nearby",
 		"person": "pyeonggang",
@@ -3615,7 +3617,8 @@
 			"goguryeo"
 		],
 		"people": [
-			"pyeonggang"
+			"pyeonggang",
+			"ondal"
 		],
 		"url": "https://cdn.midjourney.com/712c720c-880c-4aa5-b42b-baf8817dfda0/0_1.png",
 		"ratio": 1.5,
@@ -3623,7 +3626,7 @@
 	},
 	{
 		"id": "seodong-hands-out-yams-01",
-		"title": "Seodong hands out yams",
+		"title": "Seodong hands out yams and the song; Princess Sunhwa listens",
 		"kind": "scene",
 		"subject": "A young man in a pale robe handing yams from a basket to laughing children, a low sun behind the roofs",
 		"person": "kingmu",
@@ -3631,13 +3634,15 @@
 		"era": "hwarang",
 		"sub": "abroad",
 		"themes": [
-			"family"
+			"love"
 		],
 		"nations": [
-			"baekje"
+			"baekje",
+			"silla"
 		],
 		"people": [
-			"kingmu"
+			"kingmu",
+			"sunhwa"
 		],
 		"url": "https://cdn.midjourney.com/49fcca74-2178-408a-b923-2d66b39457fd/0_0.png",
 		"ratio": 2.335,
@@ -3690,7 +3695,7 @@
 	},
 	{
 		"id": "noble-house-at-dusk-01",
-		"title": "A noble house in Seorabeol at dusk",
+		"title": "Munhee sews Chunchu’s torn coat string",
 		"kind": "scene",
 		"subject": "A woman sewing and laughing beside a man in a red robe by a lamp, a leather ball on the floor, plum blossom outside",
 		"year": 625,
@@ -3704,11 +3709,16 @@
 		],
 		"url": "https://cdn.midjourney.com/c912ae89-0de5-4187-962b-51b5a55e6049/0_3.png",
 		"ratio": 1.5,
-		"file": "noble-house-at-dusk-01.jpg"
+		"file": "noble-house-at-dusk-01.jpg",
+		"person": "munhee",
+		"people": [
+			"munhee",
+			"chunchu"
+		]
 	},
 	{
 		"id": "noble-house-at-dusk-02",
-		"title": "A noble house in Seorabeol at dusk (variant)",
+		"title": "Munhee sews Chunchu’s torn coat string (variant)",
 		"kind": "scene",
 		"subject": "A woman with a needle and a man in a red robe sitting by a lamp, a leather ball on the floor, plum blossom outside",
 		"year": 625,
@@ -3722,40 +3732,55 @@
 		],
 		"url": "https://cdn.midjourney.com/c912ae89-0de5-4187-962b-51b5a55e6049/0_1.png",
 		"ratio": 1.5,
-		"file": "noble-house-at-dusk-02.jpg"
+		"file": "noble-house-at-dusk-02.jpg",
+		"person": "munhee",
+		"people": [
+			"munhee",
+			"chunchu"
+		]
 	},
 	{
 		"id": "goguryeo-prince-hunting-road-01",
-		"title": "A Goguryeo prince on the winter hunting road",
+		"title": "Hodong meets the Princess of Nakrang on the winter road",
 		"kind": "scene",
 		"subject": "A man and a woman on horseback facing each other in a snowy pass at night, riders behind, a small moon",
-		"era": "kings",
+		"era": "tribes",
 		"nations": [
-			"goguryeo"
+			"goguryeo",
+			"nakrang"
 		],
 		"themes": [
-			"place"
+			"love"
 		],
 		"url": "https://cdn.midjourney.com/1c1b41f7-d1d2-4704-b544-5bef87aaea32/0_3.png",
 		"ratio": 2.335,
-		"file": "goguryeo-prince-hunting-road-01.jpg"
+		"file": "goguryeo-prince-hunting-road-01.jpg",
+		"person": "hodong",
+		"people": [
+			"hodong",
+			"nakrangso"
+		],
+		"year": 32,
+		"episode": "Hodong"
 	},
 	{
 		"id": "jumong-timber-hall-jolbon-01",
-		"title": "Jumong in the timber hall of Jolbon",
+		"title": "Jumong and Sosuno over the map in the timber hall of Jolbon",
 		"kind": "scene",
 		"subject": "A man in a red headband and a woman archer leaning over a map beside a fire",
 		"person": "jumong",
 		"era": "descent",
 		"sub": "north",
 		"themes": [
+			"love",
 			"founding"
 		],
 		"nations": [
 			"goguryeo"
 		],
 		"people": [
-			"jumong"
+			"jumong",
+			"sosuno"
 		],
 		"url": "https://cdn.midjourney.com/67a57dd5-00e4-4337-90cb-9ec95cfb6403/0_1.png",
 		"ratio": 1.5,
@@ -3789,7 +3814,7 @@
 	},
 	{
 		"id": "kings-small-room-01",
-		"title": "The king’s small room, the same morning",
+		"title": "The king’s small room, the same morning: alone with the fox mask",
 		"kind": "character",
 		"subject": "A boy in pale blue crouched in the corner of a bare room with his head in his arms, shadows of people on the paper door",
 		"era": "hwarang",
@@ -3844,7 +3869,7 @@
 	},
 	{
 		"id": "siege-of-ansi-01",
-		"title": "The siege of Ansi",
+		"title": "The Second Emperor watches the siege of Ansi from the earthen mound",
 		"kind": "scene",
 		"subject": "A commander in a yellow and black cloak on a rise, pointing at a hill fortress, siege towers and a camp below",
 		"year": 645,
@@ -3859,11 +3884,15 @@
 		],
 		"url": "https://cdn.midjourney.com/866a9ff6-0a41-4a7e-9caa-c9da46b481ee/0_1.png",
 		"ratio": 2.335,
-		"file": "siege-of-ansi-01.jpg"
+		"file": "siege-of-ansi-01.jpg",
+		"person": "taizong",
+		"people": [
+			"taizong"
+		]
 	},
 	{
 		"id": "hwangsan-baekje-general-01",
-		"title": "Hwangsan Field: the Baekje general",
+		"title": "Hwangsan Field: Gyebek’s five thousand, and Gwanchang rides out",
 		"kind": "scene",
 		"subject": "An armoured general on foot and a rider in white on a hill, a vast army in ranks on the plain",
 		"person": "gyebek",
@@ -3877,7 +3906,8 @@
 			"baekje"
 		],
 		"people": [
-			"gyebek"
+			"gyebek",
+			"gwanchang"
 		],
 		"url": "https://cdn.midjourney.com/e1cd660e-c1f2-47b2-991b-0a25cdcec2c6/0_2.png",
 		"ratio": 2.335,
@@ -3885,7 +3915,7 @@
 	},
 	{
 		"id": "house-by-the-stream-01",
-		"title": "The House by the Stream: the nine-year-old boy",
+		"title": "Nine-year-old Chunchu on the stepping stones at the House by the Stream",
 		"kind": "scene",
 		"subject": "A queen reading in a pavilion while a man in white helps a small child across stepping stones, blossom falling",
 		"era": "hwarang",
@@ -3899,7 +3929,14 @@
 		],
 		"url": "https://cdn.midjourney.com/1090989c-b085-4541-8385-56eae4cd7a67/0_2.png",
 		"ratio": 2.335,
-		"file": "house-by-the-stream-01.jpg"
+		"file": "house-by-the-stream-01.jpg",
+		"person": "chunchu",
+		"people": [
+			"chunchu",
+			"yongsu",
+			"chunmyung"
+		],
+		"episode": "Kim Yongsu"
 	},
 	{
 		"id": "autumn-bluff-seorabeol-01",
@@ -3977,7 +4014,7 @@
 	},
 	{
 		"id": "silla-nine-storey-pagoda-01",
-		"title": "The nine-storey pagoda of Silla",
+		"title": "The nine-storey pagoda of Hwangnyongsa and the yellow dragon",
 		"kind": "scene",
 		"subject": "A gold dragon coiled round a nine-storey wooden pagoda at sunset",
 		"era": "queen",
@@ -4013,7 +4050,7 @@
 	},
 	{
 		"id": "chunchu-before-gesomun-01",
-		"title": "Chunchu before Yeon Gesomun in Goguryeo",
+		"title": "Chunchu kneels before Yeon Gesomun in Goguryeo, 642",
 		"kind": "scene",
 		"subject": "A youth in pale blue kneeling in a shaft of light in a dark hall, an armoured lord seated on the dais",
 		"person": "chunchu",
@@ -4035,7 +4072,7 @@
 	},
 	{
 		"id": "chunchu-before-gesomun-02",
-		"title": "Chunchu before Yeon Gesomun in Goguryeo (variant)",
+		"title": "Chunchu kneels before Yeon Gesomun in Goguryeo, 642 (variant)",
 		"kind": "scene",
 		"subject": "A youth in pale blue kneeling in a shaft of light, an armoured lord on the dais and guards far down the hall",
 		"person": "chunchu",
@@ -4057,7 +4094,7 @@
 	},
 	{
 		"id": "gotaso-chooses-pumsuk-01",
-		"title": "Gotaso chooses Pumsuk",
+		"title": "Gotaso chooses Pumsuk at the ford",
 		"kind": "scene",
 		"subject": "A young man in blue with a headband and a young woman in white and pink facing each other under cherry blossom by a stream",
 		"person": "gotaso",
@@ -4246,7 +4283,7 @@
 	},
 	{
 		"id": "jumong-shoots-from-the-saddle-01",
-		"title": "Jumong shoots from the saddle",
+		"title": "Jumong shoots a crane from the saddle over Jolbon",
 		"kind": "character",
 		"subject": "A rider in red drawing a bow at full gallop toward a flying crane, an orange sky",
 		"person": "jumong",

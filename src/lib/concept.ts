@@ -64,6 +64,28 @@ export function conceptSrc(a: ConceptArt): string | null {
 	return a.url ?? null;
 }
 
+/** The Midjourney job and image index an entry came from, read off its `url`. */
+export function conceptJob(a: ConceptArt): { job: string; index: number } | null {
+	const m = a.url?.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/\d+_(\d+)/i);
+	return m ? { job: m[1], index: Number(m[2]) } : null;
+}
+
+/** The picture's own page on midjourney.com (opens only for the account that made it). */
+export function conceptJobLink(a: ConceptArt): string | null {
+	const j = conceptJob(a);
+	return j ? `https://www.midjourney.com/jobs/${j.job}?index=${j.index}` : null;
+}
+
+/**
+ * The full Midjourney prompt behind each picture, by entry id (`concept-prompts.json`, read out of
+ * the PNGs by `scripts/concept-prompts.mjs`). Loaded only when someone asks, since it is large.
+ */
+let prompts: Promise<Record<string, string>> | null = null;
+export async function conceptPrompt(a: ConceptArt): Promise<string | null> {
+	prompts ??= import('$lib/data/concept-prompts.json').then((m) => m.default as Record<string, string>);
+	return (await prompts)[a.id] ?? null;
+}
+
 /**
  * The ages the gallery's story order walks through. The twelve ages are Heewon's (2026-12-16); each
  * names the era of the Bonpuri Cycle it belongs to (`docs/brain/world/the-seven-eras.md`), and may be
