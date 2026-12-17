@@ -70,6 +70,8 @@ export default defineConfig({
 			},
 
 			adapter: adapter({
+				// Named, so a build under a Node the adapter does not know yet (26) still succeeds.
+				runtime: 'nodejs24.x',
 				images: {
 					// Must include every `w=` used by `$lib/img` (thumbs through cinema).
 					sizes: [64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920],

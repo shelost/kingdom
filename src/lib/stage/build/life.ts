@@ -45,7 +45,7 @@ export type Life = {
 	people: THREE.Group;
 	boats: THREE.Group;
 	/** Animate the crowd and the boats in or out. */
-	show(people: boolean, boats: boolean): void;
+	show(people: boolean, boats: boolean, snap?: boolean): void;
 	tick(t: number, dt: number): void;
 };
 
@@ -128,9 +128,18 @@ export function buildLife(spec: LifeSpec): Life {
 	let sail = 0;
 	let sailTo = 1;
 
-	function show(on: boolean, sailing: boolean) {
+	function show(on: boolean, sailing: boolean, snap = false) {
 		crowdTo = on ? 1 : 0;
 		sailTo = sailing ? 1 : 0;
+		if (snap) {
+			crowd = crowdTo;
+			sail = sailTo;
+			folkU.show.value = crowd;
+			fleetU.show.value = sail;
+			people.visible = crowd > 0;
+			boats.visible = sail > 0;
+			return;
+		}
 		if (on) people.visible = true;
 		if (sailing) boats.visible = true;
 	}

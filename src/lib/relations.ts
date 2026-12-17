@@ -248,7 +248,7 @@ export const RELATIONSHIPS: Person[] = [
 		between: ['chunchu', 'munhee'],
 		title: 'The dream, the skirt, the torn coat',
 		tagline: 'She bought a drowned capital and sewed her way into a dynasty.',
-		arc: 'Partners in scheming: Munhee buys Bohee’s dream for a silk skirt, then sews Chunchu’s coat so slowly he cannot leave. The wedding hall in 625 is a family map: Suulbu sends Seohyun a cup, Manmyung watches it poured, Yongsu is the only guest who is not surprised, Sunduk sits with Chunmyung and does not try the chair, Yushin stands not quite at the table. Their marriage produces Bupmin and Gotaso — and the private heat of that sewing room sits under every political move Chunchu makes afterward.',
+		arc: 'Partners in scheming: Munhee buys Bohee’s dream for a silk skirt, then sews Chunchu’s coat so slowly he cannot leave. The wedding hall in 625 is a family map: Suul sends Seohyun a cup, Manmyung watches it poured, Yongsu is the only guest who is not surprised, Sunduk sits with Chunmyung and does not try the chair, Yushin stands not quite at the table. Their marriage produces Bupmin and Gotaso — and the private heat of that sewing room sits under every political move Chunchu makes afterward.',
 		events: [
 			{ year: 625, label: 'The coat; the green wood; the wedding hall.' },
 			{ label: 'Parents of Bupmin and Gotaso.' }
@@ -1823,7 +1823,7 @@ export const RELATIONSHIPS: Person[] = [
 		arc: 'Two rooms: the locked house-apart in Surabol, and Manno after. Manmyung sees Kim Seohyun on the road and decides on the spot. Her father locks her in. On the last night lightning takes the door itself — white, then the smell of burned timber — and she crawls out through the drain in good silk. He has been waiting in the lane four nights. They ride north to Manno, a wooden wall and a granary, and keep the one door that shuts. Their son is Kim Yushin.',
 		events: [
 			{ label: 'They meet on the road; she decides first.' },
-			{ label: 'Suulbu locks her in; lightning takes the gatehouse.' },
+			{ label: 'Suul locks her in; lightning takes the gatehouse.' },
 			{ year: 595, label: 'Yushin born at Mannogun.' },
 			{ year: 625, label: 'Their daughter’s wedding. She watches him pour half a cup on the step.' }
 		],
@@ -1924,8 +1924,8 @@ export const RELATIONSHIPS: Person[] = [
 		id: 'rel-jinheung-sukhuljong',
 		placeId: 'gwansan',
 		summary: { en: 'The Room and the Ridge', ko: '방과 능선' },
-		name: 'Jinhung & Suulbu',
-		korean: '진흥 · 수을부',
+		name: 'Jinhung & Suul',
+		korean: '진흥 · 수을',
 		entity: 'relationship',
 		kingdom: 'silla',
 		bond: 'kin',
@@ -1934,13 +1934,13 @@ export const RELATIONSHIPS: Person[] = [
 		dynamic: { en: 'The king who takes the river · the brother who keeps the house', ko: '강을 가져간 임금 · 집을 지킨 아우' },
 		title: 'One crown, one list',
 		tagline: 'He won. You were in a room.',
-		arc: 'Brothers of the Sukhuljong house. Jinhung takes the Han and Great Gaya; Suulbu keeps the ledger and later the purge. At Gwansan the younger is nineteen on the ridge and decides he does not like the general in the ditch. After Jinji falls he writes the list. The Cloud King dies a monk; the brother dies still counting seats.',
+		arc: 'Brothers of the Sukhuljong house. Jinhung takes the Han and Great Gaya; Suul keeps the ledger and later the purge. At Gwansan the younger is nineteen on the ridge and decides he does not like the general in the ditch. After Jinji falls he writes the list. The Cloud King dies a monk; the brother dies still counting seats.',
 		events: [
 			{ year: 540, label: 'Jinhung crowned at seven. The brother is already in the room.' },
-			{ year: 554, label: 'Gwansan. Suulbu on the ridge; the cone-helm in the ditch.' },
+			{ year: 554, label: 'Gwansan. Suul on the ridge; the cone-helm in the ditch.' },
 			{ year: 562, label: 'Great Gaya. One brother takes it; the other files it.' }
 		],
-		aliases: ['Jinhung & Suulbu', 'Suulbu & Jinhung', 'Jinhung & Sukhuljong']
+		aliases: ['Jinhung & Suul', 'Suul & Jinhung', 'Jinhung & Sukhuljong']
 	},
 	{
 		id: 'rel-jinheung-sadaham',
@@ -2001,7 +2001,7 @@ export const RELATIONSHIPS: Person[] = [
 		dynamic: { en: 'Bride’s father who pours half a cup · groom’s father who is not surprised', ko: '잔의 반을 붓는 신부 아버지 · 놀라지 않는 신랑 아버지' },
 		title: 'The cup and the door',
 		tagline: 'One hall. Two houses. One old man sending wine.',
-		arc: 'First on the page together at Munhee’s wedding, 625. Suulbu sends Seohyun a cup from across the hall; Seohyun drinks half and pours the rest on the step. By the door, Yongsu is the only guest who does not look surprised. Seohyun’s father-in-law asked him a question about a Gaya boy once. Yongsu is what that question was protecting.',
+		arc: 'First on the page together at Munhee’s wedding, 625. Suul sends Seohyun a cup from across the hall; Seohyun drinks half and pours the rest on the step. By the door, Yongsu is the only guest who does not look surprised. Seohyun’s father-in-law asked him a question about a Gaya boy once. Yongsu is what that question was protecting.',
 		events: [{ year: 625, label: 'Munhee’s wedding. A cup, a step, a door.' }],
 		aliases: ['Seohyun & Yongsu', 'Yongsu & Seohyun', 'Seohyeon & Yongsu']
 	},
@@ -2009,8 +2009,8 @@ export const RELATIONSHIPS: Person[] = [
 		id: 'rel-sukhuljong-seohyeon',
 		placeId: 'locked_room',
 		summary: { en: 'The Locked Gate', ko: '잠긴 문' },
-		name: 'Suulbu & Seohyun',
-		korean: '수을부 · 서현',
+		name: 'Suul & Seohyun',
+		korean: '수을 · 서현',
 		entity: 'relationship',
 		kingdom: 'silla',
 		bond: 'rival',
@@ -2019,12 +2019,12 @@ export const RELATIONSHIPS: Person[] = [
 		dynamic: { en: 'A High Councillor who will not have a Gaya son-in-law · the son-in-law the lightning let in', ko: '가야 사위를 거부한 상대등 · 벼락이 들여보낸 사위' },
 		title: 'Unknown man’s child',
 		tagline: 'He locked the gate. The weather disagreed.',
-		arc: 'Suulbu will not have Muryuk’s house in his daughter. He locks Manmyung in. Lightning takes the gatehouse. At Munhee’s wedding, fifty years on, he is carried in and sends the same son-in-law a cup. Seohyun drinks half of it.',
+		arc: 'Suul will not have Muryuk’s house in his daughter. He locks Manmyung in. Lightning takes the gatehouse. At Munhee’s wedding, fifty years on, he is carried in and sends the same son-in-law a cup. Seohyun drinks half of it.',
 		events: [
 			{ label: 'He forbids the match and locks her in.' },
 			{ year: 625, label: 'Munhee’s wedding. He sends the cup.' }
 		],
-		aliases: ['Suulbu & Seohyun', 'Seohyun & Suulbu']
+		aliases: ['Suul & Seohyun', 'Seohyun & Suul']
 	},
 	{
 		id: 'rel-jinheung-muryuk',

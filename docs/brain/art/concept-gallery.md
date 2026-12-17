@@ -15,7 +15,7 @@ order: 20
 ## Where things live
 
 - The list: `src/lib/data/concept.json`, an array read through `src/lib/concept.ts` (the type is there).
-- The files: `static/concept/<id>.jpg` (or `.webp`, `.png`), long edge 2048 px at most. `static/concept/README.md` repeats this.
+- The files: one object per picture, `<id>.jpg`, long edge 2048 px at most, in the R2 bucket `kingforall-concept` (CANON, Heewon 2026-12-17: the pictures are kept in the cloud, not in the repo). See "Where the pictures are kept" below.
 - An entry with a `url` and no `file` is shown from that public URL; once the file is saved, set `file` and keep `url` as the source.
 - Heewon keeps the list of starred images (URL, title, character or scene) in `kingdom-concept-starred.md` in the kingdom Duet channel; it is turned into `concept.json` entries by hand or by an agent.
 
@@ -24,3 +24,52 @@ order: 20
 Moved to [image-preferences.md](image-preferences.md) on 2026-12-14, at Heewon's word: it is a working note for whoever makes pictures, not something for the gallery page.
 
 Titles in `concept.json` use the house names from `src/lib/people.ts` (Sunduk, Euija, Gyebek, the White River, the Second Emperor), whatever the Midjourney prompt called them.
+
+## Grades and removals
+
+CANON (how we work), set 2026-12-14. Heewon grades the concept pictures on the page itself, in local dev: right-click a picture (or hold a finger on it) for a menu that grades it 1 to 5 or takes it off the page. Keys 1 to 5 grade, 0 clears.
+
+- The grade is the `grade` field of the entry in `src/lib/data/concept.json`; a removed picture keeps its entry with `hidden: true` and keeps its file. The page saves through `POST /api/concept` (`{ id, grade | hidden }`), which works only in dev.
+- **Agents: read the grades before prompting.** A 5 is the look to aim for; pair it with `docs/brain/art/image-preferences.md`. Treat `hidden` as a no. Never delete a hidden entry or its file; Heewon can undo a removal.
+- The first 5s (2026-12-14): Yushin in the cave as starlight hits his sword, the Nakrang princess before the drum in a ring of fire, Sunduk in golden grass at sunset, the Silla cavalry at Maeso in 675. A fifth, Yushin releasing the burning kite (`yushin-burning-kite-01`), joined them the same day.
+
+## The second batch, by URL
+
+64 more likes were added on 2026-12-14 with a `url` and no `file`; all 64 were saved to `static/concept/` on 2026-12-16 (fetched in a signed-in Chrome tab on midjourney.com, since the CDN answers anything else with 403). Every entry now has a `file`; keep it that way, since a bare Midjourney URL never shows on the site. To save one, open its `url` in a browser, save it as `<id>.jpg` (long edge 2048 px at most), upload it to the bucket and set `file`.
+
+- The four Gung Ye and two Wang Geon pictures (896 to 918) and the blade of white-gold light have no `episode`: the chronicle has no episode for them yet.
+- Bari's Western Road and Jachungbi's Flower Field sit under "Bonpuri", the Dragon King under "Goddess Supreme", Sunduk on the plum-blossom bridge under "Kim Yongsu". These are an agent's placements, not Heewon's.
+
+To save many at once: download them from midjourney.com into one folder, then `node scripts/concept-import.mjs <folder>`. It matches each entry's job id (and image index) to a file name, makes `<id>.jpg` at 2048 px, uploads it to the bucket and sets `file` and `ratio`; nothing is left in the repo. Until an entry is saved, its tile says so instead of showing a broken image.
+
+## Story order: twelve ages, with sub-eras
+
+CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages, each tied to an era of the Bonpuri Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
+
+- The ages and sub-eras are `CONCEPT_ERAS` in `src/lib/concept.ts`.
+- A picture is placed by its `era` and `sub` in `concept.json` when it has them, else by its `year`. Myths, folk gods and undated scenes have no year, so they need `era` (and `sub` where the age has sub-eras).
+- Folk Tales is a shelf, not a period, as in the Cycle: Kangrim, Samsin, Ibiga and the Dano rites hang there whatever the year.
+
+## Labels come from the prompt
+
+CANON (Heewon, 2026-12-16): the title and the person of a picture come from the prompt that made it, since the prompt says who everyone is. Do not title a picture from what it looks like when the prompt is known. Use the house names from `src/lib/people.ts` (the Blue Dragon for Li Shiji, Ulchi Munduk, the Eastern Empress, Queen Hu, Seorabeol for Gyeongju). The `subject` line still describes what is in the frame.
+
+The 93 likes of 2026-12-16 were labelled this way from the Midjourney thread's list. Two of them have no age yet (`royal-funeral-seorabeol-01`, `autumn-bluff-seorabeol-01`): the prompt does not say when.
+
+## Hidden tags: theme, nation, characters
+
+CANON (Heewon, 2026-12-17): every concept picture carries tags that are never printed on its tile, and the page sorts and filters by them.
+
+- `themes` (ids in `CONCEPT_THEMES`: gods, war, love, death, court, rite, founding, training, omen, sea, foreign, family, place), `nations` (ids in `CONCEPT_NATIONS`), and `people` (cast ids of everyone named in the picture; `person` is the main one). All three live on the entry in `concept.json`.
+- The page offers By theme, By nation and By character as orders (a picture hangs under every tag it has), and three filters beside them.
+- Tag a picture when you hang it. The theme list is an agent's (INVENTION); add a theme to `CONCEPT_THEMES` rather than leaving a picture untagged. The first tagging was done by rule from titles and prompts, so single tags may be off; correct them in the data.
+
+## Where the pictures are kept
+
+CANON (Heewon, 2026-12-17): "create a new cloudflare bucket for these concept images to offload them to the cloud instead of keeping them locally."
+
+- Bucket `kingforall-concept` (R2, Eastern North America, same Cloudflare account as `kingforall` and `kingforall-models`). Public host `https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.dev`, CORS GET/HEAD from any origin. Object name = the entry's `file`.
+- `conceptSrc` in `src/lib/concept.ts` builds the address. In dev it is the bucket host; in a build it is `/r2c/<file>`, which `vercel.json` proxies to the bucket, because some networks sink `r2.dev` in DNS (the same reason `/r2/` exists for the stills).
+- Uploads go through wrangler, signed in once per machine with `npx wrangler login`: `npx wrangler r2 object put kingforall-concept/<id>.jpg --file <path> --remote --content-type image/jpeg`. `scripts/concept-import.mjs` does this for a whole folder. There are no S3 keys for this bucket in `.env`.
+- New liked batches go straight to the bucket. `static/concept/*.jpg` is in `.gitignore`, so a picture left there is not committed.
+- Renaming an entry's `file` means renaming the object too (put the new name, then delete the old).

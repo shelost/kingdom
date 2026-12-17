@@ -2034,7 +2034,7 @@
 					"never": [
 						"gold crown",
 						"lamellar",
-						"the name Sumekbu on a caption as if it were the robe"
+						"the name Sumek on a caption as if it were the robe"
 					]
 				}
 			}
@@ -2934,7 +2934,7 @@
 		},
 		"locked_room": {
 			"board": "/pl_locked_room.png",
-			"dna": "Suulbu's house-apart: a small timber annex, iron-barred door, one paper lattice, a drain-gap at the back wall; night, one lamp. Empty of people."
+			"dna": "Suul's house-apart: a small timber annex, iron-barred door, one paper lattice, a drain-gap at the back wall; night, one lamp. Empty of people."
 		},
 		"manmyung_room": {
 			"board": "/pl_manmyung_room.png",

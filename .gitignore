@@ -43,3 +43,6 @@ scripts/reference-stills/out/
 scripts/reference-stills/prof*/
 scripts/reference-stills/*.json
 scripts/reference-stills/*.log
+scripts/.cache/concept/
+# Concept pictures live in the R2 bucket kingforall-concept, not here.
+static/concept/*.jpg

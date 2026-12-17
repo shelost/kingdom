@@ -4,9 +4,13 @@
 		"title": "Swordsman with the silver sword",
 		"kind": "character",
 		"subject": "A topknot swordsman in a pale robe with a long blue-silver sword, turnaround on white",
-		"file": "swordsman-silver-sword-01.jpg",
+		"themes": [
+			"war"
+		],
 		"url": "https://cdn.midjourney.com/cdb1c18d-8ba2-4abe-a531-54f4f03dfcd0/0_0.png",
-		"ratio": 0.667
+		"ratio": 0.667,
+		"file": "swordsman-silver-sword-01.jpg",
+		"hidden": true
 	},
 	{
 		"id": "five-dragon-chariot-01",
@@ -15,9 +19,19 @@
 		"subject": "A flying golden chariot pulled by five coloured dragons",
 		"year": -59,
 		"episode": "Haemosu",
-		"file": "five-dragon-chariot-01.jpg",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
 		"url": "https://cdn.midjourney.com/8350db1e-73a8-4162-af3b-f8fb83207d0f/0_2.png",
-		"ratio": 1.5
+		"ratio": 1.5,
+		"file": "five-dragon-chariot-01.jpg"
 	},
 	{
 		"id": "sun-crow-eyes-01",
@@ -26,9 +40,19 @@
 		"subject": "Samjogo, the three-legged sun crow, over a red field",
 		"year": -59,
 		"episode": "Haemosu",
-		"file": "sun-crow-eyes-01.jpg",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"nations": [
+			"goguryeo"
+		],
 		"url": "https://cdn.midjourney.com/dda2f20e-a2cf-4bbb-afad-583245b75b0e/0_1.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "sun-crow-eyes-01.jpg",
+		"grade": 3
 	},
 	{
 		"id": "nakrang-drum-01",
@@ -37,9 +61,18 @@
 		"subject": "The princess of Nakrang before the drum, in a ring of red fire",
 		"year": 32,
 		"episode": "Hodong",
-		"file": "nakrang-drum-01.jpg",
+		"era": "tribes",
+		"themes": [
+			"love",
+			"omen"
+		],
+		"nations": [
+			"nakrang"
+		],
 		"url": "https://cdn.midjourney.com/fbb0e184-b5c9-4ba0-9d73-c72b029e4419/0_1.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "nakrang-drum-01.jpg",
+		"grade": 5
 	},
 	{
 		"id": "jumong-bow-dark-01",
@@ -49,9 +82,23 @@
 		"person": "jumong",
 		"year": -37,
 		"episode": "Jumong",
-		"file": "jumong-bow-dark-01.jpg",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"war",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
 		"url": "https://cdn.midjourney.com/4bdba5d8-d656-4c0e-8727-77737cf16d9d/0_2.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "jumong-bow-dark-01.jpg",
+		"grade": 4
 	},
 	{
 		"id": "yushin-sword-stars-01",
@@ -61,9 +108,20 @@
 		"person": "yushin",
 		"year": 611,
 		"episode": "Jeon",
-		"file": "yushin-sword-stars-01.jpg",
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
 		"url": "https://cdn.midjourney.com/217fe6e9-fae5-4d21-8657-a0cbb67525f8/0_2.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "yushin-sword-stars-01.jpg",
+		"grade": 5
 	},
 	{
 		"id": "euija-sabi-hall-01",
@@ -73,9 +131,18 @@
 		"person": "euija",
 		"year": 641,
 		"episode": "King Euija",
-		"file": "euija-sabi-hall-01.jpg",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija"
+		],
 		"url": "https://cdn.midjourney.com/320cf60b-aaae-41fe-9795-1241a199e822/0_0.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "euija-sabi-hall-01.jpg"
 	},
 	{
 		"id": "maeso-charge-01",
@@ -84,9 +151,16 @@
 		"subject": "Silla heavy cavalry against the low sun",
 		"year": 675,
 		"episode": "Maeso",
-		"file": "maeso-charge-01.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
 		"url": "https://cdn.midjourney.com/2d805e4a-16b0-4dec-86b0-87d290df8c68/0_1.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "maeso-charge-01.jpg"
 	},
 	{
 		"id": "maeso-charge-02",
@@ -95,9 +169,17 @@
 		"subject": "Silla cavalry under a sunburst",
 		"year": 675,
 		"episode": "Maeso",
-		"file": "maeso-charge-02.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
 		"url": "https://cdn.midjourney.com/2d805e4a-16b0-4dec-86b0-87d290df8c68/0_3.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "maeso-charge-02.jpg",
+		"grade": 5
 	},
 	{
 		"id": "white-river-burning-ships-01",
@@ -106,9 +188,19 @@
 		"subject": "A lone figure facing burning warships at dusk",
 		"year": 663,
 		"episode": "White River",
-		"file": "white-river-burning-ships-01.jpg",
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"baekje",
+			"tang",
+			"yamato"
+		],
 		"url": "https://cdn.midjourney.com/8c2a4fc8-f72d-4b92-8b08-a03e2812a963/0_0.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "white-river-burning-ships-01.jpg"
 	},
 	{
 		"id": "western-armada-01",
@@ -117,9 +209,19 @@
 		"subject": "War junks crossing the Yellow Sea",
 		"year": 660,
 		"episode": "Sunchung",
-		"file": "western-armada-01.jpg",
+		"themes": [
+			"war",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"baekje",
+			"tang"
+		],
 		"url": "https://cdn.midjourney.com/e6af5401-b0b7-4e0c-ac19-cd4acfaa9dbd/0_2.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "western-armada-01.jpg",
+		"grade": 4
 	},
 	{
 		"id": "munhee-buys-dream-01",
@@ -129,9 +231,20 @@
 		"person": "munhee",
 		"year": 625,
 		"episode": "Munhee",
-		"file": "munhee-buys-dream-01.jpg",
+		"themes": [
+			"love",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee"
+		],
 		"url": "https://cdn.midjourney.com/17dd85ed-cc45-4fcf-acf2-3d5f9716fa98/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "munhee-buys-dream-01.jpg",
+		"grade": 3
 	},
 	{
 		"id": "sunduk-white-frogs-01",
@@ -141,9 +254,19 @@
 		"person": "sunduk",
 		"year": 636,
 		"episode": "Jade Gate Valley",
-		"file": "sunduk-white-frogs-01.jpg",
+		"themes": [
+			"court",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/6bc39eb5-ab69-47e6-b9fc-baf6d3494d5e/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "sunduk-white-frogs-01.jpg"
 	},
 	{
 		"id": "sunduk-courtyard-01",
@@ -153,9 +276,18 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"file": "sunduk-courtyard-01.jpg",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "sunduk-courtyard-01.jpg"
 	},
 	{
 		"id": "sunduk-courtyard-02",
@@ -165,9 +297,19 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"file": "sunduk-courtyard-02.jpg",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "sunduk-courtyard-02.jpg",
+		"grade": 3
 	},
 	{
 		"id": "sunduk-courtyard-03",
@@ -177,9 +319,18 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"file": "sunduk-courtyard-03.jpg",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/31e00876-8e47-4217-8764-6d8873ff304e/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "sunduk-courtyard-03.jpg"
 	},
 	{
 		"id": "gyebek-unmasks-gwanchang-01",
@@ -189,9 +340,21 @@
 		"person": "gyebek",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "gyebek-unmasks-gwanchang-01.jpg",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gyebek",
+			"gwanchang"
+		],
 		"url": "https://cdn.midjourney.com/a2987e03-f1eb-40da-b374-6d7779a0cfe6/0_0.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "gyebek-unmasks-gwanchang-01.jpg"
 	},
 	{
 		"id": "gyebek-unmasks-gwanchang-02",
@@ -201,9 +364,21 @@
 		"person": "gyebek",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "gyebek-unmasks-gwanchang-02.jpg",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gyebek",
+			"gwanchang"
+		],
 		"url": "https://cdn.midjourney.com/a2987e03-f1eb-40da-b374-6d7779a0cfe6/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "gyebek-unmasks-gwanchang-02.jpg"
 	},
 	{
 		"id": "sunduk-star-tower-01",
@@ -213,9 +388,21 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"file": "sunduk-star-tower-01.jpg",
+		"themes": [
+			"court",
+			"rite",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/48051878-2b44-4669-a28f-f0faddbf2c39/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "sunduk-star-tower-01.jpg",
+		"grade": 3
 	},
 	{
 		"id": "euija-pours-wine-01",
@@ -225,9 +412,18 @@
 		"person": "euija",
 		"year": 660,
 		"episode": "Buyeo Euija",
-		"file": "euija-pours-wine-01.jpg",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija"
+		],
 		"url": "https://cdn.midjourney.com/ac2fafb2-4fd4-42f8-b711-b2ddffe81ccc/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "euija-pours-wine-01.jpg"
 	},
 	{
 		"id": "yushin-mountain-cave-01",
@@ -237,9 +433,18 @@
 		"person": "yushin",
 		"year": 611,
 		"episode": "Jeon",
-		"file": "yushin-mountain-cave-01.jpg",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
 		"url": "https://cdn.midjourney.com/15608837-8329-423e-bdef-3c9e3216c577/0_0.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "yushin-mountain-cave-01.jpg"
 	},
 	{
 		"id": "yushin-mountain-cave-02",
@@ -249,9 +454,18 @@
 		"person": "yushin",
 		"year": 611,
 		"episode": "Jeon",
-		"file": "yushin-mountain-cave-02.jpg",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
 		"url": "https://cdn.midjourney.com/15608837-8329-423e-bdef-3c9e3216c577/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "yushin-mountain-cave-02.jpg"
 	},
 	{
 		"id": "gesomun-five-swords-01",
@@ -261,9 +475,20 @@
 		"person": "gesomun",
 		"year": 634,
 		"episode": "Commander Yeon",
-		"file": "gesomun-five-swords-01.jpg",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
 		"url": "https://cdn.midjourney.com/6b09d0ba-6c4d-4f1c-a6b2-e119be0b03a7/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "gesomun-five-swords-01.jpg",
+		"grade": 3
 	},
 	{
 		"id": "gesomun-five-swords-02",
@@ -273,9 +498,20 @@
 		"person": "gesomun",
 		"year": 634,
 		"episode": "Commander Yeon",
-		"file": "gesomun-five-swords-02.jpg",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
 		"url": "https://cdn.midjourney.com/6b09d0ba-6c4d-4f1c-a6b2-e119be0b03a7/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "gesomun-five-swords-02.jpg",
+		"grade": 3
 	},
 	{
 		"id": "soldier-full-of-arrows-01",
@@ -283,9 +519,13 @@
 		"kind": "scene",
 		"subject": "A soldier at Adal fortress with arrows in his back, teal mist",
 		"year": 675,
-		"file": "soldier-full-of-arrows-01.jpg",
+		"themes": [
+			"war",
+			"death"
+		],
 		"url": "https://cdn.midjourney.com/9d672d23-cd17-476f-bb53-435a829708a2/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "soldier-full-of-arrows-01.jpg"
 	},
 	{
 		"id": "bidam-forest-duel-01",
@@ -295,9 +535,19 @@
 		"person": "bidam",
 		"year": 647,
 		"episode": "Gyul",
-		"file": "bidam-forest-duel-01.jpg",
+		"themes": [
+			"war",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
 		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_0.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "bidam-forest-duel-01.jpg"
 	},
 	{
 		"id": "bidam-forest-duel-02",
@@ -307,9 +557,20 @@
 		"person": "bidam",
 		"year": 647,
 		"episode": "Gyul",
-		"file": "bidam-forest-duel-02.jpg",
+		"themes": [
+			"war",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
 		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "bidam-forest-duel-02.jpg",
+		"grade": 5
 	},
 	{
 		"id": "bidam-forest-duel-03",
@@ -319,9 +580,19 @@
 		"person": "bidam",
 		"year": 647,
 		"episode": "Gyul",
-		"file": "bidam-forest-duel-03.jpg",
+		"themes": [
+			"war",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
 		"url": "https://cdn.midjourney.com/abcbe622-444f-461e-90c9-1d19987967e2/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "bidam-forest-duel-03.jpg"
 	},
 	{
 		"id": "gwanchang-from-below-01",
@@ -331,9 +602,19 @@
 		"person": "gwanchang",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "gwanchang-from-below-01.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gwanchang"
+		],
 		"url": "https://cdn.midjourney.com/e13e45cc-924d-4c1d-8287-907226dfb478/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "gwanchang-from-below-01.jpg",
+		"grade": 2
 	},
 	{
 		"id": "yushin-shore-dawn-01",
@@ -343,9 +624,19 @@
 		"person": "yushin",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "yushin-shore-dawn-01.jpg",
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
 		"url": "https://cdn.midjourney.com/f10133b2-6721-484a-b0b9-fbd1e25ed93e/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "yushin-shore-dawn-01.jpg"
 	},
 	{
 		"id": "yushin-shore-dawn-02",
@@ -355,9 +646,19 @@
 		"person": "yushin",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "yushin-shore-dawn-02.jpg",
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
 		"url": "https://cdn.midjourney.com/f10133b2-6721-484a-b0b9-fbd1e25ed93e/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "yushin-shore-dawn-02.jpg"
 	},
 	{
 		"id": "sunduk-golden-hour-01",
@@ -367,9 +668,19 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"file": "sunduk-golden-hour-01.jpg",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/e1adea10-320e-401c-bb74-88d6eded2a8d/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "sunduk-golden-hour-01.jpg",
+		"grade": 4
 	},
 	{
 		"id": "sunduk-golden-hour-02",
@@ -379,9 +690,19 @@
 		"person": "sunduk",
 		"year": 632,
 		"episode": "Queen Sunduk",
-		"file": "sunduk-golden-hour-02.jpg",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/e1adea10-320e-401c-bb74-88d6eded2a8d/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "sunduk-golden-hour-02.jpg",
+		"grade": 5
 	},
 	{
 		"id": "second-emperor-audience-01",
@@ -391,9 +712,20 @@
 		"person": "taizong",
 		"year": 643,
 		"episode": "Emperor",
-		"file": "second-emperor-audience-01.jpg",
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"taizong"
+		],
 		"url": "https://cdn.midjourney.com/652e8de2-4992-4c1a-a350-9429758e4e2f/0_3.png",
-		"ratio": 2
+		"ratio": 2,
+		"file": "second-emperor-audience-01.jpg",
+		"grade": 3
 	},
 	{
 		"id": "yushin-newborn-seven-stars-01",
@@ -403,9 +735,19 @@
 		"person": "yushin",
 		"year": 595,
 		"episode": "Seohyun",
-		"file": "yushin-newborn-seven-stars-01.jpg",
+		"themes": [
+			"omen",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
 		"url": "https://cdn.midjourney.com/98fe9e7b-6513-46ed-afca-96b923d35d8d/0_1.png",
-		"ratio": 2
+		"ratio": 2,
+		"file": "yushin-newborn-seven-stars-01.jpg"
 	},
 	{
 		"id": "hwangsan-field-01",
@@ -414,9 +756,16 @@
 		"subject": "The Baekje army under a stormy teal sky",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "hwangsan-field-01.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
 		"url": "https://cdn.midjourney.com/b4731336-d085-4b7d-b0cd-b55a22d40bb4/0_0.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "hwangsan-field-01.jpg"
 	},
 	{
 		"id": "balhae-cave-01",
@@ -425,9 +774,15 @@
 		"subject": "A Mohe soldier by a fire in a mountain cave",
 		"year": 668,
 		"episode": "Balhae",
-		"file": "balhae-cave-01.jpg",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"balhae"
+		],
 		"url": "https://cdn.midjourney.com/116bff91-dff5-49c6-8fb2-897d8a41add2/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "balhae-cave-01.jpg"
 	},
 	{
 		"id": "wonsul-at-the-gate-01",
@@ -437,9 +792,19 @@
 		"person": "wonsul",
 		"year": 672,
 		"episode": "Wonsul",
-		"file": "wonsul-at-the-gate-01.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"wonsul"
+		],
 		"url": "https://cdn.midjourney.com/4effa8ea-f43d-477f-b695-7c44dbc82c28/0_1.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "wonsul-at-the-gate-01.jpg",
+		"grade": 3
 	},
 	{
 		"id": "hwangsan-field-b-01",
@@ -448,9 +813,16 @@
 		"subject": "Baekje cavalry on a smoking hillside",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "hwangsan-field-b-01.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
 		"url": "https://cdn.midjourney.com/84495c80-4534-4235-9380-766bb525a54e/0_0.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "hwangsan-field-b-01.jpg"
 	},
 	{
 		"id": "hwangsan-field-b-02",
@@ -459,9 +831,17 @@
 		"subject": "The Baekje army advancing with banners",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "hwangsan-field-b-02.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
 		"url": "https://cdn.midjourney.com/84495c80-4534-4235-9380-766bb525a54e/0_2.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "hwangsan-field-b-02.jpg",
+		"grade": 3
 	},
 	{
 		"id": "gyebek-farewell-01",
@@ -471,9 +851,20 @@
 		"person": "gyebek",
 		"year": 660,
 		"episode": "Gyebek",
-		"file": "gyebek-farewell-01.jpg",
+		"themes": [
+			"war",
+			"death",
+			"family"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyebek"
+		],
 		"url": "https://cdn.midjourney.com/a1e842d4-1a6a-47e6-82ab-899bb53f6bae/0_3.png",
-		"ratio": 1.786
+		"ratio": 1.786,
+		"file": "gyebek-farewell-01.jpg"
 	},
 	{
 		"id": "undersea-white-dragon-01",
@@ -482,9 +873,19 @@
 		"subject": "A giant white dragon with a jewel, coiling round a small figure in deep blue water",
 		"year": 632,
 		"episode": "Prince Euija",
-		"file": "undersea-white-dragon-01.jpg",
+		"themes": [
+			"gods",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"baekje",
+			"tang"
+		],
 		"url": "https://cdn.midjourney.com/848c9962-a404-4cb2-b0ef-c19e18985f6d/0_1.png",
-		"ratio": 0.753
+		"ratio": 0.753,
+		"file": "undersea-white-dragon-01.jpg",
+		"grade": 5
 	},
 	{
 		"id": "jumong-bow-dark-02",
@@ -494,9 +895,22 @@
 		"person": "jumong",
 		"year": -37,
 		"episode": "Jumong",
-		"file": "jumong-bow-dark-02.jpg",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"war",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
 		"url": "https://cdn.midjourney.com/4bdba5d8-d656-4c0e-8727-77737cf16d9d/0_3.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "jumong-bow-dark-02.jpg"
 	},
 	{
 		"id": "yushin-snow-gate-01",
@@ -506,9 +920,19 @@
 		"person": "yushin",
 		"year": 612,
 		"episode": "Jeon",
-		"file": "yushin-snow-gate-01.jpg",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
 		"url": "https://cdn.midjourney.com/4d7c9a13-414a-4cf2-b67c-dc49ab533a37/0_1.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "yushin-snow-gate-01.jpg",
+		"grade": 1
 	},
 	{
 		"id": "gesomun-draws-sword-01",
@@ -518,9 +942,19 @@
 		"person": "gesomun",
 		"year": 642,
 		"episode": "The Revolt",
-		"file": "gesomun-draws-sword-01.jpg",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
 		"url": "https://cdn.midjourney.com/25d609de-707b-4f29-b9c3-b4a257c029f9/0_1.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "gesomun-draws-sword-01.jpg",
+		"grade": 1
 	},
 	{
 		"id": "bidam-falling-star-01",
@@ -530,9 +964,19 @@
 		"person": "bidam",
 		"year": 647,
 		"episode": "Gyul",
-		"file": "bidam-falling-star-01.jpg",
+		"themes": [
+			"war",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
 		"url": "https://cdn.midjourney.com/9458a7d7-343b-4d30-81b0-e92a79dd0ec9/0_3.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "bidam-falling-star-01.jpg"
 	},
 	{
 		"id": "sunduk-deathbed-01",
@@ -542,9 +986,19 @@
 		"person": "sunduk",
 		"year": 647,
 		"episode": "Gyul",
-		"file": "sunduk-deathbed-01.jpg",
+		"themes": [
+			"death"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/1da46261-1ac7-400c-bd4f-9240850a8b71/0_0.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "sunduk-deathbed-01.jpg",
+		"grade": 4
 	},
 	{
 		"id": "sunduk-deathbed-02",
@@ -554,9 +1008,18 @@
 		"person": "sunduk",
 		"year": 647,
 		"episode": "Gyul",
-		"file": "sunduk-deathbed-02.jpg",
+		"themes": [
+			"death"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
 		"url": "https://cdn.midjourney.com/1da46261-1ac7-400c-bd4f-9240850a8b71/0_1.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "sunduk-deathbed-02.jpg"
 	},
 	{
 		"id": "gwanchang-walks-back-01",
@@ -566,8 +1029,3353 @@
 		"person": "gwanchang",
 		"year": 660,
 		"episode": "Hwangsan Field",
-		"file": "gwanchang-walks-back-01.jpg",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gwanchang"
+		],
 		"url": "https://cdn.midjourney.com/c13a8f03-1bb5-4aa1-baaa-acd82eab6b06/0_3.png",
-		"ratio": 2.335
+		"ratio": 2.335,
+		"file": "gwanchang-walks-back-01.jpg"
+	},
+	{
+		"id": "kangrim-guide-of-the-dead-01",
+		"title": "Kangrim, guide of the dead",
+		"kind": "character",
+		"subject": "Kangrim the reaper, who leads the dead across",
+		"person": "kangrim",
+		"episode": "Grim Reaper",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"kangrim"
+		],
+		"url": "https://cdn.midjourney.com/02bcc474-d3f6-4d78-8c0c-6ad6478233ca/0_0.png",
+		"ratio": 2.333,
+		"file": "kangrim-guide-of-the-dead-01.jpg"
+	},
+	{
+		"id": "gungye-proclaims-maitreya-01",
+		"title": "Gung Ye proclaims himself the Maitreya",
+		"kind": "character",
+		"subject": "Gung Ye declaring himself the Buddha to come",
+		"person": "gungye",
+		"year": 905,
+		"themes": [
+			"court",
+			"rite"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"url": "https://cdn.midjourney.com/0cd0258e-0514-4c4d-b7e9-d283db9d29d4/0_3.png",
+		"ratio": 2.333,
+		"file": "gungye-proclaims-maitreya-01.jpg",
+		"grade": 2
+	},
+	{
+		"id": "yuhwa-moonlit-river-01",
+		"title": "Moonlit river: Yuhwa in the misty pool",
+		"kind": "character",
+		"subject": "Lady Yuhwa bathing in a pool of mist under the moon",
+		"person": "yuhwa",
+		"year": -59,
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/10defbf7-be1e-40b0-9956-0e213365b87e/0_2.png",
+		"ratio": 2.333,
+		"file": "yuhwa-moonlit-river-01.jpg"
+	},
+	{
+		"id": "haemosu-waterfall-01",
+		"title": "The waterfall: Haemosu under the falls, Yuhwa watching",
+		"kind": "scene",
+		"subject": "Haemosu standing under a waterfall while Yuhwa watches",
+		"person": "haemosu",
+		"year": -59,
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/223fdd58-c79b-45d7-8a44-b1aac26a3b9f/0_1.png",
+		"ratio": 2.333,
+		"file": "haemosu-waterfall-01.jpg"
+	},
+	{
+		"id": "haemosu-waterfall-02",
+		"title": "The waterfall (variant)",
+		"kind": "scene",
+		"subject": "Haemosu standing under a waterfall while Yuhwa watches",
+		"person": "haemosu",
+		"year": -59,
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/223fdd58-c79b-45d7-8a44-b1aac26a3b9f/0_3.png",
+		"ratio": 2.333,
+		"file": "haemosu-waterfall-02.jpg"
+	},
+	{
+		"id": "jumong-turtle-bridge-01",
+		"title": "The turtle bridge: Jumong crosses on turtles and fish",
+		"kind": "scene",
+		"subject": "Jumong crossing the river on a bridge of turtles and fish",
+		"person": "jumong",
+		"year": -37,
+		"episode": "Jumong",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/256f1705-1c59-4595-a9b8-62da61797221/0_1.png",
+		"ratio": 2.333,
+		"file": "jumong-turtle-bridge-01.jpg"
+	},
+	{
+		"id": "jumong-turtle-bridge-02",
+		"title": "The turtle bridge (variant)",
+		"kind": "scene",
+		"subject": "Jumong crossing the river on a bridge of turtles and fish",
+		"person": "jumong",
+		"year": -37,
+		"episode": "Jumong",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/256f1705-1c59-4595-a9b8-62da61797221/0_3.png",
+		"ratio": 2.333,
+		"file": "jumong-turtle-bridge-02.jpg"
+	},
+	{
+		"id": "gungye-burning-palace-01",
+		"title": "The Maitreya king: Gung Ye before the burning palace",
+		"kind": "character",
+		"subject": "Gung Ye standing before a palace on fire",
+		"person": "gungye",
+		"year": 905,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"url": "https://cdn.midjourney.com/2e43d22e-1029-4131-9b45-bf1cfd28050a/0_0.png",
+		"ratio": 2.333,
+		"file": "gungye-burning-palace-01.jpg",
+		"grade": 2
+	},
+	{
+		"id": "haemosu-carries-yuhwa-01",
+		"title": "Across the river: Haemosu carries Yuhwa",
+		"kind": "scene",
+		"subject": "Haemosu carrying Yuhwa across the river",
+		"person": "haemosu",
+		"year": -59,
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/3768fdc4-adf1-4aa1-8e86-153f732d08a7/0_0.png",
+		"ratio": 2.333,
+		"file": "haemosu-carries-yuhwa-01.jpg"
+	},
+	{
+		"id": "bidam-harmony-council-01",
+		"title": "Harmony Council: Bidam speaks alone",
+		"kind": "scene",
+		"subject": "Bidam speaking alone before the six nobles of the Harmony Council",
+		"person": "bidam",
+		"year": 632,
+		"episode": "Harmony Council",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/3e978da8-e0fb-4902-b2c4-710cc9709b31/0_2.png",
+		"ratio": 1.784,
+		"file": "bidam-harmony-council-01.jpg",
+		"grade": 4
+	},
+	{
+		"id": "bidam-harmony-council-02",
+		"title": "Harmony Council (variant)",
+		"kind": "scene",
+		"subject": "Bidam speaking alone before the six nobles of the Harmony Council",
+		"person": "bidam",
+		"year": 632,
+		"episode": "Harmony Council",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/3e978da8-e0fb-4902-b2c4-710cc9709b31/0_3.png",
+		"ratio": 1.784,
+		"file": "bidam-harmony-council-02.jpg",
+		"hidden": true
+	},
+	{
+		"id": "bidam-sunduk-bamboo-rain-01",
+		"title": "Rain in the bamboo grove: Bidam and Sunduk",
+		"kind": "scene",
+		"subject": "Bidam and Queen Sunduk in a bamboo grove in the rain",
+		"person": "bidam",
+		"year": 647,
+		"episode": "Jeon",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam",
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/45755a7c-c195-4a20-a8d5-04aad9ea4c77/0_3.png",
+		"ratio": 2.333,
+		"file": "bidam-sunduk-bamboo-rain-01.jpg"
+	},
+	{
+		"id": "hwanung-descent-taebaek-01",
+		"title": "The descent on Mount Taebaek",
+		"kind": "scene",
+		"subject": "Hwanung coming down from heaven onto Mount Taebaek",
+		"person": "hwanung",
+		"year": -2333,
+		"episode": "Dangun",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"hwanung"
+		],
+		"url": "https://cdn.midjourney.com/4e8d687a-774d-436e-a989-3a611cba7fc5/0_2.png",
+		"ratio": 2.333,
+		"file": "hwanung-descent-taebaek-01.jpg"
+	},
+	{
+		"id": "munhee-needle-01",
+		"title": "The needle: Munhee sews by lantern light",
+		"kind": "character",
+		"subject": "Munhee sewing by lantern light",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee"
+		],
+		"url": "https://cdn.midjourney.com/4f08d17e-9ac4-4206-94ff-b584f49060b3/0_0.png",
+		"ratio": 1.784,
+		"file": "munhee-needle-01.jpg"
+	},
+	{
+		"id": "dangun-white-robe-sheepskin-01",
+		"title": "Dangun in white robe and sheepskin",
+		"kind": "character",
+		"subject": "Dangun in a white robe with a sheepskin over his shoulders",
+		"person": "dangun",
+		"year": -2333,
+		"episode": "Dangun",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"dangun"
+		],
+		"url": "https://cdn.midjourney.com/4fca4dcd-0f78-4e7d-b9dd-732ef674cef2/0_2.png",
+		"ratio": 2.333,
+		"file": "dangun-white-robe-sheepskin-01.jpg"
+	},
+	{
+		"id": "haemosu-reaches-yuhwa-01",
+		"title": "Haemosu reaches toward Yuhwa at the riverbank",
+		"kind": "scene",
+		"subject": "Haemosu reaching toward Yuhwa on the riverbank",
+		"person": "haemosu",
+		"year": -59,
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/52f83a00-a9ff-416a-b534-1fd0dcaf4ca9/0_1.png",
+		"ratio": 1.784,
+		"file": "haemosu-reaches-yuhwa-01.jpg"
+	},
+	{
+		"id": "sunduk-plum-blossom-bridge-01",
+		"title": "Plum blossom night: Sunduk on the stone bridge",
+		"kind": "character",
+		"subject": "Sunduk on a stone bridge under plum blossom at night",
+		"person": "sunduk",
+		"episode": "Kim Yongsu",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/5a0370e7-4988-4a83-82f3-9c628a271a3a/0_1.png",
+		"ratio": 2.333,
+		"file": "sunduk-plum-blossom-bridge-01.jpg"
+	},
+	{
+		"id": "wanggun-king-cheorwon-01",
+		"title": "Goryeo, 918: Wang Geon made king at Cheorwon",
+		"kind": "scene",
+		"subject": "Wang Geon raised to the throne at Cheorwon",
+		"person": "wanggun",
+		"year": 918,
+		"themes": [
+			"court",
+			"founding"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"people": [
+			"wanggun"
+		],
+		"url": "https://cdn.midjourney.com/5e5bf15f-abff-468b-8714-ad77e5e9d74f/0_2.png",
+		"ratio": 2.333,
+		"file": "wanggun-king-cheorwon-01.jpg"
+	},
+	{
+		"id": "najeong-white-horse-egg-01",
+		"title": "Najeong well: the white horse and the glowing egg",
+		"kind": "scene",
+		"subject": "The white horse and the glowing egg at Najeong well",
+		"year": -69,
+		"episode": "Park Hyukgosé",
+		"era": "descent",
+		"sub": "silla",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/620f946d-9116-4a9e-9283-00384662c793/0_2.png",
+		"ratio": 2.333,
+		"file": "najeong-white-horse-egg-01.jpg",
+		"grade": 3
+	},
+	{
+		"id": "red-sail-hu-beach-01",
+		"title": "The red sail: Hu walks up the beach to Suro",
+		"kind": "scene",
+		"subject": "Queen Hu walking up the beach from the red-sailed ship toward King Suro",
+		"person": "heohwangok",
+		"year": 48,
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"founding",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok",
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/63b0de3a-3369-4a08-9e00-4404a4e58ff7/0_0.png",
+		"ratio": 2.333,
+		"file": "red-sail-hu-beach-01.jpg"
+	},
+	{
+		"id": "red-sail-hu-beach-02",
+		"title": "The red sail (variant)",
+		"kind": "scene",
+		"subject": "Queen Hu walking up the beach from the red-sailed ship toward King Suro",
+		"person": "heohwangok",
+		"year": 48,
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"founding",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok",
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/63b0de3a-3369-4a08-9e00-4404a4e58ff7/0_2.png",
+		"ratio": 2.333,
+		"file": "red-sail-hu-beach-02.jpg"
+	},
+	{
+		"id": "hu-princess-in-purple-01",
+		"title": "Indian princess in purple (Queen Hu study)",
+		"kind": "character",
+		"subject": "A study for Queen Hu: an Indian princess in purple",
+		"person": "heohwangok",
+		"year": 48,
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"foreign"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/64561129-c93e-49c7-a87c-d7fa6816c0de/0_0.png",
+		"ratio": 2.333,
+		"file": "hu-princess-in-purple-01.jpg",
+		"grade": 2
+	},
+	{
+		"id": "second-emperor-below-ansi-01",
+		"title": "The Second Emperor below the walls of Ansi",
+		"kind": "scene",
+		"subject": "The Second Emperor under the walls of Ansi fortress",
+		"person": "taizong",
+		"year": 645,
+		"episode": "Lord of Ansi",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"taizong"
+		],
+		"url": "https://cdn.midjourney.com/6f139ff2-da68-4455-9a32-4a465526179a/0_1.png",
+		"ratio": 2.333,
+		"file": "second-emperor-below-ansi-01.jpg"
+	},
+	{
+		"id": "dosuryu-stops-laughing-01",
+		"title": "Dosuryu stops laughing",
+		"kind": "character",
+		"subject": "Dosuryu as the laughter leaves his face",
+		"person": "dosuryu",
+		"year": 640,
+		"episode": "The Stele",
+		"themes": [
+			"court"
+		],
+		"people": [
+			"dosuryu"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"url": "https://cdn.midjourney.com/6fa22cd7-538c-4b50-808f-329d0ea002ca/0_1.png",
+		"ratio": 1.784,
+		"file": "dosuryu-stops-laughing-01.jpg"
+	},
+	{
+		"id": "dosuryu-stops-laughing-02",
+		"title": "Dosuryu stops laughing (variant)",
+		"kind": "character",
+		"subject": "Dosuryu as the laughter leaves his face",
+		"person": "dosuryu",
+		"year": 640,
+		"episode": "The Stele",
+		"themes": [
+			"court"
+		],
+		"people": [
+			"dosuryu"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"url": "https://cdn.midjourney.com/6fa22cd7-538c-4b50-808f-329d0ea002ca/0_2.png",
+		"ratio": 1.784,
+		"file": "dosuryu-stops-laughing-02.jpg"
+	},
+	{
+		"id": "salsu-river-612-01",
+		"title": "Salsu River, 612",
+		"kind": "scene",
+		"subject": "The battle at the Salsu River in 612",
+		"year": 612,
+		"episode": "Eulji Mundeok",
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"sui"
+		],
+		"url": "https://cdn.midjourney.com/783dd0cc-b7cb-4a11-b2e6-542ca570f1e9/0_3.png",
+		"ratio": 2.333,
+		"file": "salsu-river-612-01.jpg"
+	},
+	{
+		"id": "sunduk-star-tower-wide-01",
+		"title": "The star tower (wide)",
+		"kind": "scene",
+		"subject": "The star tower of Surabol, seen from far off",
+		"person": "sunduk",
+		"year": 633,
+		"episode": "Queen Sunduk",
+		"themes": [
+			"court",
+			"rite",
+			"omen",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/7dcd18b5-b689-4e33-9edc-957e355f6b36/0_2.png",
+		"ratio": 2.333,
+		"file": "sunduk-star-tower-wide-01.jpg",
+		"grade": 4
+	},
+	{
+		"id": "namseng-frozen-riverbank-01",
+		"title": "Yeon Namseng kneels on the frozen riverbank",
+		"kind": "character",
+		"subject": "Yeon Namseng on his knees on a frozen riverbank",
+		"person": "namseng",
+		"year": 666,
+		"episode": "Yeon Namgun",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"namseng"
+		],
+		"url": "https://cdn.midjourney.com/7eb573d3-a754-4160-ba5d-8b0933c1de4b/0_3.png",
+		"ratio": 2.333,
+		"file": "namseng-frozen-riverbank-01.jpg"
+	},
+	{
+		"id": "yushin-burning-kite-01",
+		"title": "Kim Yushin’s burning kite",
+		"kind": "scene",
+		"subject": "Yushin releasing the burning kite into the night sky",
+		"person": "yushin",
+		"year": 647,
+		"episode": "Jeon",
+		"themes": [
+			"war",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/8d6e6cc7-0850-47b6-939f-46e696f713bb/0_3.png",
+		"ratio": 2.333,
+		"file": "yushin-burning-kite-01.jpg",
+		"grade": 5
+	},
+	{
+		"id": "bidam-sword-practice-dawn-01",
+		"title": "Sword practice at dawn: Bidam on the palace terrace",
+		"kind": "character",
+		"subject": "Bidam practising with the sword on the palace terrace at dawn",
+		"person": "bidam",
+		"year": 647,
+		"episode": "Jeon",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/9d2b55be-21f2-43e8-83af-1a8a0c022435/0_1.png",
+		"ratio": 2.333,
+		"file": "bidam-sword-practice-dawn-01.jpg"
+	},
+	{
+		"id": "nakhwaam-burning-cliff-01",
+		"title": "Nakhwaam: court ladies on the burning cliff",
+		"kind": "scene",
+		"subject": "The court ladies of Baekje on the burning cliff above the river",
+		"year": 660,
+		"episode": "Buyeo Euija",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"baekje"
+		],
+		"url": "https://cdn.midjourney.com/9de549f2-93cc-4896-bf4a-0de78679972b/0_1.png",
+		"ratio": 2.333,
+		"file": "nakhwaam-burning-cliff-01.jpg"
+	},
+	{
+		"id": "bari-western-road-01",
+		"title": "The Western Road: Princess Bari crosses into the underworld",
+		"kind": "scene",
+		"subject": "Princess Bari on the road west into the land of the dead",
+		"person": "bari",
+		"episode": "Bonpuri",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"bari"
+		],
+		"url": "https://cdn.midjourney.com/a163914b-0203-46b6-bd16-e6d190238c32/0_1.png",
+		"ratio": 2.333,
+		"file": "bari-western-road-01.jpg",
+		"grade": 1
+	},
+	{
+		"id": "euija-rock-above-river-01",
+		"title": "King Euija on the rock above the river",
+		"kind": "character",
+		"subject": "King Euija standing on a rock above the river",
+		"person": "euija",
+		"year": 645,
+		"episode": "King Euija",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija"
+		],
+		"url": "https://cdn.midjourney.com/a86220ec-c794-4bab-b57b-424ff13d1371/0_3.png",
+		"ratio": 2.333,
+		"file": "euija-rock-above-river-01.jpg",
+		"grade": 2
+	},
+	{
+		"id": "gwanggeto-frozen-ridge-01",
+		"title": "Gwanggeto on the frozen ridge at sunrise",
+		"kind": "character",
+		"subject": "King Gwanggeto on a frozen ridge at sunrise",
+		"person": "gwanggaeto",
+		"year": 400,
+		"episode": "King Gwanggeto",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gwanggaeto"
+		],
+		"url": "https://cdn.midjourney.com/ac8f3b40-a763-4d15-aa48-11a100e1fc1a/0_2.png",
+		"ratio": 2.333,
+		"file": "gwanggeto-frozen-ridge-01.jpg"
+	},
+	{
+		"id": "wanggun-kneels-gungye-01",
+		"title": "Songak, 896: Wang Geon kneels to Gung Ye",
+		"kind": "scene",
+		"subject": "Wang Geon kneeling before Gung Ye at Songak",
+		"person": "wanggun",
+		"year": 896,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"taebong",
+			"goryeo"
+		],
+		"people": [
+			"wanggun",
+			"gungye"
+		],
+		"url": "https://cdn.midjourney.com/b10a1f9b-ff8a-4ccf-a7d3-fb2c34a73ff4/0_0.png",
+		"ratio": 1.784,
+		"file": "wanggun-kneels-gungye-01.jpg"
+	},
+	{
+		"id": "dangun-asadal-crag-01",
+		"title": "Asadal: Dangun on a crag above the clouds",
+		"kind": "character",
+		"subject": "Dangun on a crag above a sea of cloud at Asadal",
+		"person": "dangun",
+		"year": -2333,
+		"episode": "Dangun",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"dangun"
+		],
+		"url": "https://cdn.midjourney.com/b1a226fb-b179-4f3b-bf8b-0bc0d2360cba/0_2.png",
+		"ratio": 2.333,
+		"file": "dangun-asadal-crag-01.jpg"
+	},
+	{
+		"id": "sadaham-basin-rain-01",
+		"title": "The basin in the rain: Sadaham on the veranda",
+		"kind": "character",
+		"subject": "Sadaham on a veranda in the rain, by a stone basin",
+		"person": "sadaham",
+		"year": 562,
+		"episode": "Sadaham",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sadaham"
+		],
+		"url": "https://cdn.midjourney.com/b233ea29-e715-4b85-8816-b294c7aac020/0_0.png",
+		"ratio": 2.333,
+		"file": "sadaham-basin-rain-01.jpg"
+	},
+	{
+		"id": "mishil-sadaham-willow-rain-01",
+		"title": "The willow in the rain: Mishil and Sadaham",
+		"kind": "scene",
+		"subject": "Mishil and Sadaham under a willow in the rain",
+		"person": "sadaham",
+		"year": 562,
+		"episode": "Sadaham",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sadaham",
+			"mishil"
+		],
+		"url": "https://cdn.midjourney.com/b6ab9835-8aef-4aa8-9a91-3eed77f5fda4/0_1.png",
+		"ratio": 2.333,
+		"file": "mishil-sadaham-willow-rain-01.jpg"
+	},
+	{
+		"id": "munhee-fastens-chunchu-coat-01",
+		"title": "Munhee fastens Chunchu’s travelling coat",
+		"kind": "scene",
+		"subject": "Munhee fastening Chunchu’s travelling coat before he leaves",
+		"person": "munhee",
+		"year": 642,
+		"episode": "The Cut",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/b6cc5e1a-e2ed-4edd-90fc-b7ac4c3965a0/0_2.png",
+		"ratio": 1.784,
+		"file": "munhee-fastens-chunchu-coat-01.jpg"
+	},
+	{
+		"id": "six-chiefs-red-egg-01",
+		"title": "Six chiefs around the glowing red egg",
+		"kind": "scene",
+		"subject": "The six village chiefs of Saro around a glowing red egg",
+		"year": -57,
+		"episode": "Park Hyukgosé",
+		"era": "descent",
+		"sub": "silla",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/bcbababa-dae6-4f7b-8b15-35491ca1940c/0_2.png",
+		"ratio": 2.333,
+		"file": "six-chiefs-red-egg-01.jpg"
+	},
+	{
+		"id": "gwanchang-walks-back-02",
+		"title": "Gwanchang walks back to the charge (variant)",
+		"kind": "character",
+		"subject": "The boy hwarang Gwanchang walking alone toward the Baekje line",
+		"person": "gwanchang",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gwanchang"
+		],
+		"url": "https://cdn.midjourney.com/c13a8f03-1bb5-4aa1-baaa-acd82eab6b06/0_1.png",
+		"ratio": 2.333,
+		"file": "gwanchang-walks-back-02.jpg"
+	},
+	{
+		"id": "haemosu-descends-buyeo-01",
+		"title": "Haemosu descends over Buyeo",
+		"kind": "scene",
+		"subject": "Haemosu coming down from the sky over Buyeo",
+		"person": "haemosu",
+		"year": -59,
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/c623a784-8a75-4bb0-97d7-779368b9610c/0_1.png",
+		"ratio": 2.333,
+		"file": "haemosu-descends-buyeo-01.jpg"
+	},
+	{
+		"id": "dangun-boy-sandalwood-01",
+		"title": "Boy Dangun under the sacred sandalwood",
+		"kind": "character",
+		"subject": "Dangun as a boy under the sacred sandalwood tree",
+		"person": "dangun",
+		"year": -2333,
+		"episode": "Dangun",
+		"themes": [
+			"rite",
+			"founding",
+			"family"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"dangun"
+		],
+		"url": "https://cdn.midjourney.com/ca050fde-c1a0-482c-8a3c-841e9de393b5/0_0.png",
+		"ratio": 2.333,
+		"file": "dangun-boy-sandalwood-01.jpg",
+		"grade": 4
+	},
+	{
+		"id": "dangun-boy-sandalwood-02",
+		"title": "Boy Dangun under the sacred sandalwood (variant)",
+		"kind": "character",
+		"subject": "Dangun as a boy under the sacred sandalwood tree",
+		"person": "dangun",
+		"year": -2333,
+		"episode": "Dangun",
+		"themes": [
+			"rite",
+			"founding",
+			"family"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"dangun"
+		],
+		"url": "https://cdn.midjourney.com/ca050fde-c1a0-482c-8a3c-841e9de393b5/0_1.png",
+		"ratio": 2.333,
+		"file": "dangun-boy-sandalwood-02.jpg"
+	},
+	{
+		"id": "dragon-king-storm-sea-01",
+		"title": "The Dragon King rises from the storm sea",
+		"kind": "scene",
+		"subject": "The Dragon King rising out of a storm sea",
+		"person": "dragonking",
+		"episode": "Goddess Supreme",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"people": [
+			"dragonking"
+		],
+		"url": "https://cdn.midjourney.com/cd427484-5dba-41cb-a09f-d39171876c6d/0_1.png",
+		"ratio": 2.333,
+		"file": "dragon-king-storm-sea-01.jpg",
+		"grade": 4
+	},
+	{
+		"id": "sadaham-basin-rain-02",
+		"title": "The stone basin in the rain: Sadaham on the hanok veranda",
+		"kind": "character",
+		"subject": "Sadaham on a hanok veranda in the rain, by a stone basin",
+		"person": "sadaham",
+		"year": 562,
+		"episode": "Sadaham",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sadaham"
+		],
+		"url": "https://cdn.midjourney.com/dbb845f1-50f6-411b-9e24-2a39e7173c59/0_2.png",
+		"ratio": 2.333,
+		"file": "sadaham-basin-rain-02.jpg"
+	},
+	{
+		"id": "sadaham-snowy-grave-01",
+		"title": "Sadaham fasting by the snowy grave",
+		"kind": "character",
+		"subject": "Sadaham fasting beside a grave in the snow",
+		"person": "sadaham",
+		"year": 562,
+		"episode": "Sadaham",
+		"themes": [
+			"love",
+			"death",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sadaham"
+		],
+		"url": "https://cdn.midjourney.com/dd946ff0-ba5b-47f5-8a45-4969873e3598/0_1.png",
+		"ratio": 1.784,
+		"file": "sadaham-snowy-grave-01.jpg"
+	},
+	{
+		"id": "jukjuk-broken-gate-01",
+		"title": "Siege of Daeya: Jukjuk alone in the broken gate",
+		"kind": "character",
+		"subject": "Jukjuk standing alone in the broken gate of Daeya",
+		"person": "jukjuk",
+		"year": 642,
+		"episode": "Jukjuk",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"jukjuk"
+		],
+		"url": "https://cdn.midjourney.com/e106497b-326c-4d4d-90e0-621c6dc7525d/0_2.png",
+		"ratio": 2.333,
+		"file": "jukjuk-broken-gate-01.jpg"
+	},
+	{
+		"id": "red-sails-dawn-01",
+		"title": "The red sails at dawn: Suro on the shore, Hu at the prow",
+		"kind": "scene",
+		"subject": "King Suro on the shore at dawn as Queen Hu’s red-sailed ship comes in",
+		"person": "suro",
+		"year": 48,
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"founding",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro",
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/e695bbae-059d-420d-bed0-cd0d9c19dfda/0_3.png",
+		"ratio": 2.333,
+		"file": "red-sails-dawn-01.jpg"
+	},
+	{
+		"id": "blade-white-gold-light-01",
+		"title": "A line of white-gold light out of darkness, the blade",
+		"kind": "scene",
+		"subject": "A sword blade as one line of white-gold light in the dark",
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"url": "https://cdn.midjourney.com/e709e693-a882-4cfc-af4b-cb6712e8d263/0_2.png",
+		"ratio": 2.333,
+		"file": "blade-white-gold-light-01.jpg",
+		"grade": 1
+	},
+	{
+		"id": "suro-offers-hand-01",
+		"title": "Suro offers his hand at the waterline",
+		"kind": "scene",
+		"subject": "King Suro holding out his hand to Queen Hu at the edge of the water",
+		"person": "suro",
+		"year": 48,
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro",
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/eb77494d-e39d-44e4-b626-d88cc3b2f028/0_3.png",
+		"ratio": 2.333,
+		"file": "suro-offers-hand-01.jpg"
+	},
+	{
+		"id": "seohyun-manmyung-run-01",
+		"title": "Seohyun and Manmyung run hand in hand",
+		"kind": "scene",
+		"subject": "Kim Seohyun and Manmyung running hand in hand",
+		"person": "seohyeon",
+		"year": 590,
+		"episode": "Seohyun",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"seohyeon",
+			"manmyung"
+		],
+		"url": "https://cdn.midjourney.com/ef1a964e-01bc-432e-9cd2-dbb84163f923/0_2.png",
+		"ratio": 2.333,
+		"file": "seohyun-manmyung-run-01.jpg",
+		"grade": 4
+	},
+	{
+		"id": "munhee-torn-coat-string-01",
+		"title": "The torn coat string: Munhee sews Chunchu’s coat",
+		"kind": "scene",
+		"subject": "Munhee sewing the torn string of Chunchu’s coat",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/f102aa08-3460-473d-9ecc-8c02872e3ff8/0_0.png",
+		"ratio": 1.784,
+		"file": "munhee-torn-coat-string-01.jpg",
+		"hidden": true
+	},
+	{
+		"id": "munhee-torn-coat-string-02",
+		"title": "The torn coat string (variant)",
+		"kind": "scene",
+		"subject": "Munhee sewing the torn string of Chunchu’s coat",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/f102aa08-3460-473d-9ecc-8c02872e3ff8/0_1.png",
+		"ratio": 1.784,
+		"file": "munhee-torn-coat-string-02.jpg"
+	},
+	{
+		"id": "munhee-torn-coat-string-03",
+		"title": "The torn coat string (variant)",
+		"kind": "scene",
+		"subject": "Munhee sewing the torn string of Chunchu’s coat",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/f102aa08-3460-473d-9ecc-8c02872e3ff8/0_3.png",
+		"ratio": 1.784,
+		"file": "munhee-torn-coat-string-03.jpg"
+	},
+	{
+		"id": "gungye-slashes-portrait-01",
+		"title": "The portrait: Gung Ye slashes the Silla portrait",
+		"kind": "character",
+		"subject": "Gung Ye slashing the Silla portrait",
+		"person": "gungye",
+		"year": 901,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla",
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"url": "https://cdn.midjourney.com/f443beb0-70fb-4826-9e7a-46c65fdc549e/0_2.png",
+		"ratio": 1.784,
+		"file": "gungye-slashes-portrait-01.jpg",
+		"grade": 1
+	},
+	{
+		"id": "munhee-needle-02",
+		"title": "The needle (redo): Munhee in a Silla room",
+		"kind": "character",
+		"subject": "Munhee sewing in a Silla room",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee"
+		],
+		"url": "https://cdn.midjourney.com/f4a1d906-dae0-4192-a69c-5fef7b7b8547/0_2.png",
+		"ratio": 1.784,
+		"file": "munhee-needle-02.jpg",
+		"grade": 4
+	},
+	{
+		"id": "munhee-needle-03",
+		"title": "The needle (redo, variant)",
+		"kind": "character",
+		"subject": "Munhee sewing in a Silla room",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee"
+		],
+		"url": "https://cdn.midjourney.com/f4a1d906-dae0-4192-a69c-5fef7b7b8547/0_3.png",
+		"ratio": 1.784,
+		"file": "munhee-needle-03.jpg"
+	},
+	{
+		"id": "jachungbi-western-flower-field-01",
+		"title": "The Western Flower Field: Jachungbi",
+		"kind": "character",
+		"subject": "Jachungbi in the Western Flower Field",
+		"person": "jacheongbi",
+		"episode": "Bonpuri",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"jacheongbi"
+		],
+		"url": "https://cdn.midjourney.com/f703ce89-36e0-4edc-a1ae-62048de60f68/0_3.png",
+		"ratio": 2.333,
+		"file": "jachungbi-western-flower-field-01.jpg",
+		"grade": 2
+	},
+	{
+		"id": "satek-seals-document-01",
+		"title": "Eight Great Clans: Elder Satek seals the document",
+		"kind": "scene",
+		"subject": "The elder of the Satek house sealing a document",
+		"year": 620,
+		"episode": "Eight Great Clans",
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"url": "https://cdn.midjourney.com/f87c05e9-d9fe-4bde-884b-62e2a6c7c0c7/0_1.png",
+		"ratio": 1.784,
+		"file": "satek-seals-document-01.jpg"
+	},
+	{
+		"id": "satek-seals-document-02",
+		"title": "Eight Great Clans (variant)",
+		"kind": "scene",
+		"subject": "The elder of the Satek house sealing a document",
+		"year": 620,
+		"episode": "Eight Great Clans",
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"url": "https://cdn.midjourney.com/f87c05e9-d9fe-4bde-884b-62e2a6c7c0c7/0_2.png",
+		"ratio": 1.784,
+		"file": "satek-seals-document-02.jpg"
+	},
+	{
+		"id": "sosuno-binds-jumong-cut-01",
+		"title": "Sosuno binds young Jumong’s cut",
+		"kind": "scene",
+		"subject": "Sosuno binding young Jumong’s cut",
+		"person": "sosuno",
+		"year": -37,
+		"episode": "Jumong",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"love",
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"sosuno",
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/f89b4b03-f0d7-4c44-8e43-9f717dea0408/0_1.png",
+		"ratio": 1.784,
+		"file": "sosuno-binds-jumong-cut-01.jpg"
+	},
+	{
+		"id": "sosuno-binds-jumong-cut-02",
+		"title": "Sosuno binds young Jumong’s cut (variant)",
+		"kind": "scene",
+		"subject": "Sosuno binding young Jumong’s cut",
+		"person": "sosuno",
+		"year": -37,
+		"episode": "Jumong",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"love",
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"sosuno",
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/f89b4b03-f0d7-4c44-8e43-9f717dea0408/0_3.png",
+		"ratio": 1.784,
+		"file": "sosuno-binds-jumong-cut-02.jpg"
+	},
+	{
+		"id": "dangun-asadal-crag-02",
+		"title": "Asadal: Dangun on a crag above the clouds (second run)",
+		"kind": "character",
+		"subject": "Dangun on a crag above a sea of cloud at Asadal",
+		"person": "dangun",
+		"year": -2333,
+		"episode": "Dangun",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"dangun"
+		],
+		"url": "https://cdn.midjourney.com/ff42e531-d548-49e0-8ef5-adc35e1c1c27/0_1.png",
+		"ratio": 2.333,
+		"file": "dangun-asadal-crag-02.jpg"
+	},
+	{
+		"id": "bidam-horse-vigil-01",
+		"title": "Bidam and his horse, the night before",
+		"kind": "character",
+		"subject": "Bidam kneeling with his forehead against his horse’s, a candle on the ground and watch fires across the field",
+		"person": "bidam",
+		"year": 647,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
+		"ratio": 2,
+		"file": "bidam-horse-vigil-01.jpg",
+		"grade": 1
+	},
+	{
+		"id": "three-divine-warriors-01",
+		"title": "Three divine warriors",
+		"kind": "scene",
+		"subject": "Three warriors striking at once with lightning, water and fire",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"ratio": 1.497,
+		"file": "three-divine-warriors-01.jpg",
+		"grade": 3
+	},
+	{
+		"id": "steam-cavern-three-sisters-01",
+		"title": "The steam cavern of the three sisters",
+		"kind": "scene",
+		"subject": "Two small figures by a misty river under high cliffs and pines",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods",
+			"training",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/5a4e69e0-af48-4b66-bb5e-66f66752418e/0_1.png",
+		"ratio": 2.335,
+		"file": "steam-cavern-three-sisters-01.jpg"
+	},
+	{
+		"id": "golhwa-hot-spring-01",
+		"title": "Golhwa by the hot spring",
+		"kind": "character",
+		"subject": "A girl in a white jacket and red skirt laughing beside a turquoise pool, a jar steaming near her",
+		"person": "golhwa",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"golhwa"
+		],
+		"url": "https://cdn.midjourney.com/c7e9398b-9fcf-466a-bd98-896811c351c7/0_1.png",
+		"ratio": 2.335,
+		"file": "golhwa-hot-spring-01.jpg"
+	},
+	{
+		"id": "yuhwa-sews-by-lamplight-01",
+		"title": "Lady Yuhwa sews by lamplight",
+		"kind": "character",
+		"subject": "A young woman in pale cloth sitting among baskets and jars, a child asleep behind her",
+		"person": "yuhwa",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"family"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"yuhwa",
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/481fdd55-0ad7-4daa-9469-db15711c54d4/0_1.png",
+		"ratio": 2.335,
+		"file": "yuhwa-sews-by-lamplight-01.jpg"
+	},
+	{
+		"id": "three-sisters-warn-yushin-01",
+		"title": "The three sisters warn young Yushin",
+		"kind": "scene",
+		"subject": "Three women in green and orange hanbok in a dark wood, the first holding out an orange fruit",
+		"person": "yushin",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/c7df6639-bbf2-4855-85b8-d216d4aecffb/0_1.png",
+		"ratio": 2.335,
+		"file": "three-sisters-warn-yushin-01.jpg"
+	},
+	{
+		"id": "ibiga-weaves-the-weather-01",
+		"title": "Ibiga weaves the weather",
+		"kind": "character",
+		"subject": "A man in a blue robe working among jars with white cloud piled behind him",
+		"person": "ibiga",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"ibiga"
+		],
+		"url": "https://cdn.midjourney.com/05b9d6e9-685a-4274-b66a-dfb858d733f6/0_3.png",
+		"ratio": 2.335,
+		"file": "ibiga-weaves-the-weather-01.jpg"
+	},
+	{
+		"id": "ibiga-weaves-the-weather-02",
+		"title": "Ibiga weaves the weather (variant)",
+		"kind": "character",
+		"subject": "A man in a pale robe seen from behind, working among jars above a sea of cloud",
+		"person": "ibiga",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"ibiga"
+		],
+		"url": "https://cdn.midjourney.com/05b9d6e9-685a-4274-b66a-dfb858d733f6/0_0.png",
+		"ratio": 2.335,
+		"file": "ibiga-weaves-the-weather-02.jpg"
+	},
+	{
+		"id": "samsin-in-her-garden-01",
+		"title": "Samsin in her garden",
+		"kind": "character",
+		"subject": "A young-faced woman with white hair, in blue and red, reaching for a fruit by a stone wall",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"rite"
+		],
+		"people": [
+			"samsin"
+		],
+		"url": "https://cdn.midjourney.com/152dd8d5-a725-42fe-b1dc-a527e16cf5b5/0_3.png",
+		"ratio": 2.335,
+		"file": "samsin-in-her-garden-01.jpg",
+		"grade": 2
+	},
+	{
+		"id": "samsin-in-her-garden-02",
+		"title": "Samsin in her garden (variant)",
+		"kind": "character",
+		"subject": "A young-faced woman with white hair, in blue and red, setting a seedling into a basket by a stone wall",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"rite"
+		],
+		"people": [
+			"samsin"
+		],
+		"url": "https://cdn.midjourney.com/152dd8d5-a725-42fe-b1dc-a527e16cf5b5/0_2.png",
+		"ratio": 2.335,
+		"file": "samsin-in-her-garden-02.jpg"
+	},
+	{
+		"id": "hwarang-flutes-sacred-mountains-01",
+		"title": "Hwarang play flutes on the sacred mountains",
+		"kind": "scene",
+		"subject": "Musicians in feather caps playing pipes and a drum on a ledge among waterfalls and red maples",
+		"year": 600,
+		"themes": [
+			"rite",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/884ce2b0-c878-4269-975e-54414ef2b134/0_2.png",
+		"ratio": 1.5,
+		"file": "hwarang-flutes-sacred-mountains-01.jpg"
+	},
+	{
+		"id": "gwanchang-before-the-charge-01",
+		"title": "Gwanchang before the charge",
+		"kind": "character",
+		"subject": "Gwanchang in his blue crescent headband eating from a bowl, the army and its banners behind him",
+		"person": "gwanchang",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gwanchang"
+		],
+		"url": "https://cdn.midjourney.com/d3457943-2d11-448a-8e45-d07f4ff87191/0_1.png",
+		"ratio": 2.335,
+		"file": "gwanchang-before-the-charge-01.jpg"
+	},
+	{
+		"id": "eastern-empress-water-rite-01",
+		"title": "The Eastern Empress’s water rite at Asuka",
+		"kind": "character",
+		"subject": "A white-haired figure in a purple robe seated on stone, seen from behind, looking down on temple roofs",
+		"person": "saimei",
+		"era": "kingfall",
+		"sub": "eve",
+		"themes": [
+			"court",
+			"rite",
+			"foreign"
+		],
+		"nations": [
+			"yamato"
+		],
+		"people": [
+			"saimei"
+		],
+		"url": "https://cdn.midjourney.com/15fb4eb4-8a1f-47bc-9abf-8de31cf9a308/0_1.png",
+		"ratio": 1.5,
+		"file": "eastern-empress-water-rite-01.jpg"
+	},
+	{
+		"id": "eastern-empress-water-rite-02",
+		"title": "The Eastern Empress’s water rite at Asuka (variant)",
+		"kind": "scene",
+		"subject": "A figure in a purple robe seen from behind, white-robed attendants waiting in a green gorge",
+		"person": "saimei",
+		"era": "kingfall",
+		"sub": "eve",
+		"themes": [
+			"court",
+			"rite",
+			"foreign"
+		],
+		"nations": [
+			"yamato"
+		],
+		"people": [
+			"saimei"
+		],
+		"url": "https://cdn.midjourney.com/15fb4eb4-8a1f-47bc-9abf-8de31cf9a308/0_0.png",
+		"ratio": 1.5,
+		"file": "eastern-empress-water-rite-02.jpg"
+	},
+	{
+		"id": "changan-night-01",
+		"title": "Night in Chang’an",
+		"kind": "scene",
+		"subject": "Two travellers in wide hats and a camel caravan in mist before a pagoda and a full moon",
+		"year": 648,
+		"themes": [
+			"court",
+			"foreign",
+			"place"
+		],
+		"nations": [
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/53c9d442-5dd1-4ebb-81b0-5dcd152cd178/0_2.png",
+		"ratio": 2.335,
+		"file": "changan-night-01.jpg"
+	},
+	{
+		"id": "abe-no-hirafu-fleet-01",
+		"title": "Abe no Hirafu’s fleet",
+		"kind": "scene",
+		"subject": "A bearded man in a red cloak with a fur collar before a fleet of red-sailed ships on a winter shore",
+		"person": "abe",
+		"year": 658,
+		"themes": [
+			"war",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"yamato"
+		],
+		"people": [
+			"abe"
+		],
+		"url": "https://cdn.midjourney.com/ebea98b4-e4e9-4449-9708-dcaa1a124f78/0_2.png",
+		"ratio": 2.335,
+		"file": "abe-no-hirafu-fleet-01.jpg"
+	},
+	{
+		"id": "abe-no-hirafu-fleet-02",
+		"title": "Abe no Hirafu’s fleet (variant)",
+		"kind": "scene",
+		"subject": "A bearded man in a red fur-collared cloak under a cliff, watching red-sailed ships and a crowd on the shore",
+		"person": "abe",
+		"year": 658,
+		"themes": [
+			"war",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"yamato"
+		],
+		"people": [
+			"abe"
+		],
+		"url": "https://cdn.midjourney.com/ebea98b4-e4e9-4449-9708-dcaa1a124f78/0_0.png",
+		"ratio": 2.335,
+		"file": "abe-no-hirafu-fleet-02.jpg"
+	},
+	{
+		"id": "white-robed-general-at-ansi-01",
+		"title": "The white-robed general at Ansi",
+		"kind": "character",
+		"subject": "A general in a white robe and red sash walking from the fortress gate, troops and parasols behind him in snow",
+		"person": "xuerengui",
+		"year": 645,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"xuerengui"
+		],
+		"url": "https://cdn.midjourney.com/fc99299e-0c98-4d0e-a226-8428a80b524d/0_3.png",
+		"ratio": 2.335,
+		"file": "white-robed-general-at-ansi-01.jpg"
+	},
+	{
+		"id": "wolf-mother-of-the-turks-01",
+		"title": "The wolf mother of the Turks",
+		"kind": "scene",
+		"subject": "Two small figures at the mouth of a cave, snow peaks and a pale sun ahead",
+		"era": "tribes",
+		"themes": [
+			"founding",
+			"foreign"
+		],
+		"nations": [
+			"turks"
+		],
+		"url": "https://cdn.midjourney.com/574d5da0-4efe-46fe-a266-6c410017b973/0_2.png",
+		"ratio": 2.335,
+		"file": "wolf-mother-of-the-turks-01.jpg"
+	},
+	{
+		"id": "three-gods-rise-from-tamla-01",
+		"title": "Three gods rise from Tamla",
+		"kind": "scene",
+		"subject": "Three figures in blue, green and orange robes walking through blue snow toward a peak",
+		"era": "tribes",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/3ba41998-49bd-4f9b-8e9c-86eace6e9f76/0_3.png",
+		"ratio": 2.335,
+		"file": "three-gods-rise-from-tamla-01.jpg"
+	},
+	{
+		"id": "royal-funeral-seorabeol-01",
+		"title": "A royal funeral procession at Seorabeol",
+		"kind": "scene",
+		"subject": "A great crowd in white walking a path through golden reeds, a war wagon behind them",
+		"themes": [
+			"death",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/5cece5bf-bc9b-4c81-8d54-954f051836e5/0_2.png",
+		"ratio": 2.335,
+		"file": "royal-funeral-seorabeol-01.jpg"
+	},
+	{
+		"id": "yushin-seven-stars-on-his-back-01",
+		"title": "Seven stars on his back",
+		"kind": "character",
+		"subject": "A man seen from behind, sword at his hip and a kettle in his hand, before a glowing blue pool in a cave",
+		"person": "yushin",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/5067208e-550e-4f49-9529-7bfbe10a7d90/0_3.png",
+		"ratio": 1.5,
+		"file": "yushin-seven-stars-on-his-back-01.jpg"
+	},
+	{
+		"id": "yushin-seven-stars-on-his-back-02",
+		"title": "Seven stars on his back (kneeling)",
+		"kind": "character",
+		"subject": "A bare-backed man kneeling before a glowing pool in a cave, two swords laid on the rock",
+		"person": "yushin",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/5067208e-550e-4f49-9529-7bfbe10a7d90/0_1.png",
+		"ratio": 1.5,
+		"file": "yushin-seven-stars-on-his-back-02.jpg"
+	},
+	{
+		"id": "gyebek-exile-on-tamla-01",
+		"title": "Gyebek in exile on Tamla",
+		"kind": "character",
+		"subject": "A long-haired man in an orange robe and rust-red sash, a staff in his hand, walking into a tall forest",
+		"person": "gyebek",
+		"year": 655,
+		"themes": [
+			"training",
+			"sea"
+		],
+		"nations": [
+			"baekje",
+			"tamla"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/f1208a21-186f-48e5-b5a2-c16863dd281b/0_1.png",
+		"ratio": 2.335,
+		"file": "gyebek-exile-on-tamla-01.jpg"
+	},
+	{
+		"id": "bidam-night-waterfall-01",
+		"title": "Bidam at the night waterfall",
+		"kind": "character",
+		"subject": "A man in a pale robe seen from behind, facing a lit waterfall between pines and cliffs at night",
+		"person": "bidam",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/d9115f06-aa98-4dbd-872a-35e34a3fc50c/0_3.png",
+		"ratio": 0.667,
+		"file": "bidam-night-waterfall-01.jpg"
+	},
+	{
+		"id": "gesomun-icy-river-01",
+		"title": "Yeon Gesomun at the icy river",
+		"kind": "character",
+		"subject": "A heavy man in dark armour with red cords kneeling by a frozen river, his swords laid beside him",
+		"person": "gesomun",
+		"era": "kingfall",
+		"sub": "goguryeo",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/0033a34c-7bab-4d50-b161-54c76e463d0f/0_3.png",
+		"ratio": 2.335,
+		"file": "gesomun-icy-river-01.jpg"
+	},
+	{
+		"id": "gesomun-icy-river-02",
+		"title": "Yeon Gesomun at the icy river (variant)",
+		"kind": "character",
+		"subject": "A heavy man in dark robes kneeling in snow by a frozen river, swords laid on the ground",
+		"person": "gesomun",
+		"era": "kingfall",
+		"sub": "goguryeo",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/0033a34c-7bab-4d50-b161-54c76e463d0f/0_2.png",
+		"ratio": 2.335,
+		"file": "gesomun-icy-river-02.jpg"
+	},
+	{
+		"id": "wu-zetian-above-changan-01",
+		"title": "Wu Zetian above Chang’an",
+		"kind": "character",
+		"subject": "A woman in a red robe seen from behind on a balcony, a lantern-lit city and a small moon beyond",
+		"person": "wuzetian",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"wuzetian"
+		],
+		"url": "https://cdn.midjourney.com/7afa733d-a5b7-44fa-9600-842afc5da50f/0_2.png",
+		"ratio": 2.335,
+		"file": "wu-zetian-above-changan-01.jpg"
+	},
+	{
+		"id": "wu-zetian-above-changan-02",
+		"title": "Wu Zetian above Chang’an (variant)",
+		"kind": "character",
+		"subject": "A woman in a red robe seen from behind on a balcony above a city full of lanterns, a full moon overhead",
+		"person": "wuzetian",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"wuzetian"
+		],
+		"url": "https://cdn.midjourney.com/7afa733d-a5b7-44fa-9600-842afc5da50f/0_0.png",
+		"ratio": 2.335,
+		"file": "wu-zetian-above-changan-02.jpg"
+	},
+	{
+		"id": "samsin-western-flower-field-01",
+		"title": "Samsin in the Western Flower Field",
+		"kind": "character",
+		"subject": "A white-haired woman in blue and red walking through a field of red and blue flowers",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"rite"
+		],
+		"people": [
+			"samsin"
+		],
+		"url": "https://cdn.midjourney.com/e1802ac4-7c4e-4e4e-ade2-8d30e3de80df/0_1.png",
+		"ratio": 2.335,
+		"file": "samsin-western-flower-field-01.jpg",
+		"grade": 5
+	},
+	{
+		"id": "gusamsin-underworld-gate-01",
+		"title": "Gusamsin at the underworld gate",
+		"kind": "character",
+		"subject": "A woman with a long white braid, in dark green, looking back over her shoulder among floating lotus lamps",
+		"person": "yongnyeo",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death",
+			"rite"
+		],
+		"people": [
+			"yongnyeo"
+		],
+		"url": "https://cdn.midjourney.com/e4ed960a-5501-4b77-9e3d-3093add56fea/0_2.png",
+		"ratio": 1.5,
+		"file": "gusamsin-underworld-gate-01.jpg"
+	},
+	{
+		"id": "yushin-seven-stars-on-his-back-03",
+		"title": "Seven stars on his back (two swords)",
+		"kind": "character",
+		"subject": "A bare-backed man seen from behind, a sword in each hand, before a glowing blue cave",
+		"person": "yushin",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/14cb0c75-5122-47fe-8b88-3c67f0a9d787/0_0.png",
+		"ratio": 1.5,
+		"file": "yushin-seven-stars-on-his-back-03.jpg"
+	},
+	{
+		"id": "gyebek-exile-on-tamla-02",
+		"title": "Gyebek in exile on Tamla: the shore",
+		"kind": "character",
+		"subject": "A bare-chested, long-haired man in an orange wrap and rust-red sash on a beach, a boat and sea stacks behind him",
+		"person": "gyebek",
+		"year": 655,
+		"themes": [
+			"training",
+			"sea"
+		],
+		"nations": [
+			"baekje",
+			"tamla"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/581e8384-a9ea-4166-aae0-afb20040a7bd/0_2.png",
+		"ratio": 2.335,
+		"file": "gyebek-exile-on-tamla-02.jpg"
+	},
+	{
+		"id": "gyebek-exile-on-tamla-03",
+		"title": "Gyebek in exile on Tamla: the rope",
+		"kind": "character",
+		"subject": "A bare-backed, long-haired man in an orange wrap wading ashore with a rope, a boat and sea cliffs behind him",
+		"person": "gyebek",
+		"year": 655,
+		"themes": [
+			"training",
+			"sea"
+		],
+		"nations": [
+			"baekje",
+			"tamla"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/581e8384-a9ea-4166-aae0-afb20040a7bd/0_0.png",
+		"ratio": 2.335,
+		"file": "gyebek-exile-on-tamla-03.jpg"
+	},
+	{
+		"id": "bidam-night-waterfall-02",
+		"title": "Bidam at the night waterfall (in the pool)",
+		"kind": "character",
+		"subject": "A bare-backed man with a sword standing in the pool under a waterfall at night",
+		"person": "bidam",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/a5b43189-7da8-49ea-ad59-c19e1a309132/0_0.png",
+		"ratio": 0.667,
+		"file": "bidam-night-waterfall-02.jpg"
+	},
+	{
+		"id": "opening-of-heaven-and-earth-01",
+		"title": "The opening of heaven and earth",
+		"kind": "scene",
+		"subject": "One bolt of lightning out of a dark sky over a wide plain at night",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/52c0eec4-32d1-45d0-9eee-4eeda3a478a6/0_3.png",
+		"ratio": 2.335,
+		"file": "opening-of-heaven-and-earth-01.jpg"
+	},
+	{
+		"id": "silencing-of-the-animals-01",
+		"title": "The silencing of the animals",
+		"kind": "scene",
+		"subject": "Two men in black robes under a pine, a hillside burning behind them and crows in the air",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"url": "https://cdn.midjourney.com/c2e4c962-503c-4154-89e3-4648d62c3c2c/0_3.png",
+		"ratio": 2.335,
+		"file": "silencing-of-the-animals-01.jpg"
+	},
+	{
+		"id": "barrier-people-and-spirits-01",
+		"title": "The barrier between people and spirits",
+		"kind": "scene",
+		"subject": "A man in black robes with a blue sash walking through a burning town at night, followers behind him",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"url": "https://cdn.midjourney.com/65d66341-cd53-44da-9ba5-fa6ca252dde2/0_3.png",
+		"ratio": 2.335,
+		"file": "barrier-people-and-spirits-01.jpg"
+	},
+	{
+		"id": "barrier-people-and-spirits-02",
+		"title": "The barrier between people and spirits (variant)",
+		"kind": "scene",
+		"subject": "A man in black robes standing in a street of silhouettes, fire in the houses behind",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"url": "https://cdn.midjourney.com/65d66341-cd53-44da-9ba5-fa6ca252dde2/0_2.png",
+		"ratio": 2.335,
+		"file": "barrier-people-and-spirits-02.jpg"
+	},
+	{
+		"id": "heaven-earth-king-descends-01",
+		"title": "The Heaven–Earth King descends",
+		"kind": "character",
+		"subject": "A long-bearded elder in red and white, fire in one hand, lightning breaking over temple roofs behind him",
+		"person": "heavenearthking",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"people": [
+			"heavenearthking"
+		],
+		"url": "https://cdn.midjourney.com/1d14b7c2-601f-4e78-a3eb-e2a947431cba/0_2.png",
+		"ratio": 2.335,
+		"file": "heaven-earth-king-descends-01.jpg"
+	},
+	{
+		"id": "heaven-earth-king-descends-02",
+		"title": "The Heaven–Earth King descends (variant)",
+		"kind": "character",
+		"subject": "A long-haired figure in white seen from behind in a snowy court, a red moon and red lightning above",
+		"person": "heavenearthking",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"people": [
+			"heavenearthking"
+		],
+		"url": "https://cdn.midjourney.com/1d14b7c2-601f-4e78-a3eb-e2a947431cba/0_0.png",
+		"ratio": 2.335,
+		"file": "heaven-earth-king-descends-02.jpg"
+	},
+	{
+		"id": "twins-shoot-the-extra-sun-01",
+		"title": "Daebyul and Sobyul shoot down the extra sun",
+		"kind": "scene",
+		"subject": "Two archers in white on a cliff, two suns in the sky and burning stars falling",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"people": [
+			"daebyeol",
+			"sobyeol"
+		],
+		"url": "https://cdn.midjourney.com/7d7302c4-985a-46d9-9423-674a0cb7a0ae/0_2.png",
+		"ratio": 2.335,
+		"file": "twins-shoot-the-extra-sun-01.jpg"
+	},
+	{
+		"id": "twins-shoot-the-extra-sun-02",
+		"title": "Daebyul and Sobyul shoot down the extra sun (variant)",
+		"kind": "scene",
+		"subject": "Two archers in white on broken ground as a sun and burning stars fall across the sky",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"people": [
+			"daebyeol",
+			"sobyeol"
+		],
+		"url": "https://cdn.midjourney.com/7d7302c4-985a-46d9-9423-674a0cb7a0ae/0_1.png",
+		"ratio": 2.335,
+		"file": "twins-shoot-the-extra-sun-02.jpg"
+	},
+	{
+		"id": "gesomun-faces-the-reapers-01",
+		"title": "Yeon Gesomun faces the reapers",
+		"kind": "scene",
+		"subject": "A swordsman in dark robes on river ice, a red glow at his blade, two opponents waiting",
+		"person": "gesomun",
+		"year": 662,
+		"era": "kingfall",
+		"sub": "goguryeo",
+		"themes": [
+			"gods",
+			"war",
+			"death"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/b87a6a49-1bf1-40ab-a72c-1329220941e7/0_3.png",
+		"ratio": 2.335,
+		"file": "gesomun-faces-the-reapers-01.jpg"
+	},
+	{
+		"id": "gesomun-fights-the-reapers-01",
+		"title": "Yeon Gesomun fights the reapers",
+		"kind": "scene",
+		"subject": "Two dark swordsmen in falling snow on a frozen river, a red glow between them, an army on the far bank",
+		"person": "gesomun",
+		"year": 662,
+		"era": "kingfall",
+		"sub": "goguryeo",
+		"themes": [
+			"gods",
+			"war",
+			"death"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/b87a6a49-1bf1-40ab-a72c-1329220941e7/0_2.png",
+		"ratio": 2.335,
+		"file": "gesomun-fights-the-reapers-01.jpg"
+	},
+	{
+		"id": "jumong-and-sosuno-ride-01",
+		"title": "Jumong and Sosuno ride",
+		"kind": "scene",
+		"subject": "A man in a red robe and headband and a woman archer in blue riding side by side on a golden plain",
+		"year": -37,
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"love",
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jumong",
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/53557ce9-640d-402e-9178-3684b062f6fc/0_2.png",
+		"ratio": 2.335,
+		"file": "jumong-and-sosuno-ride-01.jpg"
+	},
+	{
+		"id": "dano-ssireum-01",
+		"title": "Dano: ssireum",
+		"kind": "scene",
+		"subject": "Two wrestlers locked together on a sand ring, a bull and a crowd behind them",
+		"era": "folk",
+		"sub": "rites",
+		"themes": [
+			"rite"
+		],
+		"url": "https://cdn.midjourney.com/2574f450-cf1f-4cc3-b23b-f50d3d345973/0_3.png",
+		"ratio": 1.5,
+		"file": "dano-ssireum-01.jpg"
+	},
+	{
+		"id": "dano-swing-01",
+		"title": "Dano: the swing",
+		"kind": "scene",
+		"subject": "A woman in red swinging high from a tree above a valley town, others watching below",
+		"era": "folk",
+		"sub": "rites",
+		"themes": [
+			"rite"
+		],
+		"url": "https://cdn.midjourney.com/17a0b2c2-e02a-451b-8a53-7ee26944419c/0_1.png",
+		"ratio": 0.667,
+		"file": "dano-swing-01.jpg"
+	},
+	{
+		"id": "sumyung-jangja-ninth-storehouse-01",
+		"title": "The ninth storehouse of Sumyung Jangja",
+		"kind": "scene",
+		"subject": "A figure in white lying on a floor of coins and embers in a dark storehouse, a boar, a wolf and a bear around, one shaft of light",
+		"person": "sumyeongjangja",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"sumyeongjangja"
+		],
+		"url": "https://cdn.midjourney.com/01c6472a-4e3a-46d2-b687-140652665321/0_0.png",
+		"ratio": 2.335,
+		"file": "sumyung-jangja-ninth-storehouse-01.jpg"
+	},
+	{
+		"id": "two-hounds-in-the-rainstorm-01",
+		"title": "Two hounds in the rainstorm",
+		"kind": "scene",
+		"subject": "A giant bearded god in blue with lightning in his hands, black wolves, a boar and a horse running before him in the rain",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"url": "https://cdn.midjourney.com/ea188fa8-4536-44b5-8815-5b2579f29bc3/0_1.png",
+		"ratio": 2.335,
+		"file": "two-hounds-in-the-rainstorm-01.jpg"
+	},
+	{
+		"id": "two-hounds-in-the-rainstorm-02",
+		"title": "Two hounds in the rainstorm (variant)",
+		"kind": "scene",
+		"subject": "A giant bearded god in blue wreathed in lightning above running wolves, a boar and a horse",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"url": "https://cdn.midjourney.com/ea188fa8-4536-44b5-8815-5b2579f29bc3/0_0.png",
+		"ratio": 2.335,
+		"file": "two-hounds-in-the-rainstorm-02.jpg"
+	},
+	{
+		"id": "ungnyeo-hundredth-morning-01",
+		"title": "The hundredth morning at the cave",
+		"kind": "character",
+		"subject": "A woman in a white robe stepping barefoot out of a cave in a snowy hillside, garlic and mugwort at the door, a bear's shape in the dark behind",
+		"person": "ungnyeo",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"ungnyeo"
+		],
+		"url": "https://cdn.midjourney.com/5c9aa885-f870-417e-945c-9e2586f367d3/0_1.png",
+		"ratio": 1.5,
+		"file": "ungnyeo-hundredth-morning-01.jpg"
+	},
+	{
+		"id": "sandalwood-tree-streamers-01",
+		"title": "The sandalwood tree and its paper streamers",
+		"kind": "scene",
+		"subject": "A tall long-haired god in white standing over a woman kneeling in white under a great tree hung with white paper",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"rite"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"hwanung",
+			"ungnyeo"
+		],
+		"url": "https://cdn.midjourney.com/2e713f39-8138-4518-852a-e82baaed6733/0_3.png",
+		"ratio": 2.335,
+		"file": "sandalwood-tree-streamers-01.jpg"
+	},
+	{
+		"id": "sandalwood-tree-streamers-02",
+		"title": "The sandalwood tree and its paper streamers (variant)",
+		"kind": "scene",
+		"subject": "A tall god in white and a kneeling woman under a great tree hung with white paper, a valley below",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"rite"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"hwanung",
+			"ungnyeo"
+		],
+		"url": "https://cdn.midjourney.com/2e713f39-8138-4518-852a-e82baaed6733/0_0.png",
+		"ratio": 2.335,
+		"file": "sandalwood-tree-streamers-02.jpg"
+	},
+	{
+		"id": "yuhwa-egg-buyeo-stable-01",
+		"title": "The glowing egg in the Buyeo stable",
+		"kind": "scene",
+		"subject": "A woman in white kneeling by a large glowing egg in the straw of a stable, cattle and guards looking on",
+		"person": "yuhwa",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"yuhwa",
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/bbd58b97-0011-4d20-9a80-684f8caf6feb/0_3.png",
+		"ratio": 2.335,
+		"file": "yuhwa-egg-buyeo-stable-01.jpg"
+	},
+	{
+		"id": "najeong-white-horse-egg-02",
+		"title": "The white horse bows at Najeong",
+		"kind": "scene",
+		"subject": "A white horse kneeling before a glowing egg in a grove at dusk, a white bird rising",
+		"year": -57,
+		"era": "descent",
+		"sub": "silla",
+		"episode": "Park Hyukgosé",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/59359d81-5456-4eb6-b655-237f535466c0/0_1.png",
+		"ratio": 2.335,
+		"file": "najeong-white-horse-egg-02.jpg"
+	},
+	{
+		"id": "pyeonggang-mountain-hut-01",
+		"title": "Princess Pyeonggang in the mountain hut",
+		"kind": "scene",
+		"subject": "A man and a woman bent over a cloth on a low table in a lamplit workshop, a child asleep nearby",
+		"person": "pyeonggang",
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"pyeonggang"
+		],
+		"url": "https://cdn.midjourney.com/712c720c-880c-4aa5-b42b-baf8817dfda0/0_1.png",
+		"ratio": 1.5,
+		"file": "pyeonggang-mountain-hut-01.jpg"
+	},
+	{
+		"id": "seodong-hands-out-yams-01",
+		"title": "Seodong hands out yams",
+		"kind": "scene",
+		"subject": "A young man in a pale robe handing yams from a basket to laughing children, a low sun behind the roofs",
+		"person": "kingmu",
+		"year": 600,
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"family"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"kingmu"
+		],
+		"url": "https://cdn.midjourney.com/49fcca74-2178-408a-b923-2d66b39457fd/0_0.png",
+		"ratio": 2.335,
+		"file": "seodong-hands-out-yams-01.jpg"
+	},
+	{
+		"id": "seorabeol-welcomes-the-hwarang-01",
+		"title": "Seorabeol in white welcomes the hwarang",
+		"kind": "scene",
+		"subject": "A long procession in white with riders winding past green burial mounds and blossom",
+		"year": 600,
+		"themes": [
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/37914e3d-054b-4323-aeb5-722d39dcf85b/0_1.png",
+		"ratio": 2.335,
+		"file": "seorabeol-welcomes-the-hwarang-01.jpg"
+	},
+	{
+		"id": "village-gut-sacred-tree-01",
+		"title": "The village gut beneath the sacred tree",
+		"kind": "scene",
+		"subject": "A shaman in red and blue dancing at a night rite, offerings, candles and watchers around her",
+		"era": "folk",
+		"sub": "rites",
+		"themes": [
+			"rite"
+		],
+		"url": "https://cdn.midjourney.com/820baf07-eb07-4f27-a40c-f69d0a136983/0_1.png",
+		"ratio": 2.335,
+		"file": "village-gut-sacred-tree-01.jpg"
+	},
+	{
+		"id": "mudang-dances-white-cloth-01",
+		"title": "The mudang dances the white cloth",
+		"kind": "scene",
+		"subject": "A mudang in white and red trailing a long white cloth at the water’s edge, ships and gulls beyond",
+		"era": "folk",
+		"sub": "rites",
+		"themes": [
+			"rite",
+			"sea"
+		],
+		"url": "https://cdn.midjourney.com/d419189c-5329-4469-94d1-344d339c61d7/0_0.png",
+		"ratio": 1.5,
+		"file": "mudang-dances-white-cloth-01.jpg"
+	},
+	{
+		"id": "noble-house-at-dusk-01",
+		"title": "A noble house in Seorabeol at dusk",
+		"kind": "scene",
+		"subject": "A woman sewing and laughing beside a man in a red robe by a lamp, a leather ball on the floor, plum blossom outside",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/c912ae89-0de5-4187-962b-51b5a55e6049/0_3.png",
+		"ratio": 1.5,
+		"file": "noble-house-at-dusk-01.jpg"
+	},
+	{
+		"id": "noble-house-at-dusk-02",
+		"title": "A noble house in Seorabeol at dusk (variant)",
+		"kind": "scene",
+		"subject": "A woman with a needle and a man in a red robe sitting by a lamp, a leather ball on the floor, plum blossom outside",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/c912ae89-0de5-4187-962b-51b5a55e6049/0_1.png",
+		"ratio": 1.5,
+		"file": "noble-house-at-dusk-02.jpg"
+	},
+	{
+		"id": "goguryeo-prince-hunting-road-01",
+		"title": "A Goguryeo prince on the winter hunting road",
+		"kind": "scene",
+		"subject": "A man and a woman on horseback facing each other in a snowy pass at night, riders behind, a small moon",
+		"era": "kings",
+		"nations": [
+			"goguryeo"
+		],
+		"themes": [
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/1c1b41f7-d1d2-4704-b544-5bef87aaea32/0_3.png",
+		"ratio": 2.335,
+		"file": "goguryeo-prince-hunting-road-01.jpg"
+	},
+	{
+		"id": "jumong-timber-hall-jolbon-01",
+		"title": "Jumong in the timber hall of Jolbon",
+		"kind": "scene",
+		"subject": "A man in a red headband and a woman archer leaning over a map beside a fire",
+		"person": "jumong",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/67a57dd5-00e4-4337-90cb-9ec95cfb6403/0_1.png",
+		"ratio": 1.5,
+		"file": "jumong-timber-hall-jolbon-01.jpg"
+	},
+	{
+		"id": "suro-pours-tea-01",
+		"title": "Suro pours tea for Queen Hu",
+		"kind": "scene",
+		"subject": "A king in purple pouring tea for a woman in purple under an awning on the beach, a red-sailed ship at anchor",
+		"person": "suro",
+		"year": 48,
+		"era": "descent",
+		"sub": "gaya",
+		"episode": "Suro",
+		"themes": [
+			"love",
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro",
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/62920e68-1e44-4f48-bd31-662526261d85/0_1.png",
+		"ratio": 2.335,
+		"file": "suro-pours-tea-01.jpg"
+	},
+	{
+		"id": "kings-small-room-01",
+		"title": "The king’s small room, the same morning",
+		"kind": "character",
+		"subject": "A boy in pale blue crouched in the corner of a bare room with his head in his arms, shadows of people on the paper door",
+		"era": "hwarang",
+		"sub": "first",
+		"themes": [
+			"court",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/9fd24dcb-243b-4e89-b973-5380a29a2548/0_1.png",
+		"ratio": 1.5,
+		"file": "kings-small-room-01.jpg"
+	},
+	{
+		"id": "maeso-riders-on-the-ridge-01",
+		"title": "The battle of Maeso: riders on the ridge",
+		"kind": "scene",
+		"subject": "A line of riders in silhouette on a ridge above a valley filled with mist and smoke",
+		"year": 675,
+		"themes": [
+			"war",
+			"place"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/730bc0fd-e3af-43df-b2e7-de29ba7f3c1a/0_2.png",
+		"ratio": 2.335,
+		"file": "maeso-riders-on-the-ridge-01.jpg"
+	},
+	{
+		"id": "gibeolpo-fleet-01",
+		"title": "The battle of Gibeolpo",
+		"kind": "scene",
+		"subject": "Many ships on a calm bay, the sun low on the water",
+		"year": 676,
+		"themes": [
+			"war",
+			"sea",
+			"place"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/519434c1-9b7e-4dd6-9477-32fef8e753c9/0_2.png",
+		"ratio": 2.335,
+		"file": "gibeolpo-fleet-01.jpg"
+	},
+	{
+		"id": "siege-of-ansi-01",
+		"title": "The siege of Ansi",
+		"kind": "scene",
+		"subject": "A commander in a yellow and black cloak on a rise, pointing at a hill fortress, siege towers and a camp below",
+		"year": 645,
+		"themes": [
+			"war",
+			"foreign",
+			"place"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/866a9ff6-0a41-4a7e-9caa-c9da46b481ee/0_1.png",
+		"ratio": 2.335,
+		"file": "siege-of-ansi-01.jpg"
+	},
+	{
+		"id": "hwangsan-baekje-general-01",
+		"title": "Hwangsan Field: the Baekje general",
+		"kind": "scene",
+		"subject": "An armoured general on foot and a rider in white on a hill, a vast army in ranks on the plain",
+		"person": "gyebek",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/e1cd660e-c1f2-47b2-991b-0a25cdcec2c6/0_2.png",
+		"ratio": 2.335,
+		"file": "hwangsan-baekje-general-01.jpg"
+	},
+	{
+		"id": "house-by-the-stream-01",
+		"title": "The House by the Stream: the nine-year-old boy",
+		"kind": "scene",
+		"subject": "A queen reading in a pavilion while a man in white helps a small child across stepping stones, blossom falling",
+		"era": "hwarang",
+		"sub": "first",
+		"themes": [
+			"court",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/1090989c-b085-4541-8385-56eae4cd7a67/0_2.png",
+		"ratio": 2.335,
+		"file": "house-by-the-stream-01.jpg"
+	},
+	{
+		"id": "autumn-bluff-seorabeol-01",
+		"title": "The autumn bluff outside Seorabeol",
+		"kind": "scene",
+		"subject": "A white-haired old man in blue laughing beside a young man in red, an arched bridge and autumn hills below",
+		"themes": [
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/5642d83c-5711-4034-a3c6-8c447b199628/0_2.png",
+		"ratio": 2.335,
+		"file": "autumn-bluff-seorabeol-01.jpg"
+	},
+	{
+		"id": "gwanggeto-conqueror-king-01",
+		"title": "Goguryeo at its height: the conqueror king",
+		"kind": "scene",
+		"subject": "An armoured rider in a red cloak on a dark horse on a slope, an army with red banners below at sunset",
+		"person": "gwanggaeto",
+		"year": 400,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gwanggaeto"
+		],
+		"url": "https://cdn.midjourney.com/65fd40f8-3fca-4105-9813-f86311f7bd9a/0_3.png",
+		"ratio": 2.335,
+		"file": "gwanggeto-conqueror-king-01.jpg"
+	},
+	{
+		"id": "jolbon-first-capital-01",
+		"title": "Jolbon, Goguryeo’s first capital",
+		"kind": "scene",
+		"subject": "Thatched houses and cooking smoke in a green valley under a flat-topped mountain, horses by the river",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"founding",
+			"place"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"url": "https://cdn.midjourney.com/cc2d8f47-be70-47d1-a68b-22c22caa3a5d/0_2.png",
+		"ratio": 2.335,
+		"file": "jolbon-first-capital-01.jpg"
+	},
+	{
+		"id": "wa-fleet-sails-01",
+		"title": "The Wa fleet sails for the peninsula",
+		"kind": "scene",
+		"subject": "Ships on dark water among smoking islands, a red sun low in the cloud",
+		"era": "kingfall",
+		"sub": "river",
+		"themes": [
+			"war",
+			"sea",
+			"foreign",
+			"place"
+		],
+		"nations": [
+			"baekje",
+			"yamato"
+		],
+		"url": "https://cdn.midjourney.com/d9081b52-1e49-4b93-bb07-757f0276494d/0_3.png",
+		"ratio": 2.335,
+		"file": "wa-fleet-sails-01.jpg"
+	},
+	{
+		"id": "silla-nine-storey-pagoda-01",
+		"title": "The nine-storey pagoda of Silla",
+		"kind": "scene",
+		"subject": "A gold dragon coiled round a nine-storey wooden pagoda at sunset",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"omen",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/a86b2f1b-9242-46c0-9bd4-5fa9bd6e1892/0_2.png",
+		"ratio": 2.335,
+		"file": "silla-nine-storey-pagoda-01.jpg"
+	},
+	{
+		"id": "silla-half-moon-palace-01",
+		"title": "The half-moon palace of Silla",
+		"kind": "scene",
+		"subject": "A column of riders crossing a river plain toward a walled city under a huge full moon",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"court",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/1d5e67fb-8786-46ac-9a86-752eb9d224ec/0_3.png",
+		"ratio": 2.335,
+		"file": "silla-half-moon-palace-01.jpg"
+	},
+	{
+		"id": "chunchu-before-gesomun-01",
+		"title": "Chunchu before Yeon Gesomun in Goguryeo",
+		"kind": "scene",
+		"subject": "A youth in pale blue kneeling in a shaft of light in a dark hall, an armoured lord seated on the dais",
+		"person": "chunchu",
+		"year": 642,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goguryeo"
+		],
+		"people": [
+			"chunchu",
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/f0a57205-71bf-4ddc-8594-45762b4e220e/0_3.png",
+		"ratio": 2.335,
+		"file": "chunchu-before-gesomun-01.jpg"
+	},
+	{
+		"id": "chunchu-before-gesomun-02",
+		"title": "Chunchu before Yeon Gesomun in Goguryeo (variant)",
+		"kind": "scene",
+		"subject": "A youth in pale blue kneeling in a shaft of light, an armoured lord on the dais and guards far down the hall",
+		"person": "chunchu",
+		"year": 642,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goguryeo"
+		],
+		"people": [
+			"chunchu",
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/f0a57205-71bf-4ddc-8594-45762b4e220e/0_0.png",
+		"ratio": 2.335,
+		"file": "chunchu-before-gesomun-02.jpg"
+	},
+	{
+		"id": "gotaso-chooses-pumsuk-01",
+		"title": "Gotaso chooses Pumsuk",
+		"kind": "scene",
+		"subject": "A young man in blue with a headband and a young woman in white and pink facing each other under cherry blossom by a stream",
+		"person": "gotaso",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gotaso",
+			"pumsuk"
+		],
+		"url": "https://cdn.midjourney.com/35390d19-01f3-4880-b74f-409131733cbc/0_3.png",
+		"ratio": 1.5,
+		"file": "gotaso-chooses-pumsuk-01.jpg"
+	},
+	{
+		"id": "jinduk-at-the-loom-01",
+		"title": "Queen Jinduk at the loom",
+		"kind": "character",
+		"subject": "A queen in red and gold weaving gold silk at a loom by lamplight, her crown on the table and the moon in the window",
+		"person": "jinduk",
+		"era": "kingfall",
+		"sub": "eve",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"jinduk"
+		],
+		"url": "https://cdn.midjourney.com/9f5e77c4-ef76-42fd-a343-e322facc70a4/0_1.png",
+		"ratio": 1.5,
+		"file": "jinduk-at-the-loom-01.jpg"
+	},
+	{
+		"id": "kangrim-gate-western-heavens-01",
+		"title": "Kangrim at the gate of the western heavens",
+		"kind": "scene",
+		"subject": "A reaper in a black hat holding red cords and a scroll, a line of white souls behind him and a dark gate in the cloud",
+		"person": "kangrim",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"kangrim"
+		],
+		"url": "https://cdn.midjourney.com/91614cae-079c-4da6-bcbd-a230bcacdcc3/0_0.png",
+		"ratio": 2.335,
+		"file": "kangrim-gate-western-heavens-01.jpg"
+	},
+	{
+		"id": "onjo-founds-baekje-01",
+		"title": "Onjo founds Baekje",
+		"kind": "scene",
+		"subject": "A man in an orange robe and a white deer on a rock above a river, a hill fortress beyond at sunset",
+		"person": "onjo",
+		"year": -18,
+		"era": "tribes",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"onjo"
+		],
+		"url": "https://cdn.midjourney.com/0c866066-21ee-4301-babb-9651cdb83b04/0_0.png",
+		"ratio": 2.335,
+		"file": "onjo-founds-baekje-01.jpg"
+	},
+	{
+		"id": "munmu-sea-tomb-01",
+		"title": "Munmu’s sea tomb",
+		"kind": "scene",
+		"subject": "A ship under white sails beside a great rock in the sea at sunrise, a pale giant figure in the sky above it",
+		"person": "munmu",
+		"year": 681,
+		"themes": [
+			"death",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/b7266ce7-337c-4f87-8d05-7269277fced5/0_2.png",
+		"ratio": 2.335,
+		"file": "munmu-sea-tomb-01.jpg"
+	},
+	{
+		"id": "munmu-sea-tomb-02",
+		"title": "Munmu’s sea tomb (variant)",
+		"kind": "scene",
+		"subject": "A ship under white sails near a sea rock at sunrise, white figures along the water and a pale giant in the sky",
+		"person": "munmu",
+		"year": 681,
+		"themes": [
+			"death",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/b7266ce7-337c-4f87-8d05-7269277fced5/0_0.png",
+		"ratio": 2.335,
+		"file": "munmu-sea-tomb-02.jpg"
+	},
+	{
+		"id": "gyebek-charges-on-gomanari-01",
+		"title": "Gyebek charges on the black horse",
+		"kind": "character",
+		"subject": "An armoured rider folded low along a black horse at full gallop, red cloth streaming, the blade laid back",
+		"person": "gyebek",
+		"era": "kingfall",
+		"sub": "baekje",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/688c15bb-6e07-46a5-9c9d-021b17ecb492/0_0.png",
+		"ratio": 2.335,
+		"file": "gyebek-charges-on-gomanari-01.jpg"
+	},
+	{
+		"id": "yushin-on-the-white-horse-01",
+		"title": "Kim Yushin on the white horse",
+		"kind": "character",
+		"subject": "An armoured general on a white horse holding his sword upright, banners on the ridge behind him",
+		"person": "yushin",
+		"era": "kingfall",
+		"sub": "baekje",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/b4ccc7be-519c-4e72-aeb9-af19b271b979/0_1.png",
+		"ratio": 2.335,
+		"file": "yushin-on-the-white-horse-01.jpg"
+	},
+	{
+		"id": "gwanchang-charge-01",
+		"title": "Gwanchang’s charge",
+		"kind": "character",
+		"subject": "A young man in white with a blue headband streaming, running through grass with a long spear",
+		"person": "gwanchang",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gwanchang"
+		],
+		"url": "https://cdn.midjourney.com/3dc155b5-1ae4-496c-b2f6-f7ae8c383064/0_3.png",
+		"ratio": 2.335,
+		"file": "gwanchang-charge-01.jpg"
+	},
+	{
+		"id": "jumong-shoots-from-the-saddle-01",
+		"title": "Jumong shoots from the saddle",
+		"kind": "character",
+		"subject": "A rider in red drawing a bow at full gallop toward a flying crane, an orange sky",
+		"person": "jumong",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"war",
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/1bd81db5-ac57-478f-9b02-fc6161aa2ec9/0_2.png",
+		"ratio": 2.335,
+		"file": "jumong-shoots-from-the-saddle-01.jpg"
+	},
+	{
+		"id": "munduk-at-the-salsu-01",
+		"title": "Ulchi Munduk at the Salsu",
+		"kind": "scene",
+		"subject": "A rider in a red cloak with a spear on a dark hill, an army crossing a white river below",
+		"person": "munduk",
+		"year": 612,
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"sui"
+		],
+		"people": [
+			"munduk"
+		],
+		"url": "https://cdn.midjourney.com/70634ee3-8ff7-41ba-859f-0873f21fb91d/0_1.png",
+		"ratio": 2.335,
+		"file": "munduk-at-the-salsu-01.jpg"
+	},
+	{
+		"id": "red-dragon-01",
+		"title": "The Red Dragon, Ashina She’er",
+		"kind": "character",
+		"subject": "An armoured warrior with a red plume and a fur collar seen from below against a red sky",
+		"person": "ashinasheer",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"turks"
+		],
+		"people": [
+			"ashinasheer"
+		],
+		"url": "https://cdn.midjourney.com/418eab2e-2169-49ae-bffe-61a6b07670d6/0_1.png",
+		"ratio": 0.667,
+		"file": "red-dragon-01.jpg"
+	},
+	{
+		"id": "blue-dragon-01",
+		"title": "The Blue Dragon, Li Shiji",
+		"kind": "character",
+		"subject": "An armoured general with a blue plume and a spear on a hill, a town burning in the valley",
+		"person": "lishiji",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"lishiji"
+		],
+		"url": "https://cdn.midjourney.com/b1021cb3-8600-4b3d-a084-80f2997e7b95/0_2.png",
+		"ratio": 0.667,
+		"file": "blue-dragon-01.jpg"
+	},
+	{
+		"id": "blue-dragon-02",
+		"title": "The Blue Dragon, Li Shiji (variant)",
+		"kind": "character",
+		"subject": "An armoured general with a blue plume seen from behind on a hill above a burning valley",
+		"person": "lishiji",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"lishiji"
+		],
+		"url": "https://cdn.midjourney.com/b1021cb3-8600-4b3d-a084-80f2997e7b95/0_0.png",
+		"ratio": 0.667,
+		"file": "blue-dragon-02.jpg"
+	},
+	{
+		"id": "black-dragon-01",
+		"title": "The Black Dragon, Zhangsun Wuji",
+		"kind": "character",
+		"subject": "A swordsman in black armour in a pine wood at night, a long patterned blade held low",
+		"person": "zhangsunwuji",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"zhangsunwuji"
+		],
+		"url": "https://cdn.midjourney.com/06259d35-33e0-485a-9baf-f8edf121e792/0_3.png",
+		"ratio": 0.667,
+		"file": "black-dragon-01.jpg"
 	}
 ]

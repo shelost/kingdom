@@ -13,6 +13,8 @@ export type LifeArcStep = {
 	summaryKo: string;
 	/** Canon event that moves them to the next beat. */
 	turn?: string;
+	/** Year of that turn, when the person's dated events give it. */
+	year?: number;
 	turnKo?: string;
 	/** `story.json` entry title where that turn happens. */
 	episode?: string;
@@ -41,6 +43,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '희망의 왕자',
 			summary: 'A Gaya boy who still believes the crown will hold.',
 			summaryKo: '금관가야의 왕자가 아직 왕관이 버틸 거라 믿는다.',
+			year: 532,
 			turn: 'Surrender of Golden Gaya',
 			turnKo: '금관가야의 항복',
 			episode: 'Muryuk'
@@ -50,6 +53,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '동화된 장군',
 			summary: 'Disillusioned, unemotional. He climbs someone else’s ladder.',
 			summaryKo: '환멸한 채, 감정 없이, 남의 사다리를 오른다.',
+			year: 562,
 			turn: 'Meeting Sadaham',
 			turnKo: '사다함과의 만남',
 			episode: 'Muryuk'
@@ -104,6 +108,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '들여보내 달라는 손자',
 			summary: 'A Gaya grandson who still has to ask.',
 			summaryKo: '가야의 손자가 아직도 허락을 구해야 한다.',
+			year: 610,
 			turn: 'Class 51 Gate',
 			turnKo: '오십일기의 문',
 			episode: 'Seohyun'
@@ -113,6 +118,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '성실한 화랑',
 			summary: 'Even score with Bidam. He does the yard.',
 			summaryKo: '비담과 동점. 마당의 일을 한다.',
+			year: 629,
 			turn: 'Nangbi, Three Times',
 			turnKo: '낭비, 세 번',
 			episode: 'Nangbi'
@@ -122,6 +128,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '신라의 칼',
 			summary: 'The name other rooms are already using.',
 			summaryKo: '다른 방들이 이미 부르는 이름.',
+			year: 642,
 			turn: 'The Forty and the Bucket',
 			turnKo: '마흔과 들통',
 			episode: 'Yushin'
@@ -131,6 +138,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '수단을 가져오는 대장군',
 			summary: 'He fetches the means. Radiance. Hangyul. The purge.',
 			summaryKo: '수단을 가져온다. 명활성. 한결. 숙청.',
+			year: 647,
 			turn: 'Radiance; the Purge',
 			turnKo: '명활, 숙청',
 			episode: 'Jeon (轉)'
@@ -140,6 +148,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '비워진 대장군',
 			summary: 'His father, his mentor, his queen and his oldest friend die in one winter.',
 			summaryKo: '한 겨울에 아버지, 스승, 여왕, 오랜 벗이 모두 죽는다.',
+			year: 647,
 			turn: 'The Four Losses',
 			turnKo: '네 번의 상실',
 			episode: 'Gyul'
@@ -149,6 +158,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '고른 형제',
 			summary: 'He stops being anyone’s man and picks his family: Munhee, Sungman, Bupmin, Chunchu.',
 			summaryKo: '남의 사람이기를 그치고 제 가족을 고른다. 문희, 승만, 법민, 춘추.',
+			year: 647,
 			turn: 'Sungman’s Oath',
 			turnKo: '승만에게 드리는 맹세',
 			episode: 'Queen Jinduk'
@@ -158,6 +168,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '신라보다 더한 신라',
 			summary: 'Yellow Mountain. First chair. He wanted in.',
 			summaryKo: '황산. 첫 자리. 들여보내 달라는 마음이 끝까지 남는다.',
+			year: 660,
 			turn: 'Yellow Mountain, First Chair',
 			turnKo: '황산, 첫 자리',
 			episode: 'Yellow Mountain'
@@ -194,6 +205,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '망친 비단',
 			summary: 'Wife who crawled out. Mother of the marshal.',
 			summaryKo: '기어 나온 아내. 대장군의 어머니.',
+			year: 595,
 			turn: 'Yushin Born at Manno',
 			turnKo: '만노에서 유신이 태어나다',
 			episode: 'Seohyun'
@@ -212,6 +224,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '순수한 아이',
 			summary: 'Raised by a single mother who sold charcoal.',
 			summaryKo: '숯을 팔던 홀어머니의 아들.',
+			year: 594,
 			turn: 'Summons by Jinpyung',
 			turnKo: '진평의 부름',
 			episode: 'Bihyung'
@@ -221,6 +234,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '월성의 이방인',
 			summary: 'Overwhelmed in the Moon Palace. Loyal. Competent.',
 			summaryKo: '월성에서 압도된다. 충실하고, 유능하다.',
+			year: 596,
 			turn: 'Ghost Children',
 			turnKo: '귀동이들',
 			episode: 'Kim Yongsu'
@@ -239,6 +253,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '체념한 관리',
 			summary: 'Quiet. Still acts the madman when it helps.',
 			summaryKo: '조용하다. 필요할 땐 미친 척을 한다.',
+			year: 632,
 			turn: 'Summons by Sunduk',
 			turnKo: '선덕의 부름',
 			episode: 'Kim Yongsu'
@@ -284,6 +299,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '받쳐 주는 아버지',
 			summary: 'Apolitical on purpose. The children are the work.',
 			summaryKo: '일부러 정치를 안 한다. 자식이 일이다.',
+			year: 642,
 			turn: 'Siege of Daeya',
 			turnKo: '대야성 함락',
 			episode: 'Siege of Daeya'
@@ -302,6 +318,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '놀리는 동생',
 			summary: 'Younger sister. The dream-coat is a joke until it is not.',
 			summaryKo: '동생. 꿈의 도포는 농담이다가, 농담이 아니게 된다.',
+			year: 625,
 			turn: 'The Dream-Coat',
 			turnKo: '꿈의 도포',
 			episode: 'Munhee'
@@ -320,6 +337,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '상중한 어머니',
 			summary: 'She keeps packing after the girl does not come home.',
 			summaryKo: '딸이 안 돌아온 뒤에도 보따리를 싼다.',
+			year: 661,
 			turn: "Chunchu's Deathbed",
 			turnKo: '춘추의 임종',
 			episode: 'Kim Chunchu†'
@@ -387,6 +405,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '앞치마의 여인',
 			summary: 'A commoner who says no.',
 			summaryKo: '아니라고 하는 평민.',
+			year: 578,
 			turn: 'Jinji Does Not Let Her Go',
 			turnKo: '진지왕이 놓아주지 않다',
 			episode: 'Bihyung'
@@ -396,6 +415,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '숯을 파는 어머니',
 			summary: 'She sells charcoal. She tells the boy to be strange.',
 			summaryKo: '숯을 판다. 아들에게 별나라고 한다.',
+			year: 594,
 			turn: 'Be Strange',
 			turnKo: '별나거라',
 			episode: 'Kim Yongsu'
@@ -414,6 +434,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '가면을 쓴 고아',
 			summary: 'He calls Yongsu Majesty.',
 			summaryKo: '용수를 폐하라고 부른다.',
+			year: 596,
 			turn: 'Calls Yongsu Majesty',
 			turnKo: '용수를 폐하라 부르다',
 			episode: 'Kim Yongsu'
@@ -423,6 +444,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '다리를 놓는 사람',
 			summary: 'He will not take coin.',
 			summaryKo: '돈을 받지 않는다.',
+			year: 602,
 			turn: 'Comes to Court as a Man',
 			turnKo: '사람으로 조정에 오다',
 			episode: 'Bihyung'
@@ -450,6 +472,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '춤추는 둘째',
 			summary: 'He dances badly in a boat.',
 			summaryKo: '배 위에서 춤을 못 춘다.',
+			year: 579,
 			turn: 'The Council Takes the Crown',
 			turnKo: '화백이 왕관을 가져가다',
 			episode: 'Bihyung'
@@ -477,6 +500,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '왕좌의 아이',
 			summary: 'Crowned at eleven because a boy is easier.',
 			summaryKo: '열하나에 즉위한다. 아이가 다루기 쉬워서.',
+			year: 579,
 			turn: 'Crowned at Eleven',
 			turnKo: '열하나의 즉위',
 			episode: 'Bihyung'
@@ -522,6 +546,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '여왕',
 			summary: 'She spends decrees on stories somebody would rather keep.',
 			summaryKo: '남이 숨기고 싶은 이야기에 어명을 쓴다.',
+			year: 632,
 			turn: 'Restores Yongsu',
 			turnKo: '용수를 복권하다',
 			episode: 'Kim Yongsu'
@@ -558,6 +583,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '막아 주는 진보',
 			summary: 'He shields Yushin at Jade Gate.',
 			summaryKo: '옥문곡에서 유신을 막아 준다.',
+			year: 636,
 			turn: 'Jade Gate Valley',
 			turnKo: '옥문곡',
 			episode: 'Jade Gate Valley'
@@ -567,6 +593,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '첫 자리',
 			summary: 'Radiance. Blood is inevitable.',
 			summaryKo: '명활성. 피는 피할 수 없다.',
+			year: 647,
 			turn: 'Radiance',
 			turnKo: '명활성',
 			episode: 'Gi (起)'
@@ -585,6 +612,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '마당의 셋째',
 			summary: 'Good bone, wrong branch.',
 			summaryKo: '뼈는 좋다. 가지는 틀렸다.',
+			year: 636,
 			turn: 'Jade Gate with Bidam',
 			turnKo: '비담과 옥문곡',
 			episode: 'Jade Gate Valley'
@@ -603,6 +631,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '상대등',
 			summary: 'He laughs the holdout down.',
 			summaryKo: '버티는 자를 웃으며 내린다.',
+			year: 654,
 			turn: 'Laughs the Holdout Down',
 			turnKo: '버티는 자를 웃다',
 			episode: 'King Muyeol'
@@ -630,6 +659,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '대야의 신부',
 			summary: 'The fortress falls.',
 			summaryKo: '성이 떨어진다.',
+			year: 642,
 			turn: 'The Fortress Falls',
 			turnKo: '성이 떨어지다',
 			episode: 'Siege of Daeya'
@@ -675,6 +705,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '가장 가난한 여자',
 			summary: 'She pours Pumsuk’s wine.',
 			summaryKo: '품석의 술을 따른다.',
+			year: 642,
 			turn: 'Pours Pumsuk’s Wine',
 			turnKo: '품석의 술을 따르다',
 			episode: 'Maehwa'
@@ -684,6 +715,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '불씨',
 			summary: 'She burns three kingdoms and leaves with the gold butterfly.',
 			summaryKo: '삼국을 태우고 금나비와 떠난다.',
+			year: 642,
 			turn: 'Leaves with the Gold Butterfly',
 			turnKo: '금나비와 떠나다',
 			episode: 'Siege of Daeya'
@@ -711,6 +743,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '문을 파는 남자',
 			summary: 'Private injury plus caste hate.',
 			summaryKo: '사적인 상처에, 신분의 미움.',
+			year: 642,
 			turn: 'Siege of Daeya',
 			turnKo: '대야성 함락',
 			episode: 'Siege of Daeya'
@@ -787,6 +820,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '약한 구석이 있는 태자',
 			summary: 'A soft spot for the unstained man. He takes Daeya.',
 			summaryKo: '때 안 묻은 사내를 좋아한다. 대야를 취한다.',
+			year: 642,
 			turn: 'Takes Daeya',
 			turnKo: '대야를 취하다',
 			episode: 'Siege of Daeya'
@@ -841,6 +875,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '다시 불린 칼',
 			summary: 'Five thousand. The family first.',
 			summaryKo: '오천. 가족을 먼저.',
+			year: 660,
 			turn: 'Five Thousand; the Family First',
 			turnKo: '오천, 가족을 먼저',
 			episode: 'Yellow Mountain'
@@ -859,6 +894,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '정직한 신하',
 			summary: 'He asks for open court.',
 			summaryKo: '열린 조정을 청한다.',
+			year: 656,
 			turn: 'The Wine Night',
 			turnKo: '술 마시던 밤',
 			episode: 'Sunchung'
@@ -868,6 +904,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '흰옷의 죄인',
 			summary: 'Undyed white. Ink, then blood.',
 			summaryKo: '물들이지 않은 흰옷. 먹, 그 다음엔 피.',
+			year: 656,
 			turn: 'Ink, then Blood',
 			turnKo: '먹, 그 다음엔 피',
 			episode: 'Sunchung'
@@ -895,6 +932,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '지도를 긁는 사람',
 			summary: 'Every morning. The courier comes too late.',
 			summaryKo: '매일 아침. 파발은 너무 늦다.',
+			year: 656,
 			turn: 'The Courier Comes Too Late',
 			turnKo: '파발이 너무 늦다',
 			episode: 'Hungsu'
@@ -940,6 +978,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '제일기의 소년',
 			summary: 'A short future. Great Gaya. The cut ropes.',
 			summaryKo: '짧은 앞날. 대가야. 잘린 밧줄.',
+			year: 562,
 			turn: 'Great Gaya; the Cut Ropes',
 			turnKo: '대가야, 잘린 밧줄',
 			episode: 'Sadaham'
@@ -949,6 +988,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '그 희망',
 			summary: 'He makes Muryuk want a son. Then Mugwan dies.',
 			summaryKo: '무력에게 아들을 갖고 싶게 한다. 무관이 죽는다.',
+			year: 564,
 			turn: 'Mugwan Dies',
 			turnKo: '무관의 죽음',
 			episode: 'Sadaham'
@@ -976,6 +1016,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '유신 밑의 화랑',
 			summary: 'Ocean-trade season. Jahee.',
 			summaryKo: '바닷길의 철. 자희.',
+			year: 644,
 			turn: 'Ocean-Trade Season; Jahee',
 			turnKo: '바닷길, 자희',
 			episode: 'Jahee'
@@ -985,6 +1026,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '반만 이긴 전쟁의 후계',
 			summary: 'He expels the West.',
 			summaryKo: '서쪽을 내보낸다.',
+			year: 676,
 			turn: 'Expels the West',
 			turnKo: '서쪽을 내보내다',
 			episode: 'Munmu'
@@ -1030,6 +1072,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '오래갈 줄 몰랐던 누이',
 			summary: 'Crowned after Bidam and Sunduk.',
 			summaryKo: '비담과 선덕 다음에 왕관을 쓴다.',
+			year: 647,
 			turn: 'Crowned after Bidam and Sunduk',
 			turnKo: '비담과 선덕 다음',
 			episode: 'Queen Jinduk'
@@ -1102,6 +1145,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '나라를 짓는 아내',
 			summary: 'She builds a country. The vote at Jolbon.',
 			summaryKo: '나라를 짓는다. 졸본의 투표.',
+			year: -37,
 			turn: 'The Vote at Jolbon',
 			turnKo: '졸본의 투표',
 			episode: 'Jumong'
@@ -1273,6 +1317,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '이름을 잘못 읽는 사람',
 			summary: 'Chunchu buys a war.',
 			summaryKo: '춘추가 전쟁을 산다.',
+			year: 648,
 			turn: 'Chunchu Buys a War',
 			turnKo: '춘추가 전쟁을 사다',
 			episode: 'Huangdi (皇帝)'
@@ -1318,6 +1363,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '엄한 지붕의 맏이',
 			summary: "Father's death.",
 			summaryKo: '아버지의 죽음.',
+			year: 665,
 			turn: "Father's Death",
 			turnKo: '아버지의 죽음',
 			episode: 'Yeon Gesomun†'
@@ -1327,6 +1373,7 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 			titleKo: '집이 못 담는 후계',
 			summary: 'Brothers’ coup.',
 			summaryKo: '아우들의 쿠데타.',
+			year: 666,
 			turn: 'Brothers’ Coup',
 			turnKo: '아우들의 쿠데타',
 			episode: 'Brothers’ Coup'

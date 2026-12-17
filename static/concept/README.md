@@ -1,7 +1,5 @@
 # Concept art
 
-Midjourney concept art Heewon starred, shown at `/concept`.
+The Midjourney concept art shown at `/concept` is not kept here. Each picture is an object named `<id>.jpg` in the R2 bucket `kingforall-concept`, where `<id>` is the entry's `id` in `src/lib/data/concept.json`.
 
-- One file per image, named `<id>.jpg` (or `.webp` / `.png`), where `<id>` is the entry's `id` in `src/lib/data/concept.json`.
-- Lower-case, hyphens, subject first: `yushin-oath-01.jpg`, `sabi-night-market-02.jpg`.
-- Long edge 2048 px at most; JPEG or WebP at about quality 85.
+How to add one, and why: `docs/brain/art/concept-gallery.md`, "Where the pictures are kept".
