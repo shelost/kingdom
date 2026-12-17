@@ -39,6 +39,19 @@ export function promptOfPng(file) {
 	return null;
 }
 
+/** The model a prompt asked for: "Midjourney V8.2", "Niji 7", or plain "Midjourney" when it names no version. */
+export function modelOf(prompt) {
+	const niji = prompt.match(/--niji\s+([\d.]+)/);
+	if (niji) return `Niji ${niji[1]}`;
+	const v = prompt.match(/--(?:v|version)\s+([\d.]+)/);
+	return v ? `Midjourney V${v[1]}` : 'Midjourney';
+}
+
+/** Set every entry's `model` from its prompt. */
+export function setModels(entries, prompts) {
+	for (const a of entries) a.model = prompts[a.id] ? modelOf(prompts[a.id]) : (a.model ?? 'Midjourney');
+}
+
 export const jobOf = (url) => url?.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i)?.[1]?.toLowerCase();
 
 function* walk(d) {
@@ -84,6 +97,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 		} else if (!prompts[a.id]) without.push(a.id);
 	}
 	writePrompts(prompts);
+	setModels(entries, prompts);
+	fs.writeFileSync(JSON_PATH, JSON.stringify(entries, null, '\t') + '\n');
 	console.log(`Prompts: ${added} new or changed, ${Object.keys(prompts).length} in all.`);
 	if (without.length) console.log(`No prompt yet (${without.length}): ${without.join(' ')}`);
 }

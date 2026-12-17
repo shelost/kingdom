@@ -1,7 +1,7 @@
 import raw from '$lib/data/concept.json';
 
 /**
- * Concept art made in Midjourney: the images Heewon starred there, shown at `/concept`.
+ * Concept art made in Midjourney: the images Heewon starred there, shown on the Concept tab of `/images`.
  * The list is `src/lib/data/concept.json`; the files are in the R2 bucket `kingforall-concept`, one object per `file`.
  * These are studies, not canon stills: nothing here feeds the chronicle or the wiki.
  */
@@ -35,6 +35,8 @@ export type ConceptArt = {
 	file?: string;
 	/** The public image URL it came from. Shown as it is until `file` is set, then kept as the source. */
 	url?: string;
+	/** The model that made it, read off the prompt by `scripts/concept-prompts.mjs`: "Midjourney V8.2". */
+	model?: string;
 	/** `width / height`, so the grid holds the tile's shape before the image loads. */
 	ratio?: number;
 	/** Heewon's grade, 1 (weak) to 5 (the look to aim for). Set on the page by right-click; agents read it here. */
