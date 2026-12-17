@@ -181,7 +181,14 @@
 	let period = $state('');
 	let source = $state('');
 	let kind = $state<'' | ConceptKind>('');
+	/** 'renamed': only pictures whose title was typed by hand (Rename…). */
+	let titled = $state<'' | 'renamed'>('');
 	let query = $state('');
+	/** A title typed by hand on the page, in either language. */
+	const renamed = (a: Picture) => {
+		const e = pictureEdits.edits[a.ek];
+		return !!e && (e.title != null || e.ko != null);
+	};
 	const peopleOf = (a: Picture) => a.people ?? (a.person ? [a.person] : []);
 	const starred = (a: Picture) => !!a.still && isStarred(a.still.starKey);
 	/** The tab's pictures before the filters. Unused files show only when asked for. */
@@ -199,6 +206,7 @@
 		return hung.filter(
 			(a) =>
 				matchSource(a) &&
+				(!titled || renamed(a)) &&
 				(!kind || a.kind === kind) &&
 				(!theme || a.themes?.includes(theme)) &&
 				(!nation || a.nations?.includes(nation)) &&
@@ -211,7 +219,7 @@
 						.includes(q))
 		);
 	});
-	const filtersOn = $derived([theme, nation, who, period, source, kind].filter(Boolean).length);
+	const filtersOn = $derived([theme, nation, who, period, source, kind, titled].filter(Boolean).length);
 	/** What the source filter offers on this tab, with counts. */
 	const sources = $derived.by(() => {
 		if (tab !== 'stills') {
@@ -1128,7 +1136,13 @@
 				<span class="tags">{#each labelsOf(a) as l, k (k)}<span>{l}</span>{/each}</span>
 			{/if}
 			<span class="cap">
-				<span class="title">{titleOf(a)}</span>
+				<span class="title"
+					>{titleOf(a)}{#if renamed(a)}<span
+							class="renamed material-symbols-outlined"
+							title={ko ? '손으로 바꾼 제목' : 'Renamed by hand'}
+							aria-label={ko ? '손으로 바꾼 제목' : 'Renamed by hand'}>edit</span
+						>{/if}</span
+				>
 				<span class="subject">{a.subject}</span>
 				<span class="meta">
 					{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
@@ -1280,11 +1294,18 @@
 								{/each}
 							</select>
 						</label>
+						<label>
+							<span>{ko ? '제목' : 'Title'}</span>
+							<select bind:value={titled} class:on={titled}>
+								<option value="">{ko ? '모든 제목' : 'Any title'}</option>
+								<option value="renamed">{ko ? '손으로 바꾼 제목' : 'Renamed by hand'} · {hung.filter(renamed).length}</option>
+							</select>
+						</label>
 						{#if filtersOn}
 							<button
 								type="button"
 								class="clear"
-								onclick={() => ((theme = ''), (nation = ''), (who = ''), (period = ''), (source = ''), (kind = ''))}
+								onclick={() => ((theme = ''), (nation = ''), (who = ''), (period = ''), (source = ''), (kind = ''), (titled = ''))}
 							>
 								{ko ? '모두 지우기' : 'Clear all'} <span class="n">{picked.length}</span>
 							</button>
@@ -2405,6 +2426,13 @@
 		color: var(--fg-dim);
 	}
 
+	.title .renamed {
+		font-size: 0.85em;
+		margin-left: 0.3em;
+		vertical-align: -0.1em;
+		color: rgb(232 196 120 / 0.9);
+		font-variation-settings: 'wght' 500;
+	}
 	.cap .title {
 		color: #fff;
 	}
