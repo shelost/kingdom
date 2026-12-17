@@ -4622,5 +4622,4467 @@
 		"ratio": 0.667,
 		"file": "black-dragon-01.jpg",
 		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "jeju-oreum-milky-way-01",
+		"title": "Milky Way over the oreum",
+		"kind": "scene",
+		"subject": "Summer night, the galaxy arching over a grassy volcanic cone, wild horses asleep in its hollow, a shepherd boy lying on his back looking up",
+		"year": 1200,
+		"themes": [
+			"place"
+		],
+		"nations": [
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/194de24e-2a9c-47ca-aae6-defc3185d5ca/0_0.png",
+		"ratio": 1.5,
+		"file": "jeju-oreum-milky-way-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "jeju-oreum-milky-way-02",
+		"title": "Milky Way over the oreum (variant)",
+		"kind": "scene",
+		"subject": "Summer night, the galaxy arching over a grassy volcanic cone, wild horses asleep in its hollow, a shepherd boy lying on his back looking up",
+		"year": 1200,
+		"themes": [
+			"place"
+		],
+		"nations": [
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/194de24e-2a9c-47ca-aae6-defc3185d5ca/0_3.png",
+		"ratio": 1.5,
+		"file": "jeju-oreum-milky-way-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "jirisan-sea-of-clouds-01",
+		"title": "Sea of clouds on Jirisan",
+		"kind": "scene",
+		"subject": "Dawn on a long ridge of the southern mountains, wave after wave of blue ridgelines fading into gold mist, rhododendron in flower at the near edge",
+		"year": 900,
+		"themes": [
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/1ef42bab-1f49-4602-a606-b19863c8e4fe/0_3.png",
+		"ratio": 1.5,
+		"file": "jirisan-sea-of-clouds-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "observatory-stars-01",
+		"title": "Stars over the Observatory",
+		"kind": "scene",
+		"subject": "The stone bottle-shaped star tower stands alone on a dark plain, the grassy royal burial mounds behind it, a sweep of stars wheeling overhead",
+		"year": 650,
+		"themes": [
+			"place",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/3d8405c9-41ac-4f55-8acb-5994dc9ac735/0_3.png",
+		"ratio": 1.5,
+		"file": "observatory-stars-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "geumgang-twelve-thousand-peaks-01",
+		"title": "Twelve Thousand Peaks",
+		"kind": "scene",
+		"subject": "Autumn, countless needle peaks of pale granite rising from red and gold maple forest, mist pouring between them, a tiny pilgrim monk on a stone stair",
+		"year": 1300,
+		"themes": [
+			"place"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/4be57afb-d841-413e-a66a-08a6561d5ef6/0_1.png",
+		"ratio": 1.5,
+		"file": "geumgang-twelve-thousand-peaks-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "halla-crater-above-clouds-01",
+		"title": "The crater above the clouds",
+		"kind": "scene",
+		"subject": "The white deer lake in Halla's summit crater at sunrise, a sea of clouds below, the island's small volcanic cones rising through it like green islands",
+		"year": 1100,
+		"themes": [
+			"place"
+		],
+		"nations": [
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/be2aeeea-85e8-46e8-898e-60ff8f3ae7bf/0_3.png",
+		"ratio": 1.5,
+		"file": "halla-crater-above-clouds-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "baekdu-heaven-lake-01",
+		"title": "The Heaven Lake",
+		"kind": "scene",
+		"subject": "The round crater lake at the summit under a sky packed with stars and the Milky Way, its water holding the stars, snow on the jagged rim",
+		"year": 1,
+		"themes": [
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/48838f5f-60e6-4800-95ea-8b9106a92c7d/0_1.png",
+		"ratio": 1.5,
+		"file": "baekdu-heaven-lake-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "jeju-haenyeo-01",
+		"title": "The haenyeo",
+		"kind": "scene",
+		"subject": "Grey sea dawn off a volcanic shore, a woman diver in a white cotton suit surfaces beside her float, her breath whistling, the black rocks and a stone wall behind",
+		"person": "haenyeo",
+		"year": 1100,
+		"themes": [
+			"sea",
+			"place"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"haenyeo"
+		],
+		"url": "https://cdn.midjourney.com/4a371b4e-42a0-421b-8e22-88036c34ddfe/0_0.png",
+		"ratio": 1.5,
+		"file": "jeju-haenyeo-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "yushin-falling-star-01",
+		"title": "The falling star",
+		"kind": "scene",
+		"subject": "Night above the palace, a burning star falls over the city while a general in dark armour flies a lit kite into the sky to show the people it rose again",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"omen",
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/2462e683-3685-43d2-b02d-d88ca16a5281/0_1.png",
+		"ratio": 1.5,
+		"file": "yushin-falling-star-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "march-first-seoul-01",
+		"title": "March First",
+		"kind": "scene",
+		"subject": "A city street, crowds in white hanbok raise small hand-painted flags and shout, a schoolgirl in front lifting her arm, the old city gate behind in sunlight and dust",
+		"year": 1919,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/0e18228b-9d7b-413b-b811-8c1834fd3745/0_0.png",
+		"ratio": 1.5,
+		"file": "march-first-seoul-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "march-first-seoul-02",
+		"title": "March First (variant)",
+		"kind": "scene",
+		"subject": "A city street, crowds in white hanbok raise small hand-painted flags and shout, a schoolgirl in front lifting her arm, the old city gate behind in sunlight and dust",
+		"year": 1919,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/0e18228b-9d7b-413b-b811-8c1834fd3745/0_2.png",
+		"ratio": 1.5,
+		"file": "march-first-seoul-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "sunduk-under-the-blossoms-01",
+		"title": "Spring under the blossoms",
+		"kind": "scene",
+		"subject": "Cherry blossoms falling in sunlight over the palace garden, a young queen in a pale gold robe sits on the grass with court children crowding around to show her a",
+		"person": "sunduk",
+		"year": 634,
+		"themes": [
+			"family",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/893c4a07-7daf-42aa-ae66-65c732379459/0_2.png",
+		"ratio": 1.5,
+		"file": "sunduk-under-the-blossoms-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "princess-and-the-fool-01",
+		"title": "The princess and the fool",
+		"kind": "scene",
+		"subject": "A bright green meadow by a river, a princess in a light robe runs alongside a big gentle young man clumsily riding a skinny horse, both of them laughing",
+		"person": "pyeonggang",
+		"year": 560,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"pyeonggang",
+			"ondal"
+		],
+		"url": "https://cdn.midjourney.com/6d366141-8b06-4747-a9ab-6e075ea3cad5/0_3.png",
+		"ratio": 1.5,
+		"file": "princess-and-the-fool-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "flower-boys-ride-01",
+		"title": "The flower boys ride",
+		"kind": "scene",
+		"subject": "Noon wind across a field of yellow rapeseed flowers, three teenage hwarang in pale robes race their horses side by side, laughing",
+		"year": 576,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/0e5d187b-e6cf-4bfc-8bde-81b27d029a2b/0_3.png",
+		"ratio": 1.5,
+		"file": "flower-boys-ride-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "red-sails-gimhae-01",
+		"title": "The red sails",
+		"kind": "scene",
+		"subject": "Bright morning on a wide beach, a young king in a simple white robe wades into the shallows laughing as a foreign princess in a flowing robe steps down from a ship with",
+		"person": "suro",
+		"year": 48,
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"founding",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro",
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/9c264573-d428-4fc9-ac91-15ec5f9ea23a/0_1.png",
+		"ratio": 1.5,
+		"file": "red-sails-gimhae-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "red-sails-gimhae-02",
+		"title": "The red sails (variant)",
+		"kind": "scene",
+		"subject": "Bright morning on a wide beach, a young king in a simple white robe wades into the shallows laughing as a foreign princess in a flowing robe steps down from a ship with",
+		"person": "suro",
+		"year": 48,
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"founding",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro",
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/9c264573-d428-4fc9-ac91-15ec5f9ea23a/0_2.png",
+		"ratio": 1.5,
+		"file": "red-sails-gimhae-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "harbin-platform-01",
+		"title": "The platform, Harbin",
+		"kind": "scene",
+		"subject": "Cold railway platform in steam and morning light, a young man in a dark coat and cap stands still in a crowd of Russian soldiers and officials, a train arriving behind",
+		"year": 1909,
+		"themes": [
+			"freedom",
+			"foreign"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/69ef5eff-e8cb-4cfe-8abc-afb54198aca3/0_0.png",
+		"ratio": 1.5,
+		"file": "harbin-platform-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "harbin-platform-02",
+		"title": "The platform, Harbin (variant)",
+		"kind": "scene",
+		"subject": "Cold railway platform in steam and morning light, a young man in a dark coat and cap stands still in a crowd of Russian soldiers and officials, a train arriving behind",
+		"year": 1909,
+		"themes": [
+			"freedom",
+			"foreign"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/69ef5eff-e8cb-4cfe-8abc-afb54198aca3/0_1.png",
+		"ratio": 1.5,
+		"file": "harbin-platform-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "harbin-platform-03",
+		"title": "The platform, Harbin (variant)",
+		"kind": "scene",
+		"subject": "Cold railway platform in steam and morning light, a young man in a dark coat and cap stands still in a crowd of Russian soldiers and officials, a train arriving behind",
+		"year": 1909,
+		"themes": [
+			"freedom",
+			"foreign"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/69ef5eff-e8cb-4cfe-8abc-afb54198aca3/0_2.png",
+		"ratio": 1.5,
+		"file": "harbin-platform-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "harbin-platform-04",
+		"title": "The platform, Harbin (variant)",
+		"kind": "scene",
+		"subject": "Cold railway platform in steam and morning light, a young man in a dark coat and cap stands still in a crowd of Russian soldiers and officials, a train arriving behind",
+		"year": 1909,
+		"themes": [
+			"freedom",
+			"foreign"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/69ef5eff-e8cb-4cfe-8abc-afb54198aca3/0_3.png",
+		"ratio": 1.5,
+		"file": "harbin-platform-04.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "last-night-of-the-queen-01",
+		"title": "The last night of the queen",
+		"kind": "scene",
+		"subject": "Night in a palace residence, a queen in a pale robe looks up from her lamp at a sound beyond the paper doors, shadows of men moving on the courtyard outside",
+		"year": 1895,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/d3d22d95-2ef3-4b3d-b4bd-19d47959f325/0_1.png",
+		"ratio": 1.5,
+		"file": "last-night-of-the-queen-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "ganghwa-black-ships-01",
+		"title": "Black ships at Ganghwa",
+		"kind": "scene",
+		"subject": "Grey dawn at the river mouth, a Joseon soldier with a matchlock watches from the old fortress wall as black steam warships with smoking funnels anchor in the fog",
+		"year": 1876,
+		"themes": [
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/7aaf8cb0-d75b-4bf5-926a-d5fa6c98984f/0_0.png",
+		"ratio": 1.5,
+		"file": "ganghwa-black-ships-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "ganghwa-black-ships-02",
+		"title": "Black ships at Ganghwa (variant)",
+		"kind": "scene",
+		"subject": "Grey dawn at the river mouth, a Joseon soldier with a matchlock watches from the old fortress wall as black steam warships with smoking funnels anchor in the fog",
+		"year": 1876,
+		"themes": [
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/7aaf8cb0-d75b-4bf5-926a-d5fa6c98984f/0_1.png",
+		"ratio": 1.5,
+		"file": "ganghwa-black-ships-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "ganghwa-black-ships-03",
+		"title": "Black ships at Ganghwa (variant)",
+		"kind": "scene",
+		"subject": "Grey dawn at the river mouth, a Joseon soldier with a matchlock watches from the old fortress wall as black steam warships with smoking funnels anchor in the fog",
+		"year": 1876,
+		"themes": [
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/7aaf8cb0-d75b-4bf5-926a-d5fa6c98984f/0_2.png",
+		"ratio": 1.5,
+		"file": "ganghwa-black-ships-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "ganghwa-black-ships-04",
+		"title": "Black ships at Ganghwa (variant)",
+		"kind": "scene",
+		"subject": "Grey dawn at the river mouth, a Joseon soldier with a matchlock watches from the old fortress wall as black steam warships with smoking funnels anchor in the fog",
+		"year": 1876,
+		"themes": [
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/7aaf8cb0-d75b-4bf5-926a-d5fa6c98984f/0_3.png",
+		"ratio": 1.5,
+		"file": "ganghwa-black-ships-04.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "hwaseong-rises-01",
+		"title": "Hwaseong rises",
+		"kind": "scene",
+		"subject": "Dawn construction site, a crane of timber and ropes lifts a stone block into a great new fortress wall, a young king in red watching from the gate tower",
+		"year": 1796,
+		"themes": [
+			"court",
+			"place"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/1aa35c78-65fb-4822-b1ec-419726986958/0_1.png",
+		"ratio": 1.5,
+		"file": "hwaseong-rises-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "scholar-in-exile-gangjin-01",
+		"title": "The scholar in exile",
+		"kind": "scene",
+		"subject": "A thatched hermitage in a bamboo grove, an exiled scholar writes at a low desk by a window, a teapot steaming, the sea visible far below through the trees",
+		"year": 1810,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/5d472555-23e2-4827-a350-836103d263c8/0_1.png",
+		"ratio": 1.5,
+		"file": "scholar-in-exile-gangjin-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "jinju-lanterns-on-the-river-01",
+		"title": "The lanterns on the river",
+		"kind": "scene",
+		"subject": "Night, a walled riverside fortress, defenders float hundreds of paper lanterns down the Nam river, the warm lights drifting under the black walls",
+		"year": 1592,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/6cc29a9a-6bb0-4b88-866d-66bf8325aaa1/0_1.png",
+		"ratio": 1.5,
+		"file": "jinju-lanterns-on-the-river-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "boy-king-in-exile-01",
+		"title": "The boy king in exile",
+		"kind": "scene",
+		"subject": "A teenage deposed king in white sits alone on a rock on a river-bound peninsula, pine forest behind and green water around, a single cuckoo in the dusk sky",
+		"year": 1457,
+		"themes": [
+			"training",
+			"death"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/6fdc63c0-f707-4a9c-bb13-bb4e909ba71c/0_1.png",
+		"ratio": 1.5,
+		"file": "boy-king-in-exile-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "boy-king-in-exile-02",
+		"title": "The boy king in exile (variant)",
+		"kind": "scene",
+		"subject": "A teenage deposed king in white sits alone on a rock on a river-bound peninsula, pine forest behind and green water around, a single cuckoo in the dusk sky",
+		"year": 1457,
+		"themes": [
+			"training",
+			"death"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/6fdc63c0-f707-4a9c-bb13-bb4e909ba71c/0_2.png",
+		"ratio": 1.5,
+		"file": "boy-king-in-exile-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-water-clock-01",
+		"title": "The water clock",
+		"kind": "scene",
+		"subject": "Dawn pavilion, a craftsman in plain clothes kneels beside a great bronze water clock as the wooden figure strikes the hour, the young king watching from the doorway",
+		"year": 1434,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/32c63fff-11bc-4775-8ee0-d75550e8457d/0_0.png",
+		"ratio": 1.5,
+		"file": "the-water-clock-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-water-clock-02",
+		"title": "The water clock (variant)",
+		"kind": "scene",
+		"subject": "Dawn pavilion, a craftsman in plain clothes kneels beside a great bronze water clock as the wooden figure strikes the hour, the young king watching from the doorway",
+		"year": 1434,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/32c63fff-11bc-4775-8ee0-d75550e8457d/0_1.png",
+		"ratio": 1.5,
+		"file": "the-water-clock-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-water-clock-03",
+		"title": "The water clock (variant)",
+		"kind": "scene",
+		"subject": "Dawn pavilion, a craftsman in plain clothes kneels beside a great bronze water clock as the wooden figure strikes the hour, the young king watching from the doorway",
+		"year": 1434,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/32c63fff-11bc-4775-8ee0-d75550e8457d/0_2.png",
+		"ratio": 1.5,
+		"file": "the-water-clock-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-kings-letters-01",
+		"title": "The king’s letters",
+		"kind": "scene",
+		"subject": "Night in a scholars' hall, a tired king in a red dragon robe gently lays his own robe over a scholar asleep at his desk among scattered papers, one candle left burning",
+		"year": 1443,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/03b811e2-eb26-4b7a-ab11-0ac4e9a83758/0_2.png",
+		"ratio": 1.5,
+		"file": "the-kings-letters-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "old-king-waits-hamheung-01",
+		"title": "The old king waits",
+		"kind": "scene",
+		"subject": "Frozen northern palace, the old founding king sits on the veranda with a bow across his knees watching the snowy road for envoys from his son, smoke from a brazier",
+		"year": 1402,
+		"themes": [
+			"family",
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/985c15a7-5f17-426e-b803-e9cc2ad27021/0_1.png",
+		"ratio": 1.5,
+		"file": "old-king-waits-hamheung-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "king-paints-his-queen-01",
+		"title": "The king paints his queen",
+		"kind": "scene",
+		"subject": "Quiet palace studio, a grieving king paints a portrait of his dead Mongol queen on silk by lamplight, her empty seat and folded robe beside him",
+		"year": 1365,
+		"themes": [
+			"love",
+			"death"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/23bee058-c9bf-45bf-81a7-f2a758bcb484/0_0.png",
+		"ratio": 1.5,
+		"file": "king-paints-his-queen-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "sambyeolcho-jindo-01",
+		"title": "The Sambyeolcho",
+		"kind": "scene",
+		"subject": "Storm-dark sea, rebel soldiers in mismatched armour row war boats away from a burning island fortress toward the far south, one commander standing in the bow",
+		"year": 1271,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/e0af17f2-7bf6-48d0-a96c-f2f0dd6db094/0_0.png",
+		"ratio": 1.5,
+		"file": "sambyeolcho-jindo-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "sambyeolcho-jindo-02",
+		"title": "The Sambyeolcho (variant)",
+		"kind": "scene",
+		"subject": "Storm-dark sea, rebel soldiers in mismatched armour row war boats away from a burning island fortress toward the far south, one commander standing in the bow",
+		"year": 1271,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/e0af17f2-7bf6-48d0-a96c-f2f0dd6db094/0_1.png",
+		"ratio": 1.5,
+		"file": "sambyeolcho-jindo-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "sambyeolcho-jindo-03",
+		"title": "The Sambyeolcho (variant)",
+		"kind": "scene",
+		"subject": "Storm-dark sea, rebel soldiers in mismatched armour row war boats away from a burning island fortress toward the far south, one commander standing in the bow",
+		"year": 1271,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/e0af17f2-7bf6-48d0-a96c-f2f0dd6db094/0_2.png",
+		"ratio": 1.5,
+		"file": "sambyeolcho-jindo-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "carving-the-tripitaka-01",
+		"title": "Carving the Tripitaka",
+		"kind": "scene",
+		"subject": "A long workshop in lamplight, monks in grey bent over birch-wood printing blocks carving characters in rows, hundreds of finished blocks stacked into the darkness",
+		"year": 1240,
+		"themes": [
+			"rite"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/c0f95518-c12d-4966-94d7-5bc702f75423/0_1.png",
+		"ratio": 1.5,
+		"file": "carving-the-tripitaka-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "gwiju-dam-breaks-01",
+		"title": "The dam breaks at Gwiju",
+		"kind": "scene",
+		"subject": "Winter river valley, a white-haired Goryeo general on a hill lowers his arm as a cowhide dam bursts and a wall of water rushes down on a Khitan column crossing the ford",
+		"year": 1019,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/e4cb40d3-dfea-45b4-b15f-56b598eaab2c/0_0.png",
+		"ratio": 1.5,
+		"file": "gwiju-dam-breaks-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "gwiju-dam-breaks-02",
+		"title": "The dam breaks at Gwiju (variant)",
+		"kind": "scene",
+		"subject": "Winter river valley, a white-haired Goryeo general on a hill lowers his arm as a cowhide dam bursts and a wall of water rushes down on a Khitan column crossing the ford",
+		"year": 1019,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/e4cb40d3-dfea-45b4-b15f-56b598eaab2c/0_2.png",
+		"ratio": 1.5,
+		"file": "gwiju-dam-breaks-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "seo-hui-bow-01",
+		"title": "Seo Hui’s bow",
+		"kind": "scene",
+		"subject": "Inside a Khitan war tent, a Goryeo envoy in dark robes stands upright and refuses to bow before a seated Khitan general in fur",
+		"year": 993,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/425eb088-1191-41a1-a006-f5097b734108/0_2.png",
+		"ratio": 1.5,
+		"file": "seo-hui-bow-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "seo-hui-bow-02",
+		"title": "Seo Hui’s bow (variant)",
+		"kind": "scene",
+		"subject": "Inside a Khitan war tent, a Goryeo envoy in dark robes stands upright and refuses to bow before a seated Khitan general in fur",
+		"year": 993,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/425eb088-1191-41a1-a006-f5097b734108/0_3.png",
+		"ratio": 1.5,
+		"file": "seo-hui-bow-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "wang-geon-ten-injunctions-01",
+		"title": "The Ten Injunctions",
+		"kind": "scene",
+		"subject": "Dark bedchamber, an old founder king lies propped on cushions dictating to a kneeling scribe by a single lamp, his sword on the stand beside the bed",
+		"person": "wanggun",
+		"year": 943,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"people": [
+			"wanggun"
+		],
+		"url": "https://cdn.midjourney.com/09722c63-bd8d-420b-9b03-162861e7cdb0/0_0.png",
+		"ratio": 1.5,
+		"file": "wang-geon-ten-injunctions-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "prince-in-hemp-01",
+		"title": "The prince in hemp",
+		"kind": "scene",
+		"subject": "Mountain ridge in mist, a young prince in a coarse hemp robe climbs away from the world alone, the crown he refused nowhere, only pines and cloud below him",
+		"year": 935,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/8a4acbe6-3d2d-4999-9051-dcffe24e5849/0_0.png",
+		"ratio": 1.5,
+		"file": "prince-in-hemp-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "prince-in-hemp-02",
+		"title": "The prince in hemp (variant)",
+		"kind": "scene",
+		"subject": "Mountain ridge in mist, a young prince in a coarse hemp robe climbs away from the world alone, the crown he refused nowhere, only pines and cloud below him",
+		"year": 935,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/8a4acbe6-3d2d-4999-9051-dcffe24e5849/0_1.png",
+		"ratio": 1.5,
+		"file": "prince-in-hemp-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "prince-in-hemp-03",
+		"title": "The prince in hemp (variant)",
+		"kind": "scene",
+		"subject": "Mountain ridge in mist, a young prince in a coarse hemp robe climbs away from the world alone, the crown he refused nowhere, only pines and cloud below him",
+		"year": 935,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/8a4acbe6-3d2d-4999-9051-dcffe24e5849/0_2.png",
+		"ratio": 1.5,
+		"file": "prince-in-hemp-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "last-king-of-silla-01",
+		"title": "The last king of Silla",
+		"kind": "scene",
+		"subject": "Winter road, the last Silla king in a white robe rides slowly out of his capital at the head of a long silent procession of courtiers",
+		"person": "gyeongsun",
+		"year": 935,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goryeo"
+		],
+		"people": [
+			"gyeongsun"
+		],
+		"url": "https://cdn.midjourney.com/f3eba074-7e21-43df-9fca-6c37ac317704/0_0.png",
+		"ratio": 1.5,
+		"file": "last-king-of-silla-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "last-king-of-silla-02",
+		"title": "The last king of Silla (variant)",
+		"kind": "scene",
+		"subject": "Winter road, the last Silla king in a white robe rides slowly out of his capital at the head of a long silent procession of courtiers",
+		"person": "gyeongsun",
+		"year": 935,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goryeo"
+		],
+		"people": [
+			"gyeongsun"
+		],
+		"url": "https://cdn.midjourney.com/f3eba074-7e21-43df-9fca-6c37ac317704/0_1.png",
+		"ratio": 1.5,
+		"file": "last-king-of-silla-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "last-king-of-silla-03",
+		"title": "The last king of Silla (variant)",
+		"kind": "scene",
+		"subject": "Winter road, the last Silla king in a white robe rides slowly out of his capital at the head of a long silent procession of courtiers",
+		"person": "gyeongsun",
+		"year": 935,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goryeo"
+		],
+		"people": [
+			"gyeongsun"
+		],
+		"url": "https://cdn.midjourney.com/f3eba074-7e21-43df-9fca-6c37ac317704/0_2.png",
+		"ratio": 1.5,
+		"file": "last-king-of-silla-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "last-king-of-silla-04",
+		"title": "The last king of Silla (variant)",
+		"kind": "scene",
+		"subject": "Winter road, the last Silla king in a white robe rides slowly out of his capital at the head of a long silent procession of courtiers",
+		"person": "gyeongsun",
+		"year": 935,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goryeo"
+		],
+		"people": [
+			"gyeongsun"
+		],
+		"url": "https://cdn.midjourney.com/f3eba074-7e21-43df-9fca-6c37ac317704/0_3.png",
+		"ratio": 1.5,
+		"file": "last-king-of-silla-04.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "last-poem-gayasan-01",
+		"title": "The last poem",
+		"kind": "scene",
+		"subject": "Autumn ravine, an old scholar in a grey robe writes a poem on a rock face with a brush beside a roaring stream, red maple leaves falling",
+		"year": 900,
+		"themes": [
+			"place",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/0df71094-2a33-4138-a00f-6452760d7818/0_3.png",
+		"ratio": 1.5,
+		"file": "last-poem-gayasan-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "jang-bogo-harbour-01",
+		"title": "Jang Bogo’s harbour",
+		"kind": "scene",
+		"subject": "Dusk on an island fortress, a broad-shouldered sea lord in a dark coat stands on the stone quay as a fleet of trade junks with lantern-lit sails comes in from the open",
+		"year": 828,
+		"themes": [
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/7ee071ed-0d39-46e2-91db-42c2d52a09bc/0_0.png",
+		"ratio": 1.5,
+		"file": "jang-bogo-harbour-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "jang-bogo-harbour-02",
+		"title": "Jang Bogo’s harbour (variant)",
+		"kind": "scene",
+		"subject": "Dusk on an island fortress, a broad-shouldered sea lord in a dark coat stands on the stone quay as a fleet of trade junks with lantern-lit sails comes in from the open",
+		"year": 828,
+		"themes": [
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/7ee071ed-0d39-46e2-91db-42c2d52a09bc/0_1.png",
+		"ratio": 1.5,
+		"file": "jang-bogo-harbour-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-bell-is-cast-01",
+		"title": "The bell is cast",
+		"kind": "scene",
+		"subject": "Night foundry, molten bronze pours glowing orange into a giant bell mould, bare-backed founders in leather aprons straining at the ladles",
+		"year": 771,
+		"themes": [
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/f1dd97ff-ecdd-47e9-a8e7-71951c1af801/0_0.png",
+		"ratio": 1.5,
+		"file": "the-bell-is-cast-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-bell-is-cast-02",
+		"title": "The bell is cast (variant)",
+		"kind": "scene",
+		"subject": "Night foundry, molten bronze pours glowing orange into a giant bell mould, bare-backed founders in leather aprons straining at the ladles",
+		"year": 771,
+		"themes": [
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/f1dd97ff-ecdd-47e9-a8e7-71951c1af801/0_2.png",
+		"ratio": 1.5,
+		"file": "the-bell-is-cast-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "seokguram-first-light-01",
+		"title": "Seokguram’s first light",
+		"kind": "scene",
+		"subject": "Inside a granite grotto, the first rays of dawn from the eastern sea strike the forehead of a great white stone Buddha",
+		"year": 751,
+		"themes": [
+			"rite",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/08feeacb-eb07-42b4-bff8-12c368cd38b6/0_1.png",
+		"ratio": 1.5,
+		"file": "seokguram-first-light-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "sea-tomb-gameunpo-01",
+		"title": "The sea tomb",
+		"kind": "scene",
+		"subject": "Grey sea at dawn, a small boat with mourners in white drifts beside a rocky islet in the surf, a royal casket lowered into the water between the rocks, gulls overhead",
+		"person": "munmu",
+		"year": 682,
+		"themes": [
+			"death",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/bf74eace-7d1b-4354-b24b-59c00bd484e4/0_1.png",
+		"ratio": 1.5,
+		"file": "sea-tomb-gameunpo-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "wonhyos-night-01",
+		"title": "Wonhyo’s night",
+		"kind": "scene",
+		"subject": "Rain-dark cave on the road to Tang, a monk wakes in the faint dawn light holding a gourd of water, realising the cave is an old tomb",
+		"person": "wonhyo",
+		"year": 661,
+		"themes": [
+			"training",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"wonhyo"
+		],
+		"url": "https://cdn.midjourney.com/726ca8db-7327-4066-9673-4789583e9aa6/0_3.png",
+		"ratio": 1.5,
+		"file": "wonhyos-night-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-first-hwarang-01",
+		"title": "The first hwarang",
+		"kind": "scene",
+		"subject": "Moonlit pine grove, a circle of beautiful youths in pale robes and flower-trimmed caps sit around a small fire, a monk teaching them, one boy looking up at the moon",
+		"year": 576,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/7939f415-5ba9-4af2-bce2-663180be44a8/0_0.png",
+		"ratio": 1.5,
+		"file": "the-first-hwarang-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "king-on-the-peak-01",
+		"title": "The king on the peak",
+		"kind": "scene",
+		"subject": "Wind on a granite peak above the clouds, the Silla king in a dark fur cloak stands beside a newly raised stone marker",
+		"person": "jinheung",
+		"year": 555,
+		"themes": [
+			"court",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"jinheung"
+		],
+		"url": "https://cdn.midjourney.com/8d453fa0-cbe0-4601-980d-f3d65867cb27/0_2.png",
+		"ratio": 1.5,
+		"file": "king-on-the-peak-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-capital-moves-01",
+		"title": "The capital moves",
+		"kind": "scene",
+		"subject": "Dawn on the Daedong river, a long train of ox carts, banners and palanquins winds toward a new walled city on the hills",
+		"person": "jangsu",
+		"year": 427,
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jangsu"
+		],
+		"url": "https://cdn.midjourney.com/ee9f1271-f164-4b69-9367-c31fd27444c6/0_2.png",
+		"ratio": 1.5,
+		"file": "the-capital-moves-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-capital-moves-02",
+		"title": "The capital moves (variant)",
+		"kind": "scene",
+		"subject": "Dawn on the Daedong river, a long train of ox carts, banners and palanquins winds toward a new walled city on the hills",
+		"person": "jangsu",
+		"year": 427,
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jangsu"
+		],
+		"url": "https://cdn.midjourney.com/ee9f1271-f164-4b69-9367-c31fd27444c6/0_3.png",
+		"ratio": 1.5,
+		"file": "the-capital-moves-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-tomb-painter-01",
+		"title": "The tomb painter",
+		"kind": "scene",
+		"subject": "Inside a dark stone tomb chamber, a painter on a low ladder brushes a blue dragon onto the ceiling by the light of one clay lamp",
+		"year": 420,
+		"themes": [
+			"rite",
+			"death"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"url": "https://cdn.midjourney.com/8e826903-acfb-4a11-9a05-a674e5f61f2e/0_0.png",
+		"ratio": 1.5,
+		"file": "the-tomb-painter-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-great-stele-01",
+		"title": "The great stele",
+		"kind": "scene",
+		"subject": "Grey morning, a six-metre stone stele stands raw and new on the plain beside the royal tomb",
+		"person": "jangsu",
+		"year": 414,
+		"themes": [
+			"death",
+			"rite"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jangsu",
+			"gwanggaeto"
+		],
+		"url": "https://cdn.midjourney.com/f08b90e2-013f-483c-b8e5-cff3126c0c4a/0_2.png",
+		"ratio": 1.5,
+		"file": "the-great-stele-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "man-on-the-water-01",
+		"title": "The man on the water",
+		"kind": "scene",
+		"subject": "The night after the funeral, the king stands alone at the edge of a hot spring lake inside a dark cavern; as the steam clears",
+		"person": "munmu",
+		"year": 673,
+		"themes": [
+			"death",
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munmu",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/62f79687-3f43-47c2-9a33-4d6be09226e1/0_0.png",
+		"ratio": 1.5,
+		"file": "man-on-the-water-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-name-surabol-673-01",
+		"title": "The name",
+		"kind": "scene",
+		"subject": "The old general lies on his deathbed in a plain room; at the foot of the bed the reaper unrolls a scroll and reads the name by one small lamp",
+		"person": "yushin",
+		"year": 673,
+		"themes": [
+			"death",
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"munmu",
+			"reaper"
+		],
+		"url": "https://cdn.midjourney.com/816be3eb-d07d-4b2f-a118-604bc2c98942/0_0.png",
+		"ratio": 1.5,
+		"file": "the-name-surabol-673-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "sea-tomb-east-sea-01",
+		"title": "The sea tomb",
+		"kind": "scene",
+		"subject": "Dawn, a small boat carrying the king's ashes approaches a dark rock standing alone in the waves offshore; on the beach behind, the court kneels in long rows",
+		"person": "munmu",
+		"year": 681,
+		"themes": [
+			"death",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/9184d9fd-f185-4c39-bfb1-4b123e0404d8/0_0.png",
+		"ratio": 1.5,
+		"file": "sea-tomb-east-sea-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "sea-tomb-east-sea-02",
+		"title": "The sea tomb (variant)",
+		"kind": "scene",
+		"subject": "Dawn, a small boat carrying the king's ashes approaches a dark rock standing alone in the waves offshore; on the beach behind, the court kneels in long rows",
+		"person": "munmu",
+		"year": 681,
+		"themes": [
+			"death",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/9184d9fd-f185-4c39-bfb1-4b123e0404d8/0_3.png",
+		"ratio": 1.5,
+		"file": "sea-tomb-east-sea-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-mudflats-01",
+		"title": "The mudflats",
+		"kind": "scene",
+		"subject": "Dawn at low tide, the tall Tang warships sit stranded and tilted on vast shining mudflats; small Silla boats wait in the channels at the edge of the light",
+		"year": 676,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/a43cabaf-b135-4fee-94e5-f5a1807c5ba4/0_0.png",
+		"ratio": 1.5,
+		"file": "the-mudflats-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-mudflats-02",
+		"title": "The mudflats (variant)",
+		"kind": "scene",
+		"subject": "Dawn at low tide, the tall Tang warships sit stranded and tilted on vast shining mudflats; small Silla boats wait in the channels at the edge of the light",
+		"year": 676,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/a43cabaf-b135-4fee-94e5-f5a1807c5ba4/0_1.png",
+		"ratio": 1.5,
+		"file": "the-mudflats-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-mudflats-03",
+		"title": "The mudflats (variant)",
+		"kind": "scene",
+		"subject": "Dawn at low tide, the tall Tang warships sit stranded and tilted on vast shining mudflats; small Silla boats wait in the channels at the edge of the light",
+		"year": 676,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/a43cabaf-b135-4fee-94e5-f5a1807c5ba4/0_2.png",
+		"ratio": 1.5,
+		"file": "the-mudflats-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "going-south-01",
+		"title": "Going south",
+		"kind": "scene",
+		"subject": "Dawn after the night in the river camp, a young Goguryeo royal leads thousands of households with carts across a shallow river toward the south",
+		"person": "ansung",
+		"year": 670,
+		"themes": [
+			"family"
+		],
+		"nations": [
+			"goguryeo",
+			"silla"
+		],
+		"people": [
+			"ansung"
+		],
+		"url": "https://cdn.midjourney.com/98557e00-c2f4-4920-8a5f-9eba08a2b337/0_0.png",
+		"ratio": 1.5,
+		"file": "going-south-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-reply-01",
+		"title": "The reply",
+		"kind": "scene",
+		"subject": "Night in the writing room, the king stands dictating, one lamp; a clerk writes fast at a low desk; in the doorway the monk who carried the enemy's letter waits in shadow",
+		"person": "munmu",
+		"year": 671,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"people": [
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/393e8921-a0a0-4c4f-98de-e88f95b31e44/0_0.png",
+		"ratio": 1.5,
+		"file": "the-reply-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "brothers-pyongyang-01",
+		"title": "Brothers",
+		"kind": "scene",
+		"subject": "Dusk, the prince in Tang robes sits his horse below the besieged wall at the head of a foreign army; high above on the battlements his brother looks down at him",
+		"person": "namseng",
+		"year": 668,
+		"themes": [
+			"war",
+			"family"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"namseng"
+		],
+		"url": "https://cdn.midjourney.com/3ede6513-a400-454e-8033-35710f24d6f7/0_1.png",
+		"ratio": 1.5,
+		"file": "brothers-pyongyang-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-shut-gate-01",
+		"title": "The shut gate",
+		"kind": "scene",
+		"subject": "Night, the Goguryeo prince sits his horse alone before the great city gate, firmly shut against him; torches on the wall above; his brothers' men look down in silence",
+		"person": "namseng",
+		"year": 666,
+		"themes": [
+			"family",
+			"court"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"namseng"
+		],
+		"url": "https://cdn.midjourney.com/83f966e8-affc-4638-a3bb-435826a93e3c/0_0.png",
+		"ratio": 1.5,
+		"file": "the-shut-gate-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-name-pyongyang-665-01",
+		"title": "The name",
+		"kind": "scene",
+		"subject": "The general lies on his deathbed in a dark chamber, still in his armour coat; at the foot of the bed the reaper unrolls a scroll and reads the name by one small lamp",
+		"person": "gesomun",
+		"year": 665,
+		"themes": [
+			"death",
+			"gods"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun",
+			"reaper",
+			"namseng"
+		],
+		"url": "https://cdn.midjourney.com/d069dae5-ec55-4137-be92-7d1b85e104d9/0_0.png",
+		"ratio": 1.5,
+		"file": "the-name-pyongyang-665-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-sickbed-juryu-01",
+		"title": "The sickbed",
+		"kind": "scene",
+		"subject": "A dim sickroom, a general propped on cushions eating well by one lamp, smiling at his visitor; behind him a tall paper screen, and under its lower edge",
+		"person": "boksin",
+		"year": 663,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"boksin"
+		],
+		"url": "https://cdn.midjourney.com/a4bdd327-1e93-456d-9660-3f18b80b9be7/0_3.png",
+		"ratio": 1.5,
+		"file": "the-sickbed-juryu-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-name-surabol-661-01",
+		"title": "The name",
+		"kind": "scene",
+		"subject": "A royal sickroom at night, the old king lies still under a silk cover; at the foot of the bed the reaper unrolls a scroll and reads the name by one small lamp",
+		"person": "chunchu",
+		"year": 661,
+		"themes": [
+			"death",
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"chunchu",
+			"reaper",
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/e96f625b-cf0d-4592-962f-a53e14414b27/0_0.png",
+		"ratio": 1.5,
+		"file": "the-name-surabol-661-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-night-flight-01",
+		"title": "The night flight",
+		"kind": "scene",
+		"subject": "A small boat slides away from the capital on the black river; the old king sits in it with only a few followers, silent",
+		"person": "euija",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija"
+		],
+		"url": "https://cdn.midjourney.com/09c21da1-5628-46eb-8a58-a1a80dac817e/0_3.png",
+		"ratio": 1.5,
+		"file": "the-night-flight-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-white-stag-01",
+		"title": "The white stag",
+		"kind": "scene",
+		"subject": "Morning fog on a narrow riverside path, a white stag stands blocking the way; the mother bows her head, and her younger son lowers his bow",
+		"person": "sosuno",
+		"year": -18,
+		"themes": [
+			"founding",
+			"omen"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"sosuno",
+			"onjo"
+		],
+		"url": "https://cdn.midjourney.com/3561c030-1b01-43ec-8640-5fc2c688fcc8/0_2.png",
+		"ratio": 1.5,
+		"file": "the-white-stag-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "toads-in-the-pines-01",
+		"title": "Toads in the pines",
+		"kind": "scene",
+		"subject": "Night, a palace guard raises his lantern into the black pine trees by the wall; every branch is covered with silent toads, thousands of them",
+		"year": 659,
+		"themes": [
+			"omen"
+		],
+		"nations": [
+			"baekje"
+		],
+		"url": "https://cdn.midjourney.com/989b0f2d-8812-4196-9b30-8817ce346ca0/0_0.png",
+		"ratio": 1.5,
+		"file": "toads-in-the-pines-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-new-assembly-01",
+		"title": "The new assembly",
+		"kind": "scene",
+		"subject": "The throne hall at dusk, the Baekje king stands with his back to the viewer before rows of young princes kneeling in new rank robes",
+		"person": "euija",
+		"year": 657,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija"
+		],
+		"url": "https://cdn.midjourney.com/54eb64c8-62b8-441a-9fb4-24623875b804/0_1.png",
+		"ratio": 1.5,
+		"file": "the-new-assembly-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-oranges-01",
+		"title": "The oranges",
+		"kind": "scene",
+		"subject": "Dawn, the Baekje war fleet waits at anchor in a still harbour, hundreds of masts; one small island boat rows out toward it alone, loaded with baskets of oranges",
+		"year": 498,
+		"themes": [
+			"sea"
+		],
+		"nations": [
+			"baekje",
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/adb942e5-7650-4708-8b12-1b811ef1f906/0_0.png",
+		"ratio": 1.5,
+		"file": "the-oranges-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "kangrim-the-gate-01",
+		"title": "The gate",
+		"kind": "scene",
+		"subject": "Night, the magistrate's runner stands small and alone before a colossal gate of the western heavens; the giant guardian sits before it unmoving",
+		"person": "kangrim",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"kangrim",
+			"mujangsung"
+		],
+		"url": "https://cdn.midjourney.com/88f66f2c-dda9-4c93-a779-710b8df118b4/0_3.png",
+		"ratio": 1.5,
+		"file": "kangrim-the-gate-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "sanbangduk-back-to-the-cliff-01",
+		"title": "Back to the cliff",
+		"kind": "scene",
+		"subject": "Night, the woman walks alone into the mouth of a sea cliff cave, her robe already turning to grey stone at the hem",
+		"person": "sanbangdeok",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"sanbangdeok"
+		],
+		"url": "https://cdn.midjourney.com/5224f3b0-cb54-462a-b9c4-df56d80631db/0_3.png",
+		"ratio": 1.5,
+		"file": "sanbangduk-back-to-the-cliff-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "ninety-nine-rolls-01",
+		"title": "Ninety-nine rolls",
+		"kind": "scene",
+		"subject": "Dusk, the giant woman sits at the island's edge with her knees in the sea, beside a causeway of stones that stops halfway to the horizon",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"nations": [
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/ecdfe5a1-b626-498f-95ac-b7c3087bd3ef/0_3.png",
+		"ratio": 1.5,
+		"file": "ninety-nine-rolls-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "two-suns-01",
+		"title": "Two suns",
+		"kind": "scene",
+		"subject": "At the top of an enormous gourd vine above the clouds, the twin brothers draw great bows at one of two blazing suns; the land below scorched and pale",
+		"person": "daebyeol",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"people": [
+			"daebyeol",
+			"sobyeol"
+		],
+		"url": "https://cdn.midjourney.com/aea85156-08d6-4254-ac6d-cad488f261a1/0_2.png",
+		"ratio": 1.5,
+		"file": "two-suns-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-kneeling-horse-01",
+		"title": "The kneeling horse",
+		"kind": "scene",
+		"subject": "Dawn in a forest clearing beside a well, a white horse with folded wings kneels over a great glowing egg in the grass",
+		"person": "hyukgose",
+		"year": -57,
+		"era": "descent",
+		"sub": "silla",
+		"themes": [
+			"gods",
+			"founding",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"hyukgose"
+		],
+		"url": "https://cdn.midjourney.com/10dcba13-bc2b-4aed-ba98-e19fd899cf80/0_2.png",
+		"ratio": 1.5,
+		"file": "the-kneeling-horse-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "your-sums-are-wrong-01",
+		"title": "Your sums are wrong",
+		"kind": "scene",
+		"subject": "Dusk rain on a quay stacked with grain sacks, the young prince and a merchant's daughter holding an abacus stand close under one oiled-paper umbrella, fully clothed",
+		"year": 650,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/778c71c7-d75e-4d0f-bcb4-4c7d9cac86f4/0_2.png",
+		"ratio": 1.5,
+		"file": "your-sums-are-wrong-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-coronation-654-01",
+		"title": "The coronation",
+		"kind": "scene",
+		"subject": "A dark hall, the new king sits alone on the dais under the gold crown, lit by one shaft of morning light; far below, the court kneels in rows",
+		"person": "chunchu",
+		"year": 654,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/3ece8e2e-f0c1-47af-b731-e6cdf2e0e96c/0_3.png",
+		"ratio": 1.5,
+		"file": "the-coronation-654-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-ghost-bridge-01",
+		"title": "The ghost bridge",
+		"kind": "scene",
+		"subject": "First light over a stream, a new stone bridge stands where there was nothing at dusk; the young man sits alone on its rail, mud on his sleeves",
+		"person": "bihyung",
+		"year": 600,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/8116fad2-5761-4dcb-8b4a-0bc4262e9892/0_1.png",
+		"ratio": 1.5,
+		"file": "the-ghost-bridge-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-secretariat-01",
+		"title": "The secretariat",
+		"kind": "scene",
+		"subject": "A long dark hall of low desks, dozens of clerks bent over scrolls by small lamps; at the head of the room the minister stands, never sitting, watching the brushes move",
+		"year": 651,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/130acadd-c351-4003-8f02-9c6786f96180/0_1.png",
+		"ratio": 1.5,
+		"file": "the-secretariat-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-loom-01",
+		"title": "The loom",
+		"kind": "scene",
+		"subject": "Night in the queen's chamber, the queen sits alone at a great wooden loom weaving a long silk panel of verse for the Tang emperor; one lamp beside her",
+		"person": "jinduk",
+		"year": 650,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"jinduk"
+		],
+		"url": "https://cdn.midjourney.com/d0c2f252-cc65-4bed-8936-7907516f279f/0_1.png",
+		"ratio": 1.5,
+		"file": "the-loom-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-last-morning-01",
+		"title": "The last morning",
+		"kind": "scene",
+		"subject": "Grey dawn mist on packed earth between two silent armies, the Silla general and the rebel lord face each other alone on horseback at a distance, swords still sheathed",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/dc80d8a5-cedd-4ffd-bd44-3ec4c52f6927/0_0.png",
+		"ratio": 1.5,
+		"file": "the-last-morning-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-last-morning-02",
+		"title": "The last morning (variant)",
+		"kind": "scene",
+		"subject": "Grey dawn mist on packed earth between two silent armies, the Silla general and the rebel lord face each other alone on horseback at a distance, swords still sheathed",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/dc80d8a5-cedd-4ffd-bd44-3ec4c52f6927/0_1.png",
+		"ratio": 1.5,
+		"file": "the-last-morning-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "nightly-tea-01",
+		"title": "Nightly tea",
+		"kind": "scene",
+		"subject": "A small open tea shelter on bare ground between two armies' distant campfires; the Silla general and his old friend turned rebel sit across a low table",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/d120b774-686c-46a2-b578-ac51c9129504/0_3.png",
+		"ratio": 1.5,
+		"file": "nightly-tea-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-lone-hand-01",
+		"title": "The lone hand",
+		"kind": "scene",
+		"subject": "Six nobles kneel around one brazier in a dark council hall, the only light; five of them bow their heads in agreement; the youngest sits upright, refusing",
+		"year": 647,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/10cf04c7-9f9d-4cfd-b54b-0fe956311883/0_1.png",
+		"ratio": 1.5,
+		"file": "the-lone-hand-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-lone-hand-02",
+		"title": "The lone hand (variant)",
+		"kind": "scene",
+		"subject": "Six nobles kneel around one brazier in a dark council hall, the only light; five of them bow their heads in agreement; the youngest sits upright, refusing",
+		"year": 647,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/10cf04c7-9f9d-4cfd-b54b-0fe956311883/0_2.png",
+		"ratio": 1.5,
+		"file": "the-lone-hand-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-lone-hand-03",
+		"title": "The lone hand (variant)",
+		"kind": "scene",
+		"subject": "Six nobles kneel around one brazier in a dark council hall, the only light; five of them bow their heads in agreement; the youngest sits upright, refusing",
+		"year": 647,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/10cf04c7-9f9d-4cfd-b54b-0fe956311883/0_3.png",
+		"ratio": 1.5,
+		"file": "the-lone-hand-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-white-rider-01",
+		"title": "The white rider",
+		"kind": "scene",
+		"subject": "Dawn, on the slope above the Goguryeo lines the Tang general, in white armour on a white horse, sits alone at the head of a hidden army still lying in the long grass",
+		"person": "xuerengui",
+		"year": 645,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"xuerengui"
+		],
+		"url": "https://cdn.midjourney.com/064f6ed9-2b29-49ad-a976-92de3dbb6fde/0_1.png",
+		"ratio": 1.5,
+		"file": "the-white-rider-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-borrowed-cloak-01",
+		"title": "The borrowed cloak",
+		"kind": "scene",
+		"subject": "Night, the mountain capital burns on the ridge behind; on a muddy road a Goguryeo officer in the king's red cloak sits his horse alone",
+		"person": "dongchun",
+		"year": 244,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"dongchun"
+		],
+		"url": "https://cdn.midjourney.com/778f0831-88f2-42cb-bee9-92c7892ff066/0_0.png",
+		"ratio": 1.5,
+		"file": "the-borrowed-cloak-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-borrowed-cloak-02",
+		"title": "The borrowed cloak (variant)",
+		"kind": "scene",
+		"subject": "Night, the mountain capital burns on the ridge behind; on a muddy road a Goguryeo officer in the king's red cloak sits his horse alone",
+		"person": "dongchun",
+		"year": 244,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"dongchun"
+		],
+		"url": "https://cdn.midjourney.com/778f0831-88f2-42cb-bee9-92c7892ff066/0_2.png",
+		"ratio": 1.5,
+		"file": "the-borrowed-cloak-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-gods-bride-01",
+		"title": "The god’s bride",
+		"kind": "scene",
+		"subject": "The city burning, a young woman in a red bridal robe sits very still before the founder's shrine, hands folded",
+		"year": 645,
+		"themes": [
+			"rite",
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"url": "https://cdn.midjourney.com/4be9fc96-d145-4d8e-81b4-9f7aa5841ee4/0_2.png",
+		"ratio": 1.5,
+		"file": "the-gods-bride-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-plain-tent-01",
+		"title": "The plain tent",
+		"kind": "scene",
+		"subject": "Rain drumming on a plain army tent at night, a young Goguryeo king in a fur-trimmed coat and an older Wei general in a plain robe sit over a board game by one lamp",
+		"person": "dongchun",
+		"year": 238,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"dongchun",
+			"simayi"
+		],
+		"url": "https://cdn.midjourney.com/31203f0f-1782-4491-964c-8320f338f616/0_2.png",
+		"ratio": 1.5,
+		"file": "the-plain-tent-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-report-01",
+		"title": "The report",
+		"kind": "scene",
+		"subject": "Night in a vast dark palace hall, the Tang emperor reads a short report from the east by a single lamp held by a kneeling minister",
+		"person": "taizong",
+		"year": 642,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"taizong"
+		],
+		"url": "https://cdn.midjourney.com/ef18de8e-6560-449d-a8bf-7d54113e4455/0_1.png",
+		"ratio": 1.5,
+		"file": "the-report-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-crooked-helmet-01",
+		"title": "The crooked helmet",
+		"kind": "scene",
+		"subject": "Grey dawn after a lost battle, the young hwarang sits his horse alone in front of the beaten Silla lines, straightening his helmet with one hand",
+		"person": "yushin",
+		"year": 629,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/a911185b-6abd-48b0-86f1-a3284e88ec6f/0_2.png",
+		"ratio": 1.5,
+		"file": "the-crooked-helmet-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-crooked-helmet-02",
+		"title": "The crooked helmet (variant)",
+		"kind": "scene",
+		"subject": "Grey dawn after a lost battle, the young hwarang sits his horse alone in front of the beaten Silla lines, straightening his helmet with one hand",
+		"person": "yushin",
+		"year": 629,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/a911185b-6abd-48b0-86f1-a3284e88ec6f/0_3.png",
+		"ratio": 1.5,
+		"file": "the-crooked-helmet-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "blade-on-the-table-01",
+		"title": "The blade on the table",
+		"kind": "scene",
+		"subject": "A bare room at night, the Baekje king and the Goguryeo general kneel across a low table from each other; between them on the table lies one drawn sword",
+		"person": "euija",
+		"year": 642,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje",
+			"goguryeo"
+		],
+		"people": [
+			"euija",
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/cbf52865-0602-43ff-9472-2b7650d98ee1/0_0.png",
+		"ratio": 1.5,
+		"file": "blade-on-the-table-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "blade-on-the-table-02",
+		"title": "The blade on the table (variant)",
+		"kind": "scene",
+		"subject": "A bare room at night, the Baekje king and the Goguryeo general kneel across a low table from each other; between them on the table lies one drawn sword",
+		"person": "euija",
+		"year": 642,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje",
+			"goguryeo"
+		],
+		"people": [
+			"euija",
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/cbf52865-0602-43ff-9472-2b7650d98ee1/0_2.png",
+		"ratio": 1.5,
+		"file": "blade-on-the-table-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-empty-saddle-01",
+		"title": "The empty saddle",
+		"kind": "scene",
+		"subject": "Dusk on the sixtieth day, the Silla general stands at the edge of his camp holding the reins of a saddled riderless horse",
+		"person": "yushin",
+		"year": 642,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/7e3e355d-08f0-4f4b-a881-c4f500e1d43d/0_2.png",
+		"ratio": 1.5,
+		"file": "the-empty-saddle-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-inner-room-01",
+		"title": "The inner room",
+		"kind": "scene",
+		"subject": "The fortress burning outside, a young wife sits on the floor of a small dark inner room beside her husband, hands joined, eyes closed, both fully dressed in court robes",
+		"person": "gotaso",
+		"year": 642,
+		"themes": [
+			"death",
+			"family"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gotaso"
+		],
+		"url": "https://cdn.midjourney.com/745274ed-4504-48bb-898b-0dcaf317d9c7/0_1.png",
+		"ratio": 1.5,
+		"file": "the-inner-room-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-inner-room-02",
+		"title": "The inner room (variant)",
+		"kind": "scene",
+		"subject": "The fortress burning outside, a young wife sits on the floor of a small dark inner room beside her husband, hands joined, eyes closed, both fully dressed in court robes",
+		"person": "gotaso",
+		"year": 642,
+		"themes": [
+			"death",
+			"family"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gotaso"
+		],
+		"url": "https://cdn.midjourney.com/745274ed-4504-48bb-898b-0dcaf317d9c7/0_2.png",
+		"ratio": 1.5,
+		"file": "the-inner-room-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-cheap-screen-01",
+		"title": "The cheap screen",
+		"kind": "scene",
+		"subject": "Late night, a narrow dark corridor; the grain clerk sits on the floorboards with his back against the wall, listening",
+		"person": "gumil",
+		"year": 642,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gumil"
+		],
+		"url": "https://cdn.midjourney.com/7bf03c8c-1177-4b59-ae59-45ad2f4e264d/0_1.png",
+		"ratio": 1.5,
+		"file": "the-cheap-screen-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-cheap-screen-02",
+		"title": "The cheap screen (variant)",
+		"kind": "scene",
+		"subject": "Late night, a narrow dark corridor; the grain clerk sits on the floorboards with his back against the wall, listening",
+		"person": "gumil",
+		"year": 642,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gumil"
+		],
+		"url": "https://cdn.midjourney.com/7bf03c8c-1177-4b59-ae59-45ad2f4e264d/0_2.png",
+		"ratio": 1.5,
+		"file": "the-cheap-screen-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-frog-01",
+		"title": "The frog",
+		"kind": "scene",
+		"subject": "Early spring at dawn, a man in a dark coat crouches at the edge of a small mountain pond still half covered in ice, looking down",
+		"year": 1942,
+		"themes": [
+			"freedom",
+			"place"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/6037a78d-d855-4918-af02-4c132e0e3f3d/0_1.png",
+		"ratio": 1.5,
+		"file": "the-frog-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-frog-02",
+		"title": "The frog (variant)",
+		"kind": "scene",
+		"subject": "Early spring at dawn, a man in a dark coat crouches at the edge of a small mountain pond still half covered in ice, looking down",
+		"year": 1942,
+		"themes": [
+			"freedom",
+			"place"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/6037a78d-d855-4918-af02-4c132e0e3f3d/0_2.png",
+		"ratio": 1.5,
+		"file": "the-frog-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-son-who-left-01",
+		"title": "The son who left",
+		"kind": "scene",
+		"subject": "Night, the Goguryeo prince in armour rides alone out of a fortress gate toward the distant camp fires of the Tang army",
+		"person": "namseng",
+		"year": 666,
+		"themes": [
+			"family",
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"namseng"
+		],
+		"url": "https://cdn.midjourney.com/c737dd8e-5db5-410f-a3cd-049236ed2e12/0_1.png",
+		"ratio": 1.5,
+		"file": "the-son-who-left-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-cup-01",
+		"title": "The cup",
+		"kind": "scene",
+		"subject": "In the courtyard of the captured Baekje palace, the defeated old king kneels on the stone and pours wine into a cup held by the young Silla prince standing above him",
+		"person": "euija",
+		"year": 660,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"baekje",
+			"silla",
+			"tang"
+		],
+		"people": [
+			"euija",
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/bd0da277-e03f-474d-ab7c-54dd10c75130/0_2.png",
+		"ratio": 1.5,
+		"file": "the-cup-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-cup-02",
+		"title": "The cup (variant)",
+		"kind": "scene",
+		"subject": "In the courtyard of the captured Baekje palace, the defeated old king kneels on the stone and pours wine into a cup held by the young Silla prince standing above him",
+		"person": "euija",
+		"year": 660,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"baekje",
+			"silla",
+			"tang"
+		],
+		"people": [
+			"euija",
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/bd0da277-e03f-474d-ab7c-54dd10c75130/0_3.png",
+		"ratio": 1.5,
+		"file": "the-cup-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "gwanchang-rides-out-01",
+		"title": "Gwanchang",
+		"kind": "scene",
+		"subject": "Grey morning fog, a sixteen-year-old hwarang in light lamellar armour rides out alone from the Silla lines toward the dark wall of the Baekje army waiting in the mist",
+		"person": "gwanchang",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gwanchang"
+		],
+		"url": "https://cdn.midjourney.com/8df3d011-141a-4860-a394-2ead4a2d7bee/0_0.png",
+		"ratio": 1.5,
+		"file": "gwanchang-rides-out-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-alliance-01",
+		"title": "The alliance",
+		"kind": "scene",
+		"subject": "In the vast dim audience hall of the Tang palace, the Silla envoy kneels alone on the polished floor far below the throne, holding up a scroll in both hands",
+		"person": "chunchu",
+		"year": 648,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"people": [
+			"chunchu",
+			"taizong"
+		],
+		"url": "https://cdn.midjourney.com/35d20527-d31c-4127-b0a3-d7e34d9da8ba/0_3.png",
+		"ratio": 1.5,
+		"file": "the-alliance-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "yushin-burning-kite-02",
+		"title": "The burning kite",
+		"kind": "scene",
+		"subject": "Night, the general stands in a palace courtyard watching a great paper kite carrying a ball of fire rise up into the black sky",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"omen",
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/3e73ff02-1250-4438-80cd-87c1184aeca3/0_2.png",
+		"ratio": 1.5,
+		"file": "yushin-burning-kite-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-nine-storeys-01",
+		"title": "The nine storeys",
+		"kind": "scene",
+		"subject": "Dusk, the giant nine-storey wooden pagoda of the Yellow Dragon temple stands newly finished, the last bamboo scaffolding being lowered",
+		"year": 645,
+		"themes": [
+			"rite",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/597d4f15-79ad-4d13-b935-c2226e3709eb/0_0.png",
+		"ratio": 1.5,
+		"file": "the-nine-storeys-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-earth-mound-01",
+		"title": "The earth mound",
+		"kind": "scene",
+		"subject": "At dawn in cold rain, the enormous earthen ramp the besieging army spent sixty days building against the fortress wall has slumped and collapsed into the wall",
+		"year": 645,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/520639fd-ebfa-4dc2-b03c-02b225541e51/0_2.png",
+		"ratio": 1.5,
+		"file": "the-earth-mound-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-earth-mound-02",
+		"title": "The earth mound (variant)",
+		"kind": "scene",
+		"subject": "At dawn in cold rain, the enormous earthen ramp the besieging army spent sixty days building against the fortress wall has slumped and collapsed into the wall",
+		"year": 645,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/520639fd-ebfa-4dc2-b03c-02b225541e51/0_3.png",
+		"ratio": 1.5,
+		"file": "the-earth-mound-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-retreat-salsu-01",
+		"title": "The retreat",
+		"kind": "scene",
+		"subject": "Dusk, the Goguryeo general stands alone in tall reeds on the riverbank, watching a vast Sui army wade back across the wide shallow river in long lines",
+		"person": "munduk",
+		"year": 612,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"sui"
+		],
+		"people": [
+			"munduk"
+		],
+		"url": "https://cdn.midjourney.com/8e2c4234-028e-4bd4-81d4-856930a6b70f/0_1.png",
+		"ratio": 1.5,
+		"file": "the-retreat-salsu-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-last-sea-battle-01",
+		"title": "The last sea battle",
+		"kind": "scene",
+		"subject": "Night at a river mouth, a few small Silla warships with lanterns row out toward a long line of tall dark Tang warships on the open sea; the oars are lifted",
+		"year": 676,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/d1ba4771-ba69-4def-bf0f-8238a086fdc9/0_0.png",
+		"ratio": 1.5,
+		"file": "the-last-sea-battle-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-last-sea-battle-02",
+		"title": "The last sea battle (variant)",
+		"kind": "scene",
+		"subject": "Night at a river mouth, a few small Silla warships with lanterns row out toward a long line of tall dark Tang warships on the open sea; the oars are lifted",
+		"year": 676,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/d1ba4771-ba69-4def-bf0f-8238a086fdc9/0_1.png",
+		"ratio": 1.5,
+		"file": "the-last-sea-battle-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-horses-maeso-01",
+		"title": "The horses",
+		"kind": "scene",
+		"subject": "The morning after the battle, a wide valley full of tens of thousands of captured horses standing quiet in the mist; at the front a single Silla soldier holds a rope",
+		"year": 675,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"url": "https://cdn.midjourney.com/a62dece7-0aee-473c-a02b-cc750b6b9c5f/0_1.png",
+		"ratio": 1.5,
+		"file": "the-horses-maeso-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-friends-01",
+		"title": "The Friends",
+		"kind": "scene",
+		"subject": "A plain wooden meeting house with long empty benches and tall windows, a silent Quaker meeting",
+		"person": "hamseokheon",
+		"year": 1962,
+		"themes": [
+			"rite",
+			"foreign"
+		],
+		"nations": [
+			"korea"
+		],
+		"people": [
+			"hamseokheon"
+		],
+		"url": "https://cdn.midjourney.com/f40ec79c-5390-47ce-978a-b02d379cc697/0_0.png",
+		"ratio": 1.5,
+		"file": "the-friends-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "heonreung-01",
+		"title": "Heonreung",
+		"kind": "scene",
+		"subject": "Two royal burial mounds side by side on a green hill in late spring, stone guardian statues standing in the grass",
+		"year": 1422,
+		"themes": [
+			"death",
+			"place"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/431a8045-1212-4856-a1fb-caf176c4ca84/0_1.png",
+		"ratio": 1.5,
+		"file": "heonreung-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "heonreung-02",
+		"title": "Heonreung (variant)",
+		"kind": "scene",
+		"subject": "Two royal burial mounds side by side on a green hill in late spring, stone guardian statues standing in the grass",
+		"year": 1422,
+		"themes": [
+			"death",
+			"place"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/431a8045-1212-4856-a1fb-caf176c4ca84/0_3.png",
+		"ratio": 1.5,
+		"file": "heonreung-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-petition-drum-01",
+		"title": "The drum",
+		"kind": "scene",
+		"subject": "A great petition drum hanging under a roofed frame at a palace gate at dawn, a commoner in rough white clothes with a straw hat raises the drumstick in both hands to",
+		"year": 1401,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/b9f0f48b-6d22-4fbe-9181-8c702023f83f/0_0.png",
+		"ratio": 1.5,
+		"file": "the-petition-drum-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-first-night-hanyang-01",
+		"title": "The first night",
+		"kind": "scene",
+		"subject": "In a dark inner room of a noble house, a woman in Joseon court dress kneels and lifts the lid of a long wooden chest, revealing bundled swords and bows hidden under silk",
+		"year": 1398,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/886b625a-0054-42bb-afb2-caa0252e47a5/0_0.png",
+		"ratio": 1.5,
+		"file": "the-first-night-hanyang-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-first-night-hanyang-02",
+		"title": "The first night (variant)",
+		"kind": "scene",
+		"subject": "In a dark inner room of a noble house, a woman in Joseon court dress kneels and lifts the lid of a long wooden chest, revealing bundled swords and bows hidden under silk",
+		"year": 1398,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/886b625a-0054-42bb-afb2-caa0252e47a5/0_1.png",
+		"ratio": 1.5,
+		"file": "the-first-night-hanyang-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-first-night-hanyang-03",
+		"title": "The first night (variant)",
+		"kind": "scene",
+		"subject": "In a dark inner room of a noble house, a woman in Joseon court dress kneels and lifts the lid of a long wooden chest, revealing bundled swords and bows hidden under silk",
+		"year": 1398,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/886b625a-0054-42bb-afb2-caa0252e47a5/0_3.png",
+		"ratio": 1.5,
+		"file": "the-first-night-hanyang-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "seonjuk-bridge-01",
+		"title": "Seonjuk Bridge, the moment before",
+		"kind": "scene",
+		"subject": "Evening, a small stone bridge over a narrow stream under bare willows; an old scholar-official in a dark robe rides slowly onto the bridge alone on a grey horse",
+		"year": 1392,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/0b1af2b0-eb14-42f8-9e41-91e9f4533b91/0_0.png",
+		"ratio": 1.5,
+		"file": "seonjuk-bridge-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "seonjuk-bridge-02",
+		"title": "Seonjuk Bridge, the moment before (variant)",
+		"kind": "scene",
+		"subject": "Evening, a small stone bridge over a narrow stream under bare willows; an old scholar-official in a dark robe rides slowly onto the bridge alone on a grey horse",
+		"year": 1392,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/0b1af2b0-eb14-42f8-9e41-91e9f4533b91/0_1.png",
+		"ratio": 1.5,
+		"file": "seonjuk-bridge-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "seonjuk-bridge-03",
+		"title": "Seonjuk Bridge, the moment before (variant)",
+		"kind": "scene",
+		"subject": "Evening, a small stone bridge over a narrow stream under bare willows; an old scholar-official in a dark robe rides slowly onto the bridge alone on a grey horse",
+		"year": 1392,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/0b1af2b0-eb14-42f8-9e41-91e9f4533b91/0_3.png",
+		"ratio": 1.5,
+		"file": "seonjuk-bridge-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "wihwa-island-turning-back-01",
+		"title": "Turning back",
+		"kind": "scene",
+		"subject": "Monsoon rain in sheets over a flooded river island, a great army of Goryeo soldiers in red and black lamellar armour standing in the mud",
+		"year": 1388,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/228f1d74-5f10-457b-bf32-e5a5bd3d44ca/0_2.png",
+		"ratio": 1.5,
+		"file": "wihwa-island-turning-back-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "wihwa-island-turning-back-02",
+		"title": "Turning back (variant)",
+		"kind": "scene",
+		"subject": "Monsoon rain in sheets over a flooded river island, a great army of Goryeo soldiers in red and black lamellar armour standing in the mud",
+		"year": 1388,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/228f1d74-5f10-457b-bf32-e5a5bd3d44ca/0_3.png",
+		"ratio": 1.5,
+		"file": "wihwa-island-turning-back-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-tent-busan-01",
+		"title": "The tent",
+		"kind": "scene",
+		"subject": "A wartime refugee lecture held inside a big canvas tent at night, rows of tired people in patched clothes sitting on the ground, faces lit by one hanging lamp",
+		"person": "hamseokheon",
+		"year": 1951,
+		"themes": [
+			"war",
+			"rite"
+		],
+		"nations": [
+			"korea"
+		],
+		"people": [
+			"hamseokheon"
+		],
+		"url": "https://cdn.midjourney.com/b067ef46-d29b-469e-9d7e-9320d49f9f1f/0_2.png",
+		"ratio": 1.5,
+		"file": "the-tent-busan-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "south-1947-01",
+		"title": "South",
+		"kind": "scene",
+		"subject": "A middle-aged man in a worn white durumagi coat, a small cloth bundle under one arm, walks alone across a wide frozen river at dawn toward the south bank",
+		"person": "hamseokheon",
+		"year": 1947,
+		"themes": [
+			"family"
+		],
+		"nations": [
+			"korea"
+		],
+		"people": [
+			"hamseokheon"
+		],
+		"url": "https://cdn.midjourney.com/69d17511-4387-4d84-bca1-bbe8c70f9998/0_3.png",
+		"ratio": 1.5,
+		"file": "south-1947-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-frog-03",
+		"title": "The frog (variant)",
+		"kind": "scene",
+		"subject": "Early spring at dawn, a man in a dark coat crouches at the edge of a small mountain pond still half covered in ice, looking down",
+		"year": 1942,
+		"themes": [
+			"freedom",
+			"place"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/2d55da3b-6da5-4503-9d69-544c7b556e78/0_0.png",
+		"ratio": 1.5,
+		"file": "the-frog-03.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-frog-04",
+		"title": "The frog (variant)",
+		"kind": "scene",
+		"subject": "Early spring at dawn, a man in a dark coat crouches at the edge of a small mountain pond still half covered in ice, looking down",
+		"year": 1942,
+		"themes": [
+			"freedom",
+			"place"
+		],
+		"nations": [
+			"korea"
+		],
+		"url": "https://cdn.midjourney.com/2d55da3b-6da5-4503-9d69-544c7b556e78/0_2.png",
+		"ratio": 1.5,
+		"file": "the-frog-04.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-refusal-01",
+		"title": "The refusal",
+		"kind": "scene",
+		"subject": "In a bare school office, a grey-haired principal in a Western suit holds out a sheet of paper and a brush across his desk",
+		"person": "hamseokheon",
+		"year": 1919,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"korea"
+		],
+		"people": [
+			"hamseokheon"
+		],
+		"url": "https://cdn.midjourney.com/a694a829-fa17-4e9c-b798-5856a78dd9e5/0_0.png",
+		"ratio": 1.5,
+		"file": "the-refusal-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-refusal-02",
+		"title": "The refusal (variant)",
+		"kind": "scene",
+		"subject": "In a bare school office, a grey-haired principal in a Western suit holds out a sheet of paper and a brush across his desk",
+		"person": "hamseokheon",
+		"year": 1919,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"korea"
+		],
+		"people": [
+			"hamseokheon"
+		],
+		"url": "https://cdn.midjourney.com/a694a829-fa17-4e9c-b798-5856a78dd9e5/0_3.png",
+		"ratio": 1.5,
+		"file": "the-refusal-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-independent-01",
+		"title": "The Independent",
+		"kind": "scene",
+		"subject": "A cramped printing room at night, a young man in a Western waistcoat with rolled sleeves lifts a freshly printed broad sheet from a hand press and holds it up to the",
+		"year": 1896,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/04934146-b486-43b0-a8d5-4130c67d5057/0_0.png",
+		"ratio": 1.5,
+		"file": "the-independent-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "the-independent-02",
+		"title": "The Independent (variant)",
+		"kind": "scene",
+		"subject": "A cramped printing room at night, a young man in a Western waistcoat with rolled sleeves lifts a freshly printed broad sheet from a hand press and holds it up to the",
+		"year": 1896,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/04934146-b486-43b0-a8d5-4130c67d5057/0_2.png",
+		"ratio": 1.5,
+		"file": "the-independent-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "eulmi-moment-before-01",
+		"title": "Eulmi, the moment before",
+		"kind": "scene",
+		"subject": "A royal palace courtyard before dawn, a pale lantern-lit pavilion of the queen's quarters at the far end",
+		"year": 1895,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/e354e571-4144-4ef4-ae61-5b0c39cc453a/0_0.png",
+		"ratio": 1.5,
+		"file": "eulmi-moment-before-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "eulmi-moment-before-02",
+		"title": "Eulmi, the moment before (variant)",
+		"kind": "scene",
+		"subject": "A royal palace courtyard before dawn, a pale lantern-lit pavilion of the queen's quarters at the far end",
+		"year": 1895,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/e354e571-4144-4ef4-ae61-5b0c39cc453a/0_3.png",
+		"ratio": 1.5,
+		"file": "eulmi-moment-before-02.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "shanghai-moment-before-01",
+		"title": "The moment before, Shanghai",
+		"kind": "scene",
+		"subject": "A hotel room in the foreign settlement, spring evening, the man in his black overcoat sits reading a book by a single green-shaded lamp, relaxed",
+		"year": 1894,
+		"themes": [
+			"death",
+			"foreign"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/0cca2765-20e3-43a2-8d9f-dfc4e5d40ca9/0_0.png",
+		"ratio": 1.5,
+		"file": "shanghai-moment-before-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "shanghai-moment-before-02",
+		"title": "The moment before, Shanghai (variant)",
+		"kind": "scene",
+		"subject": "A hotel room in the foreign settlement, spring evening, the man in his black overcoat sits reading a book by a single green-shaded lamp, relaxed",
+		"year": 1894,
+		"themes": [
+			"death",
+			"foreign"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/0cca2765-20e3-43a2-8d9f-dfc4e5d40ca9/0_3.png",
+		"ratio": 1.5,
+		"file": "shanghai-moment-before-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "khitan-snow-01",
+		"title": "Khitan snow",
+		"kind": "scene",
+		"subject": "A long column of refugees in furs and quilted robes winds down a snowy mountain pass into a valley at blue dusk",
+		"person": "daegwanghyun",
+		"year": 934,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"balhae",
+			"goryeo"
+		],
+		"people": [
+			"daegwanghyun"
+		],
+		"url": "https://cdn.midjourney.com/cc3e48d6-cb01-402b-a729-053c76706a9f/0_0.png",
+		"ratio": 1.5,
+		"file": "khitan-snow-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "first-meeting-songak-01",
+		"title": "First meeting",
+		"kind": "scene",
+		"subject": "In a dim harbour hall lit by one high window, the one-eyed lord in monk's robes looks a moment too long at the nineteen-year-old",
+		"person": "gungye",
+		"year": 896,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"gungye",
+			"wanggun"
+		],
+		"url": "https://cdn.midjourney.com/8d846152-8943-4a28-ab41-bd76fc281e5b/0_1.png",
+		"ratio": 1.5,
+		"file": "first-meeting-songak-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "gwansan-01",
+		"title": "Gwansan",
+		"kind": "scene",
+		"subject": "On a misty river plain at dawn after a battle, an old king kneels alone in the grass with his crown on the ground before him, head bowed; on a ridge above",
+		"person": "kingsung",
+		"year": 554,
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"baekje",
+			"silla"
+		],
+		"people": [
+			"kingsung",
+			"muryuk"
+		],
+		"url": "https://cdn.midjourney.com/c800a5ca-f6f9-4516-a3f5-bff89477dd9b/0_1.png",
+		"ratio": 1.5,
+		"file": "gwansan-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "a-country-is-a-story-01",
+		"title": "A country is a story",
+		"kind": "scene",
+		"subject": "The king stands at a great painted map spread on the floor of a dark hall, holding a lamp out over the Silla border, his face lit with excitement",
+		"person": "euija",
+		"year": 642,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija"
+		],
+		"url": "https://cdn.midjourney.com/3d45b4e7-8026-416b-8f8b-cd8873c6e9b4/0_2.png",
+		"ratio": 1.5,
+		"file": "a-country-is-a-story-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "gotaso-chooses-01",
+		"title": "Gotaso chooses",
+		"kind": "scene",
+		"subject": "The young woman stands in a lantern-lit doorway at night facing out, chin raised, speaking; behind her in the dark room her father, the nobleman",
+		"person": "gotaso",
+		"year": 640,
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gotaso"
+		],
+		"url": "https://cdn.midjourney.com/3e378ede-861c-426b-b68f-72a021498ea0/0_0.png",
+		"ratio": 1.5,
+		"file": "gotaso-chooses-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "deer-rock-at-dawn-01",
+		"title": "Deer Rock at dawn",
+		"kind": "scene",
+		"subject": "A great dark boulder on a pine hill, its face beaded with dew that runs like sweat in the first sideways light; at its foot a low table holds two folded documents",
+		"year": 641,
+		"themes": [
+			"omen",
+			"rite"
+		],
+		"nations": [
+			"baekje"
+		],
+		"url": "https://cdn.midjourney.com/08e20631-93a4-4db1-8edd-56eb852f9318/0_0.png",
+		"ratio": 1.5,
+		"file": "deer-rock-at-dawn-01.jpg",
+		"model": "Midjourney V9.0"
+	},
+	{
+		"id": "jinheung-the-cloud-01",
+		"title": "Jinheung, the Cloud",
+		"kind": "scene",
+		"subject": "The young king stands alone at dusk on a bare ridge among a crowd of tall boundary stones, his wide royal robe hanging loose and too heavy on his shoulders",
+		"person": "jinheung",
+		"year": 568,
+		"themes": [
+			"court",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"jinheung"
+		],
+		"url": "https://cdn.midjourney.com/942b3798-f23f-4d17-b2a5-e538faae29aa/0_3.png",
+		"ratio": 1.5,
+		"file": "jinheung-the-cloud-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "no-name-a-memory-01",
+		"title": "No name, a memory",
+		"kind": "scene",
+		"subject": "A much smaller boy, about six, hides flat in tall reeds at night, eyes wide, while far off across the field his family's house burns, the fire the only light",
+		"person": "gyebek",
+		"year": 632,
+		"themes": [
+			"family",
+			"war"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/e70cd4e0-77dd-4263-bf9a-81ac37a423e9/0_2.png",
+		"ratio": 1.5,
+		"file": "no-name-a-memory-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-diving-boy-01",
+		"title": "The diving boy",
+		"kind": "scene",
+		"subject": "Seen from deep under the black river, the small boy dives straight down toward the bottom, a rope trailing from his waist, cheeks full of breath, one hand reaching",
+		"person": "gyebek",
+		"year": 632,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/239432cf-bfd7-4b67-844e-98697939d50f/0_3.png",
+		"ratio": 1.5,
+		"file": "the-diving-boy-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "do-you-like-the-name-01",
+		"title": "Do you like the name, or me",
+		"kind": "scene",
+		"subject": "At dusk on the bank of the Baekgang the boy, now cleaned and dressed in a plain new robe, stands looking up at the crown prince and asks him; the prince, about to answer",
+		"person": "gyebek",
+		"year": 632,
+		"themes": [
+			"family"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyebek",
+			"euija"
+		],
+		"url": "https://cdn.midjourney.com/5bd0c625-5699-4e30-872a-1bc79ed90fbd/0_3.png",
+		"ratio": 1.5,
+		"file": "do-you-like-the-name-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "night-on-the-bank-01",
+		"title": "Night on the bank",
+		"kind": "scene",
+		"subject": "The prince sits on a rock on one side of a small driftwood fire, holding out rice wrapped in a leaf across the flames",
+		"person": "euija",
+		"year": 632,
+		"themes": [
+			"family"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija",
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/bd49774c-83bc-4d97-bf0c-e4fe7627b0a6/0_0.png",
+		"ratio": 1.5,
+		"file": "night-on-the-bank-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-rear-garden-01",
+		"title": "The rear garden",
+		"kind": "scene",
+		"subject": "The crown prince, thirty, lounges on a garden pavilion step over a board game, one knee up; the long shadow of his old father falls across the board from the doorway",
+		"person": "euija",
+		"year": 632,
+		"themes": [
+			"court",
+			"family"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"euija"
+		],
+		"url": "https://cdn.midjourney.com/3116f39f-c1fe-40c6-b64b-ecc917073828/0_0.png",
+		"ratio": 1.5,
+		"file": "the-rear-garden-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-last-oath-01",
+		"title": "The last oath",
+		"kind": "scene",
+		"subject": "After everyone has gone, in the empty throne hall at dusk, the young hwarang kneels alone on the stone floor far below the crowned Queen Sunduk; one lamp between them",
+		"person": "yushin",
+		"year": 632,
+		"themes": [
+			"court",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/78ec5c3b-6fcf-4b66-9332-1b35af76cff2/0_0.png",
+		"ratio": 1.5,
+		"file": "the-last-oath-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-kings-above-01",
+		"title": "The kings above",
+		"kind": "scene",
+		"subject": "That night Queen Sunduk sleeps alone in a dark chamber, the crown on a stand beside her pillow",
+		"person": "sunduk",
+		"year": 632,
+		"themes": [
+			"gods",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/29b2f944-fa11-4529-bf45-05c9f8d66e75/0_3.png",
+		"ratio": 1.5,
+		"file": "the-kings-above-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-oaths-01",
+		"title": "The oaths",
+		"kind": "scene",
+		"subject": "Queen Sunduk, crowned with the gold Silla tree-and-antler crown hung with jade, stands on the dais seen from low behind the kneeling rows of council, hwarang and family",
+		"person": "sunduk",
+		"year": 632,
+		"themes": [
+			"court",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/f78b1151-53c4-404d-b71e-bde817616161/0_0.png",
+		"ratio": 1.5,
+		"file": "the-oaths-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "coronation-morning-01",
+		"title": "Coronation morning",
+		"kind": "scene",
+		"subject": "The princess, in the crimson phoenix-brocade court robe with the blue cape-collar, walks alone down a long dark pillared hall toward the throne",
+		"person": "sunduk",
+		"year": 632,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/29fe0443-e9d4-4f98-a8bb-86f1aa6aeaa5/0_0.png",
+		"ratio": 1.5,
+		"file": "coronation-morning-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-dokkaebi-01",
+		"title": "The dokkaebi, a folktale moment",
+		"kind": "scene",
+		"subject": "A huge horned goblin spirit made of smoke and shadow rises over the moonlit hills, carrying a tiny glowing lantern-like bundle of light up toward the clouds; far below",
+		"year": 632,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/3749f190-ac8a-4ec6-bc8e-b0ce9770f809/0_1.png",
+		"ratio": 1.5,
+		"file": "the-dokkaebi-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-dokkaebi-02",
+		"title": "The dokkaebi, a folktale moment (variant)",
+		"kind": "scene",
+		"subject": "A huge horned goblin spirit made of smoke and shadow rises over the moonlit hills, carrying a tiny glowing lantern-like bundle of light up toward the clouds; far below",
+		"year": 632,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/3749f190-ac8a-4ec6-bc8e-b0ce9770f809/0_3.png",
+		"ratio": 1.5,
+		"file": "the-dokkaebi-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "the-east-star-01",
+		"title": "The east star, a memory",
+		"kind": "scene",
+		"subject": "Two young hwarang lie on their backs on a dark grass hilltop at night, arms behind their heads, one pointing up at a single bright star low in the east",
+		"person": "yushin",
+		"year": 632,
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/8d6c060d-d01e-4c39-8af1-4a6cbb3160ca/0_3.png",
+		"ratio": 1.5,
+		"file": "the-east-star-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "second-emperor-night-before-ansi-01",
+		"title": "The Second Emperor’s night before Ansi",
+		"kind": "character",
+		"subject": "He sits alone on a camp throne, chin on his fist, staring out at the fortress, its walls a dark shape far off with a thin line of torches",
+		"person": "taizong",
+		"year": 645,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"goguryeo"
+		],
+		"people": [
+			"taizong"
+		],
+		"url": "https://cdn.midjourney.com/87599fd1-6832-4a6b-b6ff-6bd41ce87f93/0_1.png",
+		"ratio": 1.5,
+		"file": "second-emperor-night-before-ansi-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "white-robed-general-at-ansi-02",
+		"title": "The white-robed general at Ansi",
+		"kind": "character",
+		"subject": "He sits his horse alone in blue fog, halberd resting on his shoulder, head turned away toward the fortress",
+		"person": "xuerengui",
+		"year": 645,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"goguryeo"
+		],
+		"people": [
+			"xuerengui"
+		],
+		"url": "https://cdn.midjourney.com/8d54fd32-2aac-4d05-a740-bf246aef60ed/0_3.png",
+		"ratio": 1.5,
+		"file": "white-robed-general-at-ansi-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "black-dragon-war-map-01",
+		"title": "The Black Dragon over the war map",
+		"kind": "character",
+		"subject": "Late at night in a Tang command tent, a general in black lamellar stands over a war map by a single candle, one hand on his sword",
+		"person": "zhangsunwuji",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"zhangsunwuji"
+		],
+		"url": "https://cdn.midjourney.com/cd463fb3-92a0-4afb-a2ea-d407255f7dc8/0_2.png",
+		"ratio": 0.667,
+		"file": "black-dragon-war-map-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "black-tortoise-at-the-prow-01",
+		"title": "The Black Tortoise at the prow",
+		"kind": "character",
+		"subject": "An old Tang general in grey lamellar stands at the prow of a tower ship in fog, back half turned, a wavy-bladed spear planted beside him",
+		"person": "liurengui",
+		"year": 663,
+		"themes": [
+			"war",
+			"foreign",
+			"sea"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"liurengui"
+		],
+		"url": "https://cdn.midjourney.com/0388c113-048c-4b2e-8813-688fcc561c7f/0_0.png",
+		"ratio": 0.667,
+		"file": "black-tortoise-at-the-prow-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "white-dragon-qibi-heli-01",
+		"title": "The White Dragon, Qibi Heli",
+		"kind": "character",
+		"subject": "Kneeling on one knee beside pale horse, white lacquered dragon head spear upright at shoulder, head bowed",
+		"person": "qibiheli",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"turks"
+		],
+		"people": [
+			"qibiheli"
+		],
+		"url": "https://cdn.midjourney.com/da9eea00-8632-40c5-95bf-553d633caff0/0_1.png",
+		"ratio": 0.667,
+		"file": "white-dragon-qibi-heli-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "black-tortoise-01",
+		"title": "The Black Tortoise, Liu Rengui",
+		"kind": "character",
+		"subject": "A lean upright old general with a long narrow face and long thin grey beard in Tang general's armour: lamellar edged in gold, two round polished breast mirrors",
+		"person": "liurengui",
+		"year": 663,
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"liurengui"
+		],
+		"url": "https://cdn.midjourney.com/2d4840d9-71b7-47f4-9929-62b19f0eb462/0_1.png",
+		"ratio": 0.667,
+		"file": "black-tortoise-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "blue-dragon-03",
+		"title": "The Blue Dragon, Li Shiji",
+		"kind": "character",
+		"subject": "A weathered Tang general with a grey-streaked beard in Tang general's armour: lamellar edged in gold, two round polished breast mirrors, gold dragon-head shoulder guards",
+		"person": "lishiji",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"lishiji"
+		],
+		"url": "https://cdn.midjourney.com/c314a670-caf7-44d9-bcbe-fb7834975cbd/0_1.png",
+		"ratio": 0.667,
+		"file": "blue-dragon-03.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "black-dragon-02",
+		"title": "The Black Dragon, Zhangsun Wuji",
+		"kind": "character",
+		"subject": "A lean scholar-minister with a long face and thin beard in Tang general's armour: lamellar edged in gold, two round polished breast mirrors",
+		"person": "zhangsunwuji",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"zhangsunwuji"
+		],
+		"url": "https://cdn.midjourney.com/50c3506f-ecac-41b4-862b-e232a179b48a/0_2.png",
+		"ratio": 0.667,
+		"file": "black-dragon-02.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "kangrim-meets-mujangsung-01",
+		"title": "Kangrim meets Mujangsung at the gate",
+		"kind": "scene",
+		"subject": "At a three-way fork on the road west, beside a spring and a timber gate, the monk towers ten feet tall",
+		"person": "kangrim",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"kangrim",
+			"mujangsung"
+		],
+		"url": "https://cdn.midjourney.com/90215678-1f5e-46a6-8a4b-cf07dc536c27/0_1.png",
+		"ratio": 2.335,
+		"file": "kangrim-meets-mujangsung-01.jpg",
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "jumong-buyeo-hunt-01",
+		"title": "Jumong’s arrows at the Buyeo hunt",
+		"kind": "scene",
+		"subject": "A vast autumn plain below forested hills, the tiny archer Jumong on a galloping horse loosing an arrow, a tiny herd of deer running",
+		"person": "jumong",
+		"episode": "Jumong",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"war",
+			"founding"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/a0ee6f94-e679-4973-9e7b-bc26941d2d2d/0_0.png",
+		"ratio": 2.335,
+		"file": "jumong-buyeo-hunt-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "onjo-founds-wiryeseong-01",
+		"title": "Onjo founds Wiryeseong",
+		"kind": "scene",
+		"subject": "A wide bend of the Han River at sunset, a tiny young king on a horse on a high bank watching his people raise a long earthen wall and wooden palisade along the river",
+		"person": "onjo",
+		"year": -18,
+		"themes": [
+			"founding",
+			"place"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"onjo"
+		],
+		"url": "https://cdn.midjourney.com/08dfd83f-a2b0-4da6-aabe-04b46fd5ca98/0_1.png",
+		"ratio": 2.335,
+		"file": "onjo-founds-wiryeseong-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "wang-geon-fleet-naju-01",
+		"title": "Wang Geon’s fleet off Naju",
+		"kind": "scene",
+		"subject": "A vast grey sea under storm clouds off the southwest coast, a hundred tiny war ships with square sails in a long line",
+		"person": "wanggun",
+		"year": 903,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"wanggun"
+		],
+		"url": "https://cdn.midjourney.com/94a53aee-6546-4d9e-8f8f-05ffd8a1efb2/0_1.png",
+		"ratio": 2.335,
+		"file": "wang-geon-fleet-naju-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-deck-at-sea-01",
+		"title": "Queen Hu on the deck at sea",
+		"kind": "scene",
+		"subject": "On the deck of a great ship with a red sail, Queen Heo stands at the rail in a sleeveless violet silk dress, her bare brown shoulders and arms in the wind",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"sea",
+			"foreign",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/9be6556a-a5d2-4cae-966e-4817690bbab3/0_0.png",
+		"ratio": 2.335,
+		"file": "queen-hu-deck-at-sea-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-deck-at-sea-02",
+		"title": "Queen Hu on the deck at sea (variant)",
+		"kind": "scene",
+		"subject": "On the deck of a great ship with a red sail, Queen Heo stands at the rail in a sleeveless violet silk dress, her bare brown shoulders and arms in the wind",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"sea",
+			"foreign",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/9be6556a-a5d2-4cae-966e-4817690bbab3/0_1.png",
+		"ratio": 2.335,
+		"file": "queen-hu-deck-at-sea-02.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-under-the-waterfall-01",
+		"title": "Suro under the waterfall",
+		"kind": "scene",
+		"subject": "In a mountain gorge of Gaya, bare-chested Suro stands knee-deep under a narrow waterfall, no robe and no shirt",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/ad4d6108-1644-44e6-a99a-3e3bb9d97958/0_1.png",
+		"ratio": 2.335,
+		"file": "suro-under-the-waterfall-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "talhae-charcoal-trick-01",
+		"title": "Talhae’s charcoal trick",
+		"kind": "scene",
+		"subject": "At night in the yard of a noble house of Silla, young Talhae kneels and digs at the foot of a wall with his hands, pulling up a buried whetstone and black charcoal",
+		"person": "talhae",
+		"era": "tribes",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"talhae"
+		],
+		"url": "https://cdn.midjourney.com/d2ace45b-8354-4a11-a60d-9edbda32ec17/0_3.png",
+		"ratio": 2.335,
+		"file": "talhae-charcoal-trick-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "sunlight-follows-yuhwa-01",
+		"title": "Sunlight follows Yuhwa",
+		"kind": "scene",
+		"subject": "In a dark locked room of the Buyeo palace, Yuhwa in a pale green hanbok turns away from a shaft of golden sunlight that slips through the window lattice and follows her",
+		"person": "yuhwa",
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love",
+			"omen"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"yuhwa",
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/b1cb270b-d5df-4d46-901f-edce3e9e6f20/0_0.png",
+		"ratio": 2.335,
+		"file": "sunlight-follows-yuhwa-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "sunlight-follows-yuhwa-02",
+		"title": "Sunlight follows Yuhwa (variant)",
+		"kind": "scene",
+		"subject": "In a dark locked room of the Buyeo palace, Yuhwa in a pale green hanbok turns away from a shaft of golden sunlight that slips through the window lattice and follows her",
+		"person": "yuhwa",
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love",
+			"omen"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"yuhwa",
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/b1cb270b-d5df-4d46-901f-edce3e9e6f20/0_3.png",
+		"ratio": 2.335,
+		"file": "sunlight-follows-yuhwa-02.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "haemosu-light-sword-01",
+		"title": "Haemosu draws the light sword",
+		"kind": "scene",
+		"subject": "On a cliff above a sea of clouds at dusk, the sky god Haemosu in a black crow-feather cloak and a crow-feather crown draws a normal-length straight sword whose thin",
+		"person": "haemosu",
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/a70253b5-af7d-472d-a613-1f2881da2335/0_0.png",
+		"ratio": 2.335,
+		"file": "haemosu-light-sword-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "haemosu-light-sword-02",
+		"title": "Haemosu draws the light sword (variant)",
+		"kind": "scene",
+		"subject": "On a cliff above a sea of clouds at dusk, the sky god Haemosu in a black crow-feather cloak and a crow-feather crown draws a normal-length straight sword whose thin",
+		"person": "haemosu",
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/a70253b5-af7d-472d-a613-1f2881da2335/0_1.png",
+		"ratio": 2.335,
+		"file": "haemosu-light-sword-02.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-harvest-dance-01",
+		"title": "Queen Hu dances at the harvest feast",
+		"kind": "scene",
+		"subject": "In the torchlit courtyard of the Gaya palace, Queen Heo dances in a sleeveless violet silk dress, her bare brown arms raised, gold bangles flashing",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"rite"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/7a563f82-746f-44b1-9b40-0993bc18a421/0_0.png",
+		"ratio": 2.335,
+		"file": "queen-hu-harvest-dance-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-harvest-dance-02",
+		"title": "Queen Hu dances at the harvest feast (variant)",
+		"kind": "scene",
+		"subject": "In the torchlit courtyard of the Gaya palace, Queen Heo dances in a sleeveless violet silk dress, her bare brown arms raised, gold bangles flashing",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"rite"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/7a563f82-746f-44b1-9b40-0993bc18a421/0_2.png",
+		"ratio": 2.335,
+		"file": "queen-hu-harvest-dance-02.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-lantern-window-01",
+		"title": "Queen Hu at the lantern window",
+		"kind": "scene",
+		"subject": "Close medium shot, Queen Heo sits by a lattice window in a sleeveless violet silk dress with bare shoulders and collarbones, her warm brown skin glowing in the lamplight",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/7b79bffa-d524-46b8-8cbe-5e1c588c1712/0_1.png",
+		"ratio": 2.335,
+		"file": "queen-hu-lantern-window-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-lantern-window-02",
+		"title": "Queen Hu at the lantern window (variant)",
+		"kind": "scene",
+		"subject": "Close medium shot, Queen Heo sits by a lattice window in a sleeveless violet silk dress with bare shoulders and collarbones, her warm brown skin glowing in the lamplight",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/7b79bffa-d524-46b8-8cbe-5e1c588c1712/0_2.png",
+		"ratio": 2.335,
+		"file": "queen-hu-lantern-window-02.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-rests-after-the-hunt-01",
+		"title": "Suro rests after the hunt",
+		"kind": "scene",
+		"subject": "On a flat rock by the Gaya river at night, bare-chested Suro sits with his forearms on his knees, no robe and no shirt",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/c5d536c7-cf6a-4959-ad4a-14ff745045b3/0_2.png",
+		"ratio": 2.335,
+		"file": "suro-rests-after-the-hunt-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "the-hawk-and-the-eagle-01",
+		"title": "The hawk and the eagle",
+		"kind": "scene",
+		"subject": "Above the tiled roofs of the Gaya palace, a golden hawk and a dark eagle locked in a mid-air fight, feathers flying",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"gods",
+			"war",
+			"founding"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro",
+			"talhae"
+		],
+		"url": "https://cdn.midjourney.com/c4d2f0e6-6b05-4e24-9590-305b9ff4ba7d/0_2.png",
+		"ratio": 2.335,
+		"file": "the-hawk-and-the-eagle-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-trains-at-dawn-01",
+		"title": "Suro trains at dawn",
+		"kind": "scene",
+		"subject": "In the stone courtyard of the Gaya palace, bare-chested Suro in wide dark trousers swings an iron sword in a wide arc, no shirt",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/cf5a15eb-6d86-4b32-9d03-5b46d6e793e7/0_1.png",
+		"ratio": 2.335,
+		"file": "suro-trains-at-dawn-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-trains-at-dawn-02",
+		"title": "Suro trains at dawn (variant)",
+		"kind": "scene",
+		"subject": "In the stone courtyard of the Gaya palace, bare-chested Suro in wide dark trousers swings an iron sword in a wide arc, no shirt",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/cf5a15eb-6d86-4b32-9d03-5b46d6e793e7/0_2.png",
+		"ratio": 2.335,
+		"file": "suro-trains-at-dawn-02.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-night-shore-01",
+		"title": "Queen Hu on the night shore",
+		"kind": "scene",
+		"subject": "On a moonlit beach of the Gaya bay, Queen Heo walks barefoot in the surf in a sleeveless violet silk dress, its hem wet, her bare brown arms and shoulders glowing",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"sea"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/9b4fb7a5-76ed-4cf9-9d6d-7c08a7ec89c0/0_0.png",
+		"ratio": 2.335,
+		"file": "queen-hu-night-shore-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-bathes-in-the-river-01",
+		"title": "Suro bathes in the river",
+		"kind": "scene",
+		"subject": "At the edge of a clear mountain river below Gaya, bare-chested Suro stands waist-deep in the water, his bare broad back and shoulders wet",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/fbb64472-f551-42b3-86cf-e5d1d7b33b1c/0_2.png",
+		"ratio": 2.335,
+		"file": "suro-bathes-in-the-river-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-waits-for-the-red-sail-01",
+		"title": "Suro waits for the red sail",
+		"kind": "scene",
+		"subject": "On a rocky headland above the green sea at dawn, bare-chested Suro stands in wide trousers with a violet sash at his waist, no shirt",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"sea"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/cd570ad2-6982-4dab-a757-8482cdf35700/0_0.png",
+		"ratio": 2.335,
+		"file": "suro-waits-for-the-red-sail-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-lotus-pool-01",
+		"title": "Queen Hu at the lotus pool",
+		"kind": "scene",
+		"subject": "In a moonlit garden pavilion of the Gaya palace, Queen Heo sits at the edge of a lotus pool in a sleeveless violet silk dress, her bare brown arms and shoulders",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/e5301345-8f94-45a2-a892-9d205c266bdf/0_2.png",
+		"ratio": 2.335,
+		"file": "queen-hu-lotus-pool-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-arrives-01",
+		"title": "Queen Hu arrives",
+		"kind": "scene",
+		"subject": "On the deck of a great ship with red sails coming into a Gaya bay, Queen Heo stands at the bow in a sleeveless violet silk dress",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"sea",
+			"foreign",
+			"founding"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/6a981d9d-b1f2-416a-88da-4845a54dc72e/0_2.png",
+		"ratio": 2.335,
+		"file": "queen-hu-arrives-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-at-the-forge-01",
+		"title": "Suro at the forge",
+		"kind": "scene",
+		"subject": "In a smoky Gaya iron workshop, Suro hammers a glowing iron sword blade on the anvil, upper body bare, sweat on his broad muscular back and arms",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/d4ee9c84-3fa5-4ca4-b401-6e5bb93c1b7d/0_1.png",
+		"ratio": 2.335,
+		"file": "suro-at-the-forge-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gyerim-forest-of-the-rooster-01",
+		"title": "Gyerim, the forest of the rooster",
+		"kind": "scene",
+		"subject": "A deep ancient forest at night in Silla, a tiny golden box hanging from the branch of a giant tree glowing with light, a white rooster crowing beneath it",
+		"person": "alji",
+		"year": 65,
+		"themes": [
+			"gods",
+			"founding",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"alji"
+		],
+		"url": "https://cdn.midjourney.com/a288a3df-3937-49c8-bd99-ca726a62fcb6/0_1.png",
+		"ratio": 2.335,
+		"file": "gyerim-forest-of-the-rooster-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gyerim-forest-of-the-rooster-02",
+		"title": "Gyerim, the forest of the rooster (variant)",
+		"kind": "scene",
+		"subject": "A deep ancient forest at night in Silla, a tiny golden box hanging from the branch of a giant tree glowing with light, a white rooster crowing beneath it",
+		"person": "alji",
+		"year": 65,
+		"themes": [
+			"gods",
+			"founding",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"alji"
+		],
+		"url": "https://cdn.midjourney.com/a288a3df-3937-49c8-bd99-ca726a62fcb6/0_2.png",
+		"ratio": 2.335,
+		"file": "gyerim-forest-of-the-rooster-02.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bear-heart-pool-01",
+		"title": "The bear-heart pool",
+		"kind": "scene",
+		"subject": "A hidden green pool below Ungsim mountain in spring, three tiny sisters in white robes at the water's edge among willows",
+		"person": "yuhwa",
+		"episode": "Haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/22a13c7e-6c0b-4989-a876-9d159d097932/0_2.png",
+		"ratio": 2.335,
+		"file": "bear-heart-pool-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-at-the-waterfall-01",
+		"title": "Suro at the waterfall",
+		"kind": "scene",
+		"subject": "Suro stands waist deep in a green mountain pool under a small waterfall, upper body bare, his broad muscular back and shoulders to us",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/459fb5ec-cd0a-4ae7-91ed-df3cd4c90351/0_3.png",
+		"ratio": 2.335,
+		"file": "suro-at-the-waterfall-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-wine-on-the-cliff-01",
+		"title": "The wine on the cliff",
+		"kind": "scene",
+		"subject": "On a high pine cliff over the sea at sunset, Suro sits on a rock upper body bare, pouring wine from a grey Gaya duck-shaped vessel",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"place",
+			"sea"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/da277c4d-d0c4-41cf-8597-1dcc6f169747/0_2.png",
+		"ratio": 2.335,
+		"file": "suro-wine-on-the-cliff-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "suro-hot-spring-01",
+		"title": "The hot spring in the pine hills",
+		"kind": "scene",
+		"subject": "A misty hot spring pool among red pines and rocks, Suro sits on a flat rock at the water's edge, his upper body bare and wet, his robe around his waist",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/ed471eb1-7fe5-492e-b56c-2be0d1e87812/0_1.png",
+		"ratio": 2.335,
+		"file": "suro-hot-spring-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "the-forge-of-gaya-01",
+		"title": "The forge of Gaya",
+		"kind": "scene",
+		"subject": "Inside a great open iron forge of Gaya at night, Suro stands bare-chested at the anvil with his muscular back and shoulders to the viewer",
+		"person": "suro",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/67240ea5-6e00-472f-8500-50e449fc1b43/0_3.png",
+		"ratio": 2.335,
+		"file": "the-forge-of-gaya-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "queen-hu-feast-fire-01",
+		"title": "The feast fire",
+		"kind": "scene",
+		"subject": "At a night feast in a Gaya hill fort, Queen Heo dances alone before a great bonfire in a sleeveless embroidered violet bodice and a long swirling violet skirt",
+		"person": "heohwangok",
+		"episode": "Suro",
+		"era": "descent",
+		"sub": "gaya",
+		"themes": [
+			"love",
+			"rite"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/26d014f5-7ae8-4b5f-8f27-476db782b767/0_0.png",
+		"ratio": 2.335,
+		"file": "queen-hu-feast-fire-01.jpg",
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "willow-leaf-at-the-well-01",
+		"title": "The willow leaf at the well",
+		"kind": "scene",
+		"subject": "At a stone village well under a huge willow on a summer road, Wang Geon drinks from a gourd ladle, water running down his throat",
+		"person": "wanggun",
+		"era": "godking",
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"wanggun"
+		],
+		"url": "https://cdn.midjourney.com/4565eed2-51a9-4901-a2b9-10bd6c406f9e/0_2.png",
+		"ratio": 2.335,
+		"file": "willow-leaf-at-the-well-01.jpg",
+		"model": "Midjourney V7.0"
 	}
 ]
