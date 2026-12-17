@@ -153,11 +153,37 @@ export interface OrgChartNode {
 	reportsTo?: string | null;
 }
 
+/**
+ * How a name sounds in another tongue: a Latin transcription, the same sound spelled in
+ * Hangul, and a native script where the tongue has one. A READING (modern scholars'
+ * reconstruction or the standard Mandarin sound), never a record of what the man was called.
+ */
+export interface SpokenName {
+	/** Pinyin with tone marks for Mandarin; a Turkologist's transcription for Old Turkic. */
+	latin: string;
+	/** The sound spelled in Hangul. */
+	hangul: string;
+	/**
+	 * Native script. Mandarin leaves it out and the wiki shows the person's `hanja`. Old Turkic
+	 * puts runes here in reading order (the Unicode order); the wiki sets them right to left,
+	 * as they stand on the Orkhon stones.
+	 */
+	script?: string;
+	/** An office or banner name that goes with it (白虎 / Bái Hǔ / 바이후), same three layers. */
+	title?: { script: string; latin: string; hangul: string };
+	/** One line on how sure it is. */
+	note?: string;
+}
+
 export interface Person {
 	id: string;
 	name: string; // display name
 	korean?: string;
 	hanja?: string;
+	/** Mandarin sound of the hanja name (Chinese-named figures only). */
+	chinese?: SpokenName;
+	/** Old Turkic form of the name (Turkic and Tiele figures only), runes in reading order. */
+	turkic?: SpokenName;
 	title?: string; // "King Muyeol of Silla"
 	/** Seat in that kingdom's king-list (27 = 제27대). Parsed from the title when omitted. */
 	regnal?: number;
@@ -5315,6 +5341,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Imperial Minister',
 		korean: '위징',
 		hanja: '魏徵',
+		chinese: { latin: 'Wèi Zhēng', hangul: '웨이정' },
 		kingdom: 'tang',
 		born: 580,
 		died: 643,
@@ -5333,6 +5360,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Historian',
 		korean: '저수량',
 		hanja: '褚遂良',
+		chinese: { latin: 'Chǔ Suìliáng', hangul: '추수이량' },
 		kingdom: 'tang',
 		born: 596,
 		died: 658,
@@ -5349,6 +5377,7 @@ export const PEOPLE: Person[] = [
 		name: 'Lady Liu',
 		korean: '유씨',
 		hanja: '柳氏',
+		chinese: { latin: 'Liǔ shì', hangul: '리우스' },
 		avatar: '/ch_xue_liu.png',
 		kingdom: 'tang',
 		gender: 'f',
@@ -5371,6 +5400,7 @@ export const PEOPLE: Person[] = [
 		name: 'Xue Rengui',
 		korean: '설인귀',
 		hanja: '薛仁貴',
+		chinese: { latin: 'Xuē Rénguì', hangul: '쉬에런구이', title: { script: '白虎', latin: 'Bái Hǔ', hangul: '바이후' } },
 		kingdom: 'tang',
 		born: 614,
 		died: 683,
@@ -5426,6 +5456,8 @@ export const PEOPLE: Person[] = [
 		name: 'Red Dragon',
 		korean: '아사나사이',
 		hanja: '阿史那社爾',
+		chinese: { latin: 'Āshǐnà Shè’ěr', hangul: '아스나셔얼', title: { script: '赤龍', latin: 'Chì Lóng', hangul: '츠룽' } },
+		turkic: { script: '𐰀𐱁𐰣𐰀⁚𐱁𐰺', latin: 'Ashina Šar', hangul: '아시나 샬', note: 'Šar for 社爾 is a scholars’ reconstruction of the Chinese spelling, not a form found on a stone.' },
 		title: 'The Red Dragon',
 		kingdom: 'tang',
 		died: 655,
@@ -5449,6 +5481,8 @@ export const PEOPLE: Person[] = [
 		name: 'White Dragon',
 		korean: '계필하력',
 		hanja: '契苾何力',
+		chinese: { latin: 'Qìbì Hélì', hangul: '치비허리', title: { script: '白龍', latin: 'Bái Lóng', hangul: '바이룽' } },
+		turkic: { script: '𐰚𐱅𐰋𐱅⁚𐰃𐰠𐱅𐰋𐰼', latin: 'Kitbit Eltäbär', hangul: '키트비트 엘테베르', note: 'Kitbit for 契苾 and Eltäbär (a tribal-chief title) for 何力 are reconstructions from the Chinese spelling, not a form found on a stone.' },
 		title: 'The White Dragon',
 		kingdom: 'tang',
 		died: 677,
@@ -5465,7 +5499,7 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'White Dragon', korean: '백룡', hanja: '白龍', org: 'fourdragons', from: 645, to: 649 }
 		],
-		aliases: ['Qibi Heli', '契苾何力', '계필하력', 'White Dragon', 'the White Dragon', '백룡']
+		aliases: ['Qibi Heli', '契苾何力', '계필하력', '글필하력', 'White Dragon', 'the White Dragon', '백룡']
 	},
 	{
 		id: 'sudingfang',
@@ -5474,6 +5508,7 @@ export const PEOPLE: Person[] = [
 		name: 'Red Fowl',
 		korean: '소정방',
 		hanja: '蘇定方',
+		chinese: { latin: 'Sū Dìngfāng', hangul: '쑤딩팡', title: { script: '朱雀', latin: 'Zhū Què', hangul: '주취에' } },
 		title: 'The Red Fowl',
 		kingdom: 'tang',
 		born: 592,
@@ -5498,6 +5533,7 @@ export const PEOPLE: Person[] = [
 		name: 'Blue Dragon',
 		korean: '이세적',
 		hanja: '李世勣',
+		chinese: { latin: 'Lǐ Shìjì', hangul: '리스지', title: { script: '青龍', latin: 'Qīng Lóng', hangul: '칭룽' } },
 		title: 'The Blue Dragon',
 		kingdom: 'tang',
 		born: 594,
@@ -5533,6 +5569,7 @@ export const PEOPLE: Person[] = [
 		name: 'Black Dragon',
 		korean: '장손무기',
 		hanja: '長孫無忌',
+		chinese: { latin: 'Zhǎngsūn Wújì', hangul: '장쑨우지', title: { script: '黑龍', latin: 'Hēi Lóng', hangul: '헤이룽' } },
 		title: 'The Black Dragon',
 		kingdom: 'tang',
 		born: 594,
@@ -5557,6 +5594,7 @@ export const PEOPLE: Person[] = [
 		name: 'Black Tortoise',
 		korean: '유인궤',
 		hanja: '劉仁軌',
+		chinese: { latin: 'Liú Rénguǐ', hangul: '리우런구이', title: { script: '玄武', latin: 'Xuán Wǔ', hangul: '쉬안우' } },
 		title: 'The Black Tortoise',
 		kingdom: 'tang',
 		avatar: '/ch_black_dragon.png',
@@ -5584,6 +5622,7 @@ export const PEOPLE: Person[] = [
 		name: 'White Tiger',
 		korean: '방효태',
 		hanja: '龐孝泰',
+		chinese: { latin: 'Páng Xiàotài', hangul: '팡샤오타이', title: { script: '白虎', latin: 'Bái Hǔ', hangul: '바이후' } },
 		title: 'The White Tiger',
 		kingdom: 'tang',
 		died: 662,
@@ -7665,6 +7704,7 @@ export const PEOPLE: Person[] = [
 		name: 'Zhang Tong',
 		korean: '장통',
 		hanja: '張統',
+		chinese: { latin: 'Zhāng Tǒng', hangul: '장퉁' },
 		kingdom: 'other',
 		title: 'Governor of Lelang',
 		tagline: 'Held a Chinese seal for a court that had stopped answering.',
@@ -7681,6 +7721,7 @@ export const PEOPLE: Person[] = [
 		name: 'Sima Yi',
 		korean: '사마의',
 		hanja: '司馬懿',
+		chinese: { latin: 'Sīmǎ Yì', hangul: '쓰마이' },
 		kingdom: 'other',
 		born: 179,
 		died: 251,
@@ -7709,6 +7750,7 @@ export const PEOPLE: Person[] = [
 		name: 'Gongsun Yuan',
 		korean: '공손연',
 		hanja: '公孫淵',
+		chinese: { latin: 'Gōngsūn Yuān', hangul: '궁쑨위안' },
 		kingdom: 'other',
 		died: 238,
 		title: 'King of Yan',
@@ -7739,6 +7781,7 @@ export const PEOPLE: Person[] = [
 		name: 'Wang Qi',
 		korean: '왕기',
 		hanja: '王頎',
+		chinese: { latin: 'Wáng Qí', hangul: '왕치' },
 		kingdom: 'other',
 		tagline: 'A Wei officer from the coast who dug the ditches at Xiangping, and never wrote down his Goguryeo friend’s name.',
 		quote: 'Look at the ground first. Always.',
@@ -8801,6 +8844,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Second Emperor',
 		korean: '이세민',
 		hanja: '李世民',
+		chinese: { latin: 'Lǐ Shìmín', hangul: '리스민' },
 		title: 'Second Emperor of the West (Taizong)',
 		epithet: 'The Second Emperor',
 		kingdom: 'tang',
@@ -8857,6 +8901,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Third Emperor',
 		korean: '이치',
 		hanja: '李治',
+		chinese: { latin: 'Lǐ Zhì', hangul: '리즈' },
 		title: 'Third Emperor of the West (Gaozong)',
 		epithet: 'The Third Emperor',
 		kingdom: 'tang',
@@ -8915,6 +8960,7 @@ export const PEOPLE: Person[] = [
 		name: 'Wu Zetian',
 		korean: '무측천',
 		hanja: '武則天',
+		chinese: { latin: 'Wǔ Zétiān', hangul: '우쩌톈' },
 		title: 'Empress of the West',
 		kingdom: 'tang',
 		gender: 'f',
@@ -12274,6 +12320,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Primordial Lord',
 		korean: '원시천존',
 		hanja: '元始天尊',
+		chinese: { latin: 'Yuánshǐ Tiānzūn', hangul: '위안스톈쭌' },
 		entity: 'god',
 		godTier: 'S',
 		gender: 'm',
@@ -12300,6 +12347,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Treasure Lord',
 		korean: '영보천존',
 		hanja: '靈寶天尊',
+		chinese: { latin: 'Língbǎo Tiānzūn', hangul: '링바오톈쭌' },
 		entity: 'god',
 		godTier: 'S',
 		gender: 'm',
@@ -12326,6 +12374,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Way Lord',
 		korean: '도덕천존',
 		hanja: '道德天尊',
+		chinese: { latin: 'Dàodé Tiānzūn', hangul: '다오더톈쭌' },
 		entity: 'god',
 		godTier: 'S',
 		gender: 'm',
@@ -12356,6 +12405,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Jade Emperor',
 		korean: '옥황상제',
 		hanja: '玉皇上帝',
+		chinese: { latin: 'Yùhuáng Shàngdì', hangul: '위황상디' },
 		entity: 'god',
 		godTier: 'I',
 		gender: 'm',
@@ -14806,6 +14856,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Zhang Liang',
 		korean: '장량',
 		hanja: '張良',
+		chinese: { latin: 'Zhāng Liáng', hangul: '장량' },
 		title: 'Marquis of Liu · Zifang (子房)',
 		kingdom: 'other',
 		died: -186,

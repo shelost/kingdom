@@ -48,7 +48,18 @@ order: 18
 1. Goguryeo and the Turks met by the 550s and fought; by 607 they were close enough that Sui feared them as one. That is RECORD.
 2. Their common enemy was whichever Chinese dynasty rose in the north, and the Tang took first the Turks and then Goguryeo, in that order (630, then 645–668). A Goguryeo noble who watched the Eastern Turks fall in 630 knew what was coming, and a Turkic general watching Pyongyang burn in 668 saw the same wheel turn. That reading is **INVENTION**, built from the record.
 3. The Turks in Tang service fought Goguryeo for the Tang: Qibi Heli at Begam, Ashina She'er and Ashina Simo in the same campaigns. The steppe is split, as Korea is. That is RECORD in its parts.
-4. The "friendship" belongs to later centuries. The story is set before it. If a Goguryeo character and a Turkic one share a fire, mark it as ours.
+4. The "friendship" belongs to later centuries in the record. **Superseded for the story by the CANON below (Heewon, 2026-12-17).** If a Goguryeo character and a Turkic one share a fire, mark it as ours in the wiki.
+
+## 4b. CANON (Heewon, 2026-12-17): Goguryeo loves the Turks
+
+**The story carries a great deal of love for the Turks.** In Goguryeo especially they are **brothers**, and the fall of the Turks to the Emperor (the Eastern Khaganate in 630, then the west) is felt as a **great loss**, not as a neighbour's defeat. In the Taizong–Goguryeo war (645) there are scenes where Goguryeo soldiers meet the Turkic generals in the Tang army (the Red Dragon, Ashina She'er; the White Dragon, Qibi Heli) and **plead with them to remember their roots: they are Turks, not Chinese.**
+
+- This is **INVENTION** built on RECORD (contact from 551, the Goguryeo envoy in Qimin Qaghan's tent in 607, the Turks in Tang service at Begam and Pyongyang). The wiki must say so; the story may not.
+- It makes the Red and White Dragons' petition to be buried beside Taizong (649) cut both ways: loyalty to a khan, and a Turk who has chosen the Heavenly Qaghan over his brothers on the other side of the line.
+- Keep the Turks people, not symbols: the Goguryeo soldiers speak as kin (food, tents, horses, the Bökli of the stones) and the dragons do not simply answer. Do not write the Turks as dupes of the Han; they chose, and the cost shows.
+- The Goguryeo court's grief at 630 is a place to seed it before 645.
+
+
 
 ## 5. How the story already uses it
 

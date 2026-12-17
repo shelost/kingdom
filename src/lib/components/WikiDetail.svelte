@@ -687,6 +687,40 @@
 							</span>
 						{/if}
 					</p>
+					{#if entry.chinese || entry.turkic}
+						<dl class="tongues">
+							{#if entry.chinese}
+								{@const zh = entry.chinese}
+								<div>
+									<dt>{koMode ? '중국어' : 'Mandarin'}</dt>
+									<dd>
+										<span class="t-script" lang="zh">{zh.script ?? entry.hanja}</span>
+										<span class="t-latin">{zh.latin}</span>
+										<span class="t-ko" lang="ko">{zh.hangul}</span>
+									</dd>
+									{#if zh.title}
+										<dd class="t-title" title={koMode ? '직함·깃발 이름' : 'Banner or office'}>
+											<span class="t-script" lang="zh">{zh.title.script}</span>
+											<span class="t-latin">{zh.title.latin}</span>
+											<span class="t-ko" lang="ko">{zh.title.hangul}</span>
+										</dd>
+									{/if}
+								</div>
+							{/if}
+							{#if entry.turkic}
+								{@const tk = entry.turkic}
+								<div>
+									<dt>{koMode ? '옛 튀르크어' : 'Old Turkic'}</dt>
+									<dd title={tk.note}>
+										{#if tk.script}<span class="t-script t-runes" dir="rtl" lang="otk">{tk.script}</span>{/if}
+										<span class="t-latin">{tk.latin}</span>
+										<span class="t-ko" lang="ko">{tk.hangul}</span>
+										{#if tk.note}<span class="t-note">{koMode ? '복원형' : 'reconstructed'}</span>{/if}
+									</dd>
+								</div>
+							{/if}
+						</dl>
+					{/if}
 					{#if entry.summary}
 						<p class="short-desc">
 							{entry.summary.en}<span class="short-desc-ko">{entry.summary.ko}</span>
@@ -3057,6 +3091,57 @@
 		font-size: 1rem;
 		letter-spacing: 0.04em;
 		color: var(--fg-dim);
+	}
+
+	.tongues {
+		display: grid;
+		gap: 0.3rem;
+		margin: 0.55rem 0 0;
+		font-size: 0.86rem;
+		color: var(--fg-dim);
+		& > div {
+			display: grid;
+			grid-template-columns: 6.2rem 1fr;
+			column-gap: 0.6rem;
+			align-items: baseline;
+		}
+		& dt {
+			grid-column: 1;
+			font-size: 0.68rem;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--fg-faint);
+		}
+		& dd {
+			grid-column: 2;
+			margin: 0;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 0.15rem 0.7rem;
+		}
+		& .t-title {
+			font-size: 0.8rem;
+			color: var(--fg-faint);
+		}
+		& .t-script {
+			font-family: 'Noto Serif KR', var(--serif);
+			color: var(--fg-faint);
+		}
+		& .t-runes {
+			font-family: 'Noto Sans Old Turkic', 'Segoe UI Historic', 'Noto Sans', var(--serif);
+			font-size: 1.15rem;
+			letter-spacing: 0.08em;
+			unicode-bidi: isolate;
+		}
+		& .t-ko {
+			font-family: 'Noto Serif KR', var(--serif);
+		}
+		& .t-note {
+			font-size: 0.7rem;
+			font-style: italic;
+			color: var(--fg-faint);
+		}
 	}
 
 	.hanja {

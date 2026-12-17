@@ -72,6 +72,9 @@ import {
 } from '$lib/civilizations';
 import { LANGUAGE_SHELVES } from '$lib/languages';
 import { HOJOK_LORD_IDS } from './hojokCast';
+
+/** A transcription without its tone marks and diacritics (Qìbì → Qibi, Šar → Sar), so plain typing finds it. */
+const plain = (s?: string) => s?.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export type WikiKind =
 	| 'character'
 	| 'god'
@@ -1977,6 +1980,13 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 			p.epithet,
 			p.korean,
 			p.hanja,
+			p.chinese?.latin,
+			plain(p.chinese?.latin),
+			p.chinese?.hangul,
+			p.turkic?.latin,
+			plain(p.turkic?.latin),
+			p.turkic?.hangul,
+			p.turkic?.script,
 			p.title,
 			p.tagline,
 			p.clan,
