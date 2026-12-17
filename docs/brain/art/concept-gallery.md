@@ -121,9 +121,9 @@ On 2026-12-17 an agent read the whole Midjourney archive through the signed-in s
 - **The note:** right-click, "Tell it more…" (or N in the menu). `/api/pictures/note` gives a model the picture as it stands, the ids it may use and the characters the note names. What comes back is cleaned to known ids, laid over the picture as one undoable step, and the wall moves it. It uses the server's OpenAI or OpenRouter key. There is none on Heewon's machine, so in dev the card says so.
 - Edits made in dev change the file without reloading the page: `$lib/pictureEditsUi.svelte.ts` takes the file's own updates.
 
-## The Kings tab (2026-12-17)
+## The Kingdom of the Lord tab (2026-12-17)
 
-**CANON** (Heewon, 2026-12-17): a new series, **Kings**, covers 1 and 2 Kings with flashbacks back to Genesis. Its key-moment stills hang on `/images?tab=kings`.
+**CANON** (Heewon, 2026-12-17): a new series, **Kingdom of the Lord** (first called Kings), covers 1 and 2 Kings with flashbacks back through Creation, Genesis, Exodus and the Judges. Its key-moment stills hang on `/images?tab=kings`.
 
 - They live in `src/lib/data/kings.json`, one entry per picture in the concept shape (`id`, `title`, `kind`, `subject`, `year` negative for BC, `file` in the concept bucket or `url`, `ratio`, `model`). Put the files in their own folder in the bucket (`kings/<id>.jpg`).
 - Without an age of the chronicle they hang by year, so the Genesis flashbacks sort before Solomon. Their edits go into `picture-edits.json` as `kings:<id>`.

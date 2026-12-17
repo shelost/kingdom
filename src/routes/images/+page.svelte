@@ -133,7 +133,7 @@
 	 */
 	const artBase = conceptPictures(CONCEPT_ART);
 	const art = $derived(artBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
-	/** The Kings series: 1 and 2 Kings, with flashbacks back to Genesis. Hung by year, BC. */
+	/** Kingdom of the Lord (1 and 2 Kings, with flashbacks back to Creation). Hung by year, BC. */
 	const kingsBase = kingsPictures();
 	const kings = $derived(kingsBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
 	/** Among pictures of one place and year, the edited `rank`, else the place in the list it came in. */
@@ -1084,7 +1084,7 @@
 />
 
 <svelte:head>
-	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : tab === 'kings' ? (ko ? ' · 열왕기' : ' · Kings') : ''} · King for All</title>
+	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : tab === 'kings' ? (ko ? ' · 여호와의 나라' : ' · Kingdom of the Lord') : ''} · King for All</title>
 	<meta
 		name="description"
 		content={ko
@@ -1177,8 +1177,8 @@
 		<p class="lede">
 			{#if tab === 'kings'}
 				{ko
-					? '새 이야기 「열왕기」: 솔로몬부터 바빌론 포로까지, 창세기까지 거슬러 오르는 회상과 함께. 중요한 순간들을 그린 장면이다.'
-					: 'A new series, Kings: 1 and 2 Kings, from Solomon to the exile in Babylon, with flashbacks all the way back to Genesis. Its key moments, in the order they happened.'}
+					? '새 이야기 「여호와의 나라」: 열왕기를 따라 솔로몬부터 바벨론 포로까지, 창조와 창세기, 출애굽, 사사 시대까지 거슬러 오르는 회상과 함께. 중요한 순간들을 그린 장면이다.'
+					: 'A new series, Kingdom of the Lord: 1 and 2 Kings, from Solomon to the exile in Babylon, with flashbacks back through Creation, Genesis, Exodus and the Judges. Its key moments, in the order they happened.'}
 			{:else if tab === 'concept'}
 				{ko
 					? '하늘과 땅이 열린 날부터 북쪽 굴의 마지막 밤까지, 일어난 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'
@@ -1201,7 +1201,7 @@
 					{ko ? '콘셉트' : 'Concept'} <span class="n">{tabCount.concept}</span>
 				</button>
 				<button type="button" role="tab" aria-selected={tab === 'kings'} onclick={() => setTab('kings')}>
-					{ko ? '열왕기' : 'Kings'} <span class="n">{tabCount.kings}</span>
+					{ko ? '여호와의 나라' : 'Kingdom of the Lord'} <span class="n">{tabCount.kings}</span>
 				</button>
 			</div>
 
@@ -1404,7 +1404,7 @@
 		<section class="empty">
 			<p>
 				{#if tab === 'kings'}
-					{ko ? '「열왕기」의 장면을 그리는 중이다. 곧 여기 걸린다.' : 'The stills for Kings are being painted. They will hang here soon.'}
+					{ko ? '「여호와의 나라」의 장면을 그리는 중이다. 곧 여기 걸린다.' : 'The stills for Kingdom of the Lord are being painted. They will hang here soon.'}
 				{:else}
 					{ko ? '아직 걸린 그림이 없다. 고른 그림이 곧 여기 걸린다.' : 'Nothing is hung here yet. The starred pieces are on their way.'}
 				{/if}

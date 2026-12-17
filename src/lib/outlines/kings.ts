@@ -2,17 +2,18 @@ import type { Outline } from './types';
 
 export const kings: Outline = {
 	slug: 'kings',
-	title: 'Kings',
-	ko: '열왕',
+	title: 'Kingdom of the Lord',
+	ko: '여호와의 나라',
 	shelf: 'Israel',
-	tagline: 'Solomon to the fall of Jerusalem · two kingdoms, forty kings, the prophets who hated them',
+	tagline: 'Solomon to the fall of Jerusalem · two kingdoms, forty kings, the prophets who hated them, and the memory of everything before them, back to the first light',
 	era: 'Iron Age Israel and Judah',
 	years: 'c. 970–561 BC',
 	accent: '#6a3a9a',
 	logline:
 		'David’s son builds a temple of gold and a harem of a thousand. His son splits the kingdom with one arrogant sentence. For four hundred years, two rival kingdoms, Israel in the north and Judah in the south, are ruled by kings good and mostly bad, and hounded by prophets who call down fire, outrun chariots, and walk around naked to make a point. Assyria takes the north. Babylon burns the temple. A blind king is led away in chains.',
-	opening: '“Solomon asked for wisdom, and God was so pleased that he gave him everything else too. Most of it turned out to be the problem.”',
+	opening: '“In the beginning there was no king. Then there were forty, and Solomon asked for wisdom, and God was so pleased that he gave him everything else too. Most of it turned out to be the problem.”',
 	altTitles: [
+		{ title: 'Kings', ko: '열왕', note: 'The working title, after the two books it follows.' },
 		{ title: 'Still Small Voice', ko: '세미한 소리', note: 'What Elijah heard after the fire. The quiet title.' },
 		{ title: 'The Driving of Jehu', ko: '예후의 병거', note: 'For an action-forward pitch: “he driveth furiously.”' },
 		{ title: 'Painted Eyes', ko: '눈을 그린 왕비', note: 'Jezebel’s last scene.' },
@@ -351,6 +352,99 @@ export const kings: Outline = {
 	],
 	parts: [
 		{
+			id: 'beginning',
+			title: 'In the Beginning',
+			ko: '태초에',
+			years: 'Genesis 1–11 · told in 597 BC',
+			summary: 'A young king in a Babylonian cell tells a guard where the story starts: light, a garden, two brothers, a flood and a tower in this same country.',
+			episodes: [
+				{
+					title: 'The Prisoner',
+					ko: '포로',
+					year: '597 BC',
+					hook: 'Jehoiachin was eighteen, had been king for three months, and was now the property of Babylon.',
+					beats: [
+						'Nebuchadnezzar’s army takes Jerusalem. The boy king walks out to surrender with his mother, his wives and his officers.',
+						'Babylon. A cell near the Ishtar Gate: blue glazed brick, yellow lions, a guard who speaks a little Hebrew.',
+						'The guard asks what kind of god lets his own house be robbed. Jehoiachin says the answer is long, and starts at the beginning.',
+						'The frame of the series: every flashback is something an exile remembers, or is told, in Babylon.'
+					],
+					next: 'In the beginning, God created the heaven and the earth…!'
+				},
+				{
+					title: 'Let There Be Light',
+					ko: '빛이 있으라',
+					year: 'Genesis 1',
+					flashback: true,
+					hook: 'Before there were kings, there was a word spoken over water in the dark.',
+					beats: [
+						'Darkness upon the face of the deep. The Spirit moves upon the waters.',
+						'“Let there be light.” Six days: sky, sea, land, lights, fish and birds, animals.',
+						'Man and woman made in the image of God and given the earth to rule. The first crown is handed to everyone.',
+						'The seventh day: God rests. In the cell, the guard says Babylon’s gods made the world out of a murdered goddess. Jehoiachin says his did it by talking.'
+					],
+					next: 'A garden, and one tree they may not touch…!'
+				},
+				{
+					title: 'The Tree',
+					ko: '나무',
+					year: 'Genesis 2–3',
+					flashback: true,
+					hook: 'They had everything in the garden except the right to decide for themselves what good and evil were.',
+					beats: [
+						'Eden, its four rivers. Two of them, the Tigris and the Euphrates, run past the cell window.',
+						'The serpent: “Ye shall be as gods, knowing good and evil.”',
+						'She eats; he eats. They hide among the trees. “Where art thou?”',
+						'Cherubim and a flaming sword at the east of the garden. Parallel: Solomon will ask for exactly this, “to discern between good and evil”, and be given it as a gift.'
+					],
+					next: 'Two brothers bring offerings…!'
+				},
+				{
+					title: 'Brothers',
+					ko: '형제',
+					year: 'Genesis 4',
+					flashback: true,
+					hook: 'The first two brothers born into the world brought God a gift each, and one of them came home.',
+					beats: [
+						'Abel’s firstling of the flock is accepted; Cain’s fruit is not. Sin crouches at the door.',
+						'In the field. “Am I my brother’s keeper?”',
+						'The blood cries from the ground. Cain is marked, and builds the first city.',
+						'Parallel: Solomon’s reign opens with a brother killed (Adonijah). Every throne in the book is built on a Cain.'
+					],
+					death: 'Abel',
+					next: 'The earth is filled with violence…!'
+				},
+				{
+					title: 'Rain',
+					ko: '비',
+					year: 'Genesis 6–9',
+					flashback: true,
+					hook: 'God was sorry he had made man, and it rained for forty days.',
+					beats: [
+						'Noah, an ark of gopher wood, a pair of everything.',
+						'The fountains of the deep break open. The mountains go under.',
+						'A raven, a dove, an olive leaf. A rainbow, and a promise never to do it again.',
+						'Parallel: Elijah will shut the sky for three years and open it with one small cloud like a man’s hand.'
+					],
+					next: 'One language, and a tower in Shinar…!'
+				},
+				{
+					title: 'Babel',
+					ko: '바벨',
+					year: 'Genesis 11',
+					flashback: true,
+					hook: 'The first empire tried to build a tower to heaven, on the plain where Babylon now stands.',
+					beats: [
+						'“Let us make us a name.” Brick for stone, slime for mortar.',
+						'God comes down to see the city. Their language is confused; they scatter.',
+						'The guard points out of the window at the great ziggurat of Babylon, Etemenanki. Jehoiachin says, that one.',
+						'The exile has come back to the spot where the scattering began.'
+					],
+					next: 'Four hundred and eighty years after the Exodus, a son of David takes the throne…!'
+				}
+			]
+		},
+		{
 			id: 'wisdom',
 			title: 'Wisdom',
 			ko: '지혜',
@@ -367,6 +461,20 @@ export const kings: Outline = {
 						'Joab flees to the altar and holds its horns. “Nay; but I will die here.” He does.',
 						'Shimei must not cross the Kidron. He does, to fetch two runaway slaves.',
 						'“And the kingdom was established in the hand of Solomon.”'
+					],
+					next: 'At Gibeon, God asks: what shall I give thee…?'
+				},
+				{
+					title: 'You Are the Man',
+					ko: '당신이 그 사람이라',
+					year: '2 Samuel 11–12',
+					flashback: true,
+					hook: 'Solomon’s mother had been another man’s wife, and his father had had the husband killed.',
+					beats: [
+						'David on the palace roof in spring. Bathsheba bathing. He sends for her.',
+						'Uriah the Hittite, loyal, will not go home to his wife while the army sleeps in tents. David sends him back to Joab with his own death warrant.',
+						'The prophet Nathan tells a story about a rich man and a poor man’s one ewe lamb. “Thou art the man.”',
+						'The first child dies. The second is named Solomon, and the prophet names him Jedidiah, beloved of the LORD.'
 					],
 					next: 'At Gibeon, God asks: what shall I give thee…?'
 				},
@@ -397,6 +505,20 @@ export const kings: Outline = {
 					next: 'A queen comes from the south with hard questions…!'
 				},
 				{
+					title: 'The Tent',
+					ko: '성막',
+					year: 'Exodus 25–40',
+					flashback: true,
+					hook: 'Before the Temple there was a tent that could be packed on a cart.',
+					beats: [
+						'In the wilderness God gives Moses a pattern: acacia wood, gold, blue and purple and scarlet, cherubim over a box.',
+						'Bezalel the craftsman is filled with the Spirit to cut stone and carve wood.',
+						'The people give so much gold that Moses has to tell them to stop.',
+						'The cloud covers the tent, and Moses cannot go in. Parallel: four hundred years later the same cloud fills Solomon’s house, and the priests cannot stand.'
+					],
+					next: 'A queen comes from the south with hard questions…!'
+				},
+				{
 					title: 'Sheba',
 					ko: '스바',
 					year: '1 Kings 10',
@@ -422,6 +544,20 @@ export const kings: Outline = {
 					],
 					death: 'Solomon',
 					next: 'The people ask the new king for one thing…!'
+				},
+				{
+					title: 'Whither Thou Goest',
+					ko: '어머니께서 가시는 곳에',
+					year: 'Ruth 1–4',
+					flashback: true,
+					hook: 'Solomon built a shrine to Chemosh, god of Moab, for his Moabite wives. His great-great-grandmother was a Moabite who had given Chemosh up.',
+					beats: [
+						'Famine. Naomi’s husband and sons die in Moab. She tells her daughters-in-law to go home.',
+						'Orpah goes. Ruth will not: “Thy people shall be my people, and thy God my God.”',
+						'Bethlehem, the barley harvest, the field of Boaz, a night at the threshing floor.',
+						'Their son is Obed, father of Jesse, father of David. Parallel: the foreign woman who brought her heart to Israel’s God, against the foreign wives who carried Solomon’s heart away.'
+					],
+					next: 'The people ask the new king for one thing…!'
 				}
 			]
 		},
@@ -446,6 +582,20 @@ export const kings: Outline = {
 					next: 'Jeroboam needs his own temple…!'
 				},
 				{
+					title: 'Shechem',
+					ko: '세겜',
+					year: 'Genesis 37',
+					flashback: true,
+					hook: 'Shechem, where the kingdom split, was where Jacob’s sons once sold their brother.',
+					beats: [
+						'Joseph, the favourite, in a coat of many colours, dreams that his brothers bow to him.',
+						'His father sends him to find them feeding the flock at Shechem.',
+						'“Behold, this dreamer cometh.” A pit, twenty pieces of silver, a goat’s blood on the coat.',
+						'Parallel: the tribes were brothers who could not bear one of them over the rest. At Shechem they walk out again.'
+					],
+					next: 'Jeroboam needs his own temple…!'
+				},
+				{
 					title: 'Two Calves',
 					ko: '두 송아지',
 					year: '1 Kings 12–13',
@@ -455,6 +605,34 @@ export const kings: Outline = {
 						'A man of God from Judah cries against the altar. Jeroboam points at him; his hand withers.',
 						'The altar splits. The man of God refuses to eat, then is tricked by an old prophet.',
 						'A lion kills him on the road and stands by the body next to his donkey. Neither eats.'
+					],
+					next: 'Fifty years and five dynasties later, Ahab marries a Phoenician…!'
+				},
+				{
+					title: 'The Calf at Sinai',
+					ko: '시내 산의 송아지',
+					year: 'Exodus 32',
+					flashback: true,
+					hook: 'Jeroboam’s words over his calves were not new. Aaron had said them first.',
+					beats: [
+						'Moses is forty days on the mountain. The people give Aaron their earrings.',
+						'A golden calf. “These be thy gods, O Israel, which brought thee up out of the land of Egypt.”',
+						'Moses comes down with the tablets, sees the dancing, and breaks them at the foot of the mountain.',
+						'He grinds the calf to powder, strews it on the water and makes them drink it.'
+					],
+					next: 'Bethel, where the calf now stands, was once the gate of heaven…!'
+				},
+				{
+					title: 'Bethel',
+					ko: '벧엘',
+					year: 'Genesis 28',
+					flashback: true,
+					hook: 'Jacob ran from his brother and slept on a stone, and saw a ladder to heaven.',
+					beats: [
+						'Angels go up and down it. God stands above and gives him the land he is lying on.',
+						'“Surely the LORD is in this place; and I knew it not.” He names it Bethel, the house of God.',
+						'He sets up his stone pillar and pours oil on it.',
+						'Parallel: Jeroboam puts a calf in the house of God. The narrator never forgives him; every northern king is measured by it.'
 					],
 					next: 'Fifty years and five dynasties later, Ahab marries a Phoenician…!'
 				}
@@ -507,6 +685,20 @@ export const kings: Outline = {
 					next: 'Next to the palace at Jezreel is a vineyard…!'
 				},
 				{
+					title: 'The Cleft of the Rock',
+					ko: '바위 틈',
+					year: 'Exodus 33–34',
+					flashback: true,
+					hook: 'Elijah fled to Horeb, the mountain of God, where Moses had once asked to see God’s face.',
+					beats: [
+						'“Shew me thy glory.” No man may see my face and live.',
+						'God puts Moses in a cleft of the rock and covers him with his hand as he passes by.',
+						'“The LORD, The LORD God, merciful and gracious.” Moses comes down with his face shining.',
+						'Parallel: Elijah stands at the mouth of a cave on the same mountain. The wind, the earthquake, the fire, and then a still small voice.'
+					],
+					next: 'A vineyard next to the palace…!'
+				},
+				{
 					title: 'Naboth’s Vineyard',
 					ko: '나봇의 포도원',
 					year: '1 Kings 21',
@@ -545,6 +737,20 @@ export const kings: Outline = {
 						'Elisha tears his clothes in two and picks up the mantle. “Where is the LORD God of Elijah?” The water parts.'
 					],
 					next: 'Elisha sends a young prophet with a flask of oil…!'
+				},
+				{
+					title: 'Jordan',
+					ko: '요단',
+					year: 'Deuteronomy 34; Joshua 3',
+					flashback: true,
+					hook: 'Moses died on a mountain looking at a land he could not enter, and nobody knows where he is buried.',
+					beats: [
+						'Mount Nebo. He sees the whole land. He is a hundred and twenty; his eye is not dim.',
+						'God buries him himself. The people weep thirty days.',
+						'Joshua, his servant, leads them to the Jordan in flood. The priests’ feet touch the water and it stands up in a heap.',
+						'Parallel: Elijah and Elisha cross the same river on dry ground, near the same place. Elijah goes up; his servant picks up the cloak and strikes the water.'
+					],
+					next: 'Elisha has a captain anointed in secret…!'
 				}
 			]
 		},
@@ -584,6 +790,21 @@ export const kings: Outline = {
 					next: 'In Jerusalem, Jezebel’s daughter hears the news…!'
 				},
 				{
+					title: 'Sisera’s Mother',
+					ko: '시스라의 어미',
+					year: 'Judges 4–5',
+					flashback: true,
+					hook: 'Jezebel was not the first woman in Israel’s songs to wait at a window for a chariot.',
+					beats: [
+						'Deborah judges under her palm tree and sends Barak against Sisera’s nine hundred chariots of iron.',
+						'The river Kishon sweeps them away. Sisera runs on foot to the tent of Jael.',
+						'Milk in a lordly dish, a tent peg and a hammer.',
+						'The song: “The mother of Sisera looked out at a window, and cried through the lattice, Why is his chariot so long in coming?” Parallel: the woman at Jezreel waiting for Jehu’s.'
+					],
+					death: 'Sisera',
+					next: 'In Jerusalem, a grandmother kills her grandsons…!'
+				},
+				{
 					title: 'The Hidden Prince',
 					ko: '숨겨진 왕자',
 					year: '2 Kings 11',
@@ -596,6 +817,20 @@ export const kings: Outline = {
 					],
 					death: 'Athaliah',
 					next: 'A hundred years pass. Assyria comes…!'
+				},
+				{
+					title: 'The Basket',
+					ko: '갈대 상자',
+					year: 'Exodus 1–2',
+					flashback: true,
+					hook: 'Joash was not the first boy in the story hidden from a ruler who killed babies.',
+					beats: [
+						'Pharaoh orders every Hebrew son thrown into the Nile.',
+						'A Levite woman hides hers three months, then puts him in an ark of bulrushes daubed with pitch.',
+						'Pharaoh’s daughter finds him crying, and his sister runs to offer a nurse: his own mother.',
+						'He is named Moses, drawn out. Parallel: Jehosheba hides the baby Joash in the Temple six years, while Athaliah rules.'
+					],
+					next: 'Assyria is coming…!'
 				}
 			]
 		},
@@ -620,6 +855,20 @@ export const kings: Outline = {
 					next: 'Sennacherib turns south…!'
 				},
 				{
+					title: 'Jonah',
+					ko: '요나',
+					year: 'Jonah 1–4; 2 Kings 14:25',
+					flashback: true,
+					hook: 'A prophet of the north had once been sent to Nineveh, the Assyrian capital, and was furious when it repented.',
+					beats: [
+						'Jonah son of Amittai runs the other way, to Tarshish. A storm, a lot, the sea, a great fish.',
+						'Three days. He is spat up on the shore and walks into Nineveh: “Yet forty days.”',
+						'The king of Nineveh puts on sackcloth. God spares the city.',
+						'Jonah sulks under a gourd. “Should not I spare Nineveh, that great city?” Parallel: the city God spared is the one that takes Samaria.'
+					],
+					next: 'Sennacherib’s commander at the walls of Jerusalem…!'
+				},
+				{
 					title: 'The Rabshakeh',
 					ko: '랍사게',
 					year: '2 Kings 18–19',
@@ -631,6 +880,20 @@ export const kings: Outline = {
 						'In the morning: a hundred and eighty-five thousand dead. Sennacherib goes home and is killed by his sons while praying.'
 					],
 					next: 'Hezekiah is sick unto death…!'
+				},
+				{
+					title: 'The Night of the Lamb',
+					ko: '어린양의 밤',
+					year: 'Exodus 12',
+					flashback: true,
+					hook: 'On the night Israel left Egypt, death walked through the land and passed over the doors marked with blood.',
+					beats: [
+						'A lamb for every house, its blood on the doorposts, eaten in haste with loins girded.',
+						'At midnight the firstborn of Egypt die, from Pharaoh’s son to the captive’s in the dungeon.',
+						'Pharaoh, at night: “Rise up, and get you forth.”',
+						'Parallel: the angel of the LORD goes out by night through the Assyrian camp, and in the morning a hundred and eighty-five thousand are dead.'
+					],
+					next: 'Hezekiah falls sick…!'
 				},
 				{
 					title: 'Envoys',
@@ -668,6 +931,20 @@ export const kings: Outline = {
 					next: 'Pharaoh Necho marches north…!'
 				},
 				{
+					title: 'The Book of the Law',
+					ko: '율법책',
+					year: 'Deuteronomy 17; 31',
+					flashback: true,
+					hook: 'Moses had said that when Israel had a king, the king must write out the law with his own hand and read it every day.',
+					beats: [
+						'Beyond the Jordan, at the end of his life, Moses writes the law in a book.',
+						'The Levites put it beside the Ark: a witness against you.',
+						'The law of the king: not many horses, not many wives, not much silver and gold, and a copy of this book.',
+						'Parallel: three hundred years of kings ignored it. Josiah, eight years old when crowned, is the first who hears it read and tears his clothes.'
+					],
+					next: 'Pharaoh Necho marches north…!'
+				},
+				{
 					title: 'Megiddo',
 					ko: '므깃도',
 					year: '609 BC',
@@ -680,6 +957,20 @@ export const kings: Outline = {
 					],
 					death: 'Josiah',
 					next: 'Babylon wins at Carchemish…!'
+				},
+				{
+					title: 'By the Waters of Megiddo',
+					ko: '므깃도 물가',
+					year: 'Judges 5',
+					flashback: true,
+					hook: 'Megiddo, where Josiah fell, was the battlefield where the stars once fought for Israel.',
+					beats: [
+						'“The kings came and fought, then fought the kings of Canaan in Taanach by the waters of Megiddo.”',
+						'“They fought from heaven; the stars in their courses fought against Sisera.”',
+						'Deborah’s song ends: “So let all thine enemies perish, O LORD.”',
+						'Parallel: no stars fight for Josiah. The narrator, who loved him, gives him the best verdict of any king, and an arrow.'
+					],
+					next: 'Jeremiah dictates a scroll…!'
 				}
 			]
 		},
@@ -743,6 +1034,21 @@ export const kings: Outline = {
 					next: 'There is still one king of Judah alive in Babylon…!'
 				},
 				{
+					title: 'Samson’s Eyes',
+					ko: '삼손의 눈',
+					year: 'Judges 16',
+					flashback: true,
+					hook: 'Zedekiah was not the first strong man of Israel to be blinded and bound in bronze.',
+					beats: [
+						'Delilah, eleven hundred pieces of silver from each Philistine lord, three lies and the truth.',
+						'The razor. The Philistines put out his eyes and bind him with fetters of brass.',
+						'He grinds at the mill in the prison at Gaza. His hair begins to grow again.',
+						'The temple of Dagon. “Let me die with the Philistines.” Parallel: Zedekiah, eyes out, in fetters of brass, led to Babylon. The narrator leaves him there with no second chance.'
+					],
+					death: 'Samson',
+					next: 'In the cell in Babylon, years go by…!'
+				},
+				{
 					title: 'Bread',
 					ko: '빵',
 					year: '561 BC',
@@ -753,12 +1059,61 @@ export const kings: Outline = {
 						'He eats bread at the king’s table every day for the rest of his life.',
 						'The narrator, from very far up, notices a boy in Persia. In twenty-two years, the cups will go home.'
 					],
+					next: 'He remembers a prisoner in Egypt who sat at a king’s table…!'
+				},
+				{
+					title: 'Out of the Pit',
+					ko: '구덩이에서',
+					year: 'Genesis 39–41',
+					flashback: true,
+					hook: 'Joseph went down into a pit and then into a prison, and came out to sit beside a king.',
+					beats: [
+						'Sold into Egypt. Potiphar’s wife. The prison.',
+						'The butler and the baker. The butler forgets him two full years.',
+						'Pharaoh’s dream of fat and lean cattle. Joseph is shaved, changed, and set over all Egypt with the king’s ring.',
+						'Parallel: Evil-merodach lifts up the head of Jehoiachin out of prison, changes his prison garments, and gives him a seat at his table all the days of his life.'
+					],
+					next: 'Where it began, in Ur of the Chaldees…!'
+				},
+				{
+					title: 'Get Thee Out',
+					ko: '너는 떠나라',
+					year: 'Genesis 12; 15',
+					flashback: true,
+					hook: 'The story of Israel began in Chaldea, with a man told to leave it.',
+					beats: [
+						'Abram in Ur of the Chaldees. “Get thee out of thy country, and from thy kindred.”',
+						'He goes, not knowing where.',
+						'At night God brings him outside: “Look now toward heaven, and tell the stars. So shall thy seed be.” He believes, and it is counted to him for righteousness.',
+						'Parallel: the exiles are back where Abraham started. Jehoiachin tells the guard that his people have been taken out of the land once before, and promised it.'
+					],
+					next: 'One promise is left that no king has broken…!'
+				},
+				{
+					title: 'A House Forever',
+					ko: '영원한 집',
+					year: '2 Samuel 7',
+					flashback: true,
+					hook: 'David wanted to build God a house, and God said he would build David one instead.',
+					beats: [
+						'David in his cedar palace, the Ark in a tent.',
+						'Nathan, by night: “He shall build an house for my name, and I will stablish the throne of his kingdom for ever.”',
+						'David sits before the LORD: “Who am I, O Lord GOD?”',
+						'The last scene of the series. Every king in the book has failed, the Temple is ash, the last heir eats at a foreign table. The promise has not been withdrawn. The guard asks who the king will be. Jehoiachin does not know. The kingdom of the Lord is still waiting for its king.'
+					],
 					next: 'THE END. A herdsman’s son in Anshan is about to change everything. Continue in Shahanshah…!'
 				}
 			]
 		}
 	],
 	themes: [
+		{
+			title: 'The memory of everything before',
+			body: [
+				'Every series in this collection carries flashbacks to the age before it, for parallels. Here they run all the way back: Creation, Eden, Cain, the Flood, Babel, the patriarchs, the Exodus, the Judges, Ruth and David. Each one sits beside the episode it echoes: Aaron’s calf beside Jeroboam’s, Sisera’s mother at her window beside Jezebel at hers, Samson in bronze fetters beside Zedekiah in his.',
+				'The frame is an exile telling it. Jehoiachin, carried to Babylon at eighteen, tells a guard the story from the first light. The series ends where Abraham began, in Chaldea, with one promise to David still standing.'
+			]
+		},
 		{
 			title: 'Prophet against king',
 			body: [
@@ -804,6 +1159,10 @@ export const kings: Outline = {
 		{ plant: 'The Temple vessels taken in 586.', payoff: 'Returned by Cyrus (Shahanshah).' }
 	],
 	timeline: [
+		{ year: 'Genesis', text: 'Creation, Eden, the Flood, Babel; Abraham leaves Ur (flashbacks).', group: 'Before' },
+		{ year: 'Exodus', text: 'Passover, Sinai, the calf, the tent; Moses dies on Nebo (flashbacks).', group: 'Before' },
+		{ year: 'c. 1200–1050 BC', text: 'The Judges: Deborah, Samson; Ruth (flashbacks).', group: 'Before' },
+		{ year: 'c. 1000 BC', text: 'David, Bathsheba, the promise of a house forever (flashbacks).', group: 'Before' },
 		{ year: 'c. 970 BC', text: 'Solomon king.' },
 		{ year: 'c. 960 BC', text: 'Temple completed.' },
 		{ year: '931 BC', text: 'Kingdom divides: Rehoboam (Judah), Jeroboam (Israel).' },
@@ -821,6 +1180,7 @@ export const kings: Outline = {
 		{ year: '539 BC', text: 'Cyrus takes Babylon (Shahanshah).' }
 	],
 	sources: [
+		{ title: 'Genesis to 2 Samuel', body: ['The flashbacks: Genesis (creation to Joseph), Exodus, Deuteronomy, Joshua, Judges, Ruth and 2 Samuel, kept to the text. Quotations are from the King James Version.'] },
 		{ title: '1 and 2 Kings', body: ['The main narrative, written from Judah with a theological verdict on every king.'] },
 		{ title: '1 and 2 Chronicles', body: ['A later retelling focused on Judah; adds Manasseh’s repentance and more on Hezekiah.'] },
 		{ title: 'Isaiah 36–39, Jeremiah, Lamentations', body: ['The prophets’ side of the Assyrian siege and the fall.'] },
@@ -858,6 +1218,8 @@ export const kings: Outline = {
 		'The location and historicity of Sheba.'
 	],
 	invented: [
+		'The frame: Jehoiachin telling the story to a Babylonian guard. Scripture records his exile and his release, not what he said in prison.',
+		'The placing of each flashback beside the episode it parallels; the parallels are drawn by the series, though many are drawn by the text itself (Aaron’s and Jeroboam’s identical words, the Jordan crossings, the fetters of brass).',
 		'Dialogue beyond the text.',
 		'The narrator’s glance at Persia in the last episode.',
 		'Inner lives of Jezebel and Athaliah, which the text is hostile to.'
