@@ -9,7 +9,7 @@ order: 20
 
 Every character has a rules file at `docs/characters/<id>.md`, like a small `CLAUDE.md` for that one person. It says what must always hold when they are written or drawn: weapon, how they hold it, fighting style, steed, armour and colours, marks, what never appears. Read it before writing or drawing them.
 
-Heewon's examples, which the files now carry: Gyebek holds his sword backwards (reverse grip) and it is single-edged; his horse is the black Gomanari. Yushin holds the treasure sword upright; his horse is always white.
+Heewon's examples, which the files now carry: Gyebek holds his sword backwards (reverse grip) and it is single-edged; his horse is the black Gomanari. Yushin holds the treasure sword upright (the Fish sword of his house, which became the treasure sword when the stars blessed it in the cave); his horse is always white.
 
 ## Why
 

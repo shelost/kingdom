@@ -61,7 +61,7 @@ Marshal of Silla, Silla. Read this before writing or drawing Kim Yushin. Wiki pr
 ## Also holds
 
 - **He holds the sword upright.** Forward grip, the blade standing up, the body square and upright behind it: the opposite of Gyebek's backhand hold. CANON (Heewon, 2026-12-16; the `fighting` line above gives the square upright stance).
-- **His sword is the treasure sword.** CANON (Heewon, 2026-12-16). In the repo the same blade is named the Fish sword 어검, called the Sword of Silla, handed down from Muryuk and Seohyeon (`swords.ts`, `sword-fish`). It is one sword, never two.
+- **His sword is the treasure sword 보검.** It is the Fish sword 어검 of his house: it became the treasure sword when the stars blessed it in the cave. One blade, two names, never two swords. Before the cave call it the Fish sword; after, the treasure sword. CANON (Heewon, 2026-12-16). RECORD: the Samguk Sagi's life of Yushin has starlight come down on his treasure sword in a cave. INVENTION: that this sword is the Gaya fish sword of Muryuk and Seohyeon (`swords.ts`, `sword-fish`).
 - **His horse is always white.** CANON (Heewon, 2026-12-16). Hangyul (629 to 647) and Hanseul (from 647) are pure white in the visual canon. OPEN: the first horse, Hanbyul (until 612), is still a dark bay in the episode's still and a dark chestnut in the visual canon. Until Heewon settles it, do not paint a new picture of Hanbyul without asking.
 - **White against black.** At Hwangsan his white horse against Gyebek's black Gomanari is the picture. (Visual canon, `animals.hanseul`.)
 - **He stands.** He never sits in lotus and never holds prayer beads. (Visual canon `never`; `people.ts`, `ideologyNote`.)
