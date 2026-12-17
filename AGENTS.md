@@ -46,6 +46,7 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 ## Rules every agent keeps
 
 - **The style canon is binding.** `.cursor/rules/worldbuilding.mdc` (cosmos, faiths, what not to spend early), `story-script-style.mdc` (prose and voices), `chronicle-image-style.mdc` (stills), and the others. Visual facts per person and place come from `src/lib/data/visual-canon.json` through `scripts/visual-canon.mjs`.
+- **Each character has a rules file.** Before writing or drawing someone, read `docs/characters/<id>.md`: weapon and grip, fighting style, steed, armour, colours, marks, and what never appears. `docs/characters/README.md` says how the files are kept.
 - **Names, dates and the cast** live in `src/lib/people.ts`. The story lives in `src/lib/data/story.json`.
 - **Musok is never a leftover.** Musok and Buddhism are both living faiths through the wars (see the worldbuilding rule).
 - **Mark what is real.** Readers will learn history from this. Keep clear, in the wiki and in your own work, what is record (Samguk Sagi, Samguk Yusa), what is legend, and what is invention.
