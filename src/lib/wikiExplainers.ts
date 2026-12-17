@@ -172,7 +172,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'idea',
 				label: 'Ideas',
-				body: 'Shelved by faith — Musok Gȧps and Gŭt, Buddhist Ilsim and the Precepts. KFA Ideas hides the TGK shelf.'
+				body: 'Shelved by faith — Musok Gȧaps and Gŭt, Buddhist Ilsim and the Precepts. KFA Ideas hides the TGK shelf.'
 			}
 		]
 	},

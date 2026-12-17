@@ -69,7 +69,7 @@ A thing goes where it **is**, not where it is used:
   - **Fact › Mythical:** Haemosu's crow cap, dragon sword and five-dragon chariot (recorded, as myth); Yushin's treasure sword (the record says starlight came down into it).
   - **Fiction › Historical:** Gyebek's sword (the sword is King Muryeong's, really excavated; that it was Gyebek's is ours); Bupmin's three-ring sword (a real Gyeongju form, given to him by us).
   - **Fact › Historical:** the excavated Gorikal, the Seven-Branched Sword, the Five Crow Blades (身佩五刀).
-  - **Fiction › Mythical:** Haewonmek's sword, Kangrim's death blade, the Gȧp.
+  - **Fiction › Mythical:** Haewonmek's sword, Kangrim's death blade, the Gȧap.
 - The data is `TRUTH_OF_ID` and the shelf rules in `src/lib/truth.ts`.
 
 ## Who carries what

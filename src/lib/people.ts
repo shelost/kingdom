@@ -13254,7 +13254,7 @@ export const CONCEPTS: Person[] = [
 		tagline: 'The norm of the first book. The Old Gods, by the end of it.',
 		quote: 'The knife stays on the wall. The temple does not own the wall.',
 		nature:
-			'The peninsula’s shamanism: mudang, knife, song, the mountain, the birth, the road west. A gut (Gŭt) works a Gȧp — a spiritual barrier between realms, always spelled Gȧp and said Gawp. It is not a peasant leftover waiting for a monk. In this century it is a religion with clients. Buddhism is the other one. They share cities. A king can fund a pagoda in the morning and send for a shaman before a gate opens. Nobody has to pick until Wonhyo, and even he does not make them pick. Deities in two bands: Hannim–Hwanung–Dangun above, and the three Class I realm keepers — Daebyul, Sobyul, Hallakgungi. Bari walked the road first; the Gukmu and Gesomun keep the crown’s mouth alive.',
+			'The peninsula’s shamanism: mudang, knife, song, the mountain, the birth, the road west. A gut (Gŭt) works a Gȧap — a spiritual barrier between realms, always spelled Gȧap and said Gawp. It is not a peasant leftover waiting for a monk. In this century it is a religion with clients. Buddhism is the other one. They share cities. A king can fund a pagoda in the morning and send for a shaman before a gate opens. Nobody has to pick until Wonhyo, and even he does not make them pick. Deities in two bands: Hannim–Hwanung–Dangun above, and the three Class I realm keepers — Daebyul, Sobyul, Hallakgungi. Bari walked the road first; the Gukmu and Gesomun keep the crown’s mouth alive.',
 		arc: 'Bari walked the road first. Every hut after her hangs her knife, whether or not the king believes in huts. Samsin is called for a birth. Kangrim and Haewonmek are what the road looks like when a death will not close. The kingdoms do not keep this the same way. Goguryeo has one Gukmu for the crown — the state shaman — and Yeon Gesomun, who kills a court, leaves her alive. Baekje has no single state shaman. Each great clan keeps its own, and the Buyeo royals keep theirs and actually ask. Silla puts the bone ranks in the temples and leaves the yards and the mountains to the huts. Tamla tells the whole chart and lends Sabi a reader Euija treats as theatre. Wonhyo does not burn any of this. The books call his union Ilsim. The road, which had the older word, calls it Hanmaum. A mountain spirit and a Buddha are two gates of one mind. After the wars, a conquered house can keep its shaman and still hear the drum. Over that same story the huts get quieter. Nobody issues a ban. People start saying the Old Gods, and they say it sideways, the way you name a room you have stopped entering. In the next book Kyun Hwon’s house still asks. After that house, the crown does not.',
 		events: [
 			{ label: 'Bari’s return is the first rite. The huts descend from it.' },
@@ -13267,7 +13267,7 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'gap',
-		name: 'Gȧp',
+		name: 'Gȧap',
 		korean: 'ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13278,23 +13278,23 @@ export const CONCEPTS: Person[] = [
 		groups: ['musok'],
 		color: '#6b3a4a',
 		title: 'A spiritual barrier between realms',
-		tagline: 'Always Gȧp. Pronounced Gawp. The wall a gut tries to cross or raise.',
-		quote: 'The living and the dead do not share a road until someone cuts a Gȧp — or seals one.',
+		tagline: 'Always Gȧap. Pronounced Gawp. The wall a gut tries to cross or raise.',
+		quote: 'The living and the dead do not share a road until someone cuts a Gȧap — or seals one.',
 		nature:
-			'Gȧp (ᄀᆞᆸ) is a spiritual barrier between realms. Spell it Gȧp every time — never Gap, never gap. Say it Gawp. A Gȧp is not a place on a map. It is the seal that keeps one court from bleeding into another: heaven from earth, the living world from the dead, birth from the early dead. More than one Gȧp stands at once. Gods raise the great ones. Shamans spend a gut trying to cross a Gȧp that is already there, or to erect a new one where the road is too open.',
-		arc: 'Heaven–Earth King draws the first great seal when the two suns and two moons still share one road — the Heaven–Earth Gȧp. When he retires, Daebyul and Sobyul finish the border the flower wager left half-drawn: the Overworld–Underworld Gȧp between 이승 and 저승. Daebyul then raises two more seals on the warm side: the Human–Spirit Gȧp and the Human–Nature Gȧp. At a birth the mudang works a third kind. She tries to raise a Birth–Death Gȧp between Samsin and Gusamsin, so the life flower stays on the warm side and the early-dead road stays shut. A gut that fails leaves the house open. A gut that holds is a Gȧp the child never has to see.',
+			'Gȧap (ᄀᆞᆸ) is a spiritual barrier between realms. Spell it Gȧap every time — never Gap, never gap. Say it Gawp. A Gȧap is not a place on a map. It is the seal that keeps one court from bleeding into another: heaven from earth, the living world from the dead, birth from the early dead. More than one Gȧap stands at once. Gods raise the great ones. Shamans spend a gut trying to cross a Gȧap that is already there, or to erect a new one where the road is too open.',
+		arc: 'Heaven–Earth King draws the first great seal when the two suns and two moons still share one road — the Heaven–Earth Gȧap. When he retires, Daebyul and Sobyul finish the border the flower wager left half-drawn: the Overworld–Underworld Gȧap between 이승 and 저승. Daebyul then raises two more seals on the warm side: the Human–Spirit Gȧap and the Human–Nature Gȧap. At a birth the mudang works a third kind. She tries to raise a Birth–Death Gȧap between Samsin and Gusamsin, so the life flower stays on the warm side and the early-dead road stays shut. A gut that fails leaves the house open. A gut that holds is a Gȧap the child never has to see.',
 		events: [
-			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧp while living and dead still share one road.' },
-			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧp after the flower wager.' },
-			{ label: 'At births, shamans attempt a Birth–Death Gȧp between Samsin and Gusamsin.' }
+			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧap while living and dead still share one road.' },
+			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧap after the flower wager.' },
+			{ label: 'At births, shamans attempt a Birth–Death Gȧap between Samsin and Gusamsin.' }
 		],
 		aliases: [
-			'Gȧp',
+			'Gȧap',
 			'Gap',
 			'gap',
 			'Gawp',
 			'ᄀᆞᆸ',
-			'the Gȧp',
+			'the Gȧap',
 			'spiritual barrier',
 			'realm barrier'
 		]
@@ -13311,23 +13311,23 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'other',
 		groups: ['musok'],
 		color: '#6b3a4a',
-		title: 'A shamanic rite that works a Gȧp',
-		tagline: 'Knife, drum, song. The mudang crosses a Gȧp — or tries to raise one.',
-		quote: 'You do not pray at a Gȧp. You cut one, or you hold one.',
+		title: 'A shamanic rite that works a Gȧap',
+		tagline: 'Knife, drum, song. The mudang crosses a Gȧap — or tries to raise one.',
+		quote: 'You do not pray at a Gȧap. You cut one, or you hold one.',
 		nature:
-			'Gŭt (굿) is the shamanic ritual of the huts. Spell it Gŭt. A mudang does not only call a god into the room. During the gut she works a Gȧp: she tries to cross a barrier that already stands between realms, or to erect a new Gȧp where the living and the dead, birth and early death, are too close. The knife, the drum, and the song are tools for that crossing. Fail, and the house stays open. Hold, and a Gȧp the family cannot see is what they paid for.',
-		arc: 'Bari walked the road first; every gut after her hangs her knife. Samsin’s births and Kangrim’s fetches are what the roads look like when no mudang is holding the line. In Goguryeo the Gukmu keeps the crown’s gut. In Baekje each clan keeps its own. In Silla the yards and the mountains keep theirs while the bone ranks fund temples. A gut that only entertains is theatre. A gut that matters leaves a Gȧp standing when the drum stops.',
+			'Gŭt (굿) is the shamanic ritual of the huts. Spell it Gŭt. A mudang does not only call a god into the room. During the gut she works a Gȧap: she tries to cross a barrier that already stands between realms, or to erect a new Gȧap where the living and the dead, birth and early death, are too close. The knife, the drum, and the song are tools for that crossing. Fail, and the house stays open. Hold, and a Gȧap the family cannot see is what they paid for.',
+		arc: 'Bari walked the road first; every gut after her hangs her knife. Samsin’s births and Kangrim’s fetches are what the roads look like when no mudang is holding the line. In Goguryeo the Gukmu keeps the crown’s gut. In Baekje each clan keeps its own. In Silla the yards and the mountains keep theirs while the bone ranks fund temples. A gut that only entertains is theatre. A gut that matters leaves a Gȧap standing when the drum stops.',
 		events: [
 			{ label: 'Bari’s return becomes the pattern every later gut descends from.' },
-			{ label: 'A birth gut attempts a Birth–Death Gȧp between Samsin and Gusamsin.' },
-			{ year: 642, label: 'Yeon spares the Gukmu — the crown’s mouth for the gut that holds Goguryeo’s Gȧps.' }
+			{ label: 'A birth gut attempts a Birth–Death Gȧap between Samsin and Gusamsin.' },
+			{ year: 642, label: 'Yeon spares the Gukmu — the crown’s mouth for the gut that holds Goguryeo’s Gȧaps.' }
 		],
 		aliases: ['Gŭt', 'Gut', 'gut', '굿', 'shamanic ritual', 'mudang rite', 'the gut']
 	},
 	{
 		id: 'gap-heaven-earth',
 		avatar: '/cpt_gap_heaven_earth.jpg',
-		name: 'Heaven–Earth Gȧp',
+		name: 'Heaven–Earth Gȧap',
 		korean: '천지ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13340,24 +13340,24 @@ export const CONCEPTS: Person[] = [
 		title: 'The first great seal — raised by Heaven–Earth King',
 		tagline: 'When two suns and two moons still shared one road, he cut heaven from earth.',
 		nature:
-			'The Heaven–Earth Gȧp is the barrier Heaven–Earth King raises while living spirits and people still walk the same road under two suns and two moons. Spell it Gȧp. It is the first of the named seals: heaven above, earth below, no longer one mixed court.',
-		arc: 'Before the flower wager, before Daebyul takes the dead and Sobyul the living, the retired king’s earlier work is this Gȧp. Hannim stays above it. The Three Realms arrange themselves under it. Later guts remember the cut even when they cannot name the king who made it.',
+			'The Heaven–Earth Gȧap is the barrier Heaven–Earth King raises while living spirits and people still walk the same road under two suns and two moons. Spell it Gȧap. It is the first of the named seals: heaven above, earth below, no longer one mixed court.',
+		arc: 'Before the flower wager, before Daebyul takes the dead and Sobyul the living, the retired king’s earlier work is this Gȧap. Hannim stays above it. The Three Realms arrange themselves under it. Later guts remember the cut even when they cannot name the king who made it.',
 		events: [
-			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧp.' },
+			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧap.' },
 			{ label: 'He retires. The twins inherit living and dead beneath that seal.' }
 		],
 		aliases: [
-			'Heaven–Earth Gȧp',
+			'Heaven–Earth Gȧap',
 			'Heaven-Earth Gap',
 			'Heaven Earth Gap',
 			'천지ᄀᆞᆸ',
-			'HEK’s Gȧp'
+			'HEK’s Gȧap'
 		]
 	},
 	{
 		id: 'gap-over-under',
 		avatar: '/cpt_gap_over_under.jpg',
-		name: 'Overworld–Underworld Gȧp',
+		name: 'Overworld–Underworld Gȧap',
 		korean: '이승저승ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13370,24 +13370,24 @@ export const CONCEPTS: Person[] = [
 		title: 'The border of 이승 and 저승 — set by Daebyul and Sobyul',
 		tagline: 'After the flower wager, the brothers finish the wall between warm and cold.',
 		nature:
-			'The Overworld–Underworld Gȧp is the barrier between the Land of the Living (이승) and the Land of the Dead (저승). Spell it Gȧp. Daebyul and Sobyul raise it together after the flower wager splits their father’s charge: one keeps the warm side, one the cold, and the Gȧp is what stops the two courts from bleeding back into one road.',
-		arc: 'Sobyul takes 이승 by a cheat and still cannot govern ghosts cleanly. Daebyul takes 저승 and makes the law below run clear. The Gȧp between them is the agreement neither brother says aloud. Kangrim and Haewonmek fetch across it. A gut that tries to cross it without leave is what gets a house talked about.',
+			'The Overworld–Underworld Gȧap is the barrier between the Land of the Living (이승) and the Land of the Dead (저승). Spell it Gȧap. Daebyul and Sobyul raise it together after the flower wager splits their father’s charge: one keeps the warm side, one the cold, and the Gȧap is what stops the two courts from bleeding back into one road.',
+		arc: 'Sobyul takes 이승 by a cheat and still cannot govern ghosts cleanly. Daebyul takes 저승 and makes the law below run clear. The Gȧap between them is the agreement neither brother says aloud. Kangrim and Haewonmek fetch across it. A gut that tries to cross it without leave is what gets a house talked about.',
 		events: [
 			{ label: 'The flower wager splits living and dead.' },
-			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧp.' }
+			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧap.' }
 		],
 		aliases: [
-			'Overworld–Underworld Gȧp',
+			'Overworld–Underworld Gȧap',
 			'Overworld-Underworld Gap',
-			'Living–Dead Gȧp',
+			'Living–Dead Gȧap',
 			'이승저승ᄀᆞᆸ',
-			'이승–저승 Gȧp'
+			'이승–저승 Gȧap'
 		]
 	},
 	{
 		id: 'gap-birth-death',
 		avatar: '/cpt_gap_birth_death.jpg',
-		name: 'Birth–Death Gȧp',
+		name: 'Birth–Death Gȧap',
 		korean: '생사ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13400,23 +13400,23 @@ export const CONCEPTS: Person[] = [
 		title: 'The seal between Samsin and Gusamsin — attempted at every birth',
 		tagline: 'During the gut a shaman tries to raise it. Hold, and the life flower stays warm.',
 		nature:
-			'The Birth–Death Gȧp is the barrier a mudang tries to erect between Samsin (life and birth) and Gusamsin (the early dead). Spell it Gȧp. It is not a god’s finished wall. It is the work of a gut at a birth: keep the life flower on Samsin’s side, and keep Gusamsin’s road shut until fifteen.',
-		arc: 'Heaven–Earth King once made the sisters grow one flower each. Samsin won birth; Gusamsin kept the children who never reach fifteen. Every later birth gut is a smaller echo of that cut. The shaman drums, knives, and sings to raise a Birth–Death Gȧp for this child, this house, this night. When it holds, the grandmothers say Samsin Halmang came. When it fails, Gusamsin Halmang already has a name.',
+			'The Birth–Death Gȧap is the barrier a mudang tries to erect between Samsin (life and birth) and Gusamsin (the early dead). Spell it Gȧap. It is not a god’s finished wall. It is the work of a gut at a birth: keep the life flower on Samsin’s side, and keep Gusamsin’s road shut until fifteen.',
+		arc: 'Heaven–Earth King once made the sisters grow one flower each. Samsin won birth; Gusamsin kept the children who never reach fifteen. Every later birth gut is a smaller echo of that cut. The shaman drums, knives, and sings to raise a Birth–Death Gȧap for this child, this house, this night. When it holds, the grandmothers say Samsin Halmang came. When it fails, Gusamsin Halmang already has a name.',
 		events: [
 			{ label: 'Heaven–Earth King names Samsin and Gusamsin after the flower contest.' },
-			{ label: 'Birth guts attempt a Birth–Death Gȧp between them.' }
+			{ label: 'Birth guts attempt a Birth–Death Gȧap between them.' }
 		],
 		aliases: [
-			'Birth–Death Gȧp',
+			'Birth–Death Gȧap',
 			'Birth-Death Gap',
 			'생사ᄀᆞᆸ',
-			'Samsin–Gusamsin Gȧp'
+			'Samsin–Gusamsin Gȧap'
 		]
 	},
 	{
 		id: 'gap-human-spirit',
 		avatar: '/cpt_gap_human_spirit.jpg',
-		name: 'Human–Spirit Gȧp',
+		name: 'Human–Spirit Gȧap',
 		korean: '인령ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13427,24 +13427,24 @@ export const CONCEPTS: Person[] = [
 		groups: ['gaps'],
 		color: '#5a4a6b',
 		title: 'People from spirits — raised by Daebyul',
-		tagline: 'The dead stop walking the living road. Spell it Gȧp.',
+		tagline: 'The dead stop walking the living road. Spell it Gȧap.',
 		nature:
-			'The Human–Spirit Gȧp is the barrier Daebyul raises so ordinary people and spirits no longer share one road. Spell it Gȧp. Before it, ghosts and neighbours could not be told apart. After it, the living yard is for the living, and the night road is for the dead.',
-		arc: 'When Sobyul cannot quiet the talking dead among the living, Daebyul comes up and finishes the cut. The Human–Spirit Gȧp is that work. Kangrim and Haewonmek fetch across it. A gut that tries to open it without leave is what a village remembers.',
+			'The Human–Spirit Gȧap is the barrier Daebyul raises so ordinary people and spirits no longer share one road. Spell it Gȧap. Before it, ghosts and neighbours could not be told apart. After it, the living yard is for the living, and the night road is for the dead.',
+		arc: 'When Sobyul cannot quiet the talking dead among the living, Daebyul comes up and finishes the cut. The Human–Spirit Gȧap is that work. Kangrim and Haewonmek fetch across it. A gut that tries to open it without leave is what a village remembers.',
 		events: [
-			{ label: 'Daebyul raises the Human–Spirit Gȧp so spirits leave the living road.' }
+			{ label: 'Daebyul raises the Human–Spirit Gȧap so spirits leave the living road.' }
 		],
 		aliases: [
-			'Human–Spirit Gȧp',
+			'Human–Spirit Gȧap',
 			'Human-Spirit Gap',
 			'인령ᄀᆞᆸ',
-			'People–Spirit Gȧp'
+			'People–Spirit Gȧap'
 		]
 	},
 	{
 		id: 'gap-human-nature',
 		avatar: '/cpt_gap_human_nature.jpg',
-		name: 'Human–Nature Gȧp',
+		name: 'Human–Nature Gȧap',
 		korean: '인자연ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13455,18 +13455,18 @@ export const CONCEPTS: Person[] = [
 		groups: ['gaps'],
 		color: '#4a6b4a',
 		title: 'People from speaking nature — raised by Daebyul',
-		tagline: 'Trees, stones, and beasts fall quiet. Spell it Gȧp.',
+		tagline: 'Trees, stones, and beasts fall quiet. Spell it Gȧap.',
 		nature:
-			'The Human–Nature Gȧp is the barrier Daebyul raises so the living world stops answering in human words. Spell it Gȧp. Before it, trees argued and stones warned. After it, nature keeps its own counsel, and people keep theirs.',
-		arc: 'Sobyul begs help with the talking wilderness he cannot govern. Daebyul sets the Human–Nature Gȧp. The beasts go mute to human ears. The chronicle’s remaining speaking animals are the ones that crossed before the seal, or the ones a gut forces through it.',
+			'The Human–Nature Gȧap is the barrier Daebyul raises so the living world stops answering in human words. Spell it Gȧap. Before it, trees argued and stones warned. After it, nature keeps its own counsel, and people keep theirs.',
+		arc: 'Sobyul begs help with the talking wilderness he cannot govern. Daebyul sets the Human–Nature Gȧap. The beasts go mute to human ears. The chronicle’s remaining speaking animals are the ones that crossed before the seal, or the ones a gut forces through it.',
 		events: [
-			{ label: 'Daebyul raises the Human–Nature Gȧp; the talking trees fall quiet.' }
+			{ label: 'Daebyul raises the Human–Nature Gȧap; the talking trees fall quiet.' }
 		],
 		aliases: [
-			'Human–Nature Gȧp',
+			'Human–Nature Gȧap',
 			'Human-Nature Gap',
 			'인자연ᄀᆞᆸ',
-			'People–Nature Gȧp'
+			'People–Nature Gȧap'
 		]
 	},
 	{
@@ -15014,14 +15014,14 @@ export const GROUPS: Person[] = [
 	},
 	{
 		id: 'gaps',
-		name: 'The Gȧps',
+		name: 'The Gȧaps',
 		korean: 'ᄀᆞᆸ들',
 		entity: 'group',
 		kingdom: 'other',
 		title: 'Named barriers between realms',
-		tagline: 'Heaven–Earth · Over–Under · Birth–Death · Human–Spirit · Human–Nature. Always Gȧp, said Gawp.',
-		arc: 'A list of the chronicle’s named Gȧps. Heaven–Earth King raises the Heaven–Earth Gȧp. Daebyul and Sobyul set the Overworld–Underworld Gȧp between 이승 and 저승. Daebyul alone raises the Human–Spirit Gȧp and the Human–Nature Gȧp so people, spirits, and speaking wilderness no longer share one road. At births, shamans attempt a Birth–Death Gȧp between Samsin and Gusamsin. A gut is how a mudang crosses or erects one. Spell every seal Gȧp.',
-		aliases: ['The Gȧps', 'The Gaps', 'Gȧps', 'Gaps', 'ᄀᆞᆸ들', 'named Gȧps']
+		tagline: 'Heaven–Earth · Over–Under · Birth–Death · Human–Spirit · Human–Nature. Always Gȧap, said Gawp.',
+		arc: 'A list of the chronicle’s named Gȧaps. Heaven–Earth King raises the Heaven–Earth Gȧap. Daebyul and Sobyul set the Overworld–Underworld Gȧap between 이승 and 저승. Daebyul alone raises the Human–Spirit Gȧap and the Human–Nature Gȧap so people, spirits, and speaking wilderness no longer share one road. At births, shamans attempt a Birth–Death Gȧap between Samsin and Gusamsin. A gut is how a mudang crosses or erects one. Spell every seal Gȧap.',
+		aliases: ['The Gȧaps', 'The Gaps', 'Gȧaps', 'Gaps', 'ᄀᆞᆸ들', 'named Gȧaps']
 	},
 	{
 		id: 'buddhistgods',

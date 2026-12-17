@@ -329,7 +329,7 @@ export const IDEA_FAITH_SECTIONS: readonly {
 	ko: string;
 	sub: string;
 }[] = [
-	{ id: 'musok', en: 'Musok', ko: '무속', sub: 'Gȧps, Gŭt, and the seals of the peninsula' },
+	{ id: 'musok', en: 'Musok', ko: '무속', sub: 'Gȧaps, Gŭt, and the seals of the peninsula' },
 	{ id: 'buddhism', en: 'Buddhism', ko: '불교', sub: 'Ilsim, the Precepts, the sutra road' },
 	{ id: 'daoism', en: 'Daoism', ko: '도교', sub: '' },
 	{ id: 'confucianism', en: 'Confucianism', ko: '유교', sub: '' },
