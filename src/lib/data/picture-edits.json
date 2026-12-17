@@ -1,4 +1,11 @@
 {
-	"updatedAt": "",
-	"edits": {}
+	"updatedAt": "2026-12-17T17:36:36.440Z",
+	"edits": {
+		"cue:sobyeol-red-star-palm": {
+			"hidden": true
+		},
+		"cue:daebyeol-blue-star-palm": {
+			"hidden": true
+		}
+	}
 }
