@@ -18,7 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { promptOfPng, readPrompts, writePrompts } from './concept-prompts.mjs';
+import { promptOfPng, readPrompts, setModels, writePrompts } from './concept-prompts.mjs';
 
 const dir = process.argv[2];
 if (!dir || !fs.existsSync(dir)) {
@@ -84,6 +84,7 @@ for (const a of entries) {
 	saved++;
 }
 
+setModels(entries, prompts);
 fs.writeFileSync(JSON_PATH, JSON.stringify(entries, null, '\t') + '\n');
 writePrompts(prompts);
 console.log(`Saved ${saved}.`);
