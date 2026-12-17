@@ -23,6 +23,7 @@
 		l3kPicture,
 		orphanPicture,
 		pictureSrc,
+		kingsPictures,
 		sourceLabel,
 		type PicSource,
 		type Picture
@@ -74,8 +75,9 @@
 	 * Both are `Picture`s, so the orders, the filters, the labels and the ages on the edge serve either.
 	 * `?tab=concept` opens the concept tab; `/concept` sends readers there.
 	 */
-	type Tab = 'stills' | 'concept';
-	let tab = $state<Tab>(page.url.searchParams.get('tab') === 'concept' ? 'concept' : 'stills');
+	type Tab = 'stills' | 'concept' | 'kings';
+	const tabParam = page.url.searchParams.get('tab');
+	let tab = $state<Tab>(tabParam === 'concept' || tabParam === 'kings' ? tabParam : 'stills');
 	function setTab(t: Tab) {
 		if (tab === t) return;
 		tab = t;
@@ -85,7 +87,7 @@
 		selecting = false;
 		selected.clear();
 		const url = new URL(page.url);
-		if (t === 'concept') url.searchParams.set('tab', 'concept');
+		if (t !== 'stills') url.searchParams.set('tab', t);
 		else url.searchParams.delete('tab');
 		replaceState(url, page.state);
 		window.scrollTo({ top: 0 });
@@ -131,6 +133,9 @@
 	 */
 	const artBase = conceptPictures(CONCEPT_ART);
 	const art = $derived(artBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
+	/** The Kings series: 1 and 2 Kings, with flashbacks back to Genesis. Hung by year, BC. */
+	const kingsBase = kingsPictures();
+	const kings = $derived(kingsBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
 	/** Among pictures of one place and year, the edited `rank`, else the place in the list it came in. */
 	const rankOf = (a: Picture) => a.rank ?? baseRank.get(a.key) ?? 0;
 	/** Story order: age and sub-era, then year, then rank. */
@@ -163,9 +168,11 @@
 		...orphans.filter((o) => !editUi.removedOrphanIds.has(o.id)).map(orphanPicture).filter(present)
 	]);
 	const stills = $derived(stillsBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
-	const baseRank = $derived(new Map([...artBase.map((p, i) => [p.key, i] as const), ...stillsBase.map((p, i) => [p.key, i] as const)]));
+	const baseRank = $derived(
+		new Map([...artBase, ...kingsBase, ...stillsBase].map((p, i) => [p.key, i] as const))
+	);
 	/** The picture as it came in, before any edit: an edit that sets a field back to this drops it. */
-	const baseOf = $derived(new Map([...artBase, ...stillsBase].map((p) => [p.ek, p as unknown as Record<string, unknown>])));
+	const baseOf = $derived(new Map([...artBase, ...kingsBase, ...stillsBase].map((p) => [p.ek, p as unknown as Record<string, unknown>])));
 
 	/** Filters; '' is no filter. `source` is a shelf (or "starred") on the stills tab, a model on the concept tab. */
 	let theme = $state('');
@@ -181,10 +188,12 @@
 	const hung = $derived(
 		tab === 'concept'
 			? art.filter((a) => !a.hidden)
-			: stills.filter((a) => !a.hidden && (source === 'unused') === (a.source === 'unused'))
+			: tab === 'kings'
+				? kings.filter((a) => !a.hidden)
+				: stills.filter((a) => !a.hidden && (source === 'unused') === (a.source === 'unused'))
 	);
 	const matchSource = (a: Picture) =>
-		!source || (source === 'starred' ? starred(a) : tab === 'concept' ? a.model === source : a.source === source);
+		!source || (source === 'starred' ? starred(a) : tab !== 'stills' ? a.model === source : a.source === source);
 	const picked = $derived.by(() => {
 		const q = query.trim().toLowerCase();
 		return hung.filter(
@@ -205,7 +214,7 @@
 	const filtersOn = $derived([theme, nation, who, period, source, kind].filter(Boolean).length);
 	/** What the source filter offers on this tab, with counts. */
 	const sources = $derived.by(() => {
-		if (tab === 'concept') {
+		if (tab !== 'stills') {
 			const n = new Map<string, number>();
 			for (const a of hung) n.set(a.model ?? '', (n.get(a.model ?? '') ?? 0) + 1);
 			return [...n].toSorted((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, label: id, count }));
@@ -432,7 +441,8 @@
 	const countOf = (k: ConceptKind) => hung.filter((a) => a.kind === k).length;
 	const tabCount = $derived({
 		stills: stills.filter((a) => a.source !== 'unused' && !a.hidden).length,
-		concept: art.filter((a) => !a.hidden).length
+		concept: art.filter((a) => !a.hidden).length,
+		kings: kings.filter((a) => !a.hidden).length
 	});
 
 	/*
@@ -1037,7 +1047,7 @@
 />
 
 <svelte:head>
-	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : ''} · King for All</title>
+	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : tab === 'kings' ? (ko ? ' · 열왕기' : ' · Kings') : ''} · King for All</title>
 	<meta
 		name="description"
 		content={ko
@@ -1122,7 +1132,11 @@
 	<header class="head">
 		<h1>{ko ? '그림' : 'Images'}</h1>
 		<p class="lede">
-			{#if tab === 'concept'}
+			{#if tab === 'kings'}
+				{ko
+					? '새 이야기 「열왕기」: 솔로몬부터 바빌론 포로까지, 창세기까지 거슬러 오르는 회상과 함께. 중요한 순간들을 그린 장면이다.'
+					: 'A new series, Kings: 1 and 2 Kings, from Solomon to the exile in Babylon, with flashbacks all the way back to Genesis. Its key moments, in the order they happened.'}
+			{:else if tab === 'concept'}
 				{ko
 					? '하늘과 땅이 열린 날부터 북쪽 굴의 마지막 밤까지, 일어난 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'
 					: 'From the opening of heaven and earth to the last night in a northern cave, in the order it happened. These are studies made in Midjourney, not the story’s finished stills.'}
@@ -1134,7 +1148,7 @@
 		</p>
 	</header>
 
-	{#if tabCount.stills || tabCount.concept}
+	{#if tabCount.stills || tabCount.concept || tab === 'kings'}
 		<div class="bar">
 			<div class="kinds" role="tablist">
 				<button type="button" role="tab" aria-selected={tab === 'stills'} onclick={() => setTab('stills')}>
@@ -1142,6 +1156,9 @@
 				</button>
 				<button type="button" role="tab" aria-selected={tab === 'concept'} onclick={() => setTab('concept')}>
 					{ko ? '콘셉트' : 'Concept'} <span class="n">{tabCount.concept}</span>
+				</button>
+				<button type="button" role="tab" aria-selected={tab === 'kings'} onclick={() => setTab('kings')}>
+					{ko ? '열왕기' : 'Kings'} <span class="n">{tabCount.kings}</span>
 				</button>
 			</div>
 
@@ -1176,15 +1193,15 @@
 					</summary>
 					<div class="panel">
 						<label>
-							<span>{tab === 'concept' ? (ko ? '모델' : 'Model') : ko ? '출처' : 'Source'}</span>
+							<span>{tab !== 'stills' ? (ko ? '모델' : 'Model') : ko ? '출처' : 'Source'}</span>
 							<select bind:value={source} class:on={source}>
-								<option value="">{tab === 'concept' ? (ko ? '모든 모델' : 'Any model') : ko ? '이야기에 쓴 장면' : 'In the story'}</option>
+								<option value="">{tab !== 'stills' ? (ko ? '모든 모델' : 'Any model') : ko ? '이야기에 쓴 장면' : 'In the story'}</option>
 								{#each sources as x (x.id)}
 									<option value={x.id}>{x.label} · {x.count}</option>
 								{/each}
 							</select>
 						</label>
-						{#if tab === 'concept'}
+						{#if tab !== 'stills'}
 							<label>
 								<span>{ko ? '갈래' : 'Kind'}</span>
 								<select bind:value={kind} class:on={kind}>
@@ -1335,7 +1352,13 @@
 
 	{#if !hung.length}
 		<section class="empty">
-			<p>{ko ? '아직 걸린 그림이 없다. 고른 그림이 곧 여기 걸린다.' : 'Nothing is hung here yet. The starred pieces are on their way.'}</p>
+			<p>
+				{#if tab === 'kings'}
+					{ko ? '「열왕기」의 장면을 그리는 중이다. 곧 여기 걸린다.' : 'The stills for Kings are being painted. They will hang here soon.'}
+				{:else}
+					{ko ? '아직 걸린 그림이 없다. 고른 그림이 곧 여기 걸린다.' : 'Nothing is hung here yet. The starred pieces are on their way.'}
+				{/if}
+			</p>
 			<div class="ghosts" aria-hidden="true">
 				{#each [1.25, 0.8, 1, 0.7] as r, i (i)}
 					<span style:aspect-ratio={1 / r}></span>

@@ -56,6 +56,9 @@ export type Picture = ConceptArt & {
 	still?: StillInfo;
 };
 
+import kingsRaw from '$lib/data/kings.json';
+export const KINGS_ART = kingsRaw as unknown as ConceptArt[];
+
 const fileNameOf = (src: string, fallback: string) => (src.split('?')[0] ?? '').split('/').pop() || fallback;
 
 /** "660", "57 BC", "-37", "−59–−38", "c. 612", "645–668" → the first year as a number (negative for BC). */
@@ -102,6 +105,14 @@ function nationsOf(people: string[]): string[] | undefined {
 
 export function conceptPictures(art: ConceptArt[] = CONCEPT_ART): Picture[] {
 	return art.map((a) => ({ ...a, key: `concept:${a.id}`, ek: `concept:${a.id}`, source: 'concept' as const, model: a.model ?? 'Midjourney' }));
+}
+
+/**
+ * The Kings series (1 and 2 Kings, with flashbacks back to Genesis): its key-moment stills, kept in
+ * `kings.json` in the concept shape (`file` in the concept bucket, or `url`). Year is BC, negative.
+ */
+export function kingsPictures(art: ConceptArt[] = KINGS_ART): Picture[] {
+	return art.map((a) => ({ ...a, key: `kings:${a.id}`, ek: `kings:${a.id}`, source: 'concept' as const, model: a.model ?? 'Midjourney' }));
 }
 
 export function cuePicture(im: StoryCueImage): Picture | null {
