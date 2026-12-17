@@ -834,7 +834,8 @@
 		const at = conceptPlace(p);
 		const era = at.era >= 0 ? CONCEPT_ERAS[at.era] : null;
 		const sub = era && at.sub >= 0 ? era.subs![at.sub] : null;
-		const parts = [era && (ko ? era.ko : era.en), sub && (ko ? sub.ko : sub.en)].filter(Boolean) as string[];
+		// with no year the age is the headline, so the detail starts at the sub-era
+		const parts = [p.year != null && era && (ko ? era.ko : era.en), sub && (ko ? sub.ko : sub.en)].filter(Boolean) as string[];
 		if (columnsView) {
 			const [bk, ck] = group.split('/');
 			const col = CONCEPT_COLUMNS[bk]?.find((c) => c.id === ck);
@@ -876,6 +877,8 @@
 					: { left: last.right, top: last.top, width: 0, height: last.height }
 				: { left: r.left, top: r.top + 28, width: r.width, height: 0 };
 		}
+		// keep the line on screen at the page's edges
+		line.left = Math.max(3, Math.min(line.left, innerWidth - 3 - line.width));
 		const patch = placePatch(drag.a, group, prev, next);
 		return { group, prev, next, line, patch, ...describe(drag.a, patch, group, prev, next) };
 	}
