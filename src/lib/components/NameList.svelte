@@ -140,13 +140,15 @@
 </section>
 
 <style lang="scss">
+	.names {
+		margin: 0 0 2.9rem;
+	}
 	.group-head {
 		margin: 1.1rem 0 0.45rem;
 		font-family: var(--ui);
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0;
 		color: var(--fg-faint);
 	}
 	.list {
@@ -154,12 +156,24 @@
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 0.4rem;
+		gap: 0.5rem;
 	}
 	.row {
-		border-left: 3px solid var(--kc);
-		border-radius: 0 0.4rem 0.4rem 0;
-		background: color-mix(in srgb, var(--kc) 7%, transparent);
+		position: relative;
+		border-radius: 0.8rem;
+		background: color-mix(in srgb, var(--kc) 6%, transparent);
+		transition: background 200ms var(--ease, ease);
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			top: 0.8rem;
+			bottom: 0.8rem;
+			width: 2px;
+			border-radius: 2px;
+			background: var(--kc);
+			opacity: 0.8;
+		}
 	}
 	.main {
 		display: grid;
@@ -170,7 +184,8 @@
 			'sub sub';
 		row-gap: 0.15rem;
 		width: 100%;
-		padding: 0.55rem 0.75rem 0.6rem;
+		padding: 0.7rem 0.95rem 0.75rem;
+		border-radius: inherit;
 		border: 0;
 		background: none;
 		color: inherit;
@@ -181,7 +196,7 @@
 			cursor: default;
 		}
 		&:not(:disabled):hover {
-			background: color-mix(in srgb, var(--kc) 6%, transparent);
+			background: color-mix(in srgb, var(--kc) 5%, transparent);
 		}
 	}
 	.kind {
@@ -190,10 +205,9 @@
 		align-items: center;
 		gap: 0.3rem;
 		font-family: var(--ui);
-		font-size: 0.68rem;
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 0.76rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
 		color: var(--kc);
 		& .icon {
 			font-size: 0.95rem;
@@ -251,9 +265,8 @@
 	.reading-tag {
 		margin-right: 0.35rem;
 		font-family: var(--ui);
-		font-size: 0.62rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 0.72rem;
+		letter-spacing: 0.01em;
 		color: var(--fg-faint);
 	}
 	.native {
