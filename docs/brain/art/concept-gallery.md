@@ -73,3 +73,10 @@ CANON (Heewon, 2026-12-17): "create a new cloudflare bucket for these concept im
 - Uploads go through wrangler, signed in once per machine with `npx wrangler login`: `npx wrangler r2 object put kingforall-concept/<id>.jpg --file <path> --remote --content-type image/jpeg`. `scripts/concept-import.mjs` does this for a whole folder. There are no S3 keys for this bucket in `.env`.
 - New liked batches go straight to the bucket. `static/concept/*.jpg` is in `.gitignore`, so a picture left there is not committed.
 - Renaming an entry's `file` means renaming the object too (put the new name, then delete the old).
+
+## The prompt behind each picture
+
+CANON (Heewon, 2026-12-17): the right-click (long-press) menu works on the live site too, and shows the full Midjourney prompt of a picture, copies it, or opens its job on midjourney.com. Grading and removing stay dev-only.
+
+- The prompts are `src/lib/data/concept-prompts.json`, by entry id, loaded only when asked for. Midjourney writes the prompt into every PNG it hands out (a `Description` text chunk), so `node scripts/concept-prompts.mjs <folders>` reads them back out of the downloads; `concept-import.mjs` keeps the prompt of every PNG it imports.
+- Labels must carry the specific context the prompt implies, not just its words: a prompt that says "the Goguryeo prince from the attached images" with the Princess of Nakrang is Hodong, so the title names Hodong (CANON, Heewon 2026-12-17). Use the story, `people.ts` and the image references to name who it is.
