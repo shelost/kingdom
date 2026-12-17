@@ -17,7 +17,9 @@
 		CONCEPT_KINDS,
 		CONCEPT_NATIONS,
 		CONCEPT_THEMES,
+		conceptJobLink,
 		conceptPlace,
+		conceptPrompt,
 		conceptSrc,
 		type ConceptArt,
 		type ConceptEra,
@@ -203,8 +205,9 @@
 	}
 
 	/*
-	 * Grading (dev only, where the list can be written): right-click a picture, or hold a finger on it,
-	 * for a small menu that grades it 1 to 5 or takes it off the page. Keys 1 to 5 grade, 0 clears.
+	 * Right-click a picture, or hold a finger on it, for a small menu: its Midjourney prompt (shown,
+	 * or copied) and its page on midjourney.com, everywhere. In dev, where the list can be written,
+	 * the same menu also grades it 1 to 5 or takes it off the page. Keys 1 to 5 grade, 0 clears, P shows the prompt.
 	 */
 	const GRADES = [1, 2, 3, 4, 5] as const;
 	type Grade = (typeof GRADES)[number];
@@ -312,14 +315,13 @@
 	});
 
 	function oncontext(e: MouseEvent, a: ConceptArt) {
-		if (!dev) return;
 		e.preventDefault();
 		if (!menu) openMenu(a, e.clientX, e.clientY);
 	}
 
 	/** A finger held still on a picture opens the same menu (iOS sends no contextmenu). */
 	function ondown(e: PointerEvent, a: ConceptArt) {
-		if (!dev || e.pointerType === 'mouse') return;
+		if (e.pointerType === 'mouse') return;
 		held = false;
 		downAt = { x: e.clientX, y: e.clientY };
 		clearTimeout(hold);
@@ -342,16 +344,43 @@
 	function menuKey(e: KeyboardEvent) {
 		if (!menu) return;
 		if (e.key === 'Escape') closeMenu();
-		else if (/^[1-5]$/.test(e.key)) void setGrade(menu.art, Number(e.key) as Grade);
-		else if (e.key === '0') void setGrade(menu.art, null);
+		else if (e.key === 'p' || e.key === 'P') void showPrompt(menu.art);
+		else if (dev && /^[1-5]$/.test(e.key)) void setGrade(menu.art, Number(e.key) as Grade);
+		else if (dev && e.key === '0') void setGrade(menu.art, null);
 		else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-			const items = [...(menuEl?.querySelectorAll<HTMLElement>('button') ?? [])];
+			const items = [...(menuEl?.querySelectorAll<HTMLElement>('button, a') ?? [])];
 			const at = items.indexOf(document.activeElement as HTMLElement);
 			const by = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
 			items[(at + by + items.length) % items.length]?.focus();
 		} else return;
 		e.preventDefault();
 		e.stopPropagation();
+	}
+
+	/* The prompt sheet: the whole Midjourney prompt behind a picture, to read and copy. */
+	let promptOf = $state<{ art: ConceptArt; text: string | null; loading: boolean } | null>(null);
+	let promptDialog = $state<HTMLDialogElement | null>(null);
+
+	async function showPrompt(a: ConceptArt) {
+		if (!armed) return;
+		closeMenu();
+		promptOf = { art: a, text: null, loading: true };
+		promptDialog?.showModal();
+		const text = await conceptPrompt(a).catch(() => null);
+		if (promptOf?.art === a) promptOf = { art: a, text, loading: false };
+	}
+
+	async function copyPrompt(a: ConceptArt) {
+		if (!armed) return;
+		closeMenu();
+		const text = await conceptPrompt(a).catch(() => null);
+		if (!text) return say(ko ? '이 그림의 프롬프트는 아직 없다.' : 'No prompt saved for this one yet.');
+		try {
+			await navigator.clipboard.writeText(text);
+			say(ko ? '프롬프트를 복사했다.' : 'Prompt copied.');
+		} catch {
+			say(ko ? '복사하지 못했다.' : 'Could not copy.');
+		}
 	}
 
 	function show(a: ConceptArt) {
@@ -395,7 +424,6 @@
 				<button
 					type="button"
 					class="tile"
-					class:gradable={dev}
 					class:leaving={leaving === a.id}
 					class:picked={menu?.art === a}
 					onclick={() => show(a)}
@@ -561,7 +589,7 @@
 		class="menu"
 		role="menu"
 		tabindex="-1"
-		aria-label={ko ? '그림 점수' : 'Grade this picture'}
+		aria-label={ko ? '그림 메뉴' : 'Picture menu'}
 		bind:this={menuEl}
 		style:left="{menu.x}px"
 		style:top="{menu.y}px"
@@ -569,6 +597,7 @@
 		onkeydown={menuKey}
 	>
 		<p class="menu-title">{titleOf(a)}</p>
+		{#if dev}
 		<div class="grades" role="group" onpointerleave={() => (hot = null)}>
 			{#each GRADES as n (n)}
 				<button
@@ -592,10 +621,27 @@
 				{ko ? '점수 지우기' : 'Clear grade'}
 			</button>
 		{/if}
-		<button type="button" role="menuitem" class="row danger" onclick={() => remove(a)}>
-			<span class="material-symbols-outlined" aria-hidden="true">delete</span>
-			{ko ? '이 그림 내리기' : 'Remove from the page'}
+		{/if}
+		<button type="button" role="menuitem" class="row" onclick={() => showPrompt(a)}>
+			<span class="material-symbols-outlined" aria-hidden="true">notes</span>
+			{ko ? '프롬프트 보기' : 'View the prompt'}
 		</button>
+		<button type="button" role="menuitem" class="row" onclick={() => copyPrompt(a)}>
+			<span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+			{ko ? '프롬프트 복사' : 'Copy the prompt'}
+		</button>
+		{#if conceptJobLink(a)}
+			<a role="menuitem" class="row" href={conceptJobLink(a)} target="_blank" rel="noopener" onclick={() => closeMenu()}>
+				<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+				{ko ? '미드저니에서 열기' : 'Open in Midjourney'}
+			</a>
+		{/if}
+		{#if dev}
+			<button type="button" role="menuitem" class="row danger" onclick={() => remove(a)}>
+				<span class="material-symbols-outlined" aria-hidden="true">delete</span>
+				{ko ? '이 그림 내리기' : 'Remove from the page'}
+			</button>
+		{/if}
 	</div>
 {/if}
 
@@ -625,11 +671,55 @@
 					<a class="subject" href={`${resolve('/wiki')}?${wikiIdQuery(open.person!)}`}>{personOf(open)}</a>
 				{/if}
 				<span class="made">Midjourney</span>
+				<button type="button" class="prompt-link" onclick={() => open && showPrompt(open)}>
+					{ko ? '프롬프트' : 'Prompt'}
+				</button>
 			</figcaption>
 		</figure>
 		<button type="button" class="close" aria-label={ko ? '닫기' : 'Close'} onclick={() => dialog?.close()}>
 			<span class="material-symbols-outlined" aria-hidden="true">close</span>
 		</button>
+	{/if}
+</dialog>
+
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<dialog
+	bind:this={promptDialog}
+	class="prompt-sheet"
+	aria-label={ko ? '미드저니 프롬프트' : 'Midjourney prompt'}
+	onclose={() => (promptOf = null)}
+	onclick={(e) => e.target === promptDialog && promptDialog?.close()}
+>
+	{#if promptOf}
+		{@const a = promptOf.art}
+		<header>
+			<p class="eyebrow">{ko ? '미드저니 프롬프트' : 'Midjourney prompt'}</p>
+			<h2>{titleOf(a)}</h2>
+		</header>
+		{#if promptOf.loading}
+			<p class="prompt-none">…</p>
+		{:else if promptOf.text}
+			<p class="prompt-text">{promptOf.text}</p>
+		{:else}
+			<p class="prompt-none">
+				{ko
+					? '이 그림의 프롬프트는 아직 저장되지 않았다.'
+					: 'The prompt for this picture has not been saved yet.'}
+			</p>
+		{/if}
+		<footer>
+			{#if promptOf.text}
+				<button type="button" onclick={() => copyPrompt(a)}>
+					<span class="material-symbols-outlined" aria-hidden="true">content_copy</span>{ko ? '복사' : 'Copy'}
+				</button>
+			{/if}
+			{#if conceptJobLink(a)}
+				<a href={conceptJobLink(a)} target="_blank" rel="noopener">
+					<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>Midjourney
+				</a>
+			{/if}
+			<button type="button" class="done" onclick={() => promptDialog?.close()}>{ko ? '닫기' : 'Close'}</button>
+		</footer>
 	{/if}
 </dialog>
 
@@ -1068,7 +1158,7 @@
 		--grade: #c8962e;
 	}
 
-	.tile.gradable {
+	.grid .tile {
 		-webkit-touch-callout: none;
 		user-select: none;
 	}
@@ -1186,6 +1276,8 @@
 	}
 
 	.menu .row {
+		box-sizing: border-box;
+		text-decoration: none;
 		display: flex;
 		align-items: center;
 		gap: 0.5rem;
@@ -1217,6 +1309,106 @@
 	.menu .row.danger:focus-visible {
 		background: color-mix(in srgb, #c0392b 14%, transparent);
 		color: #c0392b;
+	}
+
+	.prompt-link {
+		align-self: flex-start;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: 0.72rem;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		opacity: 0.75;
+		cursor: pointer;
+	}
+
+	.prompt-link:hover {
+		opacity: 1;
+	}
+
+	.prompt-sheet {
+		width: min(40rem, calc(100vw - 2rem));
+		max-height: min(80dvh, 46rem);
+		padding: 1.25rem 1.4rem 1rem;
+		border: 1px solid var(--hairline);
+		border-radius: 16px;
+		background: var(--bg, #fff);
+		color: var(--fg);
+		box-shadow: 0 24px 70px rgb(0 0 0 / 0.35);
+		overflow: auto;
+	}
+
+	.prompt-sheet::backdrop {
+		background: rgb(0 0 0 / 0.45);
+		backdrop-filter: blur(3px);
+	}
+
+	.prompt-sheet .eyebrow {
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.66rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--fg-dim);
+	}
+
+	.prompt-sheet h2 {
+		margin: 0.2rem 0 0.8rem;
+		font-family: var(--serif);
+		font-size: 1.1rem;
+		font-weight: 500;
+	}
+
+	.prompt-text {
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.8rem;
+		line-height: 1.6;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		user-select: text;
+	}
+
+	.prompt-none {
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.8rem;
+		color: var(--fg-dim);
+	}
+
+	.prompt-sheet footer {
+		display: flex;
+		gap: 0.5rem;
+		justify-content: flex-end;
+		margin-top: 1rem;
+	}
+
+	.prompt-sheet footer button,
+	.prompt-sheet footer a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.4rem 0.75rem;
+		border: 1px solid var(--hairline);
+		border-radius: 999px;
+		background: none;
+		color: var(--fg);
+		font-family: var(--ui);
+		font-size: 0.74rem;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.prompt-sheet footer .material-symbols-outlined {
+		font-size: 0.95rem;
+	}
+
+	.prompt-sheet footer .done {
+		background: var(--fg);
+		color: var(--bg, #fff);
 	}
 
 	.note {

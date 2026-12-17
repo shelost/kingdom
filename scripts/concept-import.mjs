@@ -12,12 +12,13 @@
  * the file in the folder (searched deeply) whose name holds that job id, and the right index when
  * a job has several; makes `<id>.jpg`, long edge 2048, JPEG about 85 (macOS sips); uploads it to the
  * R2 bucket `kingforall-concept` with wrangler (sign in once with `npx wrangler login`); and sets `file`
- * and `ratio` on the entry. The pictures are not kept in the repo. It reports what it could not match
+ * and `ratio` on the entry, and keeps the PNG's prompt in `concept-prompts.json`. The pictures are not kept in the repo. It reports what it could not match
  * or upload; an entry whose upload failed is left without `file`, so the next run tries it again.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { promptOfPng, readPrompts, writePrompts } from './concept-prompts.mjs';
 
 const dir = process.argv[2];
 if (!dir || !fs.existsSync(dir)) {
@@ -31,6 +32,7 @@ const OUT = path.join(ROOT, 'scripts/.cache/concept');
 const BUCKET = 'kingforall-concept';
 fs.mkdirSync(OUT, { recursive: true });
 const entries = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
+const prompts = readPrompts();
 
 function* walk(d) {
 	for (const e of fs.readdirSync(d, { withFileTypes: true })) {
@@ -57,6 +59,10 @@ for (const a of entries) {
 		missing.push(`${a.id}  (${job} #${index}${hits.length ? `, ${hits.length} files for the job but none marked ${index}` : ''})`);
 		continue;
 	}
+	if (/\.png$/i.test(pick)) {
+		const p = promptOfPng(pick);
+		if (p) prompts[a.id] = p;
+	}
 	const out = path.join(OUT, `${a.id}.jpg`);
 	execFileSync('sips', ['-Z', '2048', '-s', 'format', 'jpeg', '-s', 'formatOptions', '85', pick, '--out', out], { stdio: 'ignore' });
 	const info = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', out], { encoding: 'utf8' });
@@ -79,5 +85,6 @@ for (const a of entries) {
 }
 
 fs.writeFileSync(JSON_PATH, JSON.stringify(entries, null, '\t') + '\n');
+writePrompts(prompts);
 console.log(`Saved ${saved}.`);
 if (missing.length) console.log(`Not done (${missing.length}):\n  ${missing.join('\n  ')}`);
