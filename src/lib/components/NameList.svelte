@@ -94,10 +94,12 @@
 							<span class="sub">
 								{#if sub}
 									<span class="reading">
-										{#if foreign(r)}<span class="reading-tag">{ko ? '우리 음' : 'Korean reading'}</span>{/if}{sub}
+										{#if foreign(r)}<span class="reading-tag">{r.hanja ? (ko ? '우리 음' : 'Korean reading') : ko ? '한글 표기' : 'In Hangul'}</span>{/if}{sub}
 									</span>
 								{/if}
-								{#if r.native}<span class="native" lang={r.origin === 'japanese' ? 'ja' : undefined}>{r.native}</span>{/if}
+								{#if r.native}
+									{#if r.origin === 'turkic'}<span class="native runes" dir="rtl" lang="otk">{r.native}</span>{:else}<span class="native" lang={r.origin === 'japanese' ? 'ja' : undefined}>{r.native}</span>{/if}
+								{/if}
 								{#if ko ? r.meaningKo : r.meaning}<span class="meaning">“{ko ? r.meaningKo : r.meaning}”</span>{/if}
 							</span>
 						{/if}
@@ -271,6 +273,12 @@
 	}
 	.native {
 		font-size: 0.9rem;
+	}
+	.runes {
+		font-family: 'Noto Sans Old Turkic', 'Segoe UI Historic', 'Noto Sans', var(--serif);
+		font-size: 1.1rem;
+		letter-spacing: 0.08em;
+		unicode-bidi: isolate;
 	}
 	.meaning {
 		font-style: italic;

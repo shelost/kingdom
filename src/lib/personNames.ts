@@ -404,10 +404,42 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	],
 	ashinasheer: [
 		{ kind: 'birth', name: 'Ashina She’er', korean: '아사나사이', hanja: '阿史那社爾', origin: 'turkic', from: 'Ashina is the royal clan of the Türks; he was a khan’s son.', fromKo: '아사나는 돌궐 왕족의 성. 칸의 아들이었다.', truth: 'record', ...TANG },
+		{
+			kind: 'alias',
+			label: 'In Old Turkic',
+			labelKo: '돌궐어로',
+			name: 'Ashina Šar',
+			korean: '아시나 샬',
+			native: '𐰀𐱁𐰣𐰀⁚𐱁𐰺',
+			meaning: 'Ashina, the royal clan; Šar for 社爾',
+			meaningKo: '아시나, 왕족의 성. 社爾는 샬',
+			origin: 'turkic',
+			from: 'How the Orkhon script would write it, reading Ashina She’er back from the Chinese.',
+			fromKo: '오르콘 문자로 적으면 이렇게 된다. 한자 阿史那社爾에서 거꾸로 읽었다.',
+			truth: 'reading',
+			note: 'No stone names him. Heewon’s reconstruction from the Chinese spelling, not checked against a Turkologist.',
+			noteKo: '그를 적은 비석은 없다. 한자 표기에서 되짚은 Heewon의 복원이며 돌궐학 연구와 대조하지 않았다.'
+		},
 		{ kind: 'epithet', name: 'The Red Dragon', korean: '적룡', truth: 'invention' }
 	],
 	qibiheli: [
 		{ kind: 'birth', name: 'Qibi Heli', korean: '계필하력', hanja: '契苾何力', origin: 'turkic', from: 'Qibi is his Tiele tribe.', fromKo: '계필은 그의 철륵 부족.', truth: 'record', ...TANG },
+		{
+			kind: 'alias',
+			label: 'In Old Turkic',
+			labelKo: '돌궐어로',
+			name: 'Kitbit Eltäbär',
+			korean: '키트비트 엘테베르',
+			native: '𐰚𐱅𐰋𐱅⁚𐰃𐰠𐱅𐰋𐰼',
+			meaning: 'Kitbit for 契苾, his tribe; Eltäbär, a chief’s title, for 何力',
+			meaningKo: '키트비트는 契苾, 그의 부족. 엘테베르는 何力에 해당하는 수장의 칭호',
+			origin: 'turkic',
+			from: 'How the Orkhon script would write it, reading Qibi Heli back from the Chinese.',
+			fromKo: '오르콘 문자로 적으면 이렇게 된다. 한자 契苾何力에서 거꾸로 읽었다.',
+			truth: 'reading',
+			note: 'No stone names him. Heewon’s reconstruction from the Chinese spelling, not checked against a Turkologist.',
+			noteKo: '그를 적은 비석은 없다. 한자 표기에서 되짚은 Heewon의 복원이며 돌궐학 연구와 대조하지 않았다.'
+		},
 		{ kind: 'epithet', name: 'The White Dragon', korean: '백룡', truth: 'invention' }
 	],
 	sudingfang: [

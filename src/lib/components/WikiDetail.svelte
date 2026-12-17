@@ -703,7 +703,7 @@
 							</span>
 						{/if}
 					</p>
-					{#if entry.chinese || entry.turkic}
+					{#if entry.chinese}
 						<dl class="tongues">
 							{#if entry.chinese}
 								{@const zh = entry.chinese}
@@ -721,18 +721,6 @@
 											<span class="t-ko" lang="ko">{zh.title.hangul}</span>
 										</dd>
 									{/if}
-								</div>
-							{/if}
-							{#if entry.turkic}
-								{@const tk = entry.turkic}
-								<div>
-									<dt>{koMode ? '옛 튀르크어' : 'Old Turkic'}</dt>
-									<dd title={tk.note}>
-										{#if tk.script}<span class="t-script t-runes" dir="rtl" lang="otk">{tk.script}</span>{/if}
-										<span class="t-latin">{tk.latin}</span>
-										<span class="t-ko" lang="ko">{tk.hangul}</span>
-										{#if tk.note}<span class="t-note">{koMode ? '복원형' : 'reconstructed'}</span>{/if}
-									</dd>
 								</div>
 							{/if}
 						</dl>
@@ -3182,19 +3170,8 @@
 			font-family: 'Noto Serif KR', var(--serif);
 			color: var(--fg-faint);
 		}
-		& .t-runes {
-			font-family: 'Noto Sans Old Turkic', 'Segoe UI Historic', 'Noto Sans', var(--serif);
-			font-size: 1.15rem;
-			letter-spacing: 0.08em;
-			unicode-bidi: isolate;
-		}
 		& .t-ko {
 			font-family: 'Noto Serif KR', var(--serif);
-		}
-		& .t-note {
-			font-size: 0.7rem;
-			font-style: italic;
-			color: var(--fg-faint);
 		}
 	}
 

@@ -9,14 +9,13 @@ order: 23
 
 ## Where it lives
 
-- `chinese` and `turkic` on `Person` in `src/lib/people.ts` (type `SpokenName`). Shown as the "Mandarin" and "Old Turkic" rows under the name on the wiki profile; searchable by Latin (with or without tone marks) and Hangul.
-- Banner names have a `title` layer too: 白虎 / Bái Hǔ / 바이후 beside Xue Rengui, 赤龍 beside the Red Dragon, and so on.
-- Mandarin only: Heewon's Hangul spelling follows the sound (쉬에런구이), not the official Korean rule (쉐런구이).
+- **Mandarin:** `chinese` on `Person` in `src/lib/people.ts` (type `SpokenName`). It shows as the "Mandarin" row under the name on the wiki profile, and searches by Latin (with or without tone marks) and Hangul. Banner names have a `title` layer: 白虎 / Bái Hǔ / 바이후 beside Xue Rengui, 赤龍 beside the Red Dragon, and so on. Heewon's Hangul spelling follows the sound (쉬에런구이), not the official Korean rule (쉐런구이).
+- **Old Turkic:** a row in the wiki's **Names** section, in the usual names format (`src/lib/personNames.ts`, see [names and their layers](names-and-their-layers.md)): kind `alias`, label "In Old Turkic", `origin: 'turkic'`, runes in `native`, Latin in `name`, Hangul in `korean`, `truth: 'reading'`. Heewon asked for it there on 2026-12-17, modelled on Kim Yongsu's entry. The Latin and Hangul forms and the runes are also aliases, so search finds them.
 
 ## Rules
 
-- **READING, not record.** Mandarin is today's standard sound, not what a Tang man said (the story's Tang court speaks Cantonese; see [languages](languages.md)). The Old Turkic forms are a reconstruction from the Chinese spelling: no stone names Qibi Heli or Ashina She'er. Each Turkic reading carries a "reconstructed" tag.
-- **Runes are stored in reading order** (the Unicode order, first letter first) and shown right to left (`dir="rtl"`), as on the Orkhon stones. Heewon's first paste had them reversed; the stored form is the corrected one. Word divider: ⁚ (U+205A).
+- **READING, not record.** Mandarin is today's standard sound, not what a Tang man said (the story's Tang court speaks Cantonese; see [languages](languages.md)). The Old Turkic forms are a reconstruction from the Chinese spelling: no stone names Qibi Heli or Ashina She'er. Each Turkic row carries the "A scholar's reading" seal and a note that it is Heewon's reconstruction, not checked against a Turkologist.
+- **Runes are stored in reading order** (the Unicode order, first letter first) and shown right to left (`dir="rtl"` on the row's `native` span), as on the Orkhon stones. Heewon's first paste had them reversed; the stored form is the corrected one. Word divider: ⁚ (U+205A).
 - The runes need a font with the Old Turkic block (Noto Sans Old Turkic). macOS has it; other devices may show boxes until the font is bundled.
 - **글필하력.** Heewon wrote the White Dragon as 글필하력 (the 契 = 글 reading). The profile still names him 계필하력; 글필하력 is a search alias.
 

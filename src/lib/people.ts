@@ -163,11 +163,7 @@ export interface SpokenName {
 	latin: string;
 	/** The sound spelled in Hangul. */
 	hangul: string;
-	/**
-	 * Native script. Mandarin leaves it out and the wiki shows the person's `hanja`. Old Turkic
-	 * puts runes here in reading order (the Unicode order); the wiki sets them right to left,
-	 * as they stand on the Orkhon stones.
-	 */
+	/** Native script. Mandarin leaves it out and the wiki shows the person's `hanja`. */
 	script?: string;
 	/** An office or banner name that goes with it (白虎 / Bái Hǔ / 바이후), same three layers. */
 	title?: { script: string; latin: string; hangul: string };
@@ -182,8 +178,6 @@ export interface Person {
 	hanja?: string;
 	/** Mandarin sound of the hanja name (Chinese-named figures only). */
 	chinese?: SpokenName;
-	/** Old Turkic form of the name (Turkic and Tiele figures only), runes in reading order. */
-	turkic?: SpokenName;
 	title?: string; // "King Muyeol of Silla"
 	/** Seat in that kingdom's king-list (27 = 제27대). Parsed from the title when omitted. */
 	regnal?: number;
@@ -5457,7 +5451,6 @@ export const PEOPLE: Person[] = [
 		korean: '아사나사이',
 		hanja: '阿史那社爾',
 		chinese: { latin: 'Āshǐnà Shè’ěr', hangul: '아스나셔얼', title: { script: '赤龍', latin: 'Chì Lóng', hangul: '츠룽' } },
-		turkic: { script: '𐰀𐱁𐰣𐰀⁚𐱁𐰺', latin: 'Ashina Šar', hangul: '아시나 샬', note: 'Šar for 社爾 is a scholars’ reconstruction of the Chinese spelling, not a form found on a stone.' },
 		title: 'The Red Dragon',
 		kingdom: 'tang',
 		died: 655,
@@ -5473,7 +5466,7 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Red Dragon', korean: '적룡', hanja: '赤龍', org: 'fourdragons', from: 645, to: 649 }
 		],
-		aliases: ['Ashina She’er', 'Ashina Shier', '阿史那社爾', '아사나사이', 'Red Dragon', 'the Red Dragon', '적룡']
+		aliases: ['Ashina She’er', 'Ashina Shier', 'Ashina Šar', '아시나 샬', '𐰀𐱁𐰣𐰀⁚𐱁𐰺', '阿史那社爾', '아사나사이', 'Red Dragon', 'the Red Dragon', '적룡']
 	},
 	{
 		id: 'qibiheli',
@@ -5482,7 +5475,6 @@ export const PEOPLE: Person[] = [
 		korean: '계필하력',
 		hanja: '契苾何力',
 		chinese: { latin: 'Qìbì Hélì', hangul: '치비허리', title: { script: '白龍', latin: 'Bái Lóng', hangul: '바이룽' } },
-		turkic: { script: '𐰚𐱅𐰋𐱅⁚𐰃𐰠𐱅𐰋𐰼', latin: 'Kitbit Eltäbär', hangul: '키트비트 엘테베르', note: 'Kitbit for 契苾 and Eltäbär (a tribal-chief title) for 何力 are reconstructions from the Chinese spelling, not a form found on a stone.' },
 		title: 'The White Dragon',
 		kingdom: 'tang',
 		died: 677,
@@ -5499,7 +5491,7 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'White Dragon', korean: '백룡', hanja: '白龍', org: 'fourdragons', from: 645, to: 649 }
 		],
-		aliases: ['Qibi Heli', '契苾何力', '계필하력', '글필하력', 'White Dragon', 'the White Dragon', '백룡']
+		aliases: ['Qibi Heli', '契苾何力', '계필하력', '글필하력', 'Kitbit Eltäbär', '키트비트 엘테베르', '𐰚𐱅𐰋𐱅⁚𐰃𐰠𐱅𐰋𐰼', 'White Dragon', 'the White Dragon', '백룡']
 	},
 	{
 		id: 'sudingfang',
