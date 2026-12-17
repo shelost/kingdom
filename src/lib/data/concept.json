@@ -1341,5 +1341,23 @@
 		"url": "https://cdn.midjourney.com/ff42e531-d548-49e0-8ef5-adc35e1c1c27/0_1.png",
 		"ratio": 2.333,
 		"file": "dangun-asadal-crag-02.jpg"
+	},
+	{
+		"id": "bidam-horse-vigil-01",
+		"title": "Bidam and his horse, the night before",
+		"kind": "character",
+		"subject": "Bidam kneeling with his forehead against his horse’s, a candle on the ground and watch fires across the field",
+		"person": "bidam",
+		"year": 647,
+		"file": "bidam-horse-vigil-01.jpg",
+		"ratio": 2
+	},
+	{
+		"id": "three-divine-warriors-01",
+		"title": "Three divine warriors",
+		"kind": "scene",
+		"subject": "Three warriors striking at once with lightning, water and fire",
+		"file": "three-divine-warriors-01.jpg",
+		"ratio": 1.497
 	}
 ]

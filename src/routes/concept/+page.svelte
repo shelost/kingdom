@@ -599,10 +599,12 @@
 	}
 
 	.tile {
+		position: relative;
 		display: block;
 		width: 100%;
 		padding: 0;
 		border: 0;
+		overflow: hidden;
 		background: none;
 		color: inherit;
 		text-align: left;
@@ -611,13 +613,16 @@
 
 	.tile img,
 	.missing {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.missing {
 		display: grid;
 		place-items: center;
 		padding: 0.75rem;
 		text-align: center;
-		width: 100%;
-		height: auto;
-		border-radius: 6px;
 		background: color-mix(in srgb, var(--fg-dim) 12%, transparent);
 	}
 
@@ -627,16 +632,40 @@
 		color: var(--fg-dim);
 	}
 
+	/* The words lie over the foot of the picture, and only while it is pointed at or focused. */
 	.cap {
+		position: absolute;
+		inset: auto 0 0;
 		display: flex;
 		flex-direction: column;
 		gap: 0.1rem;
-		padding: 0.3rem 0.15rem 0.35rem;
+		padding: 2.2rem 0.6rem 0.5rem;
+		background: linear-gradient(to top, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.38) 55%, transparent);
+		opacity: 0;
+		translate: 0 6px;
+		pointer-events: none;
+		transition:
+			opacity 320ms ease,
+			translate 320ms cubic-bezier(0.2, 0.8, 0.3, 1);
+	}
+
+	.tile:focus-visible .cap,
+	.tile.picked .cap {
+		opacity: 1;
+		translate: 0 0;
+	}
+
+	@media (hover: hover) {
+		.tile:hover .cap {
+			opacity: 1;
+			translate: 0 0;
+			transition-duration: 180ms;
+		}
 	}
 
 	.title {
 		font-family: var(--serif);
-		font-size: 0.78rem;
+		font-size: 0.8rem;
 		color: var(--fg-strong);
 	}
 
@@ -645,6 +674,19 @@
 		font-family: var(--ui);
 		font-size: 0.68rem;
 		color: var(--fg-dim);
+	}
+
+	.cap .title {
+		color: #fff;
+	}
+
+	.cap .subject,
+	.cap .when {
+		color: rgb(255 255 255 / 0.78);
+	}
+
+	.cap .pips i:not(.on) {
+		background: rgb(255 255 255 / 0.3);
 	}
 
 	.meta {
