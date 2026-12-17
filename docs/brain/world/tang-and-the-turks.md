@@ -63,6 +63,12 @@ order: 18
 
 ## 5. How the story already uses it
 
+- **CANON scenes for 4b (2026-12-17), all INVENTION on a RECORD frame:**
+  - *High Summit* (634), on the West Road: the Western Commander pours the first cup of his wine to the north-west for the Turks, four winters after the Eastern Khaganate fell, and tells the junior warrior he once slept in their tents. The cup is our custom, not a recorded one.
+  - *Stallion Mountain* (645): the thousand Turkish horse lose on purpose and Goguryeo grass riders call after them: the wolf on their standard, "you're no Han". The Red Dragon answers: he took a house and a wife from the Heavenly Qaghan, "the steppe gives its word once". **RECORD** (Zizhi Tongjian, as the secondary sources give it; not re-read this session): Ashina She'er led the thousand Turkish cavalry that lured the Goguryeo army at Jupilsan. The wolf-head standard is a Turkic sign in Chinese sources. The exchange is ours.
+  - *Yodong* (645): at White Cliff the Yeon rider who spears the White Dragon shouts "brother" first; the White Dragon answers that he walked his tribe over the border as a boy and tells him to ask them whether they'd walk back.
+- Still open: the 649 petition read as the other half of this; Ashina Simo as a third Turk; a Goguryeo grief scene for 630 in the court itself; the White Dragon at Namgun's gate (666) and the Pyongyang ice (668) answering the same call.
+
 - *The Emperor*: the Wei River memory, and the Red Dragon's felt tent inside the capital walls "with a perfectly good house right next to it".
 - *Stallion Mountain*: the emperor sends a thousand Turkish horse to meet the Goguryeo relief army and tells them to lose, and the Goguryeo line cries "Since when do Turks run?" That is **INVENTION** and a good one: a feint, in the steppe manner.
 - *Tang*: the Red and White Dragons petition to be killed and buried beside him.

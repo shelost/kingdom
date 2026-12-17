@@ -21714,6 +21714,72 @@
 					},
 					{
 						"kind": "p",
+						"html": "Past the last ford before the Liao, the Western Commander gets down from his horse. The junior warrior has never seen him dismount for anything but a wall. He pulls the stopper from his wineskin and tips the first mouthful onto the road, toward the north-west and the grass.",
+						"ko": "요하 앞 마지막 여울을 지나자 서부 대가가 말에서 내린다. 말단 무사는 그가 성벽 말고 다른 것 때문에 말에서 내리는 걸 본 적이 없다. 술 부대 마개를 뽑아 첫 모금을 길바닥에, 북서쪽 초원 쪽으로 붓는다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Junior warrior",
+						"gender": "m",
+						"chip": "#8d8d95",
+						"lines": [
+							"장군님? 이 근방엔 아무도 없습네다.",
+							"그건 누구 몫입네까?"
+						],
+						"en": [
+							"Sir? There’s nobody out here.",
+							"Who’s that one for?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "westcmd",
+						"chip": "#7a6b8a",
+						"lines": [
+							"돌궐이다.",
+							"네 해 전 겨울에 당이 눈 속에서 그들의 칸을 잡아 도성으로 보냈다.",
+							"내가 너만 했을 땐 그들 천막에서 잤다. 돌궐 사람은 제가 마시기 전에 잔부터 내밀디. 우리가 두 족속이라는 말은 아무도 안 했다. 그저 어느 말이 누구 말인지만 알았디."
+						],
+						"en": [
+							"The Turks.",
+							"Four winters ago the Tang caught their Qaghan in the snow and sent him to the capital.",
+							"When I was your age I slept in their tents. A Turk gives you the cup before he drinks from it. Nobody ever told us we were two peoples. We only knew whose horses were whose."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Junior warrior",
+						"gender": "m",
+						"chip": "#8d8d95",
+						"lines": [
+							"조정에선 잘된 일이라 합데다. 변경 골칫거리가 하나 줄었다고요."
+						],
+						"en": [
+							"The court says it’s good news, sir. One trouble fewer on the border."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "westcmd",
+						"chip": "#7a6b8a",
+						"lines": [
+							"조정은 곡식을 센다.",
+							"나는 저 풀밭에서 우리 곁에 설 사람이 몇 남았나 센다. 겨울이 올 때마다 벗이 하나씩 줄어드디.",
+							"마셔라. 두 번째는 우리 몫이다."
+						],
+						"en": [
+							"The court counts grain.",
+							"I count who is left to stand beside us on that grass. Every winter there is one friend fewer.",
+							"Drink, boy. The second is ours."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Eleven years from now a Tang army will come up this road with Turkish horse in its van. The old men in the Liao posts will go on pouring the first cup to the north-west anyway.",
+						"ko": "열한 해 뒤, 당군이 돌궐 기병을 앞세우고 이 길로 올라온다. 요하 초소의 늙은이들은 그래도 첫 잔을 북서쪽에 붓는다."
+					},
+					{
+						"kind": "p",
 						"html": "That night, in Yeon’s tent, a rider finds him. His wife’s time has come, and it has gone badly before.",
 						"ko": "그날 밤, 연의 천막에서 전령이 그를 찾는다. 아내의 해산이 시작됐다. 전에도 잘 안 된 적이 있다."
 					},
@@ -70566,6 +70632,40 @@
 						"ko": "나머지 방어선은 기왓장처럼 무너져 내린다. 백암성에서는 연의 기병이 뛰쳐나와 백룡의 허리에 창을 꽂는다. 백룡은 상처를 동여매고 저녁이 되기 전에 다시 안장에 오른다. 웃으면서."
 					},
 					{
+						"kind": "p",
+						"html": "The rider who puts the spear into him is a Yeon man from the marches, who learned his horses off the Tiele, and he does not make a clean thrust of it. He wanted to say something first.",
+						"ko": "창을 박은 기병은 변경 출신 연씨 사람으로, 말 다루는 법을 철륵에게서 배웠다. 깨끗하게 찌르지 못한다. 먼저 하고 싶은 말이 있었다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Yeon rider",
+						"gender": "m",
+						"chip": "#d0362f",
+						"lines": [
+							"계필! 철륵! 데 말 타는 꼴을 내가 알디!",
+							"우리 할멈이 마시던 말젖이 너희 어멈이 마시던 말젖이다. 한인 옷은 왜 입고 있네?"
+						],
+						"en": [
+							"Qibi! Tiele! I know how you sit that horse!",
+							"My grandmother drank the same mare’s milk as your mother. What are you doing in a Han coat?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "qibiheli",
+						"chip": "#d8d4c8",
+						"lines": [
+							"형제라 해 놓고 콩팥을 겨눴군.",
+							"나는 소년 때 부족을 통째 데리고 저 국경을 넘었다. 가서 그들에게 도로 건너가고 싶으냐고 물어보아라.",
+							"네 할머니께 전해라. 말젖이 좋았다고."
+						],
+						"en": [
+							"You said brother, and then you aimed for the kidney.",
+							"I walked my whole tribe over that border when I was a boy. Go and ask them whether they want to walk back.",
+							"Tell your grandmother the milk was good."
+						]
+					},
+					{
 						"kind": "dialogue",
 						"speaker": "Lord of White Cliff",
 						"chip": "#8d8d95",
@@ -73347,6 +73447,52 @@
 							"Winter’s no here yet, grandfather. He is. In person.",
 							"We will never get a better chance at an emperor’s head."
 						]
+					},
+					{
+						"kind": "p",
+						"html": "The thousand Turkish horse lose the way they were told to: at a trot, bows slung, looking back over their shoulders. The Goguryeo riders who chase them are the grass edge of the army, Liao men who grew up with a Turkish word or two in their mouths. None of them has seen a Turk run before. They keep pulling up to shout.",
+						"ko": "돌궐 기병 천은 명령받은 대로 진다. 속보로, 활은 어깨에 멘 채, 자꾸 뒤를 돌아보면서. 뒤쫓는 고구려 기병은 군의 초원 쪽 가장자리, 돌궐 말 한두 마디를 입에 달고 자란 요하 사람들이다. 돌궐이 달아나는 건 아무도 본 적이 없다. 자꾸 말을 멈추고 소리를 지른다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "Goguryeo rider",
+						"gender": "m",
+						"chip": "#7a6b5a",
+						"lines": [
+							"돌궐이다! 어이— 돌궐! 돌아서서 우릴 좀 보라우!",
+							"너희 깃대에 늑대가 달렸디 않네. 그 늑대 좀 보라우! 너희 게 아니면 누구 늑대네?",
+							"너희는 한족이 아니야! 너희 어멈이 부르던 노래가 우리 어멈 노래다!"
+						],
+						"en": [
+							"Turks! Hey—TURKS! Turn round and look at us!",
+							"That’s a wolf on your standard. Look at it! Whose wolf is it, if it’s no yours?",
+							"You’re no Han! Your mothers sang what mine sang!"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "At the back of the retreat a man in a red coat reins in. Ashina She’er does not turn his head. His horse turns its head, once.",
+						"ko": "퇴각 대열 맨 뒤에서 붉은 옷의 사내가 고삐를 당긴다. 아사나사이는 고개를 돌리지 않는다. 말이 한 번, 고개를 돌린다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "ashinasheer",
+						"chip": "#b8372a",
+						"lines": [
+							"들린다, 아우야.",
+							"나는 천가한에게서 집을 받고 그 집안에서 아내를 얻었고, 내 천막은 그의 마당에 있다. 그런 걸 받은 자는 돌아설 수가 없다.",
+							"나는 돌궐이다. 그래서 못 돌아선다. 초원은 약속을 한 번만 한다."
+						],
+						"en": [
+							"I hear you, little brother.",
+							"I took a house from the Heavenly Qaghan and a wife out of his family, and I keep my tent in his yard. A man who takes those can’t also turn round.",
+							"I am a Turk. That is why I can’t. The steppe gives its word once."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The rider has no answer. He is twenty. When the red coat wheels away he shoots high, over it, and tells his sergeant afterwards that the wind took the arrow.",
+						"ko": "기병은 대꾸하지 못한다. 스무 살이다. 붉은 옷이 말머리를 돌려 가자 그는 그 위로 높이 쏜다. 나중에 군관에게는 바람이 화살을 가져갔다고 말한다."
 					},
 					{
 						"kind": "p",
