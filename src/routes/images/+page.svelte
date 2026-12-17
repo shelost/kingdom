@@ -517,7 +517,7 @@
 
 	function openMenu(a: Picture, x: number, y: number) {
 		const w = 216;
-		const h = (pictureEdits.editor ? 290 : 170) + (editUi.enabled ? 110 : 0);
+		const h = (pictureEdits.editor ? 325 : 170) + (editUi.enabled ? 110 : 0);
 		const left = Math.max(8, Math.min(x, innerWidth - w - 8));
 		const top = Math.max(8, Math.min(y, innerHeight - h - 8));
 		hot = null;
@@ -629,6 +629,7 @@
 		else if (pictureEdits.editor && /^[1-5]$/.test(e.key)) setGrade(menu.art, Number(e.key) as Grade);
 		else if (pictureEdits.editor && e.key === '0') setGrade(menu.art, null);
 		else if (pictureEdits.editor && (e.key === 'n' || e.key === 'N')) openAsk(menu.art);
+		else if (pictureEdits.editor && (e.key === 't' || e.key === 'T')) openAsk(menu.art, 'title');
 		else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowDown' || e.key === 'ArrowUp') {
 			const items = [...(menuEl?.querySelectorAll<HTMLElement>('button, a') ?? [])];
 			const at = items.indexOf(document.activeElement as HTMLElement);
@@ -953,22 +954,49 @@
 	 * ("this is 660, and it is Gyebek, not Kim Yushin"). A model turns the note into new labels,
 	 * a year and a place; they are laid over the picture as one undoable step, and the wall moves it.
 	 */
-	let ask = $state<{ a: Picture; x: number; y: number; text: string; busy: boolean; error: string } | null>(null);
-	let askEl = $state<HTMLTextAreaElement | null>(null);
-	function openAsk(a: Picture) {
+	let ask = $state<{
+		a: Picture;
+		/** `note`: a note in words for the model. `title`: the title typed by hand, kept as it is. */
+		mode: 'note' | 'title';
+		x: number;
+		y: number;
+		text: string;
+		busy: boolean;
+		error: string;
+	} | null>(null);
+	let askEl = $state<HTMLTextAreaElement | HTMLInputElement | null>(null);
+	function openAsk(a: Picture, mode: 'note' | 'title' = 'note') {
 		const at = menu ?? { x: innerWidth / 2 - 180, y: innerHeight / 3 };
 		armed = true;
 		menu = null;
 		const w = Math.min(380, innerWidth - 16);
 		ask = {
 			a,
+			mode,
 			x: Math.max(8, Math.min(at.x - 40, innerWidth - w - 8)),
 			y: Math.max(8, Math.min(at.y, innerHeight - 260)),
-			text: '',
+			text: mode === 'title' ? titleOf(a) : '',
 			busy: false,
 			error: ''
 		};
-		void tick().then(() => askEl?.focus());
+		void tick().then(() => {
+			askEl?.focus();
+			if (mode === 'title') askEl?.select();
+		});
+	}
+	/** A title typed by hand. In Korean it sets the Korean title; empty puts back the one it came with. */
+	function sendTitle() {
+		if (!ask || ask.mode !== 'title') return;
+		const a = ask.a;
+		const base = baseOf.get(a.ek) as { title?: string; ko?: string } | undefined;
+		const field = ko ? 'ko' : 'title';
+		const typed = ask.text.trim().replace(/\s+/g, ' ').slice(0, 300);
+		const now = (ko ? a.ko : a.title) ?? '';
+		ask = null;
+		if (typed === now) return;
+		const value = typed || (ko ? (base?.ko ?? null) : (base?.title ?? a.title));
+		const done = change(a, { [field]: value }, ko ? '제목' : 'Title');
+		if (done.length) say(ko ? `제목을 바꿨다: ${value ?? a.title}` : `Renamed: ${value}`, () => undoStep());
 	}
 	const currentOf = (a: Picture) => ({
 		title: a.title,
@@ -1008,7 +1036,8 @@
 			if (!ask?.busy) ask = null;
 		} else if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
 			e.preventDefault();
-			void sendAsk();
+			if (ask?.mode === 'title') sendTitle();
+			else void sendAsk();
 		}
 	}
 
@@ -1485,6 +1514,11 @@
 			{ko ? '이 그림에 대해 알려 주기' : 'Tell it more…'}
 			<kbd>N</kbd>
 		</button>
+		<button type="button" role="menuitem" class="row" onclick={() => openAsk(a, 'title')}>
+			<span class="material-symbols-outlined" aria-hidden="true">edit</span>
+			{ko ? '제목 바꾸기' : 'Rename…'}
+			<kbd>T</kbd>
+		</button>
 		{/if}
 		<button type="button" role="menuitem" class="row" onclick={() => showPrompt(a)}>
 			<span class="material-symbols-outlined" aria-hidden="true">notes</span>
@@ -1541,7 +1575,36 @@
 
 {#if ask}
 	<div class="scrim" role="presentation" onpointerdown={() => !ask?.busy && (ask = null)}></div>
-	<div class="ask" class:busy={ask.busy} style:left="{ask.x}px" style:top="{ask.y}px" role="dialog" aria-label={ko ? '그림에 대해 알려 주기' : 'Tell it more'}>
+	<div
+		class="ask"
+		class:busy={ask.busy}
+		style:left="{ask.x}px"
+		style:top="{ask.y}px"
+		role="dialog"
+		aria-label={ask.mode === 'title' ? (ko ? '제목 바꾸기' : 'Rename') : ko ? '그림에 대해 알려 주기' : 'Tell it more'}
+	>
+		{#if ask.mode === 'title'}
+		<div class="ask-inner">
+			<p class="ask-head">
+				<span class="material-symbols-outlined" aria-hidden="true">edit</span>
+				<span class="ask-title">{ko ? '제목' : 'Title'}</span>
+			</p>
+			<input
+				class="ask-line"
+				bind:this={askEl}
+				bind:value={ask.text}
+				maxlength="300"
+				placeholder={ko ? '비우면 원래 제목으로' : 'Leave empty for the title it came with'}
+				onkeydown={askKey}
+			/>
+			<div class="ask-foot">
+				<span class="ask-hint">{ko ? 'Enter로 저장' : 'Enter to save · Esc to close'}</span>
+				<button type="button" class="ask-go" onclick={sendTitle} aria-label={ko ? '저장' : 'Save'}>
+					<span class="material-symbols-outlined" aria-hidden="true">check</span>
+				</button>
+			</div>
+		</div>
+		{:else}
 		<div class="ask-inner">
 			<p class="ask-head">
 				<span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
@@ -1568,6 +1631,7 @@
 				</button>
 			</div>
 		</div>
+		{/if}
 	</div>
 {/if}
 
@@ -3243,6 +3307,20 @@
 			background 160ms ease;
 	}
 
+	.ask .ask-line {
+		padding: 0.55rem 0.65rem;
+		border: 1px solid rgb(255 255 255 / 0.12);
+		border-radius: 10px;
+		background: rgb(255 255 255 / 0.04);
+		color: var(--fg-strong);
+		font-family: var(--serif);
+		font-size: 0.95rem;
+		outline: none;
+		transition: border-color 160ms ease;
+	}
+	.ask .ask-line:focus {
+		border-color: rgb(255 255 255 / 0.3);
+	}
 	.ask textarea:focus {
 		border-color: rgb(255 255 255 / 0.28);
 		background: rgb(255 255 255 / 0.06);
