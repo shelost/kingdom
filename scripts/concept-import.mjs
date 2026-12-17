@@ -27,7 +27,8 @@ if (!dir || !fs.existsSync(dir)) {
 }
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const JSON_PATH = path.join(ROOT, 'src/lib/data/concept.json');
+/** `CONCEPT_JSON=src/lib/data/kings.json` imports into the Kingdom of the Lord tab instead. */
+const JSON_PATH = path.resolve(ROOT, process.env.CONCEPT_JSON ?? 'src/lib/data/concept.json');
 const OUT = path.join(ROOT, 'scripts/.cache/concept');
 const BUCKET = 'kingforall-concept';
 fs.mkdirSync(OUT, { recursive: true });

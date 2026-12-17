@@ -9203,5 +9203,1300 @@
 		"ratio": 2.335,
 		"file": "willow-leaf-at-the-well-01.jpg",
 		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "great-bell-bongdeoksa-01",
+		"title": "The Great Bell",
+		"kind": "scene",
+		"subject": "The great bronze bell of Bongdeoksa hangs in its open pavilion at blue dusk, the hills quiet behind",
+		"year": 771,
+		"themes": [
+			"rite",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/33a8ed11-e57c-4cbc-bea6-5cee6430ce4f/0_0.png",
+		"file": "great-bell-bongdeoksa-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "baengma-gold-sunset-01",
+		"title": "Gold on the River",
+		"kind": "scene",
+		"subject": "The Baengma river at golden sunset below the rock cliff of Busosan, yellow blossoms drifting down to the water",
+		"year": 650,
+		"era": "kingfall",
+		"sub": "eve",
+		"themes": [
+			"place"
+		],
+		"nations": [
+			"baekje"
+		],
+		"url": "https://cdn.midjourney.com/3fa72ed8-0061-495b-9179-e16cd464ffaa/0_0.png",
+		"file": "baengma-gold-sunset-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "red-banners-in-snow-01",
+		"title": "Red Banners in Snow",
+		"kind": "scene",
+		"subject": "A red-lacquered Goguryeo fortress gate on a winter ridge, crimson banners snapping in the snow under a low red sun",
+		"year": 612,
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"war",
+			"place"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"url": "https://cdn.midjourney.com/68cc08d9-0fd6-4e8b-be07-c2b81bb9bf69/0_0.png",
+		"file": "red-banners-in-snow-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "three-banners-iricheon-01",
+		"title": "Three Banners in the Mud",
+		"kind": "scene",
+		"subject": "Three torn banners, red, yellow and blue, trampled into the mud of the Iricheon riverbank as smoke rolls over",
+		"year": 936,
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"laterbaekje",
+			"goryeo"
+		],
+		"url": "https://cdn.midjourney.com/a7399fa1-7508-42b5-a882-eeb1d1709342/0_2.png",
+		"file": "three-banners-iricheon-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "burning-fleet-naju-01",
+		"title": "Fire on the Water",
+		"kind": "scene",
+		"subject": "Wooden warships burning on the night sea off Naju, flames climbing the sails and smoke blotting out the moon",
+		"year": 903,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"taebong",
+			"laterbaekje"
+		],
+		"url": "https://cdn.midjourney.com/f1076ebc-f6e1-49cc-aec7-3e850155a498/0_0.png",
+		"file": "burning-fleet-naju-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hwangnyong-pagoda-snow-01",
+		"title": "Snow on the Pagoda",
+		"kind": "scene",
+		"subject": "Heavy snow falls at night on the nine-storey wooden pagoda of Hwangnyongsa, one lantern lit at its base",
+		"year": 645,
+		"era": "queen",
+		"sub": "storm",
+		"themes": [
+			"rite",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/28a0b33a-322c-4582-b64b-e2d7ea4bccea/0_1.png",
+		"file": "hwangnyong-pagoda-snow-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "usan-island-moonrise-01",
+		"title": "The Rock in the Sea",
+		"kind": "scene",
+		"subject": "The volcanic island of Usan rises from a dark sea under a full moon, small Silla war boats with lanterns approaching its cliffs",
+		"year": 512,
+		"era": "kings",
+		"themes": [
+			"sea",
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"isabu"
+		],
+		"episode": "Sound Kingdom",
+		"url": "https://cdn.midjourney.com/43199875-0d8b-4387-b7bd-11d9642e3c09/0_1.png",
+		"file": "usan-island-moonrise-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "peninsula-rises-01",
+		"title": "The Peninsula Rises",
+		"kind": "scene",
+		"subject": "A long mountainous peninsula heaves up out of the black primordial sea, six tiny robed spirits pouring lightning, rain and wind onto the new land",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/4624af81-1c74-4222-8f50-c6e483109efd/0_1.png",
+		"file": "peninsula-rises-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "peninsula-rises-02",
+		"title": "The Peninsula Rises",
+		"kind": "scene",
+		"subject": "A long mountainous peninsula heaves up out of the black primordial sea, six tiny robed spirits pouring lightning, rain and wind onto the new land",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/4624af81-1c74-4222-8f50-c6e483109efd/0_3.png",
+		"file": "peninsula-rises-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "first-mountains-sword-01",
+		"title": "The First Mountains",
+		"kind": "scene",
+		"subject": "A tiny robed sky king stands on a newborn ridge with his bronze sword raised, the chain of peaks rising from the black sea behind him",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"people": [
+			"heavenearthking"
+		],
+		"url": "https://cdn.midjourney.com/4c0d1e7a-fd23-44e4-a841-db88fbc68bab/0_1.png",
+		"file": "first-mountains-sword-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "first-mountains-sword-02",
+		"title": "The First Mountains",
+		"kind": "scene",
+		"subject": "A tiny robed sky king stands on a newborn ridge with his bronze sword raised, the chain of peaks rising from the black sea behind him",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"people": [
+			"heavenearthking"
+		],
+		"url": "https://cdn.midjourney.com/4c0d1e7a-fd23-44e4-a841-db88fbc68bab/0_3.png",
+		"file": "first-mountains-sword-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hwanung-under-sandalwood-01",
+		"title": "Hwanung Descends",
+		"kind": "character",
+		"subject": "Hwanung in white robes stands under the great sandalwood tree on Taebaek ridge at night, the lords of wind, rain and cloud behind him",
+		"person": "hwanung",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"hwanung"
+		],
+		"episode": "Dangun",
+		"url": "https://cdn.midjourney.com/8eee2ba1-4eca-41c1-9dcf-89954c6cdda0/0_2.png",
+		"file": "hwanung-under-sandalwood-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "heaven-earth-king-lightning-01",
+		"title": "Chunjiwang Descends",
+		"kind": "character",
+		"subject": "The crowned Heaven–Earth King steps down a single white bolt of lightning onto the empty black sea, three small companions beside him",
+		"person": "heavenearthking",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"heavenearthking"
+		],
+		"episode": "Heaven–Earth King",
+		"url": "https://cdn.midjourney.com/9aa4d28d-eaa5-4c7e-b20a-2ea7dd1faaac/0_2.png",
+		"file": "heaven-earth-king-lightning-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jumong-crosses-on-turtles-01",
+		"title": "Jumong Crosses",
+		"kind": "character",
+		"subject": "Jumong rides across a dark river on the backs of rising turtles and fish while the pursuing riders halt on the far bank",
+		"person": "jumong",
+		"year": -37,
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"founding",
+			"omen"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"episode": "Jumong",
+		"url": "https://cdn.midjourney.com/c2101d1f-5fa1-4952-9bc8-ea32c6ab6789/0_0.png",
+		"file": "jumong-crosses-on-turtles-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jumong-crosses-on-turtles-02",
+		"title": "Jumong Crosses",
+		"kind": "character",
+		"subject": "Jumong rides across a dark river on the backs of rising turtles and fish while the pursuing riders halt on the far bank",
+		"person": "jumong",
+		"year": -37,
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"founding",
+			"omen"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"episode": "Jumong",
+		"url": "https://cdn.midjourney.com/c2101d1f-5fa1-4952-9bc8-ea32c6ab6789/0_3.png",
+		"file": "jumong-crosses-on-turtles-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "three-seams-of-light-01",
+		"title": "The Three Realms",
+		"kind": "scene",
+		"subject": "The sky king raises a bronze sword and the dark earth beneath him splits into three glowing seams: life, death and the garden",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"heavenearthking"
+		],
+		"url": "https://cdn.midjourney.com/cf64d240-1191-4fba-bf48-bbddc02173c5/0_1.png",
+		"file": "three-seams-of-light-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hannim-lifts-the-sky-01",
+		"title": "Hannim Opens the Gap",
+		"kind": "scene",
+		"subject": "A colossal shadowy god, tiny in the distance, kneels in the black and pushes the sky up off the earth, a thin band of light opening beneath his arms",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"hwanin"
+		],
+		"url": "https://cdn.midjourney.com/d28a44e5-a164-4669-8166-396e58f30949/0_0.png",
+		"file": "hannim-lifts-the-sky-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "ungnyeo-leaves-the-cave-01",
+		"title": "The Bear Woman",
+		"kind": "character",
+		"subject": "At first light a young woman in a plain white hemp robe steps out of the cave holding mugwort, the shadow of the tiger slinking away",
+		"person": "ungnyeo",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"ungnyeo"
+		],
+		"episode": "Dangun",
+		"url": "https://cdn.midjourney.com/e8bfdefb-be05-4c27-ba38-7b8a8dee49a6/0_0.png",
+		"file": "ungnyeo-leaves-the-cave-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "lone-cloud-veil-of-rain-01",
+		"title": "Wind, Rain and Cloud",
+		"kind": "scene",
+		"subject": "One lone cloud trails a thin veil of rain across an empty pale plain, a single bird far off",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/2440e365-b45e-4b5a-9f79-83f922ee8522/0_2.png",
+		"file": "lone-cloud-veil-of-rain-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "green-shoot-in-the-gap-01",
+		"title": "Life Fills the Gap",
+		"kind": "scene",
+		"subject": "One small green shoot rises alone in the narrow band of light between heaven and earth",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods"
+		],
+		"url": "https://cdn.midjourney.com/455aed81-40f4-403d-9e1f-16925c722a6c/0_3.png",
+		"file": "green-shoot-in-the-gap-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "seam-of-fire-three-realms-01",
+		"title": "Three Realms",
+		"kind": "scene",
+		"subject": "A dark empty plain seen from far above, split into three by one glowing seam of fire",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/50e0eea2-ddd9-4b94-a636-70ea7adc9e32/0_0.png",
+		"file": "seam-of-fire-three-realms-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "first-hearth-taebaek-01",
+		"title": "The First Hearth",
+		"kind": "scene",
+		"subject": "The empty peak of Mount Taebaek at first light, one thin line of smoke rising from a single hearth in the valley below",
+		"year": -2333,
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"founding",
+			"place"
+		],
+		"nations": [
+			"joseon"
+		],
+		"url": "https://cdn.midjourney.com/7308a8f7-4b66-4edf-a90f-e322148356b7/0_1.png",
+		"file": "first-hearth-taebaek-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "first-hearth-taebaek-02",
+		"title": "The First Hearth",
+		"kind": "scene",
+		"subject": "The empty peak of Mount Taebaek at first light, one thin line of smoke rising from a single hearth in the valley below",
+		"year": -2333,
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"founding",
+			"place"
+		],
+		"nations": [
+			"joseon"
+		],
+		"url": "https://cdn.midjourney.com/7308a8f7-4b66-4edf-a90f-e322148356b7/0_2.png",
+		"file": "first-hearth-taebaek-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "line-of-light-the-gap-01",
+		"title": "The Gap",
+		"kind": "scene",
+		"subject": "One thin horizontal line of white light opens between a black sky and a black earth",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods"
+		],
+		"url": "https://cdn.midjourney.com/76b930d3-140b-46d7-a6f8-48f7d5e2d69b/0_2.png",
+		"file": "line-of-light-the-gap-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "mugwort-in-moonlight-01",
+		"title": "A Hundred Days",
+		"kind": "scene",
+		"subject": "A dark cave mouth in a bare mountainside, one moonbeam falling on a small bundle of mugwort at the entrance",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"training"
+		],
+		"nations": [
+			"joseon"
+		],
+		"episode": "Dangun",
+		"url": "https://cdn.midjourney.com/8904c0f4-cc91-414c-80ae-869b1c8eb81d/0_1.png",
+		"file": "mugwort-in-moonlight-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "mugwort-in-moonlight-02",
+		"title": "A Hundred Days",
+		"kind": "scene",
+		"subject": "A dark cave mouth in a bare mountainside, one moonbeam falling on a small bundle of mugwort at the entrance",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"training"
+		],
+		"nations": [
+			"joseon"
+		],
+		"episode": "Dangun",
+		"url": "https://cdn.midjourney.com/8904c0f4-cc91-414c-80ae-869b1c8eb81d/0_3.png",
+		"file": "mugwort-in-moonlight-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "first-lightning-sea-01",
+		"title": "The First Lightning",
+		"kind": "scene",
+		"subject": "A single jagged stroke of white lightning falls into an empty dark sea",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods"
+		],
+		"url": "https://cdn.midjourney.com/e3b420ad-068e-44ed-9c3e-e5a4f4ee2530/0_0.png",
+		"file": "first-lightning-sea-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "lone-tree-taebaek-ridge-01",
+		"title": "The Sacred Tree",
+		"kind": "scene",
+		"subject": "One lone tree on the bare black ridge of Taebaek under a single bright star",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/e632c65e-13c3-46b6-8850-f4a7abd5cd4a/0_1.png",
+		"file": "lone-tree-taebaek-ridge-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jang-bogo-fort-wall-01",
+		"title": "Jang Bogo at the Harbour",
+		"kind": "character",
+		"subject": "A sea commander in a blue cloak stands on the fort wall of Cheonghaejin at dawn, watching his trading ships glide into the still harbour",
+		"year": 828,
+		"themes": [
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/3b4627e5-a544-4e3a-9c88-6d893b6d630d/0_2.png",
+		"file": "jang-bogo-fort-wall-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "carving-seokguram-01",
+		"title": "Carving Seokguram",
+		"kind": "scene",
+		"subject": "Inside the round stone grotto by one oil lamp, a sculptor in grey rests his chisel and looks up at the calm face of the great Buddha",
+		"year": 751,
+		"themes": [
+			"rite",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/64fd0a3b-e43a-45d3-bc4a-774097320520/0_1.png",
+		"file": "carving-seokguram-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "carving-seokguram-02",
+		"title": "Carving Seokguram",
+		"kind": "scene",
+		"subject": "Inside the round stone grotto by one oil lamp, a sculptor in grey rests his chisel and looks up at the calm face of the great Buddha",
+		"year": 751,
+		"themes": [
+			"rite",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/64fd0a3b-e43a-45d3-bc4a-774097320520/0_3.png",
+		"file": "carving-seokguram-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "cheoyong-dances-01",
+		"title": "Cheoyong Dances",
+		"kind": "character",
+		"subject": "Cheoyong in a wide-sleeved robe dances alone at a moonlit gate in the quiet capital, silver mist on the roofs",
+		"person": "cheoyong",
+		"year": 879,
+		"themes": [
+			"rite",
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"cheoyong"
+		],
+		"url": "https://cdn.midjourney.com/8cba3408-064c-4718-8b56-f5cf406b1e20/0_1.png",
+		"file": "cheoyong-dances-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "cheoyong-dances-02",
+		"title": "Cheoyong Dances",
+		"kind": "character",
+		"subject": "Cheoyong in a wide-sleeved robe dances alone at a moonlit gate in the quiet capital, silver mist on the roofs",
+		"person": "cheoyong",
+		"year": 879,
+		"themes": [
+			"rite",
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"cheoyong"
+		],
+		"url": "https://cdn.midjourney.com/8cba3408-064c-4718-8b56-f5cf406b1e20/0_2.png",
+		"file": "cheoyong-dances-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sinmun-flute-calm-sea-01",
+		"title": "The Flute That Calms the Waves",
+		"kind": "character",
+		"subject": "King Sinmun in blue robes plays the long bamboo flute on a rock above a calm sea, the shadow of a great dragon resting under the water",
+		"person": "sinmun",
+		"year": 682,
+		"themes": [
+			"sea",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sinmun"
+		],
+		"episode": "King of Samhan",
+		"url": "https://cdn.midjourney.com/c497a928-c74e-4c05-b237-94c41f910c23/0_0.png",
+		"file": "sinmun-flute-calm-sea-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "monk-flute-stilled-waves-01",
+		"title": "The Flute That Calms the Waves",
+		"kind": "character",
+		"subject": "At night on a cliff above a stormy sea, a young monk plays a bamboo flute by lantern light and the waves below fall still",
+		"person": "wolmyeong",
+		"year": 760,
+		"themes": [
+			"rite",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"wolmyeong"
+		],
+		"url": "https://cdn.midjourney.com/09566d63-1a7d-437f-a2c8-a645582c1f3c/0_0.png",
+		"file": "monk-flute-stilled-waves-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "falling-star-lit-kite-01",
+		"title": "The Falling Star",
+		"kind": "scene",
+		"subject": "A burning star falls over Seorabeol at night while a general in dark armour sends a lit kite up over the palace to show the people it rose again",
+		"person": "yushin",
+		"year": 647,
+		"era": "queen",
+		"sub": "bidam",
+		"themes": [
+			"omen",
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"episode": "Jeon",
+		"url": "https://cdn.midjourney.com/2462e683-3685-43d2-b02d-d88ca16a5281/0_3.png",
+		"file": "falling-star-lit-kite-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "injo-down-from-the-mountain-01",
+		"title": "Down from the Mountain",
+		"kind": "scene",
+		"subject": "In deep snow King Injo in plain blue walks down from Namhansanseong, his ministers following with bowed heads toward the Manchu banners below",
+		"year": 1637,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/581b3b08-ddb9-4c34-bfa8-9056fc885f69/0_3.png",
+		"file": "injo-down-from-the-mountain-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "torn-coat-strap-01",
+		"title": "The Torn Coat",
+		"kind": "scene",
+		"subject": "In a moonlit courtyard Chunchu holds out his torn coat strap while Munhee kneels to sew it, Yushin watching from the dark doorway",
+		"person": "munhee",
+		"year": 630,
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu",
+			"yushin"
+		],
+		"episode": "Munhee",
+		"url": "https://cdn.midjourney.com/58544fd0-6b39-4b85-a7a3-20b6cdb1ffa6/0_0.png",
+		"file": "torn-coat-strap-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yushin-cave-danseoksan-01",
+		"title": "Kim Yushin in the Cave",
+		"kind": "character",
+		"subject": "The young hwarang Kim Yushin kneels in blue in a mountain cave at Danseoksan, praying over his sword in a cold beam of moonlight",
+		"person": "yushin",
+		"year": 611,
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"training",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/597cdeaa-0f2f-4680-a99d-842a5843abb2/0_1.png",
+		"file": "yushin-cave-danseoksan-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yushin-cave-danseoksan-02",
+		"title": "Kim Yushin in the Cave",
+		"kind": "character",
+		"subject": "The young hwarang Kim Yushin kneels in blue in a mountain cave at Danseoksan, praying over his sword in a cold beam of moonlight",
+		"person": "yushin",
+		"year": 611,
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"training",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/597cdeaa-0f2f-4680-a99d-842a5843abb2/0_2.png",
+		"file": "yushin-cave-danseoksan-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "scholar-exile-gangjin-b01",
+		"title": "The Scholar in Exile",
+		"kind": "scene",
+		"subject": "An exiled scholar writes at a low desk in a thatched hermitage in a bamboo grove at Gangjin, a teapot steaming, the sea far below",
+		"year": 1810,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/5d472555-23e2-4827-a350-836103d263c8/0_0.png",
+		"file": "scholar-exile-gangjin-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hostage-prince-shenyang-b01",
+		"title": "The Hostage Prince",
+		"kind": "character",
+		"subject": "A Joseon crown prince in a fur hat in a Manchu courtyard in winter at Shenyang, studying a Western telescope from a foreign priest",
+		"year": 1640,
+		"themes": [
+			"foreign",
+			"training"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/67edd7a7-3d64-41d4-8f8b-b64797b1948c/0_1.png",
+		"file": "hostage-prince-shenyang-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hostage-prince-shenyang-b02",
+		"title": "The Hostage Prince",
+		"kind": "character",
+		"subject": "A Joseon crown prince in a fur hat in a Manchu courtyard in winter at Shenyang, studying a Western telescope from a foreign priest",
+		"year": 1640,
+		"themes": [
+			"foreign",
+			"training"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/67edd7a7-3d64-41d4-8f8b-b64797b1948c/0_2.png",
+		"file": "hostage-prince-shenyang-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hostage-prince-shenyang-b03",
+		"title": "The Hostage Prince",
+		"kind": "character",
+		"subject": "A Joseon crown prince in a fur hat in a Manchu courtyard in winter at Shenyang, studying a Western telescope from a foreign priest",
+		"year": 1640,
+		"themes": [
+			"foreign",
+			"training"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/67edd7a7-3d64-41d4-8f8b-b64797b1948c/0_3.png",
+		"file": "hostage-prince-shenyang-b03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jinju-lanterns-b01",
+		"title": "The Lanterns on the River",
+		"kind": "scene",
+		"subject": "Night at Jinju fortress, defenders float hundreds of paper lanterns down the Nam river under the black walls",
+		"year": 1592,
+		"themes": [
+			"war",
+			"rite"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/6cc29a9a-6bb0-4b88-866d-66bf8325aaa1/0_0.png",
+		"file": "jinju-lanterns-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gyebek-before-battle-b01",
+		"title": "Gyebaek Before the Battle",
+		"kind": "character",
+		"subject": "Gyebek in gilt armour on his horse at dawn before his five thousand on Hwangsan Field, yellow banners still, the enemy a dark line on the far ridge",
+		"person": "gyebek",
+		"year": 660,
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"baekje",
+			"silla"
+		],
+		"people": [
+			"gyebek"
+		],
+		"episode": "Hwangsan Field",
+		"url": "https://cdn.midjourney.com/952b604f-a72e-493d-ac69-18d154b79d41/0_1.png",
+		"file": "gyebek-before-battle-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sunduk-star-tower-b01",
+		"title": "Queen Seondeok and the Stars",
+		"kind": "character",
+		"subject": "Queen Sunduk in layered blue robes on top of the stone star tower at night, one lamp beside her, looking up at the stars",
+		"person": "sunduk",
+		"year": 647,
+		"themes": [
+			"omen",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/9de27e6b-dc7e-4b97-92c8-636b0d61fdd6/0_2.png",
+		"file": "sunduk-star-tower-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "myeongnyang-thirteen-ships-b01",
+		"title": "Thirteen Ships",
+		"kind": "scene",
+		"subject": "A single dark Joseon battleship holds against the whirlpool current at Myeongnyang, its admiral at the prow, enemy sails crowding the narrows",
+		"year": 1597,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/b0404728-e034-4ab3-9434-616dbb831e26/0_0.png",
+		"file": "myeongnyang-thirteen-ships-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "myeongnyang-thirteen-ships-b02",
+		"title": "Thirteen Ships",
+		"kind": "scene",
+		"subject": "A single dark Joseon battleship holds against the whirlpool current at Myeongnyang, its admiral at the prow, enemy sails crowding the narrows",
+		"year": 1597,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"url": "https://cdn.midjourney.com/b0404728-e034-4ab3-9434-616dbb831e26/0_1.png",
+		"file": "myeongnyang-thirteen-ships-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "munduk-salsu-hill-b01",
+		"title": "Eulji Mundeok at Salsu",
+		"kind": "character",
+		"subject": "Eulji Mundeok in red-lacquered armour on a hill above the Salsu at dusk, one arm raised, the Sui army wading the shallows below",
+		"person": "munduk",
+		"year": 612,
+		"era": "hwarang",
+		"sub": "abroad",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"sui"
+		],
+		"people": [
+			"munduk"
+		],
+		"episode": "Eulji Mundeok",
+		"url": "https://cdn.midjourney.com/b28410ae-4c39-4685-97b4-ddccdbfb2f7b/0_2.png",
+		"file": "munduk-salsu-hill-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "ansi-earthen-mound-b01",
+		"title": "The Earthen Mound",
+		"kind": "scene",
+		"subject": "Night at Ansi, Goguryeo defenders in red cloaks pour over the wall onto the collapsing Tang siege mound, torches and crimson banners in the wind",
+		"year": 645,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"episode": "Lord of Ansi",
+		"url": "https://cdn.midjourney.com/d40b24e1-7870-41df-a664-cd967a42b706/0_0.png",
+		"file": "ansi-earthen-mound-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "ichadon-kneels-b01",
+		"title": "Ichadon",
+		"kind": "character",
+		"subject": "The young official Ichadon in a white robe kneels calmly in the Silla palace courtyard at dawn, white blossoms falling, ministers in silhouette against the sun",
+		"year": 527,
+		"themes": [
+			"death",
+			"rite",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/dbfa6aff-57ca-4a0d-b435-401198533881/0_0.png",
+		"file": "ichadon-kneels-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gyeon-hwon-gyeongju-b01",
+		"title": "Gyeon Hwon Takes the Capital",
+		"kind": "character",
+		"subject": "Gyeon Hwon in black armour rides through a burning palace gate at Gyeongju at night, the garden pavilion in flames behind",
+		"person": "kyunhwon",
+		"year": 927,
+		"era": "after",
+		"sub": "goryeo",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"laterbaekje",
+			"silla"
+		],
+		"people": [
+			"kyunhwon"
+		],
+		"url": "https://cdn.midjourney.com/1f8357fb-207d-438f-b942-52a73f2f7b21/0_0.png",
+		"file": "gyeon-hwon-gyeongju-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gyeon-hwon-gyeongju-b02",
+		"title": "Gyeon Hwon Takes the Capital",
+		"kind": "character",
+		"subject": "Gyeon Hwon in black armour rides through a burning palace gate at Gyeongju at night, the garden pavilion in flames behind",
+		"person": "kyunhwon",
+		"year": 927,
+		"era": "after",
+		"sub": "goryeo",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"laterbaekje",
+			"silla"
+		],
+		"people": [
+			"kyunhwon"
+		],
+		"url": "https://cdn.midjourney.com/1f8357fb-207d-438f-b942-52a73f2f7b21/0_2.png",
+		"file": "gyeon-hwon-gyeongju-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "crown-prince-leaves-b01",
+		"title": "The Crown Prince Leaves",
+		"kind": "scene",
+		"subject": "The young crown prince in rough hemp walks alone up a mountain path, the surrendered capital below and the last king’s procession winding north under red clouds",
+		"year": 935,
+		"era": "after",
+		"sub": "goryeo",
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goryeo"
+		],
+		"people": [
+			"gyeongsun"
+		],
+		"url": "https://cdn.midjourney.com/77295d99-3278-4251-a6b5-c7b27211aa87/0_0.png",
+		"file": "crown-prince-leaves-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "crown-prince-leaves-b02",
+		"title": "The Crown Prince Leaves",
+		"kind": "scene",
+		"subject": "The young crown prince in rough hemp walks alone up a mountain path, the surrendered capital below and the last king’s procession winding north under red clouds",
+		"year": 935,
+		"era": "after",
+		"sub": "goryeo",
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goryeo"
+		],
+		"people": [
+			"gyeongsun"
+		],
+		"url": "https://cdn.midjourney.com/77295d99-3278-4251-a6b5-c7b27211aa87/0_2.png",
+		"file": "crown-prince-leaves-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "crown-prince-leaves-b03",
+		"title": "The Crown Prince Leaves",
+		"kind": "scene",
+		"subject": "The young crown prince in rough hemp walks alone up a mountain path, the surrendered capital below and the last king’s procession winding north under red clouds",
+		"year": 935,
+		"era": "after",
+		"sub": "goryeo",
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goryeo"
+		],
+		"people": [
+			"gyeongsun"
+		],
+		"url": "https://cdn.midjourney.com/77295d99-3278-4251-a6b5-c7b27211aa87/0_3.png",
+		"file": "crown-prince-leaves-b03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gongsan-decoy-king-b01",
+		"title": "Shin Sung-gyeom Rides Out",
+		"kind": "scene",
+		"subject": "Shin Sung-gyeom in his king’s armour and crown gallops alone into a smoke-filled valley at Gongsan to draw the enemy off while Wang Geon slips into the trees",
+		"year": 927,
+		"era": "after",
+		"sub": "goryeo",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"goryeo",
+			"laterbaekje"
+		],
+		"people": [
+			"wanggun"
+		],
+		"url": "https://cdn.midjourney.com/8092bb3d-b8ae-4ae4-b6fa-e4148a9b0492/0_2.png",
+		"file": "gongsan-decoy-king-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gungye-falls-b01",
+		"title": "Gungye Falls",
+		"kind": "character",
+		"subject": "The one-eyed king Gungye in gold robes on a burning palace terrace at Cheorwon as his own generals turn their spears on him",
+		"person": "gungye",
+		"year": 918,
+		"era": "godking",
+		"themes": [
+			"court",
+			"war"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"url": "https://cdn.midjourney.com/af82fc76-e83a-4921-b07e-d9c9f4ec1c75/0_0.png",
+		"file": "gungye-falls-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gungye-falls-b02",
+		"title": "Gungye Falls",
+		"kind": "character",
+		"subject": "The one-eyed king Gungye in gold robes on a burning palace terrace at Cheorwon as his own generals turn their spears on him",
+		"person": "gungye",
+		"year": 918,
+		"era": "godking",
+		"themes": [
+			"court",
+			"war"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"url": "https://cdn.midjourney.com/af82fc76-e83a-4921-b07e-d9c9f4ec1c75/0_1.png",
+		"file": "gungye-falls-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gungye-falls-b03",
+		"title": "Gungye Falls",
+		"kind": "character",
+		"subject": "The one-eyed king Gungye in gold robes on a burning palace terrace at Cheorwon as his own generals turn their spears on him",
+		"person": "gungye",
+		"year": 918,
+		"era": "godking",
+		"themes": [
+			"court",
+			"war"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"url": "https://cdn.midjourney.com/af82fc76-e83a-4921-b07e-d9c9f4ec1c75/0_2.png",
+		"file": "gungye-falls-b03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "peninsula-raised-b01",
+		"title": "The Peninsula Is Raised",
+		"kind": "scene",
+		"subject": "Seen from above like an old painted map, the Korean peninsula rising out of the black primordial sea, two rivers arcing along its northern edge",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"founding",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/72c8c6f8-3be4-4a10-adf6-2223e1d8d0ea/0_0.png",
+		"file": "peninsula-raised-b01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "spine-rises-b01",
+		"title": "The Spine Rises",
+		"kind": "scene",
+		"subject": "The Baekdu-daegan ridge heaving up glowing out of the black primordial sea, from Baekdusan’s white crater lake down to Jirisan, the peninsula forming around it",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"founding",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/b30c4fc0-f3c0-4212-b6ae-218fd1f4479e/0_1.png",
+		"file": "spine-rises-b01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "spine-rises-b02",
+		"title": "The Spine Rises",
+		"kind": "scene",
+		"subject": "The Baekdu-daegan ridge heaving up glowing out of the black primordial sea, from Baekdusan’s white crater lake down to Jirisan, the peninsula forming around it",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"founding",
+			"place"
+		],
+		"url": "https://cdn.midjourney.com/b30c4fc0-f3c0-4212-b6ae-218fd1f4479e/0_2.png",
+		"file": "spine-rises-b02.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V9"
 	}
 ]
