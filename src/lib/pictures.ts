@@ -50,13 +50,37 @@ export type Picture = ConceptArt & {
 
 const fileNameOf = (src: string, fallback: string) => (src.split('?')[0] ?? '').split('/').pop() || fallback;
 
-/** "660", "57 BC", "c. 612", "645–668" → the first year as a number (negative for BC). */
+/** "660", "57 BC", "-37", "−59–−38", "c. 612", "645–668" → the first year as a number (negative for BC). */
 export function parseYear(s: string | undefined): number | undefined {
-	const m = s?.match(/(\d{1,4})\s*(BCE?|기원전)?/i);
+	const m = s?.match(/([-−])?\s*(\d{1,4})\s*(BCE?|B\.C\.)?/i);
 	if (!m) return undefined;
-	const y = Number(m[1]);
-	return m[2] || /기원전|BC/i.test(s!.slice(0, m.index! + m[0].length)) ? -y : y;
+	const y = Number(m[2]);
+	return m[1] || m[3] || /기원전/.test(s!) ? -y : y;
 }
+
+/**
+ * Episodes before the count of years, or in ages that have no years of their own, hang in the age
+ * and sub-era of the concept wall's story order (`CONCEPT_ERAS`). An agent's placing (2026-12-17).
+ */
+const EPISODE_AGE: Record<string, { era: string; sub?: string }> = {
+	'Back When Tigers Smoked': { era: 'folk' },
+	'Three Realms': { era: 'primordial', sub: 'opening' },
+	'Heaven–Earth King': { era: 'primordial', sub: 'greatwar' },
+	Dangun: { era: 'primordial', sub: 'hwanung' },
+	'Goddess Supreme': { era: 'folk', sub: 'sky' },
+	Gardener: { era: 'folk', sub: 'garden' },
+	'Grim Reaper': { era: 'folk', sub: 'dead' },
+	'Three Princes': { era: 'folk', sub: 'sky' },
+	Bonpuri: { era: 'folk', sub: 'dead' },
+	Haemosu: { era: 'descent', sub: 'north' },
+	Jumong: { era: 'descent', sub: 'north' },
+	'Park Hyukgosé': { era: 'descent', sub: 'silla' },
+	Suro: { era: 'descent', sub: 'gaya' },
+	Hodong: { era: 'tribes' },
+	Onjo: { era: 'tribes' },
+	Talhae: { era: 'tribes' },
+	Alji: { era: 'tribes' }
+};
 
 /** The nations of the people in a picture, by their kingdom in people.ts. */
 function nationsOf(people: string[]): string[] | undefined {
@@ -83,6 +107,7 @@ export function cuePicture(im: StoryCueImage): Picture | null {
 		kind: 'scene',
 		subject: im.slot.alt ?? im.title,
 		year: parseYear(im.entryYear),
+		...EPISODE_AGE[im.entryTitle],
 		episode: im.entryTitle,
 		people: people.length ? people : undefined,
 		person: people[0],
