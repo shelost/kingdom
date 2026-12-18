@@ -1,14 +1,15 @@
 import * as THREE from 'three';
-import { placeGlb, swapGlb } from '$lib/stage/glbSwap';
+import { instanceGlb, placeGlb, swapGlb } from '$lib/stage/glbSwap';
 import { distanceToPath, nearestOnPath, resample, chaikin, rng, type P2 } from '../stage/build/geo';
 import { eraActive, type EraRange } from '../stage/build/types';
 import { palaceGrounds, waterAt } from '../stage/build/moonGround';
 import { Batch, xf, makeMats, type Mats, type MatKey } from './mats';
 import { World, Cloth, type Ball, type Solid } from './physics';
 import { buildHall, swingDoor, type Door, type HallOut, type HallSpec } from './hall';
+import { hallGlbId, hallGlbPath } from './hallGlb';
 import { buildGrass, GATES, INNER, COURT_Y, SURVEY, tombs, interior, gyerim, crest, type Grass, type Land } from './land';
 import { makeFigure, type Dress, type Figure } from './figure';
-import { COURTS, KITCHEN, POND, WALL_H, officeHalls, placed, wallRuns, wallSection, type Plot } from './layout';
+import { COURTS, GUARDHOUSE, KITCHEN, POND, WALL_H, officeHalls, placed, wallRuns, wallSection, type Plot } from './layout';
 import { buildFlora, wind, type Plant } from './flora';
 import { relicModel, RELICS, type Basis } from './relics';
 
@@ -118,6 +119,9 @@ type EraSet = {
 	range: EraRange | null;
 	group: THREE.Group;
 	props: Batch;
+	/** The court walls in code, and where each Blender wall bay goes (scripts/blender/wolseong-wall.py). */
+	walls: Batch;
+	wallBays: THREE.Matrix4[];
 	solids: Solid[];
 	doors: Door[];
 	spots: Spot[];
@@ -130,6 +134,13 @@ type EraSet = {
 };
 
 const Y = COURT_Y;
+/** The length of one Blender court-wall bay. */
+const WALL_BAY = 3;
+/** Inside a hall's door leaves, which stay code-built. */
+const underDoors = (o: THREE.Object3D): boolean => {
+	for (let p = o.parent; p; p = p.parent) if (p.name === 'doors') return true;
+	return false;
+};
 const L = (en: string, ko: string): Line => ({ en, ko });
 
 export function buildPalace(host: { land: Land; year: number }): Palace {
@@ -168,7 +179,7 @@ export function buildPalace(host: { land: Land; year: number }): Palace {
 			g.userData.era = range;
 			group.add(g);
 		}
-		const s: EraSet = { range, group: g, props: new Batch(), solids: [], doors: [], spots: [], npcs: [], landmarks: [], plan: [], lamps: [], bells: [], banners: [] };
+		const s: EraSet = { range, group: g, props: new Batch(), walls: new Batch(), wallBays: [], solids: [], doors: [], spots: [], npcs: [], landmarks: [], plan: [], lamps: [], bells: [], banners: [] };
 		sets.push(s);
 		return s;
 	};
@@ -192,6 +203,17 @@ export function buildPalace(host: { land: Land; year: number }): Palace {
 	const hall = (x: number, y: number, z: number, yaw: number, spec: HallSpec, name: string): HallOut => {
 		const h = buildHall(mats, world, x, y, z, yaw, spec, name);
 		cur.group.add(h.group);
+		// the Blender hall at the same measures (scripts/blender/wolseong-halls.py); the code hall keeps its
+		// solids, its door leaves (which swing in the model's doorways) and its place on the map
+		const id = hallGlbId(name, spec);
+		if (id)
+			swapGlb(h.group, hallGlbPath(id), {
+				replaces: (o) => (o as THREE.Mesh).isMesh === true && !underDoors(o),
+				done: (m) => {
+					m.position.set(x, y, z);
+					m.rotation.y = yaw;
+				}
+			});
 		for (const d of h.doors) {
 			cur.doors.push(d);
 			cur.spots.push({ kind: 'door', x: d.x, y: d.y, z: d.z, r: 2.6, door: d });
@@ -217,7 +239,13 @@ export function buildPalace(host: { land: Land; year: number }): Palace {
 		if (len < 0.3) return;
 		const yaw = Math.atan2(-(b[1] - a[1]), b[0] - a[0]);
 		const m = xf((a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2, yaw);
-		for (const p of wallSection(h)) cur.props.box(p.mat, len + p.over, p.h, p.t, m.clone().multiply(xf(0, p.y, 0)), p.mat === 'courses' ? 1.1 : p.mat === 'plaster' ? 1.8 : 0.6);
+		for (const p of wallSection(h)) cur.walls.box(p.mat, len + p.over, p.h, p.t, m.clone().multiply(xf(0, p.y, 0)), p.mat === 'courses' ? 1.1 : p.mat === 'plaster' ? 1.8 : 0.6);
+		// the Blender bays: 3 m each, stretched a little so whole bays fill the run
+		const n = Math.max(1, Math.round(len / WALL_BAY));
+		for (let k = 0; k < n; k++) {
+			const t = (k + 0.5) / n;
+			cur.wallBays.push(xf(a[0] + (b[0] - a[0]) * t, y, a[1] + (b[1] - a[1]) * t, yaw).multiply(new THREE.Matrix4().makeScale(len / n / WALL_BAY, h / WALL_H, 1)));
+		}
 		solid((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, len, 0.62, y - 2, y + h + 0.26, yaw);
 	};
 	/** The wall round a court, and the court on the map. */
@@ -723,7 +751,7 @@ export function buildPalace(host: { land: Land; year: number }): Palace {
 		const gx = w.at[0] + ix * 26 + iz * 22;
 		const gz = w.at[1] + iz * 26 - ix * 22;
 		const gy = land.height(gx, gz);
-		const h = hall(gx, gy, gz, w.yaw + Math.PI, { bays: [3.2, 3.2, 3.2], depth: [3, 3], colH: 3.1, base: 0.5, rank: 'plain', roof: 'hip', faces: { s: ['window', 'door', 'window'], n: 'wall', e: 'wall', w: 'wall' } }, 'guardhouse');
+		const h = hall(gx, gy, gz, w.yaw + Math.PI, GUARDHOUSE, 'guardhouse');
 		const [rx, rz] = h.place(-3.2, -2.2);
 		table(rx, h.floor, rz, 1.2, 0.5, 0.7, h.yaw, 'wood');
 		const [lx, lz] = h.place(2.6, -1.6);
@@ -877,7 +905,13 @@ export function buildPalace(host: { land: Land; year: number }): Palace {
 		cur.group.add(flora.group);
 	}
 
-	for (const set of sets) set.group.add(set.props.build(mats, set.range ? `${set.group.name}:props` : 'props'));
+	for (const set of sets) {
+		set.group.add(set.props.build(mats, set.range ? `${set.group.name}:props` : 'props'));
+		if (!set.wallBays.length) continue;
+		const code = set.walls.build(mats, set.range ? `${set.group.name}:walls` : 'walls');
+		set.group.add(code);
+		instanceGlb(set.group, '/models/scenes/wolseong-court-wall.glb', set.wallBays, { code });
+	}
 
 	/* ---------------------------------------------------------- the year */
 

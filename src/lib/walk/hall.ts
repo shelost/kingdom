@@ -585,6 +585,8 @@ export function buildHall(mats: Mats, world: World, x: number, y: number, z: num
 
 	const doors: Door[] = [];
 	const doorGroup = new THREE.Group();
+	// the leaves swing in code even where a Blender model stands in for the hall (palace.ts, hallGlb.ts)
+	doorGroup.name = 'doors';
 	const wallTop = top - 0.31;
 	const faceOf = (side: Side, k: number, n: number): Face => {
 		const f0 = spec.faces?.[side];

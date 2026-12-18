@@ -30,6 +30,9 @@ export const KITCHEN = { x: 286, z: -14, w: 38, d: 30 };
 export const NAMED_OFFICES: Plot[] = ['office1', 'office2', 'sungnye'].map((id) => ({ id, ...plot(id), gate: 3.6 }));
 export const POND = plot('ongmun');
 
+/** The guard house just inside the west gate (palace.ts sets it down by the gate). */
+export const GUARDHOUSE: HallSpec = { bays: [3.2, 3.2, 3.2], depth: [3, 3], colH: 3.1, base: 0.5, rank: 'plain', roof: 'hip', faces: { s: ['window', 'door', 'window'], n: 'wall', e: 'wall', w: 'wall' } };
+
 export const gateSpec = (w: number, royal = false): HallSpec =>
 	royal
 		? { bays: [3.6, 4.6, 3.6], depth: [3, 3], colH: 4.4, base: 0.7, rank: 'royal', roof: 'hipgable', faces: { s: ['wall', 'door', 'wall'], n: 'open', e: 'wall', w: 'wall' }, steps: ['s', 'n'] }

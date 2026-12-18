@@ -165,3 +165,33 @@ export function groundGlb(root: THREE.Object3D, code: THREE.Object3D, path: stri
 	});
 	return g;
 }
+
+/**
+ * A Blender piece repeated many times (a wall bay along a run, a house in a ward): one InstancedMesh per
+ * part of the glb, each instance at a matrix of `at` (the piece's origin in `parent`'s frame). `code` is
+ * what it stands in for: it shows until the glb arrives, stays if it never does, and is hidden once it is in.
+ */
+export function instanceGlb(parent: THREE.Object3D, path: string, at: THREE.Matrix4[], o: { code?: THREE.Object3D; name?: string } = {}): THREE.Group {
+	const g = new THREE.Group();
+	g.name = o.name ?? `instances:${path}`;
+	parent.add(g);
+	if (!at.length) return g;
+	void loadGlb(path).then((scene) => {
+		if (!scene) return;
+		scene.updateMatrixWorld(true);
+		const tmp = new THREE.Matrix4();
+		scene.traverse((n) => {
+			const part = n as THREE.Mesh;
+			if (!part.isMesh) return;
+			const inst = new THREE.InstancedMesh(part.geometry, part.material, at.length);
+			at.forEach((m, i) => inst.setMatrixAt(i, tmp.multiplyMatrices(m, part.matrixWorld)));
+			inst.castShadow = true;
+			inst.receiveShadow = true;
+			inst.computeBoundingSphere();
+			inst.name = `glb:${path}`;
+			g.add(inst);
+		});
+		if (o.code) o.code.visible = false;
+	});
+	return g;
+}

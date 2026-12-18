@@ -27,7 +27,8 @@ const out = join(dir, 'dump.mjs');
 await esbuild.build({
 	stdin: {
 		contents: `export * from '$lib/stage/build/moonGround';
-export { COURTS, KITCHEN, POND, NAMED_OFFICES } from '$lib/walk/layout';
+export { COURTS, KITCHEN, POND, NAMED_OFFICES, HALLS, GUARDHOUSE, officeHalls } from '$lib/walk/layout';
+export { hallGlbId } from '$lib/walk/hallGlb';
 export { WOLSEONG_PLAN } from '$lib/stage/data/wolseong-plan';`,
 		resolveDir: root,
 		loader: 'ts'
@@ -36,6 +37,7 @@ export { WOLSEONG_PLAN } from '$lib/stage/data/wolseong-plan';`,
 	format: 'esm',
 	platform: 'node',
 	alias: { $lib: join(root, 'src/lib') },
+	define: { 'import.meta.env': '{}' },
 	external: ['three', 'three/*'],
 	outfile: out,
 	logLevel: 'error'
@@ -153,7 +155,19 @@ for (let j = mj0; j <= mj1; j++) {
 	meadow.push(row);
 }
 
+// every palace hall the walk raises, with the glb each one takes; halls that share a glb must share a spec
+const halls = [...m.HALLS, ...grounds.offices.flatMap((c, i) => m.officeHalls(c, i)), { name: 'guardhouse', x: null, z: null, yaw: null, spec: m.GUARDHOUSE }].map((h) => ({ ...h, glb: m.hallGlbId(h.name, h.spec) }));
+const hallVariants = {};
+for (const h of halls) {
+	if (!h.glb) continue;
+	const prev = hallVariants[h.glb];
+	if (prev && JSON.stringify(prev) !== JSON.stringify(h.spec)) throw new Error(`hall glb ${h.glb}: ${h.name} differs from an earlier hall's spec`);
+	hallVariants[h.glb] = h.spec;
+}
+
 const plan = {
+	halls,
+	hallVariants,
 	meadow: { i0: mi0, j0: mj0, rows: meadow, reach: m.MEADOW_REACH },
 	core: CORE,
 	cell: CELL,
