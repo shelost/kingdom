@@ -238,7 +238,7 @@
 		].filter((x) => x.count);
 	});
 
-	/** Labels printed on every tile, chosen by the reader and remembered: the period, the age, the nations. */
+	/** Labels the reader picks and the page remembers: the wall is sectioned by the period, the age, the nations. */
 	type LabelKey = 'period' | 'age' | 'nation';
 	const LABEL_KEYS: { id: LabelKey; en: string; ko: string; hint: string; hintKo: string }[] = [
 		{ id: 'period', en: 'Period', ko: '시대', hint: 'Three Kingdoms, Goryeo, Joseon…', hintKo: '삼국, 고려, 조선…' },
@@ -286,6 +286,20 @@
 		}
 		if (labels.nation) for (const n of a.nations ?? []) out.push(nationName(n));
 		return out;
+	}
+	/**
+	 * With labels on, a wall is cut into sections, one per set of labels (say "Three Kingdoms · Silla"),
+	 * in the order they first come, so a time-ordered wall stays in time order.
+	 */
+	function sectionsOf(items: Picture[]): { key: string; label: string; items: Picture[] }[] {
+		const out = new Map<string, { key: string; label: string; items: Picture[] }>();
+		for (const a of items) {
+			const words = labelsOf(a);
+			const key = words.join(' · ') || '—';
+			const sec = out.get(key) ?? out.set(key, { key, label: words.length ? key : ko ? '이름표 없음' : 'Unlabelled', items: [] }).get(key)!;
+			sec.items.push(a);
+		}
+		return [...out.values()];
 	}
 	/** Close a dropdown when something outside it is pressed. */
 	function outside(e: MouseEvent) {
@@ -1132,9 +1146,6 @@
 					{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
 				</span>
 			{/if}
-			{#if labelsOf(a).length}
-				<span class="tags">{#each labelsOf(a) as l, k (k)}<span>{l}</span>{/each}</span>
-			{/if}
 			<span class="cap">
 				<span class="title"
 					>{titleOf(a)}{#if renamed(a)}<span
@@ -1160,13 +1171,27 @@
 {/snippet}
 
 {#snippet wall(items: Picture[], group: string, onlayout?: (tops: number[], node: HTMLElement) => void)}
-	<ul class="grid" data-group={group} use:masonry={{ onlayout }}>
-		{#each items as a (a.key)}
-			<li data-ratio={a.ratio ?? 0.8} data-key={a.key}>
-				{@render tile(a, group)}
-			</li>
+	{#if labelsOn}
+		<!-- Labels on: the wall breaks into sections, each headed by its labels, each its own masonry. -->
+		{#each sectionsOf(items) as sec (sec.key)}
+			<h3 class="label-head">{sec.label} <span class="n">{sec.items.length}</span></h3>
+			<ul class="grid" data-group={group} use:masonry={{}}>
+				{#each sec.items as a (a.key)}
+					<li data-ratio={a.ratio ?? 0.8} data-key={a.key}>
+						{@render tile(a, group)}
+					</li>
+				{/each}
+			</ul>
 		{/each}
-	</ul>
+	{:else}
+		<ul class="grid" data-group={group} use:masonry={{ onlayout }}>
+			{#each items as a (a.key)}
+				<li data-ratio={a.ratio ?? 0.8} data-key={a.key}>
+					{@render tile(a, group)}
+				</li>
+			{/each}
+		</ul>
+	{/if}
 {/snippet}
 
 <main class="concept">
@@ -1469,7 +1494,7 @@
 		{#key limit}<div class="more" aria-hidden="true" {@attach more}></div>{/key}
 	{/if}
 
-	{#if order === 'time' && marks.length > 1}
+	{#if order === 'time' && marks.length > 1 && !labelsOn}
 		<nav class="ages" aria-label={ko ? '시대' : 'Ages'}>
 			{#each marks as m (m.key)}
 				<div class="stop" class:on={here.era === m.key}>
@@ -1929,8 +1954,36 @@
 		cursor: pointer;
 	}
 
+	.panel select {
+		padding: 0.3rem 0.45rem;
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: 6px;
+		background: rgb(255 255 255 / 0.04);
+	}
+
+	.tools > .field select {
+		padding: 0.2rem 0.5rem;
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: var(--radius-pill);
+	}
+
 	.panel select:not(.on) {
 		color: var(--fg-dim);
+	}
+
+	.label-head {
+		margin: 1.6rem 1rem 0.6rem;
+		color: var(--fg-strong);
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0.01em;
+	}
+
+	.label-head .n {
+		margin-left: 0.3rem;
+		color: var(--fg-faint);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.tools option {
@@ -1967,10 +2020,13 @@
 		display: inline-flex;
 		align-items: baseline;
 		gap: 0.35rem;
+		padding: 0.2rem 0.7rem;
+		border: 1px solid rgb(255 255 255 / 0.28);
+		border-radius: var(--radius-pill);
 		list-style: none;
 		cursor: pointer;
 		color: var(--fg-dim);
-		transition: color 160ms ease;
+		transition: color 160ms ease, border-color 160ms ease;
 	}
 
 	.pop > summary::-webkit-details-marker {
@@ -1997,6 +2053,7 @@
 	.pop[open] > summary,
 	.pop > summary.on {
 		color: var(--fg-strong);
+		border-color: rgb(255 255 255 / 0.55);
 	}
 
 	.pop > summary b {
@@ -2018,12 +2075,15 @@
 		display: grid;
 		gap: 0.7rem;
 		min-width: 15rem;
+		max-width: calc(100vw - 2rem);
+		max-height: min(70vh, 34rem);
+		overflow: auto;
 		padding: 0.9rem 1rem;
-		border: 1px solid var(--hairline);
+		/* clearly bounded on the black wall: a lighter panel, a firm edge */
+		border: 1px solid rgb(255 255 255 / 0.32);
 		border-radius: 10px;
-		background: rgb(14 14 14 / 0.96);
-		backdrop-filter: blur(14px);
-		box-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+		background: #1f1e1c;
+		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.9), 0 18px 40px rgb(0 0 0 / 0.7);
 	}
 
 	.panel label {
@@ -2071,28 +2131,6 @@
 
 	.panel .clear .n {
 		opacity: 0.55;
-	}
-
-	/* The words a reader asked for: period, age, nation, always shown at the top of a tile. */
-	.tags {
-		position: absolute;
-		z-index: 1;
-		inset: 0.45rem 0.45rem auto;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem;
-		pointer-events: none;
-	}
-
-	.tags span {
-		padding: 0.12rem 0.5rem;
-		border-radius: var(--radius-pill);
-		background: rgb(0 0 0 / 0.55);
-		backdrop-filter: blur(6px);
-		color: rgb(255 255 255 / 0.9);
-		font-family: var(--ui);
-		font-size: 0.62rem;
-		letter-spacing: 0.02em;
 	}
 
 	/* Nation view as columns: each is one stack of pictures, edge to edge like the wall. */
