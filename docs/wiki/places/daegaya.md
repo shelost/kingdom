@@ -39,16 +39,15 @@ City / Fortress. The last Gaya kingdom, taken by Jinhung and the young Hwarang S
 
 ### Often in the same episodes
 
-- [[surabol|Surabol]] (5 episodes)
 - [[hwadeok|Hwaduk]] (4 episodes)
-- [[hwarang|The Hwarang]] (4 episodes)
-- [[jinheung|Kim Sumek]] (4 episodes)
-- [[muryuk|Kim Muryuk]] (4 episodes)
-- [[relic-muryuk-cone-helm|Cone Helmet of Muryuk]] (4 episodes)
+- [[surabol|Surabol]] (4 episodes)
+- [[hwarang|The Hwarang]] (3 episodes)
+- [[jinheung|Kim Sumek]] (3 episodes)
+- [[muryuk|Kim Muryuk]] (3 episodes)
+- [[relic-muryuk-cone-helm|Cone Helmet of Muryuk]] (3 episodes)
 
-## In the story (5 episodes)
+## In the story (4 episodes)
 
-- The Three Kingdoms: King Jinhung
 - The Five Precepts: Sadaham
 - The Chunchu Era: Suro, Muryuk, Seohyun
 

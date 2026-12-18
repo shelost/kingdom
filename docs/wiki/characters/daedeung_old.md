@@ -31,15 +31,15 @@ Guards the song cut for men’s shoulders — until he admits the egg never aske
 ### Often in the same episodes
 
 - [[surabol|Surabol]] (4 episodes)
-- [[alchun|Alchun]] (3 episodes)
 - [[bidam|Bidam]] (3 episodes)
 - [[chunchu|King Muyeol]] (3 episodes)
 - [[chunmyung|Princess Chunmyung]] (3 episodes)
-- [[euljae|Euljé]] (3 episodes)
+- [[harmonycouncil|The Harmony Council]] (3 episodes)
+- [[hwarang|The Hwarang]] (3 episodes)
 
 ## In the story (4 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council
+- The Three Kingdoms: Harmony Council, The Crowning
 - Goguryeo–Tang War: Emperor
 - The Chunchu Era: Bihyung
 

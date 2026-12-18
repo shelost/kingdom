@@ -72,8 +72,8 @@ Second of the five — Jinmo’s quiet claim beside Satek’s eldest.
 - [[euija|King Euija]] (4 episodes)
 - [[gyebek|Gyebek]] (4 episodes)
 - [[sabi|Sabi]] (4 episodes)
-- [[surabol|Surabol]] (4 episodes)
 - [[yung|Prince Yung]] (4 episodes)
+- [[deer_rock|Deer Rock]] (3 episodes)
 
 ## In the story (6 episodes)
 

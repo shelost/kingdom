@@ -36,6 +36,10 @@ The nine gan who raised the egg at Gujibong. Ado, Yeodo, Pido, Odo, Yusu, Yucheo
 - [[eggbirth|Founders Born of Eggs]]
 - [[suro|King Suro]]
 
+## In the story (1 episode)
+
+- The Three Kingdoms: Commander Yeon
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

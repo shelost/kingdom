@@ -43,9 +43,16 @@ The ten who walked south with Onjo. Ogan and Maryeo, and eight the annal did not
 - [[wirye|Wirye]]
 - [[nation-baekje|Baekje]]
 
-## In the story (1 episode)
+### Often in the same episodes
+
+- [[euija|King Euija]] (2 episodes)
+- [[gesomun|Yeon Gesomun]] (2 episodes)
+- [[gyebek|Gyebek]] (2 episodes)
+
+## In the story (2 episodes)
 
 - Prologue: Back When Tigers Smoked
+- The Three Kingdoms: Eight Great Clans
 
 ## Rules
 

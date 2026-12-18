@@ -35,9 +35,8 @@ Iron for the head, from the four shores. Silla rivets upright plates; Goguryeo p
 - [[gesomun|Yeon Gesomun]]
 - [[gyebek|Gyebek]]
 
-## In the story (11 episodes)
+## In the story (10 episodes)
 
-- The Three Kingdoms: King Jinhung
 - The Five Precepts: Sadaham
 - Iron Will: Nangbi
 - Goguryeo–Tang War: Stallion Mountain, Lord of Ansi

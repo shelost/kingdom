@@ -75,13 +75,13 @@ Born from the egg at Najung — bright light ruling the world, not luck.
 - [[surabol|Surabol]] (4 episodes)
 - [[han|Hangaram]] (3 episodes)
 - [[alyoung|Lady Alyoung]] (2 episodes)
+- [[changan|Chang’an]] (2 episodes)
 - [[chunchu|King Muyeol]] (2 episodes)
 - [[chunmyung|Princess Chunmyung]] (2 episodes)
-- [[dangun|Dangun]] (2 episodes)
 
 ## In the story (4 episodes)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: The Crowning
 - The Five Precepts: Momal
 - Silla-Tang War: Park Hyukgosé, Munmu
 

@@ -89,17 +89,17 @@ wiki: /wiki?id=sunduk
 
 ### Often in the same episodes
 
-- [[yushin|Kim Yushin]] (22 episodes)
-- [[chunchu|King Muyeol]] (21 episodes)
-- [[hwarang|The Hwarang]] (17 episodes)
-- [[surabol|Surabol]] (17 episodes)
-- [[munmu|King Munmu]] (14 episodes)
-- [[bidam|Bidam]] (13 episodes)
+- [[yushin|Kim Yushin]] (23 episodes)
+- [[chunchu|King Muyeol]] (22 episodes)
+- [[hwarang|The Hwarang]] (18 episodes)
+- [[surabol|Surabol]] (18 episodes)
+- [[munmu|King Munmu]] (15 episodes)
+- [[bidam|Bidam]] (14 episodes)
 
-## In the story (24 episodes)
+## In the story (25 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Jade Gate Valley
 - The Five Precepts: Gotaso, Munhee
 - Iron Will: Jukjuk, The Cut, Dragon Flower Order, The Morning Star
 - Goguryeo–Tang War: Haemosu, Jumong

@@ -58,12 +58,12 @@ wiki: /wiki?id=yeongnyu
 - [[dosuryu|Yeon Soryu]] (4 episodes)
 - [[gesomun|Yeon Gesomun]] (4 episodes)
 - [[gusesa|Yeon Gusesa]] (4 episodes)
+- [[taizong|The Second Emperor]] (4 episodes)
 - [[yushin|Kim Yushin]] (4 episodes)
-- [[chunchu|King Muyeol]] (3 episodes)
 
 ## In the story (5 episodes)
 
-- The Three Kingdoms: Queen Sunduk, High Summit
+- The Three Kingdoms: The Crowning, High Summit
 - Iron Will: The Revolt, Nangbi
 - Goguryeo–Tang War: Emperor
 

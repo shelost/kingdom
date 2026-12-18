@@ -85,14 +85,14 @@ wiki: /wiki?id=jinheung
 
 - [[hwarang|The Hwarang]] (11 episodes)
 - [[surabol|Surabol]] (11 episodes)
-- [[hwarang_yard|Hwarang Yard]] (9 episodes)
+- [[hwarang_yard|Hwarang Yard]] (8 episodes)
 - [[yushin|Kim Yushin]] (8 episodes)
 - [[chunchu|King Muyeol]] (7 episodes)
 - [[muryuk|Kim Muryuk]] (7 episodes)
 
 ## In the story (12 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley, King Jinhung
+- The Three Kingdoms: Harmony Council, The Crowning, Jade Gate Valley, King Jinhung
 - The Five Precepts: Sadaham, King Seong
 - The Chunchu Era: Muryuk, Seohyun, Royal Secretariat, Bihyung, Kim Yongsu
 - Silla-Tang War: Munmu

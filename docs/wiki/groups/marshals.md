@@ -38,16 +38,16 @@ Head of the Hwarang. Kim Yushin — 국선 for the reigns he serves, and the yar
 
 ### Often in the same episodes
 
-- [[alchun|Alchun]] (2 episodes)
 - [[bidam|Bidam]] (2 episodes)
 - [[chunchu|King Muyeol]] (2 episodes)
 - [[gotaso|Gotaso]] (2 episodes)
 - [[hwarang|The Hwarang]] (2 episodes)
-- [[hwarang_yard|Hwarang Yard]] (2 episodes)
+- [[kingmu|King Mu]] (2 episodes)
+- [[mugwan|Mugwan]] (2 episodes)
 
 ## In the story (2 episodes)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: The Crowning
 - The Five Precepts: Bupmin
 
 ## Rules

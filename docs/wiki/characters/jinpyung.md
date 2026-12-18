@@ -81,7 +81,7 @@ wiki: /wiki?id=jinpyung
 
 ## In the story (7 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council
+- The Three Kingdoms: Harmony Council, The Crowning
 - Iron Will: Dragon Flower Order
 - The Chunchu Era: Seohyun, Bihyung, Kim Yongsu
 - Silla-Tang War: Munmu

@@ -59,13 +59,12 @@ Munhee’s youngest daughter — married to the marshal, still coming home.
 - [[munmu|King Munmu]] (3 episodes)
 - [[yushin|Kim Yushin]] (3 episodes)
 - [[chunchu|King Muyeol]] (2 episodes)
-- [[hwarang|The Hwarang]] (2 episodes)
 - [[kangrim|Kangrim]] (2 episodes)
 - [[munhee|Munhee]] (2 episodes)
+- [[wonsul|Wonsul]] (2 episodes)
 
-## In the story (4 episodes)
+## In the story (3 episodes)
 
-- The Three Kingdoms: King Jinhung
 - The Fall of Baekje: Kim Chunchu
 - Silla-Tang War: Wonsul, Kim Yushin
 

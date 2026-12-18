@@ -36,10 +36,10 @@ The slave who beheaded a king, as the rank system watched.
 
 - [[jinheung|Kim Sumek]] (4 episodes)
 - [[muryuk|Kim Muryuk]] (4 episodes)
-- [[daegaya|Great Gaya]] (3 episodes)
 - [[hwarang|The Hwarang]] (3 episodes)
 - [[kingsung|King Sung]] (3 episodes)
 - [[relic-muryuk-cone-helm|Cone Helmet of Muryuk]] (3 episodes)
+- [[sadaham|Sadaham]] (3 episodes)
 
 ## In the story (4 episodes)
 

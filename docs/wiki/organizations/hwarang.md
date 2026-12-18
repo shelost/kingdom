@@ -68,16 +68,16 @@ The Flowering Knights. Boarding hall and officer factory of Sillaâ€™s noblemen â
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (25 episodes)
-- [[surabol|Surabol]] (24 episodes)
-- [[yushin|Kim Yushin]] (23 episodes)
+- [[chunchu|King Muyeol]] (26 episodes)
+- [[surabol|Surabol]] (25 episodes)
+- [[yushin|Kim Yushin]] (24 episodes)
 - [[hwarang_yard|Hwarang Yard]] (18 episodes)
-- [[sunduk|Queen Sunduk]] (17 episodes)
-- [[munmu|King Munmu]] (16 episodes)
+- [[sunduk|Queen Sunduk]] (18 episodes)
+- [[munmu|King Munmu]] (17 episodes)
 
-## In the story (29 episodes)
+## In the story (30 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley, King Jinhung
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Jade Gate Valley, King Jinhung
 - The Five Precepts: Bupmin, Sadaham, Gotaso, Munhee
 - Iron Will: Maehwa, Jukjuk, Dragon Flower Order, The Morning Star
 - The Chunchu Era: Gi, Seung, Muryuk, Jeon, Seohyun, Gyul, Tang, Wonhyo, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol, Jahee

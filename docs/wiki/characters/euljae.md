@@ -48,8 +48,8 @@ High Councillor (상대등) of the Harmony Council. Elderly statesman — High C
 - [[chunmyung|Princess Chunmyung]] (4 episodes)
 - [[hwarang|The Hwarang]] (4 episodes)
 - [[hwarang_yard|Hwarang Yard]] (4 episodes)
-- [[jinheung|Kim Sumek]] (4 episodes)
-- [[jinpyung|King Jinpyung]] (4 episodes)
+- [[sunduk|Queen Sunduk]] (4 episodes)
+- [[surabol|Surabol]] (4 episodes)
 
 ## In the story (4 episodes)
 

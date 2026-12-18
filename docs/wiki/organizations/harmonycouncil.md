@@ -75,15 +75,15 @@ Silla’s unanimous council of Councillors. Six Councillors (대등) under a Hig
 ### Often in the same episodes
 
 - [[hwarang|The Hwarang]] (13 episodes)
-- [[surabol|Surabol]] (13 episodes)
 - [[chunchu|King Muyeol]] (12 episodes)
+- [[surabol|Surabol]] (12 episodes)
 - [[yushin|Kim Yushin]] (12 episodes)
 - [[bidam|Bidam]] (10 episodes)
-- [[hwarang_yard|Hwarang Yard]] (10 episodes)
+- [[sunduk|Queen Sunduk]] (10 episodes)
 
 ## In the story (16 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Eight Great Clans
+- The Three Kingdoms: The Crowning, Eight Great Clans
 - The Five Precepts: Munhee, Momal
 - Goguryeo–Tang War: Emperor
 - The Chunchu Era: Gi, Seung, Muryuk, Jeon, Seohyun, Gyul, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol

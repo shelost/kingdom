@@ -70,16 +70,16 @@ A love-obsessed girl of fourteen. Her father would burn kingdoms to bring her ho
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (11 episodes)
-- [[surabol|Surabol]] (11 episodes)
-- [[hwarang|The Hwarang]] (10 episodes)
-- [[munmu|King Munmu]] (10 episodes)
-- [[yushin|Kim Yushin]] (10 episodes)
-- [[daeya|Daeya]] (8 episodes)
+- [[chunchu|King Muyeol]] (12 episodes)
+- [[surabol|Surabol]] (12 episodes)
+- [[hwarang|The Hwarang]] (11 episodes)
+- [[munmu|King Munmu]] (11 episodes)
+- [[yushin|Kim Yushin]] (11 episodes)
+- [[sunduk|Queen Sunduk]] (9 episodes)
 
-## In the story (13 episodes)
+## In the story (14 episodes)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: Queen Sunduk, The Crowning
 - The Five Precepts: Bupmin, Sadaham, Gotaso, Munhee
 - Iron Will: Maehwa, Jukjuk
 - The Chunchu Era: Kim Yongsu, King Muyeol

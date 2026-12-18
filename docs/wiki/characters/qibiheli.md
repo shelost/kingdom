@@ -63,10 +63,10 @@ The White Dragon. The White Dragon: a Tiele chieftain, speared at Begam and back
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (5 episodes)
-- [[pyongyang|Pyongyang]] (5 episodes)
 - [[surabol|Surabol]] (5 episodes)
 - [[alchun|Alchun]] (4 episodes)
 - [[bidam|Bidam]] (4 episodes)
+- [[pyongyang|Pyongyang]] (4 episodes)
 - [[yushin|Kim Yushin]] (4 episodes)
 
 ## In the story (7 episodes)

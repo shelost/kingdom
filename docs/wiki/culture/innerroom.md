@@ -31,7 +31,7 @@ The things of the inner room. A clay lamp, gilt scissors to trim its wick, a low
 
 ## In the story (48 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council, King Jinhung, Prince Euija, Deer Rock Council, Five Tribes, High Summit
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Prince Euija, Deer Rock Council, Five Tribes, High Summit
 - The Five Precepts: Bupmin, Sadaham, Gotaso, Munhee, Momal, The Stele, Ulbul
 - Iron Will: Gumil, Maehwa, Dragon Flower Order
 - Epilogue: Four Dragons

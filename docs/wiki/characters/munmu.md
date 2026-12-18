@@ -126,17 +126,17 @@ wiki: /wiki?id=munmu
 
 ### Often in the same episodes
 
-- [[yushin|Kim Yushin]] (29 episodes)
-- [[surabol|Surabol]] (25 episodes)
-- [[chunchu|King Muyeol]] (22 episodes)
-- [[hwarang|The Hwarang]] (16 episodes)
-- [[changan|Chang’an]] (14 episodes)
-- [[pyongyang|Pyongyang]] (14 episodes)
+- [[yushin|Kim Yushin]] (30 episodes)
+- [[surabol|Surabol]] (26 episodes)
+- [[chunchu|King Muyeol]] (23 episodes)
+- [[hwarang|The Hwarang]] (17 episodes)
+- [[changan|Chang’an]] (15 episodes)
+- [[sunduk|Queen Sunduk]] (15 episodes)
 
-## In the story (36 episodes)
+## In the story (37 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, King Gwanggeto
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, King Gwanggeto
 - The Five Precepts: Bupmin, Sadaham, Gotaso, Munhee
 - Iron Will: Jukjuk, The Morning Star
 - The Chunchu Era: Seung, Queen Jinduk, Royal Secretariat, Kim Yongsu, Jahee

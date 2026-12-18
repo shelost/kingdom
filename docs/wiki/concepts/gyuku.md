@@ -31,9 +31,8 @@ The horse-ball ranking. Jangsi, mogu, gumun — Surabol’s scoreboard with hors
 - [[surabol|Surabol]]
 - [[nation-goguryeo|Goguryeo]]
 
-## In the story (9 episodes)
+## In the story (8 episodes)
 
-- The Three Kingdoms: Queen Sunduk
 - The Five Precepts: Bupmin, Gotaso, Munhee, King Euija
 - Iron Will: Jukjuk
 - The Chunchu Era: Seohyun, Tang

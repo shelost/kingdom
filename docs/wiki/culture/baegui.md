@@ -37,7 +37,7 @@ The colour of the people. Undyed hemp for everyone. Dye is for rank.
 
 ## In the story (1 episode)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: The Crowning
 
 ## Rules
 

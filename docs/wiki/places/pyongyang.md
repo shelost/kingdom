@@ -79,14 +79,14 @@ City / Fortress. Red Sun’s capital — Goguryeo’s seat. Yeon Gesomun butcher
 
 - [[gesomun|Yeon Gesomun]] (25 episodes)
 - [[yushin|Kim Yushin]] (17 episodes)
+- [[taizong|The Second Emperor]] (16 episodes)
 - [[chunchu|King Muyeol]] (15 episodes)
-- [[taizong|The Second Emperor]] (15 episodes)
 - [[munmu|King Munmu]] (14 episodes)
-- [[surabol|Surabol]] (13 episodes)
+- [[changan|Chang’an]] (13 episodes)
 
 ## In the story (35 episodes)
 
-- The Three Kingdoms: Queen Sunduk, King Gunchogo, Commander Yeon, Five Tribes, High Summit
+- The Three Kingdoms: The Crowning, King Gunchogo, Commander Yeon, Five Tribes, High Summit
 - The Five Precepts: Momal, Yunchung, Yeon Namseng, The Stele
 - Iron Will: Jukjuk, The Revolt, The Cut, The Oath, Nangbi, The Morning Star
 - Epilogue: Four Dragons

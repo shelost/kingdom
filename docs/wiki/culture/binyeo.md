@@ -29,9 +29,9 @@ The long pin through a woman’s knot. One rod of gold, silver, jade or wood hol
 - [[nation-baekje|Baekje]]
 - [[nation-joseon|Joseon]]
 
-## In the story (6 episodes)
+## In the story (5 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Prince Euija
+- The Three Kingdoms: Queen Sunduk
 - The Five Precepts: Gotaso
 - The Chunchu Era: Bihyung, Kim Yongsu
 - The Fall of Baekje: Three Princes

@@ -46,15 +46,14 @@ City / Fortress. The mountain fort just east of Surabol, close enough to see the
 ### Often in the same episodes
 
 - [[bidam|Bidam]] (5 episodes)
-- [[hwarang|The Hwarang]] (5 episodes)
-- [[hwarang_yard|Hwarang Yard]] (5 episodes)
-- [[surabol|Surabol]] (5 episodes)
 - [[chunchu|King Muyeol]] (4 episodes)
 - [[harmonycouncil|The Harmony Council]] (4 episodes)
+- [[hwarang|The Hwarang]] (4 episodes)
+- [[hwarang_yard|Hwarang Yard]] (4 episodes)
+- [[moon_palace|Moon Palace]] (4 episodes)
 
-## In the story (6 episodes)
+## In the story (5 episodes)
 
-- The Three Kingdoms: King Jinhung
 - The Chunchu Era: Gi, Suro, Seung, Jeon, Gyul
 
 ## Rules

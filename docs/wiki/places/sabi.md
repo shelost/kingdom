@@ -70,13 +70,13 @@ City / Fortress. Capital of the Heavenly Deer. Euija seats forty-one of his own 
 - [[euija|King Euija]] (23 episodes)
 - [[gyebek|Gyebek]] (22 episodes)
 - [[yushin|Kim Yushin]] (19 episodes)
+- [[changan|Chang’an]] (13 episodes)
 - [[chunchu|King Muyeol]] (13 episodes)
 - [[munmu|King Munmu]] (13 episodes)
-- [[surabol|Surabol]] (13 episodes)
 
 ## In the story (34 episodes)
 
-- The Three Kingdoms: Queen Sunduk, King Jinhung, Prince Euija, Eight Great Clans, Deer Rock Council
+- The Three Kingdoms: The Crowning, King Jinhung, Prince Euija, Eight Great Clans, Deer Rock Council
 - The Five Precepts: King Euija, King Seong, Yunchung
 - Iron Will: Jukjuk, The Oath, Dragon Flower Order, The Morning Star
 - The Chunchu Era: Wa, Royal Secretariat, Jahee

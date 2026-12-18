@@ -75,16 +75,16 @@ wiki: /wiki?id=jinduk
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (10 episodes)
-- [[yushin|Kim Yushin]] (10 episodes)
-- [[hwarang|The Hwarang]] (9 episodes)
-- [[munhee|Munhee]] (9 episodes)
-- [[sunduk|Queen Sunduk]] (9 episodes)
-- [[surabol|Surabol]] (9 episodes)
+- [[chunchu|King Muyeol]] (11 episodes)
+- [[yushin|Kim Yushin]] (11 episodes)
+- [[hwarang|The Hwarang]] (10 episodes)
+- [[munhee|Munhee]] (10 episodes)
+- [[sunduk|Queen Sunduk]] (10 episodes)
+- [[surabol|Surabol]] (10 episodes)
 
-## In the story (10 episodes)
+## In the story (11 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning
 - Iron Will: The Morning Star
 - The Chunchu Era: Gi, Seung, Gyul, Queen Jinduk, Royal Secretariat, King Muyeol
 - Silla-Tang War: Munmu

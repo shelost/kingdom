@@ -62,16 +62,16 @@ City / Fortress. Capital of the Divine Country. Queen Sunduk is crowned here in 
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (30 episodes)
-- [[yushin|Kim Yushin]] (27 episodes)
-- [[munmu|King Munmu]] (25 episodes)
-- [[hwarang|The Hwarang]] (24 episodes)
-- [[bidam|Bidam]] (18 episodes)
-- [[alchun|Alchun]] (17 episodes)
+- [[chunchu|King Muyeol]] (31 episodes)
+- [[yushin|Kim Yushin]] (28 episodes)
+- [[munmu|King Munmu]] (26 episodes)
+- [[hwarang|The Hwarang]] (25 episodes)
+- [[bidam|Bidam]] (19 episodes)
+- [[sunduk|Queen Sunduk]] (18 episodes)
 
 ## In the story (47 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley, King Jinhung, Eight Great Clans, King Gwanggeto
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Jade Gate Valley, King Jinhung, King Gwanggeto
 - The Five Precepts: Bupmin, Sadaham, Gotaso, Munhee, Momal
 - Iron Will: Gumil, Maehwa, Jukjuk, Dragon Flower Order, The Morning Star
 - Goguryeo–Tang War: Emperor, Hodong

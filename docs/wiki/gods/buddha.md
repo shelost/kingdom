@@ -50,9 +50,9 @@ wiki: /wiki?id=buddha
 - [[changan|Chang’an]] (5 episodes)
 - [[munmu|King Munmu]] (5 episodes)
 - [[surabol|Surabol]] (5 episodes)
-- [[taizong|The Second Emperor]] (5 episodes)
 - [[chunchu|King Muyeol]] (4 episodes)
 - [[pyongyang|Pyongyang]] (4 episodes)
+- [[taizong|The Second Emperor]] (4 episodes)
 
 ## In the story (8 episodes)
 

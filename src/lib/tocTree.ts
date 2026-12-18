@@ -45,7 +45,7 @@ const chapter = (
 /** Each Arc lists its Chapters. Episodes outside every Chapter stay on the spine by themselves. */
 export const ARC_CHAPTERS: Record<string, TocChapter[]> = {
 	'three-kingdoms': [
-		chapter('Silla', '신라', 'The First Crown', '첫 왕관', 'Queen Sunduk', 'Harmony Council', 'Jade Gate Valley', 'King Jinheung'),
+		chapter('Silla', '신라', 'The First Crown', '첫 왕관', 'Queen Sunduk', 'Harmony Council', 'The Crowning', 'Jade Gate Valley', 'King Jinheung'),
 		chapter('Baekje', '백제', 'Eight Houses', '여덟 집', 'Prince Euija', 'Eight Great Clans', 'Deer Rock Council', 'King Geunchogo'),
 		chapter('Goguryeo', '고구려', 'The Eternal General', '영원대장군', 'Commander Yeon', 'Five Tribes', 'High Summit', 'King Gwanggaeto')
 	],

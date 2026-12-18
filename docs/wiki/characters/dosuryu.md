@@ -50,12 +50,12 @@ Chancellor (대대로) under the Supreme Commander. Old Yeon friend — Chancell
 - [[gesomun|Yeon Gesomun]] (10 episodes)
 - [[chunchu|King Muyeol]] (7 episodes)
 - [[yushin|Kim Yushin]] (7 episodes)
+- [[taizong|The Second Emperor]] (6 episodes)
 - [[gusesa|Yeon Gusesa]] (5 episodes)
-- [[taizong|The Second Emperor]] (5 episodes)
 
 ## In the story (14 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Commander Yeon, Five Tribes, High Summit
+- The Three Kingdoms: The Crowning, Commander Yeon, Five Tribes, High Summit
 - The Five Precepts: The Stele, Ulbul
 - Iron Will: The Revolt, The Cut, The Oath, The Morning Star
 - Goguryeo–Tang War: Emperor, King Dongcheon, Lord of Ansi

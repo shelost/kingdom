@@ -70,16 +70,16 @@ Gave up her claim, and gave Silla its greatest king instead.
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (11 episodes)
-- [[hwarang|The Hwarang]] (11 episodes)
-- [[yushin|Kim Yushin]] (11 episodes)
-- [[sunduk|Queen Sunduk]] (10 episodes)
-- [[surabol|Surabol]] (10 episodes)
-- [[munhee|Munhee]] (8 episodes)
+- [[chunchu|King Muyeol]] (12 episodes)
+- [[hwarang|The Hwarang]] (12 episodes)
+- [[yushin|Kim Yushin]] (12 episodes)
+- [[sunduk|Queen Sunduk]] (11 episodes)
+- [[surabol|Surabol]] (11 episodes)
+- [[munhee|Munhee]] (9 episodes)
 
-## In the story (11 episodes)
+## In the story (12 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning
 - The Five Precepts: Gotaso
 - Iron Will: Jukjuk, Dragon Flower Order, The Morning Star
 - The Chunchu Era: Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol

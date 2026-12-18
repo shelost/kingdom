@@ -291,7 +291,7 @@ export const THREADS: Thread[] = [
 				episode: 'Harmony Council',
 				year: '632',
 				mark: 'First',
-				line: 'By morning there is a bridge of dressed stones that nobody remembers ordering.',
+				line: 'By morning there’s a bridge of dressed stones over the stream that nobody in the palace remembers ordering.',
 				stills: []
 			},
 			{

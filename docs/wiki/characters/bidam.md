@@ -105,17 +105,17 @@ High Councillor (상대등) of Silla. “If only three of the Sacred Bone remain
 
 ### Often in the same episodes
 
-- [[surabol|Surabol]] (18 episodes)
-- [[yushin|Kim Yushin]] (17 episodes)
-- [[chunchu|King Muyeol]] (16 episodes)
+- [[surabol|Surabol]] (19 episodes)
+- [[yushin|Kim Yushin]] (18 episodes)
+- [[chunchu|King Muyeol]] (17 episodes)
+- [[hwarang|The Hwarang]] (15 episodes)
 - [[alchun|Alchun]] (14 episodes)
-- [[hwarang|The Hwarang]] (14 episodes)
-- [[sunduk|Queen Sunduk]] (13 episodes)
+- [[sunduk|Queen Sunduk]] (14 episodes)
 
-## In the story (21 episodes)
+## In the story (22 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Jade Gate Valley
 - The Five Precepts: Bupmin, Gotaso
 - Iron Will: Dragon Flower Order
 - Goguryeo–Tang War: Emperor

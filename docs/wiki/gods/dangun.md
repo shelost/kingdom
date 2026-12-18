@@ -73,10 +73,10 @@ King of Joseon. Demigod — Grandson of Heaven; first earthly steward of the man
 
 - [[munmu|King Munmu]] (4 episodes)
 - [[chunchu|King Muyeol]] (3 episodes)
-- [[euija|King Euija]] (3 episodes)
 - [[sara|Hallakgungi]] (3 episodes)
 - [[sunduk|Queen Sunduk]] (3 episodes)
 - [[surabol|Surabol]] (3 episodes)
+- [[yushin|Kim Yushin]] (3 episodes)
 
 ## In the story (5 episodes)
 

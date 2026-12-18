@@ -36,9 +36,9 @@ Court of the Creator. Hannim’s seat above 삼계 — not a peer of the three c
 - [[samhan|Samhan]]
 - [[western_flower_field|Western Flower Field]]
 
-## In the story (42 episodes)
+## In the story (43 episodes)
 
-- The Three Kingdoms: Queen Sunduk, King Jinhung, Deer Rock Council, High Summit
+- The Three Kingdoms: Queen Sunduk, King Jinhung, Deer Rock Council, Commander Yeon, High Summit
 - The Five Precepts: Bupmin, Sadaham, Momal, King Euija, Yunchung
 - Iron Will: Jukjuk, The Oath, The Morning Star
 - Goguryeo–Tang War: Emperor, Yodong, King Dongcheon, Stallion Mountain, Haemosu

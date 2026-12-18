@@ -139,17 +139,17 @@ Marshal of Silla. “In all this world, wouldn’t it be good to have one person
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (34 episodes)
-- [[munmu|King Munmu]] (29 episodes)
-- [[surabol|Surabol]] (27 episodes)
-- [[hwarang|The Hwarang]] (23 episodes)
-- [[sunduk|Queen Sunduk]] (22 episodes)
+- [[chunchu|King Muyeol]] (35 episodes)
+- [[munmu|King Munmu]] (30 episodes)
+- [[surabol|Surabol]] (28 episodes)
+- [[hwarang|The Hwarang]] (24 episodes)
+- [[sunduk|Queen Sunduk]] (23 episodes)
 - [[gesomun|Yeon Gesomun]] (19 episodes)
 
-## In the story (46 episodes)
+## In the story (47 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley, High Summit
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Jade Gate Valley, High Summit
 - The Five Precepts: Bupmin, Gotaso, Munhee
 - Iron Will: Jukjuk, The Revolt, The Cut, The Oath, Nangbi, Dragon Flower Order, The Morning Star
 - The Chunchu Era: Gi, Seung, Jeon, Seohyun, Gyul, Queen Jinduk, Wa, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol, Jahee

@@ -3137,5 +3137,310 @@
 			"source": "Shoku Nihongi (續日本紀) bk. 10, Shōmu, Jinki 5 (728), first month — letter of Dae Muye, King of Balhae, to the Yamato court",
 			"event": "balhae-goguryeo"
 		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "Jade Gate Valley",
+		"after": "Silla’s purple is older than Silla. Sit down. I’ll tell it once. Before there was a king there were six villages. Each o",
+		"block": {
+			"kind": "hanja",
+			"tab": "words",
+			"chars": [
+				{
+					"char": "간",
+					"gloss": "Kan",
+					"meaning": "Elder, of a village",
+					"meaningKo": "촌장, 마을의"
+				},
+				{
+					"char": "거서간",
+					"gloss": "Great Kan",
+					"meaning": "Hyukgose, the great Kan",
+					"meaningKo": "혁거세, 큰 간"
+				},
+				{
+					"char": "6촌",
+					"gloss": "Yukchon",
+					"meaning": "Six Elders",
+					"meaningKo": "여섯 촌장"
+				}
+			],
+			"name": "Native words",
+			"ko": "우리말",
+			"note": "Silla’s own words, from before anyone in Surabol could write.",
+			"noteKo": "신라 사람들 제 말이다. 서라벌에 글 아는 사람이 하나도 없던 때부터 쓰던 말."
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "Jade Gate Valley",
+		"after": "Bone, as in the bone you were born with. Sacred Bone may wear the crown. True Bone may run the country. Everyone else ma",
+		"block": {
+			"kind": "table",
+			"head": [
+				"Bone · 뼈",
+				"Robe · 옷",
+				"As high as · 오를 수 있는 끝",
+				"The work · 맡는 일"
+			],
+			"rows": [
+				[
+					"Sacred Bone · 성골",
+					"Purple · 자색",
+					"The throne · 왕위",
+					"King or queen. Nobody else. · 왕 또는 여왕. 그뿐."
+				],
+				[
+					"True Bone · 진골",
+					"Purple · 자색",
+					"First rank · 첫째 관등",
+					"Ministers, generals, the Council · 재상, 장군, 화백"
+				],
+				[
+					"Head Rank Six · 6두품",
+					"Scarlet · 비색",
+					"Sixth rank · 여섯째 관등",
+					"Scholars, scribes, the deputies who write the orders · 학자, 서기, 명을 받아 적는 차관"
+				],
+				[
+					"Head Rank Five · 5두품",
+					"Blue · 청색",
+					"Tenth rank · 열째 관등",
+					"Magistrates, section chiefs, captains · 현령, 부서의 장, 대장"
+				],
+				[
+					"Head Rank Four · 4두품",
+					"Yellow · 황색",
+					"Twelfth rank · 열두째 관등",
+					"Clerks, tax counters, sergeants · 아전, 세금 세는 이, 하급 군관"
+				],
+				[
+					"Commoners · 평민",
+					"Undyed white · 흰 베",
+					"No rank · 관등 없음",
+					"Farm, pay, march · 농사, 세금, 행군"
+				]
+			]
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "The old king has no son. He has a niece who married his brother, and that niece has a boy. The boy is six. The crown is ",
+		"block": {
+			"kind": "card",
+			"person": "beopheung",
+			"caption": "He bought Golden Gaya without a battle. He cannot buy a morning.",
+			"ko": "금관가야를 싸움 없이 샀다. 아침은 못 산다.",
+			"still": "/intro/beopheung--king-jinheung.jpg"
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "The night before the crown, the room does what the room does. Six mats. One brazier. Nobody stands up until they all agr",
+		"block": {
+			"kind": "term",
+			"hanja": "和白",
+			"reading": "Hwabaek",
+			"term": "Harmony Council",
+			"html": "It means “speaking in harmony,” which is the polite way of saying nobody goes home. It is older than the bone ranks, older than the Buddha in Silla, and it still picks the kings.",
+			"ko": "화백. 어울려 말한다는 뜻이다. 집에 못 간다는 말을 곱게 한 것이다. 골품보다 오래됐고, 신라의 부처보다 오래됐고, 아직도 왕을 고른다."
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "There is a country that is not a country. It sits between the two bigger ones. People call it Gaya. His uncle already at",
+		"block": {
+			"kind": "diagram",
+			"diagram": "gaya-league",
+			"step": "league",
+			"title": "Gaya · 가야",
+			"caption": "Six courts, no single crown. The two bigger kingdoms have been shopping here for generations.",
+			"ko": "여섯 조정, 왕관은 하나 없다. 더 큰 두 나라가 대를 이어 장을 보러 오는 곳."
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "The Old Wall",
+		"block": {
+			"kind": "place",
+			"place": "radiance"
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "Take him. Before I throw the table.",
+		"block": {
+			"kind": "battle",
+			"battle": "daegaya-562"
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "At the edge of the square a general in a cone helm watches him cut, and does not stop him. They have not spoken yet. The",
+		"block": {
+			"kind": "map",
+			"year": 562,
+			"places": [
+				"surabol",
+				"daegaya",
+				"gwansan",
+				"sabi",
+				"wirye"
+			],
+			"caption": "The last of the pile, inside the border.",
+			"ko": "무더기의 마지막이, 국경 안으로."
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "That is the Hwarang. Take the noblest boys and put them in one yard. Make them ride, sing and rank each other until the ",
+		"block": {
+			"kind": "term",
+			"hanja": "花郞",
+			"reading": "Hwarang",
+			"term": "Hwarang",
+			"html": "“Flower youths.” Noble sons in powder and silk, taught to ride, to sing, and to die, in about that order. The name is a joke. The enemy stopped laughing at it in the second generation.",
+			"ko": "꽃다운 사내. 분에 비단을 입힌 귀한 아들. 말, 노래, 죽음을 그 순서로 가르친다. 이름은 농담이다. 적들은 다음 기수에서 웃음을 멈춘다."
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "Then cut it into stone. Before someone forgets whose field this is.",
+		"block": {
+			"kind": "map",
+			"year": 568,
+			"from": 562,
+			"places": [
+				"surabol",
+				"daegaya",
+				"gwansan",
+				"sabi",
+				"wirye",
+				"nangbi"
+			],
+			"caption": "A pass. A coast. The north still has a colour. His does not stop at the old line.",
+			"ko": "고개. 해안. 북쪽은 아직 색이 있다. 그의 색은 옛 선에서 멈추지 않는다."
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "The chair was going to his eldest. Dongnyun. A quiet boy who married the king’s sister, the way Sacred Bone counts, and ",
+		"block": {
+			"kind": "card",
+			"person": "dongnyun",
+			"caption": "The eldest. The chair was his. Then it wasn’t.",
+			"ko": "맏이. 의자는 그의 것이었다. 그러다 아니게 된다.",
+			"still": "/intro/dongnyun--king-jinheung.jpg"
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "King Jinhung",
+		"after": "He dies in a side hall that still smells of the lamp. No battle. No ditch. A fever, a night, a sleeve left tied.",
+		"block": {
+			"kind": "card",
+			"person": "jinji",
+			"look": "prince",
+			"caption": "Saryun. The second son. The chair was not supposed to be his.",
+			"ko": "사륜. 둘째. 의자는 원래 그의 것이 아니었다.",
+			"still": "/intro/jinji-prince--king-jinheung.jpg"
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "Five Tribes",
+		"after": "Same thing.",
+		"block": {
+			"kind": "term",
+			"hanja": "五族",
+			"reading": "오족",
+			"term": "Five Tribes",
+			"html": "Five roofs in one valley. Each tribe had its own ka, its own herds and its own grudges. Men in the far north named their chiefs after their herds, so four of the five were the horse, the cow, the pig and the dog. The crow was the valley’s own.",
+			"ko": "한 골짜기에 지붕 다섯. 부족마다 제 가가 있고, 제 가축이 있고, 제 원한이 있었다. 먼 북쪽 사람들은 족장을 제 가축 이름으로 불렀다. 그래서 다섯 가운데 넷이 말, 소, 돼지, 개다. 까마귀만은 그 골짜기 토박이다.",
+			"diagram": "five-tribes",
+			"step": "league"
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "Five Tribes",
+		"after": "I’m getting there. The five got bigger. They moved, swallowed their neighbours, took river names. Not animals any more. ",
+		"block": {
+			"kind": "table",
+			"head": [
+				"Jolbon · 졸본",
+				"Goguryeo · 고구려",
+				"Now · 지금"
+			],
+			"rows": [
+				[
+					"Crow · 까마귀",
+					"Hwanna · 환나부",
+					"East · 동부"
+				],
+				[
+					"Cow · 소",
+					"Biryuna · 비류나부",
+					"West · 서부"
+				],
+				[
+					"Pig · 돼지",
+					"Gwanna · 관나부",
+					"South · 남부"
+				],
+				[
+					"Dog · 개",
+					"Yeonna · 연나부",
+					"North · 북부"
+				],
+				[
+					"Horse · 말",
+					"Gyeru, the king’s own · 계루부, 임금의 부",
+					"Inner · 내부"
+				]
+			]
+		}
+	},
+	{
+		"chapterId": "three-kingdoms",
+		"entryTitle": "Five Tribes",
+		"after": "Now they’re commanderies. Five Commanderies. East, West, South, North, and the Inner one round the palace. The ka got bi",
+		"block": {
+			"kind": "hanja",
+			"tab": "words",
+			"chars": [
+				{
+					"char": "가",
+					"gloss": "Ka",
+					"meaning": "Chieftain, of a tribe",
+					"meaningKo": "족장, 부족의"
+				},
+				{
+					"char": "대가",
+					"gloss": "Deka",
+					"meaning": "Commander, of a commandery",
+					"meaningKo": "사령관, 부의"
+				},
+				{
+					"char": "5부",
+					"gloss": "O-bu",
+					"meaning": "Five Commanderies",
+					"meaningKo": "다섯 부"
+				}
+			],
+			"name": "Native words",
+			"ko": "우리말",
+			"note": "Goguryeo’s own words, older than any character the West wrote them in.",
+			"noteKo": "고구려 사람들 제 말이다. 서쪽 사람들이 갖다 붙인 어느 글자보다도 오래됐다."
+		}
 	}
 ]

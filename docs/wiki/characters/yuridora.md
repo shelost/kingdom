@@ -55,12 +55,12 @@ King of the orange island, who keeps the men Baekje cannot kill and tells them s
 - [[jayi|Jahee]] (5 episodes)
 - [[kangrim|Kangrim]] (4 episodes)
 - [[sabi|Sabi]] (4 episodes)
-- [[sara|Hallakgungi]] (4 episodes)
 - [[haewonmek|Haewonmek]] (3 episodes)
+- [[heavenearthking|Heaven–Earth King]] (3 episodes)
 
 ## In the story (9 episodes)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: The Crowning
 - The Fall of Baekje: Yuri Dora, Heaven–Earth King, Goddess Supreme, Gardener, Grim Reaper, Three Princes, Bonpuri, Snake River
 
 ## Rules

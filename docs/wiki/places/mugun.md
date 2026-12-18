@@ -38,7 +38,7 @@ City / Fortress. The seat of Tamla, the island of oranges. Gyebek spent five yea
 
 ## In the story (1 episode)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: The Crowning
 
 ## Rules
 

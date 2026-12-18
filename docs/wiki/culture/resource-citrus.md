@@ -28,7 +28,7 @@ Resource. mandarins for tribute. Sources: Tamna oranges.
 
 ## In the story (3 episodes)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: The Crowning
 - The Fall of Baekje: Grim Reaper, Bonpuri
 
 ## Rules

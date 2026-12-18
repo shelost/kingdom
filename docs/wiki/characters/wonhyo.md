@@ -87,7 +87,7 @@ Monk · Layman of Small Lineage. One Mind in the marketplace — the monk who qu
 - [[hwarang|The Hwarang]] (4 episodes)
 - [[yushin|Kim Yushin]] (4 episodes)
 - [[changan|Chang’an]] (3 episodes)
-- [[jinheung|Kim Sumek]] (3 episodes)
+- [[munmu|King Munmu]] (3 episodes)
 
 ## In the story (5 episodes)
 

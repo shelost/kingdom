@@ -94,16 +94,16 @@ Son of King Jinji · called Bihyung. Yongsu for Silla, Kogasi for the lane, Bihy
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (10 episodes)
-- [[hwarang|The Hwarang]] (10 episodes)
-- [[yushin|Kim Yushin]] (10 episodes)
-- [[sunduk|Queen Sunduk]] (9 episodes)
-- [[surabol|Surabol]] (9 episodes)
-- [[chunmyung|Princess Chunmyung]] (8 episodes)
+- [[chunchu|King Muyeol]] (11 episodes)
+- [[hwarang|The Hwarang]] (11 episodes)
+- [[yushin|Kim Yushin]] (11 episodes)
+- [[sunduk|Queen Sunduk]] (10 episodes)
+- [[surabol|Surabol]] (10 episodes)
+- [[chunmyung|Princess Chunmyung]] (9 episodes)
 
-## In the story (10 episodes)
+## In the story (11 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning
 - The Five Precepts: Munhee
 - Iron Will: The Morning Star
 - The Chunchu Era: Gi, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol

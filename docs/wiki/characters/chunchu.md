@@ -145,17 +145,17 @@ King Muyeol, 29th of Silla. “I am the goal. Everything else is scenery.”
 
 ### Often in the same episodes
 
-- [[yushin|Kim Yushin]] (34 episodes)
-- [[surabol|Surabol]] (30 episodes)
-- [[hwarang|The Hwarang]] (25 episodes)
-- [[munmu|King Munmu]] (22 episodes)
-- [[sunduk|Queen Sunduk]] (21 episodes)
-- [[daeya|Daeya]] (17 episodes)
+- [[yushin|Kim Yushin]] (35 episodes)
+- [[surabol|Surabol]] (31 episodes)
+- [[hwarang|The Hwarang]] (26 episodes)
+- [[munmu|King Munmu]] (23 episodes)
+- [[sunduk|Queen Sunduk]] (22 episodes)
+- [[bidam|Bidam]] (17 episodes)
 
-## In the story (42 episodes)
+## In the story (43 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Commander Yeon
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Commander Yeon
 - The Five Precepts: Bupmin, Gotaso, Munhee
 - Iron Will: Gumil, Maehwa, Jukjuk, The Revolt, The Cut, The Oath, Nangbi, Dragon Flower Order, The Morning Star
 - The Chunchu Era: Gi, Seung, Jeon, Seohyun, Gyul, Queen Jinduk, Wa, Tang, Wonhyo, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol, Jahee

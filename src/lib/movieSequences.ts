@@ -86,7 +86,7 @@ export const MOVIE_SEQUENCES: MovieSequence[] = [
 	{
 		id: 'sunduk-coronation',
 		title: 'Sunduk — symmetrical coronation',
-		entryTitles: ['Queen Sunduk'],
+		entryTitles: ['The Crowning'],
 		place: 'Moon Palace interior (pl_moon_palace)',
 		why: 'First queen. Needs a bird’s-eye empty hall, then a symmetrical axis still — not a void poster.',
 		canon: 'REAL Moon Palace timber. BIRD’S-EYE then worm’s-eye SYMMETRY. Vermilion #E8552B. 2D cel. No halo. One device per cut. Empty hall, no crowd catalog.',

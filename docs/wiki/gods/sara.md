@@ -74,11 +74,11 @@ The Gardener. Class I of 삼계 — active flower-warden after Father Sara retir
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (4 episodes)
-- [[yuridora|Yuri Dora]] (4 episodes)
 - [[alji|Kim Alji]] (3 episodes)
 - [[dangun|Dangun]] (3 episodes)
 - [[kangrim|Kangrim]] (3 episodes)
-- [[sabi|Sabi]] (3 episodes)
+- [[western_flower_field|Western Flower Field]] (3 episodes)
+- [[yuridora|Yuri Dora]] (3 episodes)
 
 ## In the story (6 episodes)
 

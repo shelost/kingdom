@@ -82,16 +82,16 @@ Second Emperor of the West (Taizong). “A woman king… those Samhan barbarians
 
 ### Often in the same episodes
 
-- [[pyongyang|Pyongyang]] (15 episodes)
+- [[pyongyang|Pyongyang]] (16 episodes)
 - [[gesomun|Yeon Gesomun]] (12 episodes)
+- [[changan|Chang’an]] (10 episodes)
 - [[yushin|Kim Yushin]] (10 episodes)
-- [[changan|Chang’an]] (9 episodes)
 - [[chunchu|King Muyeol]] (9 episodes)
 - [[munmu|King Munmu]] (8 episodes)
 
 ## In the story (19 episodes)
 
-- The Three Kingdoms: Harmony Council, Five Tribes, High Summit
+- The Three Kingdoms: The Crowning, Five Tribes, High Summit
 - Iron Will: The Revolt
 - Epilogue: Four Dragons
 - Goguryeo–Tang War: Emperor, Yodong, Stallion Mountain, Lord of Ansi

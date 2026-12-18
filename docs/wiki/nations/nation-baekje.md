@@ -72,7 +72,7 @@ Land of the Heavenly Deer. Land of the Heavenly Deer — most refined of the thr
 ## In the story (69 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley, King Jinhung, Prince Euija, Eight Great Clans, Deer Rock Council, King Gunchogo, Commander Yeon, High Summit, King Gwanggeto
+- The Three Kingdoms: Queen Sunduk, The Crowning, Jade Gate Valley, King Jinhung, Prince Euija, Eight Great Clans, Deer Rock Council, King Gunchogo, Commander Yeon, High Summit, King Gwanggeto
 - The Five Precepts: Bupmin, Gotaso, Munhee, Momal, King Euija, King Seong, Gaero, Yunchung
 - Iron Will: Gumil, Maehwa, Jukjuk, The Revolt, The Cut, The Oath, Nangbi, Dragon Flower Order, The Morning Star
 - Goguryeo–Tang War: Emperor, Yodong

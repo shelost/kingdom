@@ -64,9 +64,9 @@ The iron confederacy. Not one crown — a league of iron harbours and hill court
 - [[nation-baekje|Baekje]]
 - [[nation-goguryeo|Goguryeo]]
 
-## In the story (36 episodes)
+## In the story (35 episodes)
 
-- The Three Kingdoms: Harmony Council, King Jinhung, Deer Rock Council, Commander Yeon, High Summit, King Gwanggeto
+- The Three Kingdoms: Harmony Council, Deer Rock Council, Commander Yeon, High Summit, King Gwanggeto
 - The Five Precepts: Bupmin, Sadaham, Gotaso, Munhee, King Seong, Ulbul
 - Iron Will: Maehwa, Nangbi, The Morning Star
 - The Chunchu Era: Gi, Suro, Seung, Muryuk, Jeon, Seohyun, Gyul, Queen Jinduk, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol, Jahee

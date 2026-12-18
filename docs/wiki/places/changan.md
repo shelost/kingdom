@@ -42,15 +42,16 @@ City / Fortress. the Western capital, largest city on earth. Chunchu wins his al
 
 ### Often in the same episodes
 
-- [[surabol|Surabol]] (15 episodes)
-- [[munmu|King Munmu]] (14 episodes)
-- [[yushin|Kim Yushin]] (14 episodes)
-- [[chunchu|King Muyeol]] (13 episodes)
-- [[pyongyang|Pyongyang]] (12 episodes)
-- [[sabi|Sabi]] (12 episodes)
+- [[surabol|Surabol]] (16 episodes)
+- [[munmu|King Munmu]] (15 episodes)
+- [[yushin|Kim Yushin]] (15 episodes)
+- [[chunchu|King Muyeol]] (14 episodes)
+- [[pyongyang|Pyongyang]] (13 episodes)
+- [[sabi|Sabi]] (13 episodes)
 
-## In the story (25 episodes)
+## In the story (26 episodes)
 
+- The Three Kingdoms: The Crowning
 - Epilogue: Four Dragons
 - Goguryeo–Tang War: Emperor, Stallion Mountain
 - The Chunchu Era: Gi, Tang, Wonhyo, Royal Secretariat, Jahee

@@ -123,12 +123,12 @@ King Euija, 31st Eraha of Baekje. “Find what they fear. Weave it into a story.
 - [[yushin|Kim Yushin]] (16 episodes)
 - [[chunchu|King Muyeol]] (15 episodes)
 - [[gesomun|Yeon Gesomun]] (13 episodes)
-- [[clan-satek|Satek]] (11 episodes)
+- [[changan|Chang’an]] (11 episodes)
 
 ## In the story (29 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Prince Euija, Eight Great Clans, Deer Rock Council
+- The Three Kingdoms: The Crowning, Prince Euija, Eight Great Clans, Deer Rock Council
 - The Five Precepts: King Euija, King Seong, Yunchung
 - Iron Will: Gumil, The Oath, Nangbi, Dragon Flower Order, The Morning Star
 - The Chunchu Era: Royal Secretariat, King Muyeol

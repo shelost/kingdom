@@ -30,9 +30,8 @@ The lotus at the eaves. Each kingdom moulds its own lotus on the round tile at t
 - [[nation-silla|Silla]]
 - [[beadsovergold|Beads over Gold]]
 
-## In the story (4 episodes)
+## In the story (3 episodes)
 
-- The Three Kingdoms: King Gunchogo
 - The Five Precepts: Ulbul
 - Goguryeo–Tang War: Haemosu, Jumong
 

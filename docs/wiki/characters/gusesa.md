@@ -67,7 +67,7 @@ Grand Commander (막리지) of Goguryeo. Stone Haetae of Goryeo — Grand Comman
 
 ## In the story (10 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Commander Yeon, High Summit
+- The Three Kingdoms: The Crowning, Commander Yeon, High Summit
 - The Five Precepts: Yeon Namseng, The Stele
 - Iron Will: The Revolt, Nangbi
 - The Fall of Baekje: Echi

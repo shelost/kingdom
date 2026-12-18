@@ -40,16 +40,16 @@ Harmony Councillor — his sleeve rose with the others until one hand stayed dow
 
 ### Often in the same episodes
 
-- [[alchun|Alchun]] (5 episodes)
 - [[bidam|Bidam]] (5 episodes)
 - [[hwarang|The Hwarang]] (5 episodes)
-- [[hwarang_yard|Hwarang Yard]] (5 episodes)
 - [[surabol|Surabol]] (5 episodes)
 - [[yushin|Kim Yushin]] (5 episodes)
+- [[alchun|Alchun]] (4 episodes)
+- [[chunchu|King Muyeol]] (4 episodes)
 
 ## In the story (5 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley
+- The Three Kingdoms: Harmony Council, The Crowning, Jade Gate Valley
 - The Chunchu Era: Gi, Royal Secretariat
 
 ## Rules

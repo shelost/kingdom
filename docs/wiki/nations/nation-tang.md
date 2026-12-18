@@ -46,7 +46,7 @@ The empire of the west. The emperor’s armada and army — tower-ships with pla
 
 ## In the story (45 episodes)
 
-- The Three Kingdoms: Harmony Council, Eight Great Clans, Commander Yeon, Five Tribes, High Summit
+- The Three Kingdoms: The Crowning, Eight Great Clans, Commander Yeon, Five Tribes, High Summit
 - The Five Precepts: Yeon Namseng, The Stele
 - Iron Will: The Revolt, The Oath, Nangbi, The Morning Star
 - Goguryeo–Tang War: Emperor, Yodong, King Dongcheon, Stallion Mountain, Lord of Ansi, Eulji Mundeok

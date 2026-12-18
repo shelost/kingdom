@@ -57,12 +57,12 @@ wiki: /wiki?id=beopheung
 - [[jinheung|Kim Sumek]] (3 episodes)
 - [[mugwan|Mugwan]] (3 episodes)
 - [[surabol|Surabol]] (3 episodes)
-- [[alchun|Alchun]] (2 episodes)
 - [[bidam|Bidam]] (2 episodes)
+- [[dodo|Dodo]] (2 episodes)
 
 ## In the story (3 episodes)
 
-- The Three Kingdoms: Queen Sunduk, King Jinhung
+- The Three Kingdoms: The Crowning, King Jinhung
 - The Chunchu Era: Muryuk
 
 ## Rules

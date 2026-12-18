@@ -66,16 +66,16 @@ Chunchu’s other son — present in the West, mostly absent from the page on pu
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (5 episodes)
+- [[chunchu|King Muyeol]] (6 episodes)
+- [[changan|Chang’an]] (5 episodes)
+- [[munmu|King Munmu]] (5 episodes)
 - [[pyongyang|Pyongyang]] (5 episodes)
-- [[changan|Chang’an]] (4 episodes)
-- [[munmu|King Munmu]] (4 episodes)
-- [[surabol|Surabol]] (4 episodes)
-- [[taizong|The Second Emperor]] (4 episodes)
+- [[surabol|Surabol]] (5 episodes)
+- [[taizong|The Second Emperor]] (5 episodes)
 
-## In the story (5 episodes)
+## In the story (6 episodes)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: Queen Sunduk, The Crowning
 - The Chunchu Era: Tang
 - The Fall of Baekje: Kim Chunchu
 - Silla-Tang War: Xue Rengui, King of Samhan

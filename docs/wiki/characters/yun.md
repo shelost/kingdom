@@ -72,10 +72,10 @@ Fourth of the five — Hae salt; not Yung, not Yunbi, not Yeon Gesomun.
 
 - [[chunchu|King Muyeol]] (4 episodes)
 - [[harmonycouncil|The Harmony Council]] (4 episodes)
-- [[surabol|Surabol]] (4 episodes)
 - [[alchun|Alchun]] (3 episodes)
 - [[hwarang|The Hwarang]] (3 episodes)
 - [[hwarang_yard|Hwarang Yard]] (3 episodes)
+- [[munhee|Munhee]] (3 episodes)
 
 ## In the story (5 episodes)
 

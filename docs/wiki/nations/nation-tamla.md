@@ -56,7 +56,7 @@ The orange island. Island of three princes, five grains, and the myths that name
 
 ## In the story (11 episodes)
 
-- The Three Kingdoms: Queen Sunduk
+- The Three Kingdoms: The Crowning
 - The Chunchu Era: Suro
 - Haedong Jeungja: Cheonbok, The Fall, Sunchung, Hungsu
 - The Fall of Baekje: Yuri Dora, Three Princes, Bonpuri, Snake River

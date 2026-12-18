@@ -26,8 +26,8 @@ Four girls with combs and one opinion each, usually about the marshal.
 - [[chunchu|King Muyeol]] (5 episodes)
 - [[sunduk|Queen Sunduk]] (5 episodes)
 - [[yushin|Kim Yushin]] (5 episodes)
-- [[harmonycouncil|The Harmony Council]] (4 episodes)
 - [[hwarang|The Hwarang]] (4 episodes)
+- [[jinduk|Queen Jinduk]] (4 episodes)
 
 ## In the story (6 episodes)
 

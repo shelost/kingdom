@@ -27,7 +27,6 @@ Last of the six. Last, or the body wakes with nobody in it.
 ### Often in the same episodes
 
 - [[sara|Hallakgungi]] (2 episodes)
-- [[yuridora|Yuri Dora]] (2 episodes)
 
 ## In the story (2 episodes)
 

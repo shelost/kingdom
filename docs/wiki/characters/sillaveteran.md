@@ -23,11 +23,11 @@ Has marched behind three kings and one very angry father.
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (2 episodes)
-- [[harmonycouncil|The Harmony Council]] (2 episodes)
 - [[hwarang|The Hwarang]] (2 episodes)
 - [[hwarang_yard|Hwarang Yard]] (2 episodes)
-- [[jinheung|Kim Sumek]] (2 episodes)
-- [[jinpyung|King Jinpyung]] (2 episodes)
+- [[munhee|Munhee]] (2 episodes)
+- [[surabol|Surabol]] (2 episodes)
+- [[yushin|Kim Yushin]] (2 episodes)
 
 ## In the story (2 episodes)
 

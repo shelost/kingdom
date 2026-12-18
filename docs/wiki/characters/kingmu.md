@@ -88,7 +88,7 @@ wiki: /wiki?id=kingmu
 
 ## In the story (6 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Prince Euija, Eight Great Clans, Deer Rock Council
+- The Three Kingdoms: The Crowning, Prince Euija, Eight Great Clans, Deer Rock Council
 - The Five Precepts: Bupmin, King Euija
 
 ## Rules

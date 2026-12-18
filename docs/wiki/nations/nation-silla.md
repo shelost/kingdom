@@ -60,10 +60,10 @@ The Divine Country. The Divine Country — smallest of the three, and the one le
 - [[hyukgose|Hyukgosé]]
 - [[geumgwan|Golden Gaya]]
 
-## In the story (75 episodes)
+## In the story (76 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, Jade Gate Valley, King Jinhung, Prince Euija, Eight Great Clans, Commander Yeon, High Summit, King Gwanggeto
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Jade Gate Valley, King Jinhung, Prince Euija, Eight Great Clans, Commander Yeon, High Summit, King Gwanggeto
 - The Five Precepts: Bupmin, Sadaham, Munhee, Momal, King Euija, King Seong, Gaero, Yunchung, Ulbul
 - Iron Will: Gumil, Jukjuk, The Revolt, The Cut, The Oath, Nangbi, Dragon Flower Order, The Morning Star
 - Epilogue: Four Dragons

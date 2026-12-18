@@ -82,16 +82,16 @@ Queen Munmyung. “Sew the life you mean to keep.”
 
 ### Often in the same episodes
 
-- [[yushin|Kim Yushin]] (16 episodes)
-- [[chunchu|King Muyeol]] (15 episodes)
-- [[surabol|Surabol]] (14 episodes)
-- [[munmu|King Munmu]] (13 episodes)
-- [[sunduk|Queen Sunduk]] (13 episodes)
-- [[hwarang|The Hwarang]] (12 episodes)
+- [[yushin|Kim Yushin]] (17 episodes)
+- [[chunchu|King Muyeol]] (16 episodes)
+- [[surabol|Surabol]] (15 episodes)
+- [[munmu|King Munmu]] (14 episodes)
+- [[sunduk|Queen Sunduk]] (14 episodes)
+- [[hwarang|The Hwarang]] (13 episodes)
 
-## In the story (16 episodes)
+## In the story (17 episodes)
 
-- The Three Kingdoms: Queen Sunduk, Harmony Council
+- The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning
 - The Five Precepts: Gotaso, Munhee
 - Iron Will: Jukjuk, The Morning Star
 - The Chunchu Era: Gi, Seung, Seohyun, Queen Jinduk, Royal Secretariat, King Muyeol

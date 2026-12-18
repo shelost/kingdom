@@ -58,12 +58,12 @@ Hwarang of the First Class. Sadaham’s sworn friend of the First Class — died
 - [[surabol|Surabol]] (6 episodes)
 - [[jinheung|Kim Sumek]] (5 episodes)
 - [[sadaham|Sadaham]] (5 episodes)
-- [[alchun|Alchun]] (4 episodes)
 - [[gotaso|Gotaso]] (4 episodes)
+- [[munmu|King Munmu]] (4 episodes)
 
 ## In the story (6 episodes)
 
-- The Three Kingdoms: Queen Sunduk, King Jinhung
+- The Three Kingdoms: The Crowning, King Jinhung
 - The Five Precepts: Bupmin, Sadaham
 - The Chunchu Era: Muryuk
 - Silla-Tang War: Munmu

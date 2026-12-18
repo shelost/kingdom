@@ -80,7 +80,7 @@ The Three Hans. Joseon is the old name of this world. Goguryeo, Baekje, Silla an
 ## In the story (38 episodes)
 
 - Prologue: Back When Tigers Smoked
-- The Three Kingdoms: Queen Sunduk, Harmony Council, King Jinhung, High Summit
+- The Three Kingdoms: Queen Sunduk, The Crowning, King Jinhung, High Summit
 - The Five Precepts: Munhee, Momal, King Euija, Yunchung
 - Iron Will: Jukjuk, The Revolt, Nangbi, Dragon Flower Order
 - Goguryeo–Tang War: Emperor, Yodong, King Dongcheon, Stallion Mountain
