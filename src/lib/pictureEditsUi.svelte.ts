@@ -18,7 +18,7 @@ type Step = { changes: Change[]; label: string };
 
 export const pictureEdits = $state({
 	edits: cleanEditStore(bundled).edits as Edits,
-	/** May this browser edit? True in dev; on the live site after the editor key. */
+	/** May this browser edit? In dev always; on the live site whenever `?edit=true` is on (no key). */
 	editor: dev,
 	/** Can this server keep an edit (dev, or a build with a GitHub token)? */
 	canSave: dev,
@@ -45,9 +45,8 @@ export async function initPictureEdits(): Promise<void> {
 	if (!browser) return;
 	try {
 		const who = (await (await fetch(resolve('/api/editor'))).json()) as { editor: boolean; canSave: boolean };
-		pictureEdits.editor = who.editor;
 		pictureEdits.canSave = who.canSave;
-		if (!who.editor || dev) return;
+		if (dev) return;
 		const res = await fetch(resolve('/api/pictures'));
 		if (res.ok && !queue.size) pictureEdits.edits = cleanEditStore(((await res.json()) as { store: unknown }).store).edits;
 	} catch {

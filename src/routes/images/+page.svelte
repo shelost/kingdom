@@ -37,8 +37,6 @@
 		noteToEdit,
 		pictureEdits,
 		redo,
-		signIn,
-		signOut,
 		undo
 	} from '$lib/pictureEditsUi.svelte';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
@@ -1063,17 +1061,10 @@
 		}
 	}
 
-	/* On the live site, the editor gives a key once (with ?edit=true) and may then change the wall. */
-	let keyText = $state('');
-	let keyError = $state('');
-	async function giveKey(e: SubmitEvent) {
-		e.preventDefault();
-		keyError = '';
-		if (await signIn(keyText)) {
-			keyText = '';
-			say(ko ? '이제 고칠 수 있다.' : 'You can edit now.');
-		} else keyError = ko ? '맞는 열쇠가 아니다.' : 'That is not the key.';
-	}
+	/* Anyone with ?edit=true may edit the wall (no key since 2026-12-18); in dev, always. */
+	$effect(() => {
+		pictureEdits.editor = dev || editUi.enabled;
+	});
 
 	function step(by: number) {
 		if (!open) return;
@@ -1391,24 +1382,6 @@
 							{/if}
 						</span>
 					</div>
-				{:else if editUi.enabled}
-					<details class="pop key">
-						<summary>
-							<span class="material-symbols-outlined" aria-hidden="true">lock</span>{ko ? '편집' : 'Edit'}
-						</summary>
-						<form class="panel" onsubmit={giveKey}>
-							<label>
-								<span>{ko ? '편집 열쇠' : 'Editor key'}</span>
-								<!-- svelte-ignore a11y_autofocus -->
-								<input type="password" autocomplete="current-password" bind:value={keyText} autofocus />
-							</label>
-							{#if keyError}<p class="key-error" role="alert">{keyError}</p>{/if}
-							<button type="submit" class="clear">{ko ? '들어가기' : 'Sign in'}</button>
-						</form>
-					</details>
-				{/if}
-				{#if pictureEdits.editor && !dev}
-					<button type="button" class="tool-btn" onclick={signOut}>{ko ? '나가기' : 'Sign out'}</button>
 				{/if}
 
 				{#if editUi.enabled && tab === 'stills'}
@@ -3100,29 +3073,6 @@
 		50% {
 			opacity: 0.45;
 		}
-	}
-
-	.key summary {
-		align-items: center;
-	}
-
-	.key summary .material-symbols-outlined {
-		font-size: 0.9rem;
-	}
-
-	.key input {
-		padding: 0.25rem 0;
-		border: 0;
-		border-bottom: 1px solid var(--hairline);
-		background: none;
-		color: var(--fg-strong);
-		font: inherit;
-		outline: none;
-	}
-
-	.key-error {
-		margin: 0;
-		color: #e07a5f;
 	}
 
 	/* ---- dragging a picture ---- */

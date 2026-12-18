@@ -19,9 +19,13 @@ export function keyMatches(given: string): boolean {
 	return timingSafeEqual(digest(given.trim()), digest(want));
 }
 
-export function isEditor(cookies: Cookies): boolean {
-	if (dev) return true;
-	return keyMatches(cookies.get(EDITOR_COOKIE) ?? '');
+/**
+ * Open to anyone (Heewon, 2026-12-18): picture edits are for whoever turns on `?edit=true`, with no
+ * key. The cookie still counts when given, so nothing that sets it breaks.
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function isEditor(_cookies: Cookies): boolean {
+	return true;
 }
 
 export function requireEditor(cookies: Cookies): void {
