@@ -1335,7 +1335,7 @@
 					</summary>
 					<div class="panel">
 						{#each LABEL_KEYS as k (k.id)}
-							<label class="check">
+							<label class="opt">
 								<input type="checkbox" bind:checked={labels[k.id]} onchange={remember} />
 								<span class="what">{ko ? k.ko : k.en}<small>{ko ? k.hintKo : k.hint}</small></span>
 							</label>
@@ -2068,7 +2068,7 @@
 		width: 100%;
 	}
 
-	.panel .check {
+	.panel .opt {
 		display: flex;
 		align-items: flex-start;
 		gap: 0.6rem;
@@ -2076,7 +2076,7 @@
 		color: var(--fg-strong);
 	}
 
-	.panel .check input {
+	.panel .opt input {
 		margin-top: 0.15rem;
 		accent-color: #c8962e;
 	}
@@ -2242,6 +2242,12 @@
 	}
 
 	/* The ages: a table of contents on the right edge, over the wall, quiet until it is pointed at. */
+	/* An open dropdown has the right edge to itself: the age bar steps back. */
+	.concept:has(details.pop[open]) .ages {
+		opacity: 0;
+		pointer-events: none;
+	}
+
 	.ages {
 		position: fixed;
 		z-index: 20;
