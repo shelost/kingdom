@@ -6,6 +6,7 @@ import { CONCEPT_ERAS, CONCEPT_NATIONS, CONCEPT_THEMES } from '$lib/concept';
 import { PEOPLE, byId } from '$lib/people';
 import { chapters } from '$lib/story';
 import { cleanEdit, type PictureEdit } from '$lib/pictureEdits';
+import { namedIn } from './namedIn';
 
 /**
  * A note in words about one picture ("this is actually 660, and it is Gyebek, not Kim Yushin")
@@ -27,32 +28,6 @@ type Current = {
 	kind?: string;
 	source?: string;
 };
-
-const fold = (s: string) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
-
-/** Characters the note names, by full name, Korean name, alias, or a distinctive last word of the name. */
-export function namedIn(note: string): string[] {
-	const text = ` ${fold(note)} `;
-	const hit = (w: string | undefined) => {
-		if (!w) return false;
-		const f = fold(w).trim();
-		if (f.length < 3) return false;
-		return /[가-힣]/.test(f) ? text.includes(f) : new RegExp(`[^a-z]${f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^a-z]`).test(text);
-	};
-	const out: string[] = [];
-	for (const p of PEOPLE) {
-		const last = p.name.split(/\s+/).at(-1);
-		if (
-			hit(p.name) ||
-			hit(p.korean) ||
-			(p.aliases ?? []).some(hit) ||
-			(last && last.length >= 4 && last !== p.name && hit(last))
-		)
-			out.push(p.id);
-		if (out.length >= 40) break;
-	}
-	return out;
-}
 
 const SYSTEM = `You keep the catalogue of pictures for "King for All", a Korean epic told from the first gods to the end of the Three Kingdoms.
 The editor writes a short note about one picture. Turn the note into changes to the picture's record.

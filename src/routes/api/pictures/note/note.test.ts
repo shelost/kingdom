@@ -5,7 +5,7 @@ vi.mock('$app/environment', () => ({ dev: true, browser: false }));
 
 describe('picture note', () => {
 	it('finds the characters a note names', async () => {
-		const { namedIn } = await import('./+server');
+		const { namedIn } = await import('./namedIn');
 		const ids = namedIn('This is actually the year 660 and depicts Gyebek instead of Kim Yushin');
 		expect(ids).toContain('gyebek');
 		expect(ids).toContain('yushin');
