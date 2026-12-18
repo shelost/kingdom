@@ -1,0 +1,842 @@
+[
+ {
+  "id": "baekje-end-tiles-hanseong",
+  "title": "End-tiles of Hanseong: coin pattern, beast face, early lotus",
+  "glb": "/models/props/baekje-end-tiles-hanseong.glb",
+  "script": "scripts/blender/baekje-end-tiles.py",
+  "triangles": 9186,
+  "kb": 130,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'baekje-end-tiles-hanseong')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'baekje-end-tiles-hanseong' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.278,
+    0.0,
+    -0.072
+   ],
+   "max": [
+    0.278,
+    0.15,
+    0.009
+   ]
+  },
+  "camera": {
+   "both": [
+    0.33,
+    0.3,
+    0.89
+   ],
+   "target": [
+    0,
+    0.075,
+    0
+   ]
+  },
+  "record": "Pungnap-toseong, Mongchon-toseong, Seokchon-dong (the only Hanseong end-tile sites); the coin pattern is Baekje's alone; the beast face from Pungnap 2008.",
+  "reading": "diameters (14-15 cm); the beast face and the petal count; which edge each lost.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/baekje-end-tiles-hanseong.jpg"
+ },
+ {
+  "id": "baekje-end-tiles-ungjin",
+  "title": "Lotus end-tiles of Ungjin (Gongju): round knob, raised point, willow leaf",
+  "glb": "/models/props/baekje-end-tiles-ungjin.glb",
+  "script": "scripts/blender/baekje-end-tiles.py",
+  "triangles": 9186,
+  "kb": 127,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'baekje-end-tiles-ungjin')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'baekje-end-tiles-ungjin' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.277,
+    0.0,
+    -0.081
+   ],
+   "max": [
+    0.278,
+    0.15,
+    0.01
+   ]
+  },
+  "camera": {
+   "both": [
+    0.33,
+    0.3,
+    0.89
+   ],
+   "target": [
+    0,
+    0.075,
+    0
+   ]
+  },
+  "record": "Gongsanseong, Daetongsa (13 types), Seohyeolsa; the tip typology of Jo Won-chang 2009.",
+  "reading": "sizes and seed counts.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/baekje-end-tiles-ungjin.jpg"
+ },
+ {
+  "id": "baekje-end-tiles-sabi",
+  "title": "Lotus end-tiles of Sabi (Buyeo): round knob, lifted point, ridged, split, whorl",
+  "glb": "/models/props/baekje-end-tiles-sabi.glb",
+  "script": "scripts/blender/baekje-end-tiles.py",
+  "triangles": 15310,
+  "kb": 210,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'baekje-end-tiles-sabi')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'baekje-end-tiles-sabi' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.48,
+    0.0,
+    -0.091
+   ],
+   "max": [
+    0.48,
+    0.155,
+    0.01
+   ]
+  },
+  "camera": {
+   "both": [
+    0.58,
+    0.46,
+    1.54
+   ],
+   "target": [
+    0,
+    0.077,
+    0
+   ]
+  },
+  "record": "Jeongnimsa, Gwanbuk-ri, Gunsu-ri, Busosanseong, the Busosan temple (the lifted point a 7th-century repair tile), Wangheungsa (D 14.5 cm).",
+  "reading": "each piece's diameter and seed count.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/baekje-end-tiles-sabi.jpg"
+ },
+ {
+  "id": "baekje-end-tiles-iksan",
+  "title": "End-tiles of Iksan: Mireuksa six-petal with its round tile, seven-seed, stamen type, bead-ringed, green-glazed rafter tile",
+  "glb": "/models/props/baekje-end-tiles-iksan.glb",
+  "script": "scripts/blender/baekje-end-tiles.py",
+  "triangles": 15102,
+  "kb": 190,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'baekje-end-tiles-iksan')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'baekje-end-tiles-iksan' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.467,
+    0.0,
+    -0.416
+   ],
+   "max": [
+    0.467,
+    0.15,
+    0.01
+   ]
+  },
+  "camera": {
+   "both": [
+    0.56,
+    0.45,
+    1.49
+   ],
+   "target": [
+    0,
+    0.075,
+    0
+   ]
+  },
+  "record": "Mireuksa six-petal 14 cm, 39.4 cm long (mireuk 5916); seven-seed 13 cm with vermilion (mireuk 9760); stamen-and-child-leaf type only at Wanggung-ri and Mireuksa; green-glazed rafter tiles at Mireuksa.",
+  "reading": "petal counts not published; the bead-ringed tile's date; the rafter tile's size.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/baekje-end-tiles-iksan.jpg"
+ },
+ {
+  "id": "oeri-landscape",
+  "title": "Oe-ri patterned brick: 산경문전",
+  "glb": "/models/props/oeri-landscape.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 80,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'sansumunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'sansumunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.148,
+    0.0,
+    0
+   ],
+   "max": [
+    0.148,
+    0.287,
+    0.05
+   ]
+  },
+  "camera": {
+   "both": [
+    0.18,
+    0.26,
+    0.47
+   ],
+   "target": [
+    0,
+    0.144,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-landscape.jpg"
+ },
+ {
+  "id": "oeri-phoenix-landscape",
+  "title": "Oe-ri patterned brick: 산수봉황문전",
+  "glb": "/models/props/oeri-phoenix-landscape.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 83,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'sansubonghwangmunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'sansubonghwangmunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.145,
+    0.0,
+    0
+   ],
+   "max": [
+    0.144,
+    0.29,
+    0.047
+   ]
+  },
+  "camera": {
+   "both": [
+    0.17,
+    0.26,
+    0.46
+   ],
+   "target": [
+    0,
+    0.145,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-phoenix-landscape.jpg"
+ },
+ {
+  "id": "oeri-ghost-landscape",
+  "title": "Oe-ri patterned brick: 산수귀형문전",
+  "glb": "/models/props/oeri-ghost-landscape.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 73,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'sansugwihyeongmunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'sansugwihyeongmunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.144,
+    0.0,
+    0
+   ],
+   "max": [
+    0.145,
+    0.29,
+    0.048
+   ]
+  },
+  "camera": {
+   "both": [
+    0.17,
+    0.26,
+    0.46
+   ],
+   "target": [
+    0,
+    0.145,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-ghost-landscape.jpg"
+ },
+ {
+  "id": "oeri-ghost-lotus",
+  "title": "Oe-ri patterned brick: 연화귀형문전",
+  "glb": "/models/props/oeri-ghost-lotus.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 63,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'yeonhwagwihyeongmunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'yeonhwagwihyeongmunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.145,
+    0.0,
+    0
+   ],
+   "max": [
+    0.145,
+    0.29,
+    0.046
+   ]
+  },
+  "camera": {
+   "both": [
+    0.17,
+    0.26,
+    0.46
+   ],
+   "target": [
+    0,
+    0.145,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-ghost-lotus.jpg"
+ },
+ {
+  "id": "oeri-dragon",
+  "title": "Oe-ri patterned brick: 반룡문전",
+  "glb": "/models/props/oeri-dragon.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 85,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'banryongmunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'banryongmunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.145,
+    0.0,
+    0
+   ],
+   "max": [
+    0.145,
+    0.289,
+    0.045
+   ]
+  },
+  "camera": {
+   "both": [
+    0.17,
+    0.26,
+    0.46
+   ],
+   "target": [
+    0,
+    0.145,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-dragon.jpg"
+ },
+ {
+  "id": "oeri-phoenix",
+  "title": "Oe-ri patterned brick: 봉황문전",
+  "glb": "/models/props/oeri-phoenix.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 81,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'bonghwangmunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'bonghwangmunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.145,
+    0.0,
+    0
+   ],
+   "max": [
+    0.144,
+    0.29,
+    0.045
+   ]
+  },
+  "camera": {
+   "both": [
+    0.17,
+    0.26,
+    0.46
+   ],
+   "target": [
+    0,
+    0.145,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-phoenix.jpg"
+ },
+ {
+  "id": "oeri-lotus",
+  "title": "Oe-ri patterned brick: 연화문전",
+  "glb": "/models/props/oeri-lotus.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 84,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'yeonhwamunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'yeonhwamunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.144,
+    0.0,
+    0
+   ],
+   "max": [
+    0.145,
+    0.29,
+    0.046
+   ]
+  },
+  "camera": {
+   "both": [
+    0.17,
+    0.26,
+    0.46
+   ],
+   "target": [
+    0,
+    0.145,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-lotus.jpg"
+ },
+ {
+  "id": "oeri-cloud",
+  "title": "Oe-ri patterned brick: 와운문전",
+  "glb": "/models/props/oeri-cloud.glb",
+  "script": "scripts/blender/oeri-bricks.py",
+  "triangles": 13758,
+  "kb": 97,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'waunmunjeon')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'waunmunjeon' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.145,
+    0.0,
+    0
+   ],
+   "max": [
+    0.145,
+    0.29,
+    0.045
+   ]
+  },
+  "camera": {
+   "both": [
+    0.17,
+    0.26,
+    0.46
+   ],
+   "target": [
+    0,
+    0.145,
+    0
+   ]
+  },
+  "record": "Oe-ri, Gyuam-myeon, Buyeo, dug 1937; Treasure 343 (eight kinds together, 1963); National Museum of Korea; early 7th century; about 29 cm square, 4 cm thick.",
+  "reading": "every stroke of the picture (drawn after photographs, not traced); the relief height; the chips. The corner notches are not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/oeri-cloud.jpg"
+ },
+ {
+  "id": "muryeong-bricks",
+  "title": "Lotus bricks of King Muryeong's tomb: lotus-lattice, lattice, two half-lotus ends, a wedge brick",
+  "glb": "/models/props/muryeong-bricks.glb",
+  "script": "scripts/blender/baekje-gongju-bricks.py",
+  "triangles": 72,
+  "kb": 117,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'muryeong-bricks')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'muryeong-bricks' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.42,
+    0.0,
+    -0.33
+   ],
+   "max": [
+    0.38,
+    0.16,
+    0
+   ]
+  },
+  "camera": {
+   "both": [
+    0.48,
+    0.4,
+    1.28
+   ],
+   "target": [
+    0,
+    0.08,
+    0
+   ]
+  },
+  "record": "Muryeong's tomb (525): over 28 kinds of brick; lotus or honeysuckle-lotus on the short faces, lotus in a diagonal lattice or plain lattice on the long faces; two ends make one lotus.",
+  "reading": "the brick's size (33 x 16 x 4.5 cm); the drawing.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/muryeong-bricks.jpg"
+ },
+ {
+  "id": "gongju-inscribed-bricks",
+  "title": "Coin-pattern and inscribed bricks of Songsan-ri tomb 6 and Muryeong's tomb",
+  "glb": "/models/props/gongju-inscribed-bricks.glb",
+  "script": "scripts/blender/baekje-gongju-bricks.py",
+  "triangles": 366,
+  "kb": 83,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'gongju-inscribed-bricks')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'gongju-inscribed-bricks' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.585,
+    0.0,
+    -0.33
+   ],
+   "max": [
+    0.55,
+    0.16,
+    0
+   ]
+  },
+  "camera": {
+   "both": [
+    0.68,
+    0.53,
+    1.82
+   ],
+   "target": [
+    0,
+    0.08,
+    0
+   ]
+  },
+  "record": "coin-pattern bricks of tomb 6; 梁官瓦爲師矣 cut on a blocking brick of tomb 6; ...士壬辰年作 (512) on a Muryeong sealing brick; 中方 and 大方 moulded on vault bricks.",
+  "reading": "the hand (a modern face after the readings); the sizes; the face each word is on.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/gongju-inscribed-bricks.jpg"
+ },
+ {
+  "id": "baekje-stamped-tiles",
+  "title": "Stamped tiles (인각와): 上部甲瓦, 前部乙瓦, 丁巳, 首府, 午+斯, 己丑",
+  "glb": "/models/props/baekje-stamped-tiles.glb",
+  "script": "scripts/blender/baekje-stamped-tiles.py",
+  "triangles": 12672,
+  "kb": 162,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'baekje-stamped-tiles')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'baekje-stamped-tiles' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.575,
+    0.0,
+    -0.014
+   ],
+   "max": [
+    0.577,
+    0.193,
+    0.017
+   ]
+  },
+  "camera": {
+   "both": [
+    0.69,
+    0.56,
+    1.84
+   ],
+   "target": [
+    0,
+    0.096,
+    0
+   ]
+  },
+  "record": "Encyclopedia of Korean Culture E0077858: stamps on the backs of tiles; Gwanbuk-ri 276, Busosanseong 269; round stamps 3.3-4 cm.",
+  "reading": "fragment outlines; the hand.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/baekje-stamped-tiles.jpg"
+ },
+ {
+  "id": "baekje-roof-tiles",
+  "title": "Flat and round roof tiles: cloth print, lattice and cord paddles, lipped and tapered round tiles",
+  "glb": "/models/props/baekje-roof-tiles.glb",
+  "script": "scripts/blender/baekje-roof-tiles.py",
+  "triangles": 8076,
+  "kb": 156,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'baekje-roof-tiles')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'baekje-roof-tiles' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.785,
+    0.0,
+    -0.22
+   ],
+   "max": [
+    0.505,
+    0.085,
+    0.21
+   ]
+  },
+  "camera": {
+   "both": [
+    0.77,
+    0.56,
+    2.06
+   ],
+   "target": [
+    0,
+    0.043,
+    0
+   ]
+  },
+  "record": "both round-tile joints in Baekje; cloth print inside; paddle marks; Mireuksa round tile 39.4 cm with its end.",
+  "reading": "the sizes and curves.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/baekje-roof-tiles.jpg"
+ },
+ {
+  "id": "baekje-ghost-tiles",
+  "title": "Ghost-face square rafter tile and ghost-face honeysuckle eave-end flat tile",
+  "glb": "/models/props/baekje-ghost-tiles.glb",
+  "script": "scripts/blender/baekje-ghost-tiles.py",
+  "triangles": 10022,
+  "kb": 90,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'baekje-ghost-tiles')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'baekje-ghost-tiles' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.23,
+    0.0,
+    -0.121
+   ],
+   "max": [
+    0.299,
+    0.14,
+    0.036
+   ]
+  },
+  "camera": {
+   "both": [
+    0.32,
+    0.28,
+    0.85
+   ],
+   "target": [
+    0,
+    0.07,
+    0
+   ]
+  },
+  "record": "Baekje square rafter tiles with ghost faces; the ghost-face honeysuckle 암막새 of Jeseoksa and Mireuksa (Shim Sang-yuk 2005).",
+  "reading": "the faces; the sizes; the nail hole.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/baekje-ghost-tiles.jpg"
+ },
+ {
+  "id": "chimi-busosan",
+  "title": "Chimi of the Busosan temple site",
+  "glb": "/models/props/chimi-busosan.glb",
+  "script": "scripts/blender/baekje-chimi.py",
+  "triangles": 9800,
+  "kb": 136,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'chimi-busosan')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'chimi-busosan' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.319,
+    0.0,
+    -0.408
+   ],
+   "max": [
+    0.319,
+    0.924,
+    0.455
+   ]
+  },
+  "camera": {
+   "both": [
+    0.55,
+    0.83,
+    1.48
+   ],
+   "target": [
+    0,
+    0.462,
+    0
+   ]
+  },
+  "record": "91.4 x 73.7 x 56.1 cm, Buyeo National Museum buy 1085; stepped body; lotus medallion on the end.",
+  "reading": "the profile; the arch underneath is not cut.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/chimi-busosan.jpg"
+ },
+ {
+  "id": "chimi-mireuksa",
+  "title": "Chimi of Mireuksa",
+  "glb": "/models/props/chimi-mireuksa.glb",
+  "script": "scripts/blender/baekje-chimi.py",
+  "triangles": 9800,
+  "kb": 132,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'chimi-mireuksa')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'chimi-mireuksa' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.334,
+    0.0,
+    -0.524
+   ],
+   "max": [
+    0.334,
+    1,
+    0.548
+   ]
+  },
+  "camera": {
+   "both": [
+    0.64,
+    0.93,
+    1.72
+   ],
+   "target": [
+    0,
+    0.5,
+    0
+   ]
+  },
+  "record": "99 x 94.8 x 58.4 cm, mireuk 4949; two halves; holes along the feathers.",
+  "reading": "the profile.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/chimi-mireuksa.jpg"
+ },
+ {
+  "id": "chimi-wangheungsa",
+  "title": "Chimi of the Wangheungsa site",
+  "glb": "/models/props/chimi-wangheungsa.glb",
+  "script": "scripts/blender/baekje-chimi.py",
+  "triangles": 9800,
+  "kb": 129,
+  "code": {
+   "import": "$lib/stage/build/baekjeTiles: BAEKJE_TILES",
+   "call": "BAEKJE_TILES.find((e) => e.id === 'chimi-wangheungsa')"
+  },
+  "where": "Relic hall (src/lib/stage/build/crownHall.ts), Baekje tiles row (category 'tiles'), exhibit 'chimi-wangheungsa' in baekjeTiles.ts; no code version.",
+  "up": "glTF Y-up, faces to +Z (Blender -Y); standing on y = 0.",
+  "bounds": {
+   "min": [
+    -0.335,
+    0.0,
+    -0.409
+   ],
+   "max": [
+    0.335,
+    1.24,
+    0.452
+   ]
+  },
+  "camera": {
+   "both": [
+    0.74,
+    1.12,
+    1.98
+   ],
+   "target": [
+    0,
+    0.62,
+    0
+   ]
+  },
+  "record": "123 cm high, 74 cm; a pair dug 2013-14; the oldest known; an end-tile set in the band.",
+  "reading": "the profile; the placing of the patterns; the width.",
+  "invention": "none intended.",
+  "preview": "scripts/blender/previews/props/chimi-wangheungsa.jpg"
+ }
+]

@@ -42,7 +42,7 @@ export type Look = {
 	tilt?: number;
 };
 
-export type StageStyle = 'natural' | 'pixar' | 'film' | 'watercolor' | 'manga' | 'ink' | 'inkcolor' | 'diorama';
+export type StageStyle = 'natural' | 'pixar' | 'film' | 'watercolor' | 'manga' | 'ink' | 'inkcolor' | 'diorama' | 'plate';
 
 export const STAGE_LOOKS: { id: StageStyle; en: string; ko: string; icon: string }[] = [
 	{ id: 'natural', en: 'Natural', ko: '자연광', icon: 'wb_sunny' },
@@ -52,7 +52,8 @@ export const STAGE_LOOKS: { id: StageStyle; en: string; ko: string; icon: string
 	{ id: 'manga', en: 'Manga', ko: '만화', icon: 'draw' },
 	{ id: 'ink', en: 'Ink wash', ko: '수묵', icon: 'ink_pen' },
 	{ id: 'inkcolor', en: 'Colour ink', ko: '채묵', icon: 'palette' },
-	{ id: 'diorama', en: 'Diorama', ko: '미니어처', icon: 'center_focus_strong' }
+	{ id: 'diorama', en: 'Diorama', ko: '미니어처', icon: 'center_focus_strong' },
+	{ id: 'plate', en: 'Plate', ko: '배경판', icon: 'architecture' }
 ];
 
 const PLAIN = { steps: 0, ink: 0, wrap: 0, ao: 0, grain: 0, paper: 0, mono: 0, tilt: 0 };
@@ -157,6 +158,24 @@ export function composeLook(base: Look, style: StageStyle): Look {
 			};
 		case 'diorama':
 			return { ...b, saturation: base.saturation * 1.26, contrast: base.contrast * 1.08, vignette: 0.22, ao: 1.15, tilt: 1 };
+		case 'plate':
+			// A construction drawing for a still: flat colour, a hard ink edge, no film finish.
+			// The people are painted afterwards. See docs/brain/art/stage-plates.md.
+			return {
+				...b,
+				bloom: 0,
+				saturation: base.saturation * 0.85,
+				contrast: 1.08,
+				shadows: '#d7d2c8',
+				highlights: '#f7f4ee',
+				vignette: 0,
+				steps: 5,
+				ink: 0.72,
+				inkLo: 0.04,
+				inkHi: 0.18,
+				wrap: 0.22,
+				ao: 0.65
+			};
 	}
 }
 

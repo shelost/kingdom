@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 /**
  * What some gods carry around them, as live effects on the figure itself, so the
- * hall of dress and the 3D cosmos show the same thing: the Three Divine Warriors each
+ * hall of dress and the 3D cosmos show the same thing: the Elemental Warriors each
  * in their element (Byurak's lightning, Uré's thunder, Hwaduk's fire), Hwanung's three
  * ministers in theirs (Pungbek's wind, Usa's rain, Unsa's clouds),
  * Haemosu's sun, the two stars' glitter, the water gods' spray, the three mountain

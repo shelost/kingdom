@@ -345,10 +345,16 @@ export type SiteBuild = {
 	setLight(light: LightMix): void;
 	/** The sky environment, for reflections on water. */
 	setEnv(tex: THREE.Texture | null): void;
-	/** Show or hide the crowd and the boats without rebuilding the site. */
-	setLife(flags: { people: boolean; boats: boolean }): void;
-	/** Show or hide scene layers and still the wind or the water, instantly. */
-	setLayers(layers: Layers): void;
+	/**
+	 * Show or hide the crowd and the boats without rebuilding the site.
+	 * `snap` jumps there at once; otherwise they walk in over a couple of seconds.
+	 */
+	setLife(flags: { people: boolean; boats: boolean; snap?: boolean }): void;
+	/**
+	 * Show or hide scene layers and still the wind or the water.
+	 * `snap` applies at once, including a myth that would otherwise fade.
+	 */
+	setLayers(layers: Layers, snap?: boolean): void;
 	/**
 	 * Switch the site's year without rebuilding: features for the new year rise out of the ground,
 	 * features that no longer belong sink back under it. No-op when the year is unchanged or the
@@ -383,7 +389,8 @@ export type SiteBuild = {
 };
 
 /** What the page can ask of a running stage. */
-export type StageApi = { capture(width?: number): string | null };
+/** `plate` shoots the empty set in the construction look, for a still to paint over. */
+export type StageApi = { capture(width?: number, opts?: { plate?: boolean }): string | null };
 
 /**
  * A camera the page steers frame by frame (the film). Read every frame, never

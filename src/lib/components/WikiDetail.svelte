@@ -114,6 +114,9 @@
 	import { groundOf } from '$lib/placeGround';
 	import PlaceGround from './PlaceGround.svelte';
 	import { truthTag } from '$lib/truth';
+	import { GROUP_NAMES, PERSON_NAMES, namesOf } from '$lib/personNames';
+	import NameList from './NameList.svelte';
+	import Brief from './Brief.svelte';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
 	import OrgChart from './diagrams/OrgChart.svelte';
 	import { chartsForWikiEntry, hasDiagramChart } from './diagrams/wikiCharts';
@@ -155,9 +158,16 @@
 		onScrollEl?: (el: HTMLElement | null) => void;
 	} = $props();
 
+	/** The bar gets its hairline only once the page has scrolled under it. */
+	let scrolled = $state(false);
 	function bindScroll(node: HTMLElement) {
 		onScrollEl?.(node);
-		return () => onScrollEl?.(null);
+		const onScroll = () => (scrolled = node.scrollTop > 4);
+		node.addEventListener('scroll', onScroll, { passive: true });
+		return () => {
+			node.removeEventListener('scroll', onScroll);
+			onScrollEl?.(null);
+		};
 	}
 
 	let k = $derived({ ...KINGDOMS[entry.kingdom], color: colorOf(entry) });
@@ -192,6 +202,12 @@
 	let birth = $derived(birthNameOf(entry));
 	let royal = $derived(royalNameOf(entry));
 	let koMode = $derived(reading.lang === 'ko');
+	/** Every name the person went by (`$lib/personNames`). */
+	let nameRows = $derived(hasHumanAge(entry) || GROUP_NAMES[entry.id] ? namesOf(entry) : []);
+	/** The entry whose full event list the reader opened. */
+	let eventsOpenFor = $state<string | null>(null);
+	/** Key events shown before "All events". */
+	const EVENTS_SHOWN = 6;
 	/** Culture shelf: where the thing is from, with its flag (the musok crest for Korea). */
 	let originTag = $derived(cultureOriginTag(entry, koMode ? 'ko' : 'en'));
 	let truth = $derived(truthTag(entry, koMode ? 'ko' : 'en'));
@@ -206,6 +222,15 @@
 	const seatOf = (b: { id?: string; n?: number }): number | undefined => b.n ?? (b.id && byId.get(b.id) ? regnalOf(byId.get(b.id)!) : undefined);
 	/** Where this person lies, or is said to. */
 	let liesIn = $derived(TOMBS_OF.get(entry.id) ?? []);
+	const LANG_EVIDENCE = {
+		attested: { en: 'Written record', ko: '글이 남음' },
+		fragments: { en: 'Fragments only', ko: '조각만 남음' },
+		unknown: { en: 'Unknown', ko: '알 수 없음' }
+	};
+	const LANG_DECISION = {
+		canon: { en: 'Chosen by Heewon', ko: 'Heewon이 정함' },
+		proposed: { en: 'Proposed, not yet chosen', ko: '제안, 아직 정하지 않음' }
+	};
 	const SURE_LABEL: Record<string, { en: string; ko: string }> = {
 		record: { en: 'Record', ko: '기록' },
 		reading: { en: 'A reading', ko: '추정' },
@@ -427,12 +452,13 @@
 	let bondA = $derived(accents[0] ?? k.color);
 	let bondB = $derived(accents[1] ?? accents[0] ?? k.color);
 	let memberships = $derived(isOrg || isGroup || isClan || isBond || hasOwners ? [] : orgsOf(entry));
+	/** The seals of the organisations a person belongs to, then the crest of each blood house (a Satek, a Yeon). */
 	let crests = $derived(
 		entry.crest
 			? [{ id: entry.id, src: entry.crest, name: nameOf(entry) }]
-			: memberships.flatMap((org) =>
-					org.crest ? [{ id: org.id, src: org.crest, name: nameOf(org) }] : []
-				)
+			: [...memberships, ...(isOrg || isGroup || isBond || isPlace || hasOwners ? [] : clanEntriesOf(entry))]
+					.flatMap((org) => (org.crest ? [{ id: org.id, src: org.crest, name: nameOf(org) }] : []))
+					.slice(0, 3)
 	);
 	let groupMemberships = $derived(
 		isOrg || isGroup || isClan || isBond || hasOwners ? [] : groupsOf(entry)
@@ -555,7 +581,7 @@
 	style:--k2={isBond ? bondB : (entry.colorSecondary ?? k.color)}
 	aria-label="{who} wiki entry"
 >
-	<header class="detail-bar">
+	<header class="detail-bar" class:scrolled>
 		<button type="button" class="icon-btn" onclick={onBack} aria-label="Close">✕</button>
 		{#if entry.main}<span class="badge lead">Lead</span>{/if}
 		<span class="badge">{kindLabel(entry)}</span>
@@ -677,6 +703,28 @@
 							</span>
 						{/if}
 					</p>
+					{#if entry.chinese}
+						<dl class="tongues">
+							{#if entry.chinese}
+								{@const zh = entry.chinese}
+								<div>
+									<dt>{koMode ? '중국어' : 'Mandarin'}</dt>
+									<dd>
+										<span class="t-script" lang="zh">{zh.script ?? entry.hanja}</span>
+										<span class="t-latin">{zh.latin}</span>
+										<span class="t-ko" lang="ko">{zh.hangul}</span>
+									</dd>
+									{#if zh.title}
+										<dd class="t-title" title={koMode ? '직함·깃발 이름' : 'Banner or office'}>
+											<span class="t-script" lang="zh">{zh.title.script}</span>
+											<span class="t-latin">{zh.title.latin}</span>
+											<span class="t-ko" lang="ko">{zh.title.hangul}</span>
+										</dd>
+									{/if}
+								</div>
+							{/if}
+						</dl>
+					{/if}
 					{#if entry.summary}
 						<p class="short-desc">
 							{entry.summary.en}<span class="short-desc-ko">{entry.summary.ko}</span>
@@ -1115,6 +1163,15 @@
 			{#if entry.entity === 'nation' && k.icons}
 				<div><dt>Signs</dt><dd class="icons">{k.icons}</dd></div>
 			{/if}
+			{#if isClan && entry.crestNote}
+				<div><dt>{koMode ? '문장' : 'Crest'}</dt><dd>{koMode && entry.crestNoteKo ? entry.crestNoteKo : entry.crestNote}</dd></div>
+			{/if}
+			{#if isClan && entry.greatCrest}
+				<div>
+					<dt>{koMode ? '대문장' : 'Great crest'}</dt>
+					<dd><img class="great-crest" src={entry.greatCrest} alt="" loading="lazy" /></dd>
+				</div>
+			{/if}
 			{#if entry.blade || swordArt || (isSword && entry.tagline)}
 				<div class={{ 'prop-art': swordArt }}>
 					<dt>Blade</dt>
@@ -1537,6 +1594,10 @@
 		</div><!-- info -->
 
 		<div class="text expo">
+		{#if nameRows.length}
+			<NameList rows={nameRows} ko={koMode} members={!!GROUP_NAMES[entry.id]} entryId={entry.id} {onOpen} />
+		{/if}
+
 		{#if entry.career?.length}
 			<section class="cv">
 				<h2>CV <span class="h2-ko">이력</span></h2>
@@ -1948,7 +2009,7 @@
 			</section>
 		{/if}
 
-		{#if entry.sobriquets?.length}
+		{#if entry.sobriquets?.length && !PERSON_NAMES[entry.id]}
 			<section>
 				<h2>Sobriquets</h2>
 				<ul class="aliases sobriquets">
@@ -2036,16 +2097,59 @@
 			</section>
 		{/if}
 
+		{#if entry.language}
+			{@const lg = entry.language}
+			<section class="lang">
+				<h2>{koMode ? '말의 세 겹' : 'Three layers'}</h2>
+				<p class="lang-badges">
+					<span class="lang-badge" data-evidence={lg.evidence}>{koMode ? LANG_EVIDENCE[lg.evidence].ko : LANG_EVIDENCE[lg.evidence].en}</span>
+					<span class="lang-badge fam">{koMode ? lg.familyKo : lg.family}</span>
+					{#if lg.decision}
+						<span class="lang-badge" data-decision={lg.decision}>{koMode ? LANG_DECISION[lg.decision].ko : LANG_DECISION[lg.decision].en}</span>
+					{/if}
+				</p>
+				<dl class="lang-layers">
+					<div class="lang-layer">
+						<dt>{koMode ? '실제 (기록)' : 'What they really spoke'}</dt>
+						<dd>{koMode ? lg.realKo : lg.real}</dd>
+					</div>
+					<div class="lang-layer story">
+						<dt>{koMode ? '이야기의 입 (지어낸 것)' : 'The story’s mouth (invention)'}</dt>
+						<dd>{koMode ? lg.mouthKo : lg.mouth}</dd>
+					</div>
+					<div class="lang-layer">
+						<dt>{koMode ? '오늘의 말' : 'Heard today'}</dt>
+						<dd>{koMode ? lg.modernKo : lg.modern}</dd>
+					</div>
+				</dl>
+				{#if lg.variants?.length}
+					<h3 class="lang-sub">{koMode ? '땅으로 보면' : 'On today’s map'}</h3>
+					<ul class="lang-variants">
+						{#each lg.variants as v (v.place)}
+							<li>
+								<span class="lang-place">{koMode ? v.placeKo : v.place}</span>
+								<span class="lang-arrow" aria-hidden="true">→</span>
+								<span class="lang-modern">{koMode ? v.modernKo : v.modern}</span>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				{#if lg.script}
+					<p class="lang-script"><strong>{koMode ? '글자' : 'Script'}.</strong> {koMode ? (lg.scriptKo ?? lg.script) : lg.script}</p>
+				{/if}
+			</section>
+		{/if}
+
 		{#if entry.nature}
 			<section>
 				<h2>{isSlogan ? ui('What is real, and what is not') : 'Nature'}</h2>
-				<p class="prose"><WikiText text={koMode ? (entry.natureKo ?? entry.nature) : entry.nature} selfId={entry.id} {onOpen} /></p>
+				<p class="prose"><Brief text={koMode ? (entry.natureKo ?? entry.nature) : entry.nature} selfId={entry.id} {onOpen} ko={koMode} /></p>
 			</section>
 		{/if}
 
 		{#if entry.examples?.length}
 			<section>
-				<h2>{koMode ? '실례' : 'Examples'}</h2>
+				<h2>{entry.language ? (koMode ? '낱말' : 'Words') : koMode ? '실례' : 'Examples'}</h2>
 				<ul class="examples">
 					{#each entry.examples as ex (ex.name)}
 						<li>
@@ -2094,7 +2198,7 @@
 		{#if entry.voice}
 			<section>
 				<h2>Voice</h2>
-				<p class="prose">{entry.voice}</p>
+				<p class="prose"><Brief text={entry.voice} limit={160} ko={koMode} /></p>
 			</section>
 		{/if}
 
@@ -2129,9 +2233,9 @@
 			<section>
 				<h2>{ui('Character arc')}</h2>
 				{#if entry.arc}
-					<p class="arc-blurb">{koMode ? (entry.arcKo ?? entry.arc) : entry.arc}</p>
+					<p class="arc-blurb"><Brief text={koMode ? (entry.arcKo ?? entry.arc) : entry.arc} limit={200} selfId={entry.id} {onOpen} ko={koMode} /></p>
 				{/if}
-				<LifeArc personId={entry.id} steps={entry.lifeArc} />
+				<LifeArc personId={entry.id} steps={entry.lifeArc} born={entry.born ?? undefined} />
 			</section>
 			{#if effectsOnPerson(entry.id).length}
 				<section>
@@ -2170,7 +2274,7 @@
 																	: 'Character arc'
 					)}
 				</h2>
-				<p class="prose"><WikiText text={koMode ? (entry.arcKo ?? entry.arc) : entry.arc} selfId={entry.id} {onOpen} /></p>
+				<p class="prose"><Brief text={koMode ? (entry.arcKo ?? entry.arc) : entry.arc} limit={300} selfId={entry.id} {onOpen} ko={koMode} /></p>
 			</section>
 		{/if}
 
@@ -2249,10 +2353,12 @@
 		{/if}
 
 		{#if entry.events?.length}
+			{@const allEvents = chronological(entry.events)}
+			{@const eventsOpen = eventsOpenFor === entry.id}
 			<section>
 				<h2>{ui('Key events')}</h2>
 				<ol class="timeline">
-					{#each chronological(entry.events) as ev, i (i)}
+					{#each eventsOpen ? allEvents : allEvents.slice(0, EVENTS_SHOWN) as ev, i (i)}
 						<li>
 							<span class="tl-dot" aria-hidden="true"></span>
 							<div class="tl-body">
@@ -2274,6 +2380,11 @@
 						</li>
 					{/each}
 				</ol>
+				{#if allEvents.length > EVENTS_SHOWN}
+					<button type="button" class="linkish events-more" onclick={() => (eventsOpenFor = eventsOpen ? null : entry.id)}>
+						{eventsOpen ? (koMode ? '접기' : 'Fewer') : koMode ? `전체 ${allEvents.length}개` : `All ${allEvents.length} events`}
+					</button>
+				{/if}
 			</section>
 		{/if}
 
@@ -2282,14 +2393,19 @@
 		{/if}
 
 		{#if entry.aliases.length}
-			<section>
-				<h2>Also known as</h2>
-				<ul class="aliases">
-					{#each [...new Set(entry.aliases)] as a (a)}
-						<li>{a}</li>
-					{/each}
-				</ul>
-			</section>
+			{@const akas = [...new Set(entry.aliases)].filter((a) => a !== entry.name && a !== entry.korean)}
+			{#if akas.length}
+				<section>
+					<details class="aka">
+						<summary><h2>{koMode ? '다른 표기' : 'Also known as'} <span class="aka-count">{akas.length}</span></h2></summary>
+						<ul class="aliases">
+							{#each akas as a (a)}
+								<li>{a}</li>
+							{/each}
+						</ul>
+					</details>
+				</section>
+			{/if}
 		{/if}
 
 		{#if relatedBonds.length}
@@ -2349,9 +2465,13 @@
 		align-items: center;
 		flex-shrink: 0;
 		gap: 0.55rem;
-		padding: 0.95rem 1.25rem;
-		border-bottom: 1px solid var(--hairline);
+		padding: 0.85rem 1.25rem;
+		border-bottom: 1px solid transparent;
 		background: transparent;
+		transition: border-color 240ms var(--ease);
+		&.scrolled {
+			border-bottom-color: var(--hairline);
+		}
 		.detail.expanded & {
 			padding-inline: var(--column-pad);
 		}
@@ -2366,10 +2486,10 @@
 		font-size: 0.85rem;
 		color: var(--fg-dim);
 		background: transparent;
-		border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
+		border: none;
 		border-radius: 50%;
 		cursor: pointer;
-		transition: background 0.2s var(--ease), color 0.2s var(--ease);
+		transition: background 180ms var(--ease), color 180ms var(--ease);
 		&:hover {
 			background: color-mix(in srgb, var(--fg) 8%, transparent);
 			color: var(--fg-strong);
@@ -2378,16 +2498,17 @@
 
 	.badge {
 		display: inline-block;
-		font-size: 0.62rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--gold);
-		border: 1px solid rgba(216, 178, 106, 0.4);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		color: var(--fg-dim);
+		border: none;
 		border-radius: var(--radius-pill);
-		padding: 0.15rem 0.55rem;
+		padding: 0.22rem 0.7rem;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
 		&.lead {
-			color: var(--fg-strong);
-			border-color: color-mix(in srgb, var(--k) 50%, transparent);
+			color: var(--chip-fg);
+			background: var(--chip-bg);
 		}
 		&.retired-badge {
 			margin-bottom: 0.45rem;
@@ -2446,23 +2567,23 @@
 		align-items: center;
 		gap: 0.3rem;
 		font: inherit;
-		font-size: 0.72rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0;
 		text-decoration: none;
 		color: var(--fg-dim);
 		background: none;
 		border: none;
-		border-radius: var(--radius);
-		padding: 0.4rem 0.55rem;
+		border-radius: var(--radius-pill);
+		padding: 0.4rem 0.75rem;
 		cursor: pointer;
-		transition: color 0.2s var(--ease), background 0.2s var(--ease);
+		transition: color 180ms var(--ease), background 180ms var(--ease);
 		& .material-symbols-outlined {
 			font-size: 1rem;
 		}
 		&:hover, &.expand:hover {
-			color: var(--gold);
-			background: rgba(216, 178, 106, 0.08);
+			color: var(--fg-strong);
+			background: color-mix(in srgb, var(--fg) 7%, transparent);
 		}
 	}
 
@@ -2471,12 +2592,31 @@
 		min-height: 0;
 		overflow-x: hidden;
 		overflow-y: auto;
-		padding: 0 0 4rem;
+		padding: 0 0 5rem;
+		scroll-behavior: smooth;
+		scrollbar-width: thin;
+		scrollbar-color: color-mix(in srgb, var(--fg) 16%, transparent) transparent;
 		-webkit-overflow-scrolling: touch;
 	}
 
 	.expo {
 		padding: 0 var(--column-pad);
+	}
+
+	/* A new entry settles in rather than snapping. */
+	.body {
+		animation: entry-in 320ms var(--ease) both;
+	}
+	@keyframes entry-in {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.body {
+			animation: none;
+		}
 	}
 
 	/* Expanded reads like the chronicle: art and text share one centred 640px column. */
@@ -2564,6 +2704,12 @@
 		border-bottom: 1px solid var(--hairline);
 	}
 
+	.great-crest {
+		display: block;
+		width: min(100%, 13rem);
+		height: auto;
+		filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.4));
+	}
 	.crest-stack {
 		position: absolute;
 		z-index: 3;
@@ -2769,20 +2915,19 @@
 
 	.stage-gallery {
 		margin: 0 0 1.1rem;
-		padding: 0.95rem 1rem 1rem;
-		border: 1px solid color-mix(in srgb, var(--k) 32%, var(--line));
-		border-radius: var(--card-radius);
-		background: color-mix(in srgb, var(--panel) 88%, var(--k) 12%);
+		padding: 0;
+		border: none;
+		border-radius: 0;
+		background: none;
 	}
 
 	.stage-heading {
 		margin: 0 0 0.65rem;
 		font-family: var(--sans);
-		font-size: 0.68rem;
-		font-weight: 700;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--fg-muted);
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		color: var(--fg-faint);
 	}
 
 	.stage-chips {
@@ -2798,19 +2943,18 @@
 		gap: 0.35rem;
 		width: 5.2rem;
 		padding: 0.45rem 0.35rem 0.5rem;
-		border: 1px solid color-mix(in srgb, var(--k) 22%, var(--line));
-		border-radius: 10px;
-		background: var(--panel);
+		border: none;
+		border-radius: 0.9rem;
+		background: color-mix(in srgb, var(--fg) 3.5%, transparent);
 		cursor: pointer;
 		color: inherit;
 		font: inherit;
-		transition: border-color 180ms ease, box-shadow 180ms ease;
+		transition: background 200ms var(--ease);
 		&:hover {
-			border-color: color-mix(in srgb, var(--k) 45%, var(--line));
+			background: color-mix(in srgb, var(--fg) 7%, transparent);
 		}
 		&.active {
-			border-color: color-mix(in srgb, var(--k) 65%, var(--gold));
-			box-shadow: 0 0 0 1px color-mix(in srgb, var(--k) 35%, transparent);
+			background: color-mix(in srgb, var(--k) 18%, transparent);
 		}
 		& img {
 			display: block;
@@ -2914,8 +3058,8 @@
 		font-family: var(--ui);
 		font-size: 0.68rem;
 		font-weight: 650;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-dim);
 		background: color-mix(in srgb, var(--panel) 80%, transparent);
 		border: 1px solid var(--hairline);
@@ -2928,7 +3072,7 @@
 	.name {
 		margin: 0;
 		padding-bottom: 0.4rem;
-		border-bottom: 1px solid var(--hairline);
+		border-bottom: none;
 		font-family: var(--serif);
 		font-size: clamp(2rem, 5vw, 2.6rem);
 		font-weight: 500;
@@ -2953,8 +3097,8 @@
 		font-family: var(--ui);
 		font-size: 0.78rem;
 		font-weight: 650;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-dim);
 	}
 
@@ -2989,6 +3133,46 @@
 		font-size: 1rem;
 		letter-spacing: 0.04em;
 		color: var(--fg-dim);
+	}
+
+	.tongues {
+		display: grid;
+		gap: 0.3rem;
+		margin: 0.55rem 0 0;
+		font-size: 0.86rem;
+		color: var(--fg-dim);
+		& > div {
+			display: grid;
+			grid-template-columns: 6.2rem 1fr;
+			column-gap: 0.6rem;
+			align-items: baseline;
+		}
+		& dt {
+			grid-column: 1;
+			font-size: 0.68rem;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--fg-faint);
+		}
+		& dd {
+			grid-column: 2;
+			margin: 0;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 0.15rem 0.7rem;
+		}
+		& .t-title {
+			font-size: 0.8rem;
+			color: var(--fg-faint);
+		}
+		& .t-script {
+			font-family: 'Noto Serif KR', var(--serif);
+			color: var(--fg-faint);
+		}
+		& .t-ko {
+			font-family: 'Noto Serif KR', var(--serif);
+		}
 	}
 
 	.hanja {
@@ -3038,18 +3222,17 @@
 		border-radius: 999px;
 		background: color-mix(in srgb, var(--k, currentColor) 12%, transparent);
 		font-size: 0.78rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 	}
 	.props {
 		display: grid;
 		gap: 0;
-		margin: 0 0 1.6rem;
-		padding: 0.35rem 1.1rem;
-		border: 1px solid var(--hairline);
-		border-radius: var(--card-radius);
-		background: color-mix(in srgb, var(--fg) 2.5%, transparent);
-		font-size: 0.86rem;
+		margin: 0 0 2.4rem;
+		padding: 0;
+		border: none;
+		background: none;
+		font-size: 0.88rem;
 		line-height: 1.45;
 		&:empty {
 			display: none;
@@ -3059,18 +3242,18 @@
 			grid-template-columns: 7rem 1fr;
 			gap: 1rem;
 			align-items: baseline;
-			padding: 0.6rem 0;
-			border-bottom: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
+			padding: 0.7rem 0;
+			border-bottom: 1px solid color-mix(in srgb, var(--fg) 5%, transparent);
 			&:last-child {
 				border-bottom: none;
 			}
 		}
 		& dt {
 			margin: 0;
-			font-size: 0.78rem;
-			font-weight: 600;
+			font-size: 0.8rem;
+			font-weight: 500;
 			letter-spacing: var(--tracking-ui);
-			color: var(--fg-dim);
+			color: var(--fg-faint);
 		}
 		& dd {
 			margin: 0;
@@ -3175,8 +3358,8 @@
 
 	.icon-kind {
 		font-size: 0.72em;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-faint);
 	}
 
@@ -3205,9 +3388,9 @@
 		font-family: ui-monospace, 'SF Mono', Menlo, monospace;
 		font-size: 0.66rem;
 		font-weight: 400;
-		letter-spacing: 0.06em;
+		letter-spacing: 0.01em;
 		line-height: 1;
-		text-transform: uppercase;
+		text-transform: none;
 		color: var(--fg-dim);
 		background: color-mix(in srgb, var(--chip) 8%, transparent);
 		&::before {
@@ -3225,9 +3408,9 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.4rem;
-		padding: 0.12rem 0.55rem;
+		padding: 0.18rem 0.65rem;
 		border-radius: var(--radius-pill);
-		border: 1px solid var(--chip-line);
+		border: 1px solid transparent;
 		background: var(--chip-bg);
 		color: var(--chip-fg);
 		font-size: 0.85rem;
@@ -3237,11 +3420,9 @@
 		font: inherit;
 		color: var(--chip-fg);
 		cursor: pointer;
-		transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.2s var(--ease);
+		transition: background 180ms var(--ease);
 		&:hover {
-			border-color: color-mix(in srgb, var(--k) 65%, transparent);
 			background: color-mix(in srgb, var(--k) 22%, transparent);
-			transform: translateY(-1px);
 		}
 	}
 
@@ -3323,7 +3504,7 @@
 		gap: 0.35rem;
 		align-items: center;
 		& .pill {
-			border-color: color-mix(in srgb, var(--pill, var(--k)) 24%, transparent);
+			border-color: transparent;
 			background: color-mix(in srgb, var(--pill, var(--k)) 13%, transparent);
 			color: color-mix(in srgb, var(--pill, var(--k)) 72%, var(--fg-strong));
 		}
@@ -3366,8 +3547,8 @@
 
 	.first-kind {
 		font-size: 0.78rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-dim);
 	}
 
@@ -3425,8 +3606,8 @@
 		font-family: var(--serif);
 		font-size: 0.72rem;
 		font-weight: 600;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: #c9a227;
 	}
 
@@ -3450,8 +3631,8 @@
 		gap: 0.35rem;
 		& li {
 			font-size: 0.72rem;
-			letter-spacing: 0.04em;
-			text-transform: uppercase;
+			letter-spacing: 0.01em;
+			text-transform: none;
 			color: var(--fg-dim);
 			border: 1px solid var(--hairline);
 			border-radius: var(--radius-pill);
@@ -3461,7 +3642,7 @@
 	}
 
 	section {
-		margin: 0 0 2.2rem;
+		margin: 0 0 2.9rem;
 	}
 
 	/* Wikipedia section heading: serif, ruled underneath. */
@@ -3469,11 +3650,11 @@
 	h2 {
 		display: flex;
 		align-items: baseline;
-		margin: 0 0 0.85rem;
-		padding-bottom: 0.3rem;
-		border-bottom: 1px solid var(--hairline);
+		margin: 0 0 0.9rem;
+		padding-bottom: 0;
+		border-bottom: none;
 		font-family: var(--serif);
-		font-size: 1.3rem;
+		font-size: 1.4rem;
 		font-weight: 500;
 		letter-spacing: -0.02em;
 		line-height: 1.2;
@@ -3741,6 +3922,24 @@
 		}
 	}
 
+	.events-more {
+		margin-top: 0.5rem;
+		font-size: 0.8rem;
+	}
+	.aka > summary {
+		cursor: pointer;
+		list-style: none;
+		&::-webkit-details-marker {
+			display: none;
+		}
+		& h2 {
+			display: inline;
+		}
+		& .aka-count {
+			font-weight: 400;
+			color: var(--fg-faint);
+		}
+	}
 	.sobriquets li {
 		border-color: color-mix(in srgb, var(--k) 45%, var(--hairline));
 		color: var(--fg);
@@ -3785,8 +3984,8 @@
 
 	.rel-meta {
 		font-size: 0.72rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: var(--fg-faint);
 	}
 
@@ -3826,8 +4025,8 @@
 			font: inherit;
 			font-size: 0.62rem;
 			font-weight: 600;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
+			letter-spacing: 0.01em;
+			text-transform: none;
 			color: var(--fg-faint);
 			cursor: pointer;
 			transition: color 0.2s var(--ease), background 0.2s var(--ease);
@@ -4146,8 +4345,8 @@
 		border-radius: var(--radius-pill);
 		font-size: 0.58rem;
 		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		color: color-mix(in srgb, var(--hw, var(--mk)) 72%, var(--fg));
 		background: color-mix(in srgb, var(--hw, var(--mk)) 14%, transparent);
 		border: 1px solid color-mix(in srgb, var(--hw, var(--mk)) 28%, transparent);
@@ -4181,8 +4380,8 @@
 		padding: 0;
 		list-style: none;
 		& li {
-			padding: 0.28rem 0.65rem;
-			border: 1px solid color-mix(in srgb, var(--k) 35%, var(--hairline));
+			padding: 0.28rem 0.7rem;
+			border: none;
 			border-radius: var(--radius-pill);
 			font-size: 0.72rem;
 			letter-spacing: 0.02em;
@@ -4192,9 +4391,9 @@
 	}
 
 	.chat-prompt details {
-		border: 1px solid var(--hairline);
-		border-radius: var(--radius);
-		background: var(--bg-raised);
+		border: none;
+		border-radius: 0.9rem;
+		background: color-mix(in srgb, var(--fg) 4%, transparent);
 		overflow: hidden;
 	}
 
@@ -4216,16 +4415,14 @@
 	.chat-summary-hint {
 		font-size: 0.72rem;
 		font-weight: 500;
-		color: var(--fg-dim);
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		color: var(--fg-faint);
 	}
 
 	.chat-body {
 		display: grid;
 		gap: 0.75rem;
 		padding: 0 1rem 1rem;
-		border-top: 1px solid var(--hairline);
+		border-top: none;
 		padding-top: 0.85rem;
 	}
 
@@ -4440,8 +4637,8 @@
 	.tomb-sure {
 		font-size: 0.72em;
 		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 		padding: 0.08em 0.5em;
 		border-radius: 999px;
 		border: 1px solid currentColor;
@@ -4467,8 +4664,8 @@
 		color: #fff;
 		font-size: 0.74em;
 		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		letter-spacing: 0.01em;
+		text-transform: none;
 	}
 	.tomb-note-inline {
 		font-size: 0.9em;
@@ -4482,6 +4679,95 @@
 	.tomb-note {
 		flex-basis: 100%;
 		font-size: 0.92em;
+		opacity: 0.85;
+	}
+	.lang-badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0 0 0.9rem;
+	}
+	.lang-badge {
+		font-size: 0.72em;
+		font-weight: 700;
+		letter-spacing: 0.01em;
+		text-transform: none;
+		padding: 0.12em 0.6em;
+		border-radius: 999px;
+		border: 1px solid currentColor;
+		opacity: 0.85;
+		&[data-evidence='attested'] {
+			color: #3f7d4a;
+		}
+		&[data-evidence='fragments'] {
+			color: #9a6b1f;
+		}
+		&[data-evidence='unknown'] {
+			color: #7a7a7a;
+		}
+		&[data-decision='canon'] {
+			color: #2a5fb8;
+		}
+		&[data-decision='proposed'] {
+			color: #8a4fa0;
+		}
+		&.fam {
+			text-transform: none;
+			color: inherit;
+			opacity: 0.7;
+		}
+	}
+	.lang-layers {
+		display: grid;
+		gap: 0.7rem;
+		margin: 0;
+	}
+	.lang-layer {
+		padding: 0.7rem 0.9rem;
+		border-left: 3px solid currentColor;
+		border-radius: 0 0.5rem 0.5rem 0;
+		background: color-mix(in srgb, currentColor 5%, transparent);
+		dt {
+			font-size: 0.74em;
+			font-weight: 700;
+			letter-spacing: 0.01em;
+			text-transform: none;
+			opacity: 0.7;
+			margin-bottom: 0.25rem;
+		}
+		dd {
+			margin: 0;
+			line-height: 1.55;
+		}
+		&.story {
+			border-left-color: #8a4fa0;
+		}
+	}
+	.lang-sub {
+		margin: 1.1rem 0 0.4rem;
+		font-size: 0.95em;
+	}
+	.lang-variants {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+		li {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem;
+			align-items: baseline;
+		}
+	}
+	.lang-place {
+		font-weight: 650;
+	}
+	.lang-arrow {
+		opacity: 0.5;
+	}
+	.lang-script {
+		margin: 0.9rem 0 0;
 		opacity: 0.85;
 	}
 	.examples {

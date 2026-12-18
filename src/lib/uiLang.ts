@@ -44,6 +44,7 @@ const KO: Record<string, string> = {
 	Phases: '단계',
 	Battles: '전투',
 	'Search the wiki': '위키 검색',
+	Graph: '연결도',
 	'Clear search': '검색 지우기',
 	matches: '건',
 	'more outside this category': '이 분류 밖',

@@ -13,7 +13,6 @@ import { bariGat, baekjeLacquerHelm, baekjeRoundHelm, euljiHornHelm, flowerHairp
 import { crescentBlade, dragonJian, dragonJianSheath, dragonSabre, dragonSabreSheath, dragonSpear, dragonStaff, ironMace, pairedSheath, pairedSwords, serpentSpear } from './relicChina';
 import { beadNecklace, duckVessel, fuhonsen, ironIngots, kaiyuanString, poleTopBells, riderHornCup, sodoTree, tangSilverIngots } from './relicSamhan';
 import { chunbono, chunchuDaegeum, goldenRuler } from './relicSillaCraft';
-import { dragonBrick, landscapeBrick } from './relicBaekjeTiles';
 import { jadeBelt, jadeWhip, pasaPagoda } from './relicTreasures';
 import { crimsonWarrant } from './relicUnderworld';
 import { dokkaebiGamtu } from './attireHats';
@@ -27,6 +26,7 @@ import * as THREE from 'three';
 import { swapGlb } from '../glbSwap';
 import { prop } from './relicProps';
 import { DAILY_LIFE } from './dailyLife';
+import { BAEKJE_TILES } from './baekjeTiles';
 
 /**
  * The relic hall: Samhan and East Asian crowns, caps, treasures and arms, every piece at true size.
@@ -512,43 +512,6 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: (m) => swapGlb(incenseBurner(m), '/models/relics/baekje-incense-burner.glb'),
 		story: 'Made by the Founders’ Guild, under its master Baek Yeonsu (the chronicle’s). In 660, with Sabi burning, he sinks it in the mud of his own workshop tank.'
 	},
-	{
-		id: 'sansumunjeon',
-		unique: true,
-		nation: 'baekje',
-		category: 'gold',
-		mount: 'easel',
-		en: 'Baekje landscape brick',
-		ko: '백제 산수문전',
-		status: 'excavated',
-		date: '7th century, Sabi period',
-		size: '29 cm square, 4 cm thick',
-		where: 'Buyeo National Museum · Treasure 343 (Oe-ri, Gyuam-myeon, Buyeo, found 1937)',
-		note: 'A brick pressed from a mould and fired grey: three ranks of round-topped hills with pines on their crests, rocks and rippling water below, scrolling clouds above, and at the foot of the hills a pavilion with a monk walking to it. One of the first landscapes in Korean art, made to be walked on.',
-		look: ['Each hill is a dome of stacked scallops, ridged inside', 'Pines on the crests, tier on tier of needles', 'The pavilion and the walking monk, low on the left'],
-		story: 'Made by the Tile Masters under Manamun (the chronicle’s). The floors of Sabi are laid with them.',
-		yaw: 0.18,
-		make: landscapeBrick
-	},
-	{
-		id: 'banryongmunjeon',
-		unique: true,
-		nation: 'baekje',
-		category: 'gold',
-		mount: 'easel',
-		en: 'Baekje coiled-dragon brick',
-		ko: '백제 반룡문전',
-		status: 'excavated',
-		date: '7th century, Sabi period',
-		size: '29 cm square, 4 cm thick',
-		where: 'Buyeo National Museum (Oe-ri, Gyuam-myeon, Buyeo, found 1937)',
-		note: 'From the same find as the landscape: inside a ring of pearls a dragon coils on itself, head turned back over its shoulder, jaws open, its four legs flung out with flames streaming from them. A quarter-ring of pearls fills each corner, so four bricks laid together make a full ring where they meet.',
-		look: ['The head turned back over the coil', 'Three claws on each foot', 'Quarter-rings of pearls in the corners: four bricks make a circle'],
-		story: 'Made by the Tile Masters under Manamun (the chronicle’s).',
-		yaw: -0.18,
-		make: dragonBrick
-	},
-
 	/* -------------------------------------------------- ritual bronze and clay */
 	{
 		id: 'bronze-daggers',
@@ -2038,7 +2001,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		where: 'The folk tale of the dokkaebi gamtu: a cap that makes whoever wears it unseen. When it is burned and patched with red, the red patch is seen moving on its own, and the thief is caught. The bokbalgun form and the Bihyung story are the chronicle’s',
 		note: 'A bokbalgun like any other, the soft black cap whose crown leans and falls forward over the brow, worn soft and gone brownish, and one square of red cloth stitched onto the side of the crown where an ember once burned through it. Whatever it is held over cannot be seen. Only the patch can.',
 		look: ['The red patch, stitched in pale thread: the one part of it anyone can see', 'An ordinary bokbalgun: nothing on it says goblin', 'Worn soft and brownish, as old black cloth goes'],
-		story: 'The song of Bihyung says he held it over the ghost children when Suulbu’s riders came to the reeds. The true story says there was no cap: there was a post, the king’s own attendant at the king’s door, and the children lived under that. In Korean a gamtu is also an office; to put one on is to take a post.',
+		story: 'The song of Bihyung says he held it over the ghost children when Suul’s riders came to the reeds. The true story says there was no cap: there was a post, the king’s own attendant at the king’s door, and the children lived under that. In Korean a gamtu is also an office; to put one on is to take a post.',
 		yaw: 0.6,
 		make: dokkaebiGamtu
 	},
@@ -2580,7 +2543,9 @@ const EXHIBITS: ExhibitSpec[] = [
 		make: hyanggaScroll
 	},
 	// the hearth, the table, the yard and the workshop: Blender props (scripts/blender/manifest/props-house.json)
-	...DAILY_LIFE
+	...DAILY_LIFE,
+	// every known kind of Baekje tile and brick: Blender props (scripts/blender/manifest/props-baekje-tiles.json)
+	...BAEKJE_TILES
 ];
 
 /**
@@ -2744,6 +2709,7 @@ const CROWNS: HallSpec = {
 		weapons: { en: 'Other Weapons', ko: '병기', sign: { en: 'Weapons', ko: '병기' }, floor: '#2b231e' },
 		folk: { en: 'Things of Daily Life', ko: '민속 생활용품' },
 		daily: { en: 'Daily Life: Hearth, Table and Work', ko: '일상: 부엌·밥상·일', sign: { en: 'Daily life', ko: '일상' }, floor: '#2b2620' },
+		tiles: { en: 'Baekje Tiles: end-tiles, bricks and chimi', ko: '백제의 기와와 전돌', sign: { en: 'Tiles', ko: '기와' }, floor: '#27272a' },
 		music: { en: 'Instruments', ko: '악기', floor: '#2a2420' },
 		keepsakes: { en: 'Keepsakes of the Story', ko: '이야기의 정표' },
 		money: { en: 'Money and Measures: iron, cloth, grain and coin', ko: '화폐와 도량: 덩이쇠·베·곡식·동전', sign: { en: 'Money', ko: '화폐' }, floor: '#2a2618' },
@@ -2755,11 +2721,11 @@ const CROWNS: HallSpec = {
 	nationRows: [['silla'], ['baekje'], ['goguryeo'], ['gaya'], ['hans', 'joseon', 'buyeo', 'samhan', 'tamla', 'yamato'], ['tang'], ['myth']],
 	kindRows: [
 		{ en: 'Relics · crowns, caps and helms', ko: '유일품 · 관·관모·투구', unique: true, categories: ['crown', 'gilt', 'feather', 'silk', 'helm'] },
-		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual', 'sodo', 'money', 'keepsakes', 'daily'] },
+		{ en: 'Relics · gold, bronze and clay', ko: '유일품 · 금공예·청동·토기', unique: true, categories: ['gold', 'ritual', 'sodo', 'money', 'keepsakes', 'daily', 'tiles'] },
 		{ en: 'Relics · arms', ko: '유일품 · 무기', unique: true, categories: ['swords', 'weapons'] },
 		{ en: 'Types · crowns and caps', ko: '일반 유형 · 관·관모', unique: false, categories: ['crown', 'gilt', 'feather', 'silk'] },
 		{ en: 'Types · helmets', ko: '일반 유형 · 투구', unique: false, categories: ['helm'] },
-		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'money', 'writing', 'heritage', 'folk', 'daily', 'keepsakes'] },
+		{ en: 'Types · bronze, clay and daily things', ko: '일반 유형 · 청동·토기·생활용품', unique: false, categories: ['gold', 'ritual', 'sodo', 'money', 'writing', 'heritage', 'folk', 'daily', 'keepsakes', 'tiles'] },
 		{ en: 'Types · instruments and models', ko: '일반 유형 · 악기·모형', unique: false, categories: ['music', 'models'] },
 		{ en: 'Types · arms', ko: '일반 유형 · 무기', unique: false, categories: ['swords', 'weapons'] }
 	],

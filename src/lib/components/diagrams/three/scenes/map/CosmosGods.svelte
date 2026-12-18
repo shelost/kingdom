@@ -6,7 +6,7 @@
 	 * rule: the Living keep Sobyul with the sky, the sun, the waters and the mountains;
 	 * the Dead keep Daebyul and Yumla's court; the Western Heavens keep Hallakgungi on
 	 * the flower field; Hanul, above them all, keeps Hannim, with Hwanung and his Three
-	 * Divine Ministers on one side and the Heaven–Earth King and his Three Divine
+	 * Elemental Ministers on one side and the Heaven–Earth King and his Three Divine
 	 * Warriors on the other.
 	 */
 	export const GOD_REALMS = {
@@ -62,6 +62,7 @@
 	} = $props();
 
 	const { invalidate, camera, renderer } = useThrelte();
+	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	/** Wiki entries whose id differs from the hall's. */
 	const WIKI: Record<string, string> = { chunjiwang: 'heavenearthking', sobyul: 'sobyeol', daebyul: 'daebyeol', hallakgungi: 'sara', gusamsin: 'yongnyeo' };
@@ -128,22 +129,87 @@
 			if (dims[0] < dims[2] * 0.04) return;
 			solids.push(mesh);
 		});
-		for (const mesh of solids) {
-			let geo: THREE.BufferGeometry;
-			try {
-				const bare = new THREE.BufferGeometry();
-				bare.setAttribute('position', mesh.geometry.attributes.position);
-				if (mesh.geometry.index) bare.setIndex(mesh.geometry.index);
-				geo = mergeVertices(bare, 1e-4);
-				geo.computeVertexNormals();
-			} catch {
-				continue;
-			}
-			const shell = new THREE.Mesh(geo, outlineMat);
-			shell.renderOrder = 4;
-			shell.userData.godOutline = true;
-			mesh.add(shell);
+		for (const mesh of solids) shellOf(mesh);
+	}
+	/** The gold shell of one mesh, hung on it. */
+	function shellOf(mesh: THREE.Mesh) {
+		let geo: THREE.BufferGeometry;
+		try {
+			const bare = new THREE.BufferGeometry();
+			bare.setAttribute('position', mesh.geometry.attributes.position);
+			if (mesh.geometry.index) bare.setIndex(mesh.geometry.index);
+			geo = mergeVertices(bare, 1e-4);
+			geo.computeVertexNormals();
+		} catch {
+			return;
 		}
+		const shell = new THREE.Mesh(geo, outlineMat);
+		shell.renderOrder = 4;
+		shell.userData.godOutline = true;
+		mesh.add(shell);
+	}
+
+	/**
+	 * What a god rides (Heewon, 2026-12-14: the mythical vehicles on the map): Haemosu stands in his
+	 * Five-Dragon Chariot (오룡거) and Bari at the bow of the Soul Dragon Boat (반야용선), where the guide of
+	 * the dead stands in the temple paintings. The models are the vehicle hall's own, from Blender, in light
+	 * copies of one mesh and one picture (scripts/map-lod-jobs.mjs, `gods`); record, reading and invention
+	 * are the hall's (scripts/blender/manifest/vehicles.json).
+	 *
+	 * The god keeps its size on the map and the vehicle comes down to it: `scale` is the vehicle's size
+	 * beside a god 1.7 m tall (the chariot nearly true, so he stands chest-high behind the dragons; the
+	 * 16 m boat about a quarter, a boat one can take in at a glance beside the palaces). `deck` is the
+	 * height of the floor the god stands on and `fore` how far before the model's middle, both in the
+	 * model's metres. `turn` swings god and vehicle together so the vehicle shows its length. `hides` is
+	 * the drawn stand-in the god's effects make, put away once the model is here. `rock` is the roll of a
+	 * boat on its water, in radians.
+	 */
+	type Ride = { glb: string; scale: number; deck: number; fore: number; turn: number; hides?: string; rock?: number };
+	const RIDES: Record<string, Ride> = {
+		haemosu: { glb: '/models/map/gods/five-dragon-chariot.glb', scale: 0.85, deck: 0.86, fore: 0.2, turn: 0.6 },
+		bari: { glb: '/models/map/gods/banya-yongseon.glb', scale: 0.45, deck: 1.17, fore: 2.3, turn: -1.0, hides: 'banya-yongseon', rock: 0.03 }
+	};
+	function mount(group: THREE.Group, ride: Ride, tall: number, dead: () => boolean) {
+		group.rotation.y += ride.turn;
+		void import('$lib/stage/glbSwap')
+			.then(({ loadGlb }) => loadGlb(ride.glb))
+			.then((scene) => {
+				const src = scene?.getObjectByName('body') as THREE.Mesh | undefined;
+				if (dead() || !scene || !src?.isMesh) return;
+				scene.updateMatrixWorld(true);
+				const k = (ride.scale * tall) / 1.7;
+				/* the model's own copy of its shape, so freeing this figure leaves the loaded model whole */
+				const geo = src.geometry.clone().applyMatrix4(src.matrixWorld);
+				geo.translate(0, -ride.deck, -ride.fore);
+				geo.scale(k, k, k);
+				/*
+				 * Solid and unlined, unlike the god in it: a gold shell round every rail and lantern buried the
+				 * model, and glass washed its paint out. Its own copy of the material joins the see-through pass
+				 * (so it draws after the relief) but still writes depth, and it is drawn before the figure, so
+				 * the god stands behind the breastwork and in front of the car's back.
+				 */
+				const mat = (src.material as THREE.MeshStandardMaterial).clone();
+				mat.transparent = true;
+				mat.userData.godOwn = true;
+				const body = new THREE.Mesh(geo, mat);
+				body.renderOrder = 4.5;
+				body.raycast = () => {};
+				const holder = new THREE.Group();
+				holder.name = 'ride';
+				holder.add(body);
+				if (ride.rock && !still) {
+					const roll = ride.rock;
+					body.onBeforeRender = () => {
+						const t = performance.now() / 1000;
+						holder.rotation.z = Math.sin(t * 0.9) * roll;
+						holder.rotation.x = Math.sin(t * 0.7 + 1) * roll * 0.6;
+					};
+				}
+				const drawn = ride.hides ? group.getObjectByName(ride.hides) : null;
+				if (drawn) drawn.visible = false;
+				group.add(holder);
+				invalidate();
+			});
 	}
 
 	/** How much of a god shows through its glass body. */
@@ -217,6 +283,9 @@
 					mesh.material = Array.isArray(mesh.material) ? mesh.material.map(own) : own(mesh.material);
 				});
 				out.push({ id, group, en: shortName(c.spec.en), ko: c.spec.ko, tall, lit, box });
+				/* after the figure is measured and made glass: what it rides is neither its height nor its hit box */
+				const ride = RIDES[id];
+				if (ride) mount(group, ride, tall, () => cancelled || gone);
 			}
 			const old = built;
 			built = out;
@@ -253,7 +322,6 @@
 	/* the ground gods' slow bob is drawn on every other beat of the map's, so the scene is not redrawn at the full rate just for them */
 	let skip = false;
 	const beat = ambientBeat();
-	const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 	useTask(
 		() => {
 			if (!moves || still || document.hidden) return;

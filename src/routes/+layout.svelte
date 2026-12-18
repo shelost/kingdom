@@ -20,6 +20,7 @@
 	import { hiddenInApp, inNativeApp, startNativeShell } from '$lib/nativeApp';
 	import { afterPaint, perfDrop, perfEnd, perfStart } from '$lib/perf';
 	import { currentLevel, startLevel } from '$lib/level.svelte';
+	import { capture, land, notePress } from '$lib/pageFlip';
 	import iconNames from 'virtual:icon-names';
 
 	let { children } = $props();
@@ -94,6 +95,8 @@
 		const to = navigating.to?.url.pathname;
 		if (from == null || to == null || from === to) return;
 		perfStart('hop');
+		// what this page shares with the next is noted now, while it still stands at full strength
+		untrack(capture);
 		if (pageEl && !still())
 			leaving = [...pageEl.children].map((el) =>
 				el.animate({ opacity: [1, 0.4] }, { duration: 180, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' })
@@ -110,11 +113,13 @@
 		const detail = { from: nav.from.url.pathname, to: nav.to.url.pathname, type: nav.type };
 		void afterPaint().then(() => perfEnd('hop', detail));
 		if (!pageEl || still()) return;
-		const rising = [...pageEl.children].map((el) =>
-			el.animate({ opacity: [0, 1] }, { duration: 200, easing: 'cubic-bezier(0, 0, 0.2, 1)' })
-		);
-		// an animation starts on a frame; where none comes (a page drawn offscreen), never leave the page unseen
-		setTimeout(() => rising.forEach((a) => a.playState !== 'finished' && a.cancel()), 450);
+		// shared things travel from where they were; the title flies out of the pressed link; the rest rises
+		land(pageEl);
+	});
+
+	onMount(() => {
+		document.addEventListener('pointerdown', notePress, { capture: true, passive: true });
+		return () => document.removeEventListener('pointerdown', notePress, { capture: true });
 	});
 
 	/* Inside the iOS app: lift the launch screen, keep the status bar readable. */

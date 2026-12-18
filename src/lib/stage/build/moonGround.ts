@@ -247,6 +247,23 @@ export const TEMPLE = { x: plan.hwangnyongsa.at[0], z: plan.hwangnyongsa.at[1], 
 export const BUNHWANG = { x: plan.bunhwangsa[0], z: plan.bunhwangsa[1] };
 /** The hwarang drill yard across the Southern Stream: placed, not excavated. */
 export const YARD = { x: -120, z: 470, w: 96, d: 64 };
+/** The East Market's ward (동시): in the annals under 509, its site unknown. This block of the grid is our reading. */
+export const MARKET = { x: 608, z: -221, w: 126, d: 126 };
+/**
+ * Its floor, made level. The ward's own ground runs -0.32..0.23, and the ground that was baked before
+ * the ward was levelled (static/models/scenes/wolseong-ground.glb) reaches 0.22 round it: the floor
+ * stands just over both, so the market's own floor sheet (`marketFloor` in moonMarket.ts) covers the
+ * baked ground everywhere. Once the ground is baked again from this file, the sheet can go.
+ */
+export const MARKET_Y = 0.3;
+/** Metres past the ward's edge that stay level with its floor. */
+export const MARKET_APRON = 3;
+/** The ward's block in `GRID`: centre (888 + 140 i, -641 + 140 j). */
+export const MARKET_CELL = { i: -2, j: 3 };
+/** Metres outside the ward's edge; negative inside. */
+export function marketDist(x: number, z: number): number {
+	return Math.max(Math.abs(x - MARKET.x) - MARKET.w / 2, Math.abs(z - MARKET.z) - MARKET.d / 2);
+}
 
 /** Ground kept clear of town houses: the palace, the pond, the grove, the tower, the temples, the tombs, the stream. */
 export function reserved(x: number, z: number, pad: number): boolean {
@@ -346,6 +363,10 @@ export function makeMoonGround(): MoonGround {
 				if (d < 4) y += (f.y - y) * (1 - smoothstep(0, 4, d));
 			}
 		}
+		// the market ward is made level, like the courts, and 3 m past its edge, so the gate steps and
+		// the lamps outside stand on the same floor; the blend lies on the road round it
+		const md = marketDist(x, z);
+		if (md < MARKET_APRON + 6) y += (MARKET_Y - y) * (1 - smoothstep(MARKET_APRON, MARKET_APRON + 6, md));
 		return y;
 	};
 
@@ -388,6 +409,7 @@ export function makeMoonGround(): MoonGround {
 		if (inMoat(x, z)) return y < MOAT_WATER + 0.3 ? '#55654f' : '#6f8f45';
 		if (tombHere(x, z)) return n > 0 ? '#91b05c' : '#89a956';
 		if (gyerim.near(x, z, 2) && gyerim.contains(x, z)) return '#5f7d45';
+		if (marketDist(x, z) < 0) return '#c2ae84';
 		if (cityAt(x, z) && !reserved(x, z, 0)) {
 			if (roadAt(x, z)) return '#c8b68e';
 			return n > 0.3 ? '#a3a676' : '#97a86a';
@@ -418,6 +440,7 @@ export function makeMoonGround(): MoonGround {
 		if (donggung.near(x, z, 6) && (donggung.contains(x, z) || donggung.edgeDistance(x, z) < 6)) return 0;
 		if (Math.hypot(x - plan.cheomseongdae[0], z - plan.cheomseongdae[1]) < 12) return 0;
 		if (Math.abs(x - YARD.x) < YARD.w / 2 + 1 && Math.abs(z - YARD.z) < YARD.d / 2 + 1) return 0;
+		if (marketDist(x, z) < 1) return 0;
 		// the temples' paved precincts
 		if (Math.abs(x - TEMPLE.x) < TEMPLE.w / 2 + 4 && Math.abs(z - TEMPLE.z) < TEMPLE.d / 2 + 4) return 0;
 		if (Math.abs(x - BUNHWANG.x) < 56 && Math.abs(z - (BUNHWANG.z - 8)) < 52) return 0;

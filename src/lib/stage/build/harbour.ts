@@ -126,6 +126,9 @@ export function buildHarbour(_opts: BuildOptions): SiteBuild {
 	/* the ships: a Wa ship and a Gaya one at the stage, afloat; another hull on the mudflat */
 	// the money builder's pan balance with Daho-ri's bronze ring weights, on the weighing mat
 	placeGlb(root, '/models/props/balance-and-weights.glb', 0.8, BANK + 0.02, -4.6, { yaw: 0.4 });
+	// a Byeonhan trader's string of wuzhu (as at Daho-ri) and the tally and tags for checking cargo
+	placeGlb(root, '/models/props/wuzhu-coins.glb', 1.35, BANK + 0.02, -4.25, { yaw: -0.3 });
+	placeGlb(root, '/models/props/tally-and-tags.glb', 0.2, BANK + 0.02, -4.3, { yaw: 0.2 });
 	placeGlb(root, '/models/vehicles/yamato-ship.glb', -3.3, 0, 21);
 	placeGlb(root, '/models/vehicles/silla-ship.glb', 4.4, 0, 22);
 	const BEACH: P2 = [44, 14];

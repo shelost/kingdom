@@ -184,9 +184,9 @@
 		},
 		{
 			"id": "suulbu-hunger",
-			"head": "Suulbu",
+			"head": "Suul",
 			"question": "What does he keep the house for?",
-			"nameKo": "수을부의 허기",
+			"nameKo": "수을의 허기",
 			"about": "I’ll keep the house. Bihyung spends what Jinhung plants."
 		},
 		{
@@ -313,8 +313,8 @@
 			]
 		},
 		"Jinhung, the Cloud": {
-			"aPlot": "Sumekbu wants the border, then the girl, then a lighter robe.",
-			"bPlot": "Suulbu keeps the house. A cone helm watches a king die.",
+			"aPlot": "Sumek wants the border, then the girl, then a lighter robe.",
+			"bPlot": "Suul keeps the house. A cone helm watches a king die.",
 			"conflict": "Great Gaya still stands. Baekje is coming.",
 			"development": "Gaya surrenders. Guhae and his sons take up new jobs in Silla.",
 			"climax": "A slave takes King Sung’s head at Gwansan.",
@@ -1823,7 +1823,7 @@
 		},
 		"Bihyung": {
 			"aPlot": "A boy who talks to the dark is asked to put a bridge on a ditch.",
-			"bPlot": "Suulbu’s house. Chunmyung’s sums. The fox that built it.",
+			"bPlot": "Suul’s house. Chunmyung’s sums. The fox that built it.",
 			"development": "The night work · the dressed stones · the servants say goblins.",
 			"climax": "By morning the Ghost Bridge is there.",
 			"resolution": "The identity box stays shut. Yongsu walks the same stream.",
@@ -1854,7 +1854,7 @@
 		},
 		"Kim Yongsu": {
 			"aPlot": "Yongsu wants the night to stay useful, and Chunmyung to sit down beside the sums.",
-			"bPlot": "Chunchu is nine and learns to say nothing. Suulbu taps each stone.",
+			"bPlot": "Chunchu is nine and learns to say nothing. Suul taps each stone.",
 			"development": "The goblins unmasked · rice cakes under the bridge · the madman’s arithmetic.",
 			"climax": "Yongsu is forced to kill Gildal, who reassures him.",
 			"resolution": "The fox is thrown off its own stones. The house keeps the weather.",

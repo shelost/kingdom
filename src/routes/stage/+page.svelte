@@ -940,6 +940,16 @@
 		a.click();
 	}
 
+	/** The place with nobody in it, flat colour and an ink edge, for a still to paint over. */
+	function savePlate() {
+		const url = api?.capture(2400, { plate: true });
+		if (!url) return;
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = `plate-${site}-${view}.png`;
+		a.click();
+	}
+
 	onMount(() => {
 		// a page mounts before the layout around it: read the level now, so the first site is built at it
 		startLevel();
@@ -1305,6 +1315,16 @@
 				{/if}
 				<button type="button" class="pill round" onclick={saveStill} disabled={busy || missing} aria-label="Save still" title="Save still">
 					<span class="material-symbols-outlined" aria-hidden="true">photo_camera</span>
+				</button>
+				<button
+					type="button"
+					class="pill round"
+					onclick={savePlate}
+					disabled={busy || missing}
+					aria-label="Save background plate"
+					title="Save a background plate: the place empty, flat colour and ink line, for a still to paint over"
+				>
+					<span class="material-symbols-outlined" aria-hidden="true">architecture</span>
 				</button>
 			{/if}
 			{#if !panelOpen}

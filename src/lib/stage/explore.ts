@@ -33,7 +33,7 @@ export type ExploreState = { mode: 'ground' | 'air' | 'climb' | 'swim'; speed: n
 const MOVE = { radius: 0.32, step: 0.45, gravity: 22, jump: 7.2, walk: 2.4, run: 6.2, sprint: 11, climb: 2.1, swim: 2.2, swimDepth: 1.15 };
 const CELL = 3;
 /** Names of groups and meshes that are never stood on or run into. */
-const SOFT = /^(ground|ground-chunk|far-ground|life|cloud-sea|cloud-puffs|mist|cover|forest|forest-era|lanterns|fleet|water|flag|tents|sky)/;
+const SOFT = /^(ground|ground-chunk|far-ground|life|cloud-sea|cloud-puffs|mist|cover|forest|forest-era|lanterns|fleet|water|flag|tents|sky|goods)/;
 
 type Grid = {
 	pos: Float32Array;

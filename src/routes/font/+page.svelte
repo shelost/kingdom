@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import steleCss from '$lib/styles/stele-font.css?raw';
+	import '$lib/styles/stele-weights.css';
 
 	/* The opening of the Gwanggaeto stele, face I (414), as the story quotes it, without the modern punctuation. */
 	const STELE_LINE = '惟昔始祖鄒牟王之創基也出自北夫餘天帝之子母河伯女郎剖卵降世';
@@ -37,6 +38,19 @@
 	}));
 	const TOTAL = FILES.reduce((n, f) => n + f.chars.length, 0);
 
+	/* Stele in nine weights, as the family "Stele Stroke". Bold (700) is the face the site sets as "Stele". */
+	const STROKES = [
+		{ w: 100, label: 'Thin' },
+		{ w: 200, label: 'ExtraLight' },
+		{ w: 300, label: 'Light' },
+		{ w: 400, label: 'Regular' },
+		{ w: 500, label: 'Medium' },
+		{ w: 600, label: 'SemiBold' },
+		{ w: 700, label: 'Bold' },
+		{ w: 800, label: 'ExtraBold' },
+		{ w: 900, label: 'Black' }
+	];
+
 	let text = $state('三韓王儉 高句麗 百濟 新羅');
 	let size = $state(72);
 	let showAll = $state(false);
@@ -59,7 +73,7 @@
 			<h1>Stele</h1>
 			<p class="ko" lang="ko">비석체</p>
 			<p class="lede">
-				Our own face for hanja written by Koreans. Every character fills its square, strokes keep one weight, and corners wear round, the way they do on the
+				Our own face for hanja written by Koreans. Every character fills its square, strokes keep one weight inside a character, and corners wear round, the way they do on the
 				Gwanggaeto stele. Tang and Yamato writing stay in print, so a Samhan line never looks like theirs.
 			</p>
 		</div>
@@ -96,6 +110,23 @@
 			<p class="row print" style:font-size="{size}px">{text || ' '}</p>
 			<p class="row-label">Printed face, for Tang and Yamato writing</p>
 		</div>
+	</section>
+
+	<section class="block">
+		<h2>Nine weights</h2>
+		<p class="note">
+			From Thin (100) to Black (900), set with the same text and size as above. Bold is the face the site uses as Stele. The lighter weights are drawn from the
+			thin cuts of the rounded source fonts and the heavier ones from the heavy ones, so a stroke is never just an edge pushed in or out. In CSS:
+			<code>font-family: 'Stele Stroke', 'Noto Serif KR'; font-weight: 300;</code>
+		</p>
+		<ul class="weights">
+			{#each STROKES as s (s.w)}
+				<li>
+					<span class="w-label">{s.w} · {s.label}</span>
+					<span class="w-sample" style:font-weight={s.w} style:font-size="{size}px">{text || ' '}</span>
+				</li>
+			{/each}
+		</ul>
 	</section>
 
 	<section class="block">
@@ -394,6 +425,35 @@
 	}
 
 	/* Pairs */
+
+	.weights {
+		display: grid;
+		gap: 0.25rem;
+		margin: 1.25rem 0 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: grid;
+			grid-template-columns: 8.5rem 1fr;
+			align-items: center;
+			gap: 1rem;
+			padding: 0.4rem 0;
+			border-top: 1px solid var(--rule, rgb(120 110 90 / 0.25));
+		}
+
+		.w-label {
+			font-size: 0.78rem;
+			letter-spacing: 0.04em;
+			color: var(--fg-faint);
+		}
+
+		.w-sample {
+			font-family: 'Stele Stroke', 'Noto Serif KR', serif;
+			line-height: 1.15;
+			overflow-wrap: anywhere;
+		}
+	}
 
 	.pairs {
 		display: grid;

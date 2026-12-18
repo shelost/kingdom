@@ -1,0 +1,481 @@
+[
+	{
+		"id": "dove-returns-to-the-ark-01",
+		"title": "The Dove Returns",
+		"kind": "scene",
+		"subject": "The ark rests on a still endless sea under breaking clouds; Noah holds out his hands at the window to a white dove with an olive leaf",
+		"year": -2348,
+		"url": "https://cdn.midjourney.com/0c0146e4-e681-4c08-8558-e6334df2b5c7/0_0.png",
+		"file": "dove-returns-to-the-ark-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gate-of-eden-01",
+		"title": "The Gate of Eden",
+		"kind": "scene",
+		"subject": "Adam and Eve in hide garments walk away into a dark plain, the cherub with the turning sword of fire at the garden gate behind them",
+		"year": -4000,
+		"url": "https://cdn.midjourney.com/404698f2-d8e3-4fed-9521-2d63919407b6/0_1.png",
+		"file": "gate-of-eden-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gate-of-eden-02",
+		"title": "The Gate of Eden",
+		"kind": "scene",
+		"subject": "Adam and Eve in hide garments walk away into a dark plain, the cherub with the turning sword of fire at the garden gate behind them",
+		"year": -4000,
+		"url": "https://cdn.midjourney.com/404698f2-d8e3-4fed-9521-2d63919407b6/0_2.png",
+		"file": "gate-of-eden-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "abraham-counts-the-stars-01",
+		"title": "Count the Stars",
+		"kind": "character",
+		"subject": "Abram stands outside his tent at Hebron at night, one arm lifted toward a sky crowded with stars",
+		"year": -2085,
+		"url": "https://cdn.midjourney.com/78aecb5d-ec0d-4697-9034-a2bb8e1beb17/0_0.png",
+		"file": "abraham-counts-the-stars-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "abraham-counts-the-stars-02",
+		"title": "Count the Stars",
+		"kind": "character",
+		"subject": "Abram stands outside his tent at Hebron at night, one arm lifted toward a sky crowded with stars",
+		"year": -2085,
+		"url": "https://cdn.midjourney.com/78aecb5d-ec0d-4697-9034-a2bb8e1beb17/0_3.png",
+		"file": "abraham-counts-the-stars-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "tower-of-babel-01",
+		"title": "The Tower of Babel",
+		"kind": "scene",
+		"subject": "A vast unfinished spiral tower of mud brick rises into storm clouds over the plain of Shinar, tiny workers scattering from it",
+		"year": -2240,
+		"url": "https://cdn.midjourney.com/92735328-c13d-4de3-a149-8c1e2292deeb/0_0.png",
+		"file": "tower-of-babel-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "red-sea-parts-01",
+		"title": "The Sea Parts",
+		"kind": "scene",
+		"subject": "Two towering walls of dark water stand open as a long line of tiny figures walks the dry seabed under the pillar of fire",
+		"year": -1446,
+		"url": "https://cdn.midjourney.com/c6359fd8-7309-4688-a3ab-a4d01f6f2f03/0_0.png",
+		"file": "red-sea-parts-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "red-sea-parts-02",
+		"title": "The Sea Parts",
+		"kind": "scene",
+		"subject": "Two towering walls of dark water stand open as a long line of tiny figures walks the dry seabed under the pillar of fire",
+		"year": -1446,
+		"url": "https://cdn.midjourney.com/c6359fd8-7309-4688-a3ab-a4d01f6f2f03/0_3.png",
+		"file": "red-sea-parts-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "burning-bush-horeb-01",
+		"title": "The Burning Bush",
+		"kind": "character",
+		"subject": "Moses kneels barefoot with his staff on the bare slope of Horeb before a small bush wrapped in fire that does not burn it",
+		"year": -1447,
+		"url": "https://cdn.midjourney.com/effc2795-9e9a-4298-a65f-f3f548fbc572/0_1.png",
+		"file": "burning-bush-horeb-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "deborah-under-the-palm-01",
+		"title": "Deborah Judges Israel",
+		"kind": "character",
+		"subject": "Deborah sits as judge beneath a lone palm in the hill country, a line of people waiting quietly before her at dusk",
+		"year": -1209,
+		"url": "https://cdn.midjourney.com/fb257407-6610-4282-b654-bdf34a2ecd50/0_2.png",
+		"file": "deborah-under-the-palm-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gate-of-eden-b01",
+		"title": "The Gate of Eden",
+		"kind": "scene",
+		"subject": "A man and a woman in hide cloaks walk away across a dark plain, the garden gate behind them barred by a winged guardian and a turning sword of flame",
+		"year": -4000,
+		"themes": [
+			"gods",
+			"family"
+		],
+		"url": "https://cdn.midjourney.com/02ba6f4d-2030-4461-8989-14e64273a56f/0_0.png",
+		"file": "gate-of-eden-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gate-of-eden-b02",
+		"title": "The Gate of Eden",
+		"kind": "scene",
+		"subject": "A man and a woman in hide cloaks walk away across a dark plain, the garden gate behind them barred by a winged guardian and a turning sword of flame",
+		"year": -4000,
+		"themes": [
+			"gods",
+			"family"
+		],
+		"url": "https://cdn.midjourney.com/02ba6f4d-2030-4461-8989-14e64273a56f/0_1.png",
+		"file": "gate-of-eden-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gate-of-eden-b03",
+		"title": "The Gate of Eden",
+		"kind": "scene",
+		"subject": "A man and a woman in hide cloaks walk away across a dark plain, the garden gate behind them barred by a winged guardian and a turning sword of flame",
+		"year": -4000,
+		"themes": [
+			"gods",
+			"family"
+		],
+		"url": "https://cdn.midjourney.com/02ba6f4d-2030-4461-8989-14e64273a56f/0_2.png",
+		"file": "gate-of-eden-b03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jacob-ladder-b01",
+		"title": "The Ladder",
+		"kind": "scene",
+		"subject": "Jacob asleep on a stone pillow in a rocky field at Bethel, a stair of light rising beside him with winged figures climbing it",
+		"year": -1928,
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"url": "https://cdn.midjourney.com/1526c7fb-afb6-4817-90ce-937150f88f14/0_1.png",
+		"file": "jacob-ladder-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jacob-ladder-b02",
+		"title": "The Ladder",
+		"kind": "scene",
+		"subject": "Jacob asleep on a stone pillow in a rocky field at Bethel, a stair of light rising beside him with winged figures climbing it",
+		"year": -1928,
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"url": "https://cdn.midjourney.com/1526c7fb-afb6-4817-90ce-937150f88f14/0_2.png",
+		"file": "jacob-ladder-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jacob-ladder-b03",
+		"title": "The Ladder",
+		"kind": "scene",
+		"subject": "Jacob asleep on a stone pillow in a rocky field at Bethel, a stair of light rising beside him with winged figures climbing it",
+		"year": -1928,
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"url": "https://cdn.midjourney.com/1526c7fb-afb6-4817-90ce-937150f88f14/0_3.png",
+		"file": "jacob-ladder-b03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bethel-two-calves-b01",
+		"title": "Two Calves",
+		"kind": "scene",
+		"subject": "A golden calf on a high altar in a torchlit hill shrine at Bethel, Jeroboam and his priests bowing before it",
+		"year": -930,
+		"themes": [
+			"rite",
+			"court"
+		],
+		"url": "https://cdn.midjourney.com/160b3d6b-db57-4ff0-bd44-164ce4d865a6/0_2.png",
+		"file": "bethel-two-calves-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "cleft-of-the-rock-b01",
+		"title": "The Cleft of the Rock",
+		"kind": "character",
+		"subject": "Moses pressed into a crack in the cliff on Sinai, face turned away and covered, as the brightness passes",
+		"year": -1445,
+		"themes": [
+			"gods"
+		],
+		"url": "https://cdn.midjourney.com/1857e6e3-893d-4f2b-9115-6c6cad69f9ac/0_1.png",
+		"file": "cleft-of-the-rock-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "cloud-fills-house-b01",
+		"title": "The Cloud Fills the House",
+		"kind": "scene",
+		"subject": "Inside the golden temple at Jerusalem, priests fall back from the doors as a glowing cloud pours out of the inner sanctuary",
+		"year": -959,
+		"themes": [
+			"gods",
+			"rite"
+		],
+		"url": "https://cdn.midjourney.com/2d7bd0fe-6152-47cc-b477-d3199e730575/0_1.png",
+		"file": "cloud-fills-house-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "david-sling-b01",
+		"title": "The Sling",
+		"kind": "character",
+		"subject": "Close on the shepherd boy David whirling his sling in the Valley of Elah, the stone just leaving it, the giant a dark shape beyond",
+		"year": -1020,
+		"themes": [
+			"war"
+		],
+		"url": "https://cdn.midjourney.com/7b8ad331-f4d0-41c0-b86e-0f551f160b20/0_0.png",
+		"file": "david-sling-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "you-are-the-man-b01",
+		"title": "You Are the Man",
+		"kind": "scene",
+		"subject": "The prophet Nathan points straight at King David on his throne, the king’s face falling as he understands",
+		"year": -995,
+		"themes": [
+			"court"
+		],
+		"url": "https://cdn.midjourney.com/a1307cb4-ec71-4a2c-9bdf-63fd03822d9c/0_1.png",
+		"file": "you-are-the-man-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "solomon-anointed-b01",
+		"title": "Solomon Anointed",
+		"kind": "character",
+		"subject": "Young Solomon on a white mule anointed with oil from a horn at the Gihon spring at dawn, rams’ horns raised, a crowd shouting",
+		"year": -970,
+		"themes": [
+			"court",
+			"rite"
+		],
+		"url": "https://cdn.midjourney.com/a51fbcfd-33f3-40d7-8ba4-d2ea88cf5415/0_0.png",
+		"file": "solomon-anointed-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "temple-sunrise-b01",
+		"title": "The House",
+		"kind": "scene",
+		"subject": "The new temple on its mount at Jerusalem at sunrise, two bronze pillars at its porch and the bronze sea in the court, a priest small on the steps",
+		"year": -959,
+		"themes": [
+			"place",
+			"rite"
+		],
+		"url": "https://cdn.midjourney.com/b870a98b-7447-4238-ac33-465cc64a20c4/0_1.png",
+		"file": "temple-sunrise-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "tyre-cedar-rafts-b01",
+		"title": "Tyre",
+		"kind": "scene",
+		"subject": "The island harbour of Tyre, Phoenician ships under purple sails, cedar logs bound into rafts floated south along the coast",
+		"year": -966,
+		"themes": [
+			"sea",
+			"foreign"
+		],
+		"url": "https://cdn.midjourney.com/c463bd91-d0e6-4ccb-a149-4931d1500bcb/0_0.png",
+		"file": "tyre-cedar-rafts-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "joseph-sold-b01",
+		"title": "Sold",
+		"kind": "scene",
+		"subject": "Joseph in his many-coloured coat pulled up out of a dry pit at Dothan by his brothers, a camel caravan waiting on the ridge",
+		"year": -1898,
+		"themes": [
+			"family"
+		],
+		"url": "https://cdn.midjourney.com/c8ce999d-6a16-4760-a1ff-6ac1df3d140e/0_1.png",
+		"file": "joseph-sold-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "joseph-sold-b02",
+		"title": "Sold",
+		"kind": "scene",
+		"subject": "Joseph in his many-coloured coat pulled up out of a dry pit at Dothan by his brothers, a camel caravan waiting on the ridge",
+		"year": -1898,
+		"themes": [
+			"family"
+		],
+		"url": "https://cdn.midjourney.com/c8ce999d-6a16-4760-a1ff-6ac1df3d140e/0_2.png",
+		"file": "joseph-sold-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "red-sea-parts-b01",
+		"title": "The Sea Parts",
+		"kind": "scene",
+		"subject": "The Red Sea standing open in two walls of water, a long column of tiny people crossing the dry bed at night under a pillar of fire",
+		"year": -1446,
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"url": "https://cdn.midjourney.com/d4ece1f4-63bd-4cbf-b345-902c2d8ffc56/0_0.png",
+		"file": "red-sea-parts-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "noah-ark-b01",
+		"title": "The Ark",
+		"kind": "scene",
+		"subject": "The ark riding an endless dark flood under black rain, a single break of light opening in the clouds above",
+		"year": -2350,
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"url": "https://cdn.midjourney.com/db48fe3b-07ac-4db0-817f-ed3041cee416/0_0.png",
+		"file": "noah-ark-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "noah-ark-b02",
+		"title": "The Ark",
+		"kind": "scene",
+		"subject": "The ark riding an endless dark flood under black rain, a single break of light opening in the clouds above",
+		"year": -2350,
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"url": "https://cdn.midjourney.com/db48fe3b-07ac-4db0-817f-ed3041cee416/0_1.png",
+		"file": "noah-ark-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "noah-ark-b03",
+		"title": "The Ark",
+		"kind": "scene",
+		"subject": "The ark riding an endless dark flood under black rain, a single break of light opening in the clouds above",
+		"year": -2350,
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"url": "https://cdn.midjourney.com/db48fe3b-07ac-4db0-817f-ed3041cee416/0_2.png",
+		"file": "noah-ark-b03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "noah-ark-b04",
+		"title": "The Ark",
+		"kind": "scene",
+		"subject": "The ark riding an endless dark flood under black rain, a single break of light opening in the clouds above",
+		"year": -2350,
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"url": "https://cdn.midjourney.com/db48fe3b-07ac-4db0-817f-ed3041cee416/0_3.png",
+		"file": "noah-ark-b04.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jericho-walls-b01",
+		"title": "The Walls Fall",
+		"kind": "scene",
+		"subject": "The mud-brick walls of Jericho collapse in dust as priests blow rams’ horns, a silent army waiting",
+		"year": -1406,
+		"themes": [
+			"war"
+		],
+		"url": "https://cdn.midjourney.com/dec479bf-4cb2-4b46-9df5-d9dcef20e111/0_1.png",
+		"file": "jericho-walls-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "joseph-before-pharaoh-b01",
+		"title": "Before Pharaoh",
+		"kind": "character",
+		"subject": "Joseph in white linen before Pharaoh on a high throne in a painted-column hall, explaining a dream with open hands",
+		"year": -1885,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"url": "https://cdn.midjourney.com/e8e4cb87-dedb-42c1-b246-ddd55b2149c7/0_2.png",
+		"file": "joseph-before-pharaoh-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "cain-abel-offerings-b01",
+		"title": "Two Offerings",
+		"kind": "scene",
+		"subject": "Two stone altars east of Eden, Abel’s smoke rising into the light and Cain’s falling flat along the ground, one brother staring at the other",
+		"year": -3900,
+		"themes": [
+			"rite",
+			"family"
+		],
+		"url": "https://cdn.midjourney.com/effe998e-45b0-4e0e-8b6e-388b5ad51e51/0_0.png",
+		"file": "cain-abel-offerings-b01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "cain-abel-offerings-b02",
+		"title": "Two Offerings",
+		"kind": "scene",
+		"subject": "Two stone altars east of Eden, Abel’s smoke rising into the light and Cain’s falling flat along the ground, one brother staring at the other",
+		"year": -3900,
+		"themes": [
+			"rite",
+			"family"
+		],
+		"url": "https://cdn.midjourney.com/effe998e-45b0-4e0e-8b6e-388b5ad51e51/0_3.png",
+		"file": "cain-abel-offerings-b02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	}
+]

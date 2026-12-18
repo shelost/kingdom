@@ -737,8 +737,49 @@ export const CULTURE: Person[] = [
 		nature:
 			'FINDS: palaces, temples and great houses of all three kingdoms were roofed in fired tile: broad concave tiles below, half-round tiles over the joints, and at the eaves a round end-tile (수막새) moulded with a lotus once Buddhism came. Goguryeo’s petals are sharp and ridged, Baekje’s broad and soft with upturned tips, Silla’s by the seventh century framed in a ring of beads. The face tile from the Yeongmyosa site in Gyeongju (7th century, Treasure 2010) is the “smile of Silla”. RECORD: the Samguk Sagi says that at Silla’s height in 880 the houses of the capital were roofed with tile, not thatch (Heongang 6). READING: the petal counts and measures of the hall’s four. INVENTION: none.',
 		arc: 'A roof of tile is a claim: a temple, a palace, a rich man. The common people live under thatch. In the chronicle a burning city is seen from far off by its tile roofs falling in, and an archaeologist’s rule of thumb runs through the wiki: tell me the lotus and I will tell you the kingdom.',
-		examples: [{ name: 'Lotus end-tiles of the three kingdoms', ko: '삼국의 연화문 수막새', note: 'Excavated kinds; the face tile is one piece.', model: 'lotus-end-tiles' }],
+		examples: [
+			{ name: 'Lotus end-tiles of the three kingdoms', ko: '삼국의 연화문 수막새', note: 'Excavated kinds; the face tile is one piece.', model: 'lotus-end-tiles' },
+			{ name: 'Every kind of Baekje tile', ko: '백제의 기와와 전돌', note: 'See Baekje Tiles and Bricks.', model: 'baekje-end-tiles-sabi' }
+		],
 		aliases: ['Roof tiles', '기와', '瓦', 'end-tile', '수막새', 'lotus tile', '연화문 수막새', 'smile of Silla', '신라의 미소', '얼굴무늬 수막새']
+	}),
+	c('home', {
+		id: 'baekjetiles',
+		origin: 'korea',
+		region: 'baekje',
+		name: 'Baekje Tiles and Bricks',
+		korean: '백제의 기와와 전돌',
+		hanja: '百濟 瓦塼',
+		kingdom: 'baekje',
+		color: '#6e6c68',
+		title: 'The softest lotus, and a landscape underfoot',
+		tagline: 'Baekje taught Japan to roof a temple, and its bricks hold the first landscapes in Korean art.',
+		nature:
+			'FINDS, by capital. HANSEONG (Seoul, to 475): round end-tiles (수막새) only at Pungnap-toseong, Mongchon-toseong and Seokchon-dong; the commonest is the coin pattern (전문, 錢文), a cross of doubled lines dividing four fields, found in Baekje and nowhere else; also a beast face (수면문, Pungnap 2008, compared with Eastern Jin) and the first lotus, drawn in outline inside the cross; flat tiles beaten with cord and lattice paddles. UNGJIN (Gongju, 475–538): eight broad single petals round a pod of seeds; scholars sort them by the petal’s tip, a round knob (원형돌기식), a small point (삼각돌기식) or a pointed willow leaf (판단첨형식); the Daetongsa site alone has 13 types; the brick tombs of the kings: Muryeong’s (525), built of more than 28 kinds of moulded brick, lotus in a diagonal lattice on the long faces and half a lotus on the ends, two ends making one flower; Songsan-ri tomb 6, built of coin-pattern bricks, one brick of its blocking cut 梁官瓦爲師矣 (reading disputed), and the sealing bricks of Muryeong’s tomb, one incised …士壬辰年作 (512). SABI (Buyeo, 538–660): the round-knob lotus of the palace and the temples, the lifted point, the ridged and the split petal, the whorl; stamped tiles (인각와) with the ward and grade (上部甲瓦, 前部乙瓦), a year (丁巳, 己丑) or 首府, most from Gwanbuk-ri and Busosanseong; the eight patterned bricks of Oe-ri (Treasure 343, dug 1937, National Museum of Korea): landscape, phoenix on the landscape, ghost on the landscape, ghost on a lotus, coiled dragon, phoenix, lotus and whorled cloud, each about 29 cm square and 4 cm thick; ridge-end chimi of the Busosan temple site (91.4 cm) and of Wangheungsa (123 cm, the oldest known, a temple founded in 577). IKSAN (7th century): Mireuksa’s six-petal tile (14 cm, with its round tile 39.4 cm), the seven-seed tile with traces of vermilion, the stamen-and-child-leaf type of Wanggung-ri and Mireuksa, green-glazed rafter tiles, the Mireuksa chimi (99 cm, made in two halves), and the ghost-face eave tile with honeysuckle (Jeseoksa, Mireuksa), the first patterned Baekje eave-end flat tile. RECORD: Nihon Shoki, Sushun 1 (588): Baekje sends tile-makers (瓦博士) with monks and temple carpenters to build Asuka-dera. READING: the diameters and brick sizes the sources do not give, every stroke of the moulded pictures, which edge each fragment lost. INVENTION: the Tile Masters under Manamun, in the chronicle.',
+		arc: 'Baekje is the kingdom of the soft lotus and the walked-on landscape. In the chronicle its tile-makers are a guild with its own kilns and marks, the stamps are how a reader learns which ward built what, and the bricks of Oe-ri are the floor of a royal temple in Sabi. The four-brick flower that only appears when the bricks are laid together is the chronicle’s figure for Baekje itself: whole only in its joins. When Sabi burns in 660 its roofs come down in exactly these pieces, and the archaeologists of 1937 pick them up.',
+		examples: [
+			{ name: 'End-tiles of Hanseong', ko: '한성기 수막새', note: 'Excavated kinds; the faces drawn after the type.', model: 'baekje-end-tiles-hanseong' },
+			{ name: 'Lotus end-tiles of Ungjin', ko: '웅진기 연화문 수막새', note: 'Excavated kinds, by the shape of the petal’s tip.', model: 'baekje-end-tiles-ungjin' },
+			{ name: 'Lotus end-tiles of Sabi', ko: '사비기 연화문 수막새', note: 'Excavated kinds.', model: 'baekje-end-tiles-sabi' },
+			{ name: 'End-tiles of Iksan', ko: '익산 수막새', note: 'Two measured pieces of Mireuksa, and kinds.', model: 'baekje-end-tiles-iksan' },
+			{ name: 'Landscape brick of Oe-ri', ko: '외리 산경문전', note: 'Treasure 343.', model: 'sansumunjeon' },
+			{ name: 'Phoenix on the landscape', ko: '산수봉황문전', note: 'Treasure 343.', model: 'sansubonghwangmunjeon' },
+			{ name: 'Ghost on the landscape', ko: '산수귀형문전', note: 'Treasure 343.', model: 'sansugwihyeongmunjeon' },
+			{ name: 'Ghost on a lotus', ko: '연화귀형문전', note: 'Treasure 343.', model: 'yeonhwagwihyeongmunjeon' },
+			{ name: 'Coiled-dragon brick', ko: '반룡문전', note: 'Treasure 343.', model: 'banryongmunjeon' },
+			{ name: 'Phoenix brick', ko: '봉황문전', note: 'Treasure 343.', model: 'bonghwangmunjeon' },
+			{ name: 'Lotus brick', ko: '연화문전', note: 'Treasure 343.', model: 'yeonhwamunjeon' },
+			{ name: 'Whorled-cloud brick', ko: '와운문전', note: 'Treasure 343.', model: 'waunmunjeon' },
+			{ name: 'Lotus bricks of Muryeong’s tomb', ko: '무령왕릉 연화문 전돌', note: 'Excavated; the size is our reading.', model: 'muryeong-bricks' },
+			{ name: 'Coin and written bricks of Gongju', ko: '전문전과 명문전', note: 'Excavated; the hand is ours.', model: 'gongju-inscribed-bricks' },
+			{ name: 'Stamped tiles', ko: '인각와', note: 'Excavated readings; the hand is ours.', model: 'baekje-stamped-tiles' },
+			{ name: 'Flat and round tiles', ko: '암키와·수키와', note: 'Excavated kinds.', model: 'baekje-roof-tiles' },
+			{ name: 'Ghost-face tiles', ko: '귀면와', note: 'Excavated kinds; the faces drawn after the type.', model: 'baekje-ghost-tiles' },
+			{ name: 'Chimi of the Busosan temple', ko: '부소산 절터 치미', note: 'Measured; the profile read from photographs.', model: 'chimi-busosan' },
+			{ name: 'Chimi of Mireuksa', ko: '미륵사지 치미', note: 'Measured.', model: 'chimi-mireuksa' },
+			{ name: 'Chimi of Wangheungsa', ko: '왕흥사지 치미', note: 'Measured; the patterns placed by us.', model: 'chimi-wangheungsa' }
+		],
+		aliases: ['Baekje tiles', 'Baekje bricks', '백제 기와', '백제 와당', '백제 전돌', '문양전', '외리 문양전', 'Oe-ri bricks', '인각와', 'stamped tiles', '치미', 'chimi', '전문 수막새', '무령왕릉 전돌', '梁官瓦爲師矣', '와박사', '瓦博士']
 	}),
 	c('home', {
 		id: 'innerroom',
@@ -941,6 +982,28 @@ export const CULTURE: Person[] = [
 			'FINDS: the west pagoda of Mireuksa in Iksan copies a wooden pagoda in stone, down to the posts and brackets; in 2009 its relic deposit was found with a gold plate dated 639, saying it was given by Baekje’s queen, a daughter of Sataek Jeokdeok. The five-storey pagoda of Jeongnimsa in Buyeo still stands; after 660 Su Dingfang had his victory carved on it. READING: the stone pagoda begins in Baekje and becomes the Korean form. NOT CLEAN: the gold plate names the queen a Sataek, where the Samguk Yusa tells of Princess Seonhwa of Silla. INVENTION: none.',
 		arc: 'Baekje’s beauty is in its stonework, and the chronicle makes the pagoda its sign: a wooden tower that will not burn. When Sabi falls the pagoda stands, and Tang carves its boast on it, and the stone outlasts the boast.',
 		aliases: ['Stone pagoda', '석탑', '石塔', 'Mireuksa', '미륵사지 석탑', 'Jeongnimsa', '정림사지 오층석탑', 'Sataek queen']
+	}),
+	c('site', {
+		id: 'eastmarket',
+		origin: 'korea', region: 'silla',
+		name: 'East Market',
+		// not bare 동시: the word also means "at the same time", and the Korean name is matched in prose.
+		// The hanja rides in the Korean name, so there is no separate `hanja` to print it twice; 東市 is an alias.
+		korean: '동시(東市)',
+		kingdom: 'silla',
+		color: '#d9b13a',
+		title: 'The one great market of Surabol',
+		tagline: 'No coin. Cloth, grain and iron, weighed and measured under an office of ten men.',
+		nature:
+			'RECORD: Samguk Sagi has shops (市肆) first opened in the capital in 490 “to pass the goods of the four quarters”, the East Market set up in the first month of 509 (置京都東市), and its office, the Dongsijeon (東市典), entered under 508 with ten men: two overseers (감), two daesa, two scribes and four clerks. In 631 the rebel Chilsuk is beheaded in the East Market. West and South Markets come only in 695. Silla strikes no coin; a bolt of cloth is ten fathoms (심) long until 665. READING: where it stood is not known and nothing of it has been dug. Scholars put it east of Wolseong (Kim Chang-seok) or south of Hwangnyongsa (Bak Bang-ryong); the chronicle takes one ward east of the palace, on the road from the east gate. That it was walled, that goods stood in rows by kind, and that the office kept the scale, the measure and the hours are inferred from Tang and Japanese law. That women did the selling comes from the New Book of Tang, written of a later century. INVENTION: the gates, the thatched sheds, the dyed awnings, the drum, and every seller and price.',
+		arc: 'Under Soji the roads and post stations are mended and the shops open; under Jijeung the market office is set up, and a year later the East Market itself. That the market grew from Soji’s shops is a reading. By Chunchu’s day it is where the city hears its news and tells its jokes. In 651 a storyteller there mocks the prince home from Chang’an in the emperor’s robe, while the prince’s wife stands at the next stall buying dried persimmons.',
+		examples: [
+			{ name: 'Iron ingots', ko: '덩이쇠', note: 'Flat waisted plates tied in tens: the south’s oldest money. They leave the tombs in the early 500s.', model: 'iron-ingots' },
+			{ name: 'A bolt of hemp', ko: '베 한 필', note: 'Ten fathoms to the bolt until 665. Cloth and grain pay for everything.' },
+			{ name: 'The bale and the measure', ko: '섬, 말', note: 'Grain is counted in bales (섬) and measures (말, 되). The straw bale is a reading; no measure has been dug.' }
+		],
+		// "the East Market" is here so that the shorter name "the East" does not take the words first
+		aliases: ['East Market', 'the East Market', '東市', 'Dongsijeon', '동시전', '東市典', 'Seorabeol market', 'Surabol market']
 	}),
 	c('custom', {
 		id: 'gyeongdang',

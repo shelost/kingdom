@@ -21,6 +21,7 @@ export const PLACE_GEO: Record<string, { at: LonLat; sure: Sure; note?: string }
 	gudeurae: { at: [126.9058, 36.2842], sure: 'record', note: 'The riverbank below Busosan that still bears the name.' },
 	hwarang_yard: { at: [129.2385, 35.8118], sure: 'approx', note: 'Placed: the flat at Namsan’s east foot where the Hwarang Educational Institute stands, beside Seochulji. No hwarang ground is known.' },
 	hwarang_gate: { at: [129.2398, 35.8118], sure: 'approx', note: 'The yard’s gate, on its east side toward the town.' },
+	east_market: { at: [129.2292, 35.833], sure: 'approx', note: 'Placed: one ward east of Wolseong, south-east of Wolji and south-west of the Hwangnyongsa site. The East Market is in the annals (509); its site is not known.' },
 	iksan: { at: [127.0541, 36.0126], sure: 'record', note: 'Wanggung-ri, King Mu’s walled palace, Iksan.' },
 	gongbang: { at: [127.0526, 36.0128], sure: 'record', note: 'The workshop area by the west wall of the Wanggung-ri palace (excavated). That they are the six Royal Guilds is the chronicle’s.' },
 	gibeolpo: { at: [126.705, 36.035], sure: 'approx', note: 'Somewhere on the Geum estuary; the old guesses run from Seocheon to Janghang.' },
@@ -109,7 +110,7 @@ export const FORT_RANK: Record<string, { rank: 1 | 2 | 3; note?: string }> = {
 /** Sub-sites that wait for a close view on the map, though their parent city shows from afar. */
 export const SUB_SITE_IDS = new Set([
 	'virtuous_flowers', 'gudeurae', 'gibeolpo', 'geumsansa', 'hwangsan',
-	'moon_palace', 'radiance', 'cheomseongdae', 'wolji', 'alyoung_well', 'jade_gate_valley', 'ghost_bridge'
+	'moon_palace', 'radiance', 'cheomseongdae', 'wolji', 'alyoung_well', 'jade_gate_valley', 'ghost_bridge', 'east_market'
 ]);
 
 /**

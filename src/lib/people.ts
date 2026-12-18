@@ -9,6 +9,7 @@
 import { RELATIONSHIPS, CHART_NODES } from '$lib/relations';
 import { PLACE_PROFILES, type PlaceKind } from '$lib/places';
 import { ECONOMY_PROFILES } from '$lib/economyProfiles';
+import { LANGUAGE_PROFILES, type LanguageSpec } from '$lib/languages';
 import { TOMB_PROFILES } from '$lib/tombs';
 import { PHRASES } from '$lib/phrases';
 import { SLOGANS } from '$lib/slogans';
@@ -152,11 +153,31 @@ export interface OrgChartNode {
 	reportsTo?: string | null;
 }
 
+/**
+ * How a name sounds in another tongue: a Latin transcription, the same sound spelled in
+ * Hangul, and a native script where the tongue has one. A READING (modern scholars'
+ * reconstruction or the standard Mandarin sound), never a record of what the man was called.
+ */
+export interface SpokenName {
+	/** Pinyin with tone marks for Mandarin; a Turkologist's transcription for Old Turkic. */
+	latin: string;
+	/** The sound spelled in Hangul. */
+	hangul: string;
+	/** Native script. Mandarin leaves it out and the wiki shows the person's `hanja`. */
+	script?: string;
+	/** An office or banner name that goes with it (白虎 / Bái Hǔ / 바이후), same three layers. */
+	title?: { script: string; latin: string; hangul: string };
+	/** One line on how sure it is. */
+	note?: string;
+}
+
 export interface Person {
 	id: string;
 	name: string; // display name
 	korean?: string;
 	hanja?: string;
+	/** Mandarin sound of the hanja name (Chinese-named figures only). */
+	chinese?: SpokenName;
 	title?: string; // "King Muyeol of Silla"
 	/** Seat in that kingdom's king-list (27 = 제27대). Parsed from the title when omitted. */
 	regnal?: number;
@@ -196,7 +217,10 @@ export interface Person {
 		| 'clothing'
 		| 'relic'
 		| 'culture'
+		| 'language'
 		| 'event';
+	/** A language profile’s three layers (what they spoke, the story’s mouth, today’s equivalent); see languages.ts. */
+	language?: LanguageSpec;
 	/**
 	 * Offensive record. `battle` is one clash, `phase` is one of the five fronts,
 	 * `phases` is the war as a set. The place is the name; the prefix (“Siege of”) is the light half.
@@ -403,6 +427,12 @@ export interface Person {
 	avatar?: string; // profile picture, e.g. "/ch_chunchu.png"
 	/** Organization seal (`/crest_*.png`). Drawn on the org thumbnail and on its members. */
 	crest?: string;
+	/** The great crest of a Baekje house: the full device with the deformed ring of its name (`/crests/baekje-clans/<slug>-crest.png`). */
+	greatCrest?: string;
+	/** A clan crest: what it follows, and what is real and what invented (shown in the wiki infobox). */
+	crestNote?: string;
+	/** Korean of `crestNote`. */
+	crestNoteKo?: string;
 	/**
 	 * Iconic profile poster (not the `ch_*.png` bust). Wiki gallery pins this
 	 * still first — e.g. `https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/yushin_sword_vertical.png?v=1794204532445`, `https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_gesomun.jpg?v=1794202203423`.
@@ -2462,11 +2492,13 @@ export const PEOPLE: Person[] = [
 		arc: 'Record (Samguk Sagi 6, King Munmu, year 9): in the winter of 669 a Tang envoy brings an order and takes Gu Jincheon, crossbow master, of the rank of sachan, back with him. The emperor has him make a wooden crossbow, and it shoots thirty paces. In Silla, the emperor says, your crossbows shoot a thousand. Why thirty? The wood is poor, says Gu; Silla wood would do it. Silla sends wood with the official Bokhan. The new crossbow shoots sixty paces. Gu says he does not know why: perhaps the wood took damp crossing the sea. The emperor suspects him and threatens him with heavy punishment, and to the end Gu does not show him all he can do. What became of him is not written.\n\nThe chronicle’s: before the alliance turns, he is the workshop behind the Silla army, the one Yushin and Munmu go to when they need something no one has made. A trusted friend of Chunchu and the royal house, he makes and invents all their weapons: the burning kite Yushin flies in 647, the bronze lock Chunchu asks him for in 661, the Thousand-Pace Crossbow. Where Baekje has royal guilds of hundreds, Silla has one man with a hammer and a mask over half his face. He sees the turn coming before the generals do. The Thousand-Pace Crossbow is the secret Silla keeps from its ally, and he is the secret’s keeper.',
 		events: [
 			{ year: 647, where: 'Surabol', label: 'Builds Yushin the burning kite that brings the star back up over Wolseong (the chronicle’s).' },
+			{ year: 647, where: 'Wolseong wall', label: 'The palace mudang brings a bowl for the spool and says somebody must settle up for the ground. He has split three fallen stars and made a knife from one (the chronicle’s).' },
+			{ year: 650, where: 'Surabol', label: 'Wonhyo comes in wet from the road. Gu makes the sweet water again with burnt shell, and promises a sea a third as long (the chronicle’s).' },
 			{ year: 661, where: 'Surabol', label: 'Chunchu asks him for a bow the West cannot copy. The Thousand-Pace Crossbow (the chronicle’s).' },
 			{ year: 669, where: 'Surabol, then Chang’an', label: 'Sent to the Tang court at the emperor’s order. His crossbow shoots thirty paces.' },
 			{ year: 669, where: 'Chang’an', label: 'With Silla wood, sixty. He blames the sea air, is threatened, and keeps the secret.' }
 		],
-		aliases: ['Gu Jincheon', 'Gu Jin-cheon', 'Koo Jincheon', 'Jincheon', '구진천', '仇珍川', 'the crossbow master', '노사']
+		aliases: ['Gu Jincheon', 'Gu Jinchun', 'Gu Jin-cheon', 'Koo Jincheon', 'Jincheon', '구진천', '仇珍川', 'the crossbow master', '노사']
 	},
 	{
 		id: 'gwangmo',
@@ -5148,7 +5180,7 @@ export const PEOPLE: Person[] = [
 			}
 		],
 		events: [
-			{ year: 560, label: 'First Class hunt: ignores Isabu’s plan, takes a bear head-on, passes out standing.' },
+			{ year: 560, label: 'First Class hunt: ignores Isa’s plan, takes a bear head-on, passes out standing.' },
 			{ year: 562, label: 'Leads the vanguard that takes Great Gaya.' },
 			{ year: 564, label: 'Dies mourning his sworn friend Mugwan.' }
 		],
@@ -5303,6 +5335,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Imperial Minister',
 		korean: '위징',
 		hanja: '魏徵',
+		chinese: { latin: 'Wèi Zhēng', hangul: '웨이정' },
 		kingdom: 'tang',
 		born: 580,
 		died: 643,
@@ -5321,6 +5354,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Historian',
 		korean: '저수량',
 		hanja: '褚遂良',
+		chinese: { latin: 'Chǔ Suìliáng', hangul: '추수이량' },
 		kingdom: 'tang',
 		born: 596,
 		died: 658,
@@ -5337,6 +5371,7 @@ export const PEOPLE: Person[] = [
 		name: 'Lady Liu',
 		korean: '유씨',
 		hanja: '柳氏',
+		chinese: { latin: 'Liǔ shì', hangul: '리우스' },
 		avatar: '/ch_xue_liu.png',
 		kingdom: 'tang',
 		gender: 'f',
@@ -5359,6 +5394,7 @@ export const PEOPLE: Person[] = [
 		name: 'Xue Rengui',
 		korean: '설인귀',
 		hanja: '薛仁貴',
+		chinese: { latin: 'Xuē Rénguì', hangul: '쉬에런구이', title: { script: '白虎', latin: 'Bái Hǔ', hangul: '바이후' } },
 		kingdom: 'tang',
 		born: 614,
 		died: 683,
@@ -5414,6 +5450,7 @@ export const PEOPLE: Person[] = [
 		name: 'Red Dragon',
 		korean: '아사나사이',
 		hanja: '阿史那社爾',
+		chinese: { latin: 'Āshǐnà Shè’ěr', hangul: '아스나셔얼', title: { script: '赤龍', latin: 'Chì Lóng', hangul: '츠룽' } },
 		title: 'The Red Dragon',
 		kingdom: 'tang',
 		died: 655,
@@ -5429,7 +5466,7 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'Red Dragon', korean: '적룡', hanja: '赤龍', org: 'fourdragons', from: 645, to: 649 }
 		],
-		aliases: ['Ashina She’er', 'Ashina Shier', '阿史那社爾', '아사나사이', 'Red Dragon', 'the Red Dragon', '적룡']
+		aliases: ['Ashina She’er', 'Ashina Shier', 'Ashina Šar', '아시나 샬', '𐰀𐱁𐰣𐰀⁚𐱁𐰺', '阿史那社爾', '아사나사이', 'Red Dragon', 'the Red Dragon', '적룡']
 	},
 	{
 		id: 'qibiheli',
@@ -5437,6 +5474,7 @@ export const PEOPLE: Person[] = [
 		name: 'White Dragon',
 		korean: '계필하력',
 		hanja: '契苾何力',
+		chinese: { latin: 'Qìbì Hélì', hangul: '치비허리', title: { script: '白龍', latin: 'Bái Lóng', hangul: '바이룽' } },
 		title: 'The White Dragon',
 		kingdom: 'tang',
 		died: 677,
@@ -5453,7 +5491,7 @@ export const PEOPLE: Person[] = [
 		career: [
 			{ title: 'White Dragon', korean: '백룡', hanja: '白龍', org: 'fourdragons', from: 645, to: 649 }
 		],
-		aliases: ['Qibi Heli', '契苾何力', '계필하력', 'White Dragon', 'the White Dragon', '백룡']
+		aliases: ['Qibi Heli', '契苾何力', '계필하력', '글필하력', 'Kitbit Eltäbär', '키트비트 엘테베르', '𐰚𐱅𐰋𐱅⁚𐰃𐰠𐱅𐰋𐰼', 'White Dragon', 'the White Dragon', '백룡']
 	},
 	{
 		id: 'sudingfang',
@@ -5462,6 +5500,7 @@ export const PEOPLE: Person[] = [
 		name: 'Red Fowl',
 		korean: '소정방',
 		hanja: '蘇定方',
+		chinese: { latin: 'Sū Dìngfāng', hangul: '쑤딩팡', title: { script: '朱雀', latin: 'Zhū Què', hangul: '주취에' } },
 		title: 'The Red Fowl',
 		kingdom: 'tang',
 		born: 592,
@@ -5486,6 +5525,7 @@ export const PEOPLE: Person[] = [
 		name: 'Blue Dragon',
 		korean: '이세적',
 		hanja: '李世勣',
+		chinese: { latin: 'Lǐ Shìjì', hangul: '리스지', title: { script: '青龍', latin: 'Qīng Lóng', hangul: '칭룽' } },
 		title: 'The Blue Dragon',
 		kingdom: 'tang',
 		born: 594,
@@ -5521,6 +5561,7 @@ export const PEOPLE: Person[] = [
 		name: 'Black Dragon',
 		korean: '장손무기',
 		hanja: '長孫無忌',
+		chinese: { latin: 'Zhǎngsūn Wújì', hangul: '장쑨우지', title: { script: '黑龍', latin: 'Hēi Lóng', hangul: '헤이룽' } },
 		title: 'The Black Dragon',
 		kingdom: 'tang',
 		born: 594,
@@ -5545,6 +5586,7 @@ export const PEOPLE: Person[] = [
 		name: 'Black Tortoise',
 		korean: '유인궤',
 		hanja: '劉仁軌',
+		chinese: { latin: 'Liú Rénguǐ', hangul: '리우런구이', title: { script: '玄武', latin: 'Xuán Wǔ', hangul: '쉬안우' } },
 		title: 'The Black Tortoise',
 		kingdom: 'tang',
 		avatar: '/ch_black_dragon.png',
@@ -5572,6 +5614,7 @@ export const PEOPLE: Person[] = [
 		name: 'White Tiger',
 		korean: '방효태',
 		hanja: '龐孝泰',
+		chinese: { latin: 'Páng Xiàotài', hangul: '팡샤오타이', title: { script: '白虎', latin: 'Bái Hǔ', hangul: '바이후' } },
 		title: 'The White Tiger',
 		kingdom: 'tang',
 		died: 662,
@@ -6436,7 +6479,7 @@ export const PEOPLE: Person[] = [
 		quote: "A kingdom is a ledger. Keep it balanced.",
 		voice:
 			'Dry, watchful, amused; asks short questions and listens to the whole answer; never raises his voice, because he learned at eleven that the room would rather he didn’t. Korean: royal 하게체, plain 반말 to boys and family.',
-		arc: 'Son of Dongnyun, who died when he was four; raised by his uncle Saryun, who tied back his sleeves at night so he would not trip. Crowned at eleven in his uncle’s place because a boy is easier to steer, with Saryun brought in under guard to watch. Longest reign in Silla’s annals. At twenty-six, told by an old palace maid what his uncle did to Dohwa, he went looking for her and found her dying beside his cousin Yongsu; they made up the river-bank story together and he took the boy into the palace, told him in a small room that they were cousins, and gave the palace his mother’s nickname, Bihyung, so nobody would hear the sutra name. At family suppers he threatened to marry Chunmyung to the madman to make her eat her fish; in 602 he did it, as a quiet rehabilitation of his uncle’s line (“I can’t give it back a crown. I can give it a princess”). When Suulbu objected, he asked after Suulbu’s own daughter and “that Gaya boy,” and the High Councillor lost a sentence. Never told of the Ghost Children, he sent Bihyung after Gildal at the Council’s demand and hugged him in front of the hall when the madman rode the body through the city. Afterwards, when Yongsu tried to confess, he stopped him and asked only whether he would serve for life and whether he loved Chunmyung: “That’s all a clerk needs.” He died old, in his own house, with his name, as his daughter had made Yongsu promise. Kept the peninsula quiet while bone rank hardened into law; when he died without a son, the Harmony Council had to invent a queen rather than admit the covenant was broken.',
+		arc: 'Son of Dongnyun, who died when he was four; raised by his uncle Saryun, who tied back his sleeves at night so he would not trip. Crowned at eleven in his uncle’s place because a boy is easier to steer, with Saryun brought in under guard to watch. Longest reign in Silla’s annals. At twenty-six, told by an old palace maid what his uncle did to Dohwa, he went looking for her and found her dying beside his cousin Yongsu; they made up the river-bank story together and he took the boy into the palace, told him in a small room that they were cousins, and gave the palace his mother’s nickname, Bihyung, so nobody would hear the sutra name. At family suppers he threatened to marry Chunmyung to the madman to make her eat her fish; in 602 he did it, as a quiet rehabilitation of his uncle’s line (“I can’t give it back a crown. I can give it a princess”). When Suul objected, he asked after Suul’s own daughter and “that Gaya boy,” and the High Councillor lost a sentence. Never told of the Ghost Children, he sent Bihyung after Gildal at the Council’s demand and hugged him in front of the hall when the madman rode the body through the city. Afterwards, when Yongsu tried to confess, he stopped him and asked only whether he would serve for life and whether he loved Chunmyung: “That’s all a clerk needs.” He died old, in his own house, with his name, as his daughter had made Yongsu promise. Kept the peninsula quiet while bone rank hardened into law; when he died without a son, the Harmony Council had to invent a queen rather than admit the covenant was broken.',
 		stages: [
 			{
 				id: 'prince',
@@ -6452,7 +6495,7 @@ export const PEOPLE: Person[] = [
 			{ year: 572, label: 'His father Dongnyun dies; his uncle Saryun raises him.' },
 			{ year: 579, label: 'Ascends the throne at eleven, the morning after his uncle is carried out.' },
 			{ year: 594, label: 'Finds the dying Dohwa and her son Yongsu; brings the boy to the palace and tells him they are cousins.' },
-			{ year: 602, label: 'Arranges Chunmyung’s marriage to Bihyung; silences Suulbu with “that Gaya boy.”' },
+			{ year: 602, label: 'Arranges Chunmyung’s marriage to Bihyung; silences Suul with “that Gaya boy.”' },
 			{ year: 632, label: 'Dies after fifty-three years; Sunduk succeeds.' }
 		],
 		career: [
@@ -7653,6 +7696,7 @@ export const PEOPLE: Person[] = [
 		name: 'Zhang Tong',
 		korean: '장통',
 		hanja: '張統',
+		chinese: { latin: 'Zhāng Tǒng', hangul: '장퉁' },
 		kingdom: 'other',
 		title: 'Governor of Lelang',
 		tagline: 'Held a Chinese seal for a court that had stopped answering.',
@@ -7669,6 +7713,7 @@ export const PEOPLE: Person[] = [
 		name: 'Sima Yi',
 		korean: '사마의',
 		hanja: '司馬懿',
+		chinese: { latin: 'Sīmǎ Yì', hangul: '쓰마이' },
 		kingdom: 'other',
 		born: 179,
 		died: 251,
@@ -7697,6 +7742,7 @@ export const PEOPLE: Person[] = [
 		name: 'Gongsun Yuan',
 		korean: '공손연',
 		hanja: '公孫淵',
+		chinese: { latin: 'Gōngsūn Yuān', hangul: '궁쑨위안' },
 		kingdom: 'other',
 		died: 238,
 		title: 'King of Yan',
@@ -7727,6 +7773,7 @@ export const PEOPLE: Person[] = [
 		name: 'Wang Qi',
 		korean: '왕기',
 		hanja: '王頎',
+		chinese: { latin: 'Wáng Qí', hangul: '왕치' },
 		kingdom: 'other',
 		tagline: 'A Wei officer from the coast who dug the ditches at Xiangping, and never wrote down his Goguryeo friend’s name.',
 		quote: 'Look at the ground first. Always.',
@@ -7998,7 +8045,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'True Bone (진골)',
 		tagline: 'Harmony Councillor — counted among the six when Sungman’s name circled the room.',
 		quote: 'Unanimity is a roof. One hole is rain.',
-		arc: 'Takes the bridge builder Gildal into his house as an adopted son at King Jinpyung’s request, and when Gildal’s gate is empty he writes to the Council within the hour. He rides at the back of the forty that run Gildal down, hears the dying man shout a name from the top of Suulbu’s list, the one never crossed off, and says nothing for fifty years. Survives everything after by bowing to everybody. Half a century later Chunchu, very politely, asks him in open Council whatever became of that son, and his sleeve goes up first for the bill that takes the houses’ riders.',
+		arc: 'Takes the bridge builder Gildal into his house as an adopted son at King Jinpyung’s request, and when Gildal’s gate is empty he writes to the Council within the hour. He rides at the back of the forty that run Gildal down, hears the dying man shout a name from the top of Suul’s list, the one never crossed off, and says nothing for fifty years. Survives everything after by bowing to everybody. Half a century later Chunchu, very politely, asks him in open Council whatever became of that son, and his sleeve goes up first for the bill that takes the houses’ riders.',
 		events: [
 			{ year: 602, label: 'Adopts Gildal at the king’s request.' },
 			{ year: 602, label: 'Rides behind Bihyung to run Gildal down; hears the name Yongsu and keeps it.' },
@@ -8789,6 +8836,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Second Emperor',
 		korean: '이세민',
 		hanja: '李世民',
+		chinese: { latin: 'Lǐ Shìmín', hangul: '리스민' },
 		title: 'Second Emperor of the West (Taizong)',
 		epithet: 'The Second Emperor',
 		kingdom: 'tang',
@@ -8845,6 +8893,7 @@ export const PEOPLE: Person[] = [
 		name: 'The Third Emperor',
 		korean: '이치',
 		hanja: '李治',
+		chinese: { latin: 'Lǐ Zhì', hangul: '리즈' },
 		title: 'Third Emperor of the West (Gaozong)',
 		epithet: 'The Third Emperor',
 		kingdom: 'tang',
@@ -8903,6 +8952,7 @@ export const PEOPLE: Person[] = [
 		name: 'Wu Zetian',
 		korean: '무측천',
 		hanja: '武則天',
+		chinese: { latin: 'Wǔ Zétiān', hangul: '우쩌톈' },
 		title: 'Empress of the West',
 		kingdom: 'tang',
 		gender: 'f',
@@ -9115,8 +9165,8 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'noribu',
 		gender: 'm',
-		name: 'Kim Noribu',
-		korean: '김노리부',
+		name: 'Kim Nori',
+		korean: '김노리',
 		kingdom: 'gaya',
 		clan: 'clan-geumgwan-kim',
 		boneRank: 'True Bone (진골)',
@@ -9129,7 +9179,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'muduk', role: 'Brother' },
 			{ id: 'muryuk', role: 'Brother' }
 		],
-		aliases: ['Kim Noribu', 'Noribu', 'Nojong', 'Kim Nojong', '노리부', '노종']
+		aliases: ['Kim Nori', 'Nori', 'Noribu', 'Kim Noribu', 'Nojong', 'Kim Nojong', '김노리', '노리부', '노종', '奴宗']
 	},
 	{
 		id: 'muduk',
@@ -9141,7 +9191,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'True Bone (진골)',
 		tagline: 'Second son of the last Gaya king — learned the Surabol accent first.',
 		voice: 'The middle brother: wants what the eldest wants, teases the youngest, corrects everyone’s vowels. Korean: Gaya dialect 반말, sliding into Surabol speech.',
-		arc: 'Second of King Guhae’s three sons. Follows Noribu in everything, learns the Silla accent before anyone, and corrects Muryuk’s vowels during his own wedding speech.',
+		arc: 'Second of King Guhae’s three sons. Follows Nori in everything, learns the Silla accent before anyone, and corrects Muryuk’s vowels during his own wedding speech.',
 		family: [
 			{ id: 'guhae', role: 'Father' },
 			{ id: 'noribu', role: 'Brother' },
@@ -9245,9 +9295,9 @@ export const PEOPLE: Person[] = [
 		id: 'sukhuljong',
 		avatar: '/ch_sulkhuljong.png',
 		gender: 'm',
-		name: 'Prince Suulbu',
-		korean: '수을부',
-		hanja: '首乙夫',
+		name: 'Prince Suul',
+		korean: '수을',
+		hanja: '首乙',
 		kingdom: 'silla',
 		clan: 'clan-gyeongju-kim',
 		boneRank: 'True Bone (진골)',
@@ -9272,7 +9322,7 @@ export const PEOPLE: Person[] = [
 			{ id: 'manho', role: 'Sister' },
 			{ id: 'manmyung', role: 'Daughter' }
 		],
-		aliases: ['Suulbu', 'Prince Suulbu', '수을부', '首乙夫', 'Sukhuljong', 'Prince Sukhuljong', '숙흘종', '肅訖宗'],
+		aliases: ['Suul', 'Prince Suul', '수을', '首乙', 'Suulbu', 'Prince Suulbu', '수을부', '首乙夫', 'Sukhuljong', 'Prince Sukhuljong', '숙흘종', '肅訖宗'],
 		born: 535,
 		bornInvented: true,
 		bornApprox: true,
@@ -9499,9 +9549,9 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'isabu',
 		gender: 'm',
-		name: 'Isabu',
-		korean: '이사부',
-		hanja: '異斯夫',
+		name: 'Isa',
+		korean: '이사',
+		hanja: '異斯',
 		title: 'General of Silla',
 		kingdom: 'silla',
 		tagline: 'Took an island with wooden lions, and Gaya with a white banner.',
@@ -9514,7 +9564,7 @@ export const PEOPLE: Person[] = [
 			{ year: 560, label: 'Walks First Class into the forest hunt; Sadaham does not read the plan.' },
 			{ year: 562, label: 'Commands the Gaya campaign; Sadaham rides first.' }
 		],
-		aliases: ['Isabu', '이사부', '異斯夫', 'Taejong Isabu']
+		aliases: ['Isa', 'General Isa', 'Isabu', '이사부', '異斯夫', 'Taejong', '태종', '苔宗']
 	},
 	{
 		id: 'usanchief',
@@ -9526,8 +9576,8 @@ export const PEOPLE: Person[] = [
 		quote: 'Those are not alive. Tell me they are not alive.',
 		nature: 'Island-proud. Folds when the story is bigger than the cliff.',
 		voice: 'Loud, then small. Korean: 반말.',
-		arc: 'Holds Usan by sea and cliff. Isabu beaches wooden lions. He surrenders. Tribute every year after.',
-		events: [{ year: 512, label: 'Bows to Isabu’s wooden lions.' }],
+		arc: 'Holds Usan by sea and cliff. Isa beaches wooden lions. He surrenders. Tribute every year after.',
+		events: [{ year: 512, label: 'Bows to Isa’s wooden lions.' }],
 		aliases: ['Usan Chief', '우산국주', 'King of Usan']
 	},
 	{
@@ -9735,9 +9785,9 @@ export const PEOPLE: Person[] = [
 		id: 'jinheung',
 		gender: 'm',
 		avatar: '/ch_jinheung.png',
-		name: 'Kim Sumekbu',
-		korean: '김심맥부',
-		hanja: '金深麥夫',
+		name: 'Kim Sumek',
+		korean: '김심맥',
+		hanja: '金深麥',
 		title: '24th sovereign of Silla',
 		epithet: 'The Cloud King',
 		kingdom: 'silla',
@@ -9745,15 +9795,15 @@ export const PEOPLE: Person[] = [
 		died: 576,
 		clan: 'clan-gyeongju-kim',
 		boneRank: 'Sacred Bone (성골)',
-		tagline: 'Sumekbu of the Sukhuljong house — the Cloud King who loved a Baekje girl, then ordered her father killed.',
+		tagline: 'Sumek of the Sukhuljong house — the Cloud King who loved a Baekje girl, then ordered her father killed.',
 		quote: "I was with her. I wasn’t even looking at the river.",
 		voice:
 			'Imperious and practical until he isn’t; he makes a cruelty sound like procedure, except once, in a ditch, when the procedure is a friend. Korean: royal 반말 and 하게체, slipping to 해요체 with Buyeo.',
-		arc: 'Personal name Sumekbu (심맥부), of the Sukhuljong house, same as his brother Suulbu. Temple name Jinhung. Crowned at six in a crown that did not fit. His brother kept the house; he kept the border. After Bald Mountain, King Sung gave him a daughter. He spent a year in her rooms and called it peace. Then Baekje marched, and he read the gift as a trick, and he made a slave cut the man who had been his friend. He finished Gaya afterward, because that is what he was for. When his eldest son died he shaved his head so the crown would have somewhere else to sit, and took the monk-name Dharma Cloud. The court kept calling him Majesty. He kept answering to the other thing.',
+		arc: 'Personal name Sumek (심맥), of the Sukhuljong house, same as his brother Suul. Temple name Jinhung. Crowned at six in a crown that did not fit. His brother kept the house; he kept the border. After Bald Mountain, King Sung gave him a daughter. He spent a year in her rooms and called it peace. Then Baekje marched, and he read the gift as a trick, and he made a slave cut the man who had been his friend. He finished Gaya afterward, because that is what he was for. When his eldest son died he shaved his head so the crown would have somewhere else to sit, and took the monk-name Dharma Cloud. The court kept calling him Majesty. He kept answering to the other thing.',
 		events: [
 			{ year: 540, label: 'Crowned at six. The crown is too big.' },
 			{ year: 551, label: 'Bald Mountain with King Sung; takes the Han; marries Sung’s daughter.' },
-			{ year: 552, label: 'A soft year. Suulbu keeps the house. And the river.' },
+			{ year: 552, label: 'A soft year. Suul keeps the house. And the river.' },
 			{ year: 554, label: 'Baekje marches. He orders King Sung killed, and does not watch it dry-eyed.' },
 			{ year: 562, label: 'Takes Great Gaya. Sadaham cuts the ropes.' },
 			{ year: 568, label: 'The four stones.' },
@@ -9779,8 +9829,8 @@ export const PEOPLE: Person[] = [
 			{
 				id: 'boy',
 				until: 540,
-				name: 'Sumekbu',
-				korean: '심맥부',
+				name: 'Sumek',
+				korean: '심맥',
 				title: 'Ipjong’s son',
 				label: 'Before the crown',
 				avatar: '/ch_jinheung_young.png'
@@ -9832,11 +9882,15 @@ export const PEOPLE: Person[] = [
 			'King Jinhung',
 			'Jinhung',
 			'Jinheung',
+			'Sumek',
 			'Sumekbu',
 			'Kim Sumekbu',
-			'Sammaekjong',
 			'심맥부',
 			'김심맥부',
+			'Kim Sumek',
+			'Sammaekjong',
+			'심맥',
+			'김심맥',
 			'삼맥종',
 			'숙흘종',
 			'the Cloud King',
@@ -9938,7 +9992,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'Sacred Bone (성골)',
 		tagline: 'Beopheung’s brother — the father who never wore the crown his sons would.',
 		voice: 'Quiet, household. Korean: 하오체.',
-		arc: 'Second son of King Jijeung, brother of King Beopheung. The records also call him Sabuji. He dies three years before Beopheung, so the crown skips him and sits on his seven-year-old, Sumekbu. The house still counts from him: Sukhuljong, the Galmunwang title, the sister who marries the next generation.',
+		arc: 'Second son of King Jijeung, brother of King Beopheung. The records also call him Sabuji. He dies three years before Beopheung, so the crown skips him and sits on his seven-year-old, Sumek. The house still counts from him: Sukhuljong, the Galmunwang title, the sister who marries the next generation.',
 		family: [
 			{ id: 'jijeung', role: 'Father' },
 			{ id: 'beopheung', role: 'Brother' },
@@ -9962,7 +10016,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'Sacred Bone (성골)',
 		tagline: 'Beopheung’s daughter; she held the crown until her boy’s head fit it.',
 		voice: 'Low, patient, a mother who has already decided. Korean: 하게체.',
-		arc: 'Daughter of King Beopheung, wife of his brother Ipjong — Sacred Bone counting as the house counts. When Beopheung dies without a son she puts the crown on six-year-old Sumekbu and rules as queen dowager until he is old enough to look at a map. Consort and regent, never a queen regnant. Mother of Sumekbu, Suulbu, and Lady Manho.',
+		arc: 'Daughter of King Beopheung, wife of his brother Ipjong — Sacred Bone counting as the house counts. When Beopheung dies without a son she puts the crown on six-year-old Sumek and rules as queen dowager until he is old enough to look at a map. Consort and regent, never a queen regnant. Mother of Sumek, Suul, and Lady Manho.',
 		family: [
 			{ id: 'beopheung', role: 'Father' },
 			{ id: 'ipjong', role: 'Husband' },
@@ -9984,7 +10038,7 @@ export const PEOPLE: Person[] = [
 		boneRank: 'Sacred Bone (성골)',
 		tagline: 'Ipjong’s daughter, Dongnyun’s wife — mother of the three brothers who split a generation.',
 		voice: 'Quiet court 해요체.',
-		arc: 'Daughter of Galmunwang Ipjong, sister of Sumekbu and Suulbu. She marries Crown Prince Dongnyun and bears Baekjung, Baekban, and Gukban. The annals also call her Manneyong. After Dongnyun dies young she is the mother the three brothers still have.',
+		arc: 'Daughter of Galmunwang Ipjong, sister of Sumek and Suul. She marries Crown Prince Dongnyun and bears Baekjung, Baekban, and Gukban. The annals also call her Manneyong. After Dongnyun dies young she is the mother the three brothers still have.',
 		family: [
 			{ id: 'ipjong', role: 'Father' },
 			{ id: 'jiso', role: 'Mother' },
@@ -10094,8 +10148,8 @@ export const PEOPLE: Person[] = [
 		died: 572,
 		tagline: 'The eldest. The chair was his. Then it wasn’t.',
 		quote: 'Tell the boy I tied his sleeve.',
-		voice: 'Quiet, household, a little shy of his father. Korean: 해요체 to Sumekbu, 반말 to Saryun.',
-		arc: 'Eldest son of Sumekbu. Married Lady Manho, his father’s sister, the way Sacred Bone counts. He dies while the four stones are still new, leaving a four-year-old Baekjung and a brother who will sit the chair instead. The robe comes after him.',
+		voice: 'Quiet, household, a little shy of his father. Korean: 해요체 to Sumek, 반말 to Saryun.',
+		arc: 'Eldest son of Sumek. Married Lady Manho, his father’s sister, the way Sacred Bone counts. He dies while the four stones are still new, leaving a four-year-old Baekjung and a brother who will sit the chair instead. The robe comes after him.',
 		events: [{ year: 572, label: 'Dies. Baekjung is four. Saryun is next.' }],
 		family: [
 			{ id: 'jinheung', role: 'Father' },
@@ -10216,28 +10270,30 @@ export const PEOPLE: Person[] = [
 		died: 653,
 		clan: 'clan-gyeongju-kim',
 		boneRank: 'True Bone (진골)',
-		tagline: 'Yongsu for Silla, Bihyung for the hut; played the madman for forty years so nobody would count his house.',
+		tagline: 'Yongsu for Silla, Kogasi for the lane, Bihyung for the palace, Yongchun for himself; played the madman for forty years so nobody would count his house.',
 		quote: 'That room eats the men who amuse it. Stay out of that room.',
 		nature:
 			'Brilliant and strange. Up past midnight in the reeds with things nobody else can see, and loud about it, so the night watch can hear. Faster at a ledger than any clerk; useless at being looked at. Loves his boy in a sideways, distracted, total way.',
 		voice:
 			'In public the madman: chatty, cheerful, talking to rafters, streams and pillars, laughing a beat late. In private plain, quiet, a little dry, and always counting; he says the hard thing once and doesn’t repeat it. Korean: soft 반말 to his son, half to himself; childlike 해요체 to the king in public, plain speech to Jinpyung alone.',
-		arc: 'The record: Dohwa keeps her word to the dead King Jinji’s ghost, and the child of seven nights of coloured cloud is Bihyung, who hears the dead. At fifteen he grabs King Jinpyung’s bridle on a river bank that then falls into the river, and the king brings the fatherless boy to the palace as a servant. The pages salt his shoes and throw him in the pond in a sack; he comes up laughing and passes on a message from their grandfather. He runs with the goblins in the Hwangchun reeds, who call themselves the ghost’s children, plays the madman when the sonless court starts counting heirs, builds the Ghost Bridge in one night, brings the goblin Gildal to court and has him killed when he runs as a fox. Princess Chunmyung catches him doing the masons’ sums on the bridge, courts him there for a month, and proposes because her feet are cold; Chunchu grows up ashamed of him, and thinks him a madman. After Gildal he still vanishes into the woods for days to feed the remaining Ghost Children; he never tells the boy, so the boy can be free of the story. Queen Sunduk, having ordered the truth out of Chunmyung by royal decree, brings him out of the reeds in 632, restores the name Yongsu, makes him Chief Architect of Silla and sets the old Ghost Children and their descendants over her building; asked whether Chunchu knows, he says “No. Only the stories.” The truth, which he tells his son on a bluff above the river on the night of Gotaso’s lotuses in 642: he is Jinji’s living son, born in 579 in his mother’s hut after the king kept her in the palace against her will; her husband left. An old palace maid brought the name Yongsu, the sutra name Jinji had meant for his first son (“it belongs to Silla”); Dohwa took it grudgingly and called him Bihyung at home for his nose. She told him he had no father. Jinpyung, told by the same maid, found them in 594 with Dohwa dying (“be strange; nobody kills the strange boy”), and in a small room told the boy they were cousins and that the Council was still erasing Jinji’s line; he gave the palace the nickname so nobody would hear the sutra name. At seventeen Gildal found him on the river bank and called him Majesty, and led him through the culvert under the west wall to the Ghost Children (귀자): orphans of High Councillor Suulbu’s purge of “Jinji’s men,” living nameless, in dokkaebi masks, who wanted his blood restored so their own could be. The Restoration Faction against the Council Faction. He loved his cousin and told them “not yet” for years, while their masked hands built the bridge and worked his miracles and Gildal came to court as the goblin “turned into a man.” When the red-mask boy was caught and blurted the Restoration and Gildal’s name, Gildal left his gate to break him out; the Council made Jinpyung order Bihyung to bring him back dead, and called refusal a confession. On the south road Yongsu weeps and offers to storm the Moon Palace that night; Gildal, also in tears, forbids it — stay in the king’s good graces, prove a good son does not pay for a bad father, carry the mission from inside the palace — then sets the knife himself (“It was an honour… we’ll meet again, up there; I won’t be late”) and shouts that the bloodline of Kim Yongsu will be restored; only Imjong understood. Yongsu cut his throat, then rode the body through every ward of Surabol screaming “Long live King Jinpyung,” clearing himself and telling the masks to stand down from the plot. The song says that is why the ghosts fear the name Bihyung; the truth is he kept going to them in the woods. He tried to tell Jinpyung; the king stopped him and asked only whether he would serve for life and whether he loved Chunmyung. The ghost-whisperer act and every miracle were his own design. In the record he is the handsome, charming servant who makes the princess Dukman eat her radish; in 602 Jinpyung arranges his marriage to Chunmyung, who follows him down the culvert, finds the plot, and keeps it for a promise. At his son’s wedding in 625 the ninety-year-old Suulbu stops his chair and asks if he was ever mad; he answers “Ask the fox.” Gildal’s death mirrors On Gunhae’s for Chunchu: the loyal man takes the cost, the clever master weeps and accepts (“I’ll make sure your name is remembered for all time”), and the Samguk Yusa keeps Gildal’s name. He tells the true stories to his grandson Bupmin as dreams. Chunmyung knew before she married him; Sunduk ordered the rest out of her sister by royal decree, and wrote the ghost story with Yongsu that winter. His credo, “I have no such thing as pride, only my goal,” becomes Chunchu’s. He and Chunmyung die side by side in 653, the afternoon the Council names Chunchu heir. Kangrim takes him and Haewonmek takes her; Kangrim’s question is “Who is Bihyung?”, and he answers it a year later on the Ghost Bridge while his son is crowned: “A story. Better than me.”',
+		arc: 'The record: Dohwa keeps her word to the dead King Jinji’s ghost, and the child of seven nights of coloured cloud is Bihyung, who hears the dead. At fifteen he grabs King Jinpyung’s bridle on a river bank that then falls into the river, and the king brings the fatherless boy to the palace as a servant. The pages salt his shoes and throw him in the pond in a sack; he comes up laughing and passes on a message from their grandfather. He runs with the goblins in the Hwangchun reeds, who call themselves the ghost’s children, plays the madman when the sonless court starts counting heirs, builds the Ghost Bridge in one night, brings the goblin Gildal to court and has him killed when he runs as a fox. Princess Chunmyung catches him doing the masons’ sums on the bridge, courts him there for a month, and proposes because her feet are cold; Chunchu grows up ashamed of him, and thinks him a madman. After Gildal he still vanishes into the woods for days to feed the remaining Ghost Children; he never tells the boy, so the boy can be free of the story. Queen Sunduk, having ordered the truth out of Chunmyung by royal decree, brings him out of the reeds in 632, restores the name Yongsu, makes him Chief Architect of Silla and sets the old Ghost Children and their descendants over her building; asked whether Chunchu knows, he says “No. Only the stories.” The truth, which he tells his son on a bluff above the river on the night of Gotaso’s lotuses in 642: he is Jinji’s living son, born in 579 in his mother’s hut after the king kept her in the palace against her will; her husband left. An old palace maid brought the name Yongsu, the sutra name Jinji had meant for his first son (“it belongs to Silla”); Dohwa took it grudgingly and at home called him Kkotgassi, flower child (꽃갓이): even from a rotten seed, let him bloom. The lane heard Kogasi, nose-thorn (코가시), and made it about his nose; nobody learns otherwise until Kangrim reads the name from the register of the dead. She told him he had no father. Jinpyung, told by the same maid, found them in 594 with Dohwa dying (“be strange; nobody kills the strange boy”), and in a small room told the boy they were cousins and that the Council was still erasing Jinji’s line; he put the street name Kogasi into characters by meaning, 鼻荊, Bihyung, and gave the palace that, so nobody would hear the sutra name. In 602 he shows Chunmyung the Spring and Autumn Annals, a world where a man rises by what he does and not by his bone, and takes a name of his own out of it: Yongchun, Dragon Spring. A year later he names his son from the same book. At seventeen Gildal found him on the river bank and called him Majesty, and led him through the culvert under the west wall to the Ghost Children (귀자): orphans of High Councillor Suul’s purge of “Jinji’s men,” living nameless, in dokkaebi masks, who wanted his blood restored so their own could be. The Restoration Faction against the Council Faction. He loved his cousin and told them “not yet” for years, while their masked hands built the bridge and worked his miracles and Gildal came to court as the goblin “turned into a man.” When the red-mask boy was caught and blurted the Restoration and Gildal’s name, Gildal left his gate to break him out; the Council made Jinpyung order Bihyung to bring him back dead, and called refusal a confession. On the south road Yongsu weeps and offers to storm the Moon Palace that night; Gildal, also in tears, forbids it — stay in the king’s good graces, prove a good son does not pay for a bad father, carry the mission from inside the palace — then sets the knife himself (“It was an honour… we’ll meet again, up there; I won’t be late”) and shouts that the bloodline of Kim Yongsu will be restored; only Imjong understood. Yongsu cut his throat, then rode the body through every ward of Surabol screaming “Long live King Jinpyung,” clearing himself and telling the masks to stand down from the plot. The song says that is why the ghosts fear the name Bihyung; the truth is he kept going to them in the woods. He tried to tell Jinpyung; the king stopped him and asked only whether he would serve for life and whether he loved Chunmyung. The ghost-whisperer act and every miracle were his own design. In the record he is the handsome, charming servant who makes the princess Dukman eat her radish; in 602 Jinpyung arranges his marriage to Chunmyung, who follows him down the culvert, finds the plot, and keeps it for a promise. At his son’s wedding in 625 the ninety-year-old Suul stops his chair and asks if he was ever mad; he answers “Ask the fox.” Gildal’s death mirrors On Gunhae’s for Chunchu: the loyal man takes the cost, the clever master weeps and accepts (“I’ll make sure your name is remembered for all time”), and the Samguk Yusa keeps Gildal’s name. He tells the true stories to his grandson Bupmin as dreams. Chunmyung knew before she married him; Sunduk ordered the rest out of her sister by royal decree, and wrote the ghost story with Yongsu that winter. His credo, “I have no such thing as pride, only my goal,” becomes Chunchu’s. He and Chunmyung die side by side in 653, the afternoon the Council names Chunchu heir. Kangrim takes him and Haewonmek takes her; Kangrim’s question is “Who is Bihyung?”, and he answers it a year later on the Ghost Bridge while his son is crowned: “A story. Better than me.”',
 		events: [
 			{ year: 579, label: 'Born in his mother’s hut in Saryang ward, the summer the Council takes his father’s crown. The record makes him a ghost’s son.' },
 			{ year: 594, label: 'Fifteen. Jinpyung finds him at his dying mother’s side; the river-bank “chance meeting” is agreed on the walk back. Palace servant.' },
-			{ year: 594, label: 'Jinpyung tells him in a small room that they are cousins, and gives the palace his mother’s nickname, Bihyung.' },
+			{ year: 594, label: 'Jinpyung tells him in a small room that they are cousins, and puts the street name Kogasi into characters for the palace: 鼻荊, Bihyung.' },
+			{ year: 602, label: 'Reads the Spring and Autumn Annals to Chunmyung on the bridge and names himself Yongchun, Dragon Spring.' },
 			{ year: 596, label: 'Gildal calls him Majesty on the river bank and takes him under the west wall to the Ghost Children.' },
 			{ year: 602, label: 'The Ghost Bridge in one night, built by the masks; Gildal comes to court “turned into a man”; Princess Chunmyung chooses him, knowing.' },
 			{ year: 603, label: 'Father of Kim Chunchu.' },
 			{ year: 612, label: 'The night stones — “Stay out of that room.”' },
-			{ year: 625, label: 'At Chunchu’s wedding, Suulbu asks if he was ever mad: “Ask the fox, my lord.”' },
+			{ year: 625, label: 'At Chunchu’s wedding, Suul asks if he was ever mad: “Ask the fox, my lord.”' },
 			{ year: 618, label: 'Madman — walks Chunchu to the Hwarang gate, Class 59; the boy calls him the steward.' },
 			{ year: 602, label: 'Ordered to bring back Gildal dead; Gildal forbids a rising and sets the knife; Yongsu rides the body through Surabol crying “Long live King Jinpyung.” Jinpyung stops his confession and asks only two questions.' },
 			{ year: 632, label: 'Queen Sunduk, having ordered the truth from Chunmyung, restores the name Yongsu and makes him Chief Architect; the Ghost Children and their descendants become the builders.' },
 			{ year: 642, label: 'The night of Gotaso’s lotuses: tells Chunchu the truth on the bluff above the river (told in full on the morning of Chunchu’s coronation).' },
 			{ year: 645, label: 'Oversees the two hundred workmen raising the nine-storey pagoda of Hwangnyong Temple.' },
-			{ year: 653, label: 'Dies beside Chunmyung the afternoon the Council names Chunchu heir. Kangrim asks: “Who is Bihyung?”' }
+			{ year: 653, label: 'Dies beside Chunmyung the afternoon the Council names Chunchu heir. Kangrim asks: “Who is Bihyung?”' },
+			{ year: 654, label: 'On the Ghost Bridge Kangrim reads him the name his mother gave: Kkotgassi, flower child.' }
 		],
 		family: [
 			{ id: 'jinji', role: 'Father' },
@@ -10259,8 +10315,20 @@ export const PEOPLE: Person[] = [
 			'비형',
 			'비형랑',
 			'鼻荊',
-			'鼻荊郞'
-		]
+			'鼻荊郞',
+			'Kogasi',
+			'코가시',
+			'Yongchun',
+			'Kim Yongchun',
+			'용춘',
+			'김용춘',
+			'龍春',
+			'Kkotgassi',
+			'꽃갓이',
+			'Chunmyungbu',
+			'천명부'
+		],
+		sobriquets: ['The Ghost Child', '귀자', 'The Madman of Surabol', 'The man with a thousand names', 'Chunmyungbu', '천명부']
 	},
 	{
 		id: 'dohwa',
@@ -10279,7 +10347,7 @@ export const PEOPLE: Person[] = [
 			'A commoner of Saryang ward, famously beautiful, more famously stubborn. Not afraid of a king, not afraid of a ghost; afraid only of breaking her word.',
 		voice:
 			'Plain, steady, never raises her voice; every answer is shorter than the question. Korean: polite 해요체 that does not bend.',
-		arc: 'The Samguk Yusa’s Dohwa-nyeo, “the peach-blossom girl.” In the record King Jinji summons her in 578; she refuses because she has a husband, he laughs and lets her go home, and after both men are dead the king’s ghost comes to her door and she bears his child in seven days of coloured cloud. The truth, kept by the family: the king did not let her go home. She walked back to her hut months later already carrying his son, her husband could not look at her and left, and she bore Yongsu alone in 579 and raised him selling charcoal. An old maid from the back rooms of the palace brought the name Yongsu, the one Jinji had meant for his first son; Dohwa refused it until the maid said it belonged to Silla, then took it and called him Bihyung at home, for his nose. She told him he had no father. The ghost was the kindest explanation anyone could offer for the baby. She was dying in 594 when King Jinpyung came looking for them, and made both of them promise: “Be strange. Nobody kills the strange boy.”',
+		arc: 'The Samguk Yusa’s Dohwa-nyeo, “the peach-blossom girl.” In the record King Jinji summons her in 578; she refuses because she has a husband, he laughs and lets her go home, and after both men are dead the king’s ghost comes to her door and she bears his child in seven days of coloured cloud. The truth, kept by the family: the king did not let her go home. She walked back to her hut months later already carrying his son, her husband could not look at her and left, and she bore Yongsu alone in 579 and raised him selling charcoal. An old maid from the back rooms of the palace brought the name Yongsu, the one Jinji had meant for his first son; Dohwa refused it until the maid said it belonged to Silla, then took it, and at home called him Kkotgassi, flower child: even from a rotten seed, let him bloom. The lane heard Kogasi, nose-thorn, and decided it was his nose; she let them. She told him he had no father. The ghost was the kindest explanation anyone could offer for the baby. She was dying in 594 when King Jinpyung came looking for them, and made both of them promise: “Be strange. Nobody kills the strange boy.”',
 		died: 594,
 		diedInvented: true,
 		events: [
@@ -10332,7 +10400,7 @@ export const PEOPLE: Person[] = [
 		lastLine: { en: "We'll meet again, up there. I won't be late.", ko: '위에서 다시 만나리다. 안 늦겠소.' },
 		nature: 'Punctual, upright, faintly too good at paperwork. Sleeps on top of the gate he built. Nobody ever sees him eat.',
 		voice: 'Precise and courteous, like a clerk reading a ledger aloud. Korean: crisp 하오체.',
-		arc: 'The record: one of the goblins Bihyung runs with. When King Jinpyung asks for a ghost who can help govern, Bihyung brings Gildal, who serves as a clerk without equal for loyalty. The councillor Imjong adopts him as heir; Gildal builds a gate tower south of Heungnyun temple and sleeps on top of it every night. One day he turns into a fox and runs, and Bihyung has the goblins kill him. The truth: the most loyal of the Ghost Children (귀자), six when Suulbu hanged his father with the rest of Jinji’s guards, raised in the Hwangchun reeds, self-taught as the best bridge builder in Silla. At twenty-three he found Yongsu on the river bank, called him Majesty, and led him under the west wall to the masks. His forty raised the Ghost Bridge in a night; he took no coin, because a king’s bridge should not be paid for. He came out of hiding as Imjong’s clerk and adopted son, the goblin Bihyung claimed to have “turned into a man.” When the red-mask boy was caught, he left his gate to carry him out of the Council’s cellar. Sent to bring him back dead, Yongsu could not, and in tears offered to storm the Moon Palace that night; Gildal, also in tears, forbade it — stay in the king’s good graces; a good son does not pay for a bad father; the children look up to you; I hated this country until you came; carry the mission from inside the palace — then set the knife himself (“It was an honour, young lord. We’ll meet again, up there. I won’t be late.”) and shouted “The bloodline of Kim Yongsu will be restored!” to forty riders who had never heard the name. One of Silla’s Three Loyalists (신라 삼충신) with Park Jesang and On Gunhae — the three who stayed so someone else could go.',
+		arc: 'The record: one of the goblins Bihyung runs with. When King Jinpyung asks for a ghost who can help govern, Bihyung brings Gildal, who serves as a clerk without equal for loyalty. The councillor Imjong adopts him as heir; Gildal builds a gate tower south of Heungnyun temple and sleeps on top of it every night. One day he turns into a fox and runs, and Bihyung has the goblins kill him. The truth: the most loyal of the Ghost Children (귀자), six when Suul hanged his father with the rest of Jinji’s guards, raised in the Hwangchun reeds, self-taught as the best bridge builder in Silla. At twenty-three he found Yongsu on the river bank, called him Majesty, and led him under the west wall to the masks. His forty raised the Ghost Bridge in a night; he took no coin, because a king’s bridge should not be paid for. He came out of hiding as Imjong’s clerk and adopted son, the goblin Bihyung claimed to have “turned into a man.” When the red-mask boy was caught, he left his gate to carry him out of the Council’s cellar. Sent to bring him back dead, Yongsu could not, and in tears offered to storm the Moon Palace that night; Gildal, also in tears, forbade it — stay in the king’s good graces; a good son does not pay for a bad father; the children look up to you; I hated this country until you came; carry the mission from inside the palace — then set the knife himself (“It was an honour, young lord. We’ll meet again, up there. I won’t be late.”) and shouted “The bloodline of Kim Yongsu will be restored!” to forty riders who had never heard the name. One of Silla’s Three Loyalists (신라 삼충신) with Park Jesang and On Gunhae — the three who stayed so someone else could go.',
 		events: [
 			{ year: 596, label: 'Finds Yongsu on the river bank and calls him Majesty.' },
 			{ year: 602, label: 'Builds the Ghost Bridge with the masks; comes to court; builds the Gildal Gate.' },
@@ -10363,10 +10431,10 @@ export const PEOPLE: Person[] = [
 		name: "The One-Eyed Elder",
 		korean: "외눈 노인",
 		kingdom: "silla",
-		tagline: "The old tree spirit of the reeds; in truth a palace door guard whose eye Suulbu’s men put out on the night of the purge.",
+		tagline: "The old tree spirit of the reeds; in truth a palace door guard whose eye Suul’s men put out on the night of the purge.",
 		quote: "I’d stood at his door. That was the whole charge.",
 		voice: "Slow, dry, unbothered by kings. Korean: old man’s 하오체.",
-		arc: "In the song he is the Old Man Tree, the oldest of the goblins, who bows the reeds when Bihyung walks past. In the truth he stood guard at King Jinji’s door the night the Council carried the king out barefoot. Suulbu’s men put out his eye for having seen whose hands did it, then hanged his sons for their field. He keeps the Ghost Children’s count and their patience, and it is his reeds the masked children bend flat for the miracle.",
+		arc: "In the song he is the Old Man Tree, the oldest of the goblins, who bows the reeds when Bihyung walks past. In the truth he stood guard at King Jinji’s door the night the Council carried the king out barefoot. Suul’s men put out his eye for having seen whose hands did it, then hanged his sons for their field. He keeps the Ghost Children’s count and their patience, and it is his reeds the masked children bend flat for the miracle.",
 		family: [{id: "gildal",role: "Fellow Ghost Child"},{id: "yongsu",role: "The prince he waits for"},{id: "sukhuljong",role: "The man who took his eye"}],
 		aliases: ["One-Eyed Elder","Old Man Tree","외눈 노인"]
 	},
@@ -10385,10 +10453,10 @@ export const PEOPLE: Person[] = [
 		name: "The Mother in the Reeds",
 		korean: "갈대밭 어미",
 		kingdom: "silla",
-		tagline: "The rock lady of the goblin song; in truth a mother whose three elder children Suulbu listed as Jinji’s men and killed.",
+		tagline: "The rock lady of the goblin song; in truth a mother whose three elder children Suul listed as Jinji’s men and killed.",
 		quote: "Give her back a name. That’s all.",
 		voice: "Flat and tired until her children come up, then sharp. Korean: 해요체, breaking into 반말.",
-		arc: "In the song she is the Rock Lady, who sits on the bridge stone and will not move. In the truth Suulbu wrote “Jinji’s man” beside her husband’s name, and then beside her children’s: fourteen, twelve and nine. Only the baby on her back is left, and the baby has no name, because a child of the list cannot be registered or buried. She asks Yongsu for the plainest thing the Restoration can give.",
+		arc: "In the song she is the Rock Lady, who sits on the bridge stone and will not move. In the truth Suul wrote “Jinji’s man” beside her husband’s name, and then beside her children’s: fourteen, twelve and nine. Only the baby on her back is left, and the baby has no name, because a child of the list cannot be registered or buried. She asks Yongsu for the plainest thing the Restoration can give.",
 		family: [{id: "gildal",role: "Fellow Ghost Child"},{id: "yongsu",role: "The prince she asks for a name"},{id: "sukhuljong",role: "The man who listed her children"}],
 		aliases: ["Mother in the Reeds","Rock Lady","갈대밭 어미"]
 	},
@@ -10426,11 +10494,11 @@ export const PEOPLE: Person[] = [
 		bornApprox: true,
 		died: 602,
 		diedInvented: true,
-		tagline: 'Gildal’s second. Suulbu takes him, and the killing is what sends the forty out.',
+		tagline: 'Gildal’s second. Suul takes him, and the killing is what sends the forty out.',
 		quote: 'If they take me, you stay with him.',
 		voice: 'The quieter of the two, and the one who keeps the count when Gildal is on the gate. Korean: 하오체, short, no speech.',
-		arc: 'Second of the Ghost Children under Gildal, the man the forty already obeyed before they had a prince. Suulbu’s men take him and kill him. That is the death that puts Gildal on the south road. The same night the watch has the red-mask boy in the cellar. Gildal goes out for them and dies in Bihyung’s arms. The king on the throne is Jinpyung. The man they are furious at is the one who ordered the rope.',
-		events: [{ year: 602, label: 'Captured by Suulbu and killed. Gildal comes for him and does not come back.' }],
+		arc: 'Second of the Ghost Children under Gildal, the man the forty already obeyed before they had a prince. Suul’s men take him and kill him. That is the death that puts Gildal on the south road. The same night the watch has the red-mask boy in the cellar. Gildal goes out for them and dies in Bihyung’s arms. The king on the throne is Jinpyung. The man they are furious at is the one who ordered the rope.',
+		events: [{ year: 602, label: 'Captured by Suul and killed. Gildal comes for him and does not come back.' }],
 		family: [
 			{ id: 'gildal', role: 'The leader he seconds' },
 			{ id: 'yongsu', role: 'The prince he told Gildal to stay with' },
@@ -10502,9 +10570,9 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'geochilbu',
 		gender: 'm',
-		name: 'Geochilbu',
-		korean: '거칠부',
-		hanja: '居柒夫',
+		name: 'Geochil',
+		korean: '거칠',
+		hanja: '居柒',
 		kingdom: 'silla',
 		born: 502,
 		died: 579,
@@ -10515,7 +10583,7 @@ export const PEOPLE: Person[] = [
 		voice: 'Blunt old soldier; short sentences, no flattery. Korean: 하오체.',
 		arc: 'Wrote Silla’s first history and took ten commanderies on the Han for King Jinhung. In the year Jinji is crowned he takes the first chair of the Harmony Council. Three summers later they carry him in, dying, to count the vote that unmakes that king. He is dead before the leaves turn.',
 		career: [{ title: 'High Councillor', korean: '상대등', hanja: '上大等', org: 'harmonycouncil', from: 576, to: 579 }],
-		aliases: ['Geochilbu', '거칠부', '居柒夫']
+		aliases: ['Geochil', 'Geochilbu', '거칠부', '居柒夫', 'Hwangjong', '황종', '荒宗']
 	},
 	{
 		id: 'jinsung',
@@ -11601,12 +11669,12 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'tamla',
 		color: '#3E79E4',
 		epithet: 'the Thunder',
-		title: 'Divine Warrior',
+		title: 'Elemental Warrior',
 		realm: { en: 'Hanul · the Heaven–Earth King’s warriors', ko: '하늘 · 천지왕의 신장' },
 		tagline: 'Married to the lightning. He always comes after her, and louder.',
 		quote: 'The left side is mine.',
 		nature:
-			'Uré Saja, the thunder envoy: one of the Three Divine Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Steel-blue lamellar, a blue helmet crowned with a trident, black beard, the boom gathered in both fists. Husband of Byurak the Lightning. She strikes first; he answers, the way thunder answers a flash, and then he takes the men on the left.',
+			'Uré Saja, the thunder envoy: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Steel-blue lamellar, a blue helmet crowned with a trident, black beard, the boom gathered in both fists. Husband of Byurak the Lightning. She strikes first; he answers, the way thunder answers a flash, and then he takes the men on the left.',
 		stages: [
 			{
 				id: 'robe',
@@ -11633,12 +11701,12 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'tamla',
 		color: '#c4a04a',
 		epithet: 'the Lightning',
-		title: 'Divine Warrior',
+		title: 'Elemental Warrior',
 		realm: { en: 'Hanul · the Heaven–Earth King’s warriors', ko: '하늘 · 천지왕의 신장' },
 		tagline: 'Married to the thunder, and already on her side of the field when he arrives.',
 		quote: 'You are late. Again.',
 		nature:
-			'Byeorak Janggun, the lightning general: one of the Three Divine Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so.',
+			'Byeorak Janggun, the lightning general: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so.',
 		voice:
 			'Dry, fond, louder than her husband. Korean: 반말 to him, no patience for a late start.',
 		arc: '「천지왕본풀이」: with her husband, breaks Sumyung Jangja’s hired men. She is in place first.',
@@ -11666,7 +11734,7 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'tamla',
 		color: '#C30000',
 		epithet: 'the Fire',
-		title: 'Divine Warrior',
+		title: 'Elemental Warrior',
 		realm: { en: 'Hanul · the Heaven–Earth King’s warriors', ko: '하늘 · 천지왕의 신장' },
 		tagline: 'Told to burn a gate. The gate was touching the roof, and the roof was touching a field.',
 		quote: 'They were all touching.',
@@ -11701,12 +11769,12 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'joseon',
 		color: '#9fb8b0',
 		epithet: 'the Wind',
-		title: 'Divine Minister',
+		title: 'Elemental Minister',
 		realm: { en: 'Hanul · Hwanung’s ministers', ko: '하늘 · 환웅의 신하' },
 		tagline: 'The first of Hwanung’s three ministers. He goes down ahead, so the mountain knows who is coming.',
 		quote: 'Hold your hats.',
 		nature:
-			'Pungbek, the Earl of the Wind: one of the Three Divine Ministers who stand at Hwanung’s side in Hanul. A lean old man in sky-grey with a long white scarf that never settles, and a conch trumpet (나각) on a cord, the horn a Korean army still blows to move its ranks. He is the one who arrives first and is heard before he is seen. (Record: the Samguk Yusa names the Earl of the Wind among those who came down with Hwanung. His face, his dress and his manner are the chronicle’s.)',
+			'Pungbek, the Earl of the Wind: one of the Elemental Ministers who stand at Hwanung’s side in Hanul. A lean old man in sky-grey with a long white scarf that never settles, and a conch trumpet (나각) on a cord, the horn a Korean army still blows to move its ranks. He is the one who arrives first and is heard before he is seen. (Record: the Samguk Yusa names the Earl of the Wind among those who came down with Hwanung. His face, his dress and his manner are the chronicle’s.)',
 		voice: 'Brisk, a little loud, always already leaving. Korean: cheerful 반말, half the sentence lost to the wind.',
 		arc: 'Samguk Yusa 1, the founding of Gojoseon: Hwanung comes down under the sacred sandalwood on Mount Taebek with three thousand followers, and with the Earl of the Wind, the Master of Rain and the Master of Clouds takes charge of grain, life, sickness, punishment, and good and evil: three hundred and sixty human matters. The chronicle keeps the three as Hwanung’s ministers in Hanul, standing at his right hand before Hannim.',
 		events: [{ label: 'Comes down with Hwanung to Mount Taebek. (Samguk Yusa)' }],
@@ -11723,12 +11791,12 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'joseon',
 		color: '#3f7f9a',
 		epithet: 'the Rain',
-		title: 'Divine Minister',
+		title: 'Elemental Minister',
 		realm: { en: 'Hanul · Hwanung’s ministers', ko: '하늘 · 환웅의 신하' },
 		tagline: 'The second of Hwanung’s three ministers. She decides which fields drink.',
 		quote: 'Not yet. Then all at once.',
 		nature:
-			'Usa, the Master of Rain: one of the Three Divine Ministers who stand at Hwanung’s side in Hanul. A woman in rain-dark blue-green, hair loose and always wet at the ends, with a gourd dipper (표주박) at her hip that never empties. The grain matters were Hwanung’s first charge, and rain is the half of grain that no farmer can make. (Record: the Samguk Yusa names the Master of Rain among those who came down with Hwanung. That she is a woman, and her look, are the chronicle’s.)',
+			'Usa, the Master of Rain: one of the Elemental Ministers who stand at Hwanung’s side in Hanul. A woman in rain-dark blue-green, hair loose and always wet at the ends, with a gourd dipper (표주박) at her hip that never empties. The grain matters were Hwanung’s first charge, and rain is the half of grain that no farmer can make. (Record: the Samguk Yusa names the Master of Rain among those who came down with Hwanung. That she is a woman, and her look, are the chronicle’s.)',
 		voice: 'Patient, then sudden. Korean: soft 해요체 that turns into plain 반말 when she has decided.',
 		arc: 'Samguk Yusa 1: comes down with Hwanung to Mount Taebek, one of the three by whom he keeps the three hundred and sixty human matters. In the chronicle she keeps the grain-rains of the Samhan, and the farmers who pray for rain are, without knowing her name, praying to her.',
 		events: [{ label: 'Comes down with Hwanung to Mount Taebek. (Samguk Yusa)' }],
@@ -11745,12 +11813,12 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'joseon',
 		color: '#d6d9e0',
 		epithet: 'the Clouds',
-		title: 'Divine Minister',
+		title: 'Elemental Minister',
 		realm: { en: 'Hanul · Hwanung’s ministers', ko: '하늘 · 환웅의 신하' },
 		tagline: 'The third of Hwanung’s three ministers. He carries the others.',
 		quote: 'Sit. We are already moving.',
 		nature:
-			'Unsa, the Master of Clouds: one of the Three Divine Ministers who stand at Hwanung’s side in Hanul. A broad, slow old man in white with a cloud-grey cape and a long white beard, a staff of white wood. Hanul itself is cloud, so in a sense he is the floor the gods stand on; he never says so. (Record: the Samguk Yusa names the Master of Clouds among those who came down with Hwanung. His look and his temper are the chronicle’s.)',
+			'Unsa, the Master of Clouds: one of the Elemental Ministers who stand at Hwanung’s side in Hanul. A broad, slow old man in white with a cloud-grey cape and a long white beard, a staff of white wood. Hanul itself is cloud, so in a sense he is the floor the gods stand on; he never says so. (Record: the Samguk Yusa names the Master of Clouds among those who came down with Hwanung. His look and his temper are the chronicle’s.)',
 		voice: 'Slow, warm, unhurried. Korean: grandfatherly 하게체.',
 		arc: 'Samguk Yusa 1: comes down with Hwanung to Mount Taebek, the cloud the descent rides on. In the chronicle the clouds of Hanul are his, and the arc of light from Hanul to Taebek is the road he keeps open for any god who goes down to the earth.',
 		events: [{ label: 'Comes down with Hwanung to Mount Taebek. (Samguk Yusa)' }],
@@ -12262,6 +12330,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Primordial Lord',
 		korean: '원시천존',
 		hanja: '元始天尊',
+		chinese: { latin: 'Yuánshǐ Tiānzūn', hangul: '위안스톈쭌' },
 		entity: 'god',
 		godTier: 'S',
 		gender: 'm',
@@ -12288,6 +12357,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Treasure Lord',
 		korean: '영보천존',
 		hanja: '靈寶天尊',
+		chinese: { latin: 'Língbǎo Tiānzūn', hangul: '링바오톈쭌' },
 		entity: 'god',
 		godTier: 'S',
 		gender: 'm',
@@ -12314,6 +12384,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Way Lord',
 		korean: '도덕천존',
 		hanja: '道德天尊',
+		chinese: { latin: 'Dàodé Tiānzūn', hangul: '다오더톈쭌' },
 		entity: 'god',
 		godTier: 'S',
 		gender: 'm',
@@ -12344,6 +12415,7 @@ export const CONCEPTS: Person[] = [
 		name: 'Jade Emperor',
 		korean: '옥황상제',
 		hanja: '玉皇上帝',
+		chinese: { latin: 'Yùhuáng Shàngdì', hangul: '위황상디' },
 		entity: 'god',
 		godTier: 'I',
 		gender: 'm',
@@ -13182,7 +13254,7 @@ export const CONCEPTS: Person[] = [
 		tagline: 'The norm of the first book. The Old Gods, by the end of it.',
 		quote: 'The knife stays on the wall. The temple does not own the wall.',
 		nature:
-			'The peninsula’s shamanism: mudang, knife, song, the mountain, the birth, the road west. A gut (Gŭt) works a Gȧp — a spiritual barrier between realms, always spelled Gȧp and said Gawp. It is not a peasant leftover waiting for a monk. In this century it is a religion with clients. Buddhism is the other one. They share cities. A king can fund a pagoda in the morning and send for a shaman before a gate opens. Nobody has to pick until Wonhyo, and even he does not make them pick. Deities in two bands: Hannim–Hwanung–Dangun above, and the three Class I realm keepers — Daebyul, Sobyul, Hallakgungi. Bari walked the road first; the Gukmu and Gesomun keep the crown’s mouth alive.',
+			'The peninsula’s shamanism: mudang, knife, song, the mountain, the birth, the road west. A gut (Gŭt) works a Gȧap — a spiritual barrier between realms, always spelled Gȧap and said Gawp. It is not a peasant leftover waiting for a monk. In this century it is a religion with clients. Buddhism is the other one. They share cities. A king can fund a pagoda in the morning and send for a shaman before a gate opens. Nobody has to pick until Wonhyo, and even he does not make them pick. Deities in two bands: Hannim–Hwanung–Dangun above, and the three Class I realm keepers — Daebyul, Sobyul, Hallakgungi. Bari walked the road first; the Gukmu and Gesomun keep the crown’s mouth alive.',
 		arc: 'Bari walked the road first. Every hut after her hangs her knife, whether or not the king believes in huts. Samsin is called for a birth. Kangrim and Haewonmek are what the road looks like when a death will not close. The kingdoms do not keep this the same way. Goguryeo has one Gukmu for the crown — the state shaman — and Yeon Gesomun, who kills a court, leaves her alive. Baekje has no single state shaman. Each great clan keeps its own, and the Buyeo royals keep theirs and actually ask. Silla puts the bone ranks in the temples and leaves the yards and the mountains to the huts. Tamla tells the whole chart and lends Sabi a reader Euija treats as theatre. Wonhyo does not burn any of this. The books call his union Ilsim. The road, which had the older word, calls it Hanmaum. A mountain spirit and a Buddha are two gates of one mind. After the wars, a conquered house can keep its shaman and still hear the drum. Over that same story the huts get quieter. Nobody issues a ban. People start saying the Old Gods, and they say it sideways, the way you name a room you have stopped entering. In the next book Kyun Hwon’s house still asks. After that house, the crown does not.',
 		events: [
 			{ label: 'Bari’s return is the first rite. The huts descend from it.' },
@@ -13195,7 +13267,7 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'gap',
-		name: 'Gȧp',
+		name: 'Gȧap',
 		korean: 'ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13206,23 +13278,23 @@ export const CONCEPTS: Person[] = [
 		groups: ['musok'],
 		color: '#6b3a4a',
 		title: 'A spiritual barrier between realms',
-		tagline: 'Always Gȧp. Pronounced Gawp. The wall a gut tries to cross or raise.',
-		quote: 'The living and the dead do not share a road until someone cuts a Gȧp — or seals one.',
+		tagline: 'Always Gȧap. Pronounced Gawp. The wall a gut tries to cross or raise.',
+		quote: 'The living and the dead do not share a road until someone cuts a Gȧap — or seals one.',
 		nature:
-			'Gȧp (ᄀᆞᆸ) is a spiritual barrier between realms. Spell it Gȧp every time — never Gap, never gap. Say it Gawp. A Gȧp is not a place on a map. It is the seal that keeps one court from bleeding into another: heaven from earth, the living world from the dead, birth from the early dead. More than one Gȧp stands at once. Gods raise the great ones. Shamans spend a gut trying to cross a Gȧp that is already there, or to erect a new one where the road is too open.',
-		arc: 'Heaven–Earth King draws the first great seal when the two suns and two moons still share one road — the Heaven–Earth Gȧp. When he retires, Daebyul and Sobyul finish the border the flower wager left half-drawn: the Overworld–Underworld Gȧp between 이승 and 저승. Daebyul then raises two more seals on the warm side: the Human–Spirit Gȧp and the Human–Nature Gȧp. At a birth the mudang works a third kind. She tries to raise a Birth–Death Gȧp between Samsin and Gusamsin, so the life flower stays on the warm side and the early-dead road stays shut. A gut that fails leaves the house open. A gut that holds is a Gȧp the child never has to see.',
+			'Gȧap (ᄀᆞᆸ) is a spiritual barrier between realms. Spell it Gȧap every time — never Gap, never gap. Say it Gawp. A Gȧap is not a place on a map. It is the seal that keeps one court from bleeding into another: heaven from earth, the living world from the dead, birth from the early dead. More than one Gȧap stands at once. Gods raise the great ones. Shamans spend a gut trying to cross a Gȧap that is already there, or to erect a new one where the road is too open.',
+		arc: 'Heaven–Earth King draws the first great seal when the two suns and two moons still share one road — the Heaven–Earth Gȧap. When he retires, Daebyul and Sobyul finish the border the flower wager left half-drawn: the Overworld–Underworld Gȧap between 이승 and 저승. Daebyul then raises two more seals on the warm side: the Human–Spirit Gȧap and the Human–Nature Gȧap. At a birth the mudang works a third kind. She tries to raise a Birth–Death Gȧap between Samsin and Gusamsin, so the life flower stays on the warm side and the early-dead road stays shut. A gut that fails leaves the house open. A gut that holds is a Gȧap the child never has to see.',
 		events: [
-			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧp while living and dead still share one road.' },
-			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧp after the flower wager.' },
-			{ label: 'At births, shamans attempt a Birth–Death Gȧp between Samsin and Gusamsin.' }
+			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧap while living and dead still share one road.' },
+			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧap after the flower wager.' },
+			{ label: 'At births, shamans attempt a Birth–Death Gȧap between Samsin and Gusamsin.' }
 		],
 		aliases: [
-			'Gȧp',
+			'Gȧap',
 			'Gap',
 			'gap',
 			'Gawp',
 			'ᄀᆞᆸ',
-			'the Gȧp',
+			'the Gȧap',
 			'spiritual barrier',
 			'realm barrier'
 		]
@@ -13239,23 +13311,23 @@ export const CONCEPTS: Person[] = [
 		kingdom: 'other',
 		groups: ['musok'],
 		color: '#6b3a4a',
-		title: 'A shamanic rite that works a Gȧp',
-		tagline: 'Knife, drum, song. The mudang crosses a Gȧp — or tries to raise one.',
-		quote: 'You do not pray at a Gȧp. You cut one, or you hold one.',
+		title: 'A shamanic rite that works a Gȧap',
+		tagline: 'Knife, drum, song. The mudang crosses a Gȧap — or tries to raise one.',
+		quote: 'You do not pray at a Gȧap. You cut one, or you hold one.',
 		nature:
-			'Gŭt (굿) is the shamanic ritual of the huts. Spell it Gŭt. A mudang does not only call a god into the room. During the gut she works a Gȧp: she tries to cross a barrier that already stands between realms, or to erect a new Gȧp where the living and the dead, birth and early death, are too close. The knife, the drum, and the song are tools for that crossing. Fail, and the house stays open. Hold, and a Gȧp the family cannot see is what they paid for.',
-		arc: 'Bari walked the road first; every gut after her hangs her knife. Samsin’s births and Kangrim’s fetches are what the roads look like when no mudang is holding the line. In Goguryeo the Gukmu keeps the crown’s gut. In Baekje each clan keeps its own. In Silla the yards and the mountains keep theirs while the bone ranks fund temples. A gut that only entertains is theatre. A gut that matters leaves a Gȧp standing when the drum stops.',
+			'Gŭt (굿) is the shamanic ritual of the huts. Spell it Gŭt. A mudang does not only call a god into the room. During the gut she works a Gȧap: she tries to cross a barrier that already stands between realms, or to erect a new Gȧap where the living and the dead, birth and early death, are too close. The knife, the drum, and the song are tools for that crossing. Fail, and the house stays open. Hold, and a Gȧap the family cannot see is what they paid for.',
+		arc: 'Bari walked the road first; every gut after her hangs her knife. Samsin’s births and Kangrim’s fetches are what the roads look like when no mudang is holding the line. In Goguryeo the Gukmu keeps the crown’s gut. In Baekje each clan keeps its own. In Silla the yards and the mountains keep theirs while the bone ranks fund temples. A gut that only entertains is theatre. A gut that matters leaves a Gȧap standing when the drum stops.',
 		events: [
 			{ label: 'Bari’s return becomes the pattern every later gut descends from.' },
-			{ label: 'A birth gut attempts a Birth–Death Gȧp between Samsin and Gusamsin.' },
-			{ year: 642, label: 'Yeon spares the Gukmu — the crown’s mouth for the gut that holds Goguryeo’s Gȧps.' }
+			{ label: 'A birth gut attempts a Birth–Death Gȧap between Samsin and Gusamsin.' },
+			{ year: 642, label: 'Yeon spares the Gukmu — the crown’s mouth for the gut that holds Goguryeo’s Gȧaps.' }
 		],
 		aliases: ['Gŭt', 'Gut', 'gut', '굿', 'shamanic ritual', 'mudang rite', 'the gut']
 	},
 	{
 		id: 'gap-heaven-earth',
 		avatar: '/cpt_gap_heaven_earth.jpg',
-		name: 'Heaven–Earth Gȧp',
+		name: 'Heaven–Earth Gȧap',
 		korean: '천지ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13268,24 +13340,24 @@ export const CONCEPTS: Person[] = [
 		title: 'The first great seal — raised by Heaven–Earth King',
 		tagline: 'When two suns and two moons still shared one road, he cut heaven from earth.',
 		nature:
-			'The Heaven–Earth Gȧp is the barrier Heaven–Earth King raises while living spirits and people still walk the same road under two suns and two moons. Spell it Gȧp. It is the first of the named seals: heaven above, earth below, no longer one mixed court.',
-		arc: 'Before the flower wager, before Daebyul takes the dead and Sobyul the living, the retired king’s earlier work is this Gȧp. Hannim stays above it. The Three Realms arrange themselves under it. Later guts remember the cut even when they cannot name the king who made it.',
+			'The Heaven–Earth Gȧap is the barrier Heaven–Earth King raises while living spirits and people still walk the same road under two suns and two moons. Spell it Gȧap. It is the first of the named seals: heaven above, earth below, no longer one mixed court.',
+		arc: 'Before the flower wager, before Daebyul takes the dead and Sobyul the living, the retired king’s earlier work is this Gȧap. Hannim stays above it. The Three Realms arrange themselves under it. Later guts remember the cut even when they cannot name the king who made it.',
 		events: [
-			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧp.' },
+			{ label: 'Heaven–Earth King raises the Heaven–Earth Gȧap.' },
 			{ label: 'He retires. The twins inherit living and dead beneath that seal.' }
 		],
 		aliases: [
-			'Heaven–Earth Gȧp',
+			'Heaven–Earth Gȧap',
 			'Heaven-Earth Gap',
 			'Heaven Earth Gap',
 			'천지ᄀᆞᆸ',
-			'HEK’s Gȧp'
+			'HEK’s Gȧap'
 		]
 	},
 	{
 		id: 'gap-over-under',
 		avatar: '/cpt_gap_over_under.jpg',
-		name: 'Overworld–Underworld Gȧp',
+		name: 'Overworld–Underworld Gȧap',
 		korean: '이승저승ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13298,24 +13370,24 @@ export const CONCEPTS: Person[] = [
 		title: 'The border of 이승 and 저승 — set by Daebyul and Sobyul',
 		tagline: 'After the flower wager, the brothers finish the wall between warm and cold.',
 		nature:
-			'The Overworld–Underworld Gȧp is the barrier between the Land of the Living (이승) and the Land of the Dead (저승). Spell it Gȧp. Daebyul and Sobyul raise it together after the flower wager splits their father’s charge: one keeps the warm side, one the cold, and the Gȧp is what stops the two courts from bleeding back into one road.',
-		arc: 'Sobyul takes 이승 by a cheat and still cannot govern ghosts cleanly. Daebyul takes 저승 and makes the law below run clear. The Gȧp between them is the agreement neither brother says aloud. Kangrim and Haewonmek fetch across it. A gut that tries to cross it without leave is what gets a house talked about.',
+			'The Overworld–Underworld Gȧap is the barrier between the Land of the Living (이승) and the Land of the Dead (저승). Spell it Gȧap. Daebyul and Sobyul raise it together after the flower wager splits their father’s charge: one keeps the warm side, one the cold, and the Gȧap is what stops the two courts from bleeding back into one road.',
+		arc: 'Sobyul takes 이승 by a cheat and still cannot govern ghosts cleanly. Daebyul takes 저승 and makes the law below run clear. The Gȧap between them is the agreement neither brother says aloud. Kangrim and Haewonmek fetch across it. A gut that tries to cross it without leave is what gets a house talked about.',
 		events: [
 			{ label: 'The flower wager splits living and dead.' },
-			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧp.' }
+			{ label: 'Daebyul and Sobyul set the Overworld–Underworld Gȧap.' }
 		],
 		aliases: [
-			'Overworld–Underworld Gȧp',
+			'Overworld–Underworld Gȧap',
 			'Overworld-Underworld Gap',
-			'Living–Dead Gȧp',
+			'Living–Dead Gȧap',
 			'이승저승ᄀᆞᆸ',
-			'이승–저승 Gȧp'
+			'이승–저승 Gȧap'
 		]
 	},
 	{
 		id: 'gap-birth-death',
 		avatar: '/cpt_gap_birth_death.jpg',
-		name: 'Birth–Death Gȧp',
+		name: 'Birth–Death Gȧap',
 		korean: '생사ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13328,23 +13400,23 @@ export const CONCEPTS: Person[] = [
 		title: 'The seal between Samsin and Gusamsin — attempted at every birth',
 		tagline: 'During the gut a shaman tries to raise it. Hold, and the life flower stays warm.',
 		nature:
-			'The Birth–Death Gȧp is the barrier a mudang tries to erect between Samsin (life and birth) and Gusamsin (the early dead). Spell it Gȧp. It is not a god’s finished wall. It is the work of a gut at a birth: keep the life flower on Samsin’s side, and keep Gusamsin’s road shut until fifteen.',
-		arc: 'Heaven–Earth King once made the sisters grow one flower each. Samsin won birth; Gusamsin kept the children who never reach fifteen. Every later birth gut is a smaller echo of that cut. The shaman drums, knives, and sings to raise a Birth–Death Gȧp for this child, this house, this night. When it holds, the grandmothers say Samsin Halmang came. When it fails, Gusamsin Halmang already has a name.',
+			'The Birth–Death Gȧap is the barrier a mudang tries to erect between Samsin (life and birth) and Gusamsin (the early dead). Spell it Gȧap. It is not a god’s finished wall. It is the work of a gut at a birth: keep the life flower on Samsin’s side, and keep Gusamsin’s road shut until fifteen.',
+		arc: 'Heaven–Earth King once made the sisters grow one flower each. Samsin won birth; Gusamsin kept the children who never reach fifteen. Every later birth gut is a smaller echo of that cut. The shaman drums, knives, and sings to raise a Birth–Death Gȧap for this child, this house, this night. When it holds, the grandmothers say Samsin Halmang came. When it fails, Gusamsin Halmang already has a name.',
 		events: [
 			{ label: 'Heaven–Earth King names Samsin and Gusamsin after the flower contest.' },
-			{ label: 'Birth guts attempt a Birth–Death Gȧp between them.' }
+			{ label: 'Birth guts attempt a Birth–Death Gȧap between them.' }
 		],
 		aliases: [
-			'Birth–Death Gȧp',
+			'Birth–Death Gȧap',
 			'Birth-Death Gap',
 			'생사ᄀᆞᆸ',
-			'Samsin–Gusamsin Gȧp'
+			'Samsin–Gusamsin Gȧap'
 		]
 	},
 	{
 		id: 'gap-human-spirit',
 		avatar: '/cpt_gap_human_spirit.jpg',
-		name: 'Human–Spirit Gȧp',
+		name: 'Human–Spirit Gȧap',
 		korean: '인령ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13355,24 +13427,24 @@ export const CONCEPTS: Person[] = [
 		groups: ['gaps'],
 		color: '#5a4a6b',
 		title: 'People from spirits — raised by Daebyul',
-		tagline: 'The dead stop walking the living road. Spell it Gȧp.',
+		tagline: 'The dead stop walking the living road. Spell it Gȧap.',
 		nature:
-			'The Human–Spirit Gȧp is the barrier Daebyul raises so ordinary people and spirits no longer share one road. Spell it Gȧp. Before it, ghosts and neighbours could not be told apart. After it, the living yard is for the living, and the night road is for the dead.',
-		arc: 'When Sobyul cannot quiet the talking dead among the living, Daebyul comes up and finishes the cut. The Human–Spirit Gȧp is that work. Kangrim and Haewonmek fetch across it. A gut that tries to open it without leave is what a village remembers.',
+			'The Human–Spirit Gȧap is the barrier Daebyul raises so ordinary people and spirits no longer share one road. Spell it Gȧap. Before it, ghosts and neighbours could not be told apart. After it, the living yard is for the living, and the night road is for the dead.',
+		arc: 'When Sobyul cannot quiet the talking dead among the living, Daebyul comes up and finishes the cut. The Human–Spirit Gȧap is that work. Kangrim and Haewonmek fetch across it. A gut that tries to open it without leave is what a village remembers.',
 		events: [
-			{ label: 'Daebyul raises the Human–Spirit Gȧp so spirits leave the living road.' }
+			{ label: 'Daebyul raises the Human–Spirit Gȧap so spirits leave the living road.' }
 		],
 		aliases: [
-			'Human–Spirit Gȧp',
+			'Human–Spirit Gȧap',
 			'Human-Spirit Gap',
 			'인령ᄀᆞᆸ',
-			'People–Spirit Gȧp'
+			'People–Spirit Gȧap'
 		]
 	},
 	{
 		id: 'gap-human-nature',
 		avatar: '/cpt_gap_human_nature.jpg',
-		name: 'Human–Nature Gȧp',
+		name: 'Human–Nature Gȧap',
 		korean: '인자연ᄀᆞᆸ',
 		entity: 'concept',
 		conceptKind: 'idea',
@@ -13383,18 +13455,18 @@ export const CONCEPTS: Person[] = [
 		groups: ['gaps'],
 		color: '#4a6b4a',
 		title: 'People from speaking nature — raised by Daebyul',
-		tagline: 'Trees, stones, and beasts fall quiet. Spell it Gȧp.',
+		tagline: 'Trees, stones, and beasts fall quiet. Spell it Gȧap.',
 		nature:
-			'The Human–Nature Gȧp is the barrier Daebyul raises so the living world stops answering in human words. Spell it Gȧp. Before it, trees argued and stones warned. After it, nature keeps its own counsel, and people keep theirs.',
-		arc: 'Sobyul begs help with the talking wilderness he cannot govern. Daebyul sets the Human–Nature Gȧp. The beasts go mute to human ears. The chronicle’s remaining speaking animals are the ones that crossed before the seal, or the ones a gut forces through it.',
+			'The Human–Nature Gȧap is the barrier Daebyul raises so the living world stops answering in human words. Spell it Gȧap. Before it, trees argued and stones warned. After it, nature keeps its own counsel, and people keep theirs.',
+		arc: 'Sobyul begs help with the talking wilderness he cannot govern. Daebyul sets the Human–Nature Gȧap. The beasts go mute to human ears. The chronicle’s remaining speaking animals are the ones that crossed before the seal, or the ones a gut forces through it.',
 		events: [
-			{ label: 'Daebyul raises the Human–Nature Gȧp; the talking trees fall quiet.' }
+			{ label: 'Daebyul raises the Human–Nature Gȧap; the talking trees fall quiet.' }
 		],
 		aliases: [
-			'Human–Nature Gȧp',
+			'Human–Nature Gȧap',
 			'Human-Nature Gap',
 			'인자연ᄀᆞᆸ',
-			'People–Nature Gȧp'
+			'People–Nature Gȧap'
 		]
 	},
 	{
@@ -14321,18 +14393,18 @@ export const CONCEPTS: Person[] = [
 		ideology: 'Restoration of a deposed line',
 		ideologyNote: 'Not a rebellion with a programme: a list of names the Council crossed out, and the one prince who might write them back in.',
 		nature: 'The song calls them goblins: the Old Man Tree, the Rock Lady, three rascal brothers, and Gildal who took human shape. The truth is a culvert choked with reeds where the stream goes in below the west wall, and a storehouse full of people the purge left behind. Fifty men watch the top of the wall; nobody looks at the bottom. They wear masks because a child of the list cannot be registered, buried or seen. They keep a count and a patience, and they do their miracles a season at a time.',
-		arc: 'When the Harmony Council deposes King Jinji, Suulbu runs the purge: first the king’s guards, then the men who voted against, then anyone with “Jinji’s man” written beside his name. Their orphans and widows go into the Hwangchun reeds. Gildal, six when his father was hanged, grows up to be the best bridge builder in Silla and finds Jinji’s son Yongsu on a river bank at fifteen. He calls him Majesty and takes him under the wall. Duduri is his second. The forty raise the Ghost Bridge in one night and take no coin for it. Chunmyung follows Yongsu down the culvert, means to tell her father, and does not. Suulbu takes Duduri and has him killed. When the red-mask boy is caught and says too much in the Council’s cellar, Gildal leaves his gate to carry him out and dies in Bihyung’s arms on the south road. Up in the city a madman screams a king’s name, and under the bridges the masks understand: stay down.',
+		arc: 'When the Harmony Council deposes King Jinji, Suul runs the purge: first the king’s guards, then the men who voted against, then anyone with “Jinji’s man” written beside his name. Their orphans and widows go into the Hwangchun reeds. Gildal, six when his father was hanged, grows up to be the best bridge builder in Silla and finds Jinji’s son Yongsu on a river bank at fifteen. He calls him Majesty and takes him under the wall. Duduri is his second. The forty raise the Ghost Bridge in one night and take no coin for it. Chunmyung follows Yongsu down the culvert, means to tell her father, and does not. Suul takes Duduri and has him killed. When the red-mask boy is caught and says too much in the Council’s cellar, Gildal leaves his gate to carry him out and dies in Bihyung’s arms on the south road. Up in the city a madman screams a king’s name, and under the bridges the masks understand: stay down.',
 		events: [
-			{ year: 579, label: 'Jinji is deposed; Suulbu’s purge hangs his guards and lists their families.' },
+			{ year: 579, label: 'Jinji is deposed; Suul’s purge hangs his guards and lists their families.' },
 			{ year: 596, label: 'Gildal finds Yongsu on the river bank and brings him under the west wall.' },
 			{ year: 602, label: 'The forty raise the Ghost Bridge in a night; Chunmyung comes down the culvert and keeps the secret.' },
-			{ year: 602, label: 'Suulbu takes Duduri, Gildal’s second, and has him killed.' },
+			{ year: 602, label: 'Suul takes Duduri, Gildal’s second, and has him killed.' },
 			{ year: 602, label: 'The red-mask boy is caught; Gildal carries him out and dies on the south road in Bihyung’s arms.' }
 		],
 		orgChart: [
 			{ id: 'yongsu', role: 'The prince they wait for · Jinji’s son', reportsTo: null },
 			{ id: 'gildal', role: 'Bridge builder · leads the forty', reportsTo: 'yongsu' },
-			{ id: 'duduri', role: 'Second · the one Suulbu takes', reportsTo: 'gildal' },
+			{ id: 'duduri', role: 'Second · the one Suul takes', reportsTo: 'gildal' },
 			{ id: 'gwija_elder', role: 'Keeps the count · Jinji’s door guard', reportsTo: 'yongsu' },
 			{ id: 'gwija_mother', role: 'The Mother in the Reeds', reportsTo: 'gwija_elder' },
 			{ id: '_gwija-fox', role: '여우탈 · Fox mask · the miracles', reportsTo: 'gwija_elder' },
@@ -14731,6 +14803,80 @@ export const CONCEPTS: Person[] = [
 		family: [{ id: 'ondal', role: 'Son' }],
 		aliases: ["Ondal's Mother", '온달의 어머니']
 	},
+	{
+		id: 'wolseong-mudang',
+		gender: 'f',
+		name: 'The Mudang of the Moon Palace',
+		korean: '월성의 무당',
+		kingdom: 'silla',
+		tagline: 'Eighty, paid by four kings, and in no hurry for a fifth.',
+		quote: 'Build it again, then. We’ll be around.',
+		voice: 'Slow, dry, asks the question under the question. 반말. Never explains a rite; sets a bowl down and lets it be asked about.',
+		arc: 'The Moon Palace’s old shaman (the chronicle’s). The night the kite puts the star back up she climbs the wall to Gu Jincheon with a bowl of rice wine for the spool, asks him what he put up there, and says somebody will have to settle up for the ground the star came down on. By morning it is Hangyul.',
+		family: [],
+		aliases: ['The Mudang of the Moon Palace', '월성의 무당', 'the old mudang']
+	},
+	{
+		id: 'yeogang',
+		gender: 'm',
+		name: 'Yeo Gang',
+		korean: '여강',
+		hanja: '黎剛',
+		kingdom: 'goguryeo',
+		title: 'Officer of Yodong, of Ye blood',
+		tagline: 'Carried the mallet that missed one emperor, and hit the wrong man for the second.',
+		quote: 'The wrong man.',
+		voice: 'Long, slow, coast-bred patience. Few words, an object in every sentence. 하오체 with strangers; the east-coast habit of keeping things.',
+		arc: 'The chronicle’s. An officer of the Yodong garrison from the old Ye coast, who takes the Qin mallet down from the Holy King’s shrine and walks it into the Tang earth-carrying line at dawn. He swings at the man in the imperial yellow, who is an old sergeant wearing the emperor’s cloak. Taizong lets him go. The fire takes the records on the twelfth day.',
+		aliases: ['Yeo Gang', '여강', '黎剛', 'the Ye officer']
+	},
+	// Tales from the Margins (docs/brain/story/tales-from-the-margins.md)
+	{
+		id: 'yeoksa',
+		gender: 'm',
+		name: 'Changhae Yeoksa',
+		korean: '창해역사',
+		hanja: '滄海力士',
+		title: 'Strongman of the Blue Sea · Yeo Yongsa of Gangneung',
+		kingdom: 'other',
+		tagline: 'Born in a bucket, and swung the mallet that missed the First Emperor.',
+		quote: 'The horses were walking wrong.',
+		voice:
+			'Slow, plain, and unbothered by what other people find strange. Says what he sees and defers to the clever man who paid for the iron. Korean: 해요체 to strangers, 반말 only with Granny.',
+		arc: 'Egg in a well-bucket on the Ye coast (Gangneung telling, with the egg our own); raised by an old woman; never crossed a ridge. Went west with Zhang Liang, struck the wrong carriage at Bolangsha in 218 BC (Shiji, where he has no name), and then the record falls silent. Our telling sends him home on foot with the mallet, which the Ye hang in the tiger hall.',
+		family: [{ id: 'yeoksa-granny', role: 'Foster mother' }],
+		aliases: ['Changhae Yeoksa', '창해역사', '滄海力士', 'Yeo Yongsa', '여용사', 'Strongman of the Blue Sea']
+	},
+	{
+		id: 'yeoksa-granny',
+		gender: 'f',
+		name: 'Yeoksa’s Granny',
+		korean: '역사의 할멈',
+		kingdom: 'other',
+		tagline: 'Washed greens in the river, and kept what came down it.',
+		quote: 'Everyone I’ve sent over a hill came back a different size.',
+		voice: 'Blunt, practical, loves by packing bags. 반말. Asks nothing she would rather not be told.',
+		arc: 'The old woman of the Ye coast who lifts the bucket out of the river. Gives the boy three pairs of sandals and no instructions.',
+		family: [{ id: 'yeoksa', role: 'Foster son' }],
+		aliases: ['Yeoksa’s Granny', '역사의 할멈']
+	},
+	{
+		id: 'zhangliang',
+		gender: 'm',
+		name: 'Zhang Liang',
+		korean: '장량',
+		hanja: '張良',
+		chinese: { latin: 'Zhāng Liáng', hangul: '장량' },
+		title: 'Marquis of Liu · Zifang (子房)',
+		kingdom: 'other',
+		died: -186,
+		tagline: 'A nobleman of Han who knocked on the First Emperor’s door for ten years.',
+		quote: 'I was wrong about the carriage.',
+		voice:
+			'Courteous, ruined, exact. Speaks in doors and debts and lets the other man work out the rest. Sure of what emperors do; wrong once, and says so. Korean: 하오체.',
+		arc: 'Shiji, Hereditary House of the Marquis of Liu: his family served Han for five generations; Qin ended it; he spent the fortune on finding a strongman and had a 120-jin iron mallet made. At Bolangsha, 218 BC, it hit a spare carriage. He took another name and hid in Xiapi, and later became Gaozu’s counsellor. The Korean tales place the meeting with the strongman at Gangneung.',
+		aliases: ['Zhang Liang', '장량', '張良', 'Jang Ryang', '장자방', 'Zifang']
+	},
 	// the south before the kingdoms: sodo, the Heaven Lord, iron, beads (samhanCulture.ts)
 	...SAMHAN_CULTURE
 ];
@@ -14868,14 +15014,14 @@ export const GROUPS: Person[] = [
 	},
 	{
 		id: 'gaps',
-		name: 'The Gȧps',
+		name: 'The Gȧaps',
 		korean: 'ᄀᆞᆸ들',
 		entity: 'group',
 		kingdom: 'other',
 		title: 'Named barriers between realms',
-		tagline: 'Heaven–Earth · Over–Under · Birth–Death · Human–Spirit · Human–Nature. Always Gȧp, said Gawp.',
-		arc: 'A list of the chronicle’s named Gȧps. Heaven–Earth King raises the Heaven–Earth Gȧp. Daebyul and Sobyul set the Overworld–Underworld Gȧp between 이승 and 저승. Daebyul alone raises the Human–Spirit Gȧp and the Human–Nature Gȧp so people, spirits, and speaking wilderness no longer share one road. At births, shamans attempt a Birth–Death Gȧp between Samsin and Gusamsin. A gut is how a mudang crosses or erects one. Spell every seal Gȧp.',
-		aliases: ['The Gȧps', 'The Gaps', 'Gȧps', 'Gaps', 'ᄀᆞᆸ들', 'named Gȧps']
+		tagline: 'Heaven–Earth · Over–Under · Birth–Death · Human–Spirit · Human–Nature. Always Gȧap, said Gawp.',
+		arc: 'A list of the chronicle’s named Gȧaps. Heaven–Earth King raises the Heaven–Earth Gȧap. Daebyul and Sobyul set the Overworld–Underworld Gȧap between 이승 and 저승. Daebyul alone raises the Human–Spirit Gȧap and the Human–Nature Gȧap so people, spirits, and speaking wilderness no longer share one road. At births, shamans attempt a Birth–Death Gȧap between Samsin and Gusamsin. A gut is how a mudang crosses or erects one. Spell every seal Gȧap.',
+		aliases: ['The Gȧaps', 'The Gaps', 'Gȧaps', 'Gaps', 'ᄀᆞᆸ들', 'named Gȧaps']
 	},
 	{
 		id: 'buddhistgods',
@@ -15083,17 +15229,20 @@ export const GROUPS: Person[] = [
 	},
 	{
 		id: 'divinewarriors',
-		avatar: '/grp_fourfuries.jpg',
-		name: 'The Three Divine Warriors',
+		avatar: '/grp_threewarriors.jpg',
+		name: 'The Elemental Warriors',
 		korean: '삼신장',
 		hanja: '三神將',
 		entity: 'group',
 		kingdom: 'tamla',
-		title: 'The Heaven–Earth King’s warriors',
-		tagline: 'Byurak, Uré and Hwaduk — the lightning, the thunder and the fire.',
+		title: 'The Heaven–Earth King’s warriors, who bring lightning, thunder and fire to earth',
+		tagline: 'Byurak, Uré and Hwaduk — the lightning, the thunder and the fire. Each brings their element down to earth.',
 		arc: 'The storm the Heaven–Earth King brings down on Sumyung Jangja: lightning first, thunder after it, then a fire that will not stop at the gate. In Hanul they stand at his side, as Hwanung’s three ministers stand at Hwanung’s. (The Jeju song 「천지왕본풀이」 has heaven send lightning, thunder and fire on the miser, and the names 벼락장군, 우레사자 and 화덕진군 are old in the rites. Gathering them as three named warriors, and the marriage of the lightning and the thunder, are the chronicle’s.)',
-		stills: ['/pantheon-cloud-storm.jpg', '/pantheon-hek-furies.jpg'],
+		stills: ['/grp_threewarriors.jpg', '/grp_threewarriors-cloud.jpg'],
 		aliases: [
+			'Elemental Warriors',
+			'The Elemental Warriors',
+			'Three Elemental Warriors',
 			'Three Divine Warriors',
 			'The Three Divine Warriors',
 			'Divine Warriors',
@@ -15105,14 +15254,17 @@ export const GROUPS: Person[] = [
 	},
 	{
 		id: 'divineministers',
-		name: 'The Three Divine Ministers',
+		name: 'The Elemental Ministers',
 		korean: '풍백·우사·운사',
 		entity: 'group',
 		kingdom: 'joseon',
-		title: 'Hwanung’s ministers',
-		tagline: 'Pungbek, Usa and Unsa — the wind, the rain and the clouds.',
-		arc: 'The three who came down with Hwanung to Mount Taebek. Through them he took charge of grain, life, sickness, punishment, and good and evil: three hundred and sixty human matters. In Hanul they stand at Hwanung’s side, as the Three Divine Warriors stand at the Heaven–Earth King’s. (Record: Samguk Yusa 1 names the Earl of the Wind, the Master of Rain and the Master of Clouds. Their faces, dress and tempers are the chronicle’s.)',
+		title: 'Hwanung’s ministers, who bring wind, rain and clouds to earth',
+		tagline: 'Pungbek, Usa and Unsa — the wind, the rain and the clouds. Each brings their element down to earth.',
+		arc: 'The three who came down with Hwanung to Mount Taebek. Through them he took charge of grain, life, sickness, punishment, and good and evil: three hundred and sixty human matters. In Hanul they stand at Hwanung’s side, as the Elemental Warriors stand at the Heaven–Earth King’s. (Record: Samguk Yusa 1 names the Earl of the Wind, the Master of Rain and the Master of Clouds. Their faces, dress and tempers are the chronicle’s.)',
 		aliases: [
+			'Elemental Ministers',
+			'The Elemental Ministers',
+			'Three Elemental Ministers',
 			'Three Divine Ministers',
 			'The Three Divine Ministers',
 			'Divine Ministers',
@@ -15227,7 +15379,7 @@ export const GROUPS: Person[] = [
 		kingdom: 'silla',
 		title: 'First chair of the Harmony Council',
 		tagline: 'The sleeve that opens the vote — from Guhae’s long chair to Gaewon after the war.',
-		arc: '상대등. One chair, a line of men: Guhae, Geochilbu, Suulbu, Eulje, Supum, Bidam, Alchun, Yushin, Gaewon. The Council is unanimous or it is nothing. The chair keeps the tea and names the count. After the Secretariat, the chair is still there. The consequences have moved.',
+		arc: '상대등. One chair, a line of men: Guhae, Geochil, Suul, Eulje, Supum, Bidam, Alchun, Yushin, Gaewon. The Council is unanimous or it is nothing. The chair keeps the tea and names the count. After the Secretariat, the chair is still there. The consequences have moved.',
 		aliases: ['High Councillors', 'The High Councillors', '상대등', '上大等']
 	},
 	{
@@ -15326,22 +15478,49 @@ export const GROUPS: Person[] = [
 		entity: 'group',
 		kingdom: 'gaya',
 		title: 'The nine gan who raised the egg at Gujibong',
-		tagline: 'Nine unnamed headmen, one gold egg — Gaya begins as a circle, not a name-list.',
-		arc: 'The record keeps the number and loses the names. Nine gan gather on Gujibong, a gold box of eggs comes down, and the first to hatch is Suro. The other eggs walk other valleys. The nine stay the circle that made a king; the annal never writes who they were.',
+		tagline: 'Ado, Yeodo, Pido, Odo, Yusu, Yucheon, Sincheon, Ocheon, Singwi: nine headmen, one gold egg.',
+		arc: 'Nine gan gather on Gujibong, sing the turtle song, and a gold box of six eggs comes down; the first to hatch is Suro. The Garakgukgi keeps all nine names, and how Suro later renamed them in better characters once he had a queen and a court.',
 		events: [{ year: 42, label: 'Nine headmen receive the gold box at Gujibong; Suro hatches and is king.' }],
 		orgChart: [
 			{ id: 'suro', role: 'King · first egg', reportsTo: null },
-			{ id: '_seat-1', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-2', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-3', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-4', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-5', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-6', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-7', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-8', role: 'Headman · unnamed', reportsTo: 'suro' },
-			{ id: '_seat-9', role: 'Headman · unnamed', reportsTo: 'suro' }
+			{ id: '_seat-1', role: 'Headman · Ado-gan 아도간', reportsTo: 'suro' },
+			{ id: '_seat-2', role: 'Headman · Yeodo-gan 여도간', reportsTo: 'suro' },
+			{ id: '_seat-3', role: 'Headman · Pido-gan 피도간', reportsTo: 'suro' },
+			{ id: '_seat-4', role: 'Headman · Odo-gan 오도간', reportsTo: 'suro' },
+			{ id: '_seat-5', role: 'Headman · Yusu-gan 유수간', reportsTo: 'suro' },
+			{ id: '_seat-6', role: 'Headman · Yucheon-gan 유천간', reportsTo: 'suro' },
+			{ id: '_seat-7', role: 'Headman · Sincheon-gan 신천간', reportsTo: 'suro' },
+			{ id: '_seat-8', role: 'Headman · Ocheon-gan 오천간', reportsTo: 'suro' },
+			{ id: '_seat-9', role: 'Headman · Singwi-gan 신귀간', reportsTo: 'suro' }
 		],
-		aliases: ['Nine Headmen', 'The Nine Headmen', '구간', '九干', 'nine gan', 'nine headmen']
+		aliases: ['Nine Headmen', 'The Nine Headmen', 'Nine Chieftains', 'Nine Chieftains of Gaya', 'The Nine Chieftains of Gaya', '구간', '九干', 'nine gan', 'nine headmen']
+	},
+	{
+		id: 'sixgayakings',
+		historical: true,
+		name: 'The Six Kings of Gaya',
+		korean: '육가야 시조',
+		hanja: '六伽耶始祖',
+		entity: 'group',
+		kingdom: 'gaya',
+		title: 'The six golden eggs, and the kings who hatched from them',
+		tagline: 'Six eggs in a gold box on Gujibong; Suro first, five more for five Gaya.',
+		arc: 'The Garakgukgi has six golden eggs hatch on Gujibong: Suro takes Geumgwan, and the other five go to be lords of the five Gaya. It names none of the five. Daegaya’s founder Ijinasi is named in the Samguk Sagi; the other four names come from clan genealogies and later lists.',
+		events: [{ year: 42, label: 'Six golden eggs hatch at Gujibong; Suro is king of Geumgwan, the other five go to the five Gaya.' }],
+		aliases: ['Six Kings of Gaya', 'The Six Kings of Gaya', 'Six Gaya Kings', 'Six Kings', '육가야 시조', '육가야 왕', '六伽耶始祖']
+	},
+	{
+		id: 'jumongcompanions',
+		historical: true,
+		name: 'Jumong’s Companions',
+		korean: '주몽의 동지',
+		entity: 'group',
+		kingdom: 'goguryeo',
+		title: 'The three who fled Buyeo with him, and the three he met on the way',
+		tagline: 'Oi, Mari, Hyupbo out of Buyeo; Jaesa, Mukgeo, Mugol at Motun valley.',
+		arc: 'Three men run from Buyeo with Jumong. At Motun valley he meets three more, one in hemp, one in patches, one in waterweed, and gives each a surname on the spot. Six names, and a kingdom at Jolbon.',
+		events: [{ year: -37, label: 'Flee Buyeo with Jumong; meet him at Motun valley; Goguryeo is founded at Jolbon.' }],
+		aliases: ['Jumong’s Companions', "Jumong's Companions", 'Jumong Companions', '주몽의 동지']
 	},
 	{
 		id: 'fivechieftains',
@@ -15519,6 +15698,9 @@ export const GROUPS: Person[] = [
 export const CLANS: Person[] = [
 	{
 		id: 'clan-yeon', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_yeon.jpg?v=1794205157026',
+		crest: '/crests/clans/yeon.png',
+		crestNote: 'A crow in the ring of a ring-pommel sword (환두대도), for the salt, the iron and the crow-stamped blades of the Yeon, on a pentagon shield, the chronicle’s sign for Goguryeo. Ink on white. The crest is the chronicle’s invention. Modern Yeon crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '환두대도 고리 안의 까마귀. 소금과 쇠, 까마귀를 새긴 칼의 연씨다. 오각 방패는 연대기가 고구려에 붙인 표지다. 흰 바탕에 먹빛. 문장은 연대기가 지어낸 것이다. 오늘날 연씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Yeon',
 		korean: '연씨',
 		hanja: '淵氏',
@@ -15531,16 +15713,22 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-gyeongju-kim', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_gyeongju_kim.jpg?v=1794205154705',
-		name: 'Surabol Kim',
-		korean: '경주 김씨',
-		hanja: '徐羅伐 金氏',
+		crest: '/crests/clans/gyeongju-kim.png',
+		crestNote: 'The Silla gold crown: tree-shaped uprights and antlers, as on the crowns of Hwangnam-daechong and Cheonmachong, with a small gold tree (出) in each lobe. Crimson, after the king’s red. The crest is the chronicle’s invention. The frame, a four-lobed cloud cross on white, follows the general shape of the modern Gyeongju Kim crest and stands for Silla; the modern crest is recent, so the crown inside is drawn from the seventh century.',
+		crestNoteKo: '신라 금관. 출(出)자 모양 가지와 사슴뿔을 본떴고(황남대총, 천마총), 네 잎마다 작은 금빛 나무가 선다. 붉은색은 임금의 붉은 옷에서. 문장은 연대기가 지어낸 것이다. 흰 바탕의 네 잎 구름 틀은 오늘날 경주 김씨 문장의 큰 모양을 따른 것으로, 신라를 뜻한다. 오늘날의 문장은 근래 것이므로 안의 금관는 7세기에서 길어 왔다.',
+		name: 'Silla Kim',
+		korean: '신라 김씨',
+		hanja: '新羅 金氏',
 		entity: 'clan',
 		kingdom: 'silla',
-		title: 'Royal Kim line of Surabol (Alji)',
+		title: 'Royal Kim line of Silla (Alji)',
 		tagline: 'Alji’s house. Sacred Bone queens, then the True Bone line that finished Samhan.',
 		nature: 'The crown after the omen-kings is this house. Hyukgosé and Alyoung sit beside it as the sacred exception, egg and dragon, not as Kim. From Alji on, the royal family is these names: Jinhung, Sunduk, Jinduk, Gotaso, Munhee, Munmu. Sacred Bone while holiness still kept ordinary bone off the throne. True Bone when Chunchu broke that spell. Blood and marriage both count. Era identity is bon-gwan plus Kim. Later records call them Gyungju Kim (경주 김씨). The Gaya Kim line that came in with Golden Gaya’s surrender is a different house.',
 		arc: 'Jinpyung reigns for half a century and leaves three Sacred Bone daughters. Sunduk and Jinduk hold a holiness the country outgrows. Chunchu takes the first True Bone crown. Munmu finishes Samhan. The bone-rank story, told as this house’s names.',
 		aliases: [
+			'Silla Kim',
+			'Kim of Silla',
+			'신라 김씨',
 			'Surabol Kim',
 			'Kim of Surabol',
 			'Royal Silla Kim',
@@ -15558,6 +15746,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-lee', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_lee.jpg?v=1794205156192',
+		crest: '/crests/clans/surabol-lee.png',
+		crestNote: 'Mount Yang above the Alcheon stream: Alchun Yangsan-chon. White with indigo. The crest is the chronicle’s invention. The frame, a four-lobed cloud cross on white, follows the general shape of the modern Gyeongju Kim crest and stands for Silla; the modern crest is recent, so the motif inside is drawn from the seventh century.',
+		crestNoteKo: '양산 위로 알천이 흐른다(알천 양산촌). 흰 바탕에 남빛. 문장은 연대기가 지어낸 것이다. 흰 바탕의 네 잎 구름 틀은 오늘날 경주 김씨 문장의 큰 모양을 따른 것으로, 신라를 뜻한다. 오늘날의 문장은 근래 것이므로 안의 무늬는 7세기에서 길어 왔다.',
 		name: 'Surabol Lee',
 		korean: '경주 이씨',
 		hanja: '徐羅伐 李氏',
@@ -15570,6 +15761,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-choi', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_choi.jpg?v=1794205156003',
+		crest: '/crests/clans/surabol-choi.png',
+		crestNote: 'A tiger’s face, after the tiger guardians of the Silla zodiac and the tiger that won Alchun his Council mat: Dolsan Goheo-chon. White with tiger brown. The crest is the chronicle’s invention. The frame, a four-lobed cloud cross on white, follows the general shape of the modern Gyeongju Kim crest and stands for Silla; the modern crest is recent, so the motif inside is drawn from the seventh century.',
+		crestNoteKo: '호랑이 얼굴. 신라 십이지신의 호랑이와 알천에게 회의 자리를 얻어 준 호랑이에서 왔다(돌산 고허촌). 흰 바탕에 범빛 갈색. 문장은 연대기가 지어낸 것이다. 흰 바탕의 네 잎 구름 틀은 오늘날 경주 김씨 문장의 큰 모양을 따른 것으로, 신라를 뜻한다. 오늘날의 문장은 근래 것이므로 안의 무늬는 7세기에서 길어 왔다.',
 		name: 'Surabol Choi',
 		korean: '경주 최씨',
 		hanja: '徐羅伐 崔氏',
@@ -15582,6 +15776,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-jeong', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_jeong.jpg?v=1794205156171',
+		crest: '/crests/clans/surabol-jeong.png',
+		crestNote: 'A bundle of wooden slips (목간), after the writing slips found at Anapji and Hamanseong: Bonpi-bu keeps the registers. White with crimson. The crest is the chronicle’s invention. The frame, a four-lobed cloud cross on white, follows the general shape of the modern Gyeongju Kim crest and stands for Silla; the modern crest is recent, so the motif inside is drawn from the seventh century.',
+		crestNoteKo: '나무쪽(목간) 한 묶음. 안압지와 함안 성산산성에서 나온 글씨 쪽에서 왔고, 본피부가 장부를 맡는다. 흰 바탕에 붉은색. 문장은 연대기가 지어낸 것이다. 흰 바탕의 네 잎 구름 틀은 오늘날 경주 김씨 문장의 큰 모양을 따른 것으로, 신라를 뜻한다. 오늘날의 문장은 근래 것이므로 안의 무늬는 7세기에서 길어 왔다.',
 		name: 'Surabol Jung',
 		korean: '경주 정씨',
 		hanja: '徐羅伐 鄭氏',
@@ -15594,6 +15791,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-son', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_son.jpg?v=1794205156652',
+		crest: '/crests/clans/surabol-son.png',
+		crestNote: 'A great tree: Musan Daesu-chon, the Great Tree village. White with forest green. The crest is the chronicle’s invention. The frame, a four-lobed cloud cross on white, follows the general shape of the modern Gyeongju Kim crest and stands for Silla; the modern crest is recent, so the motif inside is drawn from the seventh century.',
+		crestNoteKo: '큰 나무(무산 대수촌). 흰 바탕에 숲빛 초록. 문장은 연대기가 지어낸 것이다. 흰 바탕의 네 잎 구름 틀은 오늘날 경주 김씨 문장의 큰 모양을 따른 것으로, 신라를 뜻한다. 오늘날의 문장은 근래 것이므로 안의 무늬는 7세기에서 길어 왔다.',
 		name: 'Surabol Son',
 		korean: '경주 손씨',
 		hanja: '徐羅伐 孫氏',
@@ -15606,6 +15806,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-bae', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_bae.jpg?v=1794205155953',
+		crest: '/crests/clans/surabol-bae.png',
+		crestNote: 'A gold mountain and the wall of its hill fort: Gumsan Gari-chon. White with teal grey. The crest is the chronicle’s invention. The frame, a four-lobed cloud cross on white, follows the general shape of the modern Gyeongju Kim crest and stands for Silla; the modern crest is recent, so the motif inside is drawn from the seventh century.',
+		crestNoteKo: '금빛 산과 산성의 성벽(금산 가리촌). 흰 바탕에 청회색. 문장은 연대기가 지어낸 것이다. 흰 바탕의 네 잎 구름 틀은 오늘날 경주 김씨 문장의 큰 모양을 따른 것으로, 신라를 뜻한다. 오늘날의 문장은 근래 것이므로 안의 무늬는 7세기에서 길어 왔다.',
 		name: 'Surabol Bae',
 		korean: '경주 배씨',
 		hanja: '徐羅伐 裴氏',
@@ -15618,6 +15821,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-surabol-seol', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_surabol_seol.jpg?v=1794205156480',
+		crest: '/crests/clans/surabol-seol.png',
+		crestNote: 'A long-necked Silla jar and the one smoke of the house’s six hearths: Myeonghwalsan Goya-chon. White with plum. The crest is the chronicle’s invention. The frame, a four-lobed cloud cross on white, follows the general shape of the modern Gyeongju Kim crest and stands for Silla; the modern crest is recent, so the motif inside is drawn from the seventh century.',
+		crestNoteKo: '목이 긴 신라 항아리와 여섯 아궁이가 함께 올리는 연기 한 줄(명활산 고야촌). 흰 바탕에 자주색. 문장은 연대기가 지어낸 것이다. 흰 바탕의 네 잎 구름 틀은 오늘날 경주 김씨 문장의 큰 모양을 따른 것으로, 신라를 뜻한다. 오늘날의 문장은 근래 것이므로 안의 무늬는 7세기에서 길어 왔다.',
 		name: 'Surabol Sul',
 		korean: '경주 설씨',
 		hanja: '徐羅伐 薛氏',
@@ -15630,6 +15836,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-geumgwan-kim', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_geumgwan_kim.jpg?v=1794205153544',
+		crest: '/crests/clans/geumgwan-kim.png',
+		crestNote: 'Twin fish round a flower, over an iron ingot (덩이쇠). Ingots are found by the hundred in Gaya tombs; the twin fish is the old sign of Gimhae, but nobody can date it to Suro’s time. The scalloped sun disc follows the general shape of the modern Gimhae Kim crest, which is recent; the motif is drawn from the Gaya age. Charcoal on white. The crest is the chronicle’s invention.',
+		crestNoteKo: '꽃을 사이에 둔 쌍어 아래 덩이쇠. 가야 무덤에서는 덩이쇠가 수백 개씩 나오고, 쌍어는 김해의 오래된 표지이지만 수로의 때까지 올려 잡을 근거는 없다. 물결무늬 해 모양 틀은 오늘날 김해 김씨 문장의 큰 모양을 따른 것이고, 그 문장은 근래 것이므로 안의 무늬는 가야 때에서 길어 왔다. 흰 바탕에 숯빛. 문장은 연대기가 지어낸 것이다.',
 		name: 'Gaya Kim',
 		korean: '김해 김씨 · 금관 김씨',
 		hanja: '加耶 金氏',
@@ -15650,6 +15859,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-buyeo', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_buyeo.jpg?v=1794205153572',
+		crest: '/crests/clans/buyeo.png',
+		crestNote: 'The Seven-Branched Sword, Baekje’s gift to Wa (Isonokami Shrine). Black on white, in the round frame of Baekje. The crest is the chronicle’s invention.',
+		crestNoteKo: '칠지도, 백제가 왜에 보낸 선물(이소노카미 신궁). 흰 바탕에 검정, 백제의 둥근 틀. 문장은 연대기가 지어낸 것이다.',
 		name: 'Buyeo',
 		korean: '부여',
 		hanja: '扶餘',
@@ -15662,6 +15874,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-satek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_satek.jpg?v=1794205155076',
+		crest: '/crests/clans/satek.png',
+		greatCrest: '/crests/baekje-clans/satek-crest.png',
+		crestNote: 'A censer phoenix, after the phoenix on the Gilt-bronze Incense Burner of Neungsan-ri. Purple for the first rank. The crest is the chronicle’s invention; the burner is real.',
+		crestNoteKo: '대향로의 봉황. 능산리 금동대향로 꼭대기의 봉황을 본떴다. 자줏빛은 첫째 품계. 문장은 연대기가 지어낸 것이고, 향로는 실제 유물이다.',
 		name: 'Satek',
 		korean: '사택',
 		hanja: '沙宅',
@@ -15674,6 +15890,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-yunbi', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_yunbi.jpg?v=1794205157115',
+		crest: '/crests/clans/yunbi.png',
+		greatCrest: '/crests/baekje-clans/yunbi-crest.png',
+		crestNote: 'A swallow: 燕 is the swallow. Sea green, for a harbour house. The crest is the chronicle’s invention.',
+		crestNoteKo: '제비. 燕은 제비다. 포구의 가문이라 바다빛 초록. 문장은 연대기가 지어낸 것이다.',
 		name: 'Yunbi',
 		korean: '연비',
 		hanja: '燕比',
@@ -15686,6 +15906,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-jinmo', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_jinmo.jpg?v=1794205155086',
+		crest: '/crests/clans/jinmo.png',
+		greatCrest: '/crests/baekje-clans/jinmo-crest.png',
+		crestNote: 'The end-tile lotus of Sabi, after the roof tiles of the palace and Busosan. Scarlet for the second rank. The crest is the chronicle’s invention; the tiles are real.',
+		crestNoteKo: '사비 막새의 연꽃. 궁과 부소산 기와를 본떴다. 붉은빛은 둘째 품계. 문장은 연대기가 지어낸 것이고, 기와는 실제 유물이다.',
 		name: 'Jinmo',
 		korean: '진모',
 		hanja: '眞牟',
@@ -15698,6 +15922,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-mokli', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_mokli.jpg?v=1794205155192',
+		crest: '/crests/clans/mokli.png',
+		greatCrest: '/crests/baekje-clans/mokli-crest.png',
+		crestNote: 'The silver cap flower (은화관식), which Baekje officials of the sixth rank and up wore (Samguk Sagi). It is also a budding tree, 木. The crest is the chronicle’s invention.',
+		crestNoteKo: '은화관식. 사비의 6품 이상 관리가 관에 꽂았다(삼국사기). 싹트는 나무, 곧 木이기도 하다. 문장은 연대기가 지어낸 것이다.',
 		name: 'Mokli',
 		korean: '목리',
 		hanja: '木刕',
@@ -15710,6 +15938,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-hae', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_hae.jpg?v=1794205154988',
+		crest: '/crests/clans/hae.png',
+		greatCrest: '/crests/baekje-clans/hae-crest.png',
+		crestNote: 'A sun ringed with flames, for 解 read as the native 해, sun (a reading, not settled). Deep blue. The crest is the chronicle’s invention.',
+		crestNoteKo: '불꽃에 둘러싸인 해. 解를 토박이말 해로 읽은 것이다(정설은 아니다). 짙은 남빛. 문장은 연대기가 지어낸 것이다.',
 		name: 'Hae',
 		korean: '해',
 		hanja: '解',
@@ -15722,6 +15954,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-baek', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_baek.jpg?v=1794205153460',
+		crest: '/crests/clans/baek.png',
+		greatCrest: '/crests/baekje-clans/baek-crest.png',
+		crestNote: 'The coin pattern, after the wuzhu bricks of Songsan-ri and the coins on King Muryeong’s land deed. Yellow, the colour of the lesser ranks. The crest is the chronicle’s invention.',
+		crestNoteKo: '오수전 무늬. 송산리 벽돌과 무령왕 매지권의 동전을 본떴다. 노랑은 낮은 품계의 빛. 문장은 연대기가 지어낸 것이다.',
 		name: 'Bek',
 		korean: '백',
 		hanja: '苩',
@@ -15734,6 +15970,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-guk', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_guk.jpg?v=1794205153449',
+		crest: '/crests/clans/guk.png',
+		greatCrest: '/crests/baekje-clans/guk-crest.png',
+		crestNote: 'The chimi, the roof ornament of halls of state, after the pieces from Busosan; 國 is the state. Cinnabar on yellow. The crest is the chronicle’s invention.',
+		crestNoteKo: '치미. 부소산에서 나온 관청 지붕 장식을 본떴다. 國은 나라다. 노랑 바탕에 주홍. 문장은 연대기가 지어낸 것이다.',
 		name: 'Guk',
 		korean: '국',
 		hanja: '國',
@@ -15746,6 +15986,10 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-ahn', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_ahn.jpg?v=1794205153561',
+		crest: '/crests/clans/ahn.png',
+		greatCrest: '/crests/baekje-clans/ahn-crest.png',
+		crestNote: 'A guardian-face tile, facing the viewer, to keep a hall from harm. Indigo on yellow. Ahn itself is the chronicle’s invention, and so is the crest.',
+		crestNoteKo: '정면을 보는 귀면와. 집을 지키는 얼굴이다. 노랑 바탕에 쪽빛. 안씨도 문장도 연대기가 지어낸 것이다.',
 		name: 'Ahn',
 		korean: '안',
 		hanja: '安',
@@ -15758,6 +16002,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-gwishil', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_gwishil.jpg?v=1794205154986',
+		crest: '/crests/clans/gwishil.png',
+		crestNote: 'A hill-fort wall with a beacon fire (봉수), for the house that raised the Restoration Army. Earth brown on white, in the round frame of Baekje. The crest is the chronicle’s invention. Gwishil has no surviving Korean lineage.',
+		crestNoteKo: '봉수가 오르는 산성의 성벽, 부흥군을 일으킨 집안. 흰 바탕에 흙빛 갈색, 백제의 둥근 틀. 문장은 연대기가 지어낸 것이다. 귀실씨는 한국에 이어진 계보가 없다.',
 		name: 'Gwishil',
 		korean: '귀실',
 		hanja: '鬼室',
@@ -15770,6 +16017,9 @@ export const CLANS: Person[] = [
 	},
 	{
 		id: 'clan-go', avatar: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/cln_go.jpg?v=1794205153605',
+		crest: '/crests/clans/go.png',
+		crestNote: 'The sun and its three-legged crow (삼족오), as on the tomb murals of Goguryeo, on a pentagon shield, the chronicle’s sign for Goguryeo. Blue on white. The crest is the chronicle’s invention. Modern Go crests are recent; this one is drawn from the seventh century.',
+		crestNoteKo: '해와 삼족오(고구려 고분벽화), 오각 방패 위에. 오각 방패는 연대기가 고구려에 붙인 표지다. 흰 바탕에 푸른색. 문장은 연대기가 지어낸 것이다. 오늘날 고씨 문장은 근래 것이고, 이것은 7세기에서 길어 왔다.',
 		name: 'Go',
 		korean: '횡성 고씨 · 橫城 高氏',
 		hanja: '高氏',
@@ -16320,7 +16570,7 @@ const POSTERS_BY_ID: Record<string, string> = {
 	chongmyeong: '/temp/worm-chongmyeong.jpg',
 	mujangsung: '/temp/worm-mujangsung.jpg',
 	sumyeongjangja: '/temp/worm-fb-sumyung.jpg',
-	divinewarriors: '/temp/worm-beongae.jpg',
+	divinewarriors: '/grp_threewarriors-cloud.jpg',
 	chunchu: '/temp/poster_chunchu.jpg',
 	jinduk: '/temp/poster_jinduk.jpg',
 	'tamla': '/temp/poster_tamla.jpg',
@@ -18255,7 +18505,8 @@ export const PROFILES: Person[] = [
 	...CULTURE,
 	...EVENT_PROFILES,
 	...ECONOMY_PROFILES,
-	...TOMB_PROFILES
+	...TOMB_PROFILES,
+	...LANGUAGE_PROFILES
 ].map(withProfileMeta);
 
 /** The identifying colour for a profile (Person.color → COLOR table → kingdom). */

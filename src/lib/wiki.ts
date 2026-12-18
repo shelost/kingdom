@@ -13,7 +13,7 @@
  * 3. **Name** — `nameOf` in a fixed collation, then id, as final tie-break
  *
  * When Type = Gods, the index buckets Musok gods by class tier via
- * `groupByGodShelf` (built on `groupByGodTier`); named ensembles (Three Divine Warriors,
+ * `groupByGodShelf` (built on `groupByGodTier`); named ensembles (Elemental Warriors,
  * Three Mountain Goddesses, Grim Reapers…) and leftover realms appear as
  * subgroups under each tier. Buddhist, Daoist, and Christian Names leave the
  * tiers and sit in a bottom Other section, grouped by faith.
@@ -70,7 +70,11 @@ import {
 	type CivilizationId,
 	type Famous
 } from '$lib/civilizations';
+import { LANGUAGE_SHELVES } from '$lib/languages';
 import { HOJOK_LORD_IDS } from './hojokCast';
+
+/** A transcription without its tone marks and diacritics (Qìbì → Qibi, Šar → Sar), so plain typing finds it. */
+const plain = (s?: string) => s?.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 export type WikiKind =
 	| 'character'
 	| 'god'
@@ -78,6 +82,7 @@ export type WikiKind =
 	| 'place'
 	| 'room'
 	| 'people'
+	| 'language'
 	| 'nation'
 	| 'concept'
 	| 'object'
@@ -106,6 +111,7 @@ export const WIKI_KINDS: {
 	{ id: 'flower', label: 'Flower', plural: 'Flowers' },
 	{ id: 'place', label: 'Place', plural: 'Places' },
 	{ id: 'people', label: 'Peoples', plural: 'Peoples' },
+	{ id: 'language', label: 'Language', plural: 'Languages' },
 	{ id: 'nation', label: 'Nation', plural: 'Nations' },
 	{ id: 'organization', label: 'Organization', plural: 'Organizations' },
 	{ id: 'group', label: 'Group', plural: 'Groups' },
@@ -179,6 +185,7 @@ export function kindOf(p: Person): WikiKind {
 	if (p.entity === 'flower') return 'flower';
 	if (p.entity === 'relationship') return 'relationship';
 	if (p.entity === 'event') return 'event';
+	if (p.entity === 'language') return 'language';
 	return 'other';
 }
 
@@ -322,7 +329,7 @@ export const IDEA_FAITH_SECTIONS: readonly {
 	ko: string;
 	sub: string;
 }[] = [
-	{ id: 'musok', en: 'Musok', ko: '무속', sub: 'Gȧps, Gŭt, and the seals of the peninsula' },
+	{ id: 'musok', en: 'Musok', ko: '무속', sub: 'Gȧaps, Gŭt, and the seals of the peninsula' },
 	{ id: 'buddhism', en: 'Buddhism', ko: '불교', sub: 'Ilsim, the Precepts, the sutra road' },
 	{ id: 'daoism', en: 'Daoism', ko: '도교', sub: '' },
 	{ id: 'confucianism', en: 'Confucianism', ko: '유교', sub: '' },
@@ -350,6 +357,7 @@ export const WIKI_SUBS: Partial<Record<WikiKind, readonly WikiSubSpec[]>> = {
 		{ id: 'monk', en: 'Monks', ko: '승려', icon: 'self_improvement' },
 		{ id: 'other', en: 'Others', ko: '그 밖', icon: 'person' }
 	],
+	language: LANGUAGE_SHELVES.map((l) => ({ id: l.id, en: l.en, ko: l.ko, icon: l.icon })),
 	god: [
 		{ id: 'S', en: 'Tier S', ko: 'S', icon: 'star' },
 		{ id: 'I', en: 'Tier I', ko: 'I', icon: 'star' },
@@ -699,6 +707,8 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 			return rankTierOf(p) === sub;
 		case 'people':
 			return peopleShelfOf(p) === sub;
+		case 'language':
+			return p.language?.shelf === sub;
 		case 'concept':
 			if (sub === 'idea-kfa') return isKfaIdea(p);
 			return conceptKindOf(p) === sub;
@@ -1636,8 +1646,8 @@ export const GOD_SHELF_GROUPS: {
 	{ id: 'realmgods', title: 'Three Realm Gods', subtitle: 'Sobyul · Daebyul · Hallakgungi' },
 	{ id: 'lifegods', title: 'The Life Gods', subtitle: 'Haemosu · Ibiga · Samsin' },
 	{ id: 'deathgods', title: 'The Death Gods', subtitle: 'Yumla · Bari · Gusamsin' },
-	{ id: 'divinewarriors', title: 'The Three Divine Warriors', subtitle: 'Byurak · Uré · Hwaduk' },
-	{ id: 'divineministers', title: 'The Three Divine Ministers', subtitle: 'Pungbek · Usa · Unsa' },
+	{ id: 'divinewarriors', title: 'The Elemental Warriors', subtitle: 'Byurak · Uré · Hwaduk' },
+	{ id: 'divineministers', title: 'The Elemental Ministers', subtitle: 'Pungbek · Usa · Unsa' },
 	{
 		id: 'caverngoddesses',
 		title: 'Three Mountain Goddesses',
@@ -1846,9 +1856,17 @@ export function compareNames(a: Person, b: Person): number {
  * Eras and alliances read in founding order: `sortWikiEntries` does that, since
  * a pairwise rule that applies to some pairs only leaves the order to the engine.
  */
+/** Royal houses lead their clan lists (Heewon, 2026-12-16). */
+function royalHouseRank(p: Person): number {
+	return p.entity === 'clan' && /\broyal\b/i.test(p.title ?? '') ? 0 : 1;
+}
+
 export function compareWikiEntries(a: Person, b: Person): number {
 	const tier = godTierRank(a) - godTierRank(b);
 	if (tier) return tier;
+
+	const royal = royalHouseRank(a) - royalHouseRank(b);
+	if (royal) return royal;
 
 	const rel = relevanceScore(b) - relevanceScore(a);
 	if (rel) return rel;
@@ -1970,6 +1988,9 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 			p.epithet,
 			p.korean,
 			p.hanja,
+			p.chinese?.latin,
+			plain(p.chinese?.latin),
+			p.chinese?.hangul,
 			p.title,
 			p.tagline,
 			p.clan,
@@ -2063,6 +2084,16 @@ export function groupPlaces(entries: Person[], ko: boolean) {
 		title: ko ? s.ko : s.en,
 		subtitle: '',
 		items: entries.filter((p) => placeShelfOf(p) === s.key).sort(byKingdomThenName)
+	})).filter((s) => s.items.length > 0);
+}
+
+/** Languages by shelf (Koreanic first), each shelf in the order the profiles are written. */
+export function groupLanguages(entries: Person[], ko: boolean) {
+	return LANGUAGE_SHELVES.map((s) => ({
+		key: s.id,
+		title: ko ? s.ko : s.en,
+		subtitle: ko ? s.subKo : s.sub,
+		items: entries.filter((p) => p.language?.shelf === s.id)
 	})).filter((s) => s.items.length > 0);
 }
 
@@ -2437,6 +2468,7 @@ export function wikiThumbRatio(p: Person): number {
 		case 'room':
 		case 'relationship':
 		case 'concept':
+		case 'language':
 			return 2;
 		case 'clan':
 		case 'animal':
@@ -2463,6 +2495,7 @@ export const WIKI_WIDE_THUMB_KINDS: WikiKind[] = [
 	'group',
 	'clan',
 	'people',
+	'language',
 	'nation',
 	'animal',
 	'object',

@@ -11,24 +11,32 @@
 -->
 <link
 	rel="stylesheet"
-	href="https://fonts.googleapis.com/css2?family=Stick&family=Shippori+Antique+B1&family=Kiwi+Maru:wght@500&family=Chiron+GoRound+TC:wght@500&display=block"
+	href="https://fonts.googleapis.com/css2?family=Stick&family=Shippori+Antique+B1&family=Kiwi+Maru:wght@300;400;500&family=Chiron+GoRound+TC:wght@200..900&display=block"
 />
 <pre id="out"></pre>
 <script>
 	// ——— The recipe. Change it here and rebuild (pnpm stele-font). ———
-	const FONTS = [
-		{ name: 'Stick', weight: 400 },
-		{ name: 'Shippori Antique B1', weight: 400 },
-		{ name: 'Kiwi Maru', weight: 500 },
-		{ name: 'Chiron GoRound TC', weight: 500 }
+	// Weights, thin to black. Each weight is its own average of the open fonts that have it: the
+	// two rounded faces run from thin to black, so the lighter weights use them alone and the
+	// heavier ones bring in Stick and Shippori. 700 (Bold) is Stele as it was first drawn, exactly.
+	// `bias` moves the edge (negative: lighter), `round` is the corner-rounding steps, `wear` how
+	// worn the edge is, `d` an extra push outward for the heaviest weights (less on busy characters).
+	// `alt` is used only for a character none of the main fonts has.
+	const STICK = ['Stick', 400], SHIP = ['Shippori Antique B1', 400];
+	const kiwi = (w) => ['Kiwi Maru', w], chiron = (w) => ['Chiron GoRound TC', w];
+	const RECIPE = { clamp: 9, soften: 2 };
+	const WEIGHTS = [
+		{ w: 100, fonts: [chiron(200)], alt: [kiwi(300)], bias: -1.7, round: 3, wear: 0.2 },
+		{ w: 200, fonts: [chiron(220)], alt: [kiwi(300)], bias: -1.1, round: 4, wear: 0.3 },
+		{ w: 300, fonts: [chiron(250)], alt: [kiwi(300)], bias: -0.15, round: 6, wear: 0.5 },
+		{ w: 400, fonts: [chiron(290)], alt: [kiwi(400)], bias: 0.1, round: 8, wear: 0.7 },
+		{ w: 500, fonts: [chiron(330)], alt: [kiwi(400)], bias: 0.3, round: 9, wear: 0.85 },
+		{ w: 600, fonts: [chiron(380)], alt: [kiwi(500)], bias: 0, round: 10, wear: 0.9 },
+		{ w: 700, fonts: [STICK, SHIP, kiwi(500), chiron(500)], bias: -1.3, round: 10, wear: 0.9 },
+		{ w: 800, fonts: [STICK, SHIP, kiwi(500), chiron(800)], bias: -1.3, round: 10, wear: 0.9, d: 2.6 },
+		{ w: 900, fonts: [STICK, SHIP, kiwi(500), chiron(900)], bias: -1.3, round: 10, wear: 0.9, d: 4.6 }
 	];
-	const RECIPE = {
-		clamp: 9, // distances past this many pixels count the same when averaging
-		soften: 2, // box-blur radius over the averaged field
-		round: 10, // corner-rounding steps; busy characters get fewer
-		bias: -1.3, // pixels added to the edge (negative: a little lighter)
-		wear: 0.9 // depth of the worn edge
-	};
+	const FONTS = [...new Map(WEIGHTS.flatMap((x) => [...x.fonts, ...(x.alt ?? [])]).map((f) => [f.join(), { name: f[0], weight: f[1] }])).values()];
 
 	const N = 240; // working canvas, pixels
 	const EM = 196; // em square on the canvas
@@ -106,8 +114,14 @@
 		return s;
 	}
 
+	let fieldCache = new Map();
 	/** One font's character, stretched to fill 90% of the square, as a distance field; null if the font lacks it. */
 	function field(ch, font) {
+		const key = ch + font.name + font.weight;
+		if (!fieldCache.has(key)) fieldCache.set(key, field0(ch, font));
+		return fieldCache.get(key);
+	}
+	function field0(ch, font) {
 		const css = `${font.weight} ${EM}px "${font.name}", Courier`;
 		const a0 = alpha(ch, css);
 		if (same(a0, alpha(ch, `${font.weight} ${EM}px Courier`))) return null;
@@ -220,14 +234,17 @@
 		return out;
 	}
 
-	/** The final Stele field for one character: inside where it is above zero. */
-	function stele(ch) {
+	/** The Stele field for one character at one weight: inside where it is above zero. */
+	function stele(ch, spec) {
 		let F = new Float32Array(N * N), count = 0;
-		for (const font of FONTS) {
-			const s = field(ch, font);
-			if (!s) continue;
-			count++;
-			for (let k = 0; k < N * N; k++) F[k] += Math.max(-RECIPE.clamp, Math.min(RECIPE.clamp, s[k]));
+		for (const f of [spec.fonts, spec.alt ?? []]) {
+			for (const [name, weight] of f) {
+				const sd = field(ch, { name, weight });
+				if (!sd) continue;
+				count++;
+				for (let k = 0; k < N * N; k++) F[k] += Math.max(-RECIPE.clamp, Math.min(RECIPE.clamp, sd[k]));
+			}
+			if (count) break;
 		}
 		if (!count) return null;
 		for (let k = 0; k < N * N; k++) F[k] /= count;
@@ -236,11 +253,12 @@
 		for (let k = 0; k < N * N; k++) if (F[k] > 0) ink++;
 		ink /= N * N;
 		const busy = Math.max(0.15, Math.min(1, (0.33 - ink) / (0.33 - 0.19)));
-		F = roundCorners(F, Math.max(1, Math.round(RECIPE.round * busy)));
+		F = roundCorners(F, Math.max(1, Math.round(spec.round * busy)));
+		const push = (spec.d ?? 0) * (1 - 0.55 * busy);
 		const seed = ch.codePointAt(0);
 		for (let y = 0; y < N; y++)
 			for (let x = 0; x < N; x++)
-				F[y * N + x] += RECIPE.bias + RECIPE.wear * (noise(x, y, 13, seed) * 2.6 + noise(x, y, 5, seed + 7) * 1.3);
+				F[y * N + x] += spec.bias + push + spec.wear * (noise(x, y, 13, seed) * 2.6 + noise(x, y, 5, seed + 7) * 1.3);
 		return F;
 	}
 
@@ -337,8 +355,7 @@
 		return [Math.round(500 + (x - N / 2) * s), Math.round(ASCENT - 500 + (N / 2 - y) * s)];
 	}
 
-	function outline(ch) {
-		const F = stele(ch);
+	function outline(F) {
 		if (!F) return null;
 		const contours = [];
 		for (const loop of trace(F)) {
@@ -362,8 +379,14 @@
 		const text = chars.join('');
 		await Promise.all(FONTS.map((f) => document.fonts.load(`${f.weight} 40px "${f.name}"`, text).catch(() => null)));
 		await document.fonts.ready;
+		const want = new URLSearchParams(location.search).get('weights');
+		const specs = WEIGHTS.filter((x) => !want || want.split(',').includes(String(x.w)));
 		const out = {};
-		for (const ch of chars) out[ch] = outline(ch);
+		for (const ch of chars) {
+			out[ch] = {};
+			for (const spec of specs) out[ch][spec.w] = outline(stele(ch, spec));
+			fieldCache = new Map();
+		}
 		document.getElementById('out').textContent = JSON.stringify(out);
 		document.title = 'done';
 	})();

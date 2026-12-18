@@ -1,0 +1,510 @@
+import * as THREE from "three";
+import type { ExhibitSpec } from "./hall";
+import type { RelicMats } from "./relicModels";
+import { swapGlb } from "../glbSwap";
+
+/**
+ * The relic hall's Baekje tiles row: every known kind of Baekje roof tile and brick, from the coin-pattern
+ * end-tiles of Hanseong to the green-glazed rafter tiles of Mireuksa. Every piece is a Blender model
+ * (scripts/blender/baekje-*.py and oeri-bricks.py, manifest scripts/blender/manifest/props-baekje-tiles.json);
+ * the sources, and what is record, reading and invention in each, are in docs/brain/world/baekje-tiles.md.
+ * Like the Daily life row, each stands in as a faint box of its true bounds until its glb arrives.
+ */
+
+/** Each model's bounds in its glTF frame (metres, Y up, front +Z): min x, max x, min y, max y, min z, max z. */
+const BOUNDS: Record<string, [number, number, number, number, number, number]> =
+  {
+    "baekje-end-tiles-hanseong": [-0.278, 0.278, 0, 0.15, -0.072, 0.009],
+    "baekje-end-tiles-ungjin": [-0.277, 0.278, 0, 0.15, -0.081, 0.01],
+    "baekje-end-tiles-sabi": [-0.48, 0.48, 0, 0.155, -0.091, 0.01],
+    "baekje-end-tiles-iksan": [-0.467, 0.467, 0, 0.15, -0.416, 0.01],
+    "oeri-landscape": [-0.148, 0.148, 0, 0.287, 0.0, 0.05],
+    "oeri-phoenix-landscape": [-0.145, 0.144, 0, 0.29, 0.0, 0.047],
+    "oeri-ghost-landscape": [-0.144, 0.145, 0, 0.29, 0.0, 0.048],
+    "oeri-ghost-lotus": [-0.145, 0.145, 0, 0.29, 0.0, 0.046],
+    "oeri-dragon": [-0.145, 0.145, 0, 0.289, 0.0, 0.045],
+    "oeri-phoenix": [-0.145, 0.144, 0, 0.29, 0.0, 0.045],
+    "oeri-lotus": [-0.144, 0.145, 0, 0.29, 0.0, 0.046],
+    "oeri-cloud": [-0.145, 0.145, 0, 0.29, 0.0, 0.045],
+    "muryeong-bricks": [-0.42, 0.38, 0, 0.16, -0.33, 0.0],
+    "gongju-inscribed-bricks": [-0.585, 0.55, 0, 0.16, -0.33, 0.0],
+    "baekje-stamped-tiles": [-0.575, 0.577, 0, 0.193, -0.014, 0.017],
+    "baekje-roof-tiles": [-0.785, 0.505, 0, 0.085, -0.22, 0.21],
+    "baekje-ghost-tiles": [-0.23, 0.299, 0, 0.14, -0.121, 0.036],
+    "chimi-busosan": [-0.319, 0.319, 0, 0.924, -0.408, 0.455],
+    "chimi-mireuksa": [-0.334, 0.334, 0, 1.0, -0.524, 0.548],
+    "chimi-wangheungsa": [-0.335, 0.335, 0, 1.24, -0.409, 0.452],
+  };
+
+let standIn: THREE.MeshStandardMaterial | null = null;
+
+/** The glb of a tile, standing in as a box of its bounds until it loads. */
+function tile(model: string): (m: RelicMats) => THREE.Group {
+  return () => {
+    const g = new THREE.Group();
+    g.name = `prop-${model}`;
+    const [x0, x1, y0, y1, z0, z1] = BOUNDS[model];
+    standIn ??= Object.assign(
+      new THREE.MeshStandardMaterial({
+        color: "#6b6258",
+        roughness: 0.9,
+        transparent: true,
+        opacity: 0.25,
+      }),
+      { userData: { shared: true } },
+    );
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0),
+      standIn,
+    );
+    box.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    g.add(box);
+    return swapGlb(g, `/models/props/${model}.glb`);
+  };
+}
+
+const OERI =
+  "National Museum of Korea · Treasure 343 (the eight together). A temple site at Oe-ri, Gyuam-myeon, Buyeo, dug in March 1937: about 150 pieces, 42 whole";
+
+export const BAEKJE_TILES: ExhibitSpec[] = [
+  /* ---------------------------------------------------------------- round end-tiles of the three capitals */
+  {
+    id: "baekje-end-tiles-hanseong",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 1,
+    en: "End-tiles of Hanseong: the coin, the beast and the first lotus",
+    ko: "한성기 수막새: 전문·수면문·연화문",
+    status: "excavated",
+    date: "4th century to 475",
+    size: "Each about 14–15 cm across",
+    where:
+      "Pungnap-toseong, Mongchon-toseong and the Seokchon-dong tombs, Seoul: the only places Hanseong end-tiles have been found. Hanseong Baekje Museum; Seoul National University Museum",
+    note: "Before Baekje moved south, its round end-tiles were not yet a lotus. The commonest is the coin pattern (전문, 錢文): a cross of doubled lines splits the face into four fields, each with a sign like a coin, a pattern found in Baekje and nowhere else; China put coin marks on ordinary tiles, never on an end-tile. Beside it a beast’s face (수면문) from Pungnap, dug in 2008 and compared with Eastern Jin tiles, and the early lotus of Pungnap and Mongchon, its petals drawn as outlines inside the same quartering cross. Dark, often smoked grey, and most of them broken. The faces are drawn after the type; the diameters are read from the ranges published.",
+    look: [
+      "The coin in each of the four fields",
+      "The lotus still sitting inside the old cross",
+      "Which edge each one lost",
+    ],
+    yaw: 0,
+    make: tile("baekje-end-tiles-hanseong"),
+  },
+  {
+    id: "baekje-end-tiles-ungjin",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 2,
+    en: "Lotus end-tiles of Ungjin (Gongju)",
+    ko: "웅진기 연화문 수막새",
+    status: "excavated",
+    date: "475–538",
+    size: "Each about 14–15 cm across",
+    where:
+      "Gongsanseong, the Daetongsa site (Banjuk-dong, 13 types) and the Seohyeolsa site, Gongju; Gongju National Museum",
+    note: "In Gongju the lotus takes over and becomes Baekje’s: eight broad single petals round a raised pod of seeds, a plain rim, no beads. Archaeologists sort them by the petal’s tip, and the three here are the three kinds: a little round knob on the tip (원형돌기식), a small raised point (삼각돌기식), and the pointed willow-leaf tip (판단첨형식) that runs on into the sixth century. The Daetongsa tiles, from the temple King Seong founded for the Liang emperor, are the model for Sabi’s.",
+    look: [
+      "The knob, the point and the willow leaf at the petal’s tip",
+      "The seeds in the pod",
+    ],
+    yaw: 0,
+    make: tile("baekje-end-tiles-ungjin"),
+  },
+  {
+    id: "baekje-end-tiles-sabi",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 3,
+    en: "Lotus end-tiles of Sabi (Buyeo)",
+    ko: "사비기 연화문 수막새",
+    status: "excavated",
+    date: "538–660",
+    size: "Each 14–15.5 cm across",
+    where:
+      "Jeongnimsa, Gwanbuk-ri, Gunsu-ri, Busosanseong and the Busosan and Wangheungsa temple sites, Buyeo; Buyeo National Museum",
+    note: "The Baekje lotus at its height, the one the hall’s lotus row calls the gentlest of the three kingdoms. From the left: eight plump petals each ending in a round knob, the classic of the palace and the temples; the tip pointed and lifted (삼각반전형), a seventh-century repair tile at the Busosan temple; petals with a raised line down the middle (능선); each petal split in two (복판); and the whorl (파문), blades wheeling out from a boss. Seeds 1 + 4 to 1 + 8. Sabi’s tile-makers went to Japan in 588 to roof Asuka-dera, so these are also the first tiles of Japan.",
+    look: [
+      "Five petals, five ways",
+      "The whorl among the lotuses",
+      "Grey, soft, unglazed",
+    ],
+    story:
+      "Pressed in the Tile Masters’ kilns under Manamun (the chronicle’s).",
+    yaw: 0,
+    make: tile("baekje-end-tiles-sabi"),
+  },
+  {
+    id: "baekje-end-tiles-iksan",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 4,
+    en: "End-tiles of Iksan: Mireuksa and Wanggung-ri",
+    ko: "익산 미륵사지·왕궁리 수막새",
+    status: "excavated",
+    date: "7th century",
+    size: "The six-petal tile 14 cm across and 39.4 cm long with its round tile; the seven-seed tile 13 cm",
+    where:
+      "Mireuksa site (mireuk 5916, 9760) and Wanggung-ri, Iksan; Iksan National Museum",
+    note: "The tiles of King Mu’s great temple and his palace at Iksan. From the left: the six-petal tile, the commonest at Mireuksa and made at its founding, still joined to the round tile it capped; the seven-seed tile with a sprout in each petal and traces of vermilion paint; the type with stamens round the pod and a child-leaf in each petal (꽃술자엽형), found only at Wanggung-ri and Mireuksa, of the third quarter of the seventh century; a late tile ringed with beads, the Silla and Tang fashion arriving in Baekje’s last years (its date is debated); and a green-glazed rafter tile (녹유연목와) with the nail hole that held it to the rafter’s end.",
+    look: [
+      "The round tile still on the six-petal end",
+      "The red left on the seven-seed tile",
+      "The green glaze, flaking",
+    ],
+    story:
+      "Seodong’s temple: the chronicle’s King Mu and Queen Seonhwa built Mireuksa, and these are its roof.",
+    yaw: 0.3,
+    make: tile("baekje-end-tiles-iksan"),
+  },
+
+  /* ---------------------------------------------------------------- the eight bricks of Oe-ri */
+  {
+    id: "sansumunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 10,
+    en: "Landscape brick (산경문전)",
+    ko: "백제 산경문전 (산수문전)",
+    status: "excavated",
+    date: "Early 7th century, Sabi period",
+    size: "29.6 × 28.8 cm, 4.5 cm thick",
+    where: OERI,
+    note: "A brick pressed from a mould and fired grey: water and pointed rocks along the bottom, ranks of round triple-peaked hills ridged inside with pines on their crests, scrolling clouds above, a tile-roofed hall on the slope with a chimi at each end of its ridge, and a monk walking towards it. One of the first landscapes in Korean art, made to be walked on. The lines are drawn after the brick, not traced from it.",
+    look: [
+      "Each hill three domes, ridged inside",
+      "The chimi on the little hall’s roof",
+      "The walking monk",
+    ],
+    story:
+      "Made by the Tile Masters under Manamun (the chronicle’s). The floors of Sabi are laid with them.",
+    yaw: 0.18,
+    make: tile("oeri-landscape"),
+  },
+  {
+    id: "sansubonghwangmunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 11,
+    en: "Phoenix on the landscape brick (산수봉황문전)",
+    ko: "백제 산수봉황문전 (봉황산경문전)",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "29 cm square, about 4 cm thick",
+    where: OERI,
+    note: "The landscape again, and on its central peak a great phoenix standing with its wings spread; below, a hall and a flagpole support (당간지주) on its base, the sign of a temple.",
+    look: ["The phoenix on the highest peak", "The flagpole support: a temple"],
+    yaw: 0.18,
+    make: tile("oeri-phoenix-landscape"),
+  },
+  {
+    id: "sansugwihyeongmunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 12,
+    en: "Ghost on the landscape brick (산수귀형문전)",
+    ko: "백제 산수귀형문전 (귀형산경문전)",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "29 cm square, about 4 cm thick",
+    where: OERI,
+    note: "The ghost (귀형) stands on a strange rock rising out of the waves, more waves rolling above it: a guardian of the threshold, its body a man’s and its head a demon’s.",
+    look: ["The rock out of the sea", "Waves above and below"],
+    yaw: -0.18,
+    make: tile("oeri-ghost-landscape"),
+  },
+  {
+    id: "yeonhwagwihyeongmunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 13,
+    en: "Ghost on a lotus brick (연화귀형문전)",
+    ko: "백제 연화귀형문전 (연대귀문전)",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "29 cm square, about 4 cm thick",
+    where: OERI,
+    note: "The ghost seen full on, standing on a lotus pedestal: a head too big for its body, glaring eyes, fangs, a mane flaring like feathers at the shoulders, a belt hung with rings and long pendants, clawed hands on its hips.",
+    look: [
+      "The fangs and the glaring eyes",
+      "The ringed belt and its pendants",
+      "The lotus under its feet",
+    ],
+    story: "In the chronicle the dokkaebi of the gates look like this.",
+    yaw: 0.18,
+    make: tile("oeri-ghost-lotus"),
+  },
+  {
+    id: "banryongmunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 14,
+    en: "Coiled-dragon brick (반룡문전)",
+    ko: "백제 반룡문전",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "29 cm square, about 4 cm thick",
+    where: OERI,
+    note: "Inside a great ring of pearls a dragon coils on itself, its head turned back over its shoulder with the jaws open, its four legs flung out, flames streaming from them. The quarter-rings of pearls in the corners are our reading.",
+    look: [
+      "The head turned back over the coil",
+      "Three claws on each foot",
+      "The ring of pearls",
+    ],
+    story: "Made by the Tile Masters under Manamun (the chronicle’s).",
+    yaw: -0.18,
+    make: tile("oeri-dragon"),
+  },
+  {
+    id: "bonghwangmunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 15,
+    en: "Phoenix brick (봉황문전)",
+    ko: "백제 봉황문전",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "29 cm square, about 4 cm thick",
+    where: OERI,
+    note: "The dragon’s pair: one phoenix in profile, rooster-like, crest and wattle, its wings raised and its long tail feathers curling, filling the same ring of pearls.",
+    look: ["Crest, wattle, hooked beak", "The tail feathers ending in curls"],
+    yaw: 0.18,
+    make: tile("oeri-phoenix"),
+  },
+  {
+    id: "yeonhwamunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 16,
+    en: "Lotus brick (연화문전)",
+    ko: "백제 연화문전",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "29 cm square, about 4 cm thick",
+    where: OERI,
+    note: "A seed pod ringed with saw-tooth stamens, ten petals with leaves between them and a honeysuckle in each petal; round the edge a band of beads between two raised lines; and in each corner a quarter of a four-petalled flower, so that four bricks laid together make one more flower where they meet. A floor of them is a field of lotuses.",
+    look: [
+      "Ten petals, a palmette in each",
+      "The quarter-flowers in the corners",
+    ],
+    yaw: -0.18,
+    make: tile("oeri-lotus"),
+  },
+  {
+    id: "waunmunjeon",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "easel",
+    rank: 17,
+    en: "Whorled-cloud brick (와운문전)",
+    ko: "백제 와운문전 (연화와운문전)",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "29 cm square, about 4 cm thick",
+    where: OERI,
+    note: "A small eight-petalled lotus inside a heavy raised ring, and round it eight clouds wound into whorls, as if the flower turned the sky; the same bead border and corner flowers as the lotus brick.",
+    look: [
+      "Eight whorls round one lotus",
+      "The same corners as the lotus brick",
+    ],
+    yaw: 0.18,
+    make: tile("oeri-cloud"),
+  },
+
+  /* ---------------------------------------------------------------- the bricks of the Gongju tombs */
+  {
+    id: "muryeong-bricks",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 20,
+    en: "Lotus bricks of King Muryeong’s tomb",
+    ko: "무령왕릉 연화문 전돌",
+    status: "excavated",
+    date: "Buried 525",
+    size: "Each brick about 33 × 16 × 4.5 cm (to confirm)",
+    where:
+      "Tomb of King Muryeong, Songsan-ri, Gongju (opened 1971); Gongju National Museum",
+    note: "The king’s tomb is a vault built of more than twenty-eight kinds of moulded brick, after the brick tombs of the Liang. The long faces carry a lotus inside a diagonal lattice, or the plain lattice; the short faces carry half a lotus with honeysuckle, so that two bricks standing side by side in the upright course make one whole flower. The walls run in courses laid flat with an upright course between, and the vault closes with wedge-shaped bricks. The size is our reading: no measured figure was found published.",
+    look: [
+      "Two half-lotuses making one",
+      "The lattice running from brick to brick",
+      "The wedge brick of the vault",
+    ],
+    yaw: 0.3,
+    make: tile("muryeong-bricks"),
+  },
+  {
+    id: "gongju-inscribed-bricks",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 21,
+    en: "Coin bricks and written bricks of the Gongju tombs",
+    ko: "송산리 6호분·무령왕릉 전문전과 명문전",
+    status: "excavated",
+    date: "512–525",
+    size: "Each about 33 × 16 × 4.5 cm (to confirm)",
+    where:
+      "Songsan-ri tomb 6 and the tomb of King Muryeong, Gongju; the same 中方 and 大方 bricks from the Jeongdong-ri kiln, Buyeo. Encyclopedia of Korean Culture, “Gongju inscribed bricks”",
+    note: "From the left: the coin-pattern brick (전문전), wuzhu coins in a row, of which tomb 6 is built and part of Muryeong’s sealing wall; the brick from the blocking of tomb 6 cut with a point before firing, 梁官瓦爲師矣, read as “made after the tiles of the Liang official [workshop]” (the reading is disputed, and it belongs to tomb 6, not to Muryeong’s); a sealing brick of Muryeong’s tomb incised …士壬辰年作, “made in the year imjin” (512), its front lost; and vault bricks moulded on their ends with 中方 and 大方, the size marks of the builders. The characters are set in a modern face after the published readings.",
+    look: [
+      "梁官瓦爲師矣: Liang tile-makers as Baekje’s teachers",
+      "壬辰 = 512, the year the bricks were made",
+      "Coins as ornament",
+    ],
+    story:
+      "Muryeong is the king of the gold flames in the crown row and the land deed in the money row.",
+    yaw: 0.25,
+    make: tile("gongju-inscribed-bricks"),
+  },
+
+  /* ---------------------------------------------------------------- stamps, plain tiles, ghost faces, chimi */
+  {
+    id: "baekje-stamped-tiles",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 30,
+    en: "Stamped tiles (인각와)",
+    ko: "인각와 (印刻瓦)",
+    status: "excavated",
+    date: "6th–7th century",
+    size: "The stamps 3.3–4 cm across",
+    where:
+      "Gwanbuk-ri (276 pieces) and Busosanseong (269) in Buyeo, Wanggung-ri and Mireuksa in Iksan. Encyclopedia of Korean Culture, “Baekje stamped tiles”",
+    note: "Pressed into the back of a flat or round tile before firing: one to six characters in a round or square frame. Some name a ward of the capital and a grade of tile, 上部甲瓦 and 前部乙瓦 (“upper ward, first grade”); some a cyclical year, 丁巳 or 己丑 (629); 首府, “the capital”, in a square; or two stamps to a tile, 午 and 斯. They tell who made the tile, for whom and when, which is why they are the archaeologist’s calendar of Sabi. The characters are set in a book face after the published readings.",
+    look: [
+      "Columns read from the right: 上部 then 甲瓦",
+      "The square stamp among the round",
+    ],
+    yaw: 0,
+    make: tile("baekje-stamped-tiles"),
+  },
+  {
+    id: "baekje-roof-tiles",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 31,
+    en: "Flat and round roof tiles",
+    ko: "암키와와 수키와",
+    status: "excavated",
+    date: "4th–7th century",
+    size: "The flat tile 42 cm long; the round tile 33 cm and 16 cm across",
+    where:
+      "Every Baekje palace, fort and temple site; the Mireuksa round tile with its end-tile is 39.4 cm long (Iksan National Museum)",
+    note: "The roof itself: broad flat tiles (암키와) laid concave up in rows, round tiles (수키와) over the joints. Both were built over a wooden drum wrapped in cloth and cut apart, so the cloth’s weave is printed inside every tile; the outside was beaten with a paddle, cord-wrapped or carved in a lattice at Hanseong, lined or smoothed at Sabi. Baekje made both kinds of round tile: with a stepped lip that the next one overlaps (미구기와), and tapered without one (토수기와). From the left: a Sabi flat tile inside up, a Hanseong flat tile back up, a Sabi lipped round tile, a Hanseong tapered round tile.",
+    look: [
+      "The cloth print inside",
+      "The paddle’s lattice and cord",
+      "The lip that the next tile covers",
+    ],
+    yaw: 0.3,
+    make: tile("baekje-roof-tiles"),
+  },
+  {
+    id: "baekje-ghost-tiles",
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 32,
+    en: "Ghost-face rafter tile and eave tile",
+    ko: "귀면 부연와와 귀면인동당초문 암막새",
+    status: "excavated",
+    date: "7th century",
+    size: "The rafter tile about 14 cm square; the eave strip about 30 × 7 cm",
+    where:
+      "Square rafter tiles with ghost faces; the eave-end flat tile with a ghost face and honeysuckle from the Jeseoksa and Mireuksa sites, Iksan (Shim Sang-yuk 2005)",
+    note: "Two places a ghost face (귀면) guarded a Baekje roof. On the left a square tile nailed to the end of a flying rafter (부연), the face filling it, the nail hole through its brow. On the right the eave-end of a flat tile (암막새), a curved strip with the face in the middle and honeysuckle scrolls running out to either side: at Jeseoksa and Mireuksa this is the moment Baekje’s flat tiles first carry a pattern at the eaves. Both faces are drawn after the type; the sizes are our reading.",
+    look: [
+      "The nail hole",
+      "Fangs and bulging eyes",
+      "The honeysuckle running out from the face",
+    ],
+    yaw: 0.2,
+    make: tile("baekje-ghost-tiles"),
+  },
+  {
+    id: "chimi-busosan",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 40,
+    en: "Chimi of the Busosan temple site",
+    ko: "부소산 절터 치미",
+    status: "excavated",
+    date: "7th century",
+    size: "91.4 cm high, 73.7 cm long, 56.1 cm wide",
+    where:
+      "Buyeo National Museum (buy 1085). Restored in 1978 and rebuilt with 3D scanning about 2022",
+    note: "The great ornament at each end of a hall’s ridge: a stylised tail, rising from the ridge and sweeping back in stepped feathers. An arch underneath fits it over the ridge; its body is stepped like the ridge tiles piled under it; and on the flat end, seen from the gable, a lotus like the site’s own end-tiles. The profile is drawn after photographs; the arch underneath is not cut.",
+    look: [
+      "The lotus on the end",
+      "The feathers stepping down the back",
+      "The steps of the body",
+    ],
+    yaw: 0.6,
+    make: tile("chimi-busosan"),
+  },
+  {
+    id: "chimi-mireuksa",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 41,
+    en: "Chimi of Mireuksa",
+    ko: "미륵사지 치미",
+    status: "excavated",
+    date: "Early 7th century",
+    size: "99 cm high, 94.8 cm long, 58.4 cm wide",
+    where:
+      "Mireuksa site, Iksan, from more than a thousand fragments in the east monks’ quarters; Iksan National Museum (mireuk 4949)",
+    note: "Made in two halves joined across the middle (the seam shows), and read from the bottom up as head, body, back, band, feathers and tail: a bow-shaped back, the tail’s tip curling up like the toe of a sock, and along the tops of the stepped feathers a row of holes about 1 cm across and 2.5 cm deep, for twigs or to keep the birds off.",
+    look: [
+      "The seam of the two halves",
+      "The holes along the feathers",
+      "The tail’s tip curling up",
+    ],
+    yaw: 0.6,
+    make: tile("chimi-mireuksa"),
+  },
+  {
+    id: "chimi-wangheungsa",
+    unique: true,
+    nation: "baekje",
+    category: "tiles",
+    mount: "floor",
+    rank: 42,
+    en: "Chimi of the Wangheungsa site, the oldest known",
+    ko: "왕흥사지 치미",
+    status: "excavated",
+    date: "Temple founded 577",
+    size: "123 cm high, 74 cm at its widest",
+    where:
+      "Wangheungsa site, Buyeo, a left and right pair dug together in 2013–14 and rebuilt with 3D imaging; Buyeo National Museum",
+    note: "The oldest chimi yet found anywhere in Korea, a matched pair from the temple King Wideok founded for his dead son in 577: lotus, cloud and plant patterns on the body, and in the band between body and feathers a lotus end-tile set into the clay. The placing of the patterns here is our reading.",
+    look: ["The end-tile set in the band", "Clouds and a lotus on the body"],
+    yaw: 0.6,
+    make: tile("chimi-wangheungsa"),
+  },
+];

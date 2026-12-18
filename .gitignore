@@ -36,3 +36,13 @@ __pycache__/
 
 # Stele font: glyphs already drawn, reused by scripts/stele-font/build.mjs
 scripts/.cache/stele-font/
+scripts/.cache/clan-crests/
+
+# reference-still frames
+scripts/reference-stills/out/
+scripts/reference-stills/prof*/
+scripts/reference-stills/*.json
+scripts/reference-stills/*.log
+scripts/.cache/concept/
+# Concept pictures live in the R2 bucket kingforall-concept, not here.
+static/concept/*.jpg

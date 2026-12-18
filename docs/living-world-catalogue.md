@@ -51,7 +51,7 @@ What makes Rowling's world live is that every need of daily life has its own loc
 | Kaiyuan tongbao (개원통보, 621) | Tang envoys | R in China; D for its use here | relics |
 | Bolt of hemp or ramie, folded and tied | everywhere | R: tax in cloth | props |
 | Grain sack and the *seok* and *du* measures, wooden | everywhere | R: tax in grain; D: shape | props |
-| Steelyard and pan balance, bronze weights | markets | D, to verify: Han types found in Nangnang | props |
+| Pan balance and bronze weights (no steelyard: none dug from the period) | markets | R for the weights (Baesanseong in Busan, Yucheon-dong in Daegu, Seongdong-dong in Gyeongju; mostly Unified Silla); D for the scale beam, none found | props |
 | Gold leaf, cut silver and small ingots | the great, envoys | D | props |
 | Tally sticks with notches; cargo tags with a name, place and amount | Silla, after the Haman Seongsan tablets | R: about 245 tablets, mid-6th century | props |
 

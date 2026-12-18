@@ -678,15 +678,19 @@ export function assemble(o: AssembleOpts): SiteBuild {
 			});
 		},
 		setLife(flags) {
-			life?.show(flags.people, flags.boats);
+			life?.show(flags.people, flags.boats, flags.snap);
 		},
 		view(camera, detail) {
 			for (const lod of lods) lod(camera, detail);
 		},
-		setLayers(on) {
+		setLayers(on, snap = false) {
 			const first = !shown;
 			shown = { ...on };
 			for (const f of FADES) to[f] = on[f] ? 1 : 0;
+			if (snap) {
+				for (const f of FADES) at[f] = to[f];
+				if (myth) myth.group.visible = on.myth;
+			}
 			// a fresh build starts bare when nature is on so the trees grow in with the rise
 			if (first) {
 				for (const f of FADES) at[f] = to[f];

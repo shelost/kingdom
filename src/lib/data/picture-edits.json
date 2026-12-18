@@ -1,0 +1,75 @@
+{
+	"updatedAt": "2026-12-17T20:24:14.181Z",
+	"edits": {
+		"cue:sobyeol-red-star-palm": {
+			"hidden": true
+		},
+		"cue:daebyeol-blue-star-palm": {
+			"hidden": true
+		},
+		"concept:yushin-seven-stars-on-his-back-02": {
+			"title": "The Big Dipper Man"
+		},
+		"concept:bidam-harmony-council-01": {
+			"title": "Bidam Alone"
+		},
+		"concept:undersea-white-dragon-01": {
+			"title": "Nice To Meet You, No Name"
+		},
+		"concept:munhee-needle-02": {
+			"title": "A Woman's Sense"
+		},
+		"concept:nakrang-drum-01": {
+			"title": "I'm So Sorry"
+		},
+		"concept:harbin-platform-03": {
+			"grade": 3,
+			"title": "Harbin"
+		},
+		"concept:ganghwa-black-ships-04": {
+			"title": "Kanghwa"
+		},
+		"concept:kings-small-room-01": {
+			"title": "The Ghost Boy"
+		},
+		"concept:queen-hu-lantern-window-01": {
+			"title": "My Queen"
+		},
+		"concept:samsin-western-flower-field-01": {
+			"title": "The Goddess of Life"
+		},
+		"concept:jumong-bow-dark-01": {
+			"title": "You Are My Son"
+		},
+		"concept:shanghai-moment-before-02": {
+			"title": "Death of a Gentleman"
+		},
+		"concept:eastern-empress-water-rite-02": {
+			"title": "Queen of the East"
+		},
+		"concept:the-crooked-helmet-01": {
+			"title": "Young Yushin"
+		},
+		"concept:the-last-sea-battle-02": {
+			"title": "Last Stand"
+		},
+		"concept:seokguram-first-light-01": {
+			"title": "Great Buddha"
+		},
+		"concept:yushin-sword-stars-01": {
+			"title": "Treasure Sword"
+		},
+		"concept:baekdu-heaven-lake-01": {
+			"title": "Heaven Lake"
+		},
+		"concept:peninsula-raised-b01": {
+			"hidden": true
+		},
+		"concept:spine-rises-b02": {
+			"hidden": true
+		},
+		"concept:wihwa-island-turning-back-01": {
+			"grade": 5
+		}
+	}
+}

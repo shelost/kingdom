@@ -49,7 +49,7 @@ export const SWORD_DEFS: SwordDef[] = [
 		kingdom: 'silla',
 		swordImage: '/sword_fish.png',
 		tagline: 'Ring-pommel fish sword — Gaya fish on the pommel, Silla blue in the fuller.',
-		arc: 'Gumgwan Gaya’s ring-pommel — fish on the pommel, blue in the fuller. Kim Muryuk traded a kingdom so the line could keep it; Kim Seohyun made the surrender a household; Kim Yushin made it the Sword of Silla. Three generations, one blade.',
+		arc: 'Gumgwan Gaya’s ring-pommel — fish on the pommel, blue in the fuller. Kim Muryuk traded a kingdom so the line could keep it; Kim Seohyun made the surrender a household; Kim Yushin made it the Sword of Silla. Three generations, one blade. When the stars blessed it in Yushin’s cave it became the treasure sword (보검); the Samguk Sagi records the starlight on his sword, and that it was this Gaya blade is INVENTION.',
 		aliases: ['Fish sword', '어검', 'Sword of Silla']
 	},
 	{

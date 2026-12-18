@@ -17,6 +17,8 @@ export interface ImageSlot {
 	alt?: string;
 	/** Midjourney-style generation prompt — shown on empty slots for art direction. */
 	prompt?: string;
+	/** The model that painted the art, when recorded ("Nano Banana Pro", "FLUX.2 Pro"). Shown as the still's source on /images. */
+	model?: string;
 	/**
 	 * Optional input reference image paths/URLs used when generating temp art
 	 * (people / place avatars, etc.). The /images cues view surfaces these;

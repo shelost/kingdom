@@ -44,7 +44,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'ensembles',
 				label: 'Ensembles',
-				body: 'Three Divine Warriors · Three Divine Ministers · Three Mountain Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
+				body: 'Elemental Warriors · Elemental Ministers · Three Mountain Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
 			},
 			{
 				id: 'IV',
@@ -114,6 +114,35 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			}
 		]
 	},
+	language: {
+		eyebrow: '말',
+		title: 'Languages',
+		lede: 'Every people has three layers: the tongue they really spoke (often unknown), the manner of speech the story gives their mouths, and the nearest voice you can hear today. The second is ours, and each profile says whether Heewon has chosen it.',
+		shelves: [
+			{
+				id: 'koreanic',
+				label: 'Koreanic',
+				body: 'The Samhan’s own speech and Jeju’s. No text survives from before 668; the story speaks each kingdom in the manner of the region it lies under now.'
+			},
+			{ id: 'written', label: 'Written', body: 'Literary Chinese for the state, and idu and hyangchal for the native tongue.' },
+			{ id: 'sinitic', label: 'Sinitic', body: 'The Tang: Middle Chinese, spoken in the story as Cantonese.' },
+			{
+				id: 'steppe',
+				label: 'North & steppe',
+				body: 'Turkic, Mongolic and Tungusic: the Turks, the Khitan, the Malgal and the Xianbei.'
+			},
+			{
+				id: 'japonic',
+				label: 'Japonic',
+				body: 'Yamato and the peoples it pressed: the Emishi, the Hayato and the Kumaso.'
+			},
+			{
+				id: 'far',
+				label: 'Far lands',
+				body: 'Tibet, Cheonchuk, Persia, the Daesik, Bulim and the southern seas. Proposed, not yet chosen.'
+			}
+		]
+	},
 	concept: {
 		eyebrow: '리',
 		title: 'Concepts',
@@ -143,7 +172,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'idea',
 				label: 'Ideas',
-				body: 'Shelved by faith — Musok Gȧps and Gŭt, Buddhist Ilsim and the Precepts. KFA Ideas hides the TGK shelf.'
+				body: 'Shelved by faith — Musok Gȧaps and Gŭt, Buddhist Ilsim and the Precepts. KFA Ideas hides the TGK shelf.'
 			}
 		]
 	},
