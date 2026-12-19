@@ -12289,5 +12289,352 @@
 		"model": "Midjourney V7",
 		"file": "golhwa-checks-the-shave-03.jpg",
 		"ratio": 1.5
+	},
+	{
+		"id": "seven-days-by-the-grave-01",
+		"title": "Seven Days by the Grave",
+		"kind": "scene",
+		"subject": "Sadaham, a thin teenage hwarang in a sky-blue coat, his jougwan with its two pheasant feathers set on the snow beside him, sits alone and still against the grass mound of his sworn friend Mugwan in falling snow, an…",
+		"person": "sadaham",
+		"year": 564,
+		"themes": [
+			"death",
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sadaham"
+		],
+		"url": "https://cdn.midjourney.com/01b61be7-b3e7-4d9c-9829-b16e699daee7/0_1.png",
+		"model": "Midjourney V7",
+		"file": "seven-days-by-the-grave-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "talking-to-the-crack-01",
+		"title": "Talking to the Crack",
+		"kind": "scene",
+		"subject": "Bihyung, a lean young man with long loose black hair in a careless topknot and one stray strand of hair poking straight up out of it, a thin face and a crooked half smile, in a cream and slate-blue silk robe, crouches…",
+		"person": "bihyung",
+		"year": 600,
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/31264593-76f9-4275-861e-6a9993cdf6bb/0_1.png",
+		"model": "Midjourney V7",
+		"file": "talking-to-the-crack-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "gwanchang-rides-alone-01",
+		"title": "Gwanchang Rides Alone",
+		"kind": "scene",
+		"subject": "Gwanchang, a boy hwarang in a white coat with a crimson sash, his helm off and the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing straight up from its sides…",
+		"person": "gwanchang",
+		"year": 660,
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gwanchang"
+		],
+		"url": "https://cdn.midjourney.com/80b24139-2f1b-43b7-8b48-8a31c5a3cfde/0_3.png",
+		"model": "Midjourney V7",
+		"file": "gwanchang-rides-alone-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "morning-of-the-feathered-caps-01",
+		"title": "Morning of the Feathered Caps",
+		"kind": "scene",
+		"subject": "a long line of teenage hwarang in coloured coats stands in the morning sun in a dusty yard, each wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing…",
+		"year": 610,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/bf1305f2-deb7-48a0-bc2e-672db04ee044/0_1.png",
+		"model": "Midjourney V7",
+		"file": "morning-of-the-feathered-caps-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-door-charm-01",
+		"title": "The Door Charm",
+		"kind": "scene",
+		"subject": "villagers paste paper charms with Bihyung's verse and his portrait onto their gates at night by lantern light, while a crowd of small masked dokkaebi goblins with goblin fires in their hands back away from the gates in…",
+		"person": "bihyung",
+		"year": 603,
+		"themes": [
+			"rite",
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/da95abf7-27ae-4fca-b936-f9cc4abd7c16/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-door-charm-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "sadaham-takes-the-bear-01",
+		"title": "Sadaham Takes the Bear",
+		"kind": "scene",
+		"subject": "Sadaham, a slight teenage hwarang in a sky-blue coat with a crimson sash, wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing straight up from its…",
+		"person": "sadaham",
+		"year": 560,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sadaham"
+		],
+		"url": "https://cdn.midjourney.com/ebb914d5-cec4-460a-b074-d96ca16087a2/0_2.png",
+		"model": "Midjourney V7",
+		"file": "sadaham-takes-the-bear-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-old-architect-at-the-stream-01",
+		"title": "The Old Architect at the Stream",
+		"kind": "scene",
+		"subject": "Kim Yongsu, an old man with white and grey hair in a crooked topknot with one stray white strand poking straight up, ink on his fingers, in a worn cream and slate-blue silk robe, sits on a flat rock with his bare feet in…",
+		"person": "yongsu",
+		"year": 653,
+		"themes": [
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yongsu"
+		],
+		"url": "https://cdn.midjourney.com/ebd90844-ec58-43d4-98ba-debf337c2ae8/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-old-architect-at-the-stream-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "gwanchang-ties-the-cap-01",
+		"title": "Gwanchang Ties the Cap",
+		"kind": "scene",
+		"subject": "Gwanchang, a boy hwarang of fifteen in a white coat with a crimson collar and crimson sash, sits alone on an ammunition chest before dawn and ties an old ice-blue jougwan with two pheasant feathers onto his topknot, a…",
+		"person": "gwanchang",
+		"year": 660,
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gwanchang"
+		],
+		"url": "https://cdn.midjourney.com/ec306d6c-94f0-45ba-958c-2f2c94fe04ae/0_3.png",
+		"model": "Midjourney V7",
+		"file": "gwanchang-ties-the-cap-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "sadaham-leads-the-vanguard-01",
+		"title": "Sadaham Leads the Vanguard",
+		"kind": "scene",
+		"subject": "Sadaham, a slight teenage hwarang in a sky-blue coat with a crimson sash under light lamellar, wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing…",
+		"person": "sadaham",
+		"year": 562,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"gaya"
+		],
+		"people": [
+			"sadaham"
+		],
+		"url": "https://cdn.midjourney.com/fed4ef57-6cc6-4db2-a124-ab3fc3ea13db/0_1.png",
+		"model": "Midjourney V7",
+		"file": "sadaham-leads-the-vanguard-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "three-hwarang-and-the-star-01",
+		"title": "Three Hwarang and the Star",
+		"kind": "scene",
+		"subject": "three teenage hwarang, Kim Yushin in a blue coat with a dark sword at his hip, Bidam in a purple coat and Alchun in a teal coat with a crimson collar, all wearing the jougwan, a small black lacquered cap set high over…",
+		"person": "yushin",
+		"year": 616,
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"bidam",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/a9840245-7048-4d89-a34d-28d5a30bd87f/0_3.png",
+		"model": "Midjourney V7",
+		"file": "three-hwarang-and-the-star-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-torn-coat-string-01",
+		"title": "The Torn Coat String",
+		"kind": "scene",
+		"subject": "Kim Chunchu, a handsome teenage hwarang in a magenta coat with grey shoulder guards, wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing straight up…",
+		"person": "chunchu",
+		"year": 612,
+		"themes": [
+			"training",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/2de2262b-39af-4f46-af51-b19cd14a52da/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-torn-coat-string-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-first-board-01",
+		"title": "The First Board",
+		"kind": "scene",
+		"subject": "Bidam, an elegant teenage hwarang in a long purple coat over black, wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing straight up from its sides,…",
+		"person": "bidam",
+		"year": 610,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/7126ffdf-5c81-4376-8aa3-26c946e2afa0/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-first-board-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "alchun-catches-the-tiger-01",
+		"title": "Alchun Catches the Tiger",
+		"kind": "scene",
+		"subject": "Alchun, a broad teenage hwarang in a teal coat with a crimson collar, wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing straight up from its sides,…",
+		"person": "alchun",
+		"year": 611,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"alchun"
+		],
+		"url": "https://cdn.midjourney.com/11753862-823b-461a-b810-67f152a26abb/0_3.png",
+		"model": "Midjourney V7",
+		"file": "alchun-catches-the-tiger-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-ghost-children-01",
+		"title": "The Ghost Children",
+		"kind": "scene",
+		"subject": "Bihyung, a lean young man with long loose black hair in a careless topknot and one stray strand of hair poking straight up out of it, a thin face and a crooked half smile, in a cream and slate-blue silk robe, sits cross…",
+		"person": "bihyung",
+		"year": 596,
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/0f767452-8a99-4a92-b4aa-b57fd9f4ac96/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-ghost-children-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "gildal-calls-him-majesty-01",
+		"title": "Gildal Calls Him Majesty",
+		"kind": "scene",
+		"subject": "on a misty river bank at dusk, Gildal, a goblin turned man in an orange robe with a crimson hood and a white fox mask pushed up on his head, kneels low in the reeds and bows to Bihyung, a lean young man with long loose…",
+		"person": "gildal",
+		"year": 596,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gildal",
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/1993ef75-4b8f-432a-9534-bbd653ae8bec/0_0.png",
+		"model": "Midjourney V7",
+		"file": "gildal-calls-him-majesty-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-five-precepts-01",
+		"title": "The Five Precepts",
+		"kind": "scene",
+		"subject": "two teenage hwarang, Gwisan in a green coat with a dark sash and Chuhang in a blue coat with long brown hair, both wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant…",
+		"person": "gwisan",
+		"year": 601,
+		"themes": [
+			"training",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gwisan",
+			"chuhang"
+		],
+		"url": "https://cdn.midjourney.com/b57d04a5-9329-4d86-9ac0-de092ef3bbf6/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-five-precepts-01.jpg",
+		"ratio": 1.5
 	}
 ]
