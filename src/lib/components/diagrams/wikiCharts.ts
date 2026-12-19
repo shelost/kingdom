@@ -14,6 +14,16 @@ export type WikiChartSpec = {
 };
 
 const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
+	'seven-parts': [
+		{
+			diagram: 'seven-parts',
+			step: 'full',
+			title: 'The seven of a person · 사람의 일곱',
+			caption:
+				'Seed, soul, breath, body, flow, dream, friend: seven native words, each in the place it lives. The soul is the one that cannot be divided.',
+			ko: '씨, 얼, 숨, 몸, 결, 꿈, 벗. 우리말 일곱 마디가 저마다 제 자리에 있다. 둘로 쪼갤 수 없는 것은 얼이다.'
+		}
+	],
 	rankcolours: [
 		{ diagram: 'court-layout', step: 'silla', title: 'Silla · 신라 조원전', caption: 'Colour follows bone: only True Bone reaches purple, and yellow is a tier no other court has. Nobody is recorded beside the throne. The king’s red and the Council’s white overcoat are ours.', ko: '빛깔은 뼈를 따른다. 자색은 진골만, 황색은 신라에만 있다. 옥좌 곁에 앉은 이는 기록에 없다.' },
 		{ diagram: 'court-government', step: 'silla', title: 'Silla: the Council checks the king · 화백', caption: 'The Harmony Council meets away from the king, under the High Councillor, and one dissent stops a matter. The Chancellery of 651 is the throne’s answer.', ko: '화백은 왕과 떨어져 상대등 아래 모이고, 한 사람이 달리하면 그친다. 651년의 집사부는 왕의 대답이다.' },

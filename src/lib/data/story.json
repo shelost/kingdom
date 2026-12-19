@@ -103050,6 +103050,25 @@
 						"speaker": "An old lord of Great Gaya",
 						"gender": "m",
 						"lines": [
+							"얼은 하나뿐이데이! 아무리 용을 써도 얼을 둘로는 몬 쪼갠다 아이가.",
+							"몸이야 옷 두 벌 걸치믄 되제. 얼은 타고난 한 벌뿐이다."
+						],
+						"en": [
+							"You only have one soul! You cannot split your soul in two, no matter how hard you try.",
+							"The body can wear two coats. The soul has the one it was born in."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Muryuk has an answer for most things. He finds this is not one of them.",
+						"ko": "무력은 대개의 일에는 대답이 있다. 이번 것은 아닌 모양이다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#7f96b5",
+						"speaker": "An old lord of Great Gaya",
+						"gender": "m",
+						"lines": [
 							"백성은? 저놈들이 줄줄이 묶어 갈 사람들은?"
 						],
 						"en": [
@@ -176254,6 +176273,51 @@
 							"Never once to Baekje.",
 							"Get up, Bupmin. You’re the king now. Kings don’t kneel by beds."
 						]
+					},
+					{
+						"kind": "p",
+						"html": "Nobody tells Munhee how it is done. She knows. She counts it out on the quilt with one finger, the way she once counted thread.",
+						"ko": "문희에게 어떻게 하는 건지 일러 주는 이는 없다. 그녀는 안다. 한때 실을 세던 때처럼, 손가락 하나로 이불 위에서 하나씩 센다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e07fa8",
+						"person": "munhee",
+						"lines": [
+							"씨. 문간에 선 저 아이한테 벌써 들어갔다. 심어졌어.",
+							"얼. 마중 나온 이 따라 벌써 갔다. 쫓아가지 마라.",
+							"숨. 문은 열어 두거라. 방이 아이고 바람이 가져갈 끼다.",
+							"몸. 흙으로. 잠깐 빌렸던 거야."
+						],
+						"en": [
+							"Seed. That went into the boy at the door long ago. It’s planted.",
+							"Soul. Gone already, with the escort. Don’t run after it.",
+							"Breath. Leave the door open. The wind will have it, not the room.",
+							"Body. To the ground. We only borrowed it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e07fa8",
+						"person": "munhee",
+						"lines": [
+							"결. 우물에 물 한 그릇 부어 주라. 물은 가고 싶은 데로 간다.",
+							"꿈. 그건 이이가 못 가져간다. 법민이가 쥐었다. 틀리게 말했제. 틀리게 말한 거는 안 죽는다.",
+							"벗. ……그거는 아직 마당에 있다. 말 탈 때 신던 가죽신 그대로, 문 앞에 너무 가까이 서서."
+						],
+						"en": [
+							"Flow. Pour a bowl of water down the well. Water goes where it likes.",
+							"Dream. That he can’t take. Bupmin has it. He said it wrong, and a thing said wrong doesn’t die.",
+							"Friend. …That one’s still out in the yard, in his riding boots, standing too close to the door."
+						]
+					},
+					{
+						"kind": "diagram",
+						"diagram": "seven-parts",
+						"step": "full",
+						"title": "The seven of a person · 사람의 일곱",
+						"caption": "Seed, soul, breath, body, flow, dream, friend. Six of them have somewhere to go. The friend has to be fed.",
+						"ko": "씨, 얼, 숨, 몸, 결, 꿈, 벗. 여섯은 갈 데가 있다. 벗은 밥을 먹여야 한다."
 					},
 					{
 						"kind": "p",

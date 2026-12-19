@@ -13,6 +13,7 @@ import { LANGUAGE_PROFILES, type LanguageSpec } from '$lib/languages';
 import { TOMB_PROFILES } from '$lib/tombs';
 import { PHRASES } from '$lib/phrases';
 import { SLOGANS } from '$lib/slogans';
+import { WORDS } from '$lib/words';
 import { SWORDS } from '$lib/swords';
 import { ANIMALS } from '$lib/animals';
 import { FLOWERS } from '$lib/flowers';
@@ -18484,6 +18485,7 @@ export const PROFILES: Person[] = [
 	...PEOPLE,
 	...PHRASES,
 	...SLOGANS,
+	...WORDS,
 	...TRIBES,
 	...CONCEPTS,
 	...GROUPS,

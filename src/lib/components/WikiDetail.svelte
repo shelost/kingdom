@@ -523,7 +523,13 @@
 		isOrg && (entry.orgChart ?? []).length > 0 && !hasDiagramChart(entry.id)
 	);
 	let orgSectionTitle = $derived(
-		entry.id === 'four_divisions' ? 'Cosmology' : charts.length ? 'Organization chart' : 'Institutions'
+		entry.id === 'four_divisions'
+			? 'Cosmology'
+			: entry.id === 'seven-parts'
+				? 'The seven parts'
+				: charts.length
+					? 'Organization chart'
+					: 'Institutions'
 	);
 	let canChat = $derived(isChatPersona(entry));
 	let chatPrompt = $derived(canChat ? buildChatPrompt(entry) : '');
