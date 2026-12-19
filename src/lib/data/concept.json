@@ -11225,5 +11225,589 @@
 		"model": "Midjourney V7",
 		"file": "the-resurrection-flower-01.jpg",
 		"ratio": 1.5
+	},
+	{
+		"id": "the-warden-of-the-flower-field-01",
+		"title": "The Warden of the Flower Field",
+		"kind": "scene",
+		"subject": "the eternally young flower warden Hallakgungi, smiling, in a dark navy headband and a grey-blue coat over a navy robe, a basket at his hip and red flowers in his arm, walks between dark rows of flowers; in one row the…",
+		"person": "hallakgungi",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"people": [
+			"hallakgungi"
+		],
+		"url": "https://cdn.midjourney.com/045a4ca6-5abe-4b6e-95a8-44beb65ee6bb/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-warden-of-the-flower-field-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "gusamsin-rises-01",
+		"title": "Gusamsin Rises",
+		"kind": "scene",
+		"subject": "the Dragon Lady Gusamsin, an alluring goddess with long white hair in a loose braid, rises slowly through dark water toward the moonlit surface, her dark navy dragon-patterned silk robe and her hair trailing long behind…",
+		"person": "gusamsin",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"people": [
+			"gusamsin"
+		],
+		"url": "https://cdn.midjourney.com/067c5883-b6b3-4ae7-ac35-1f2742e1571d/0_0.png",
+		"model": "Midjourney V7",
+		"file": "gusamsin-rises-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "hyulle-calls-the-springs-01",
+		"title": "Hyulle Calls the Springs",
+		"kind": "scene",
+		"subject": "the mountain goddess Hyulle, a blue ribbon in her brown hair, in a white jacket and a sky-blue skirt, kneels and presses her palm to a cliff of dark rock, and cold clear springs burst out of the stone around her hand,…",
+		"person": "hyulle",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/172da6ed-0373-4374-b6ae-ab40484797e3/0_0.png",
+		"model": "Midjourney V7",
+		"file": "hyulle-calls-the-springs-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "jachungbi-brings-the-five-grains-01",
+		"title": "Jachungbi Brings the Five Grains",
+		"kind": "scene",
+		"subject": "the grain goddess Jachungbi walks down from the sky onto the black volcanic fields of Tamla at dawn in a pink jacket and a cream skirt, a sheaf of ripe grain in her arms and grain stalks in her hair, and where she…",
+		"person": "jacheongbi",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"jacheongbi"
+		],
+		"url": "https://cdn.midjourney.com/32ef6b7e-e2bd-4487-9b89-a8309d274347/0_1.png",
+		"model": "Midjourney V7",
+		"file": "jachungbi-brings-the-five-grains-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "bari-poles-the-soul-boat-01",
+		"title": "Bari Poles the Soul Boat",
+		"kind": "scene",
+		"subject": "the psychopomp Bari, wearing her wide black hat with two orange feathers, a black jacket over wide red and rainbow-striped sleeves, red tassels at her waist and a long cream skirt, stands at the stern of a long dark…",
+		"person": "bari",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"death",
+			"gods",
+			"sea"
+		],
+		"people": [
+			"bari"
+		],
+		"url": "https://cdn.midjourney.com/41d5ec61-828f-44c0-8d03-cf7ed9177692/0_1.png",
+		"model": "Midjourney V7",
+		"file": "bari-poles-the-soul-boat-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-state-shaman-calls-the-gods-01",
+		"title": "The State Shaman Calls the Gods",
+		"kind": "scene",
+		"subject": "Goguryeo's woman State Shaman, in a white robe and a white hood with red and blue sashes, dances mid-kut in a torchlit hall, a white folding fan raised high in one hand, her long sleeves swinging; the smoke of the torch…",
+		"person": "shaman",
+		"year": 400,
+		"themes": [
+			"rite"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"shaman"
+		],
+		"url": "https://cdn.midjourney.com/9599ec66-5427-432d-ab70-be514446545e/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-state-shaman-calls-the-gods-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-dragon-lady-waits-01",
+		"title": "The Dragon Lady Waits",
+		"kind": "scene",
+		"subject": "the Dragon Lady Gusamsin, an alluring and glamorous goddess with long white hair in a single heavy braid with small green flowers, green eyes half lidded, a slow knowing smile, lounges sideways across a coral throne in a…",
+		"person": "gusamsin",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"people": [
+			"gusamsin"
+		],
+		"url": "https://cdn.midjourney.com/b4fd87a1-0556-462b-839a-a9a100c18a37/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-dragon-lady-waits-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "sulmun-builds-the-mountain-01",
+		"title": "Sulmun Builds the Mountain",
+		"kind": "scene",
+		"subject": "the giant goddess Sulmun, a smiling older woman in a white jacket and a red skirt that turns to cloud and sea foam at the hem, stands waist deep in a stormy sea scooping wet earth from the seabed in her apron and piling…",
+		"person": "sulmun",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"sulmun"
+		],
+		"url": "https://cdn.midjourney.com/ba505570-feb0-4112-bf41-0b3659320787/0_1.png",
+		"model": "Midjourney V7",
+		"file": "sulmun-builds-the-mountain-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "narim-wakes-the-forest-01",
+		"title": "Narim Wakes the Forest",
+		"kind": "scene",
+		"subject": "the mountain goddess Narim, a green ribbon in her dark hair, in a white jacket and an olive-green skirt, walks through a dark winter forest and the bare branches burst into new leaves wherever her sleeve passes, moss…",
+		"person": "narim",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim"
+		],
+		"url": "https://cdn.midjourney.com/d0360861-3695-4857-82d6-f04f48b3ce63/0_1.png",
+		"model": "Midjourney V7",
+		"file": "narim-wakes-the-forest-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "golhwa-holds-the-mountains-fire-01",
+		"title": "Golhwa Holds the Mountain's Fire",
+		"kind": "scene",
+		"subject": "the fire goddess Golhwa, a pink ribbon in her dark hair, in a white jacket and an orange-red skirt, stands on a dark ridge with her hands cupped around a small living flame, embers and steam rising off the black rock all…",
+		"person": "golhwa",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"golhwa"
+		],
+		"url": "https://cdn.midjourney.com/dd22235b-9c40-4dcc-946d-7d3a42723b3e/0_1.png",
+		"model": "Midjourney V7",
+		"file": "golhwa-holds-the-mountains-fire-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "she-takes-his-hand-01",
+		"title": "She Takes His Hand",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, walking backwards across a narrow stone bridge, has caught…",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"love",
+			"death"
+		],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/1d86701f-2a6a-4595-9525-26e0a363d00b/0_1.png",
+		"model": "Midjourney V7",
+		"file": "she-takes-his-hand-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "she-leads-the-dance-01",
+		"title": "She Leads the Dance",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, has pulled the judge of the dead Yumla, grey hair in a…",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/f5107753-9031-4352-b627-f75b7c46d44d/0_2.png",
+		"model": "Midjourney V7",
+		"file": "she-leads-the-dance-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "chunchu-talks-his-way-in-01",
+		"title": "Chunchu Talks His Way In",
+		"kind": "scene",
+		"subject": "Kim Chunchu, a grown man in his forties, a Korean face with monolid black eyes and a small straight nose, shoulder-length black hair parted in the middle, an amused half smile, completely shirtless and bare-chested, pale…",
+		"person": "chunchu",
+		"year": 640,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"chunchu",
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/11daf97d-194a-474a-873c-5dca258594d5/0_0.png",
+		"model": "Midjourney V7",
+		"file": "chunchu-talks-his-way-in-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "bupmin-meets-the-goddesses-01",
+		"title": "Bupmin Meets the Goddesses",
+		"kind": "scene",
+		"subject": "Kim Bupmin, a young adult man of twenty-one with a Korean face, monolid black eyes and a small nose, short black hair, completely shirtless and bare-chested, pale but more built than his father, broad young shoulders and…",
+		"person": "bupmin",
+		"year": 647,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bupmin",
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/36c1678d-872b-4432-a20a-eb0789a58981/0_2.png",
+		"model": "Midjourney V7",
+		"file": "bupmin-meets-the-goddesses-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "three-goddesses-one-general-01",
+		"title": "Three Goddesses, One General",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge, a weathered jaw and a short black beard, long black hair tied high with a blue band, completely shirtless and…",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/399a1a4d-c711-4d77-9c81-2f47de17cbd1/0_2.png",
+		"model": "Midjourney V7",
+		"file": "three-goddesses-one-general-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "father-and-son-in-the-steam-01",
+		"title": "Father and Son in the Steam",
+		"kind": "scene",
+		"subject": "Kim Chunchu, a grown man in his forties, a Korean face with monolid black eyes and a small straight nose, shoulder-length black hair parted in the middle, an amused half smile, completely shirtless and bare-chested, pale…",
+		"person": "chunchu",
+		"year": 647,
+		"themes": [
+			"family",
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"chunchu",
+			"bupmin"
+		],
+		"url": "https://cdn.midjourney.com/5b195310-a590-44a5-9d57-e7c837614f40/0_1.png",
+		"model": "Midjourney V7",
+		"file": "father-and-son-in-the-steam-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "golhwa-checks-the-shave-01",
+		"title": "Golhwa Checks the Shave",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge, a weathered jaw and a short black beard, long black hair tied high with a blue band, completely shirtless and…",
+		"person": "yushin",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"golhwa"
+		],
+		"url": "https://cdn.midjourney.com/e28a0215-1b68-47d1-8589-df9e228a63eb/0_0.png",
+		"model": "Midjourney V7",
+		"file": "golhwa-checks-the-shave-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "her-head-on-his-shoulder-01",
+		"title": "Her Head on His Shoulder",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, sits close beside the judge of the dead Yumla, grey hair…",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/a7f55b9b-168a-4d65-b597-188eb048703c/0_1.png",
+		"model": "Midjourney V7",
+		"file": "her-head-on-his-shoulder-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-judge-goes-scarlet-01",
+		"title": "The Judge Goes Scarlet",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, leans across the high judge's bench uninvited and tucks a…",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"love",
+			"death"
+		],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/c98c4962-d59f-4769-abf4-b5b1b5130d1d/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-judge-goes-scarlet-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "bari-at-the-spring-gate-01",
+		"title": "Bari at the Spring Gate",
+		"kind": "scene",
+		"subject": "the young woman Bari, in her wide black hat with two orange feathers, a black jacket with red and rainbow-striped sleeves and a long cream skirt, kneels with a small gourd at a stone spring under a huge black gate,…",
+		"person": "bari",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"death",
+			"gods"
+		],
+		"people": [
+			"bari"
+		],
+		"url": "https://cdn.midjourney.com/c71eacef-a697-4b46-a2d7-95ae1eb957ab/0_1.png",
+		"model": "Midjourney V7",
+		"file": "bari-at-the-spring-gate-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "golhwa-checks-the-shave-02",
+		"title": "Golhwa Checks the Shave",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge, a weathered jaw and a short black beard, long black hair tied high with a blue band, completely shirtless and…",
+		"person": "yushin",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"golhwa"
+		],
+		"url": "https://cdn.midjourney.com/5ee79070-e9eb-4130-9144-8ef5ac009a2e/0_0.png",
+		"model": "Midjourney V7",
+		"file": "golhwa-checks-the-shave-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "narims-counsel-before-the-road-north-01",
+		"title": "Narim's Counsel Before the Road North",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge, a weathered jaw and a short black beard, long black hair tied high with a blue band, completely shirtless and…",
+		"person": "yushin",
+		"year": 642,
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"narim"
+		],
+		"url": "https://cdn.midjourney.com/82107b51-e4f9-46e4-bb43-cf2fe79bd92a/0_1.png",
+		"model": "Midjourney V7",
+		"file": "narims-counsel-before-the-road-north-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "three-goddesses-one-general-02",
+		"title": "Three Goddesses, One General",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge, a weathered jaw and a short black beard, long black hair tied high with a blue band, completely shirtless and…",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/afab7dbd-956b-4d75-9c72-67f687e5b15f/0_1.png",
+		"model": "Midjourney V7",
+		"file": "three-goddesses-one-general-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "hyulle-watches-longest-01",
+		"title": "Hyulle Watches Longest",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge, a weathered jaw and a short black beard, long black hair tied high with a blue band, completely shirtless and…",
+		"person": "yushin",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/f17cfbd0-72d9-4f60-a5da-0adeafb32c8e/0_0.png",
+		"model": "Midjourney V7",
+		"file": "hyulle-watches-longest-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-seven-stars-answer-01",
+		"title": "The Seven Stars Answer",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his fifties, a Korean face with monolid black eyes, a low nose bridge and a short black beard, long black hair tied high with a blue band, broad and massively muscled, stands on a high…",
+		"person": "yushin",
+		"year": 660,
+		"themes": [
+			"omen",
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/90f35016-f171-465f-a74d-e1a1618e0a1e/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-seven-stars-answer-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "yushin-raises-the-treasure-sword-01",
+		"title": "Yushin Raises the Treasure Sword",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his fifties, a Korean face with monolid black eyes, a low nose bridge and a short black beard, long black hair tied high with a blue band, broad and massively muscled, in Silla-blue…",
+		"person": "yushin",
+		"year": 660,
+		"themes": [
+			"war",
+			"omen"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/acdf3607-8c8f-402a-bef0-33cbdbdd05cf/0_2.png",
+		"model": "Midjourney V7",
+		"file": "yushin-raises-the-treasure-sword-01.jpg",
+		"ratio": 1.5
 	}
 ]
