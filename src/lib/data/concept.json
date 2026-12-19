@@ -12636,5 +12636,801 @@
 		"model": "Midjourney V7",
 		"file": "the-five-precepts-01.jpg",
 		"ratio": 1.5
+	},
+	{
+		"id": "the-men-from-fulin-01",
+		"title": "The Men from Fulin",
+		"kind": "scene",
+		"subject": "in hard bright afternoon sun, two envoys from Fulin, the Roman empire of Constantinople, tall pale men in purple silk court robes with broad gold-embroidered borders and jewelled collars, small round jewelled caps, gold…",
+		"person": "chunchu",
+		"year": 648,
+		"themes": [
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"silla"
+		],
+		"people": [
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/a3a9abb4-0772-441e-9449-06d3352eceab/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-men-from-fulin-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "gildal-comes-to-court-01",
+		"title": "Gildal Comes to Court",
+		"kind": "scene",
+		"subject": "Gildal, a goblin turned man in an orange robe with a crimson hood and a white fox mask pushed up on his head, now looking like a punctual official, kneels very straight before the throne with a scroll of building plans,…",
+		"person": "gildal",
+		"year": 602,
+		"themes": [
+			"gods",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gildal",
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/3ad689b4-068c-4eea-8ff0-1478f59c7fed/0_1.png",
+		"model": "Midjourney V7",
+		"file": "gildal-comes-to-court-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-coat-string-01",
+		"title": "The Coat String",
+		"kind": "scene",
+		"subject": "Munhee, a graceful young woman of twenty with long black hair and a small gold hair ornament, in a pale blue-green coat over a red dress, kneels close in lamplight sewing the torn coat string of Kim Chunchu, a handsome…",
+		"person": "munhee",
+		"year": 625,
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/622b7202-e7f3-492b-99e8-020ed66266ce/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-coat-string-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "under-the-cloak-01",
+		"title": "Under the Cloak",
+		"kind": "scene",
+		"subject": "in a sudden rain over flat wet fields, Prince Hodong, a grinning young man in blue lamellar armour with a red sash, holds his dark riding cloak up over the head of the Princess of Nakrang, a young woman with her black…",
+		"person": "hodong",
+		"year": 32,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"nakrang"
+		],
+		"people": [
+			"hodong",
+			"nakrangso"
+		],
+		"url": "https://cdn.midjourney.com/7fed9a1f-3840-446b-8520-8c661c301f4e/0_1.png",
+		"model": "Midjourney V7",
+		"file": "under-the-cloak-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-ghost-bridge-02",
+		"title": "The Ghost Bridge",
+		"kind": "scene",
+		"subject": "in a single night hundreds of masked dokkaebi goblins swarm over a half built stone bridge across a dark stream, passing huge stones hand to hand by lantern light, Gildal, a goblin turned man in an orange robe with a…",
+		"person": "bihyung",
+		"year": 602,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/a2979153-fc78-48d2-b1c1-b64f16298053/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-ghost-bridge-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "gildal-on-the-south-road-01",
+		"title": "Gildal on the South Road",
+		"kind": "scene",
+		"subject": "Bihyung, a lean young man with long loose black hair in a careless topknot and one stray strand of hair poking straight up out of it, a thin face and a crooked half smile, in a cream and slate-blue silk robe, kneels in…",
+		"person": "bihyung",
+		"year": 602,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung",
+			"gildal"
+		],
+		"url": "https://cdn.midjourney.com/a77429a5-6d73-4257-905f-5af904803071/0_3.png",
+		"model": "Midjourney V7",
+		"file": "gildal-on-the-south-road-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-annals-on-the-bridge-01",
+		"title": "The Annals on the Bridge",
+		"kind": "scene",
+		"subject": "Bihyung, a lean young man with long loose black hair in a careless topknot and one stray strand of hair poking straight up out of it, a thin face and a crooked half smile, in a cream and slate-blue silk robe, sits on…",
+		"person": "bihyung",
+		"year": 602,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung"
+		],
+		"url": "https://cdn.midjourney.com/b885051c-b26d-46c6-a3f8-5a783674389b/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-annals-on-the-bridge-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "dohwa-refuses-the-king-01",
+		"title": "Dohwa Refuses the King",
+		"kind": "scene",
+		"subject": "Dohwa, a tall grown woman of twenty-two, a beautiful stubborn commoner in a plain cream dress with a red sash, her black hair tied low, stands straight with her chin up in the middle of a dark lacquered hall and…",
+		"person": "dohwa",
+		"year": 578,
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"dohwa",
+			"jinji"
+		],
+		"url": "https://cdn.midjourney.com/cf68419f-9ba8-4f45-a591-8b0d36411b46/0_0.png",
+		"model": "Midjourney V7",
+		"file": "dohwa-refuses-the-king-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "sosuno-binds-his-hand-01",
+		"title": "Sosuno Binds His Hand",
+		"kind": "scene",
+		"subject": "Sosuno, a sharp, confident woman in her late twenties with long black hair and a red headband, in a pink robe with a black sash, kneels by a campfire and binds the cut bow hand of Jumong, a rugged bearded young man in a…",
+		"person": "sosuno",
+		"year": -37,
+		"themes": [
+			"love",
+			"founding"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/ecde8a97-fc8f-4ad4-baf2-0b1e22fffb3b/0_2.png",
+		"model": "Midjourney V7",
+		"file": "sosuno-binds-his-hand-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-queens-hand-01",
+		"title": "The Queen's Hand",
+		"kind": "scene",
+		"subject": "Queen Seondeok, a calm woman of fifty in a tall gold crown and red and gold robes embroidered with phoenixes, sits by a single candle late at night and lets the lord Bidam, a tall elegant man in his forties with long…",
+		"person": "sunduk",
+		"year": 645,
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/fe9e62a8-e6a7-4188-a556-87858f27f929/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-queens-hand-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "snow-on-his-shoulder-01",
+		"title": "Snow on His Shoulder",
+		"kind": "scene",
+		"subject": "in the snowy palace courtyard, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe embroidered with gold phoenixes…",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/38ae8671-758f-4d10-b0f9-2573d7c7c36c/0_0.png",
+		"model": "Midjourney V7",
+		"file": "snow-on-his-shoulder-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "snow-on-his-shoulder-02",
+		"title": "Snow on His Shoulder",
+		"kind": "scene",
+		"subject": "in the snowy palace courtyard, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe embroidered with gold phoenixes…",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/38ae8671-758f-4d10-b0f9-2573d7c7c36c/0_2.png",
+		"model": "Midjourney V7",
+		"file": "snow-on-his-shoulder-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "snow-on-his-shoulder-03",
+		"title": "Snow on His Shoulder",
+		"kind": "scene",
+		"subject": "in the snowy palace courtyard, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe embroidered with gold phoenixes…",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/6af1eb2f-5e26-472d-abcd-4ae0eb83cf64/0_0.png",
+		"model": "Midjourney V7",
+		"file": "snow-on-his-shoulder-03.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-straightened-band-01",
+		"title": "The Straightened Band",
+		"kind": "scene",
+		"subject": "in the palace lotus garden, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe embroidered with gold phoenixes…",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/3e074bac-53de-4766-969d-cae8b8835620/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-straightened-band-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-cup-of-tea-01",
+		"title": "The Cup of Tea",
+		"kind": "scene",
+		"subject": "in a sunlit council room after the ministers have gone, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe…",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/ef7998c2-ddda-4362-99c2-fba843ef2bef/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-cup-of-tea-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "beneath-the-star-tower-01",
+		"title": "Beneath the Star Tower",
+		"kind": "scene",
+		"subject": "beside the stone star-watching tower of Cheomseongdae on festival night, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in…",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/0a45364c-f9a3-44e3-8496-79cd11b9eddc/0_1.png",
+		"model": "Midjourney V7",
+		"file": "beneath-the-star-tower-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "under-his-cloak-01",
+		"title": "Under His Cloak",
+		"kind": "scene",
+		"subject": "at the palace gate in a sudden downpour, Kim Yushin, a broad-shouldered general in his late thirties with a short black beard and long black hair in a high ponytail tied with a blue band, in dark blue lamellar armor…",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/b069cee4-6194-4362-9c4a-f4949d63c6b7/0_0.png",
+		"model": "Midjourney V7",
+		"file": "under-his-cloak-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-man-from-the-plateau-01",
+		"title": "The Man from the Plateau",
+		"kind": "scene",
+		"subject": "in bright midday sun under a blossoming tree, the Tibetan envoy, a calm grey-haired man in a cream wrap robe with broad blue and red patterned trim and a patterned belt, a long knife at his hip sits on a stone bench and…",
+		"person": "chunchu",
+		"year": 648,
+		"themes": [
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"silla"
+		],
+		"people": [
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/83bdf7b9-d7f9-4fc5-b2c7-051e7560ef19/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-man-from-the-plateau-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "samsin-steals-a-look-01",
+		"title": "Samsin Steals a Look",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, sits beside the judge of the dead Yumla, grey hair in a…",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/1bec62cf-353b-4bde-9be8-a8bdf58ed1f2/0_1.png",
+		"model": "Midjourney V7",
+		"file": "samsin-steals-a-look-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "under-the-cloak-02",
+		"title": "Under the Cloak",
+		"kind": "scene",
+		"subject": "in a sudden rain over flat wet fields, Prince Hodong, a grinning young man in blue lamellar armour with a red sash, holds his dark riding cloak up over the head of the Princess of Nakrang, a young woman with her black…",
+		"person": "hodong",
+		"year": 32,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"nakrang"
+		],
+		"people": [
+			"hodong",
+			"nakrangso"
+		],
+		"url": "https://cdn.midjourney.com/445ce989-cd9c-4aef-8356-02e77c9d8932/0_3.png",
+		"model": "Midjourney V7",
+		"file": "under-the-cloak-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-queens-hand-02",
+		"title": "The Queen's Hand",
+		"kind": "scene",
+		"subject": "Queen Seondeok, a calm woman of fifty in a tall gold crown and red and gold robes embroidered with phoenixes, sits by a single candle late at night and lets the lord Bidam, a tall elegant man in his forties with long…",
+		"person": "sunduk",
+		"year": 645,
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/ecfd47c0-4ec0-4996-9dbb-fc048fa3d396/0_3.png",
+		"model": "Midjourney V7",
+		"file": "the-queens-hand-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-coat-string-02",
+		"title": "The Coat String",
+		"kind": "scene",
+		"subject": "Munhee, a graceful young woman of twenty with long black hair and a small gold hair ornament, in a pale blue-green coat over a red dress, kneels close on a sunlit wooden veranda sewing the torn coat string of Kim…",
+		"person": "munhee",
+		"year": 625,
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/1d60d6c1-9f67-4684-94ee-bc3d38ad9733/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-coat-string-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "sosuno-binds-his-hand-02",
+		"title": "Sosuno Binds His Hand",
+		"kind": "scene",
+		"subject": "Sosuno, a sharp, confident woman in her late twenties with long black hair and a red headband, in a pink robe with a black sash, kneels on the bright river bank in the morning sun and binds the cut bow hand of Jumong, a…",
+		"person": "sosuno",
+		"year": -37,
+		"themes": [
+			"love",
+			"founding"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/47c98e68-63d1-4dda-ade2-68fa5a626f15/0_1.png",
+		"model": "Midjourney V7",
+		"file": "sosuno-binds-his-hand-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-sword-between-them-01",
+		"title": "The Sword Between Them",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/0a204963-f089-4eb3-8a9f-4e19f6f18aa1/0_3.png",
+		"model": "Midjourney V7",
+		"file": "the-sword-between-them-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "haemosu-comes-down-01",
+		"title": "Haemosu Comes Down",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/111f55c1-26eb-42a3-b3a5-791a2f908c91/0_1.png",
+		"model": "Midjourney V7",
+		"file": "haemosu-comes-down-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-light-on-the-water-01",
+		"title": "The Light on the Water",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/2e4759e8-7c8c-43d8-b98c-870a62690286/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-light-on-the-water-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-light-on-the-water-02",
+		"title": "The Light on the Water",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/2e4759e8-7c8c-43d8-b98c-870a62690286/0_3.png",
+		"model": "Midjourney V7",
+		"file": "the-light-on-the-water-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-cut-mist-01",
+		"title": "The Cut Mist",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/3af7d24f-5be1-41de-b69f-56e806db5ac9/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-cut-mist-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "holding-the-light-01",
+		"title": "Holding the Light",
+		"kind": "scene",
+		"subject": "Yuhwa, a tall grown woman of twenty-five, nearly as tall as he is, with long black hair in a braid, fully dressed in a long pale blue robe, holds the Dragon-Light Sword, a straight double-edged blade of blue-white steel…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/4aef1d3b-d769-49fa-a008-23f19f7bba75/0_0.png",
+		"model": "Midjourney V7",
+		"file": "holding-the-light-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-suns-blade-01",
+		"title": "The Sun's Blade",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/bc485043-5361-4dd3-bd15-dfc989a9c5c4/0_3.png",
+		"model": "Midjourney V7",
+		"file": "the-suns-blade-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "in-the-blades-light-01",
+		"title": "In the Blade's Light",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/17acc463-a141-4cac-97bb-ddc6739bbd62/0_2.png",
+		"model": "Midjourney V7",
+		"file": "in-the-blades-light-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "touching-the-light-01",
+		"title": "Touching the Light",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/5672c246-4133-46d4-b419-ab154227fc50/0_3.png",
+		"model": "Midjourney V7",
+		"file": "touching-the-light-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "waiting-for-the-emperor-01",
+		"title": "Waiting for the Emperor",
+		"kind": "scene",
+		"subject": "the envoys sit in a row on a bench outside the audience hall under one hanging lamp, two envoys from Fulin, the Roman empire of Constantinople, tall pale men in purple silk court robes with broad gold-embroidered…",
+		"person": "chunchu",
+		"year": 648,
+		"themes": [
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"silla"
+		],
+		"people": [
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/0353a1d7-d10d-4c11-a043-16566aa1315c/0_0.png",
+		"model": "Midjourney V7",
+		"file": "waiting-for-the-emperor-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-envoys-of-the-world-01",
+		"title": "The Envoys of the World",
+		"kind": "scene",
+		"subject": "in a vast red lacquered hall, envoys from every nation wait in a long line before the distant dragon throne: two envoys from Fulin, the Roman empire of Constantinople, tall pale men in purple silk court robes with broad…",
+		"person": "chunchu",
+		"year": 648,
+		"themes": [
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"silla"
+		],
+		"people": [
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/b2de6178-b9e4-4809-bc86-1df40075211f/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-envoys-of-the-world-01.jpg",
+		"ratio": 1.5
 	}
 ]

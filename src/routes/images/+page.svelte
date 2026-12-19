@@ -471,10 +471,12 @@
 	 */
 	const STRETCH = 120;
 	let limit = $state(STRETCH);
+	/* Back to one stretch when the reader asks for another wall (tab, order or a filter), but not
+	   when a picture on it is starred, renamed or removed: that would cut the wall short under the
+	   reader and drop them far up the page (Heewon, 2026-12-19). */
+	const wallAsked = $derived([tab, order, source, titled, kind, theme, nation, who, period, query.trim()].join('\u0000'));
 	$effect(() => {
-		void tab;
-		void order;
-		void picked;
+		void wallAsked;
 		limit = STRETCH;
 	});
 	const more: Attachment<HTMLElement> = (node) => {
