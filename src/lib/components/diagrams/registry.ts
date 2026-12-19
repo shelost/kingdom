@@ -30,6 +30,7 @@ import Wives from './Wives.svelte';
 import SillaGovernment from './SillaGovernment.svelte';
 import CourtLayout from './CourtLayout.svelte';
 import CourtGovernment from './CourtGovernment.svelte';
+import SevenParts from './SevenParts.svelte';
 
 export interface DiagramProps {
 	step?: string;
@@ -85,5 +86,7 @@ export const DIAGRAMS: Record<string, Component<DiagramProps>> = {
 	/** A court at a great audience, from above (steps: silla · baekje · goguryeo · tang · yamato). */
 	'court-layout': CourtLayout,
 	/** A court's government in brief, with a meter of who decides (same steps). */
-	'court-government': CourtGovernment
+	'court-government': CourtGovernment,
+	/** Seed, soul, breath, body, flow, dream, friend: the seven of a person (step: full). */
+	'seven-parts': SevenParts
 };

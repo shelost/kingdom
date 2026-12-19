@@ -24,6 +24,8 @@ const XM: Truth = { fact: false, myth: true };
 
 /** By id: every named piece, and the concepts the shelf rule would get wrong. */
 const TRUTH_OF_ID: Record<string, Truth> = {
+	// the scheme is ours; the seven words in it are real
+	'seven-parts': XH,
 	// named blades
 	'sword-fish': XH,
 	'sword-chunchu': XH,
