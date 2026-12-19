@@ -25,7 +25,8 @@ async function read(): Promise<{ overlay: Overlay; etag: string | null }> {
 	const raw = JSON.parse(await new Response(res.stream).text()) as Partial<Overlay>;
 	const edits: Record<string, PictureEdit | null> = {};
 	for (const [k, v] of Object.entries(raw.edits ?? {})) edits[k] = v == null ? null : cleanEdit(v);
-	return { overlay: { updatedAt: raw.updatedAt ?? '', edits }, etag: res.blob.etag };
+	// a compressed answer carries a weak ETag (W/"…"); the store matches writes against the strong one
+	return { overlay: { updatedAt: raw.updatedAt ?? '', edits }, etag: res.blob.etag.replace(/^W\//, '') };
 }
 
 export async function readOverlay(): Promise<Overlay> {
