@@ -49,7 +49,9 @@ export function withOverlay(store: PictureEditStore, overlay: Overlay): PictureE
 
 /** Set (or clear, with `null`) some pictures' edits, against the file as it stands now. */
 export async function writeOverlay(set: Record<string, unknown>): Promise<Overlay> {
-	for (let attempt = 0; attempt < 5; attempt++) {
+	let last = '';
+	for (let attempt = 0; attempt < 6; attempt++) {
+		if (attempt) await new Promise((r) => setTimeout(r, 150 * 2 ** attempt));
 		const { overlay, etag } = await read();
 		for (const [k, v] of Object.entries(set)) {
 			const e = v == null ? {} : cleanEdit(v);
@@ -69,11 +71,13 @@ export async function writeOverlay(set: Record<string, unknown>): Promise<Overla
 		} catch (err) {
 			// another save landed in between (or the file was made meanwhile): read again
 			const raced = err instanceof BlobPreconditionFailedError || /already exists/i.test(String(err));
+			last = `${(err as Error)?.name}: ${(err as Error)?.message} (etag ${etag})`;
+			console.warn('writeOverlay retry', attempt, last);
 			if (!raced) {
 				console.error('writeOverlay', err);
 				error(502, 'Could not save the edits');
 			}
 		}
 	}
-	error(409, 'Too many saves at once; try again');
+	error(409, `Too many saves at once; try again (${last})`);
 }
