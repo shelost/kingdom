@@ -163,6 +163,34 @@ export function optimizeSrcset(
 	return snapped.map((w) => `${optimizeSrc(src, w, quality)} ${w}w`).join(', ');
 }
 
+const R2_STILLS = 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/';
+const R2_CONCEPT = 'https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.dev/';
+
+/**
+ * A bucket picture as the same-origin path Vercel's optimizer may fetch (`/r2/…`, `/r2c/…`, both
+ * rewritten to the buckets in `vercel.json`), or null for anything else.
+ */
+function bucketPath(src: string): string | null {
+	if (src.startsWith('/r2/') || src.startsWith('/r2c/')) return src;
+	if (src.startsWith(R2_STILLS)) return '/r2/' + src.slice(R2_STILLS.length);
+	if (src.startsWith(R2_CONCEPT)) return '/r2c/' + src.slice(R2_CONCEPT.length);
+	return null;
+}
+
+/**
+ * A bucket picture sized for a wall of tiles: on the live site a `srcset` of small AVIF/WebP copies
+ * made by Vercel's optimizer from the Cloudflare original (some 20–60 KB, not 300 KB–2 MB), so a
+ * wall of 120 tiles is a few MB, not 70. In dev, and for anything not in a bucket, the original.
+ * The lightbox keeps the whole original.
+ */
+export function wallImg(src: string, sizes: string, widths: readonly number[] = [256, 384, 640, 828]): { src: string; srcset?: string; sizes?: string } {
+	const path = vercelImageCdn() ? bucketPath(src) : null;
+	if (!path) return { src };
+	const ws = [...new Set(widths.map(snapLocalWidth))].sort((x, y) => x - y);
+	const at = (w: number) => `/_vercel/image?url=${encodeURIComponent(path)}&w=${w}&q=70`;
+	return { src: at(ws[Math.min(2, ws.length - 1)]), srcset: ws.map((w) => `${at(w)} ${w}w`).join(', '), sizes };
+}
+
 /**
  * Spread onto a native `<img>` (parent scoped CSS still matches `img`).
  * Do not wrap in a component — that would break `.face img` / `.shot` selectors.
