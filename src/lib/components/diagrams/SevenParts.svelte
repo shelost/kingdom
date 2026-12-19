@@ -20,7 +20,7 @@
 		{ ko: '몸', en: 'Mōm · body', ax: 212, ay: 122, lx: 296, ly: 112, d: 700 },
 		{ ko: '결', en: 'Gyul · flow', ax: 132, ay: 196, lx: 64, ly: 214, d: 1100 },
 		{ ko: '꿈', en: 'Kūm · dream', ax: 214, ay: 30, lx: 296, ly: 40, d: 400 },
-		{ ko: '벗', en: 'Bǔt · friend', ax: 276, ay: 232, lx: 300, ly: 288, d: 1300 }
+		{ ko: '벗', en: 'Bǔt · friend', ax: 276, ay: 270, lx: 300, ly: 288, d: 1300 }
 	];
 </script>
 
