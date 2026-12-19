@@ -19,6 +19,26 @@ order: 24
 
 Heewon's romanizations (Ǒl, Sūm, Mōm, Gyul, Kūm, Bǔt) are the story's spellings. The standard ones are eol, sum, mom, gyeol, kkum, beot. Use his in prose and the diagram, the standard in anything a learner will look up.
 
+## The yard trains them (Heewon, 2026-12-20)
+
+**CANON.** The Hwarang programme is built to cultivate these domains, and a boy who leaves one untended comes out a flawed human being. Yushin says so on the river bank in the Bupmin episode.
+
+| Ring | What the yard does | Left out, the man is |
+|---|---|---|
+| 씨 seed | **Nothing: it is fixed.** Ancestry and roots, all-important in Silla. The yard teaches you to carry it. Silla laughed at Yushin and his father Seohyun for theirs, and at Chunchu for his father. | carried badly: a man who is only his seed |
+| 얼 soul | Classical education and character building; self-definition, deciding who you are | clever, and nobody |
+| 숨 breath | Breath work and meditation; the essential life energy | a hothead who goes down at the first shout |
+| 몸 body | Stones and weights, ssireum | a scholar who cannot hold a door |
+| 결 flow | Martial arts and slow, tai-chi-like forms; smoothness of the body | a stone post, all strength and no road |
+| 꿈 dream | Yushin walks each class down the Long Wall past the great Hwarang who went before (the painted bays of the Precepts) | a clerk |
+| 벗 friend | The whole programme: it exists to make lifelong friendships | an old man at a gate |
+
+The yard can build six and cannot touch the first. That is the quiet cruelty of Silla, and the reason the friend matters most to the boys whose seed is laughed at.
+
+## The Chinese words
+
+**RECORD / READING, from memory, not checked at a source.** The seven are native Korean and have no hanja of their own. A scribe would write the Sinic word instead: 씨 → 種 (種子; the clan sense is 氏, also read 씨, as in 氏族, root unsettled), 얼 → 魂/靈 (靈魂, 精神; dictionaries gloss 얼 as 魂, as in 民族의 얼), 숨 → 息 (呼吸; life energy is 氣, a different word), 몸 → 身 / 體 (身體), 결 → 理 (紋理, 肌理) or 流, 꿈 → 夢, 벗 → 友 / 朋 (朋友, 親舊). 結, 決 and 缺 are all read 결 too and are not this word. 友 sits inside the Precept 交友以信. The Daoist 魂 and 魄 (three hun, seven po) are a different scheme.
+
 ## Facts and readings, kept apart
 
 - **RECORD** (Wiktionary, from the Seokbo Sangjeol of 1447, not checked at the source): in Middle Korean 얼굴 meant "form, shape", not yet "face".

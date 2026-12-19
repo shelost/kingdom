@@ -166,6 +166,15 @@
 					{#if showKo}<p class="lead ko">{part.head.ko}</p>{/if}
 					{#if showEn}<p>{part.body.en}</p>{/if}
 					{#if showKo}<p class="ko">{part.body.ko}</p>{/if}
+					<div class="train">
+						<span class="tag">{showKo && !showEn ? '마당에서' : 'In the yard'}</span>
+						{#if showEn}<p>{part.yard.en}</p>{/if}
+						{#if showKo}<p class="ko">{part.yard.ko}</p>{/if}
+						<span class="tag lack">{showKo && !showEn ? '빠지면' : 'Without it'}</span>
+						{#if showEn}<p>{part.without.en}</p>{/if}
+						{#if showKo}<p class="ko">{part.without.ko}</p>{/if}
+					</div>
+					<p class="han"><b>{showKo && !showEn ? '한자' : 'Chinese'}</b> {part.han}</p>
 					<ul class="compounds">
 						{#each part.words as w (w.ko)}
 							<li><b>{w.ko}</b> <span>{w.en}</span></li>
@@ -461,6 +470,37 @@
 
 	.panel p.ko {
 		opacity: 0.85;
+	}
+
+	.train {
+		margin: 0.55rem 0 0.2rem;
+		padding: 0.5rem 0.7rem;
+		border-radius: 8px;
+		background: color-mix(in srgb, var(--accent) 9%, transparent);
+	}
+
+	.tag {
+		display: block;
+		font-size: 0.6rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--accent);
+	}
+
+	.tag.lack {
+		margin-top: 0.4rem;
+	}
+
+	.panel p.han {
+		font-size: 0.74rem;
+		opacity: 0.8;
+	}
+
+	.han b {
+		color: var(--accent);
+		font-size: 0.6rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
 	}
 
 	.compounds {
