@@ -10,7 +10,8 @@
 	import { findOrphanedImages, flattenStoryImages } from '$lib/storyImages';
 	import type { Chapter } from '$lib/story';
 	import { husam } from '$lib/outlines/husam';
-	import { storyImg } from '$lib/img';
+	import { storyImg, wallImg } from '$lib/img';
+	import { currentLevel } from '$lib/level.svelte';
 	import { openLightbox } from '$lib/imageLightbox.svelte';
 	import { deleteGalleryItems, editUi, permanentlyDeleteImage } from '$lib/editUi.svelte';
 	import type { GalleryDeleteItem } from '$lib/galleryDelete';
@@ -796,6 +797,15 @@
 	} | null>(null);
 	let dragged = false;
 
+	/* The wall's tiles come small (see `wallImg`); a tile whose small copy fails falls back to the
+	   original once, and only then counts as missing. */
+	const TILE_SIZES = '(max-width: 600px) 50vw, 24rem';
+	let raw = $state(new Set<string>());
+	function fellBack(key: string) {
+		if (!raw.has(key)) raw = new Set(raw).add(key);
+		else blocked = new Set(blocked).add(key);
+	}
+
 	/*
 	 * Colour layers (Heewon, 2026-12-19): each picture may carry colour overlays, each in its own layer
 	 * with a hex colour, an opacity and a blend mode, kept in the edits like a grade or a rename. The
@@ -1239,18 +1249,19 @@
 		>
 			{#if a.still && !blocked.has(a.key)}
 				<img
-					{...storyImg(a.still.src, { kind: 'thumb', alt: titleOf(a), sizes: '(max-width: 600px) 50vw, 24rem', widths: [256, 384, 640] })}
+					{...storyImg(a.still.src, { kind: 'thumb', alt: titleOf(a), sizes: TILE_SIZES, widths: [256, 384, 640] })}
+					{...raw.has(a.key) || currentLevel() === 'low' ? {} : wallImg(a.still.src, TILE_SIZES)}
 					style:aspect-ratio={a.ratio}
-					onerror={() => (blocked = new Set(blocked).add(a.key))}
+					onerror={() => fellBack(a.key)}
 				/>
 			{:else if src && !blocked.has(a.key)}
 				<img
-					{src}
+					{...raw.has(a.key) ? { src } : wallImg(src, TILE_SIZES)}
 					alt={titleOf(a)}
 					loading="lazy"
 					decoding="async"
 					style:aspect-ratio={a.ratio}
-					onerror={() => (blocked = new Set(blocked).add(a.key))}
+					onerror={() => fellBack(a.key)}
 				/>
 			{:else}
 				<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}>
