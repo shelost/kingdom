@@ -54,6 +54,8 @@ export function loadWorldDem(): Promise<WorldDem> {
 export interface ReliefField {
 	key: string;
 	scope: CosmosScope;
+	/** The frame whose vertical scale the heights take (`reliefFor`'s vertScope); the baked ground is chosen by it. */
+	vert?: CosmosScope;
 	/** The painted frame the field covers, in sheet units (fish-eyed). */
 	box: SheetBox;
 	nx: number;
@@ -1102,7 +1104,7 @@ export function reliefFor(
 		minH = Math.min(minH, v);
 		maxH = Math.max(maxH, v);
 	}
-	const field: ReliefField = { key, scope, box, nx, ny, m, h, inside, abyss, minH, maxH };
+	const field: ReliefField = { key, scope, vert: vertScope, box, nx, ny, m, h, inside, abyss, minH, maxH };
 	fields.set(key, field);
 	return field;
 }

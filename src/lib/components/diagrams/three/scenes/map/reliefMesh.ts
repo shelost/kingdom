@@ -497,9 +497,9 @@ function gatheredSheet(x: number, y: number): [number, number] {
  * `morphPosition` is that same land slid onto the one circle. The shader mixes them —
  * nothing is rebuilt while Beginning opens or closes.
  */
-export function morphGeometry(present: ReliefField, pangaea: ReliefField): BufferGeometry {
-	const is = steps(present.nx, 2);
-	const js = steps(present.ny, 2);
+export function morphGeometry(present: ReliefField, pangaea: ReliefField, stride = 2): BufferGeometry {
+	const is = steps(present.nx, stride);
+	const js = steps(present.ny, stride);
 	const { living, dead } = discsAt(1);
 	const origin = originDisc(0);
 	const cover = [living, dead, origin];

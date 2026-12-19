@@ -1,0 +1,82 @@
+{
+	"hard-cosmos": {
+		"key": "r27|grid-4-arabia-west+hard|cosmos|cosmos|circles|1.0|151886|1d",
+		"v": "1a0081368d"
+	},
+	"hard-samhan": {
+		"key": "r27|grid-4-arabia-west+hard|cosmos|samhan|circles|1.0|151886|1d",
+		"v": "71515cb5ae"
+	},
+	"hard-sphere": {
+		"key": "r27|grid-4-arabia-west+hard|cosmos|sphere|circles|1.0|151886|1d",
+		"v": "8182c5349e"
+	},
+	"hard-world": {
+		"key": "r27|grid-4-arabia-west+hard|cosmos|world|circles|1.0|151886|1d",
+		"v": "e557a6a415"
+	},
+	"high-cosmos": {
+		"key": "r27|grid-4-arabia-west+high|cosmos|cosmos|circles|1.0|151886|1d",
+		"v": "c1dc80b3ee"
+	},
+	"high-samhan": {
+		"key": "r27|grid-4-arabia-west+high|cosmos|samhan|circles|1.0|151886|1d",
+		"v": "0c2f18e9ec"
+	},
+	"high-sphere": {
+		"key": "r27|grid-4-arabia-west+high|cosmos|sphere|circles|1.0|151886|1d",
+		"v": "4857637c07"
+	},
+	"high-world": {
+		"key": "r27|grid-4-arabia-west+high|cosmos|world|circles|1.0|151886|1d",
+		"v": "fef519ff0d"
+	},
+	"mid-cosmos": {
+		"key": "r27|grid-4-arabia-west+mid|cosmos|cosmos|circles|1.0|151886|1d",
+		"v": "2c4a0e913c"
+	},
+	"mid-samhan": {
+		"key": "r27|grid-4-arabia-west+mid|cosmos|samhan|circles|1.0|151886|1d",
+		"v": "da5b3a4a4f"
+	},
+	"mid-sphere": {
+		"key": "r27|grid-4-arabia-west+mid|cosmos|sphere|circles|1.0|151886|1d",
+		"v": "bb47419442"
+	},
+	"mid-world": {
+		"key": "r27|grid-4-arabia-west+mid|cosmos|world|circles|1.0|151886|1d",
+		"v": "bf0fd2eb69"
+	},
+	"off-cosmos": {
+		"key": "r27|grid-4-arabia-west+off|cosmos|cosmos|circles|1.0|151886|1d",
+		"v": "2152e9b467"
+	},
+	"off-samhan": {
+		"key": "r27|grid-4-arabia-west+off|cosmos|samhan|circles|1.0|151886|1d",
+		"v": "e6446c34ac"
+	},
+	"off-sphere": {
+		"key": "r27|grid-4-arabia-west+off|cosmos|sphere|circles|1.0|151886|1d",
+		"v": "c0e2bb4def"
+	},
+	"off-world": {
+		"key": "r27|grid-4-arabia-west+off|cosmos|world|circles|1.0|151886|1d",
+		"v": "b8546af19b"
+	},
+	"soft-cosmos": {
+		"key": "r27|grid-4-arabia-west+soft|cosmos|cosmos|circles|1.0|151886|1d",
+		"v": "045705c76e"
+	},
+	"soft-samhan": {
+		"key": "r27|grid-4-arabia-west+soft|cosmos|samhan|circles|1.0|151886|1d",
+		"v": "2fc81e0545"
+	},
+	"soft-sphere": {
+		"key": "r27|grid-4-arabia-west+soft|cosmos|sphere|circles|1.0|151886|1d",
+		"v": "4d0014a62e"
+	},
+	"soft-world": {
+		"key": "r27|grid-4-arabia-west+soft|cosmos|world|circles|1.0|151886|1d",
+		"v": "a7528c5d3e"
+	}
+}

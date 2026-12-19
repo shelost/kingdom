@@ -10,7 +10,7 @@
 	import { fromStore } from 'svelte/store';
 	import { Tween } from 'svelte/motion';
 	import { cubicInOut, cubicOut } from 'svelte/easing';
-	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type MeshBasicMaterial, type MeshLambertMaterial } from 'three';
+	import { AdditiveBlending, CanvasTexture, DoubleSide, SRGBColorSpace, type BufferGeometry, type MeshBasicMaterial, type MeshLambertMaterial } from 'three';
 	import { glowMaterial } from './glowMaterial';
 	import {
 		SAMHAN_GOLD_YEAR,
@@ -32,6 +32,7 @@
 	import { loadModernAreas, paintModern, type ModernArea } from '$lib/modernMap';
 	import { settledYear } from '$lib/borders';
 	import { heightAt, reliefPaint, reliefWindow, type ReliefField, type Season, type WorldDem } from '$lib/worldRelief';
+	import { bakedGround } from '$lib/mapGround';
 	import { drapeGeometry, fieldGeometry, morphGeometry, wallGeometry, WATER_Y, waterDepth, waterfallGeometry, waterGeometry, waterNear, waterShore } from './reliefMesh';
 	import { cosmosGroundMaterial } from './cosmosGround';
 	import { WATER_DARK, WATER_LIGHT, waterMaterial } from './waterMaterial';
@@ -520,11 +521,31 @@
 	 * when the field changes, the rim walls when their paint does, the sea when the
 	 * field or the coast does. A year step used to rebuild all three.
 	 */
-	const relief = $derived.by(() => {
+	/**
+	 * The relief mesh: Blender's bake for this lens and frame (src/lib/mapGround.ts) once it has loaded and
+	 * while it was baked from this very field; the browser's own grid until then, or when there is none.
+	 */
+	let baked = $state.raw<{ key: string; geo: BufferGeometry } | null>(null);
+	$effect(() => {
+		const f = field;
+		const lens = fish;
+		if (!f?.vert || !pangaea) return;
+		let gone = false;
+		void bakedGround(lens, f.vert, f.key).then((geo) => {
+			if (!gone && geo) baked = { key: `${lens}|${f.key}`, geo };
+		});
+		return () => {
+			gone = true;
+		};
+	});
+	const bakedHere = $derived(baked && field && baked.key === `${fish}|${field.key}` ? baked.geo : null);
+	const live = $derived.by(() => {
+		if (bakedHere) return null;
 		setFishEye(fish);
 		setCosmosSplit(1);
 		return field && pangaea ? morphGeometry(field, pangaea) : null;
 	});
+	const relief = $derived(field && pangaea ? (bakedHere ?? live) : null);
 	const walls = $derived.by(() => {
 		setFishEye(fish);
 		setCosmosSplit(1);
@@ -548,10 +569,12 @@
 	});
 	const ground = $derived(relief && walls ? { mesh: relief, ...walls, water } : null);
 	$effect(() => {
-		const g = relief;
+		/* the baked meshes are shared for the page's life; only the browser's own grid is thrown away */
+		const g = live;
 		invalidate();
 		return () => g?.dispose();
 	});
+
 	$effect(() => {
 		const g = walls;
 		invalidate();
