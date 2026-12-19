@@ -1518,7 +1518,7 @@
 							class="saved"
 							class:busy={pictureEdits.saving || pictureEdits.pending}
 							class:bad={!!pictureEdits.error || !pictureEdits.canSave}
-							title={pictureEdits.error || (!pictureEdits.canSave ? 'This server cannot save yet (GITHUB_TOKEN is not set). Your edits are kept in this browser and sent once it can.' : '')}
+							title={pictureEdits.error || (!pictureEdits.canSave ? 'This server cannot save yet. Your edits are kept in this browser and sent once it can.' : '')}
 						>
 							{#if !pictureEdits.canSave}
 								{pictureEdits.pending

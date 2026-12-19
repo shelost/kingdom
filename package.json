@@ -52,6 +52,7 @@
 		"@resvg/resvg-js": "^2.6.2",
 		"@threlte/core": "^8.6.1",
 		"@threlte/extras": "^9.22.0",
+		"@vercel/blob": "^3.0.0",
 		"@xyflow/svelte": "^1.6.2",
 		"d3-delaunay": "^6.0.4",
 		"d3-force": "^3.0.0",

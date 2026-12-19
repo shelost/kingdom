@@ -3,10 +3,13 @@ import { dev } from '$app/environment';
 import type { RequestHandler } from './$types';
 import { EDITOR_COOKIE, isEditor, keyMatches } from '$lib/server/editor';
 import { canWriteRepo } from '$lib/server/repoFiles';
+import { hasPictureBlob } from '$lib/server/pictureEditsBlob';
+
+const canSave = () => canWriteRepo() || hasPictureBlob();
 import { rateLimiter } from '$lib/server/rateLimit';
 
 /** Whether this browser may edit, and whether this server can keep an edit. */
-export const GET: RequestHandler = ({ cookies }) => json({ editor: isEditor(cookies), canSave: canWriteRepo() });
+export const GET: RequestHandler = ({ cookies }) => json({ editor: isEditor(cookies), canSave: canSave() });
 
 const tries = rateLimiter(8);
 
@@ -23,7 +26,7 @@ export const POST: RequestHandler = async (event) => {
 		sameSite: 'strict',
 		maxAge: 60 * 60 * 24 * 365
 	});
-	return json({ editor: true, canSave: canWriteRepo() });
+	return json({ editor: true, canSave: canSave() });
 };
 
 export const DELETE: RequestHandler = ({ cookies }) => {
