@@ -13,6 +13,33 @@ import type { ConceptArt } from '$lib/concept';
 
 export type Stars = 1 | 2 | 3 | 4 | 5;
 
+/** The blend modes a colour layer may use (CSS `mix-blend-mode`). */
+export const BLENDS = [
+	'normal',
+	'multiply',
+	'screen',
+	'overlay',
+	'darken',
+	'lighten',
+	'color-dodge',
+	'color-burn',
+	'hard-light',
+	'soft-light',
+	'difference',
+	'exclusion',
+	'hue',
+	'saturation',
+	'color',
+	'luminosity'
+] as const;
+export type Blend = (typeof BLENDS)[number];
+
+/**
+ * One colour laid over a picture, in its own layer: a hex colour, an opacity from 0 to 100 and a
+ * blend mode. Layers stack in order, the first nearest the picture. `off` keeps a layer but hides it.
+ */
+export type Layer = { color: string; opacity: number; blend: Blend; off?: boolean };
+
 export type PictureEdit = {
 	grade?: Stars | null;
 	hidden?: boolean | null;
@@ -30,6 +57,8 @@ export type PictureEdit = {
 	themes?: string[] | null;
 	/** The last note Heewon gave about the picture in words, kept for the next agent. */
 	note?: string | null;
+	/** Colour layers over the picture, nearest first. */
+	layers?: Layer[] | null;
 };
 
 export type PictureEditStore = { updatedAt: string; edits: Record<string, PictureEdit> };
@@ -38,7 +67,7 @@ export const EMPTY_PICTURE_EDITS: PictureEditStore = { updatedAt: '', edits: {} 
 
 const TEXT = ['title', 'ko', 'subject', 'episode', 'era', 'sub', 'note'] as const;
 const LISTS = ['people', 'nations', 'themes'] as const;
-export const EDIT_FIELDS = ['grade', 'hidden', 'year', 'rank', ...TEXT, ...LISTS] as const;
+export const EDIT_FIELDS = ['grade', 'hidden', 'year', 'rank', ...TEXT, ...LISTS, 'layers'] as const;
 export type EditField = (typeof EDIT_FIELDS)[number];
 
 const id = (s: unknown) => typeof s === 'string' && /^[\w-]{1,80}$/.test(s);
@@ -72,7 +101,28 @@ export function cleanEdit(raw: unknown): PictureEdit {
 		if (v === null) out[k] = null;
 		else if (Array.isArray(v)) out[k] = [...new Set(v.filter(id) as string[])].slice(0, 24);
 	}
+	if ('layers' in r) {
+		const v = r.layers;
+		if (v === null) out.layers = null;
+		else if (Array.isArray(v)) {
+			const layers = v.map(cleanLayer).filter((l): l is Layer => !!l).slice(0, 12);
+			out.layers = layers.length ? layers : null;
+		}
+	}
 	return out;
+}
+
+/** One layer of the right shape, or null. */
+export function cleanLayer(raw: unknown): Layer | null {
+	if (!raw || typeof raw !== 'object') return null;
+	const r = raw as Record<string, unknown>;
+	const color = typeof r.color === 'string' && /^#[0-9a-f]{6}$/i.test(r.color) ? r.color.toLowerCase() : null;
+	if (!color) return null;
+	const o = typeof r.opacity === 'number' && Number.isFinite(r.opacity) ? Math.round(Math.max(0, Math.min(100, r.opacity))) : 50;
+	const blend = (BLENDS as readonly string[]).includes(r.blend as string) ? (r.blend as Blend) : 'normal';
+	const layer: Layer = { color, opacity: o, blend };
+	if (r.off === true) layer.off = true;
+	return layer;
 }
 
 export function cleanEditStore(raw: unknown): PictureEditStore {
