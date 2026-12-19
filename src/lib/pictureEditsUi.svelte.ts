@@ -46,13 +46,56 @@ export async function initPictureEdits(): Promise<void> {
 	try {
 		const who = (await (await fetch(resolve('/api/editor'))).json()) as { editor: boolean; canSave: boolean };
 		pictureEdits.canSave = who.canSave;
-		if (dev) return;
-		const res = await fetch(resolve('/api/pictures'));
-		if (res.ok && !queue.size) pictureEdits.edits = cleanEditStore(((await res.json()) as { store: unknown }).store).edits;
+		if (!dev) {
+			const res = await fetch(resolve('/api/pictures'));
+			if (res.ok && !queue.size) pictureEdits.edits = cleanEditStore(((await res.json()) as { store: unknown }).store).edits;
+		}
 	} catch {
 		/* offline: the build's copy stands */
 	}
+	restoreUnsaved();
 }
+
+/*
+ * Every edit is also kept in this browser until the server has it, so a grade or a rename made
+ * where the server cannot save yet (the live site without GITHUB_TOKEN, offline, a failed write)
+ * survives a reload and a new deploy, and is sent again as soon as a save can go through
+ * (Heewon, 2026-12-19: "save and persist my renamings and ratings").
+ */
+const UNSAVED = 'kfa:picture-edits:unsaved';
+let unsaved: Record<string, PictureEdit | null> = {};
+function readUnsaved(): Record<string, PictureEdit | null> {
+	try {
+		const v = JSON.parse(localStorage.getItem(UNSAVED) ?? '{}');
+		return v && typeof v === 'object' ? v : {};
+	} catch {
+		return {};
+	}
+}
+function writeUnsaved() {
+	try {
+		if (Object.keys(unsaved).length) localStorage.setItem(UNSAVED, JSON.stringify(unsaved));
+		else localStorage.removeItem(UNSAVED);
+	} catch {
+		/* storage full or blocked: the queue still holds them while the tab is open */
+	}
+}
+function restoreUnsaved() {
+	unsaved = { ...readUnsaved(), ...unsaved };
+	const keys = Object.keys(unsaved);
+	if (!keys.length) return;
+	for (const k of keys) {
+		const e = unsaved[k];
+		if (e && !empty(e)) pictureEdits.edits[k] = clone(e)!;
+		else delete pictureEdits.edits[k];
+		queue.add(k);
+	}
+	pictureEdits.pending = queue.size;
+	clearTimeout(timer);
+	timer = setTimeout(flush, 400);
+}
+/** How many edits this browser holds that the server has not taken yet. */
+export const unsavedCount = () => Object.keys(unsaved).length;
 
 export async function signIn(key: string): Promise<boolean> {
 	const res = await fetch(resolve('/api/editor'), {
@@ -79,6 +122,10 @@ function put(key: string, e: PictureEdit | undefined) {
 	if (empty(e)) delete pictureEdits.edits[key];
 	else pictureEdits.edits[key] = clone(e)!;
 	queue.add(key);
+	if (browser) {
+		unsaved[key] = pictureEdits.edits[key] ? clone(pictureEdits.edits[key])! : null;
+		writeUnsaved();
+	}
 	pictureEdits.pending = queue.size;
 	clearTimeout(timer);
 	timer = setTimeout(flush, dev ? 400 : 2500);
@@ -143,6 +190,10 @@ async function flush(): Promise<void> {
 			body: JSON.stringify({ set })
 		});
 		if (!res.ok) throw new Error((await res.text()).slice(0, 200) || String(res.status));
+		// saved: forget the browser's copy of each, unless it changed again while the save was on its way
+		for (const k of keys)
+			if (JSON.stringify(unsaved[k] ?? null) === JSON.stringify(set[k] ?? null)) delete unsaved[k];
+		writeUnsaved();
 	} catch (err) {
 		for (const k of keys) queue.add(k);
 		pictureEdits.error = err instanceof Error ? err.message : 'Could not save';

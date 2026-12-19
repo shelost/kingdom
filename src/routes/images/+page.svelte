@@ -1371,10 +1371,16 @@
 							class="saved"
 							class:busy={pictureEdits.saving || pictureEdits.pending}
 							class:bad={!!pictureEdits.error || !pictureEdits.canSave}
-							title={pictureEdits.error || (!pictureEdits.canSave ? 'This server cannot save: GITHUB_TOKEN is not set' : '')}
+							title={pictureEdits.error || (!pictureEdits.canSave ? 'This server cannot save yet (GITHUB_TOKEN is not set). Your edits are kept in this browser and sent once it can.' : '')}
 						>
 							{#if !pictureEdits.canSave}
-								{ko ? '저장 안 됨' : 'Not saving'}
+								{pictureEdits.pending
+									? ko
+										? `이 브라우저에 ${pictureEdits.pending}개 보관`
+										: `${pictureEdits.pending} kept in this browser`
+									: ko
+										? '저장 안 됨'
+										: 'Not saving'}
 							{:else if pictureEdits.error}
 								{ko ? '저장 실패, 다시 시도' : 'Save failed, retrying'}
 							{:else if pictureEdits.saving || pictureEdits.pending}
