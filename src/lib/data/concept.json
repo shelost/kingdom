@@ -11809,5 +11809,485 @@
 		"model": "Midjourney V7",
 		"file": "yushin-raises-the-treasure-sword-01.jpg",
 		"ratio": 1.5
+	},
+	{
+		"id": "the-brothers-part-at-the-river-01",
+		"title": "The Brothers Part at the River",
+		"kind": "scene",
+		"subject": "two young brothers on horseback at a fork in the reeds, Onjo, the younger, steady and plain in a dark brown coat, pointing upriver toward wooded hills, and Biryu, the elder, sharp-faced in grey, already turning his horse…",
+		"person": "onjo",
+		"year": -18,
+		"themes": [
+			"founding",
+			"family"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"onjo",
+			"biryu"
+		],
+		"url": "https://cdn.midjourney.com/0a2471c7-a14b-4189-b0d2-0e23b09e0ad6/0_3.png",
+		"model": "Midjourney V7",
+		"file": "the-brothers-part-at-the-river-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-gold-flames-of-muryeong-01",
+		"title": "The Gold Flames of Muryeong",
+		"kind": "scene",
+		"subject": "inside a dark brick-vaulted tomb lit by one lamp, Baekje mourners in white lay the coffin of King Muryeong, his gold crown ornaments shaped like rising flames shining on the lid, lotus patterns on every brick",
+		"year": 525,
+		"themes": [
+			"death",
+			"rite"
+		],
+		"nations": [
+			"baekje"
+		],
+		"url": "https://cdn.midjourney.com/1142a43b-9e6d-46fd-be70-9cd4d598f55e/0_2.png",
+		"model": "Midjourney V7",
+		"file": "the-gold-flames-of-muryeong-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "yushin-splits-the-stone-02",
+		"title": "Yushin Splits the Stone",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge and a short black beard, long black hair tied high with a blue band, broad and massively muscled, completely…",
+		"person": "yushin",
+		"year": 640,
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/1418c45d-e976-494c-8f02-ea850e6dd071/0_3.png",
+		"model": "Midjourney V7",
+		"file": "yushin-splits-the-stone-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "yushin-takes-the-charge-01",
+		"title": "Yushin Takes the Charge",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a hard old general in his sixties, a Korean face with monolid black eyes, a low nose bridge and a short black beard streaked with grey, long black hair tied high with a blue band, broad and massively…",
+		"person": "yushin",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/2ae7e055-80e1-4a94-8bc2-7ac70bc8a293/0_0.png",
+		"model": "Midjourney V7",
+		"file": "yushin-takes-the-charge-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "goguryeo-rides-the-silence-01",
+		"title": "Goguryeo Rides the Silence",
+		"kind": "scene",
+		"subject": "at grey dawn a column of Goguryeo horsemen in blue lamellar with red sashes pours through an open city gate into a silent snowy city, no drum sounding, in the high window of a tower above the gate a red drum hangs slit…",
+		"person": "hodong",
+		"year": 32,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"nakrang"
+		],
+		"people": [
+			"hodong"
+		],
+		"url": "https://cdn.midjourney.com/54e1c675-c99f-4a11-8583-e35dee261810/0_0.png",
+		"model": "Midjourney V7",
+		"file": "goguryeo-rides-the-silence-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-fall-of-hanseong-01",
+		"title": "The Fall of Hanseong",
+		"kind": "scene",
+		"subject": "the Baekje capital on the Han river burning at dusk, earthen walls breached, King Jangsu's Goguryeo army in blue lamellar flooding through, and in the foreground the old Baekje king Gaero on his knees in the mud with his…",
+		"person": "jangsu",
+		"year": 475,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje",
+			"goguryeo"
+		],
+		"people": [
+			"jangsu"
+		],
+		"url": "https://cdn.midjourney.com/5a94d3ac-1899-41b4-99e7-c928d10fd7b2/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-fall-of-hanseong-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-hundred-days-01",
+		"title": "The Hundred Days",
+		"kind": "scene",
+		"subject": "inside a dark cave a great black bear sits patiently before a small pile of mugwort and garlic in the single shaft of light from the mouth, while a striped tiger slinks out of the cave mouth into the snow, giving up, its…",
+		"person": "ungnyeo",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"founding",
+			"gods"
+		],
+		"people": [
+			"ungnyeo"
+		],
+		"url": "https://cdn.midjourney.com/6ad14d5a-e1c9-4e5b-8b21-49499b7d5f35/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-hundred-days-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "geunchogo-at-the-northern-wall-01",
+		"title": "Geunchogo at the Northern Wall",
+		"kind": "scene",
+		"subject": "King Geunchogo of Baekje, a heavy middle-aged king in gold and black lamellar on a white horse, watches from a hill as his army storms the walls of Pyongyang at night under a rain of fire arrows, Goguryeo banners falling…",
+		"year": 371,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje",
+			"goguryeo"
+		],
+		"url": "https://cdn.midjourney.com/84b0d6c1-c5a5-4fd5-80f7-30ffc98b8293/0_2.png",
+		"model": "Midjourney V7",
+		"file": "geunchogo-at-the-northern-wall-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "biryu-tastes-the-water-01",
+		"title": "Biryu Tastes the Water",
+		"kind": "scene",
+		"subject": "Biryu, a sharp-faced young man in a grey coat, kneels alone at the edge of a brackish well in a flat white salt marsh, spits out the bitter water, his small settlement of leaning huts and dead fields behind him under a…",
+		"person": "biryu",
+		"year": -10,
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"biryu"
+		],
+		"url": "https://cdn.midjourney.com/8b599be7-6c92-47f6-9a6e-091a7ed73ffa/0_2.png",
+		"model": "Midjourney V7",
+		"file": "biryu-tastes-the-water-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-box-from-the-sea-01",
+		"title": "The Box from the Sea",
+		"kind": "scene",
+		"subject": "a large wooden box washed up on the black rocks has opened, and three young women in bright blue, white and red dress step out onto the beach with a calf, a foal and baskets of five grains, while the three young princes…",
+		"themes": [
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/91ea89c5-c409-4674-b9c0-158d84a15e1d/0_2.png",
+		"model": "Midjourney V7",
+		"era": "tribes",
+		"file": "the-box-from-the-sea-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "hwanung-comes-down-to-the-birch-01",
+		"title": "Hwanung Comes Down to the Birch",
+		"kind": "scene",
+		"subject": "Hwanung, a young man in a plain white robe with a bronze mirror at his chest, walks down a long ridge of cloud onto the bald summit of the mountain toward one great old birch tree, three thousand followers in white…",
+		"person": "hwanung",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"people": [
+			"hwanung"
+		],
+		"url": "https://cdn.midjourney.com/9ea3d30d-15c5-45fc-9f50-6dc046ae258e/0_0.png",
+		"model": "Midjourney V7",
+		"file": "hwanung-comes-down-to-the-birch-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "yushin-lifts-the-beam-01",
+		"title": "Yushin Lifts the Beam",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a grown man in his forties, a Korean face with monolid black eyes, a low nose bridge and a short black beard, long black hair tied high with a blue band, broad and massively muscled, in torn…",
+		"person": "yushin",
+		"year": 642,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/a3105d56-1bf8-4bce-9f53-48384a2c114f/0_2.png",
+		"model": "Midjourney V7",
+		"file": "yushin-lifts-the-beam-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-last-wall-of-old-joseon-01",
+		"title": "The Last Wall of Old Joseon",
+		"kind": "scene",
+		"subject": "a long earthen wall at night ringed by the camp fires of a vast Han army in black lacquered armour, red banners and siege towers rolling toward it across the frozen river, and on the wall a thin line of Joseon spearmen…",
+		"year": -108,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"joseon"
+		],
+		"url": "https://cdn.midjourney.com/a96af732-e331-4251-8d1d-f7ba057c5215/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-last-wall-of-old-joseon-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-bear-woman-steps-out-01",
+		"title": "The Bear Woman Steps Out",
+		"kind": "scene",
+		"subject": "Ungnyeo, a young woman with long black hair in a plain undyed hemp dress, steps out of the dark cave mouth into the morning for the first time, shading her eyes, a black bear's fur cloak slipping from her shoulders onto…",
+		"person": "ungnyeo",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"founding",
+			"gods"
+		],
+		"people": [
+			"ungnyeo"
+		],
+		"url": "https://cdn.midjourney.com/b7b5b128-ff3c-49c9-9781-6d920b387d2a/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-bear-woman-steps-out-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "dangun-raises-the-first-throne-01",
+		"title": "Dangun Raises the First Throne",
+		"kind": "scene",
+		"subject": "Dangun, a broad young king with a black beard in a white robe and a sheepskin cloak, an eight-beaded bronze bell at his belt, stands on a bare stone terrace on a crag and lifts a plain wooden staff over a valley of…",
+		"person": "dangun",
+		"year": -2333,
+		"themes": [
+			"founding",
+			"court"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"dangun"
+		],
+		"url": "https://cdn.midjourney.com/bb40b0ca-f7a4-4170-8812-d888bdb09639/0_3.png",
+		"model": "Midjourney V7",
+		"file": "dangun-raises-the-first-throne-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-princess-cuts-the-drum-01",
+		"title": "The Princess Cuts the Drum",
+		"kind": "scene",
+		"subject": "the Princess of Nakrang, a young woman with her black hair loose, in a long pale robe, stands at night before a huge red war drum on a wooden frame, the self-sounding drum, and drives a short knife down through its skin,…",
+		"person": "nakrangso",
+		"year": 32,
+		"themes": [
+			"love",
+			"war"
+		],
+		"nations": [
+			"nakrang",
+			"goguryeo"
+		],
+		"people": [
+			"nakrangso"
+		],
+		"url": "https://cdn.midjourney.com/c31d36b3-9969-457f-bf65-4dfffb45ff29/0_1.png",
+		"model": "Midjourney V7",
+		"file": "the-princess-cuts-the-drum-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "three-princes-shoot-for-the-island-01",
+		"title": "Three Princes Shoot for the Island",
+		"kind": "scene",
+		"subject": "three young men in hide and fur, Go, Yang and Bu, newly risen from three holes in the black volcanic earth behind them, stand on a grassy rise and each shoot an arrow toward the sea, the three arrows arcing over a wide…",
+		"themes": [
+			"founding"
+		],
+		"nations": [
+			"tamla"
+		],
+		"url": "https://cdn.midjourney.com/db974b2b-89a7-4307-86d8-e6c8d0d586df/0_1.png",
+		"model": "Midjourney V7",
+		"era": "tribes",
+		"file": "three-princes-shoot-for-the-island-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "the-northern-riders-save-the-coast-01",
+		"title": "The Northern Riders Save the Coast",
+		"kind": "scene",
+		"subject": "a great wave of Goguryeo heavy cavalry in blue armour with long lances, horses also armoured, crashes down a beach at sunrise into a pirate camp of the Wa, black ships burning in the surf, Silla villagers watching from…",
+		"year": 400,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/e501c961-1df3-4e6d-b4c8-f634520d6b1a/0_0.png",
+		"model": "Midjourney V7",
+		"file": "the-northern-riders-save-the-coast-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "baekje-sails-east-01",
+		"title": "Baekje Sails East",
+		"kind": "scene",
+		"subject": "a fleet of Baekje ships with white square sails and painted eyes on their bows heading out across a grey sea at dawn, a monk with a sutra box and craftsmen with tools standing at the rail of the nearest ship, the islands…",
+		"year": 500,
+		"themes": [
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"baekje",
+			"yamato"
+		],
+		"url": "https://cdn.midjourney.com/ef265528-0cd2-410f-af42-5a733b7ed68c/0_2.png",
+		"model": "Midjourney V7",
+		"file": "baekje-sails-east-01.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "hyulle-watches-longest-02",
+		"title": "Hyulle Watches Longest",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "narim",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/17f76210-c06e-41fe-a340-6204fd779149/0_3.png",
+		"model": "Midjourney V7",
+		"file": "hyulle-watches-longest-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "narims-counsel-before-the-road-north-02",
+		"title": "Narim's Counsel Before the Road North",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "narim",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/4676d8b2-a131-4a87-9265-dd13009c4d0b/0_0.png",
+		"model": "Midjourney V7",
+		"file": "narims-counsel-before-the-road-north-02.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "three-goddesses-one-general-03",
+		"title": "Three Goddesses, One General",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "narim",
+		"year": 647,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/d5c16c4b-28ac-4b97-9560-e3173e828833/0_0.png",
+		"model": "Midjourney V7",
+		"file": "three-goddesses-one-general-03.jpg",
+		"ratio": 1.5
+	},
+	{
+		"id": "golhwa-checks-the-shave-03",
+		"title": "Golhwa Checks the Shave",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "narim",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim",
+			"golhwa",
+			"hyulle"
+		],
+		"url": "https://cdn.midjourney.com/e43a96eb-0e23-4ccf-a519-f9b90a155042/0_1.png",
+		"model": "Midjourney V7",
+		"file": "golhwa-checks-the-shave-03.jpg",
+		"ratio": 1.5
 	}
 ]
