@@ -11,6 +11,7 @@
 	import type { Chapter } from '$lib/story';
 	import { husam } from '$lib/outlines/husam';
 	import { storyImg, wallImg } from '$lib/img';
+	import LayersPanel from '$lib/components/LayersPanel.svelte';
 	import { currentLevel } from '$lib/level.svelte';
 	import { openLightbox } from '$lib/imageLightbox.svelte';
 	import { deleteGalleryItems, editUi, permanentlyDeleteImage } from '$lib/editUi.svelte';
@@ -30,7 +31,7 @@
 		type Picture
 	} from '$lib/pictures';
 	import { masonry } from '$lib/masonry';
-	import { applyEdit, BLENDS, type Blend, type Layer, type PictureEdit, type Stars } from '$lib/pictureEdits';
+	import { applyEdit, type Blend, type Layer, type PictureEdit, type Stars } from '$lib/pictureEdits';
 	import {
 		edit as editPictures,
 		flushNow,
@@ -855,36 +856,6 @@
 		layerDraft = null;
 		change(a, { layers: layers.length ? layers : null }, label);
 	}
-	function draftLayer(a: Picture, i: number, patch: Partial<Layer>) {
-		const layers = layersOf(a).map((l, j) => (j === i ? { ...l, ...patch } : l));
-		layerDraft = { ek: a.ek, layers };
-	}
-	function setLayer(a: Picture, i: number, patch: Partial<Layer>, label = ko ? '레이어' : 'Layer') {
-		keepLayers(
-			a,
-			layersOf(a).map((l, j) => (j === i ? { ...l, ...patch } : l)),
-			label
-		);
-	}
-	function addLayer(a: Picture) {
-		keepLayers(a, [...layersOf(a), { color: '#c8962e', opacity: 30, blend: 'soft-light' }], ko ? '레이어 더하기' : 'Add layer');
-	}
-	function dropLayer(a: Picture, i: number) {
-		keepLayers(
-			a,
-			layersOf(a).filter((_, j) => j !== i),
-			ko ? '레이어 지우기' : 'Delete layer'
-		);
-	}
-	function moveLayer(a: Picture, i: number, by: number) {
-		const ls = [...layersOf(a)];
-		const j = i + by;
-		if (j < 0 || j >= ls.length) return;
-		[ls[i], ls[j]] = [ls[j], ls[i]];
-		keepLayers(a, ls, ko ? '레이어 순서' : 'Layer order');
-	}
-	const hexOk = (v: string) => /^#?[0-9a-f]{6}$/i.test(v.trim());
-	const hexOf = (v: string) => '#' + v.trim().replace(/^#/, '').toLowerCase();
 	/** Shift-drag: copy one picture's layers onto another. */
 	function copyLayers(from: Picture, to: Picture) {
 		const ls = layersOf(from);
@@ -1854,6 +1825,7 @@
 <dialog
 	bind:this={dialog}
 	class="viewer"
+	class:editing={!!open && pictureEdits.editor}
 	onclose={() => (open = null)}
 	onclick={(e) => e.target === dialog && dialog?.close()}
 	{onkeydown}
@@ -1885,91 +1857,15 @@
 		{#if pictureEdits.editor}
 			{@const ls = layersOf(open)}
 			{@const at = open}
-			<section class="layers-panel" aria-label={ko ? '색 레이어' : 'Colour layers'}>
-				<header>
-					<h3>{ko ? '색 레이어' : 'Colour layers'}</h3>
-					{#if !showEdits && ls.length}
-						<button type="button" class="tiny" onclick={toggleEdits}>{ko ? '편집 숨김: 보이기' : 'Edits hidden: show'}</button>
-					{/if}
-					<button type="button" class="tiny add" onclick={() => addLayer(at)}>
-						<span class="material-symbols-outlined" aria-hidden="true">add</span>{ko ? '레이어' : 'Layer'}
-					</button>
-				</header>
-				{#if !ls.length}
-					<p class="none">{ko ? '레이어가 없다. 더하면 이 그림 위에 색이 깔린다.' : 'No layers. Add one to lay a colour over this picture.'}</p>
-				{/if}
-				<ol>
-					{#each ls as l, i (i)}
-						<li class:off={l.off}>
-							<button
-								type="button"
-								class="icon"
-								aria-pressed={!l.off}
-								title={l.off ? (ko ? '보이기' : 'Show layer') : ko ? '숨기기' : 'Hide layer'}
-								onclick={() => setLayer(at, i, { off: !l.off || undefined }, l.off ? 'Show layer' : 'Hide layer')}
-							>
-								<span class="material-symbols-outlined" aria-hidden="true">{l.off ? 'visibility_off' : 'visibility'}</span>
-							</button>
-							<input
-								type="color"
-								value={l.color}
-								aria-label={ko ? '색' : 'Colour'}
-								oninput={(e) => draftLayer(at, i, { color: e.currentTarget.value })}
-								onchange={(e) => setLayer(at, i, { color: e.currentTarget.value }, ko ? '색' : 'Colour')}
-							/>
-							<input
-								class="hex"
-								type="text"
-								value={l.color}
-								maxlength="7"
-								spellcheck="false"
-								aria-label={ko ? '헥스 코드' : 'Hex code'}
-								onchange={(e) => {
-									const v = e.currentTarget.value;
-									if (hexOk(v)) setLayer(at, i, { color: hexOf(v) }, ko ? '색' : 'Colour');
-									else e.currentTarget.value = l.color;
-								}}
-							/>
-							<input
-								type="range"
-								min="0"
-								max="100"
-								value={l.opacity}
-								aria-label={ko ? '불투명도' : 'Opacity'}
-								oninput={(e) => draftLayer(at, i, { opacity: +e.currentTarget.value })}
-								onchange={(e) => setLayer(at, i, { opacity: +e.currentTarget.value }, ko ? '불투명도' : 'Opacity')}
-							/>
-							<input
-								class="pct"
-								type="number"
-								min="0"
-								max="100"
-								value={l.opacity}
-								aria-label={ko ? '불투명도 퍼센트' : 'Opacity percent'}
-								onchange={(e) =>
-									setLayer(at, i, { opacity: Math.max(0, Math.min(100, Math.round(+e.currentTarget.value || 0))) }, ko ? '불투명도' : 'Opacity')}
-							/><span class="unit">%</span>
-							<select
-								value={l.blend}
-								aria-label={ko ? '혼합 모드' : 'Blend mode'}
-								onchange={(e) => setLayer(at, i, { blend: e.currentTarget.value as Blend }, ko ? '혼합 모드' : 'Blend')}
-							>
-								{#each BLENDS as b (b)}<option value={b}>{BLEND_NAMES[b]}</option>{/each}
-							</select>
-							<button type="button" class="icon" title={ko ? '아래로' : 'Move down'} disabled={i === 0} onclick={() => moveLayer(at, i, -1)}>
-								<span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
-							</button>
-							<button type="button" class="icon" title={ko ? '위로' : 'Move up'} disabled={i === ls.length - 1} onclick={() => moveLayer(at, i, 1)}>
-								<span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
-							</button>
-							<button type="button" class="icon" title={ko ? '지우기' : 'Delete layer'} onclick={() => dropLayer(at, i)}>
-								<span class="material-symbols-outlined" aria-hidden="true">delete</span>
-							</button>
-						</li>
-					{/each}
-				</ol>
-				{#if ls.length}<p class="none">{ko ? '그림을 Shift를 누른 채 다른 그림으로 끌면 이 편집이 옮겨 간다.' : 'Shift-drag a picture onto another to copy its layers.'}</p>{/if}
-			</section>
+			<LayersPanel
+				layers={ls}
+				{ko}
+				{showEdits}
+				names={BLEND_NAMES}
+				ondraft={(next) => (layerDraft = next ? { ek: at.ek, layers: next } : null)}
+				onkeep={(next, what) => keepLayers(at, next, what)}
+				ontoggleedits={toggleEdits}
+			/>
 		{/if}
 		<button type="button" class="close" aria-label={ko ? '닫기' : 'Close'} onclick={() => dialog?.close()}>
 			<span class="material-symbols-outlined" aria-hidden="true">close</span>
@@ -2655,111 +2551,6 @@
 	.view-img .layer {
 		border-radius: 4px;
 	}
-	.layers-panel {
-		position: fixed;
-		right: 1rem;
-		bottom: 1rem;
-		width: min(38rem, calc(100vw - 2rem));
-		max-height: 45dvh;
-		overflow: auto;
-		padding: 0.7rem 0.8rem;
-		border: 1px solid rgb(255 255 255 / 0.25);
-		border-radius: 10px;
-		background: rgb(24 23 21 / 0.94);
-		color: #f4f1ea;
-		font-size: 0.82rem;
-	}
-	.layers-panel header {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-	}
-	.layers-panel h3 {
-		flex: 1;
-		margin: 0;
-		font-size: 0.78rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-	}
-	.layers-panel ol {
-		display: grid;
-		gap: 0.35rem;
-		margin: 0.5rem 0 0;
-		padding: 0;
-		list-style: none;
-	}
-	.layers-panel li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.3rem;
-	}
-	.layers-panel li.off {
-		opacity: 0.5;
-	}
-	.layers-panel input[type='color'] {
-		width: 2rem;
-		height: 1.7rem;
-		padding: 0;
-		border: 1px solid rgb(255 255 255 / 0.3);
-		border-radius: 4px;
-		background: none;
-	}
-	.layers-panel .hex {
-		width: 5.2rem;
-		font-family: ui-monospace, monospace;
-	}
-	.layers-panel input[type='range'] {
-		flex: 1;
-		min-width: 4rem;
-	}
-	.layers-panel .pct {
-		width: 3.3rem;
-	}
-	.layers-panel .hex,
-	.layers-panel .pct,
-	.layers-panel select {
-		padding: 0.15rem 0.3rem;
-		border: 1px solid rgb(255 255 255 / 0.3);
-		border-radius: 4px;
-		background: #1f1e1c;
-		color: inherit;
-		font-size: 0.78rem;
-	}
-	.layers-panel .unit {
-		margin-left: -0.15rem;
-		color: #b9b4a8;
-	}
-	.layers-panel .icon,
-	.layers-panel .tiny {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.2rem;
-		padding: 0.15rem;
-		border: 0;
-		border-radius: 4px;
-		background: none;
-		color: inherit;
-		cursor: pointer;
-	}
-	.layers-panel .tiny {
-		padding: 0.2rem 0.5rem;
-		border: 1px solid rgb(255 255 255 / 0.3);
-		font-size: 0.75rem;
-	}
-	.layers-panel .icon:disabled {
-		opacity: 0.3;
-		cursor: default;
-	}
-	.layers-panel .icon .material-symbols-outlined,
-	.layers-panel .tiny .material-symbols-outlined {
-		font-size: 1.05rem;
-	}
-	.layers-panel .none {
-		margin: 0.45rem 0 0;
-		color: #b9b4a8;
-		font-size: 0.75rem;
-	}
 
 	.tile img,
 	.missing {
@@ -3371,6 +3162,24 @@
 		max-width: min(94vw, 110rem);
 		max-height: calc(100dvh - 7rem);
 		border-radius: 4px;
+	}
+
+	@media (min-width: 901px) {
+		.viewer.editing figure {
+			padding-right: 21rem;
+		}
+		.viewer.editing img {
+			max-width: min(calc(100vw - 23rem), 110rem);
+		}
+	}
+	@media (max-width: 900px) {
+		.viewer.editing figure {
+			align-self: start;
+			padding-top: 4rem;
+		}
+		.viewer.editing img {
+			max-height: calc(56dvh - 6rem);
+		}
 	}
 
 	.viewer figcaption {
