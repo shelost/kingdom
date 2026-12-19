@@ -24406,6 +24406,188 @@
 					},
 					{
 						"kind": "scene",
+						"label": "Before the Horses",
+						"ko": "말 타기 전"
+					},
+					{
+						"kind": "p",
+						"html": "Next morning, before the horses, the Marshal sits the new class down on the river bank in the cold and asks them to do nothing at all. The yard calls it breathing. Bupmin calls it the hardest hour of the day.",
+						"ko": "이튿날 아침, 말을 내기 전에 장군은 새 소년들을 강둑 찬 땅에 앉히고 아무것도 하지 말라고 한다. 마당에서는 이걸 숨쉬기라 부른다. 법민은 하루 중 제일 어려운 때라고 부른다."
+					},
+					{
+						"kind": "p",
+						"html": "When the mist has gone thin, Yushin picks up a stick and draws in the dust. A dot. A ring round the dot. Another ring. He does not stop until there are seven, each wider than the last, and the outermost is wider than a man with his arms out.",
+						"ko": "안개가 얇아지자 유신은 막대를 집어 흙에 그린다. 점 하나. 점을 두른 동그라미. 또 하나. 일곱이 될 때까지, 하나씩 더 넓게. 맨 바깥 것은 팔을 벌린 사내보다도 넓다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"갑옷, 벼슬, 좋은 칼. 사람이 뭔지 그리 배웠을 끼다.",
+							"사람은 일곱이다. 이래 하나 안에 하나씩 들어앉아 있고."
+						],
+						"en": [
+							"You have been told what a man is. Armour. Rank. A good sword.",
+							"A man is seven things, and they sit one inside the other, like this."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He taps the dot in the middle. A boy at the back says where the old men say it lives, and the whole bank laughs.",
+						"ko": "그는 한가운데 점을 두드린다. 뒷줄 소년 하나가 노인네들이 거기 있다고들 하는 데를 말해 버리고, 둑 전체가 웃음바다가 된다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"씨다.",
+							"가슴이다. 거기 아이고. 지켜야 되는 거는 지키는 데 사는 기다.",
+							"받은 기다. 어머니 쪽, 아버지 쪽, 느그 집 불 때 준 손이란 손은 다. 쓰는 게 아이다. 지키는 기다."
+						],
+						"en": [
+							"The seed.",
+							"The heart. Not there. A thing you have to keep lives where it is kept.",
+							"It is what you were handed. Your mother’s line, your father’s, every hand that fed the fire in your house. You do not spend it. You keep it."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"그 둘레가 얼이다. 니 거고, 누구 거도 아인 거 하나. 나머지는 다 빌려줄 수 있어도 이건 사본이 없다.",
+							"그다음이 숨이다. 얼을 하루 내내 조금씩 풀어 쓰는 길이다. 숨이 끊기믄 집에 불이 없는 기다.",
+							"그다음이 몸. 니가 기름 바르고 가시나들이 쳐다보는 그거. 빌린 기다. 땅이 도로 달라 칼 끼다."
+						],
+						"en": [
+							"Round it, the soul. The one thing in you that is yours and nobody else’s. Every other ring can be lent. This one has no copy.",
+							"Then breath. It is how the soul is paid out, a little at a time, all day. Stop it and the house has no fire.",
+							"Then the body. The one you oil and the girls look at. It is borrowed. The ground will want it back."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"그다음이 결이다. 니 바탕. 말 타는 거, 말하는 거. 니 말 타는 기 남 말 타는 거랑 다른 까닭. 망가지 봐야 제대로 보인다.",
+							"그다음이 꿈. 인자 살갗 밖이다. 누구한테 받아가 또 누구한테 넘기는 기다."
+						],
+						"en": [
+							"Then flow. The grain of you. The way you ride and the way you talk, the thing that makes your ride not his. You see it best spoiled.",
+							"Then the dream. Past the skin now. You got it from someone, and you will hand it on."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"…아버지 거요."
+						],
+						"en": [
+							"…Father’s."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"인자 니 거다. 몸보다 가볍든가 무겁든가. 나도 아직 모르겠다."
+						],
+						"en": [
+							"Yours now. Lighter than the body, or heavier. I haven’t decided."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"마지막 테. 니가 전혀 아인 거.",
+							"타고나는 기 아이다. 누가 주는 것도 아이다. 가서 구해 와야 된다."
+						],
+						"en": [
+							"And the last ring. The one that isn’t you at all.",
+							"You are not born with it. Nobody can give it to you. You have to go and get it."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Bupmin looks along the bank. Uisang is at the end of the row, last as usual, holding nothing.",
+						"ko": "법민은 둑을 따라 본다. 의상이 줄 맨 끝에, 늘 그렇듯 맨 뒤에서, 아무것도 안 쥐고 앉아 있다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "uisang",
+						"chip": "#6b7280",
+						"lines": [
+							"우리가 맨 뒤인 줄 알았는데."
+						],
+						"en": [
+							"I thought we were last."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"맨 바깥 테다. 맨 뒤가 아이고."
+						],
+						"en": [
+							"Last ring. Not last place."
+						]
+					},
+					{
+						"kind": "diagram",
+						"diagram": "seven-parts",
+						"step": "full",
+						"title": "The seven of a person · 사람의 일곱",
+						"caption": "Tap a ring. The seed in the heart, then soul, breath, body, flow, dream, and the friend outside.",
+						"ko": "테를 눌러 보라. 한가운데 가슴에 씨, 그 둘레로 얼, 숨, 몸, 결, 꿈, 그리고 바깥의 벗."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"lines": [
+							"하나를 잃을 수도 있습니까?"
+						],
+						"en": [
+							"Can a man lose one?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "yushin",
+						"chip": "#4a8fe0",
+						"lines": [
+							"아무거나. 씨를 잃으믄 뿌리 없는 놈이 되고, 몸을 잃으믄 이야기가 되고, 벗을 잃으믄 대문에 서 있는 늙은이가 된다.",
+							"얼은 안 된다. 그거 잃으믄 잃어버린 놈이 남아 있지를 않는다.",
+							"우리 할배 쪽 사람들 말이 있다. 사람한테 얼은 하나라꼬. 할배는 자기가 더 잘할 줄 알았다. 하나는 쓰고, 하나는 쌀궤 바닥에 넣어 뒀다."
+						],
+						"en": [
+							"Any of them. Lose the seed and you are rootless. Lose the body and you are a story. Lose the friend and you are an old man at a gate.",
+							"Not the soul. Lose that and there is nobody left to have lost it.",
+							"My grandfather’s people had a saying. One soul to a man. He thought he could do better. He wore the one, and kept the other at the bottom of a grain chest."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He scuffs the rings out with his sandal, from the outside in. The last thing left in the dust is the dot.",
+						"ko": "그는 샌들로 테를 바깥에서부터 안쪽으로 문질러 지운다. 흙에 마지막까지 남는 것은 점 하나다."
+					},
+					{
+						"kind": "p",
+						"html": "Bupmin finds he has been holding his breath, and lets it go.",
+						"ko": "법민은 어느새 숨을 참고 있었다는 걸 알고, 내쉰다."
+					},
+					{
+						"kind": "scene",
 						"label": "Two Sides",
 						"ko": "격구 두 편"
 					},
@@ -176312,12 +176494,9 @@
 						]
 					},
 					{
-						"kind": "diagram",
-						"diagram": "seven-parts",
-						"step": "full",
-						"title": "The seven of a person · 사람의 일곱",
-						"caption": "Seed, soul, breath, body, flow, dream, friend. Six of them have somewhere to go. The friend has to be fed.",
-						"ko": "씨, 얼, 숨, 몸, 결, 꿈, 벗. 여섯은 갈 데가 있다. 벗은 밥을 먹여야 한다."
+						"kind": "p",
+						"html": "Six of them have somewhere to go. The friend has to be fed.",
+						"ko": "여섯은 갈 데가 있다. 벗은 밥을 먹여야 한다."
 					},
 					{
 						"kind": "p",

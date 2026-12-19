@@ -20,8 +20,8 @@ const WIKI_CHARTS: Record<string, WikiChartSpec[]> = {
 			step: 'full',
 			title: 'The seven of a person · 사람의 일곱',
 			caption:
-				'Seed, soul, breath, body, flow, dream, friend: seven native words, each in the place it lives. The soul is the one that cannot be divided.',
-			ko: '씨, 얼, 숨, 몸, 결, 꿈, 벗. 우리말 일곱 마디가 저마다 제 자리에 있다. 둘로 쪼갤 수 없는 것은 얼이다.'
+				'Seven native words, one inside the next, round the heart: seed, soul, breath, body, flow, dream, friend. Press a ring for its longer story. The soul is the one that cannot be divided.',
+			ko: '가슴을 한가운데 두고 우리말 일곱 마디가 하나씩 감싼다. 씨, 얼, 숨, 몸, 결, 꿈, 벗. 테를 누르면 더 긴 이야기가 나온다. 둘로 쪼갤 수 없는 것은 얼이다.'
 		}
 	],
 	rankcolours: [

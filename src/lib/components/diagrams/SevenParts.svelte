@@ -1,204 +1,522 @@
 <script lang="ts">
 	/**
-	 * The seven parts of a person (사람의 일곱): 씨 seed, 얼 soul, 숨 breath, 몸 body, 결 flow,
-	 * 꿈 dream, 벗 friend. A plain line figure with each part marked where it lives: the soul in
-	 * the head, the dream above it, the breath at the throat, the body as the whole outline, the
-	 * flow as grain down the side, the seed low in the belly and the friend as a second figure
-	 * standing at the hand. Heewon's own scheme (CANON, 2026-12-19); see
-	 * `docs/brain/world/seven-parts-of-a-person.md`.
+	 * The seven of a person (사람의 일곱), drawn in the manner of the Vitruvian Man: a figure in
+	 * a square, with arms and legs in two positions, and seven concentric rings round the heart.
+	 * From the middle out they are 씨 seed (in the heart, not lower), 얼 soul, 숨 breath, 몸 body,
+	 * 결 flow, 꿈 dream, 벗 friend. Every ring can be pressed (or reached with the legend below)
+	 * for a longer, animated account of it. Heewon's scheme (CANON, 2026-12-19); the words are in
+	 * `$lib/sevenParts`, the rules in `docs/brain/world/seven-parts-of-a-person.md`.
 	 */
+	import { slide } from 'svelte/transition';
+	import { reading } from '$lib/readingState.svelte';
+	import { SEVEN_PARTS } from '$lib/sevenParts';
 	import type { DiagramProps } from './registry';
-	import ChartLabel from './ChartLabel.svelte';
+	import SevenPartsScene from './SevenPartsScene.svelte';
 
 	let { step = 'full', active = false }: DiagramProps = $props();
 
-	/** Label side, anchor on the figure, label position. Order is Heewon's: 씨 얼 숨 몸 결 꿈 벗. */
-	const PARTS = [
-		{ ko: '씨', en: 'Ssi · seed', ax: 180, ay: 150, lx: 64, ly: 156, d: 900 },
-		{ ko: '얼', en: 'Ǒl · soul', ax: 180, ay: 56, lx: 64, ly: 44, d: 300 },
-		{ ko: '숨', en: 'Sūm · breath', ax: 180, ay: 92, lx: 64, ly: 100, d: 500 },
-		{ ko: '몸', en: 'Mōm · body', ax: 212, ay: 122, lx: 296, ly: 112, d: 700 },
-		{ ko: '결', en: 'Gyul · flow', ax: 132, ay: 196, lx: 64, ly: 214, d: 1100 },
-		{ ko: '꿈', en: 'Kūm · dream', ax: 214, ay: 30, lx: 296, ly: 40, d: 400 },
-		{ ko: '벗', en: 'Bǔt · friend', ax: 276, ay: 270, lx: 300, ly: 288, d: 1300 }
-	];
+	const CX = 220;
+	const CY = 185;
+	/** Edges of the seven bands, centre outwards. Band i lies between EDGE[i] and EDGE[i + 1]. */
+	const EDGE = [0, 17, 33, 53, 77, 104, 134, 166];
+	const mid = (i: number) => (EDGE[i] + EDGE[i + 1]) / 2;
+	/** Where each band's Hangul letter sits: up and to the right of the heart. */
+	const GLYPH = SEVEN_PARTS.map((_, i) => ({
+		x: CX + mid(i) * Math.cos((40 * Math.PI) / 180),
+		y: CY - mid(i) * Math.sin((40 * Math.PI) / 180) + 4
+	}));
+
+	let sel = $state<number | null>(null);
+	let hot = $state<number | null>(null);
+	const part = $derived(sel == null ? null : SEVEN_PARTS[sel]);
+
+	const showEn = $derived(reading.lang !== 'ko');
+	const showKo = $derived(reading.lang !== 'en');
+
+	function pick(i: number) {
+		sel = sel === i ? null : i;
+	}
+
+	function key(e: KeyboardEvent, i: number) {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			pick(i);
+		}
+	}
+
+	function go(by: number) {
+		sel = sel == null ? (by > 0 ? 0 : 6) : (sel + by + 7) % 7;
+	}
 </script>
 
-<svg
-	viewBox="0 0 360 312"
-	class="dg"
-	class:play={active}
-	data-step={step}
-	role="img"
-	aria-label="A person drawn as a line figure with seven parts marked: seed in the belly, soul in the head, breath at the throat, body as the outline, flow as grain down the side, dream above the head, and a friend standing at the hand"
->
-	<!-- the body: the outline is the part you can see -->
-	<g class="body" style="--d: 0">
-		<circle cx="180" cy="56" r="19" />
-		<path d="M172 74 L172 82 M188 74 L188 82" />
-		<path d="M148 88 Q180 80 212 88 L206 160 Q180 168 154 160 Z" />
-		<path d="M148 90 L128 150 M212 90 L236 150" />
-		<path d="M160 164 L154 250 M200 164 L206 250" />
-	</g>
-
-	<!-- flow (결): the grain that runs down a person, as in wood and water -->
-	<g class="flow" style="--d: 1000">
-		<path d="M134 176 q-6 8 0 16 t0 16 t0 16" />
-		<path d="M140 180 q-6 8 0 16 t0 16" />
-		<path d="M128 174 q-6 8 0 16 t0 16 t0 16 t0 12" />
-	</g>
-
-	<!-- soul (얼): a small light in the head -->
-	<g class="soul" style="--d: 200">
-		<circle class="halo" cx="180" cy="56" r="11" />
-		<circle cx="180" cy="56" r="4.5" />
-	</g>
-
-	<!-- dream (꿈): a loose trail of small rings rising from the head -->
-	<g class="dream" style="--d: 300">
-		<circle cx="200" cy="32" r="2" />
-		<circle cx="208" cy="26" r="3" />
-		<circle cx="219" cy="20" r="5" />
-	</g>
-
-	<!-- breath (숨): two small arcs at the throat -->
-	<g class="breath" style="--d: 400">
-		<path d="M172 94 q8 6 16 0" />
-		<path d="M168 100 q12 9 24 0" />
-	</g>
-
-	<!-- seed (씨): a small seed low in the belly -->
-	<g class="seed" style="--d: 800">
-		<ellipse cx="180" cy="150" rx="4" ry="6" />
-		<path d="M180 144 q3 -5 7 -6" />
-	</g>
-
-	<!-- friend (벗): a second, smaller figure, hand to hand -->
-	<g class="friend" style="--d: 1200">
-		<circle cx="276" cy="176" r="11" />
-		<path d="M262 192 Q276 188 290 192 L287 232 Q276 236 265 232 Z" />
-		<path d="M264 194 L240 152 M288 194 L296 224" />
-		<path d="M268 234 L266 268 M284 234 L286 268" />
-	</g>
-	<path class="join" style="--d: 1250" d="M236 150 L240 152" />
-
-	{#each PARTS as p (p.ko)}
-		<g class="mark" style="--d: {p.d}">
-			<line
-				class="lead"
-				x1={p.ax}
-				y1={p.ay}
-				x2={p.lx < 180 ? p.lx + 30 : p.lx - 30}
-				y2={p.ly}
-			/>
-			<ChartLabel x={p.lx} y={p.ly} ko={p.ko} en={p.en} w={64} size="md" />
+<div class="sp" class:play={active} data-step={step}>
+	<svg
+		viewBox="0 0 440 420"
+		class="dg"
+		role="group"
+		aria-label="The seven of a person, drawn as concentric rings round a standing figure's heart. From the middle out: seed, soul, breath, body, flow, dream, friend. Press a ring to read about it."
+	>
+		<!-- the square and the figure, as in the Vitruvian Man -->
+		<g class="vit" style="--d: 0">
+			<rect class="square" x="75" y="110" width="290" height="290" />
+			<g class="man">
+				<circle cx="220" cy="128" r="17" />
+				<path d="M213 144 L213 157 M227 144 L227 157" />
+				<path d="M190 161 Q220 152 250 161 L244 262 Q220 271 196 262 Z" />
+				<!-- arms: level, and raised -->
+				<path d="M190 163 L75 163 M250 163 L365 163" />
+				<path d="M190 161 L80 112 M250 161 L360 112" />
+				<!-- legs: together, and apart -->
+				<path d="M201 264 L205 400 M239 264 L235 400" />
+				<path d="M198 265 L150 398 M242 265 L290 398" />
+			</g>
+			<g class="ticks">
+				<path d="M60 110 H70 M60 400 H70 M60 163 H70 M60 262 H70" />
+			</g>
 		</g>
-	{/each}
 
-	<text class="foot" style="--d: 1500" x="180" y="306">사람의 일곱 · the seven of a person</text>
-</svg>
+		<!-- the seven bands: the tint shows the one you are on -->
+		{#each SEVEN_PARTS as p, i (p.id)}
+			<g class="band" style="--d: {200 + i * 150}">
+				<circle
+					class="tint"
+					class:on={sel === i}
+					class:hot={hot === i}
+					cx={CX}
+					cy={CY}
+					r={mid(i)}
+					stroke-width={EDGE[i + 1] - EDGE[i]}
+				/>
+				<circle class="ring" class:on={sel === i} cx={CX} cy={CY} r={EDGE[i + 1]} />
+			</g>
+		{/each}
+
+		<!-- the seed, in the heart -->
+		<g class="seedmark" style="--d: 150">
+			<ellipse cx={CX} cy={CY + 1} rx="4" ry="6.5" />
+			<path d="M220 178 q3 -6 8 -7" />
+		</g>
+
+		{#each SEVEN_PARTS as p, i (p.id)}
+			{#if i > 0}
+				<text class="glyph" class:on={sel === i} x={GLYPH[i].x} y={GLYPH[i].y} text-anchor="middle">{p.ko}</text>
+			{/if}
+		{/each}
+
+		<!-- hit areas on top of everything, so a ring can be pressed wherever it is drawn over -->
+		{#each SEVEN_PARTS as p, i (p.id)}
+			<circle
+				class="hit"
+				cx={CX}
+				cy={CY}
+				r={mid(i)}
+				stroke-width={EDGE[i + 1] - EDGE[i]}
+				role="button"
+				tabindex="0"
+				aria-label="{p.en}, {p.ko}"
+				aria-pressed={sel === i}
+				onclick={() => pick(i)}
+				onkeydown={(e) => key(e, i)}
+				onpointerenter={() => (hot = i)}
+				onpointerleave={() => (hot = null)}
+				onfocus={() => (hot = i)}
+				onblur={() => (hot = null)}
+			/>
+		{/each}
+
+		<text class="foot" x="220" y="414" text-anchor="middle">사람의 일곱 · the seven of a person</text>
+	</svg>
+
+	<ol class="legend">
+		{#each SEVEN_PARTS as p, i (p.id)}
+			<li>
+				<button
+					type="button"
+					class:on={sel === i}
+					class:hot={hot === i}
+					onclick={() => pick(i)}
+					onpointerenter={() => (hot = i)}
+					onpointerleave={() => (hot = null)}
+				>
+					<span class="k">{p.ko}</span>
+					<span class="r">{p.en}</span>
+				</button>
+			</li>
+		{/each}
+	</ol>
+
+	{#if part}
+		{#key part.id}
+			<section class="panel" transition:slide={{ duration: 260 }} aria-live="polite">
+				<div class="scene"><SevenPartsScene id={part.id} /></div>
+				<div class="words">
+					<header>
+						<span class="n">{(sel ?? 0) + 1} / 7</span>
+						<h3>
+							<span class="hangul">{part.ko}</span>
+							<span class="rom">{part.rom} · {part.en}</span>
+						</h3>
+						<span class="nav">
+							<button type="button" aria-label="Previous ring" onclick={() => go(-1)}>‹</button>
+							<button type="button" aria-label="Next ring" onclick={() => go(1)}>›</button>
+							<button type="button" aria-label="Close" onclick={() => (sel = null)}>×</button>
+						</span>
+					</header>
+					{#if showEn}<p class="lead">{part.head.en}</p>{/if}
+					{#if showKo}<p class="lead ko">{part.head.ko}</p>{/if}
+					{#if showEn}<p>{part.body.en}</p>{/if}
+					{#if showKo}<p class="ko">{part.body.ko}</p>{/if}
+					<ul class="compounds">
+						{#each part.words as w (w.ko)}
+							<li><b>{w.ko}</b> <span>{w.en}</span></li>
+						{/each}
+					</ul>
+					<blockquote>
+						{#if showEn}<p>“{part.story.en}”</p>{/if}
+						{#if showKo}<p class="ko">{part.story.ko}</p>{/if}
+						<cite>{part.story.where}</cite>
+					</blockquote>
+				</div>
+			</section>
+		{/key}
+	{:else}
+		<p class="hint">{showKo && !showEn ? '테를 눌러 보라' : 'Press a ring'}</p>
+	{/if}
+</div>
 
 <style lang="scss">
-	.dg {
+	.sp {
 		--accent: var(--gold, #c8962e);
 		font-family: var(--serif);
+		color: var(--fg, #e8e2d4);
 	}
 
-	.body path,
-	.body circle,
-	.friend path,
-	.friend circle,
-	.flow path,
-	.breath path,
-	.dream circle,
-	.seed path,
-	.join {
-		fill: none;
-		stroke: var(--accent);
-		stroke-width: 1.5;
-		stroke-linecap: round;
-		stroke-linejoin: round;
+	.dg {
+		display: block;
+		width: 100%;
+		height: auto;
+		touch-action: manipulation;
 	}
 
-	.friend path,
-	.friend circle {
-		opacity: 0.8;
-	}
-
-	.flow path,
-	.breath path {
-		stroke-width: 1.1;
-		opacity: 0.85;
-	}
-
-	.dream circle {
-		stroke-width: 1;
-	}
-
-	.soul circle {
-		fill: var(--accent);
-		stroke: none;
-	}
-
-	.soul .halo {
-		fill: none;
-		stroke: var(--accent);
-		stroke-width: 0.8;
-		opacity: 0.55;
-	}
-
-	.seed ellipse {
-		fill: var(--accent);
-		stroke: none;
-	}
-
-	.lead {
-		stroke: var(--accent);
-		stroke-width: 0.6;
-		stroke-dasharray: 2 2;
-		opacity: 0.7;
-	}
-
-	.body,
-	.flow,
-	.soul,
-	.dream,
-	.breath,
-	.seed,
-	.friend,
-	.join,
-	.mark,
+	/* the drawing fades in; each ring follows the one inside it */
+	.vit,
+	.band,
+	.seedmark,
+	.glyph,
 	.foot {
 		opacity: 0;
-		transition: opacity 600ms var(--ease, ease);
-		transition-delay: calc(var(--d) * 1ms);
+		transition: opacity 700ms var(--ease, ease);
+		transition-delay: calc(var(--d, 0) * 1ms);
 	}
 
-	.play .body,
-	.play .flow,
-	.play .soul,
-	.play .dream,
-	.play .breath,
-	.play .seed,
-	.play .friend,
-	.play .join,
-	.play .mark,
+	.play .vit,
+	.play .band,
+	.play .seedmark,
+	.play .glyph,
 	.play .foot {
 		opacity: 1;
 	}
 
+	.glyph {
+		transition-delay: 1100ms;
+	}
+
 	.foot {
-		font-size: 7.5px;
-		letter-spacing: 0.06em;
+		transition-delay: 1500ms;
+	}
+
+	.square {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 0.8;
+		stroke-dasharray: 3 4;
+		opacity: 0.55;
+	}
+
+	.man :global(path),
+	.man :global(circle) {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1.2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		opacity: 0.62;
+	}
+
+	.ticks :global(path) {
+		stroke: var(--accent);
+		stroke-width: 0.8;
+		opacity: 0.5;
+	}
+
+	.tint {
+		fill: none;
+		stroke: transparent;
+		transition: stroke 200ms ease;
+	}
+
+	.tint.hot {
+		stroke: color-mix(in srgb, var(--accent) 14%, transparent);
+	}
+
+	.tint.on {
+		stroke: color-mix(in srgb, var(--accent) 30%, transparent);
+	}
+
+	.ring {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1;
+		opacity: 0.85;
+		transition: stroke-width 200ms ease;
+	}
+
+	.ring.on {
+		stroke-width: 2;
+	}
+
+	.seedmark :global(ellipse) {
 		fill: var(--accent);
-		text-anchor: middle;
+		stroke: none;
+	}
+
+	.seedmark :global(path) {
+		fill: none;
+		stroke: var(--accent);
+		stroke-width: 1.1;
+		stroke-linecap: round;
+	}
+
+	.glyph {
+		fill: var(--accent);
+		font-size: 12px;
+		pointer-events: none;
+	}
+
+	.glyph.on {
+		font-weight: 700;
+	}
+
+	.foot {
+		fill: var(--accent);
+		font-size: 9px;
+		letter-spacing: 0.06em;
+	}
+
+	.hit {
+		fill: none;
+		stroke: transparent;
+		pointer-events: stroke;
+		cursor: pointer;
+		outline: none;
+	}
+
+	.hit:focus-visible {
+		stroke: color-mix(in srgb, var(--accent) 38%, transparent);
+	}
+
+	/* the legend: the same seven, as words, in ring order */
+	.legend {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.35rem;
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.legend button {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.35rem;
+		padding: 0.25rem 0.7rem;
+		border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+		border-radius: 999px;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+		transition:
+			background 180ms ease,
+			border-color 180ms ease;
+	}
+
+	.legend .k {
+		font-size: 0.95rem;
+		color: var(--accent);
+	}
+
+	.legend .r {
+		font-size: 0.68rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		opacity: 0.75;
+	}
+
+	.legend button.hot,
+	.legend button:hover {
+		background: color-mix(in srgb, var(--accent) 12%, transparent);
+	}
+
+	.legend button.on {
+		background: color-mix(in srgb, var(--accent) 24%, transparent);
+		border-color: var(--accent);
+	}
+
+	.hint {
+		margin: 0.5rem 0 0;
+		text-align: center;
+		font-size: 0.72rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		opacity: 0.55;
+	}
+
+	/* the longer account of a ring: its drawing, then its words */
+	.panel {
+		display: grid;
+		grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+		gap: 1rem 1.25rem;
+		align-items: start;
+		margin-top: 0.9rem;
+		padding: 0.9rem 1rem;
+		border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--accent) 7%, transparent);
+		text-align: left;
+	}
+
+	.scene {
+		align-self: center;
+	}
+
+	.words header {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin-bottom: 0.4rem;
+	}
+
+	.words h3 {
+		display: flex;
+		flex: 1;
+		align-items: baseline;
+		gap: 0.6rem;
+		margin: 0;
+		font-weight: 500;
+	}
+
+	.hangul {
+		font-size: 1.7rem;
+		color: var(--accent);
+	}
+
+	.rom {
+		font-size: 0.72rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		opacity: 0.8;
+	}
+
+	.n {
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
+		opacity: 0.5;
+	}
+
+	.nav {
+		display: inline-flex;
+		gap: 0.15rem;
+	}
+
+	.nav button {
+		width: 1.6rem;
+		height: 1.6rem;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: inherit;
+		font-size: 1.1rem;
+		line-height: 1;
+		cursor: pointer;
+		opacity: 0.7;
+	}
+
+	.nav button:hover {
+		background: color-mix(in srgb, var(--accent) 18%, transparent);
+		opacity: 1;
+	}
+
+	.panel p {
+		margin: 0.25rem 0;
+		font-size: 0.86rem;
+		line-height: 1.5;
+	}
+
+	.panel p.lead {
+		font-size: 0.95rem;
+		font-weight: 600;
+	}
+
+	.panel p.ko {
+		opacity: 0.85;
+	}
+
+	.compounds {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.9rem;
+		margin: 0.5rem 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.78rem;
+	}
+
+	.compounds b {
+		color: var(--accent);
+		font-weight: 600;
+	}
+
+	.compounds span {
+		opacity: 0.75;
+	}
+
+	blockquote {
+		margin: 0.6rem 0 0;
+		padding-left: 0.8rem;
+		border-left: 2px solid var(--accent);
+	}
+
+	blockquote p {
+		font-style: italic;
+	}
+
+	blockquote cite {
+		display: block;
+		margin-top: 0.15rem;
+		font-size: 0.66rem;
+		font-style: normal;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		opacity: 0.6;
+	}
+
+	@media (max-width: 560px) {
+		.panel {
+			grid-template-columns: 1fr;
+		}
+
+		.scene {
+			max-width: 12rem;
+			margin: 0 auto;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.dg,
-		.dg * {
+		.sp,
+		.sp * {
 			transition: none !important;
-			animation: none !important;
 		}
 	}
 </style>
