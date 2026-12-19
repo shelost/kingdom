@@ -29,6 +29,7 @@ export const SITE_LINKS = [
 	{ href: '/timeline', label: 'Timeline', ko: '연표', icon: 'view_timeline', tab: false, group: 'read' },
 	{ href: '/events', label: 'Events', ko: '사건', icon: 'swords', tab: false, group: 'read' },
 	{ href: '/parallel', label: 'Parallel', ko: '병행', icon: 'align_vertical_center', tab: false, group: 'read' },
+	{ href: '/kingdoms', label: 'Kingdoms', ko: '세 나라', icon: 'flag', tab: false, group: 'explore' },
 	{ href: '/tree', label: 'Family tree', ko: '가계도', icon: 'account_tree', tab: false, group: 'explore' },
 	{ href: '/wiki', label: 'Wiki', ko: '위키', icon: 'menu_book', tab: true, group: 'explore' },
 	{ href: '/images', label: 'Images', ko: '그림', icon: 'photo_library', tab: true, group: 'media' },
