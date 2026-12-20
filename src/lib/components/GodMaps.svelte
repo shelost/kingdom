@@ -12,6 +12,7 @@
 		GENERATIONS,
 		FAMILY_VIEW,
 		FOUNDER_LINE_Y,
+		REALM_LORDS,
 		GOD_DOMAIN_WORD,
 		GOD_MAP_NAME,
 		domainLayout,
@@ -96,7 +97,8 @@
 	};
 
 	function word(id: string): string | undefined {
-		const w = GOD_DOMAIN_WORD[id];
+		// On the map a lord stands alone, with room for the whole title.
+		const w = (view === 'domains' && REALM_LORDS[id]) || GOD_DOMAIN_WORD[id];
 		return w ? (ko ? w.ko : w.en) : undefined;
 	}
 
@@ -116,7 +118,7 @@
 		onOpen(id);
 	}
 
-	let width = $derived(view === 'domains' ? DOMAIN_VIEW.width : (family?.width ?? FAMILY_VIEW.width));
+	let width = $derived(view === 'domains' ? DOMAIN_VIEW.width : (family?.width ?? 900));
 	let height = $derived(view === 'domains' ? DOMAIN_VIEW.height : (family?.height ?? 900));
 
 	const H = DOMAIN_SHAPES.hanul;
@@ -216,6 +218,19 @@
 						{/if}
 					{/each}
 				</g>
+				<g class="groups" aria-hidden="true">
+					{#each family.groups as gr (gr.key)}
+						<rect
+							class="group"
+							x={gr.x0 - R - 14}
+							y={gr.y - R - 14}
+							width={gr.x1 - gr.x0 + 2 * R + 28}
+							height={2 * R + 72}
+							rx="24"
+						/>
+						<text class="group-name" x={(gr.x0 + gr.x1) / 2} y={gr.y - R - 22}>{ko ? gr.ko : gr.en}</text>
+					{/each}
+				</g>
 				<g class="edges" aria-hidden="true">
 					{#each family.edges as e (edgeKey(e))}
 						<path
@@ -238,6 +253,7 @@
 					class="node"
 					class:faint
 					class:hot={hot === n.id}
+					class:lord={!!REALM_LORDS[n.id]}
 					aria-label={w ? `${label(p)}, ${w}` : label(p)}
 					onclick={(e) => open(e, n.id)}
 					onpointerenter={() => (hot = n.id)}
@@ -248,6 +264,7 @@
 					<g transform="translate({n.x} {n.y})">
 						<g class="face">
 							<circle class="halo" r={R + 7} />
+							{#if REALM_LORDS[n.id]}<circle class="lord-ring" r={R + 5} />{/if}
 							<circle class="disc-bg" r={R} />
 							{#if art}
 								<image
@@ -563,6 +580,29 @@
 		stroke-width: 2.5px;
 		stroke-linejoin: round;
 		paint-order: stroke;
+	}
+
+	.group {
+		fill: color-mix(in srgb, var(--fg) 4%, transparent);
+		stroke: color-mix(in srgb, var(--fg) 14%, transparent);
+		stroke-width: 1;
+	}
+
+	.group-name {
+		font-size: 13px;
+		text-anchor: middle;
+		fill: var(--fg-faint);
+		letter-spacing: 0.02em;
+	}
+
+	.lord-ring {
+		fill: none;
+		stroke: var(--gold);
+		stroke-width: 1.5;
+	}
+
+	.node.lord .name {
+		font-weight: 650;
 	}
 
 	.disc-bg {

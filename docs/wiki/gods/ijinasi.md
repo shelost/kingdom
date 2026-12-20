@@ -1,6 +1,6 @@
 ---
 id: ijinasi
-kind: character
+kind: god
 name: "King Ijinasi"
 korean: "이진아시왕"
 hanja: "伊珍阿豉王"
@@ -28,6 +28,11 @@ Founder of Great Gaya. The other egg — Suro’s brother, who walked a differen
 - 42: Hatches among the six; founds Great Gaya.
 
 ## Links
+
+### Family
+
+- [[jeonggyeon|Lady of the Right View]] (Mother)
+- [[suro|King Suro]] (Brother)
 
 ### Bonds
 
@@ -59,7 +64,9 @@ Founder of Great Gaya. The other egg — Suro’s brother, who walked a differen
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Ijinasi is a demigod founder and stands on the Gods shelf with his brother Suro, under Dangun as lord of the founders. CANON, Heewon 2026-12-19.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[jeonggyeon]]: his mother (RECORD, after Choe Chiwon). [[suro]]: his brother. [[dangun]]: patron lord of the founders. CANON, Heewon 2026-12-19.

@@ -17,10 +17,32 @@ import { pantheonSideOf } from '$lib/wiki';
 export type GodMapRealm = 'sky' | 'living' | 'founder' | 'dead' | 'flower';
 
 /** The Living realm's Nation gods (the founders), drawn apart from its Nature gods. */
-export const FOUNDER_IDS = new Set(['dangun', 'jumong', 'hyukgose', 'alyoung', 'go_tamla', 'yang_tamla', 'bu_tamla']);
+export const FOUNDER_IDS = new Set([
+	'dangun',
+	'jumong',
+	'hyukgose',
+	'alyoung',
+	'suro',
+	'ijinasi',
+	'go_tamla',
+	'yang_tamla',
+	'bu_tamla'
+]);
+
+/**
+ * The three patron lords of all reality but Hanul (CANON, Heewon 2026-12-19):
+ * Sobyul over the Living realm's nature gods, Daebyul over the dead, Dangun
+ * over the founders. Two are the Heaven–Earth King's sons, one is Hwanung's:
+ * the two elders' children keep the worlds, and Hanul stays the gods' own.
+ */
+export const REALM_LORDS: Record<string, { en: string; ko: string }> = {
+	sobyeol: { en: 'Lord of Nature', ko: '자연의 주인' },
+	daebyeol: { en: 'Lord of the Dead', ko: '저승의 주인' },
+	dangun: { en: 'Lord of Nations', ko: '나라의 주인' }
+};
 
 /** Where the Living disc divides: Nature above, Nation (the founders) below. */
-export const FOUNDER_LINE_Y = 850;
+export const FOUNDER_LINE_Y = 912;
 
 /** The one word of each god's domain, shown under the name. */
 export const GOD_DOMAIN_WORD: Record<string, { en: string; ko: string }> = {
@@ -34,7 +56,7 @@ export const GOD_DOMAIN_WORD: Record<string, { en: string; ko: string }> = {
 	usa: { en: 'Rain', ko: '비' },
 	unsa: { en: 'Clouds', ko: '구름' },
 	mundoryeong: { en: 'Sky-born', ko: '하늘 도령' },
-	sobyeol: { en: 'The living', ko: '이승' },
+	sobyeol: { en: 'Nature', ko: '자연' },
 	ibiga: { en: 'Sky', ko: '하늘' },
 	haemosu: { en: 'Sun', ko: '해' },
 	samsin: { en: 'Birth', ko: '출산' },
@@ -57,14 +79,16 @@ export const GOD_DOMAIN_WORD: Record<string, { en: string; ko: string }> = {
 	baekjuto: { en: 'Farming', ko: '농사' },
 	socheonguk: { en: 'Hunt', ko: '사냥' },
 	cheoyong: { en: 'Gate · plague', ko: '문 · 역신' },
-	dangun: { en: 'Old Joseon', ko: '고조선' },
+	dangun: { en: 'Nations', ko: '나라' },
+	suro: { en: 'Golden Gaya', ko: '금관가야' },
+	ijinasi: { en: 'Great Gaya', ko: '대가야' },
 	jumong: { en: 'Goguryeo', ko: '고구려' },
 	hyukgose: { en: 'Silla', ko: '신라' },
 	alyoung: { en: 'Silla', ko: '신라' },
 	go_tamla: { en: 'Tamla', ko: '탐라' },
 	yang_tamla: { en: 'Tamla', ko: '탐라' },
 	bu_tamla: { en: 'Tamla', ko: '탐라' },
-	daebyeol: { en: 'The dead', ko: '저승' },
+	daebyeol: { en: 'Death', ko: '죽음' },
 	yumla: { en: 'Judgment', ko: '심판' },
 	bari: { en: 'Guide of souls', ko: '망자 인도' },
 	yongnyeo: { en: 'The young dead', ko: '어린 넋' },
@@ -84,18 +108,20 @@ export const GOD_MAP_NAME: Record<string, { en: string; ko?: string }> = {
 	gameunjang: { en: 'Gameunjang' },
 	alyoung: { en: 'Alyoung' },
 	socheonguk: { en: 'Socheon' },
-	yuhwa: { en: 'Yuhwa' }
+	yuhwa: { en: 'Yuhwa' },
+	suro: { en: 'Suro' },
+	ijinasi: { en: 'Ijinasi' }
 };
 
 /* ------------------------------------------------------------------ Domains */
 
-export const DOMAIN_VIEW = { width: 1200, height: 1160 } as const;
+export const DOMAIN_VIEW = { width: 1200, height: 1300 } as const;
 
 /** The shapes of the simplified cosmos, in the view's own units. */
 export const DOMAIN_SHAPES = {
 	hanul: { cx: 600, cy: 175, rx: 580, ry: 150 },
-	dead: { cx: 250, cy: 740, r: 230 },
-	living: { cx: 790, cy: 740, r: 380 }
+	dead: { cx: 250, cy: 790, r: 230 },
+	living: { cx: 790, cy: 790, r: 420 }
 } as const;
 
 type Cluster = {
@@ -142,51 +168,57 @@ const CLUSTERS: Cluster[] = [
 	{
 		key: 'lens',
 		realm: 'flower',
-		x: 445,
-		y: 728,
+		x: 425,
+		y: 790,
 		column: true,
 		gap: 104,
 		ids: ['sara', 'saradoryeong', 'mujangsung']
 	},
 
-	{ key: 'deadlord', realm: 'dead', x: 240, y: 572, ids: ['daebyeol'] },
-	{ key: 'court', realm: 'dead', x: 240, y: 677, ids: ['yumla', 'bari', 'yongnyeo'] },
-	{ key: 'reapers', realm: 'dead', x: 240, y: 782, ids: ['kangrim', 'haewonmek'] },
-	{ key: 'elders', realm: 'dead', x: 240, y: 887, ids: ['taripa', 'hyuniong'] },
+	// The dead, under their lord.
+	{ key: 'deadlord', realm: 'dead', x: 240, y: 622, ids: ['daebyeol'] },
+	{ key: 'court', realm: 'dead', x: 240, y: 727, ids: ['yumla', 'bari', 'yongnyeo'] },
+	{ key: 'reapers', realm: 'dead', x: 240, y: 832, ids: ['kangrim', 'haewonmek'] },
+	{ key: 'elders', realm: 'dead', x: 240, y: 937, ids: ['taripa', 'hyuniong'] },
 
-	{ key: 'lifesky', realm: 'living', x: 820, y: 448, ids: ['ibiga', 'haemosu', 'sobyeol', 'samsin', 'yuhwa'] },
+	// Nature, under its lord.
+	{ key: 'naturelord', realm: 'living', x: 800, y: 435, ids: ['sobyeol'] },
+	{ key: 'lifesky', realm: 'living', x: 820, y: 540, ids: ['ibiga', 'haemosu', 'samsin', 'yuhwa'] },
 	{
 		key: 'waters',
 		realm: 'living',
-		x: 820,
-		y: 562,
+		x: 830,
+		y: 645,
 		ids: ['rabbitking', 'habek', 'hwahye', 'wihye', 'suhoryong', 'dragonking']
 	},
 	{
 		key: 'mountains',
 		realm: 'living',
-		x: 820,
-		y: 676,
+		x: 830,
+		y: 750,
 		ids: ['ungnyeo', 'jeonggyeon', 'narim', 'hyulle', 'golhwa', 'sulmun', 'sanbangdeok']
 	},
 	{
 		key: 'hearth',
 		realm: 'living',
-		x: 820,
-		y: 790,
+		x: 830,
+		y: 855,
 		ids: ['jacheongbi', 'baekjuto', 'gameunjang', 'socheonguk', 'cheoyong']
 	},
-	{ key: 'founders', realm: 'founder', x: 810, y: 904, ids: ['dangun', 'jumong', 'hyukgose', 'alyoung'] },
-	{ key: 'founders-tamla', realm: 'founder', x: 800, y: 1018, ids: ['go_tamla', 'yang_tamla', 'bu_tamla'] }
+
+	// Nation, under its lord.
+	{ key: 'nationlord', realm: 'founder', x: 800, y: 965, ids: ['dangun'] },
+	{ key: 'founders', realm: 'founder', x: 800, y: 1064, ids: ['jumong', 'hyukgose', 'alyoung', 'suro', 'ijinasi'] },
+	{ key: 'founders-tamla', realm: 'founder', x: 800, y: 1176, ids: ['go_tamla', 'yang_tamla', 'bu_tamla'] }
 ];
 
 /** Where unplaced gods go, by realm: one more row each. */
 const OVERFLOW: Record<GodMapRealm, { x: number; y: number }> = {
 	sky: { x: 600, y: 330 },
-	living: { x: 800, y: 1110 },
-	founder: { x: 800, y: 1110 },
-	dead: { x: 240, y: 990 },
-	flower: { x: 445, y: 940 }
+	living: { x: 800, y: 1250 },
+	founder: { x: 800, y: 1250 },
+	dead: { x: 240, y: 1040 },
+	flower: { x: 425, y: 1000 }
 };
 
 export type MapNode = {
@@ -252,71 +284,89 @@ export function domainLayout(gods: Person[]): { nodes: MapNode[]; labels: MapLab
 export const GENERATIONS: { en: string; ko: string; note: { en: string; ko: string } }[] = [
 	{ en: 'I', ko: '1대', note: { en: 'The Creator', ko: '창조주' } },
 	{ en: 'II', ko: '2대', note: { en: 'Elders and the kings at the world’s ends', ko: '어른들과 세상 끝의 왕들' } },
-	{ en: 'III', ko: '3대', note: { en: 'Realm lords, warriors and sages', ko: '삼계의 임금, 신장과 현자' } },
+	{ en: 'III', ko: '3대', note: { en: 'Patron lords, warriors and sages', ko: '세 주인, 신장과 현자' } },
 	{ en: 'IV', ko: '4대', note: { en: 'Sun, sky and moon; the courts below', ko: '해와 하늘과 달, 저승의 법정' } },
 	{ en: 'V', ko: '5대', note: { en: 'Founders and the later gods', ko: '시조와 뒤의 신들' } }
 ];
 
-/** Rough generation of each god (0 = the first), oldest at the top. Order within a row is a hint. */
+/**
+ * Rough generation of each god (0 = the first), oldest at the top. The order
+ * within a generation is the order gods without drawn parents take: the dead's
+ * side first, then Hanul's, then nature, then the founders, so like stands by like.
+ */
 const GENERATION_OF: Record<string, number> = {
 	hwanin: 0,
 
-	saradoryeong: 1,
 	dragonking: 1,
 	rabbitking: 1,
 	heavenearthking: 1,
 	hwanung: 1,
 	ungnyeo: 1,
-	sulmun: 1,
+	saradoryeong: 1,
 
-	sara: 2,
 	yongnyeo: 2,
 	cheoyong: 2,
-	samsin: 2,
 	daebyeol: 2,
 	sobyeol: 2,
+	dangun: 2,
 	byeorak: 2,
 	beongae: 2,
 	hwadeok: 2,
 	pungbaek: 2,
 	usa: 2,
 	unsa: 2,
-	dangun: 2,
+	samsin: 2,
 	habek: 2,
+	sara: 2,
 
-	mujangsung: 3,
 	yumla: 3,
 	bari: 3,
 	taripa: 3,
 	hyuniong: 3,
-	narim: 3,
-	hyulle: 3,
-	golhwa: 3,
 	haewonmek: 3,
+	mujangsung: 3,
 	haemosu: 3,
+	ibiga: 3,
 	yuhwa: 3,
 	wihye: 3,
 	hwahye: 3,
-	ibiga: 3,
+	narim: 3,
+	hyulle: 3,
+	golhwa: 3,
 	jeonggyeon: 3,
+	sulmun: 3,
 
 	kangrim: 4,
+	mundoryeong: 4,
+	suhoryong: 4,
+	sanbangdeok: 4,
+	jacheongbi: 4,
+	baekjuto: 4,
+	gameunjang: 4,
+	socheonguk: 4,
 	jumong: 4,
 	hyukgose: 4,
 	alyoung: 4,
+	ijinasi: 4,
+	suro: 4,
 	go_tamla: 4,
 	yang_tamla: 4,
-	bu_tamla: 4,
-	mundoryeong: 4,
-	jacheongbi: 4,
-	gameunjang: 4,
-	baekjuto: 4,
-	socheonguk: 4,
-	sanbangdeok: 4,
-	suhoryong: 4
+	bu_tamla: 4
 };
 
 const ORDER = Object.keys(GENERATION_OF);
+
+/** Named bands of gods who stand together in the genealogy, drawn as one framed group. */
+export const FAMILY_GROUPS: { key: string; en: string; ko: string; ids: string[] }[] = [
+	{ key: 'lords', en: 'Patron lords', ko: '세 주인', ids: ['daebyeol', 'sobyeol', 'dangun'] },
+	{ key: 'warriors', en: 'Elemental Warriors', ko: '삼신장', ids: ['byeorak', 'beongae', 'hwadeok'] },
+	{ key: 'sages', en: 'Elemental Sages', ko: '현자', ids: ['pungbaek', 'usa', 'unsa'] },
+	{ key: 'weighing', en: 'At the weighing tree', ko: '저울 나무', ids: ['taripa', 'hyuniong'] },
+	{ key: 'mountains', en: 'Three Mountain Goddesses', ko: '삼산 여신', ids: ['narim', 'hyulle', 'golhwa'] },
+	{ key: 'gaya', en: 'Kings of Gaya', ko: '가야의 왕', ids: ['ijinasi', 'suro'] },
+	{ key: 'tamla', en: 'Three of Tamla', ko: '탐라 삼을나', ids: ['go_tamla', 'yang_tamla', 'bu_tamla'] },
+	{ key: 'jeju', en: 'Jeju hearth gods', ko: '제주 본풀이', ids: ['jacheongbi', 'baekjuto', 'gameunjang', 'socheonguk'] }
+];
 
 const PARENT_ROLE = /^(father|mother|maker)$/i;
 const CHILD_ROLE = /^(son|daughter|creation)$/i;
@@ -350,12 +400,20 @@ export function familyEdges(gods: Person[]): FamilyEdge[] {
 	);
 }
 
-export const FAMILY_VIEW = { width: 900, rowGap: 190, top: 90, left: 20, gap: 94 } as const;
+export const FAMILY_VIEW = { rowGap: 200, top: 100, margin: 70, gap: 94, unitGap: 128 } as const;
 
-/** The genealogy, laid out: one row per generation, children drawn under their parents where they can be. */
+export type FamilyGroupBox = { key: string; en: string; ko: string; x0: number; x1: number; y: number };
+
+/**
+ * The genealogy, laid out: one row per generation. Each row is cut into units
+ * that must stand together (a named group, brothers and sisters of the same
+ * parents, a married pair); a unit is drawn under its parents where it can be,
+ * else in the row's own order, and units keep a wider gap than gods inside one.
+ */
 export function familyLayout(gods: Person[]): {
 	nodes: (MapNode & { gen: number })[];
 	edges: FamilyEdge[];
+	groups: FamilyGroupBox[];
 	rows: number;
 	width: number;
 	height: number;
@@ -379,50 +437,124 @@ export function familyLayout(gods: Person[]): {
 	};
 	for (const p of gods) genOf(p.id);
 
-	const rows: Person[][] = GENERATIONS.map(() => []);
-	for (const p of gods) rows[gen.get(p.id)!].push(p);
 	const hint = (id: string) => {
 		const i = ORDER.indexOf(id);
 		return i < 0 ? ORDER.length : i;
 	};
+	const groupOf = new Map<string, { key: string; at: number }>();
+	for (const g of FAMILY_GROUPS) g.ids.forEach((id, at) => groupOf.set(id, { key: g.key, at }));
+
+	const rows: Person[][] = GENERATIONS.map(() => []);
+	for (const p of gods) rows[gen.get(p.id)!].push(p);
 	for (const r of rows) r.sort((a, b) => hint(a.id) - hint(b.id));
 
-	const { left, gap, top, rowGap } = FAMILY_VIEW;
-	const widest = Math.max(1, ...rows.map((r) => r.length));
-	const width = Math.max(FAMILY_VIEW.width, left + widest * gap + 80);
-	const mid = width / 2;
+	const { gap, unitGap, top, rowGap, margin } = FAMILY_VIEW;
 	const x = new Map<string, number>();
 	const nodes: (MapNode & { gen: number })[] = [];
+
 	rows.forEach((row, g) => {
 		if (!row.length) return;
-		// Wanted place: under the parents if they are drawn, else the row's own order.
-		const slot = (i: number) => mid + (i - (row.length - 1) / 2) * gap;
-		const want = row.map((p, i) => {
-			const ps = (parents.get(p.id) ?? []).filter((q) => x.has(q));
-			return { p, i, at: ps.length ? ps.reduce((s, q) => s + x.get(q)!, 0) / ps.length : slot(i) };
+		const ids = row.map((p) => p.id);
+		const inRow = new Set(ids);
+		// Units: union of named group, same parents, and marriage within the row.
+		const root = new Map(ids.map((id) => [id, id]));
+		const find = (id: string): string => (root.get(id) === id ? id : find(root.get(id)!));
+		const join = (a: string, b: string) => root.set(find(a), find(b));
+		const byKey = new Map<string, string>();
+		for (const id of ids) {
+			const keys = [groupOf.get(id) && `g:${groupOf.get(id)!.key}`];
+			const ps = parents.get(id);
+			if (ps?.length) keys.push(`p:${[...ps].sort().join('|')}`);
+			for (const k of keys) {
+				if (!k) continue;
+				const first = byKey.get(k);
+				if (first) join(id, first);
+				else byKey.set(k, id);
+			}
+		}
+		for (const e of edges)
+			if (e.kind === 'married' && inRow.has(e.from) && inRow.has(e.to)) join(e.from, e.to);
+		const units = new Map<string, string[]>();
+		for (const id of ids) units.set(find(id), [...(units.get(find(id)) ?? []), id]);
+
+		const slotOf = new Map(ids.map((id, i) => [id, i]));
+		const list = [...units.values()].map((members) => {
+			members.sort((a, b) => {
+				const ga = groupOf.get(a);
+				const gb = groupOf.get(b);
+				if (ga && gb && ga.key === gb.key) return ga.at - gb.at;
+				if (ga?.key !== gb?.key) {
+					// Keep each named group together inside a larger unit.
+					const ka = ga ? hint(FAMILY_GROUPS.find((f) => f.key === ga.key)!.ids[0]) : hint(a);
+					const kb = gb ? hint(FAMILY_GROUPS.find((f) => f.key === gb.key)!.ids[0]) : hint(b);
+					if (ka !== kb) return ka - kb;
+				}
+				return hint(a) - hint(b);
+			});
+			const drawn = members.flatMap((m) => (parents.get(m) ?? []).filter((q) => x.has(q)));
+			const order = members.reduce((s, m) => s + slotOf.get(m)!, 0) / members.length;
+			return { members, order, under: drawn.length ? drawn.reduce((s, q) => s + x.get(q)!, 0) / drawn.length : null };
 		});
-		want.sort((a, b) => a.at - b.at || a.i - b.i);
-		// Spread to at least one gap apart, then centre the row on its wanted middle.
-		const xs = want.map((w) => w.at);
-		for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + gap);
-		const shift = want.reduce((s, w) => s + w.at, 0) / want.length - xs.reduce((s, v) => s + v, 0) / xs.length;
-		let lo = Math.min(...xs) + shift;
-		const hi = Math.max(...xs) + shift;
-		let fix = 0;
-		if (lo < left + 40) fix = left + 40 - lo;
-		else if (hi > width - 40) fix = width - 40 - hi;
-		lo += fix;
-		want.forEach((w, i) => {
-			const nx = xs[i] + shift + fix;
-			x.set(w.p.id, nx);
-			nodes.push({ id: w.p.id, person: w.p, x: nx, y: top + g * rowGap, realm: realmOf(w.p), gen: g });
+		// Units with no drawn parents keep the row's order, spaced across the parents' span.
+		const xs = [...x.values()];
+		const lo = xs.length ? Math.min(...xs) : 0;
+		const hi = xs.length ? Math.max(...xs) : 0;
+		const span = Math.max(hi - lo, (ids.length - 1) * gap);
+		const mid = (lo + hi) / 2;
+		for (const u of list)
+			u.under ??= mid + (u.order / Math.max(1, ids.length - 1) - 0.5) * span;
+		list.sort((a, b) => a.under! - b.under! || a.order - b.order);
+
+		// Lay units left to right, each as near its wanted centre as the last allows.
+		let end = -Infinity;
+		const placed = list.map((u) => {
+			const w = (u.members.length - 1) * gap;
+			const start = Math.max(u.under! - w / 2, end + unitGap);
+			end = start + w;
+			return { u, start };
 		});
+		const wanted = list.reduce((s, u) => s + u.under!, 0) / list.length;
+		const got = placed.reduce((s, p) => s + p.start + ((p.u.members.length - 1) * gap) / 2, 0) / placed.length;
+		const shift = wanted - got;
+		for (const { u, start } of placed)
+			u.members.forEach((id, i) => {
+				const nx = start + i * gap + shift;
+				x.set(id, nx);
+				nodes.push({ id, person: byId.get(id)!, x: nx, y: top + g * rowGap, realm: realmOf(byId.get(id)!), gen: g });
+			});
 	});
-	return { nodes, edges, rows: GENERATIONS.length, width, height: top + (GENERATIONS.length - 1) * rowGap + 110 };
+
+	// Move the whole tree right of the margin, and size the canvas to it.
+	const minX = Math.min(...nodes.map((n) => n.x));
+	const dx = margin - minX;
+	for (const n of nodes) n.x += dx;
+	const width = Math.max(...nodes.map((n) => n.x)) + margin;
+
+	const at = new Map(nodes.map((n) => [n.id, n]));
+	const groups: FamilyGroupBox[] = [];
+	for (const f of FAMILY_GROUPS) {
+		const ns = f.ids.map((id) => at.get(id)).filter((n): n is NonNullable<typeof n> => !!n);
+		if (ns.length < 2 || new Set(ns.map((n) => n.y)).size > 1) continue;
+		const xs = ns.map((n) => n.x);
+		groups.push({ key: f.key, en: f.en, ko: f.ko, x0: Math.min(...xs), x1: Math.max(...xs), y: ns[0].y });
+	}
+	return {
+		nodes,
+		edges,
+		groups,
+		rows: GENERATIONS.length,
+		width,
+		height: top + (GENERATIONS.length - 1) * rowGap + 110
+	};
 }
 
 /** For tests: every placed god id that has no profile. */
 export function unknownGodMapIds(): string[] {
-	const ids = new Set([...CLUSTERS.flatMap((c) => c.ids), ...ORDER, ...Object.keys(GOD_DOMAIN_WORD)]);
+	const ids = new Set([
+		...CLUSTERS.flatMap((c) => c.ids),
+		...ORDER,
+		...Object.keys(GOD_DOMAIN_WORD),
+		...FAMILY_GROUPS.flatMap((g) => g.ids)
+	]);
 	return [...ids].filter((id) => !byId.has(id));
 }

@@ -32,6 +32,11 @@ Creator · Lord of Heaven · King of Kings. Class S — the Creator. The Big Man
 
 ## Links
 
+### Family
+
+- [[heavenearthking|Heaven–Earth King]] (Creation)
+- [[hwanung|Hwanung]] (Son)
+
 ### Bonds
 
 - [[rel-hwanin-hwanung|Hannim & Hwanung]] (kin)
@@ -77,7 +82,9 @@ Creator · Lord of Heaven · King of Kings. Class S — the Creator. The Big Man
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Hannim made the Heaven–Earth King and fathered Hwanung: one is a making, the other a birth. CANON, Heewon 2026-12-19.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[heavenearthking]] (made) and [[hwanung]] (son): the two elders whose children, [[sobyeol]], [[daebyeol]] and [[dangun]], keep all reality but Hanul. CANON, Heewon 2026-12-19.

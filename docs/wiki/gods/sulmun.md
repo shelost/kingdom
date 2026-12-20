@@ -28,6 +28,12 @@ Goddess of Mt. Halla. Class III of Tamla — piled the sea into a mountain, and 
 
 ## Links
 
+### Family
+
+- [[go_tamla|Go Ulna]] (Son)
+- [[yang_tamla|Prince Yang]] (Son)
+- [[bu_tamla|Prince Bu]] (Son)
+
 ### Nation
 
 - [[nation-tamla|Tamla]]
@@ -48,7 +54,9 @@ Goddess of Mt. Halla. Class III of Tamla — piled the sea into a mountain, and 
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Sulmun is the mother of the three of Tamla, Go Ulna, Prince Yang and Prince Bu. CANON, Heewon 2026-12-19. INVENTION: the record (Goryeosa) has the three rise out of the ground at Samseonghyeol, with no mother named.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[go_tamla]], [[yang_tamla]], [[bu_tamla]]: her sons. CANON, Heewon 2026-12-19.

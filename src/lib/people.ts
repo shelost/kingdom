@@ -876,6 +876,10 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'hwanin',
+		family: [
+			{ id: 'heavenearthking', role: 'Creation' },
+			{ id: 'hwanung', role: 'Son' }
+		],
 		avatar: '/ch_hwanin.png',
 		name: 'Hannim',
 		korean: '한님',
@@ -1246,6 +1250,10 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'jeonggyeon',
+		family: [
+			{ id: 'ijinasi', role: 'Son' },
+			{ id: 'suro', role: 'Son' }
+		],
 		avatar: '/ch_rightview.png',
 		name: 'Lady of the Right View',
 		korean: '정견모주',
@@ -1280,13 +1288,17 @@ export const PEOPLE: Person[] = [
 		id: 'suro',
 		family: [
 			{ id: 'heohwangok', role: 'Wife' },
-			{ id: 'muryuk', role: 'Descendant' }
+			{ id: 'muryuk', role: 'Descendant' },
+			{ id: 'jeonggyeon', role: 'Mother' },
+			{ id: 'ijinasi', role: 'Brother' }
 		],
 		gender: 'm',
 		avatar: '/ch_suro.png',
 		name: 'King Suro',
 		korean: '수로왕',
 		hanja: '首露王',
+		entity: 'god',
+		godTier: 'demigod',
 		kingdom: 'gaya',
 		title: 'Founder of Golden Gaya',
 		tagline: 'Came out of the first egg, and walked down to the beach himself.',
@@ -1307,10 +1319,16 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'ijinasi',
+		family: [
+			{ id: 'jeonggyeon', role: 'Mother' },
+			{ id: 'suro', role: 'Brother' }
+		],
 		avatar: '/ch_ijinasi.png',
 		name: 'King Ijinasi',
 		korean: '이진아시왕',
 		hanja: '伊珍阿豉王',
+		entity: 'god',
+		godTier: 'demigod',
 		kingdom: 'gaya',
 		title: 'Founder of Great Gaya',
 		gender: 'm',
@@ -11330,6 +11348,11 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'sulmun',
+		family: [
+			{ id: 'go_tamla', role: 'Son' },
+			{ id: 'yang_tamla', role: 'Son' },
+			{ id: 'bu_tamla', role: 'Son' }
+		],
 		avatar: '/ch_sulmun.png',
 		name: 'Sulmun',
 		korean: '설문대할망',
@@ -11476,7 +11499,8 @@ export const CONCEPTS: Person[] = [
 		family: [
 			{ id: 'chongmyeong', role: 'Wife' },
 			{ id: 'daebyeol', role: 'Son' },
-			{ id: 'sobyeol', role: 'Son' }
+			{ id: 'sobyeol', role: 'Son' },
+			{ id: 'hwanin', role: 'Maker' }
 		],
 		/* Dual accent: red + blue — see CHARACTER_COLORS / colorSecondary. */
 		sobriquets: ['천지왕', 'Retired Class I', 'prior of mortals'],
@@ -12717,6 +12741,11 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'go_tamla',
+		family: [
+			{ id: 'sulmun', role: 'Mother' },
+			{ id: 'yang_tamla', role: 'Brother' },
+			{ id: 'bu_tamla', role: 'Brother' }
+		],
 		avatar: '/ch_go_eulna.png',
 		name: 'Go Ulna',
 		korean: '고을나',
@@ -12738,6 +12767,11 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'yang_tamla',
+		family: [
+			{ id: 'sulmun', role: 'Mother' },
+			{ id: 'go_tamla', role: 'Brother' },
+			{ id: 'bu_tamla', role: 'Brother' }
+		],
 		avatar: '/ch_yang_eulna.png',
 		name: 'Prince Yang',
 		korean: '양을나',
@@ -12758,6 +12792,11 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'bu_tamla',
+		family: [
+			{ id: 'sulmun', role: 'Mother' },
+			{ id: 'go_tamla', role: 'Brother' },
+			{ id: 'yang_tamla', role: 'Brother' }
+		],
 		avatar: '/ch_bu_eulna.png',
 		name: 'Prince Bu',
 		korean: '부을나',

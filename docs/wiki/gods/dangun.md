@@ -88,7 +88,9 @@ King of Joseon. Demigod — Grandson of Heaven; first earthly steward of the man
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Dangun is the patron lord of the founder gods (Jumong, Hyukgosé, Alyoung, Suro, Ijinasi, the three of Tamla). With Sobyul and Daebyul he keeps all reality but Hanul. CANON, Heewon 2026-12-19.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[sobyeol]] and [[daebyeol]]: the three patron lords. The two elders' children ([[hwanung]]'s son and the [[heavenearthking|Heaven–Earth King]]'s sons) keep every world below Hanul. CANON, Heewon 2026-12-19.

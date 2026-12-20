@@ -20,6 +20,18 @@ Three realms lie side by side, and a fourth sits above them. Hannim is above eve
 
 The unification wars on earth and the events of the gods run in parallel. What happens among the gods echoes, causes or answers what happens in the war, the way Olympus takes sides at Troy (see `AGENTS.md`).
 
+## Three patron lords keep everything below Hanul
+
+**CANON** (Heewon, 2026-12-19)
+
+- **Sobyul** is the patron lord of every nature god of the Land of the Living: sky, sun and moon, rivers and seas, mountains, fields and gates.
+- **Daebyul** is the patron lord of every god of the Land of the Dead.
+- **Dangun** is the patron lord of the founder gods: Jumong, Hyukgosé, Alyoung, Suro, Ijinasi and the three of Tamla.
+
+Sobyul and Daebyul are the Heaven–Earth King's sons and Dangun is Hwanung's son, so the two elders' children look after all of reality. Hanul alone is the gods' own domain, kept by no patron. Hannim made the Heaven–Earth King (a making, not a birth) and fathered Hwanung.
+
+Heewon also set these, the same day: Sulmun is the mother of the three of Tamla (**INVENTION**: the Goryeosa has them rise from the ground at Samseonghyeol), and Suro and Ijinasi stand among the gods as demigod founders, sons of Jeonggyeon (**RECORD**: Choe Chiwon, as quoted in the Sinjeung Dongguk Yeoji Seungnam, 1530).
+
 ## Each kingdom has a first king people believe
 
 Jumong's bow in Goguryeo, Onjo's crossing in Baekje, Hyukgose's light in Silla, Suro's pier in Gaya. Tamla knows the whole chart. A founding myth is not explained before its own episode (see [Closed until their episode](../story/closed-until-their-episode.md)).

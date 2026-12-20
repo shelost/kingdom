@@ -93,7 +93,9 @@ Lord of the Life Realm. Class I of 삼계 — cheated for the living world after
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Sobyul is the patron lord of every nature god of the Land of the Living: sky, sun and moon, rivers and seas, mountains, fields and gates. With Daebyul and Dangun he keeps all reality but Hanul. CANON, Heewon 2026-12-19.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[daebyeol]] and [[dangun]]: the three patron lords. The Heaven–Earth King's two sons and Hwanung's son keep the worlds below; Hanul stays the gods' own domain. CANON, Heewon 2026-12-19.

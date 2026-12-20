@@ -27,6 +27,12 @@ First king of Tamla. First king of Tamla. He climbed out of the hollow. He did n
 
 ## Links
 
+### Family
+
+- [[sulmun|Sulmun]] (Mother)
+- [[yang_tamla|Prince Yang]] (Brother)
+- [[bu_tamla|Prince Bu]] (Brother)
+
 ### Bonds
 
 - [[rel-go-yang|Go & Yang]] (kin)
@@ -49,7 +55,9 @@ First king of Tamla. First king of Tamla. He climbed out of the hollow. He did n
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Son of Sulmun, with his two brothers. CANON, Heewon 2026-12-19. INVENTION: the record (Goryeosa) has the three rise from the ground at Samseonghyeol, with no mother.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[sulmun]]: his mother. [[dangun]]: patron lord of the founders. CANON, Heewon 2026-12-19.

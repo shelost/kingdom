@@ -134,6 +134,8 @@ const POSTS: Record<string, Post> = {
 	yuri: { dept: 'isung', grade: 9, role: { en: 'Second King of Goryeo', ko: '고려 2대' } },
 	hyukgose: { dept: 'isung', grade: 9, role: { en: 'Founder of Surabol', ko: '서라벌 개국' } },
 	alyoung: { dept: 'isung', grade: 9, role: { en: 'First Queen of Surabol', ko: '서라벌 첫 왕비' } },
+	suro: { dept: 'isung', grade: 9, role: { en: 'Founder of Golden Gaya', ko: '금관가야 개국' } },
+	ijinasi: { dept: 'isung', grade: 9, role: { en: 'Founder of Great Gaya', ko: '대가야 개국' } },
 	go_tamla: { dept: 'isung', grade: 9, role: { en: 'First King of Tamla', ko: '탐라 개국' } },
 	yang_tamla: { dept: 'isung', grade: 9, role: { en: 'Prince of Samsunghyul', ko: '삼성혈 양씨' } },
 	bu_tamla: { dept: 'isung', grade: 9, role: { en: 'Prince of Samsunghyul', ko: '삼성혈 부씨' } }
@@ -197,6 +199,8 @@ export const JOINED: string[] = [
 	'yuri',
 	'hyukgose',
 	'alyoung',
+	'suro',
+	'ijinasi',
 	'ibiga',
 	'jeonggyeon',
 	'sanbangdeok',

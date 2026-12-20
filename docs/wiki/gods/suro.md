@@ -1,6 +1,6 @@
 ---
 id: suro
-kind: character
+kind: god
 name: "King Suro"
 korean: "수로왕"
 hanja: "首露王"
@@ -29,16 +29,14 @@ Founder of Golden Gaya. Came out of the first egg, and walked down to the beach 
 - 48: Meets a princess off a red-sailed ship and does not send a servant.
 - Lets two of his ten sons carry her family name instead of his.
 
-## Drawing and fighting rules
-
-- [docs/characters/suro.md](../../characters/suro.md): weapon, grip, steed, armour, colours, marks, what never appears.
-
 ## Links
 
 ### Family
 
 - [[heohwangok|Queen Hu]] (Wife)
 - [[muryuk|Kim Muryuk]] (Descendant)
+- [[jeonggyeon|Lady of the Right View]] (Mother)
+- [[ijinasi|King Ijinasi]] (Brother)
 
 ### Bonds
 
@@ -79,7 +77,9 @@ Founder of Golden Gaya. Came out of the first egg, and walked down to the beach 
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Suro is a demigod founder and stands on the Gods shelf beside Jumong and Hyukgosé, under Dangun as lord of the founders. CANON, Heewon 2026-12-19.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[jeonggyeon]]: his mother, the goddess of Mt. Gaya (RECORD, after Choe Chiwon). [[ijinasi]]: his brother. [[dangun]]: patron lord of the founders. CANON, Heewon 2026-12-19.

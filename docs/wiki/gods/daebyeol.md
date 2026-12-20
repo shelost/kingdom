@@ -94,7 +94,9 @@ Lord of the Death Realm. Class I of 삼계 — inherited 저승 after Father ret
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
+- Daebyul is the patron lord of every god of the Land of the Dead. With Sobyul and Dangun he keeps all reality but Hanul. CANON, Heewon 2026-12-19.
 
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+- [[sobyeol]] and [[dangun]]: the three patron lords; Hanul is not theirs. CANON, Heewon 2026-12-19.
