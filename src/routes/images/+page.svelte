@@ -12,6 +12,7 @@
 	import { husam } from '$lib/outlines/husam';
 	import { storyImg, wallImg } from '$lib/img';
 	import LayersPanel from '$lib/components/LayersPanel.svelte';
+	import KlingPanel from '$lib/components/KlingPanel.svelte';
 	import { currentLevel } from '$lib/level.svelte';
 	import { openLightbox } from '$lib/imageLightbox.svelte';
 	import { deleteGalleryItems, editUi, permanentlyDeleteImage } from '$lib/editUi.svelte';
@@ -86,6 +87,8 @@
 		theme = '';
 		selecting = false;
 		selected.clear();
+		animating = false;
+		animIds = [];
 		const url = new URL(page.url);
 		if (t !== 'stills') url.searchParams.set('tab', t);
 		else url.searchParams.delete('tab');
@@ -698,6 +701,7 @@
 			held = false;
 			return;
 		}
+		if (animating && a.source === 'concept') return toggleAnim(a);
 		if (selecting && a.still) return toggleKey(a);
 		if (a.still) {
 			// stills open in the site's lightbox, which links each to its episode
@@ -718,6 +722,22 @@
 		}
 		open = a;
 		dialog?.showModal();
+	}
+
+	/*
+	 * Animate (dev): pick one concept picture as Kling's start frame, or two as start and end, and
+	 * open its Kling packet (references, wiki facts and a four-act prompt; see KlingPanel).
+	 */
+	let animating = $state(false);
+	let animIds = $state<string[]>([]);
+	let klingOpen = $state(false);
+	function toggleAnim(a: Picture) {
+		if (animIds.includes(a.id)) animIds = animIds.filter((x) => x !== a.id);
+		else animIds = animIds.length < 2 ? [...animIds, a.id] : [animIds[0], a.id];
+	}
+	function toggleAnimate() {
+		animating = !animating;
+		if (!animating) animIds = [];
 	}
 
 	/* Edit mode: pick stills and delete them for good (starred ones and the God King's never). */
@@ -1267,6 +1287,9 @@
 			</span>
 			{#if a.still && isStarred(a.still.starKey)}<span class="star" aria-label={ko ? '별표' : 'Starred'}>★</span>{/if}
 			{#if selecting && a.still}<span class="check" class:on={selected.has(a.key)} class:locked={!canPick(a)} aria-hidden="true"></span>{/if}
+			{#if animating && a.source === 'concept'}<span class="check anim" class:on={animIds.includes(a.id)} aria-hidden="true"
+					>{#if animIds.includes(a.id)}{animIds.indexOf(a.id) === 0 ? (ko ? '시' : 'S') : ko ? '끝' : 'E'}{/if}</span
+				>{/if}
 		</button>
 {/snippet}
 
@@ -1510,6 +1533,24 @@
 					</div>
 				{/if}
 
+				{#if dev && tab === 'concept'}
+					<button
+						type="button"
+						class="tool-btn"
+						class:on={animating}
+						aria-pressed={animating}
+						title={ko ? '클링 영상의 시작 프레임을 고른다 (두 장이면 시작과 끝)' : 'Pick a Kling start frame (two for start and end)'}
+						onclick={toggleAnimate}
+					>
+						{animating ? (ko ? '끝' : 'Done') : ko ? '움직이기' : 'Animate'}
+					</button>
+					{#if animating}
+						<button type="button" class="tool-btn" disabled={!animIds.length} onclick={() => (klingOpen = true)}>
+							{ko ? '클링 꾸러미' : 'Kling packet'}{animIds.length ? ` ${animIds.length}` : ''}
+						</button>
+					{/if}
+				{/if}
+
 				{#if editUi.enabled && tab === 'stills'}
 					<button type="button" class="tool-btn" class:on={selecting} aria-pressed={selecting} onclick={toggleSelectMode}>
 						{selecting ? (ko ? '끝' : 'Done') : ko ? '고르기' : 'Select'}
@@ -1612,6 +1653,9 @@
 				</div>
 			{/each}
 		</nav>
+	{/if}
+	{#if klingOpen && animIds.length}
+		<KlingPanel ids={animIds} {ko} onclose={() => (klingOpen = false)} />
 	{/if}
 </main>
 
@@ -2895,6 +2939,17 @@
 	.check.on {
 		border-color: var(--grade);
 		background: var(--grade);
+	}
+
+	.check.anim {
+		display: grid;
+		place-items: center;
+		width: 1.35rem;
+		height: 1.35rem;
+		color: #111;
+		font-family: var(--ui);
+		font-size: 0.7rem;
+		font-weight: 700;
 	}
 
 	.check.locked {
