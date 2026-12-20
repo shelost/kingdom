@@ -109,6 +109,7 @@
 	<div class="mast">
 		<div class="search">
 			<label class="search-field">
+				<span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
 				<span class="sr">{ui('Search the wiki')}</span>
 				<input
 					type="search"
@@ -211,7 +212,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0;
-		margin: 0 calc(-1 * var(--gutter-r)) 1.85rem calc(-1 * var(--gutter-l));
+		margin: 0 calc(-1 * var(--gutter-r)) 1.35rem calc(-1 * var(--gutter-l));
 		padding: 0.85rem var(--gutter-r) 0.2rem var(--gutter-l);
 		background: var(--bg);
 	}
@@ -220,100 +221,142 @@
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1.1rem;
+		gap: 1.15rem;
 		min-height: 0;
-		padding: 1.15rem 0 0.85rem;
+		padding: 1.6rem 0 0.6rem;
 	}
 
+	/* The one bold thing on the page: a single serif line you type into, set in a soft
+	   lit field. Everything below it stays quiet. */
 	.search {
+		position: relative;
 		display: flex;
 		align-items: center;
-		justify-content: center;
-		gap: 0.55rem;
-		width: min(36rem, 100%);
-		min-height: 3.45rem;
-		padding: 0.35rem 0 0.55rem;
-		border: 0;
-		background: transparent;
-		overflow: visible;
+		gap: 0.4rem;
+		width: min(38rem, 100%);
+		min-height: 4rem;
+		padding: 0 0.6rem 0 1.15rem;
+		border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--panel) 70%, transparent);
+		box-shadow:
+			0 1px 0 color-mix(in srgb, #fff 6%, transparent) inset,
+			0 12px 32px -18px rgba(0, 0, 0, 0.35);
+		transition:
+			border-color 180ms var(--ease),
+			box-shadow 240ms var(--ease-out);
+		&:focus-within {
+			border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+			box-shadow:
+				0 0 0 4px color-mix(in srgb, var(--gold) 12%, transparent),
+				0 16px 40px -18px rgba(0, 0, 0, 0.4);
+		}
 	}
 
 	.search-field {
 		position: relative;
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
 		flex: 1 1 auto;
 		min-width: 0;
-		overflow: visible;
+		cursor: text;
+	}
+
+	.search-icon {
+		flex: 0 0 auto;
+		font-size: 1.35rem;
+		color: var(--fg-faint);
+		font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+		transition: color 180ms var(--ease);
+		.search:focus-within & {
+			color: var(--gold);
+		}
 	}
 
 	.search input {
 		display: block;
 		width: 100%;
-		height: auto;
-		min-height: 3.25rem;
-		padding: 0.4rem 0 0.55rem;
+		min-width: 0;
+		height: 3.2rem;
+		padding: 0;
 		border: 0;
 		background: transparent;
 		font-family: var(--serif);
-		font-size: clamp(1.55rem, 3.2vw, 2.05rem);
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		line-height: 1.35;
-		text-align: center;
+		font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+		font-weight: 500;
+		letter-spacing: -0.015em;
+		line-height: 1.2;
 		color: var(--fg-strong);
 		outline: none;
 		appearance: none;
-		overflow: visible;
 		&::-webkit-search-decoration, &::-webkit-search-cancel-button {
 			-webkit-appearance: none;
 		}
 		&::placeholder {
-			font-weight: 500;
-			color: color-mix(in srgb, var(--fg-faint) 88%, transparent);
+			font-style: italic;
+			font-weight: 400;
+			color: color-mix(in srgb, var(--fg-faint) 85%, transparent);
 		}
 	}
 
 	.search-count {
 		flex: 0 0 auto;
+		padding: 0.15rem 0.5rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--fg) 7%, transparent);
 		font-family: var(--ui);
 		font-size: 0.72rem;
-		letter-spacing: 0.06em;
 		color: var(--fg-dim);
 		font-variant-numeric: tabular-nums;
 	}
 
-	.search-clear {
-		flex: 0 0 auto;
-		display: grid;
-		place-items: center;
-		width: 2rem;
-		height: 2rem;
-		border: 0;
-		border-radius: 50%;
-		background: transparent;
-		color: var(--fg-dim);
-		cursor: pointer;
-		&:hover {
-			color: var(--fg-strong);
-		}
-		& .material-symbols-outlined {
-			font-size: 1.15rem;
-		}
-	}
-
+	.search-clear,
 	.graph-link {
 		flex: 0 0 auto;
 		display: grid;
 		place-items: center;
-		width: 2rem;
-		height: 2rem;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 0;
 		border-radius: 50%;
+		background: transparent;
 		color: var(--fg-dim);
 		text-decoration: none;
-		&:hover {
-			color: var(--fg-strong);
-		}
+		cursor: pointer;
+		transition:
+			background-color 160ms var(--ease),
+			color 160ms var(--ease),
+			transform 140ms var(--ease-out);
 		& .material-symbols-outlined {
 			font-size: 1.2rem;
+		}
+		@media (hover: hover) and (pointer: fine) {
+			&:hover {
+				background: color-mix(in srgb, var(--fg) 8%, transparent);
+				color: var(--fg-strong);
+			}
+		}
+		&:active {
+			transform: scale(0.94);
+		}
+		&:focus-visible {
+			outline: 2px solid var(--gold);
+			outline-offset: 2px;
+		}
+	}
+
+	.graph-link {
+		border-left: 0;
+		position: relative;
+		&::before {
+			content: '';
+			position: absolute;
+			left: -0.25rem;
+			top: 25%;
+			bottom: 25%;
+			width: 1px;
+			background: var(--hairline);
 		}
 	}
 
@@ -321,32 +364,37 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
-		margin: 0;
-		padding: 0;
+		margin: -0.35rem 0 0;
+		padding: 0.2rem 0.6rem;
 		border: 0;
+		border-radius: 999px;
 		background: transparent;
 		font-family: var(--ui);
 		font-size: 0.78rem;
 		color: var(--gold);
 		cursor: pointer;
+		transition: background-color 160ms var(--ease);
+		&:hover {
+			background: color-mix(in srgb, var(--gold) 10%, transparent);
+		}
 	}
 
+	/* Shelves: quiet text tabs; the chosen one is filled. */
 	.trend,
 	.subtrend {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.28rem 0.3rem;
-		width: min(42rem, 100%);
-		max-width: 42rem;
-		padding: 0.15rem 0 0.35rem;
+		gap: 0.35rem 0.3rem;
+		width: min(48rem, 100%);
+		padding: 0;
 	}
 
 	.subtrend {
-		width: min(36rem, 100%);
-		max-width: 36rem;
-		padding-top: 0;
-		margin-top: -0.55rem;
+		width: min(40rem, 100%);
+		padding-top: 0.55rem;
+		margin-top: -0.25rem;
+		border-top: 1px solid var(--hairline);
 	}
 
 	.trend button,
@@ -354,25 +402,44 @@
 		flex: 0 0 auto;
 		display: inline-flex;
 		align-items: center;
-		gap: 0.28rem;
-		height: 1.7rem;
-		padding: 0 0.55rem 0 0.48rem;
-		border: 1px solid var(--hairline);
+		gap: 0.35rem;
+		height: 2rem;
+		padding: 0 0.75rem 0 0.6rem;
+		border: 1px solid transparent;
 		border-radius: 999px;
-		background: color-mix(in srgb, var(--bg) 40%, transparent);
+		background: transparent;
 		font-family: var(--ui);
-		font-size: 0.64rem;
-		letter-spacing: 0.035em;
+		font-size: 0.8rem;
+		font-weight: 500;
+		letter-spacing: 0;
 		color: var(--fg-dim);
 		cursor: pointer;
 		white-space: nowrap;
+		transition:
+			background-color 160ms var(--ease),
+			color 160ms var(--ease),
+			border-color 160ms var(--ease),
+			opacity 160ms var(--ease),
+			transform 140ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover:not(.on) {
+				background: color-mix(in srgb, var(--fg) 6%, transparent);
+				color: var(--fg-strong);
+			}
+		}
+		&:active {
+			transform: scale(0.97);
+		}
+		&:focus-visible {
+			outline: 2px solid var(--gold);
+			outline-offset: 2px;
+		}
 	}
 
 	.subtrend button {
-		height: 1.5rem;
-		font-size: 0.6rem;
-		padding: 0 0.48rem 0 0.42rem;
-		border-style: dashed;
+		height: 1.75rem;
+		font-size: 0.74rem;
+		padding: 0 0.6rem 0 0.5rem;
 	}
 
 	.chip-flag {
@@ -380,18 +447,17 @@
 		height: 0.85em;
 		object-fit: contain;
 		vertical-align: -0.1em;
-		margin-right: 0.3em;
 	}
 	.chip-icon {
-		font-size: 0.85rem;
+		font-size: 1rem;
 		line-height: 1;
-		font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 20;
-		opacity: 0.72;
+		font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+		opacity: 0.7;
 		.subtrend & {
-			font-size: 0.78rem;
+			font-size: 0.9rem;
 		}
 		.trend button.on &, .subtrend button.on & {
-			opacity: 0.92;
+			opacity: 1;
 		}
 	}
 
@@ -399,10 +465,9 @@
 	.trend button[aria-selected='true'],
 	.subtrend button.on,
 	.subtrend button[aria-selected='true'] {
-		border-color: color-mix(in srgb, var(--fg) 32%, transparent);
-		background: color-mix(in srgb, var(--fg) 10%, transparent);
-		color: var(--fg-strong);
-		border-style: solid;
+		border-color: transparent;
+		background: var(--fg-strong);
+		color: var(--bg);
 	}
 
 	.trend button.empty,
@@ -411,12 +476,22 @@
 	}
 
 	.chip-n {
-		font-size: 0.56rem;
-		letter-spacing: 0.03em;
+		font-size: 0.7rem;
+		font-weight: 400;
 		color: var(--fg-faint);
 		font-variant-numeric: tabular-nums;
 		.trend button.on &, .subtrend button.on & {
-			color: var(--fg-dim);
+			color: color-mix(in srgb, var(--bg) 70%, transparent);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.search,
+		.trend button,
+		.subtrend button,
+		.search-clear,
+		.graph-link {
+			transition: none;
 		}
 	}
 
@@ -425,22 +500,33 @@
 			padding-top: 0.55rem;
 		}
 		.mast {
-			gap: 0.85rem;
-			padding: 0.85rem 0 0.55rem;
+			gap: 0.9rem;
+			/* clear the floating language and theme controls at the top right */
+			padding: 3.4rem 0 0.4rem;
 		}
 		.search {
-			min-height: 3.05rem;
-			width: 100%;
+			min-height: 3.4rem;
+			padding-left: 0.95rem;
 			& input {
-				min-height: 2.9rem;
-				padding: 0.35rem 0 0.5rem;
-				font-size: clamp(1.4rem, 6vw, 1.75rem);
+				height: 2.8rem;
+				font-size: 1.2rem;
 			}
 		}
+		/* phones: shelves scroll sideways in one line instead of stacking six rows deep */
 		.trend,
 		.subtrend {
-			width: 100%;
-			max-width: none;
+			flex-wrap: nowrap;
+			justify-content: flex-start;
+			overflow-x: auto;
+			scrollbar-width: none;
+			width: calc(100% + var(--gutter-l) + var(--gutter-r));
+			margin-inline: calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r));
+			padding-inline: var(--gutter-l) var(--gutter-r);
+			scroll-padding-inline: var(--gutter-l);
+			mask-image: linear-gradient(90deg, transparent, #000 var(--gutter-l), #000 calc(100% - var(--gutter-r)), transparent);
+			&::-webkit-scrollbar {
+				display: none;
+			}
 		}
 	}
 </style>

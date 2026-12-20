@@ -162,7 +162,7 @@
 		border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
 		border-radius: 18px;
 		box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 8px 24px rgba(0, 0, 0, 0.35);
-		animation: slide-in 0.42s cubic-bezier(0.22, 0.61, 0.36, 1);
+		animation: slide-in 0.46s cubic-bezier(0.32, 0.72, 0, 1);
 		transition: top 0.48s cubic-bezier(0.22, 0.61, 0.36, 1), right 0.48s cubic-bezier(0.22, 0.61, 0.36, 1), bottom 0.48s cubic-bezier(0.22, 0.61, 0.36, 1), left 0.48s cubic-bezier(0.22, 0.61, 0.36, 1), width 0.48s cubic-bezier(0.22, 0.61, 0.36, 1), border-radius 0.48s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.48s var(--ease);
 		&.full {
 			top: 0;
@@ -192,7 +192,7 @@
 
 	@keyframes slide-in {
 		from {
-			opacity: 0.85;
+			opacity: 0.6;
 			transform: translateX(calc(100% + 1rem));
 		}
 	}

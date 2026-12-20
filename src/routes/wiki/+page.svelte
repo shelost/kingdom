@@ -2084,51 +2084,77 @@
 		}
 	}
 
+	/* Refine panel: one quiet card, a label column on the left so every row of
+	   choices starts on the same line. */
 	.filters {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.4rem;
-		margin: 0 0 1.15rem;
-		padding: 0.35rem 0 0.55rem;
-		background: var(--bg);
+		gap: 0.15rem;
+		margin: 0 0 1.6rem;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--hairline);
+		border-radius: 16px;
+		background: color-mix(in srgb, var(--panel) 45%, transparent);
 	}
 
 	.chip-row {
+		position: relative;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.28rem 0.3rem;
-		max-width: 100%;
+		gap: 0.25rem;
+		min-height: 2.1rem;
+		padding: 0.2rem 0 0.2rem 6.2rem;
+		& + .chip-row {
+			border-top: 1px solid color-mix(in srgb, var(--hairline) 70%, transparent);
+		}
 	}
 
 	.chip-label {
-		flex: 0 0 auto;
-		margin-right: 0.15rem;
+		position: absolute;
+		left: 0.15rem;
+		top: 0.62rem;
 		font-family: var(--ui);
-		font-size: 0.58rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font-size: 0.76rem;
+		font-weight: 500;
+		letter-spacing: 0;
 		color: var(--fg-faint);
 	}
 
 	.chip-row button {
 		flex: 0 0 auto;
-		height: 1.55rem;
-		padding: 0 0.6rem;
-		border: 1px solid var(--hairline);
+		height: 1.75rem;
+		padding: 0 0.7rem;
+		border: 1px solid transparent;
 		border-radius: 999px;
 		background: transparent;
 		font-family: var(--ui);
-		font-size: 0.64rem;
-		letter-spacing: 0.03em;
+		font-size: 0.76rem;
+		letter-spacing: 0;
 		color: var(--fg-dim);
 		cursor: pointer;
 		white-space: nowrap;
+		transition:
+			background-color 160ms var(--ease),
+			color 160ms var(--ease),
+			transform 140ms var(--ease-out);
+		@media (hover: hover) and (pointer: fine) {
+			&:hover:not(.on) {
+				background: color-mix(in srgb, var(--fg) 6%, transparent);
+				color: var(--fg-strong);
+			}
+		}
+		&:active {
+			transform: scale(0.97);
+		}
+		&:focus-visible {
+			outline: 2px solid var(--gold);
+			outline-offset: 2px;
+		}
 		&.on {
-			border-color: color-mix(in srgb, var(--fg) 32%, transparent);
-			background: color-mix(in srgb, var(--fg) 10%, transparent);
+			background: color-mix(in srgb, var(--fg) 11%, transparent);
 			color: var(--fg-strong);
+			font-weight: 500;
 		}
 	}
 
@@ -2164,11 +2190,11 @@
 	.count {
 		margin: 0;
 		font-family: var(--ui);
-		font-size: 0.66rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
+		font-size: 0.82rem;
+		letter-spacing: 0;
 		line-height: 1.2;
-		color: var(--fg-faint);
+		color: var(--fg-dim);
+		font-variant-numeric: tabular-nums;
 		& span {
 			color: var(--fg-dim);
 		}
@@ -2176,42 +2202,56 @@
 
 	.sort-hint {
 		color: var(--fg-faint) !important;
-		opacity: 0.75;
 	}
 
 	.grade-link {
-		margin-left: 0.65rem;
-		color: inherit;
+		margin-left: 0.85rem;
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+		color: var(--fg-faint);
 		text-decoration: none;
-		transition: color 0.2s var(--ease);
+		transition: color 160ms var(--ease), background-color 160ms var(--ease);
 		&:hover {
-			color: var(--fg);
+			color: var(--fg-strong);
+			background: color-mix(in srgb, var(--fg) 6%, transparent);
 		}
 	}
 
+	/* Segmented control: a filled thumb on the chosen side. */
 	.density-mode {
 		display: inline-flex;
 		flex: 0 0 auto;
-		padding: 2px;
-		border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+		gap: 2px;
+		padding: 3px;
 		border-radius: 999px;
+		background: color-mix(in srgb, var(--fg) 6%, transparent);
 		font-family: var(--ui);
 		& button {
-			padding: 0.14rem 0.65rem;
+			padding: 0.3rem 0.85rem;
 			border: 0;
 			border-radius: 999px;
 			background: transparent;
 			font: inherit;
-			font-size: 0.62rem;
-			font-weight: 600;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-			color: var(--fg-faint);
+			font-size: 0.76rem;
+			font-weight: 500;
+			letter-spacing: 0;
+			color: var(--fg-dim);
 			cursor: pointer;
-			transition: color 0.2s var(--ease), background 0.2s var(--ease);
+			transition:
+				color 180ms var(--ease),
+				background-color 180ms var(--ease),
+				box-shadow 180ms var(--ease),
+				transform 140ms var(--ease-out);
+			&:hover:not([aria-pressed='true']) {
+				color: var(--fg-strong);
+			}
+			&:active {
+				transform: scale(0.97);
+			}
 			&[aria-pressed='true'] {
-				color: var(--bg);
-				background: var(--fg-strong);
+				color: var(--fg-strong);
+				background: var(--panel);
+				box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 0 1px color-mix(in srgb, var(--fg) 8%, transparent);
 			}
 			&:focus-visible {
 				outline: 2px solid var(--gold);
@@ -3812,6 +3852,10 @@
 		}
 		.filters {
 			width: 100%;
+			padding: 0.55rem 0.6rem;
+		}
+		.chip-row {
+			padding-left: 4.9rem;
 		}
 		.grid {
 			grid-template-columns: 1fr;
