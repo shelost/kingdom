@@ -6,7 +6,7 @@ import { buildPacket, savePacket, type KlingRatio } from '$lib/server/klingPacke
 /**
  * Kling packets for the concept wall's Animate button (`/images?tab=concept`).
  * POST { ids, seconds?, ratio? } builds a packet; add { save: true, prompt, keep } to write it to
- * ~/Downloads/kling-packets/. Dev only: it reads the wiki notes from disk. It never calls Kling.
+ * ~/Downloads/kling-packets/. Dev only: it reads the wiki notes from disk. Sending to Kling is api/kling/send.
  */
 const RATIOS: KlingRatio[] = ['16:9', '9:16', '1:1'];
 

@@ -3,7 +3,8 @@
 	 * The Kling packet for one or two concept pictures (Animate on `/images?tab=concept`, dev only):
 	 * the start frame, the references found for everyone and every place in it, the facts from the
 	 * wiki notes, and a prompt in the four-act Kling recipe, editable before it is copied or saved
-	 * to ~/Downloads/kling-packets/. It never calls Kling; see docs/brain/working/kling-packets.md.
+	 * to ~/Downloads/kling-packets/, or sent to Kling (Send to Kling, which spends credits, after a
+	 * confirm); see docs/brain/working/kling-packets.md.
 	 */
 	import { untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
@@ -91,6 +92,58 @@
 			saving = false;
 		}
 	}
+
+	/* Send to Kling (spends credits): start and end frames plus the prompt; the boards stay for hand upload. */
+	let resolution = $state<'480p' | '1080p'>('480p');
+	let task = $state<{ id: string; status: string; message?: string; url?: string; file?: string } | null>(null);
+	let sending = $state(false);
+	let timer: ReturnType<typeof setTimeout> | undefined;
+
+	async function send() {
+		if (!packet || sending) return;
+		const what = ko
+			? `클링에 보내 크레딧을 쓴다: ${seconds}초, ${resolution}${resolution === '480p' ? ' 초안' : ''}. 보낼까?`
+			: `Send to Kling and spend credits: ${seconds} s at ${resolution}${resolution === '480p' ? ' (draft)' : ''}. Send?`;
+		if (!confirm(what)) return;
+		sending = true;
+		note = '';
+		try {
+			const res = await fetch('/api/kling/send', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ ids, prompt, seconds, resolution })
+			});
+			if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? res.statusText);
+			task = await res.json();
+			poll();
+		} catch (e) {
+			note = (e as Error).message;
+		} finally {
+			sending = false;
+		}
+	}
+
+	function poll() {
+		clearTimeout(timer);
+		if (!task || !packet || task.status === 'succeeded' || task.status === 'failed') return;
+		timer = setTimeout(async () => {
+			try {
+				const res = await fetch(`/api/kling/send?task=${encodeURIComponent(task!.id)}&slug=${encodeURIComponent(packet!.slug)}`);
+				if (res.ok) task = await res.json();
+			} catch {
+				/* keep polling */
+			}
+			poll();
+		}, 10_000);
+	}
+	$effect(() => () => clearTimeout(timer));
+
+	const STATUS: Record<string, [string, string]> = {
+		submitted: ['Sent to Kling, waiting in line…', '클링에 보냈다, 차례를 기다리는 중…'],
+		processing: ['Kling is animating it…', '클링이 움직이는 중…'],
+		succeeded: ['Done.', '다 됐다.'],
+		failed: ['Kling could not make it', '클링이 만들지 못했다']
+	};
 
 	function toggleRef(src: string) {
 		dropped = dropped.includes(src) ? dropped.filter((s) => s !== src) : [...dropped, src];
@@ -205,8 +258,29 @@
 			{/if}
 		</div>
 
+		{#if task}
+			<div class="task" role="status">
+				<span>{(STATUS[task.status] ?? [task.status, task.status])[ko ? 1 : 0]}{#if task.message}: {task.message}{/if}</span>
+				{#if task.url}
+					<!-- svelte-ignore a11y_media_has_caption -->
+					<video src={task.url} controls autoplay muted loop playsinline></video>
+					{#if task.file}<span class="saved">{ko ? '저장' : 'Saved to'} {task.file.replace(/^\/Users\/[^/]+/, '~')}</span>{/if}
+				{/if}
+			</div>
+		{/if}
+
 		<footer>
 			<span class="note" role="status">{note}</span>
+			<label class="res"
+				>{ko ? '화질' : 'Quality'}
+				<select bind:value={resolution} disabled={sending}>
+					<option value="480p">{ko ? '480p 초안' : '480p draft'}</option>
+					<option value="1080p">1080p</option>
+				</select></label
+			>
+			<button type="button" class="btn" disabled={sending || (task != null && task.status !== 'succeeded' && task.status !== 'failed')} onclick={send}
+				>{sending ? (ko ? '보내는 중' : 'Sending') : ko ? '클링에 보내기' : 'Send to Kling'}</button
+			>
 			<button type="button" class="btn" onclick={copy}>{ko ? '프롬프트 복사' : 'Copy prompt'}</button>
 			<button type="button" class="btn primary" disabled={saving} onclick={save}
 				>{saving ? (ko ? '저장 중' : 'Saving') : ko ? '다운로드에 저장' : 'Save to Downloads'}</button
@@ -245,6 +319,30 @@
 	header {
 		justify-content: space-between;
 		border-bottom: 1px solid var(--hairline);
+	}
+	.task {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1rem;
+		padding: 0.8rem 1.2rem;
+		border-top: 1px solid var(--hairline);
+		color: var(--fg-dim);
+		video {
+			width: 100%;
+			max-height: 40dvh;
+			border-radius: 10px;
+			background: #000;
+		}
+		.saved {
+			color: var(--fg-faint);
+		}
+	}
+	.res {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--fg-dim);
 	}
 	footer {
 		justify-content: flex-end;
