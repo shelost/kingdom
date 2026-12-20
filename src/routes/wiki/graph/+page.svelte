@@ -57,8 +57,9 @@
 		{ id: 'member', en: 'Belongs to', ko: '소속', on: true },
 		{ id: 'note', en: 'Written links', ko: '손으로 쓴 링크', on: true },
 		{ id: 'nation', en: 'Nation', ko: '나라', on: true },
-		{ id: 'mention', en: 'Named in its entry', ko: '본문에 나옴', on: true },
-		{ id: 'scene', en: 'Same episodes', ko: '같은 회차', on: true }
+		/* The two loose kinds start off: with them on, the whole graph is one hairball. */
+		{ id: 'mention', en: 'Named in its entry', ko: '본문에 나옴', on: false },
+		{ id: 'scene', en: 'Same episodes', ko: '같은 회차', on: false }
 	];
 
 	let ko = $derived(koChrome());
@@ -84,6 +85,11 @@
 	});
 	const peeking = $derived(!!focusId && !peekShut);
 	const depth = $derived(page.url.searchParams.get('depth') === '2' ? 2 : 1);
+
+	/** How many entries each kind has, for the chips. */
+	let shelfCount = $state<Record<string, number>>({});
+	/** Once the reader pans or zooms, the view stops fitting itself to the graph. */
+	let userMoved = false;
 
 	let nodes: N[] = [];
 	let links: L[] = [];
@@ -130,6 +136,9 @@
 				.filter(([a, b]) => !bondLine.has(nodes[a]) && !bondLine.has(nodes[b]))
 				.map(([a, b, t]) => ({ source: nodes[a], target: nodes[b], type: g.types[t] }));
 			links.push(...bondLine.values());
+			const count: Record<string, number> = {};
+			for (const n of nodes) count[n.shelf] = (count[n.shelf] ?? 0) + 1;
+			shelfCount = count;
 			raw = g;
 		});
 		/* The icons draw on the canvas only once the font has come. */
@@ -188,7 +197,7 @@
 			deg.set(l.source, (deg.get(l.source) ?? 0) + 1);
 			deg.set(l.target, (deg.get(l.target) ?? 0) + 1);
 		}
-		for (const n of keep) n.r = 2.5 + Math.sqrt(deg.get(n) ?? 0) * 1.15;
+		for (const n of keep) n.r = 3 + Math.sqrt(deg.get(n) ?? 0) * 1.35;
 		shown = { nodes: [...keep], links: ls };
 		start(f ?? null, line?.target);
 	});
@@ -229,7 +238,16 @@
 			.force('collide', forceCollide<N>((n) => n.r + 2))
 			.force('home', local ? null : clusterForce(ns, ls))
 			.alphaDecay(0.02)
-			.on('tick', draw);
+			.on('tick', () => {
+				draw();
+				// While the layout settles, keep it in frame until the reader takes over.
+				if (!userMoved && sim && sim.alpha() > 0.05 && ++ticks % 12 === 0) fit(false);
+			})
+			.on('end', () => {
+				if (!userMoved) fit(false);
+			});
+		ticks = 0;
+		userMoved = false;
 		if (!zoomer && canvas) {
 			zoomer = d3zoom<HTMLCanvasElement, unknown>()
 				.scaleExtent([0.05, 8])
@@ -237,11 +255,39 @@
 				.filter((ev: MouseEvent) => !ev.button && !(ev.type === 'mousedown' && nodeAt(ev)))
 				.on('zoom', (e) => {
 					transform = e.transform;
+					if (e.sourceEvent) userMoved = true;
 					draw();
 				});
 			select(canvas).call(zoomer);
 		}
 		if (canvas && zoomer) select(canvas).call(zoomer.transform, zoomIdentity.translate(local && peeking ? Math.max(w / 2 - 200, w * 0.3) : w / 2, h / 2).scale(local ? 0.9 : 0.28));
+	}
+
+	let ticks = 0;
+	/** Zoom so every shown entry fits the stage, with a margin (and the open entry panel kept clear). */
+	function fit(byHand = true) {
+		if (!canvas || !zoomer || !shown.nodes.length) return;
+		if (byHand) userMoved = false;
+		let x0 = Infinity,
+			y0 = Infinity,
+			x1 = -Infinity,
+			y1 = -Infinity;
+		for (const n of shown.nodes) {
+			x0 = Math.min(x0, n.x! - n.r);
+			y0 = Math.min(y0, n.y! - n.r);
+			x1 = Math.max(x1, n.x! + n.r);
+			y1 = Math.max(y1, n.y! + n.r);
+		}
+		const pad = 48;
+		const room = peeking ? Math.max(w * 0.55, w - 420) : w;
+		const k = Math.min(4, Math.max(0.05, Math.min((room - pad * 2) / Math.max(1, x1 - x0), (h - pad * 2) / Math.max(1, y1 - y0))));
+		const t = zoomIdentity.translate(room / 2 - ((x0 + x1) / 2) * k, h / 2 - ((y0 + y1) / 2) * k).scale(k);
+		select(canvas).call(zoomer.transform, t);
+	}
+	function zoomBy(f: number) {
+		if (!canvas || !zoomer) return;
+		userMoved = true;
+		select(canvas).call(zoomer.scaleBy, f, [w / 2, h / 2]);
 	}
 
 	/* The first time the whole graph is laid out, the nations start apart and each entry starts by its own. */
@@ -313,6 +359,25 @@
 		const near = lit ? (adj.get(lit) ?? new Set<N>()) : null;
 		const fg = css('--fg', '#ece9e4');
 		const faint = css('--fg-faint', '#7f7a72');
+		const bg = css('--bg', '#141312');
+		/** With something lit, what is not next to it steps back, as in Obsidian. */
+		const ring = lit ? new Set<N>([lit, ...(near ?? [])]) : null;
+
+		/* Each nation glows faintly behind its people, so the clusters read at a glance. */
+		if (!focus) {
+			for (const n of shown.nodes) {
+				if (n.shelf !== 'nations' || n.r < 8) continue;
+				const rad = n.r * 9;
+				const g = c.createRadialGradient(n.x!, n.y!, 0, n.x!, n.y!, rad);
+				g.addColorStop(0, 'rgba(246, 178, 107, 0.10)');
+				g.addColorStop(1, 'rgba(246, 178, 107, 0)');
+				c.fillStyle = g;
+				c.globalAlpha = ring && !ring.has(n) ? 0.3 : 1;
+				c.beginPath();
+				c.arc(n.x!, n.y!, rad, 0, Math.PI * 2);
+				c.fill();
+			}
+		}
 
 		const thin = 0.6 / Math.sqrt(transform.k);
 		const litLine = hoverEdge ?? focusLine;
@@ -323,11 +388,11 @@
 				/* A bond is an entry of its own: drawn thicker, in the bond colour. */
 				c.strokeStyle = bondColor;
 				c.lineWidth = (l === litLine ? 3.2 : 1.6) / Math.sqrt(transform.k);
-				c.globalAlpha = l === litLine ? 1 : on ? 0.95 : 0.6;
+				c.globalAlpha = l === litLine ? 1 : on ? 0.95 : lit ? 0.12 : 0.6;
 			} else {
 				c.strokeStyle = on ? COLOR.get(lit!.shelf)! : faint;
-				c.lineWidth = thin;
-				c.globalAlpha = on ? 0.9 : l.type === 'scene' || l.type === 'mention' ? 0.16 : 0.3;
+				c.lineWidth = on ? thin * 2 : thin;
+				c.globalAlpha = on ? 0.9 : lit ? 0.05 : l.type === 'scene' || l.type === 'mention' ? 0.16 : 0.3;
 			}
 			c.beginPath();
 			c.moveTo(l.source.x!, l.source.y!);
@@ -335,11 +400,15 @@
 			c.stroke();
 		}
 		for (const n of shown.nodes) {
-			c.globalAlpha = 1;
+			c.globalAlpha = ring && !ring.has(n) ? 0.16 : 1;
 			c.fillStyle = COLOR.get(n.shelf) ?? '#999';
 			c.beginPath();
 			c.arc(n.x!, n.y!, n.r, 0, Math.PI * 2);
 			c.fill();
+			// A thin ring of the ground keeps touching dots apart.
+			c.strokeStyle = bg;
+			c.lineWidth = 0.8 / transform.k;
+			c.stroke();
 			if (n === lit || (litLine && (n === litLine.source || n === litLine.target))) {
 				c.strokeStyle = fg;
 				c.lineWidth = 1.5 / transform.k;
@@ -352,9 +421,16 @@
 		c.textBaseline = 'top';
 		const size = 11 / Math.min(transform.k, 1.5);
 		c.font = `${size}px system-ui, sans-serif`;
-		for (const n of shown.nodes) {
-			const show = n === lit || near?.has(n) || n.r * transform.k > 3.2 || transform.k > 1.6;
+		/* Names never pile up: the lit entry and its neighbours first, then the biggest; a name that
+		   would land on one already written waits until the reader zooms in. */
+		const rank = (n: N) => (n === lit ? 1e6 : 0) + (near?.has(n) ? 1e5 : 0) + n.r;
+		const order = [...shown.nodes].sort((a, b) => rank(b) - rank(a));
+		const boxes: [number, number, number, number][] = [];
+		for (const n of order) {
+			// Collisions keep names apart, so more of them can show at every zoom.
+			const show = n === lit || near?.has(n) || n.r * transform.k > 1.7 || transform.k > 1.2;
 			if (!show) continue;
+			if (ring && !ring.has(n)) continue;
 			c.globalAlpha = n === lit ? 1 : 0.85;
 			const big = n.r > 14;
 			const fs = big ? size * 1.5 : size;
@@ -365,6 +441,15 @@
 			const iw = iconsReady ? fs * 1.15 : 0;
 			const x0 = n.x! - (tw + iw) / 2;
 			const y0 = n.y! + n.r + 2 / transform.k;
+			const box: [number, number, number, number] = [x0, y0, x0 + tw + iw, y0 + fs * 1.15];
+			if (n !== lit && boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+			boxes.push(box);
+			// A dark band under each name keeps it legible over the lines.
+			c.save();
+			c.globalAlpha *= 0.7;
+			c.fillStyle = bg;
+			c.fillRect(box[0] - 2 / transform.k, box[1], box[2] - box[0] + 4 / transform.k, box[3] - box[1]);
+			c.restore();
 			c.textAlign = 'left';
 			c.font = `${fs}px ${ICON_FONT}`;
 			c.fillStyle = COLOR.get(n.shelf) ?? fg;
@@ -479,6 +564,23 @@
 		return next;
 	}
 
+	/* "/" finds an entry; Escape leaves the local graph. */
+	let findInput = $state<HTMLInputElement>();
+	function onKey(e: KeyboardEvent) {
+		const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+		if (e.key === '/' && !typing) {
+			e.preventDefault();
+			findInput?.focus();
+		} else if (e.key === 'Escape') {
+			if (query) query = '';
+			else if (focusId && !typing) open(null);
+		}
+	}
+	/** Double-click a kind to see it alone; double-click it again to see every kind. */
+	function only(id: string) {
+		shelvesOn = shelvesOn.size === 1 && shelvesOn.has(id) ? new Set(SHELVES.map((x) => x.id)) : new Set([id]);
+	}
+
 	const wikiHref = (id: string) => resolve(`/wiki?id=${encodeURIComponent(id)}`);
 	const shelfName = (id: string) => {
 		const s = SHELVES.find((x) => x.id === id);
@@ -491,6 +593,8 @@
 	<meta name="description" content="Every wiki entry and every link between them: people, gods, places, items, bonds and groups." />
 </svelte:head>
 
+<svelte:window onkeydown={onKey} />
+
 <main class="graph">
 	<SiteNavSpace />
 	<header class="top">
@@ -498,7 +602,7 @@
 		<h1>{ko ? '연결도' : 'Graph'}</h1>
 		<label class="find">
 			<span class="sr">{ko ? '찾기' : 'Find an entry'}</span>
-			<input type="search" bind:value={query} placeholder={ko ? '찾기' : 'Find an entry'} autocomplete="off" spellcheck="false" onkeydown={(e) => e.key === 'Enter' && hits[0] && open(hits[0].id)} />
+			<input type="search" bind:this={findInput} bind:value={query} placeholder={ko ? '찾기' : 'Find an entry'} autocomplete="off" spellcheck="false" onkeydown={(e) => e.key === 'Enter' && hits[0] && open(hits[0].id)} />
 			{#if hits.length}
 				<ul class="hits">
 					{#each hits as n (n.id)}
@@ -532,7 +636,12 @@
 			{:else if hover && hover !== focus}
 				<p class="tip"><span class="material-symbols-outlined kind" style:color={COLOR.get(hover.shelf)} aria-hidden="true">{ICON.get(hover.shelf)}</span>{hover.name}{hover.ko ? ` ${hover.ko}` : ''} · {shelfName(hover.shelf)}</p>
 			{/if}
-			<p class="count">{shown.nodes.length} · {shown.links.length}</p>
+			<div class="zoom" role="group" aria-label={ko ? '확대' : 'Zoom'}>
+				<button type="button" onclick={() => zoomBy(1.5)} aria-label={ko ? '확대' : 'Zoom in'}><span class="material-symbols-outlined" aria-hidden="true">add</span></button>
+				<button type="button" onclick={() => zoomBy(1 / 1.5)} aria-label={ko ? '축소' : 'Zoom out'}><span class="material-symbols-outlined" aria-hidden="true">remove</span></button>
+				<button type="button" onclick={() => fit()} aria-label={ko ? '전체 맞춤' : 'Fit to view'}><span class="material-symbols-outlined" aria-hidden="true">fit_screen</span></button>
+			</div>
+			<p class="count">{shown.nodes.length} {ko ? '항목' : 'entries'} · {shown.links.length} {ko ? '링크' : 'links'}</p>
 		</div>
 
 		<aside class="side">
@@ -560,13 +669,17 @@
 						? '위키의 모든 항목과 그 사이의 모든 링크. 관계는 두 사람 사이의 분홍 선이다. 점이나 선을 누르면 그 둘레만 보인다.'
 						: 'Every wiki entry, and every link between them. A bond is the pink line between its two people. Click a dot or a line to see only what surrounds it.'}
 				</p>
+				<p class="keys">
+					{ko ? '/ 찾기 · Esc 전체로 · 종류를 두 번 누르면 그것만' : '/ to find · Esc for the whole graph · double-click a kind to see it alone'}
+				</p>
 			{/if}
 
 			<fieldset>
 				<legend>{ko ? '항목' : 'Entries'}</legend>
 				{#each SHELVES as s (s.id)}
 					<button type="button" class="chip" class:on={shelvesOn.has(s.id)} aria-pressed={shelvesOn.has(s.id)} onclick={() => (shelvesOn = toggle(shelvesOn, s.id))}
-						><span class="material-symbols-outlined kind" style:color={s.color} aria-hidden="true">{s.icon}</span>{ko ? s.ko : s.en}</button
+						ondblclick={() => only(s.id)}
+						><span class="material-symbols-outlined kind" style:color={s.color} aria-hidden="true">{s.icon}</span>{ko ? s.ko : s.en}{#if shelfCount[s.id]}<span class="n">{shelfCount[s.id]}</span>{/if}</button
 					>
 				{/each}
 			</fieldset>
@@ -894,6 +1007,58 @@
 			}
 		}
 	}
+	.chip .n {
+		margin-left: 0.35rem;
+		font-size: 0.7rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--fg-faint);
+	}
+	.keys {
+		margin: -0.4rem 0 1rem;
+		font-size: 0.72rem;
+		color: var(--fg-faint);
+	}
+	.zoom {
+		position: absolute;
+		left: 0.75rem;
+		bottom: 0.75rem;
+		display: flex;
+		flex-direction: column;
+		padding: 0.2rem;
+		border: 1px solid var(--hairline);
+		border-radius: 14px;
+		background: color-mix(in srgb, var(--panel) 85%, transparent);
+		backdrop-filter: blur(10px);
+		button {
+			display: grid;
+			place-items: center;
+			width: 2rem;
+			height: 2rem;
+			border: 0;
+			border-radius: 10px;
+			background: transparent;
+			color: var(--fg-dim);
+			cursor: pointer;
+			transition:
+				background-color 160ms var(--ease),
+				color 160ms var(--ease),
+				transform 140ms var(--ease-out);
+			.material-symbols-outlined {
+				font-size: 1.15rem;
+			}
+			&:hover {
+				color: var(--fg-strong);
+				background: color-mix(in srgb, var(--fg) 8%, transparent);
+			}
+			&:active {
+				transform: scale(0.94);
+			}
+			&:focus-visible {
+				outline: 2px solid var(--gold);
+				outline-offset: 1px;
+			}
+		}
+	}
 	.sr {
 		position: absolute;
 		width: 1px;
@@ -913,7 +1078,8 @@
 		}
 		.chip,
 		.row button,
-		.find input {
+		.find input,
+		.zoom button {
 			transition: none;
 		}
 	}
