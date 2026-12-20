@@ -13,6 +13,20 @@ export type KlingRef = {
 	kind: 'start' | 'person' | 'place' | 'kit';
 };
 
+/** One panel of the storyboard: a beat to check before any credits are spent. */
+export type KlingBeat = {
+	n: number;
+	/** Seconds into the take where the beat starts. */
+	at: number;
+	act: 1 | 2 | 3 | 4;
+	/** Which connected shot it belongs to (few cuts: several beats share one shot). */
+	shot: number;
+	/** The shot's camera move, on the first beat of each shot. */
+	move?: string;
+	size: 'Wide' | 'Medium' | 'Close' | 'Insert';
+	text: string;
+};
+
 export type KlingFact = { for: string; name: string; lines: string[]; note?: string };
 
 export type KlingPacket = {
@@ -27,6 +41,8 @@ export type KlingPacket = {
 	/** The full visual-canon block (longer than a prompt can hold; for the reader and for edits). */
 	canon: string;
 	prompt: string;
+	/** The take broken into 36 to 72 panels (two connected shots per act), for review and editing; never sent to Kling. */
+	storyboard: KlingBeat[];
 	/** Things to check before uploading: a start frame off the video ratio, a person with no board. */
 	warnings: string[];
 };

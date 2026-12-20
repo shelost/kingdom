@@ -23,6 +23,9 @@
 	let dropped = $state<string[]>([]);
 	let note = $state('');
 	let saving = $state(false);
+	/** The storyboard panels' text, as edited here. */
+	let board = $state<string[]>([]);
+	let showBoard = $state(true);
 
 	async function load() {
 		loading = true;
@@ -35,6 +38,7 @@
 			});
 			if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? res.statusText);
 			packet = (await res.json()) as KlingPacket;
+			board = packet.storyboard.map((b) => b.text);
 			if (!ratio) ratio = packet.ratio;
 			prompt = packet.prompt;
 			edited = false;
@@ -80,7 +84,8 @@
 					ratio: ratio || undefined,
 					save: true,
 					prompt,
-					keep: packet.refs.map((r) => r.src).filter((s) => !dropped.includes(s))
+					keep: packet.refs.map((r) => r.src).filter((s) => !dropped.includes(s)),
+					storyboard: board.map((text) => ({ text }))
 				})
 			});
 			if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? res.statusText);
@@ -231,6 +236,39 @@
 
 			<section>
 				<h3>
+					<button type="button" class="fold" aria-expanded={showBoard} onclick={() => (showBoard = !showBoard)}>
+						<span class="material-symbols-outlined" aria-hidden="true">{showBoard ? 'expand_more' : 'chevron_right'}</span>
+						{ko ? '스토리보드' : 'Storyboard'}
+					</button>
+					<span class="n">{packet.storyboard.length} {ko ? '칸' : 'panels'} · {new Set(packet.storyboard.map((b) => b.shot)).size} {ko ? '숏' : 'shots'}</span>
+				</h3>
+				<p class="hint">
+					{ko
+						? '크레딧을 쓰기 전에 글로 고치는 칸. 클링에는 보내지 않는다; 저장하면 storyboard.md가 된다.'
+						: 'Fix the take here while it is still words. Not sent to Kling; Save writes it as storyboard.md.'}
+				</p>
+				{#if showBoard}
+					{#each [1, 2, 3, 4, 5, 6, 7, 8] as s (s)}
+						{@const beats = packet.storyboard.filter((b) => b.shot === s)}
+						{#if beats.length}
+							<p class="kind">
+								{ko ? `숏 ${s}` : `Shot ${s}`} · {ko ? `${beats[0].act}막` : `Act ${beats[0].act}`} · {beats[0].at.toFixed(1)} s{#if beats[0].move}<span class="move">&nbsp;· {beats[0].move}</span>{/if}
+							</p>
+							<ol class="panels">
+								{#each beats as b (b.n)}
+									<li class="panel" data-size={b.size}>
+										<span class="pn">{b.n}<small>{b.at.toFixed(1)} s · {b.size}</small></span>
+										<textarea bind:value={board[b.n - 1]} rows="4" spellcheck="false" aria-label={`${ko ? '칸' : 'Panel'} ${b.n}`}></textarea>
+									</li>
+								{/each}
+							</ol>
+						{/if}
+					{/each}
+				{/if}
+			</section>
+
+			<section>
+				<h3>
 					{ko ? '프롬프트' : 'Prompt'}
 					<span class="n" class:over={prompt.length > 2500}>{prompt.length} / 2500</span>
 				</h3>
@@ -319,6 +357,70 @@
 	header {
 		justify-content: space-between;
 		border-bottom: 1px solid var(--hairline);
+	}
+	.fold {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		cursor: pointer;
+		.material-symbols-outlined {
+			font-size: 1.1rem;
+		}
+	}
+	.hint {
+		margin: 0.2rem 0 0.6rem;
+		color: var(--fg-faint);
+	}
+	.move {
+		color: var(--fg-faint);
+	}
+	.panels {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+		gap: 0.5rem;
+		margin: 0 0 0.9rem;
+		padding: 0;
+		list-style: none;
+	}
+	.panel {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 0.45rem 0.5rem;
+		border: 1px solid var(--hairline);
+		border-radius: 8px;
+		background: var(--panel);
+		&[data-size='Wide'] {
+			border-top: 3px solid color-mix(in srgb, var(--gold) 70%, transparent);
+		}
+		&[data-size='Close'] {
+			border-top: 3px solid color-mix(in srgb, var(--fg) 45%, transparent);
+		}
+		.pn {
+			font-family: var(--serif);
+			font-size: 0.95rem;
+			small {
+				margin-left: 0.35rem;
+				font-family: var(--ui);
+				font-size: 0.68rem;
+				color: var(--fg-faint);
+			}
+		}
+		textarea {
+			width: 100%;
+			resize: vertical;
+			border: 0;
+			background: transparent;
+			color: var(--fg-dim);
+			font: inherit;
+			font-size: 0.78rem;
+			line-height: 1.35;
+		}
 	}
 	.task {
 		display: flex;

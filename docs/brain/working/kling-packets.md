@@ -31,3 +31,11 @@ One start frame at the video ratio with every character already in it (the packe
 **Send to Kling (CANON, Heewon said yes, 2026-12-20).** The packet's Send to Kling button sends the start frame (and end frame, if picked) and the prompt to Kling 4.5 Preview's image-to-video API, and spends Kling credits, so it asks first, every time, naming the length and quality. It is dev only (`/api/kling/send`, `$lib/server/klingApi.ts`). The key is `KLING_API_KEY` in `.env.local`, sent as a Bearer token from the server; it never reaches the page or the repo (`KLING_API_BASE` and `KLING_MODEL` may override the Singapore endpoint and `kling-4.5-preview`). Quality defaults to the 480p draft; 1080p is a choice. Only the two frames go to Kling: that endpoint takes no reference boards, so the character and place boards still go up by hand when wanted. The panel polls every 10 s; a finished clip plays in the panel and is saved to `~/Downloads/kling-packets/<slug>/kling-<task>.mp4`, since Kling clears its own link after 30 days. API shape read from kling.ai/document-api on 2026-12-20 (RECORD).
 
 The 3D stage figures are not attached yet: there are no rendered stills of them to send.
+
+## Storyboard first, few cuts (2026-12-20)
+
+**CANON** (Heewon, 2026-12-20, "Add both", after dogukanbuilds' 42-second Kling fight drawn first as 72 manga panels):
+
+- **Storyboard before credits.** Every packet breaks the four-act shot list into 36 to 72 one-line panels (36 up to 15 s, 72 at 30 s), two long connected shots per act, each panel with its time, shot size and line. Heewon fixes the take there while it is still words. The panels are for review only: they are never sent to Kling, and Save writes them, as edited, to `storyboard.md` beside the packet. The painted concept still stays the start frame. The lines are a scaffold built from the picture's title, cast, place, theme moves and sound (`storyboard()` in `$lib/server/klingPacket.ts`); they are meant to be rewritten.
+- **Drawn panels cost money and wait for a yes.** Drawing the panels as pictures (Midjourney or another generator) would spend credits, so it is not done; ask Heewon first, with the cost.
+- **"Long connected shots with few cuts."** stands in every Kling prompt. In that post it took the cuts from 59 to 22.

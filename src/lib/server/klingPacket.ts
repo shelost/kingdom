@@ -21,8 +21,8 @@ import { byId } from '$lib/people';
 import { PLACES } from '$lib/places';
 import { buildCanon, CANON } from '../../../scripts/visual-canon.mjs';
 
-import type { KlingPacket, KlingRatio, KlingRef, KlingFact } from '$lib/kling';
-export type { KlingPacket, KlingRatio, KlingRef, KlingFact };
+import type { KlingPacket, KlingRatio, KlingRef, KlingFact, KlingBeat } from '$lib/kling';
+export type { KlingPacket, KlingRatio, KlingRef, KlingFact, KlingBeat };
 
 const ROOT = process.cwd();
 const BYID = new Map(CONCEPT_ART.map((a) => [a.id, a]));
@@ -195,11 +195,115 @@ function buildPrompt(p: {
 	L.push(`${a2[0]}–${a2[1]} s, Act 2, ${moves[1]}: ${lead} moves first; the action of the frame begins (${main.title.toLowerCase()}).`);
 	L.push(`${a3[0]}–${a3[1]} s, Act 3, ${moves[2]}: the turn, one gesture held in slow motion; cloth, hair and dust drift.`);
 	L.push(`${a4[0]}–${a4[1]} s, Act 4, ${moves[3]}: the aftermath; hold on ${lead}, the moon or last light settling.`);
+	L.push('Long connected shots with few cuts.');
 	L.push(`SOUND: ${sound}.`);
 	L.push('STYLE: hand-painted, painterly, one strong light, a small figure in a wide frame; no text, no subtitles, no logos, no extra people.');
 	if (p.nevers.length) L.push(`NEVER: ${p.nevers.join('; ')}.`);
 	L.push('RENDER: 480p draft first; render 1080p only for the take you keep.');
 	return L.join('\n');
+}
+
+/*
+ * The storyboard: the four-act shot list drawn out as 36 to 72 one-line panels, read and fixed while
+ * they are still words, before a credit is spent (after dogukanbuilds' 72-panel Kling fight, 2026-12).
+ * Each act is two long connected shots, so the panels also show where the few cuts fall.
+ * The lines are a scaffold from the picture's title, cast and place: Heewon edits them in the panel.
+ */
+type BeatT = [KlingBeat['size'], string];
+const BEATS: Record<1 | 2 | 3 | 4, BeatT[]> = {
+	1: [
+		['Wide', '{place} at dusk; {all} small in the frame, the light low'],
+		['Wide', 'the landmark holds the frame; wind moves the grass, water or smoke'],
+		['Medium', '{lead} still, before the move; breath visible in the cold'],
+		['Insert', 'cloth and hair lifting in the wind'],
+		['Close', '{lead}’s eyes find {other}'],
+		['Medium', '{other} answers the look, not yet moving'],
+		['Wide', 'the camera settles; the two lines of sight meet across the place'],
+		['Insert', 'the object that matters in this picture, caught in the last light'],
+		['Close', 'a small sound: {sound}'],
+	],
+	2: [
+		['Medium', '{lead} moves first: {title}'],
+		['Medium', '{other} turns into it'],
+		['Insert', 'hands: the grip, the reach, the touch'],
+		['Close', '{lead}’s face, set and sure'],
+		['Medium', 'the distance between them closes'],
+		['Wide', 'the place reacts: birds lift, water shivers, a banner snaps'],
+		['Close', '{other}’s face, the first sign of the turn'],
+		['Insert', 'feet on stone, grass or water, the weight shifting'],
+		['Medium', 'the action builds; the camera keeps moving with it, no cut'],
+	],
+	3: [
+		['Close', 'the turn: one gesture begins'],
+		['Close', 'slow motion: the gesture at its height'],
+		['Insert', 'dust, petals, sparks or rain hanging in the air'],
+		['Close', '{lead}’s eyes at the moment it lands'],
+		['Medium', 'slow motion: both of them inside the one gesture'],
+		['Insert', 'the light catches the edge of it'],
+		['Close', '{other}’s reaction, held'],
+		['Medium', 'time comes back to normal speed'],
+		['Close', 'the breath after'],
+	],
+	4: [
+		['Medium', 'the aftermath; neither moves'],
+		['Close', '{lead}, the feeling plain on the face'],
+		['Insert', 'what is left: a hand, a blade, a flower, the water settling'],
+		['Medium', '{other} lets go or steps back'],
+		['Wide', 'the camera draws back; the landmark returns'],
+		['Wide', 'moonlight replaces the last of the dusk'],
+		['Medium', 'hold on {lead}'],
+		['Wide', '{all} small again in the wide'],
+		['Wide', 'the final frame rests; nothing moves but the wind'],
+	]
+};
+
+function storyboard(p: { title: string; who: string[]; place: string; seconds: number; moves: string[]; sound: string }): KlingBeat[] {
+	const total = Math.min(72, Math.max(36, Math.round((p.seconds * 72) / 30 / 4) * 4));
+	const per = total / 4;
+	const lead = p.who[0] ?? 'the figure';
+	const other = p.who[1] ?? 'the world around them';
+	const fill = (t: string) =>
+		t
+			.replace('{place}', p.place)
+			.replace('{all}', p.who.length ? p.who.join(' and ') : 'the figure')
+			.replaceAll('{lead}', lead)
+			.replaceAll('{other}', other)
+			.replace('{title}', `“${p.title}”`)
+			.replace('{sound}', p.sound.split(',')[0]);
+	const out: KlingBeat[] = [];
+	const span = acts(p.seconds);
+	for (const act of [1, 2, 3, 4] as const) {
+		const [a, b] = span[act - 1];
+		const list = BEATS[act];
+		for (let i = 0; i < per; i++) {
+			// Spread the act's templates over its panels, in order, so the arc of each act survives any count.
+			const [size, text] = list[Math.floor((i * list.length) / per)];
+			const shot = (act - 1) * 2 + (i < per / 2 ? 1 : 2);
+			out.push({
+				n: out.length + 1,
+				at: Math.round((a + ((b - a) * i) / per) * 10) / 10,
+				act,
+				shot,
+				move: i === 0 ? p.moves[act - 1] : i === Math.ceil(per / 2) ? 'the same move, carried on' : undefined,
+				size,
+				text: fill(text)
+			});
+		}
+	}
+	return out;
+}
+
+export function storyboardMarkdown(beats: KlingBeat[]): string {
+	const L = ['# Storyboard', '', 'Review only: not sent to Kling. Two long connected shots per act.', ''];
+	let shot = 0;
+	for (const b of beats) {
+		if (b.shot !== shot) {
+			shot = b.shot;
+			L.push('', `## Shot ${shot} (Act ${b.act})${b.move ? `: ${b.move}` : ''}`, '');
+		}
+		L.push(`${b.n}. ${b.at.toFixed(1)} s · ${b.size}: ${b.text}`);
+	}
+	return L.join('\n') + '\n';
 }
 
 /** One person's look in two sentences, from their own visual-canon block (people.ts and visual-canon.json together). */
@@ -296,9 +400,17 @@ export function buildPacket(ids: string[], opts: { seconds?: number; ratio?: Kli
 	}
 
 	const prompt = buildPrompt({ starts, cast, places, themes, seconds, ratio, nevers: [...new Set(nevers)].slice(0, 6), year });
+	const board = storyboard({
+		title: main.title,
+		who: cast.map((c) => c.name),
+		place: places.map((id) => PLACES[id]?.name).filter(Boolean).join(', ') || 'the place in the frame',
+		seconds,
+		moves: MOVES[pick(themes, MOVES)],
+		sound: SOUNDS[pick(themes, SOUNDS)]
+	});
 	if (prompt.length > 2500) warnings.push(`The prompt is ${prompt.length} characters; Kling reads about 2,500. Trim the cast lines.`);
 	const slug = `${main.id}-${new Date().toISOString().slice(0, 10)}`;
-	return { slug, title: main.title, ratio, seconds, starts: startRefs, refs, facts, canon: canon.text, prompt, warnings };
+	return { slug, title: main.title, ratio, seconds, starts: startRefs, refs, facts, canon: canon.text, prompt, storyboard: board, warnings };
 }
 
 /* ---------- saving ---------- */
@@ -332,7 +444,7 @@ async function fetchTo(src: string, file: string): Promise<boolean> {
 }
 
 /** Writes the packet to ~/Downloads/kling-packets/<slug>/: the pictures numbered in upload order, prompt.txt and packet.md. */
-export async function savePacket(p: KlingPacket, prompt: string, keep: string[]): Promise<{ dir: string; missing: string[] }> {
+export async function savePacket(p: KlingPacket, prompt: string, keep: string[], board?: KlingBeat[]): Promise<{ dir: string; missing: string[] }> {
 	const dir = path.join(os.homedir(), 'Downloads', 'kling-packets', p.slug);
 	fs.mkdirSync(dir, { recursive: true });
 	const refs = p.refs.filter((r) => keep.includes(r.src));
@@ -350,5 +462,6 @@ export async function savePacket(p: KlingPacket, prompt: string, keep: string[])
 	}
 	fs.writeFileSync(path.join(dir, 'prompt.txt'), prompt + '\n');
 	fs.writeFileSync(path.join(dir, 'packet.md'), packetMarkdown(p, prompt, refs, saved));
+	fs.writeFileSync(path.join(dir, 'storyboard.md'), storyboardMarkdown(board ?? p.storyboard));
 	return { dir, missing };
 }
