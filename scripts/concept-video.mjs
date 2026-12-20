@@ -14,7 +14,7 @@
  * concept bucket and are cached (tiny) in scripts/.cache/concept-thumbs/.
  *
  * Saving makes a web copy (H.264, long edge 960, no sound, fast start), uploads it to the R2
- * bucket `kingforall-concept` as `video/<id>.mp4` with wrangler, and sets `video` on the entry in
+ * bucket `kingforall-video` (the clips' own bucket) as `<id>.mp4` with wrangler, and sets `video` on the entry in
  * src/lib/data/concept.json.
  */
 import fs from 'node:fs';
@@ -25,7 +25,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const JSON_PATH = path.join(ROOT, 'src/lib/data/concept.json');
 const CACHE = path.join(ROOT, 'scripts/.cache/concept-thumbs');
 const OUT = path.join(ROOT, 'scripts/.cache/concept-video');
-const BUCKET = 'kingforall-concept';
+const BUCKET = 'kingforall-video';
 const PUBLIC = 'https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.dev';
 const N = 24;
 const MATCH = 0.06;
@@ -118,14 +118,14 @@ for (const v of videos) {
 	try {
 		execFileSync(
 			'npx',
-			['-y', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/video/${id}.mp4`, '--file', web, '--remote', '--content-type', 'video/mp4', '--cache-control', 'public, max-age=604800, stale-while-revalidate=2592000'],
+			['-y', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${id}.mp4`, '--file', web, '--remote', '--content-type', 'video/mp4', '--cache-control', 'public, max-age=31536000, immutable'],
 			{ stdio: 'pipe' }
 		);
 	} catch {
 		report.push(`UPLOAD FAILED  ${path.basename(v)} → ${id} (is wrangler signed in?)`);
 		continue;
 	}
-	entry.video = `video/${id}.mp4`;
+	entry.video = `${id}.mp4`;
 	report.push(`SAVED     ${path.basename(v)} → ${id} (${(fs.statSync(web).size / 1e6).toFixed(1)} MB)\n          ${note}`);
 }
 if (save) fs.writeFileSync(JSON_PATH, JSON.stringify(entries, null, '\t') + '\n');

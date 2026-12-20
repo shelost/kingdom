@@ -5,6 +5,10 @@
 			"destination": "https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.dev/:path*"
 		},
 		{
+			"source": "/r2v/:path*",
+			"destination": "https://pub-ec047d81e4c449a1958b30aaa0cdda63.r2.dev/:path*"
+		},
+		{
 			"source": "/r2/:path*",
 			"destination": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/:path*"
 		}
@@ -16,6 +20,15 @@
 				{
 					"key": "Cache-Control",
 					"value": "public, max-age=604800, stale-while-revalidate=2592000"
+				}
+			]
+		},
+		{
+			"source": "/r2v/(.*)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=31536000, immutable"
 				}
 			]
 		},

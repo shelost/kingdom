@@ -126,7 +126,7 @@
 		"file": "yushin-sword-stars-01.jpg",
 		"grade": 5,
 		"model": "Midjourney V7",
-		"video": "video/yushin-sword-stars-01.mp4"
+		"video": "yushin-sword-stars-01.mp4"
 	},
 	{
 		"id": "euija-sabi-hall-01",
@@ -1473,7 +1473,7 @@
 		"ratio": 1.784,
 		"file": "haemosu-reaches-yuhwa-01.jpg",
 		"model": "Midjourney",
-		"video": "video/haemosu-reaches-yuhwa-01.mp4"
+		"video": "haemosu-reaches-yuhwa-01.mp4"
 	},
 	{
 		"id": "sunduk-plum-blossom-bridge-01",
@@ -3236,7 +3236,7 @@
 		"file": "samsin-western-flower-field-01.jpg",
 		"grade": 5,
 		"model": "Midjourney V7",
-		"video": "video/samsin-western-flower-field-01.mp4"
+		"video": "samsin-western-flower-field-01.mp4"
 	},
 	{
 		"id": "gusamsin-underworld-gate-01",
@@ -11446,7 +11446,7 @@
 		"model": "Midjourney V7",
 		"file": "golhwa-holds-the-mountains-fire-01.jpg",
 		"ratio": 1.5,
-		"video": "video/golhwa-holds-the-mountains-fire-01.mp4"
+		"video": "golhwa-holds-the-mountains-fire-01.mp4"
 	},
 	{
 		"id": "she-takes-his-hand-01",

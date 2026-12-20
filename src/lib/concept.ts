@@ -72,9 +72,16 @@ export function conceptSrc(a: ConceptArt): string | null {
 	return a.url ?? null;
 }
 
-/** Where an entry's clip is served from, when it has one. */
+/**
+ * The clips live in a bucket of their own (R2 `kingforall-video`, made 2026-12-20), apart from the pictures;
+ * in a build they come through `/r2v/…` (proxied in `vercel.json`), in dev straight from the bucket.
+ */
+export const VIDEO_BUCKET = 'https://pub-ec047d81e4c449a1958b30aaa0cdda63.r2.dev';
+const VIDEO_BASE = import.meta.env?.DEV ? VIDEO_BUCKET : '/r2v';
+
+/** Where an entry's clip is served from, when it has one (`video` is its file name in the video bucket). */
 export function conceptVideo(a: ConceptArt): string | null {
-	return a.video ? `${CONCEPT_BASE}/${a.video}` : null;
+	return a.video ? `${VIDEO_BASE}/${a.video}` : null;
 }
 
 /** The Midjourney job and image index an entry came from, read off its `url`. */
