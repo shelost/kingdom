@@ -5,12 +5,13 @@
 	 * the lines of birth, making and marriage. Gods the filters drop stay faintly
 	 * in place, so the shape of the pantheon never changes under a search.
 	 */
-	import { avatarOf, nameOf, type Person } from '$lib/people';
+	import { avatarOf, godDomainOf, nameOf, type Person } from '$lib/people';
 	import {
 		DOMAIN_SHAPES,
 		DOMAIN_VIEW,
 		GENERATIONS,
 		FAMILY_VIEW,
+		FOUNDER_LINE_Y,
 		GOD_DOMAIN_WORD,
 		GOD_MAP_NAME,
 		domainLayout,
@@ -89,6 +90,7 @@
 	const RING: Record<GodMapRealm, string> = {
 		sky: 'var(--gm-sky)',
 		living: 'var(--gm-living)',
+		founder: 'var(--gm-founder)',
 		dead: 'var(--gm-dead)',
 		flower: 'var(--gm-flower)'
 	};
@@ -128,6 +130,12 @@
 		const x = D.cx + a;
 		return { top: [x, D.cy - h], bottom: [x, D.cy + h] } as const;
 	})();
+	/** The founders' part of the Living disc: below the line, right of the Dead disc. */
+	const founderY = FOUNDER_LINE_Y;
+	const founderHalf = Math.sqrt(L.r * L.r - (founderY - L.cy) ** 2);
+	const founderLeft = Math.max(L.cx - founderHalf, D.cx + Math.sqrt(D.r * D.r - (founderY - D.cy) ** 2));
+	const founderRight = L.cx + founderHalf;
+	const founderPath = `M${founderLeft},${founderY} H${founderRight} A${L.r},${L.r} 0 0 1 ${L.cx - founderHalf},${founderY} Z`;
 	const lensPath = `M${lens.top[0]},${lens.top[1]} A${D.r},${D.r} 0 0 1 ${lens.bottom[0]},${lens.bottom[1]} A${L.r},${L.r} 0 0 1 ${lens.top[0]},${lens.top[1]} Z`;
 </script>
 
@@ -180,7 +188,11 @@
 					<ellipse class="hanul" cx={H.cx} cy={H.cy} rx={H.rx} ry={H.ry} />
 					<circle class="disc dead" cx={D.cx} cy={D.cy} r={D.r} />
 					<circle class="disc living" cx={L.cx} cy={L.cy} r={L.r} />
+					<path class="founders" d={founderPath} />
+					<line class="founder-line" x1={founderLeft} x2={founderRight} y1={founderY} y2={founderY} />
 					<path class="lens" d={lensPath} />
+					<text class="divide" x={founderRight - 24} y={founderY - 12}>{ko ? '자연' : 'Nature'}</text>
+					<text class="divide founder" x={founderRight - 24} y={founderY + 30}>{ko ? '나라' : 'Nation'}</text>
 
 					<text class="realm-name" x={H.cx} y={H.cy - H.ry + 34}>{ko ? '하늘' : 'Hanul · the Sky'}</text>
 					<text class="realm-name dead" x={D.cx - 20} y={D.cy - D.r - 14}>{ko ? '저승' : 'Land of the Dead'}</text>
@@ -251,6 +263,10 @@
 								<text class="initial" y="8">{initial(p)}</text>
 							{/if}
 							<circle class="ring" r={R} style:stroke={RING[n.realm]} />
+							{#if godDomainOf(p) === 'mountain'}
+								<!-- A mountain god wears a small peak at the corner of its portrait. -->
+								<path class="peak" d="M{R * 0.42},{R * 1.02} l{R * 0.34},-{R * 0.6} l{R * 0.34},{R * 0.6} Z" />
+							{/if}
 						</g>
 						<text class="name" y={R + 21}>{label(p)}</text>
 						{#if w}<text class="word" y={R + 38}>{w}</text>{/if}
@@ -268,6 +284,8 @@
 		--gm-living: #c94040;
 		--gm-dead: #3b6fbf;
 		--gm-flower: #6fae69;
+		--gm-founder: #d8b26a;
+		--gm-mountain: #8fa36b;
 		margin: 0.25rem 0 2.5rem;
 		border: 1px solid var(--hairline);
 		border-radius: 18px;
@@ -371,6 +389,28 @@
 		&.living {
 			fill: color-mix(in srgb, var(--gm-living) 7%, transparent);
 			stroke: color-mix(in srgb, var(--gm-living) 36%, transparent);
+		}
+	}
+
+	.founders {
+		fill: color-mix(in srgb, var(--gm-founder) 11%, transparent);
+	}
+
+	.founder-line {
+		stroke: color-mix(in srgb, var(--gm-founder) 55%, transparent);
+		stroke-width: 1;
+		stroke-dasharray: 4 5;
+	}
+
+	.divide {
+		font-family: var(--serif);
+		font-size: 21px;
+		text-anchor: end;
+		letter-spacing: 0.02em;
+		fill: color-mix(in srgb, var(--gm-living) 55%, var(--fg));
+
+		&.founder {
+			fill: color-mix(in srgb, var(--gm-founder) 80%, var(--fg));
 		}
 	}
 
@@ -515,6 +555,14 @@
 		.node:hover .name {
 			fill: var(--fg-strong);
 		}
+	}
+
+	.peak {
+		fill: var(--gm-mountain);
+		stroke: var(--bg);
+		stroke-width: 2.5px;
+		stroke-linejoin: round;
+		paint-order: stroke;
 	}
 
 	.disc-bg {

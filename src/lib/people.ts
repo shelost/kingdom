@@ -18930,6 +18930,11 @@ const GOD_DOMAIN: Record<string, GodDomain> = {
 };
 
 /** Ring colour for a god's face; demigods and mortals wear none. */
+/** A god's own domain, when one is set (mountain, river, sky…). */
+export function godDomainOf(p: Person): GodDomain | undefined {
+	return GOD_DOMAIN[p.id];
+}
+
 export function godRingOf(p: Person): string | undefined {
 	if (p.entity !== 'god' || p.godTier === 'demigod') return undefined;
 	const domain = GOD_DOMAIN[p.id] ?? (p.kingdom === 'underworld' ? 'underworld' : undefined);

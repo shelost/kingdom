@@ -14,7 +14,13 @@
 import { byId, type Person } from '$lib/people';
 import { pantheonSideOf } from '$lib/wiki';
 
-export type GodMapRealm = 'sky' | 'living' | 'dead' | 'flower';
+export type GodMapRealm = 'sky' | 'living' | 'founder' | 'dead' | 'flower';
+
+/** The Living realm's Nation gods (the founders), drawn apart from its Nature gods. */
+export const FOUNDER_IDS = new Set(['dangun', 'jumong', 'hyukgose', 'alyoung', 'go_tamla', 'yang_tamla', 'bu_tamla']);
+
+/** Where the Living disc divides: Nature above, Nation (the founders) below. */
+export const FOUNDER_LINE_Y = 850;
 
 /** The one word of each god's domain, shown under the name. */
 export const GOD_DOMAIN_WORD: Record<string, { en: string; ko: string }> = {
@@ -170,14 +176,15 @@ const CLUSTERS: Cluster[] = [
 		y: 790,
 		ids: ['jacheongbi', 'baekjuto', 'gameunjang', 'socheonguk', 'cheoyong']
 	},
-	{ key: 'founders', realm: 'living', x: 810, y: 904, ids: ['dangun', 'jumong', 'hyukgose', 'alyoung'] },
-	{ key: 'founders-tamla', realm: 'living', x: 800, y: 1018, ids: ['go_tamla', 'yang_tamla', 'bu_tamla'] }
+	{ key: 'founders', realm: 'founder', x: 810, y: 904, ids: ['dangun', 'jumong', 'hyukgose', 'alyoung'] },
+	{ key: 'founders-tamla', realm: 'founder', x: 800, y: 1018, ids: ['go_tamla', 'yang_tamla', 'bu_tamla'] }
 ];
 
 /** Where unplaced gods go, by realm: one more row each. */
 const OVERFLOW: Record<GodMapRealm, { x: number; y: number }> = {
 	sky: { x: 600, y: 330 },
 	living: { x: 800, y: 1110 },
+	founder: { x: 800, y: 1110 },
 	dead: { x: 240, y: 990 },
 	flower: { x: 445, y: 940 }
 };
@@ -193,6 +200,7 @@ export type MapNode = {
 export type MapLabel = { key: string; x: number; y: number; en: string; ko: string; realm: GodMapRealm };
 
 function realmOf(p: Person): GodMapRealm {
+	if (FOUNDER_IDS.has(p.id)) return 'founder';
 	const side = pantheonSideOf(p);
 	if (side === 'death') return 'dead';
 	if (side === 'flower') return 'flower';
