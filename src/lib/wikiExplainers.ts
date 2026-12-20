@@ -44,7 +44,7 @@ export const WIKI_EXPLAINERS: Partial<Record<WikiKind, WikiExplainer>> = {
 			{
 				id: 'ensembles',
 				label: 'Ensembles',
-				body: 'Elemental Warriors · Elemental Ministers · Three Mountain Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
+				body: 'Elemental Warriors · Elemental Sages · Three Mountain Goddesses · Grim Reapers — small gray titles under each tier, not a separate sort.'
 			},
 			{
 				id: 'IV',

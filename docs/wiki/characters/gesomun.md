@@ -90,6 +90,7 @@ Supreme Commander (대막리지) of Goguryeo. “No one is coming to save the �
 ### Named in its entry
 
 - [[nation-goguryeo|Goguryeo]]
+- [[word-gyeore|Gyeore]]
 - [[nation-tang|the West]]
 - [[jumong|Jumong]]
 - [[haemosu|Haemosu]]

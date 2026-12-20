@@ -67,6 +67,7 @@ Kingdom of Jumong. People of Jumong — five commanderies that were five animal 
 - [[pyongyang|Pyongyang]]
 - [[highsummit|The High Summit]]
 - [[dosuryu|Yeon Soryu]]
+- [[word-gyeore|Gyeore]]
 - [[baduk|Baduk]]
 - [[gogugwon|King Gogugwon]]
 - [[salsu|Salsu]]

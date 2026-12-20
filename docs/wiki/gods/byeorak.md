@@ -18,10 +18,11 @@ Elemental Warrior. Married to the thunder, and already on her side of the field 
 
 - Arc: 「천지왕본풀이」: with her husband, breaks Sumyung Jangja’s hired men. She is in place first.
 - Realm: Hanul · the Heaven–Earth King’s warriors.
-- Nature: Byeorak Janggun, the lightning general: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so.
+- Nature: Byeorak Janggun, the lightning general: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so. With her husband and Hwaduk she made Haemosu, the sun: the flash was hers. (That the three warriors made the sun is the chronicle’s.)
 
 ## Timeline
 
+- With Uré and Hwaduk, makes Haemosu, the sun, of lightning, thunder and fire.
 - With Uré the Thunder, breaks the scoundrel’s men.
 
 ## Links
@@ -29,6 +30,7 @@ Elemental Warrior. Married to the thunder, and already on her side of the field 
 ### Family
 
 - [[beongae|Uré]] (Husband)
+- [[haemosu|Haemosu]] (Creation)
 
 ### Belongs to
 
@@ -45,6 +47,8 @@ Elemental Warrior. Married to the thunder, and already on her side of the field 
 - [[heavenearthking|Heaven–Earth King]]
 - [[resource-gold|Gold]]
 - [[beongae|Uré]]
+- [[hwadeok|Hwaduk]]
+- [[haemosu|Haemosu]]
 
 ## In the story (1 episode)
 
@@ -54,6 +58,10 @@ Elemental Warrior. Married to the thunder, and already on her side of the field 
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
 
+- An Elemental Warrior under the Heaven–Earth King; with the other two warriors made Haemosu, the sun. CANON for the story, INVENTION against the record (Heewon, 2026-12-19; [Hanul is the sky](../../brain/world/hanul-the-sky.md))
+
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+
+- [[haemosu|Haemosu]]: made by the three warriors; the lightning is this warrior's share.

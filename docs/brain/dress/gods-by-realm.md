@@ -39,7 +39,7 @@ He appears very little and only toward the end, so keep him out of early prose a
 ## Where it shows
 
 - The hall of dress: `src/lib/stage/build/attireHall.ts`. `Outfit.under` puts a white under-robe on a figure, and `RobeSpec.sleeveColor` gives white sleeves under a coloured coat (답호).
-- Heaven's row there: the Heaven–Earth King, his wife and three warriors; Hwanung, the bear woman and three ministers; Haemosu and Ibiga; Samsin; the wind sage.
+- Heaven's row there: the Heaven–Earth King, his wife and three warriors; Hwanung, the bear woman and his three sages; Haemosu and Ibiga; Samsin; the wind sage.
 
 ## Open
 

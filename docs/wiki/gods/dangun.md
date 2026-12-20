@@ -17,7 +17,7 @@ King of Joseon. Demigod — Grandson of Heaven; first earthly steward of the man
 
 ## What it is
 
-- Arc: Grandson of Heaven: Hannim opens the sky; Hwanung descends with three seals and three thousand to Sinsi under the sandalwood tree, ministers of wind, rain, and cloud at his side. The Bear-Woman outlasts the tiger; their son Wanggum — king who governs, not bone rank — founds Asadal and rules Old Joseon until mountain-spirit retirement. Later crowns copy the mandate; once, after Yushin’s death, he walks the steam for Munmu and names the wanggeom’s work the boy wanted at six.
+- Arc: Grandson of Heaven: Hannim opens the sky; Hwanung descends with three seals and three thousand to Sinsi under the sandalwood tree, sages of wind, rain, and cloud at his side. The Bear-Woman outlasts the tiger; their son Wanggum — king who governs, not bone rank — founds Asadal and rules Old Joseon until mountain-spirit retirement. Later crowns copy the mandate; once, after Yushin’s death, he walks the steam for Munmu and names the wanggeom’s work the boy wanted at six.
 - Realm: Old Joseon.
 
 ## Offices

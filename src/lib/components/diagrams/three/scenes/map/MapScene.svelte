@@ -331,7 +331,7 @@
 	 * the Rabbit King half in the West Sea; Sulmun on Halla, the Lady of the Right View on
 	 * Mount Gaya, the three mountain goddesses in Silla; Sobyul in his palace over Tamla
 	 * and Daebyul in his, its mirror. In Hanul, Hannim at the middle, Hwanung and his
-	 * three ministers on the right as we look, the Heaven–Earth King and his three
+	 * three sages on the right as we look, the Heaven–Earth King and his three
 	 * warriors on the left. The rest stand in rows in their realms.
 	 */
 	const godSpots = $derived.by((): { spots: GodSpot[]; height: number } | null => {
@@ -440,7 +440,7 @@
 		rows(GOD_REALMS.dead, dead.x - dead.r * 0.12, dead.y + dead.r * 0.35, dead.r * 0.9, dead.r * 0.3, 4);
 		rows(GOD_REALMS.heavens, lx, cy + living.r * 0.12, 1000, 0, 3);
 
-		/* Hanul: Hannim in the middle; Hwanung and his ministers to our right, the Heaven–Earth King and his warriors to our left */
+		/* Hanul: Hannim in the middle; Hwanung and his sages to our right, the Heaven–Earth King and his warriors to our left */
 		const R = hanul.radius;
 		// a little north of the middle and up on the cloud tops, so the near rim of cloud does not hide them
 		const cloud = (dx: number, dz: number): Vec3 => [hanul.at[0] + dx * R, hanul.base + R * 0.05, hanul.at[1] + (dz - 0.14) * R];

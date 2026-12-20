@@ -35,6 +35,19 @@ order: 19
 - **Left on purpose, as heaven**: the Tang and Japanese court speech (Son of Heaven, Mandate of Heaven, Heavenly Qaghan, Heavenly Sovereign, 天下 "all under heaven"); the *Emperor*, *Tang* and *Xue Rengui* episodes; the *Wa* episode, where two courts call their ruler heaven; the Chinese poem to Eulji Mundeok; every `quote` block (record translations such as the Nihon Shoki and the Samguk Yusa, whose originals say 天); Buddhist names (the Thirty-Three Heavens, the Western Heavens, the Four Heavenly Kings); and the Sinic place and object names (Heaven Lake 天池, the heavenly horse 天馬, the Heavenly Deer).
 - **Still to do, by hand**: *data* prose that says "heaven" for the realm in running text (about three hundred hits across `people.ts`, `culture.ts`, `relations.ts`, `cosmos.ts` and the wiki), and `quote`-type lines whose Korean is plain 하늘. Each needs a look at its Korean, so none was changed blind.
 
-## The Elemental Warriors and the Elemental Ministers
+## The Elemental Warriors and the Elemental Sages
 
-**CANON** (Heewon, 2026-12-17): the three who stand with the Heaven–Earth King (Byurak the lightning, Uré the thunder, Hwaduk the fire) are **the Elemental Warriors**. The three who came down with Hwanung (Pungbek the wind, Usa the rain, Unsa the clouds) are **the Elemental Ministers**. Each brings their own element down to earth. Their old names, the Three Divine Warriors and the Three Divine Ministers, are kept only as search aliases (`divinewarriors`, `divineministers` in people.ts). Mujangsung, the gatekeeper of the Western Heavens, is not one of them.
+**CANON** (Heewon, 2026-12-17): the three who stand with the Heaven–Earth King (Byurak the lightning, Uré the thunder, Hwaduk the fire) are **the Elemental Warriors**. Each brings their own element down to earth. Their old name, the Three Divine Warriors, is kept only as a search alias (`divinewarriors` in people.ts). Mujangsung, the gatekeeper of the Western Heavens, is not one of them.
+
+**CANON** (Heewon, 2026-12-19): the three who came down with Hwanung (Pungbek the wind, Usa the rain, Unsa the clouds) are **the Elemental Sages** (현자), no longer "ministers"; the word is gone from the data, the wiki and the notes. The group keeps its old id, `divineministers`, so links and addresses still work; the id is never shown.
+
+**CANON** (Heewon, 2026-12-19), who stands under whom and who made whom:
+
+- **The sages sit under Hwanung, who made them.** They are his creation, not born and not hired.
+- **The warriors sit under the Heaven–Earth King.** He is their lord; nothing says he made them.
+- **Ibiga, the sky, is the creation of the three sages**: of wind, rain and cloud. "Basically the son": in the family rows the sages are his Makers and he is their Creation, and the genealogy draws him a generation below them.
+- **Haemosu, the sun, is the creation of the three warriors**: of fire, thunder and lightning. The same shape: the warriors are his Makers, he is their Creation.
+
+All four ties are **INVENTION** (the chronicle's): the Samguk Yusa only names the three who came down with Hwanung, and the Jeju song only sends lightning, thunder and fire on Sumyung Jangja. **Open:** Haewonmek is Haemosu's younger brother in the data (the extra sun Daebyul shot). Whether he too is the warriors' making is not yet said; until Heewon says, only Haemosu is.
+
+In the data: `family` rows with the roles **Maker** and **Creation** (people.ts), which the wiki's Family view reads as parent and child.

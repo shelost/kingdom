@@ -81,6 +81,10 @@ Retired Class I — once held all three realms under Hannim. Class I · retired 
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
 
+- The three Elemental Warriors sit under him. He is their lord; it is not said that he made them (Heewon, 2026-12-19; [Hanul is the sky](../../brain/world/hanul-the-sky.md))
+
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+
+- [[divinewarriors|The Elemental Warriors]]: his three, who serve under him.

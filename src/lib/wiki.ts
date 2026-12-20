@@ -137,6 +137,17 @@ export function shelfKind(p: Person): WikiKind {
 	return k;
 }
 
+/**
+ * Whether an entry stands on a shelf's index. The Gods shelf is Musok only
+ * (Heewon, 2026-12-19): Buddhist, Daoist and Christian gods keep their entries
+ * and are found under All and by search, not on Gods.
+ */
+export function onShelf(p: Person, kind: WikiKind): boolean {
+	if (kind === 'character') return onCharacterShelf(p);
+	if (kind === 'god' && isForeignGod(p)) return false;
+	return shelfKind(p) === kind;
+}
+
 /** Old `?type=sword|instrument|clothing` links land on the culture shelf's section. */
 export const LEGACY_OBJECT_SHELF: Record<string, string> = { sword: 'arms', instrument: 'music', clothing: 'dress', relic: 'relic' };
 
@@ -746,9 +757,7 @@ export function matchesWikiSub(p: Person, kind: WikiKind | 'all', sub: string | 
 export function wikiSubCount(kind: WikiKind | 'all', sub: string | 'all'): number {
 	const visible = PROFILES.filter((p) => !isWikiHiddenConcept(p));
 	if (kind === 'all') return visible.length;
-	const pool = visible.filter((p) =>
-		kind === 'character' ? onCharacterShelf(p) : shelfKind(p) === kind
-	);
+	const pool = visible.filter((p) => onShelf(p, kind));
 	if (sub === 'all') return pool.length;
 	return pool.filter((p) => matchesWikiSub(p, kind, sub)).length;
 }
@@ -1647,7 +1656,7 @@ export const GOD_SHELF_GROUPS: {
 	{ id: 'lifegods', title: 'The Life Gods', subtitle: 'Haemosu · Ibiga · Samsin' },
 	{ id: 'deathgods', title: 'The Death Gods', subtitle: 'Yumla · Bari · Gusamsin' },
 	{ id: 'divinewarriors', title: 'The Elemental Warriors', subtitle: 'Byurak · Uré · Hwaduk' },
-	{ id: 'divineministers', title: 'The Elemental Ministers', subtitle: 'Pungbek · Usa · Unsa' },
+	{ id: 'divineministers', title: 'The Elemental Sages', subtitle: 'Pungbek · Usa · Unsa' },
 	{
 		id: 'caverngoddesses',
 		title: 'Three Mountain Goddesses',
@@ -1929,11 +1938,7 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 	const q = filters.q.trim().toLowerCase();
 	const list = PROFILES.filter((p) => {
 		if (isWikiHiddenConcept(p)) return false;
-		if (filters.kind !== 'all') {
-			if (filters.kind === 'character') {
-				if (!onCharacterShelf(p)) return false;
-			} else if (shelfKind(p) !== filters.kind) return false;
-		}
+		if (filters.kind !== 'all' && !onShelf(p, filters.kind)) return false;
 		if (filters.sub !== 'all' && !matchesWikiSub(p, filters.kind, filters.sub)) return false;
 		if (filters.kingdom !== 'all') {
 			if (p.event?.kind === 'phases') return false;

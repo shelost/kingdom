@@ -1,0 +1,20 @@
+---
+title: The Gods shelf
+korean: 신 서가
+eyebrow: Musok gods only, in four views
+order: 22
+---
+
+**CANON** (Heewon, 2026-12-19)
+
+The wiki's Gods shelf holds the musok pantheon and nothing else. Buddhist, Daoist and Christian figures (anything `isForeignGod` in `src/lib/wiki.ts` marks) stay in the wiki, under All and in search, but never on the Gods shelf. The shelf is our Olympus; a foreign figure on it would read as one more god of the same court. `onShelf(p, 'god')` in `wiki.ts` is the one test, used by the filters, the shelf counts and the kingdom chips.
+
+The shelf has four views (the switch beside the count):
+
+- **Portraits** and **ID cards**, the grids it always had.
+- **Domains**: a flat drawing of the 3D Cosmos map. Hanul's cloud court sits on top (Hannim in the middle, the Heaven–Earth King and his Elemental Warriors on the left, Hwanung and his Elemental Sages on the right, as on the 3D map). Below it the Land of the Dead (west, left) and the Land of the Living (east, right) overlap in the lens that is the Western Flower Field. Each god stands where it keeps, with one word for its domain.
+- **Family**: rough generations, oldest at the top, with lines for birth, for making (dashed gold: the sages made Ibiga, the warriors made Haemosu, Hwanung made the sages) and for marriage.
+
+Both drawn views keep every god in place and fade the ones the filters drop, so the shape of the pantheon never changes under a search.
+
+**INVENTION**: the generation numbers are a reading aid, not a doctrine. A god's generation and domain word live in `src/lib/godMaps.ts` (`GENERATION_OF`, `GOD_DOMAIN_WORD`); a new god with parents falls a row below them, one without falls in the last row, until someone places it by hand. The lines themselves come from each profile's `family` in `people.ts` (roles Father, Mother, Son, Daughter, Maker, Creation, Husband, Wife).

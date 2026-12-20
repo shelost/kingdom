@@ -15,16 +15,23 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 
 ## What it is
 
-- Arc: God of the sky under Sobyul’s 이승 — Class II beside Haemosu (sun) and the Samsin (life). Below Heaven’s lordship, beside the mountain’s claim. He descends to the Lady of the Right View’s ridge and cannot leave; Gaya’s eggs are born of that overnight sovereignty. Territorial weather: the deep blue over the ridge is his.
+- Arc: Made in Hanul by Hwanung’s three Elemental Sages, Pungbek, Usa and Unsa, of wind, rain and cloud: their son in all but birth. God of the sky under Sobyul’s 이승 — Class II beside Haemosu (sun) and the Samsin (life). Below Heaven’s lordship, beside the mountain’s claim. He descends to the Lady of the Right View’s ridge and cannot leave; Gaya’s eggs are born of that overnight sovereignty. Territorial weather: the deep blue over the ridge is his.
 - Realm: Sky.
 - Nature: Optimistic life-god energy with a sensual, flirty edge — weather as seduction. Extroverted and carefree; less jock than Haemosu, less bluntly carnal than Samsin.
 - Temperament: sensual; flirty; optimistic life-god; extroverted; carefree weather; sky hunger
 
 ## Timeline
 
+- Made by the three Elemental Sages, Pungbek, Usa and Unsa, of wind, rain and cloud.
 - Sees the Lady of the Right View on her ridge from the sky; comes down; two sons are born of that night.
 
 ## Links
+
+### Family
+
+- [[pungbaek|Pungbek]] (Maker)
+- [[usa|Usa]] (Maker)
+- [[unsa|Unsa]] (Maker)
 
 ### Bonds
 
@@ -43,6 +50,11 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 ### Named in its entry
 
 - [[heaven|Sky]]
+- [[hwanung|Hwanung]]
+- [[divineministers|The Elemental Sages]]
+- [[pungbaek|Pungbek]]
+- [[usa|Usa]]
+- [[unsa|Unsa]]
 - [[godfather|God]]
 - [[sobyeol|Sobyul]]
 - [[living_world|Living World]]
@@ -69,6 +81,10 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
 
+- The creation of the three Elemental Sages, made of wind, rain and cloud: their son in all but birth. CANON for the story, INVENTION against the record (Heewon, 2026-12-19; [Hanul is the sky](../../brain/world/hanul-the-sky.md))
+
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+
+- [[pungbaek|Pungbek]], [[usa|Usa]] and [[unsa|Unsa]] made him; he is their one creation.

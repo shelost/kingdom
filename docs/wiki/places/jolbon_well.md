@@ -45,21 +45,21 @@ Jumong and Sosuno’s yard. A packed-earth well-yard — the ledger and the long
 
 ### Often in the same episodes
 
+- [[surabol|Surabol]] (7 episodes)
 - [[mari|Mari]] (6 episodes)
-- [[surabol|Surabol]] (6 episodes)
-- [[chunchu|King Muyeol]] (4 episodes)
-- [[gesomun|Yeon Gesomun]] (4 episodes)
-- [[munmu|King Munmu]] (4 episodes)
-- [[yushin|Kim Yushin]] (4 episodes)
+- [[chunchu|King Muyeol]] (5 episodes)
+- [[gesomun|Yeon Gesomun]] (5 episodes)
+- [[munmu|King Munmu]] (5 episodes)
+- [[yushin|Kim Yushin]] (5 episodes)
 
-## In the story (11 episodes)
+## In the story (12 episodes)
 
 - The Five Precepts: Bupmin
 - Iron Will: Gumil
 - Goguryeo–Tang War: Emperor, Eulji Mundeok, Jumong
 - The Chunchu Era: Kim Yongsu
 - Haedong Jeungja: Onjo
-- The Fall of Baekje: Heaven–Earth King
+- The Fall of Baekje: Heaven–Earth King, Kim Chunchu
 - Silla-Tang War: Park Hyukgosé, Kim Yushin, Munmu
 
 ## Rules

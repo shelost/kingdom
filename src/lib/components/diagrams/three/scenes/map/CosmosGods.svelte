@@ -6,7 +6,7 @@
 	 * rule: the Living keep Sobyul with the sky, the sun, the waters and the mountains;
 	 * the Dead keep Daebyul and Yumla's court; the Western Heavens keep Hallakgungi on
 	 * the flower field; Hanul, above them all, keeps Hannim, with Hwanung and his Three
-	 * Elemental Ministers on one side and the Heaven–Earth King and his Three Divine
+	 * Elemental Sages on one side and the Heaven–Earth King and his Three Divine
 	 * Warriors on the other.
 	 */
 	export const GOD_REALMS = {

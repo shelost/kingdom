@@ -18,10 +18,11 @@ Elemental Warrior. Married to the lightning. He always comes after her, and loud
 
 - Arc: 「천지왕본풀이」: the Jeju song has heaven send its thunder and lightning on Sumyung Jangja. The chronicle makes them a married pair. With his wife he breaks the hired men; he does not start until she has struck.
 - Realm: Hanul · the Heaven–Earth King’s warriors.
-- Nature: Uré Saja, the thunder envoy: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Steel-blue lamellar, a blue helmet crowned with a trident, black beard, the boom gathered in both fists. Husband of Byurak the Lightning. She strikes first; he answers, the way thunder answers a flash, and then he takes the men on the left.
+- Nature: Uré Saja, the thunder envoy: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Steel-blue lamellar, a blue helmet crowned with a trident, black beard, the boom gathered in both fists. Husband of Byurak the Lightning. She strikes first; he answers, the way thunder answers a flash, and then he takes the men on the left. With his wife and Hwaduk he made Haemosu, the sun, and gave him his voice. (That the three warriors made the sun is the chronicle’s.)
 
 ## Timeline
 
+- With Byurak and Hwaduk, makes Haemosu, the sun, of thunder, lightning and fire.
 - With Byurak the Lightning, breaks the scoundrel’s men.
 
 ## Links
@@ -29,6 +30,7 @@ Elemental Warrior. Married to the lightning. He always comes after her, and loud
 ### Family
 
 - [[byeorak|Byurak]] (Wife)
+- [[haemosu|Haemosu]] (Creation)
 
 ### Belongs to
 
@@ -45,6 +47,8 @@ Elemental Warrior. Married to the lightning. He always comes after her, and loud
 - [[divinewarriors|The Elemental Warriors]]
 - [[heavenearthking|Heaven–Earth King]]
 - [[byeorak|Byurak]]
+- [[hwadeok|Hwaduk]]
+- [[haemosu|Haemosu]]
 
 ## In the story (1 episode)
 
@@ -54,6 +58,10 @@ Elemental Warrior. Married to the lightning. He always comes after her, and loud
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
 
+- An Elemental Warrior under the Heaven–Earth King; with the other two warriors made Haemosu, the sun. CANON for the story, INVENTION against the record (Heewon, 2026-12-19; [Hanul is the sky](../../brain/world/hanul-the-sky.md))
+
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+
+- [[haemosu|Haemosu]]: made by the three warriors; the thunder is this warrior's share.

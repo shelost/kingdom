@@ -42,6 +42,7 @@
 	import { ordinalSuffix, realmColor, kingdomFrameOf, frameDigitNudge } from '$lib/names';
 	import { BATTLES, compareEventProfiles, eventShelf } from '$lib/events';
 	import EventsDocument from '$lib/components/EventsDocument.svelte';
+	import GodMaps from '$lib/components/GodMaps.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import {
 		WIKI_KINDS,
@@ -87,7 +88,7 @@
 		wikiSortsOf,
 		isWikiSort,
 		compareByYear,
-		onCharacterShelf,
+		onShelf,
 		matchesWikiSub,
 		shelfKind,
 		conceptKindOf,
@@ -230,10 +231,21 @@
 	let compressed = $state(true);
 	/** Events shelf: portrait cards, or the same timeline as /events. */
 	let eventView = $state<'cards' | 'list'>('cards');
-	/** Gods shelf: portraits, or each god's staff card as the thumbnail. */
-	let godView = $state<'portraits' | 'cards'>('portraits');
+	/**
+	 * Gods shelf: portraits, each god's staff card as the thumbnail, the gods in
+	 * their domains on a flat cosmos, or their generations and genealogy.
+	 */
+	type GodView = 'portraits' | 'cards' | 'domains' | 'family';
+	const GOD_VIEWS: GodView[] = ['portraits', 'cards', 'domains', 'family'];
+	const GOD_VIEW_LABEL: Record<GodView, { en: string; ko: string }> = {
+		portraits: { en: 'Portraits', ko: '초상' },
+		cards: { en: 'ID cards', ko: '신분증' },
+		domains: { en: 'Domains', ko: '영역' },
+		family: { en: 'Family', ko: '계보' }
+	};
+	let godView = $state<GodView>('portraits');
 	const GOD_VIEW_KEY = 'wiki:godview';
-	function setGodView(v: 'portraits' | 'cards') {
+	function setGodView(v: GodView) {
 		godView = v;
 		try {
 			localStorage.setItem(GOD_VIEW_KEY, v);
@@ -309,6 +321,26 @@
 	let showCast = $derived(hasCastFilter(kind));
 	let castOptions = $derived(showCast ? castChips(base) : []);
 	let filtered = $derived(showCast ? withCast(base, cast) : base);
+	/** The drawn god views keep every god in place; the filters only fade the rest. */
+	let godMapView = $derived(kind === 'god' && (godView === 'domains' || godView === 'family'));
+	let godShelfAll = $derived(
+		godMapView
+			? filterProfiles({
+					kind: 'god',
+					sub: 'all',
+					q: '',
+					art: 'all',
+					kingdom: 'all',
+					tag: 'all',
+					series: 'all',
+					story: 'all',
+					gender: 'all',
+					hat: 'all',
+					myth: 'all',
+					spoil
+				})
+			: []
+	);
 	/** Gods filter → class tiers with ensemble subgroups; characters can split by kingdom & order; else kind groups. */
 	let sections = $derived.by((): {
 		key: string;
@@ -676,7 +708,8 @@
 		if (!Object.keys(fromUrl).length && !cast.length) readStoredFilters();
 		persistFilters();
 		try {
-			if (localStorage.getItem(GOD_VIEW_KEY) === 'cards') godView = 'cards';
+			const storedGodView = localStorage.getItem(GOD_VIEW_KEY) as GodView | null;
+			if (storedGodView && GOD_VIEWS.includes(storedGodView)) godView = storedGodView;
 			const dens = localStorage.getItem(DENSITY_KEY);
 			if (dens === 'comfortable') compressed = false;
 			else if (dens === 'compressed') compressed = true;
@@ -839,8 +872,7 @@
 	let kingdomOptions = $derived.by(() => {
 		const pool = PROFILES.filter((p) => {
 			if (kind === 'all') return true;
-			if (kind === 'character') return onCharacterShelf(p);
-			return shelfKind(p) === kind;
+			return onShelf(p, kind);
 		});
 		const scoped = sub === 'all' ? pool : pool.filter((p) => matchesWikiSub(p, kind, sub));
 		const counts = new Map<Person['kingdom'], number>();
@@ -1231,18 +1263,14 @@
 			{/if}
 			{#if kind === 'god'}
 				<span class="density-mode" role="group" aria-label={koMode ? '보기' : 'Gods view'}>
-					<button
-						type="button"
-						aria-pressed={godView === 'portraits'}
-						onclick={() => setGodView('portraits')}>{koMode ? '초상' : 'Portraits'}</button
-					>
-					<button
-						type="button"
-						aria-pressed={godView === 'cards'}
-						onclick={() => setGodView('cards')}>{koMode ? '신분증' : 'ID cards'}</button
-					>
+					{#each GOD_VIEWS as v (v)}
+						<button type="button" aria-pressed={godView === v} onclick={() => setGodView(v)}
+							>{koMode ? GOD_VIEW_LABEL[v].ko : GOD_VIEW_LABEL[v].en}</button
+						>
+					{/each}
 				</span>
 			{/if}
+			{#if !godMapView}
 			<span class="density-mode" role="group" aria-label={ui('Card density')}>
 				<button
 					type="button"
@@ -1261,13 +1289,22 @@
 					}}>{ui('Compressed')}</button
 				>
 			</span>
+			{/if}
 		</div>
 
 		{#if showCast && castOptions.length}
 			<CastChips chips={castOptions} bind:selected={cast} onchange={persistFilters} />
 		{/if}
 
-		{#if filtered.length === 0}
+		{#if godMapView}
+			<GodMaps
+				view={godView === 'family' ? 'family' : 'domains'}
+				all={godShelfAll}
+				shown={filtered}
+				ko={koMode}
+				onOpen={openEntry}
+			/>
+		{:else if filtered.length === 0}
 			<p class="no-results">
 				{art === 'missing'
 					? 'Nothing in this type is missing a portrait. Set Type to All.'

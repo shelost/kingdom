@@ -55,7 +55,7 @@
 			<rect class="box" x="160" y="146" width="440" height="74" rx="10" />
 			<text class="name" x="380" y="170" text-anchor="middle">Hanul (하늘), the cloud court</text>
 			<text x="380" y="188" text-anchor="middle">The Heaven–Earth King (retired) and Hwanung,</text>
-			<text x="380" y="205" text-anchor="middle">the three warriors and the three ministers</text>
+			<text x="380" y="205" text-anchor="middle">the three warriors and the three sages</text>
 			<text class="quiet" x="392" y="236">a court above them, not a fourth country</text>
 
 			{#each REALMS as r, i (r.name)}

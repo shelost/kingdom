@@ -17,7 +17,7 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 
 ## What it is
 
-- Arc: Son of Heaven — the Creator’s heir. He asks to go down as an ordinary man, not to rule a realm, and picks one hill, Taebek. Hannim is reluctant until the retired Heaven–Earth King speaks for him, then sends him. Three seals go with him. The gravity of the descent is the story: heaven’s word made flesh among garlic, mugwort, and a woman who used to be a bear. Their son Dangun inherits the mandate as earthly steward. Island banter still asks what mortals did with that son.
+- Arc: Son of Heaven — the Creator’s heir. He asks to go down as an ordinary man, not to rule a realm, and picks one hill, Taebek. Hannim is reluctant until the retired Heaven–Earth King speaks for him, then sends him. Three seals go with him, and the three Elemental Sages he made in Hanul — wind, rain and clouds. The gravity of the descent is the story: heaven’s word made flesh among garlic, mugwort, and a woman who used to be a bear. Their son Dangun inherits the mandate as earthly steward. Island banter still asks what mortals did with that son.
 - Realm: Heaven’s descent.
 
 ## Offices
@@ -26,14 +26,19 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 
 ## Timeline
 
+- Makes the three Elemental Sages in Hanul: Pungbek the wind, Usa the rain, Unsa the clouds.
 - Marries Ungnyeo under the sacred tree; fathers Dangun.
 
 ## Links
 
 ### Family
 
+- [[hwanin|Hannim]] (Father)
 - [[ungnyeo|Ungnyeo]] (Wife)
 - [[dangun|Dangun]] (Son)
+- [[pungbaek|Pungbek]] (Creation)
+- [[usa|Usa]] (Creation)
+- [[unsa|Unsa]] (Creation)
 
 ### Bonds
 
@@ -58,7 +63,11 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 
 - [[hwanin|Hannim]]
 - [[heavenearthking|Heaven–Earth King]]
+- [[divineministers|The Elemental Sages]]
 - [[dangun|Dangun]]
+- [[pungbaek|Pungbek]]
+- [[usa|Usa]]
+- [[unsa|Unsa]]
 - [[ungnyeo|Ungnyeo]]
 
 ### Often in the same episodes
@@ -82,6 +91,10 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
 
+- He made the three Elemental Sages; they sit under him. Not ministers. CANON (Heewon, 2026-12-19; [Hanul is the sky](../../brain/world/hanul-the-sky.md))
+
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+
+- [[divineministers|The Elemental Sages]]: his own creation, who came down with him to Taebek.

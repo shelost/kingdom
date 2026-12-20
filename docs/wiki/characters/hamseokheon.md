@@ -41,6 +41,10 @@ The seed’s voice. A Quaker desk. No pulpit. No seal.
 - [[christianity|Christianity]]
 - [[samhan|Samhan]]
 
+## In the story (1 episode)
+
+- The Fall of Baekje: Kim Chunchu
+
 ## Rules
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->

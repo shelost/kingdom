@@ -24,6 +24,7 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 
 ## Timeline
 
+- Made by the three Elemental Warriors, Hwaduk, Uré and Byurak, of fire, thunder and lightning.
 - Sobyul gives him Heaven–Earth King’s five-dragon chariot; he keeps the sky on time.
 - Sees Yuhwa in the shallows of the Ubal and comes down.
 - Builds a copper room on the riverbank in an afternoon.
@@ -35,6 +36,9 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 
 ### Family
 
+- [[hwadeok|Hwaduk]] (Maker)
+- [[beongae|Uré]] (Maker)
+- [[byeorak|Byurak]] (Maker)
 - [[haewonmek|Haewonmek]] (Brother)
 - [[yuhwa|Lady Yuhwa]] (Consort)
 - [[jumong|Jumong]] (Son)
@@ -70,6 +74,10 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 - [[ibiga|Ibiga]]
 - [[samsin|Samsin]]
 - [[jumong|Jumong]]
+- [[divinewarriors|The Elemental Warriors]]
+- [[hwadeok|Hwaduk]]
+- [[beongae|Uré]]
+- [[byeorak|Byurak]]
 - [[sobyeol|Sobyul]]
 - [[heavenearthking|Heaven–Earth King]]
 - [[descentfromheaven|Descent from Heaven]]
@@ -98,6 +106,11 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 
 <!-- Hand-written. What must always hold when this entry is written or drawn, one rule per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date) and marked CANON, RECORD or INVENTION. Kept when the note is rebuilt. -->
 
+- The creation of the three Elemental Warriors, made of fire, thunder and lightning: their son in all but birth. CANON for the story, INVENTION against the record (Heewon, 2026-12-19; [Hanul is the sky](../../brain/world/hanul-the-sky.md))
+- Whether his brother Haewonmek is also the warriors' making is open: do not say so until Heewon does (Heewon, 2026-12-19; [Hanul is the sky](../../brain/world/hanul-the-sky.md))
+
 ## With others
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
+
+- [[hwadeok|Hwaduk]], [[beongae|Uré]] and [[byeorak|Byurak]] made him; he is their one creation.

@@ -4425,14 +4425,14 @@ const EXHIBITS: ExhibitSpec[] = [
 		})
 	},
 
-	/* -------------------------------------------------- Hwanung's three ministers */
+	/* -------------------------------------------------- Hwanung's three sages */
 	{
 		id: 'pungbaek',
 		unique: true,
 		nation: 'myth',
 		category: 'gods',
 		mount: 'mannequin',
-		en: 'Pungbek, the wind (Elemental Ministers)',
+		en: 'Pungbek, the wind (Elemental Sages)',
 		ko: '풍백',
 		status: 'fictional',
 		date: 'Before the founding',
@@ -4463,7 +4463,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'myth',
 		category: 'gods',
 		mount: 'mannequin',
-		en: 'Usa, the rain (Elemental Ministers)',
+		en: 'Usa, the rain (Elemental Sages)',
 		ko: '우사',
 		status: 'fictional',
 		date: 'Before the founding',
@@ -4491,7 +4491,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		nation: 'myth',
 		category: 'gods',
 		mount: 'mannequin',
-		en: 'Unsa, the clouds (Elemental Ministers)',
+		en: 'Unsa, the clouds (Elemental Sages)',
 		ko: '운사',
 		status: 'fictional',
 		date: 'Before the founding',
@@ -5216,7 +5216,7 @@ const MYTH = [
 	'jeonggyeon',
 	// the Founders, in the order of their kingdoms, and the grandmother of Tamla with its three men
 	'dangun', 'jumong', 'sosuno', 'utae', 'biryu', 'onjo', 'hyukgose', 'alyoung', 'talhae', 'alji', 'suro', 'heo', 'go-eulna', 'yang-eulna', 'bu-eulna', 'sulmun',
-	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three ministers; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
+	// Heaven: the Heaven–Earth King, his wife and his three warriors; Hwanung, the bear woman and his three sages; Haemosu and Gaya's sky god; the grandmother of births; the wind sage
 	'chunjiwang', 'chongmyeong', 'byeorak', 'beongae', 'hwadeok', 'hwanung', 'ungnyeo', 'pungbaek', 'usa', 'unsa', 'haemosu', 'ibiga', 'samsin'
 ];
 for (const ex of EXHIBITS) {

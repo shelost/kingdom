@@ -6,7 +6,7 @@
  *   S      → Hannim, Hwanung, Dangun
  *   1급    → the four realm lords and Sara, the retired master of the garden
  *   2–3급  → the great domains: judge, birth, death, sun, sky, the guide
- *   4–6급  → warriors and ministers (4), the Rabbit and Dragon Kings and Mujangsung (5),
+ *   4–6급  → warriors and sages (4), the Rabbit and Dragon Kings and Mujangsung (5),
  *            the reapers and the two elders (6)
  *   7–8급  → mountain and river gods (7), everyone else (8)
  *   9급    → the founders and demigods
@@ -88,13 +88,13 @@ const POSTS: Record<string, Post> = {
 	ibiga: { dept: 'isung', grade: 3, role: { en: 'Keeper of the Sky', ko: '하늘 담당' } },
 	bari: { dept: 'jeosung', grade: 3, role: { en: 'Guide of the Dead', ko: '망자 인도' } },
 
-	// ── 4급: the elemental warriors and ministers ──
+	// ── 4급: the elemental warriors and sages ──
 	byeorak: { dept: 'hanul', grade: 4, role: { en: 'Elemental Warrior · Thunderbolt', ko: '신장 · 벼락' } },
 	beongae: { dept: 'hanul', grade: 4, role: { en: 'Elemental Warrior · Lightning', ko: '신장 · 번개' } },
 	hwadeok: { dept: 'hanul', grade: 4, role: { en: 'Elemental Warrior · Fire', ko: '신장 · 불' } },
-	pungbaek: { dept: 'hanul', grade: 4, role: { en: 'Elemental Minister · Wind', ko: '신하 · 바람' } },
-	usa: { dept: 'hanul', grade: 4, role: { en: 'Elemental Minister · Rain', ko: '신하 · 비' } },
-	unsa: { dept: 'hanul', grade: 4, role: { en: 'Elemental Minister · Clouds', ko: '신하 · 구름' } },
+	pungbaek: { dept: 'hanul', grade: 4, role: { en: 'Elemental Sage · Wind', ko: '현자 · 바람' } },
+	usa: { dept: 'hanul', grade: 4, role: { en: 'Elemental Sage · Rain', ko: '현자 · 비' } },
+	unsa: { dept: 'hanul', grade: 4, role: { en: 'Elemental Sage · Clouds', ko: '현자 · 구름' } },
 
 	// ── 5급 ─────────────────────────────────────
 	mujangsung: { dept: 'seochun', grade: 5, role: { en: 'Divine Warrior · Gate of the Western Heavens', ko: '신장 · 서천 문지기' } },
