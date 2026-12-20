@@ -63,6 +63,7 @@
 		conceptPeriod,
 		conceptPlace,
 		conceptPrompt,
+		conceptVideo,
 		type ConceptEra,
 		type ConceptKind,
 		type ConceptSub
@@ -724,6 +725,15 @@
 		dialog?.showModal();
 	}
 
+	/* A still with a liked clip plays it while a mouse rests on it (touch has no hover: the still stays). */
+	let hoverClip = $state<string | null>(null);
+	function clipIn(e: PointerEvent, a: Picture) {
+		if (a.video && e.pointerType === 'mouse') hoverClip = a.key;
+	}
+	function clipOut(a: Picture) {
+		if (hoverClip === a.key) hoverClip = null;
+	}
+
 	/*
 	 * Animate (dev): pick one concept picture as Kling's start frame, or two as start and end, and
 	 * open its Kling packet (references, wiki facts and a four-act prompt; see KlingPanel).
@@ -1234,6 +1244,8 @@
 			oncontextmenu={(e) => oncontext(e, a)}
 			ondragstart={(e) => e.preventDefault()}
 			onpointerdown={(e) => ondown(e, a, group)}
+			onpointerenter={(e) => clipIn(e, a)}
+			onpointerleave={() => clipOut(a)}
 			onpointermove={onmove}
 			onpointerup={onup}
 			onpointercancel={onup}
@@ -1259,6 +1271,13 @@
 					{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
 				</span>
 			{/if}
+			{#if a.video && hoverClip === a.key}
+				<!-- svelte-ignore a11y_media_has_caption -->
+				<video class="clip" src={conceptVideo(a)} autoplay muted loop playsinline aria-hidden="true"></video>
+			{/if}
+			{#if a.video}<span class="has-clip material-symbols-outlined" class:playing={hoverClip === a.key} aria-label={ko ? '움직이는 그림' : 'Has a clip'}
+					>play_circle</span
+				>{/if}
 			{#each shownLayers(a) as l, i (i)}<span
 					class="layer"
 					style:background-color={l.color}
@@ -2939,6 +2958,30 @@
 	.check.on {
 		border-color: var(--grade);
 		background: var(--grade);
+	}
+
+	.clip {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		pointer-events: none;
+	}
+
+	.has-clip {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.5rem;
+		font-size: 1.15rem;
+		color: #fff;
+		opacity: 0.8;
+		text-shadow: 0 1px 4px rgb(0 0 0 / 0.6);
+		pointer-events: none;
+		transition: opacity 160ms ease;
+		&.playing {
+			opacity: 0;
+		}
 	}
 
 	.check.anim {

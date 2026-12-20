@@ -125,7 +125,8 @@
 		"ratio": 2.335,
 		"file": "yushin-sword-stars-01.jpg",
 		"grade": 5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "video/yushin-sword-stars-01.mp4"
 	},
 	{
 		"id": "euija-sabi-hall-01",
@@ -1471,7 +1472,8 @@
 		"url": "https://cdn.midjourney.com/52f83a00-a9ff-416a-b534-1fd0dcaf4ca9/0_1.png",
 		"ratio": 1.784,
 		"file": "haemosu-reaches-yuhwa-01.jpg",
-		"model": "Midjourney"
+		"model": "Midjourney",
+		"video": "video/haemosu-reaches-yuhwa-01.mp4"
 	},
 	{
 		"id": "sunduk-plum-blossom-bridge-01",
@@ -3233,7 +3235,8 @@
 		"ratio": 2.335,
 		"file": "samsin-western-flower-field-01.jpg",
 		"grade": 5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "video/samsin-western-flower-field-01.mp4"
 	},
 	{
 		"id": "gusamsin-underworld-gate-01",
@@ -11442,7 +11445,8 @@
 		"url": "https://cdn.midjourney.com/dd22235b-9c40-4dcc-946d-7d3a42723b3e/0_1.png",
 		"model": "Midjourney V7",
 		"file": "golhwa-holds-the-mountains-fire-01.jpg",
-		"ratio": 1.5
+		"ratio": 1.5,
+		"video": "video/golhwa-holds-the-mountains-fire-01.mp4"
 	},
 	{
 		"id": "she-takes-his-hand-01",
@@ -13432,5 +13436,1891 @@
 		"model": "Midjourney V7",
 		"file": "the-envoys-of-the-world-01.jpg",
 		"ratio": 1.5
+	},
+	{
+		"id": "snow-on-his-shoulder-04",
+		"title": "Snow on His Shoulder",
+		"kind": "scene",
+		"subject": "in the snowy palace courtyard, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe embroidered with gold phoenixes…",
+		"person": "sunduk",
+		"year": 640,
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/6af1eb2f-5e26-472d-abcd-4ae0eb83cf64/0_3.png",
+		"file": "snow-on-his-shoulder-04.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-cup-of-tea-02",
+		"title": "The Cup of Tea",
+		"kind": "scene",
+		"subject": "in a sunlit council room after the ministers have gone, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe…",
+		"person": "sunduk",
+		"year": 640,
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/ef7998c2-ddda-4362-99c2-fba843ef2bef/0_3.png",
+		"file": "the-cup-of-tea-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "snow-on-his-shoulder-05",
+		"title": "Snow on His Shoulder",
+		"kind": "scene",
+		"subject": "in the snowy palace courtyard, Queen Seondeok, a regal grown woman in her late thirties with black hair in a full updo under a tall gold Silla crown hung with jade pendants, in a red robe embroidered with gold phoenixes…",
+		"person": "sunduk",
+		"year": 640,
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/fd884822-7433-4bd4-b7ae-32ca50d1aa0a/0_2.png",
+		"file": "snow-on-his-shoulder-05.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-chariot-over-the-river-01",
+		"title": "The Chariot over the River",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/29be9870-e918-40c7-a260-120dcf50785e/0_3.png",
+		"file": "the-chariot-over-the-river-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-gift-by-the-river-01",
+		"title": "The Gift by the River",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/14240829-9d89-4ee8-95e9-6dee50d85f99/0_3.png",
+		"file": "the-gift-by-the-river-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-cut-mist-02",
+		"title": "The Cut Mist",
+		"kind": "scene",
+		"subject": "Haemosu, a tall powerfully built god with long silver-white hair, light as moonlight, tied up under a small black silk crow cap with a gold brow-band and two blue-black crow feathers, his white robe slipped off one…",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/3af7d24f-5be1-41de-b69f-56e806db5ac9/0_2.png",
+		"file": "the-cut-mist-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "haemosu-at-the-river-01",
+		"title": "Haemosu at the River",
+		"kind": "scene",
+		"subject": "Haemosu, long white hair under a small black silk crow cap with a thin gold brow-band and two short black crow feathers, in a white robe closed over his chest and a blue skirt, the Dragon-Light Sword at his hip glowing…",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/d6b17cd1-9141-4d64-89c4-91fa4d9fac1c/0_3.png",
+		"file": "haemosu-at-the-river-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "dohwa-refuses-the-king-02",
+		"title": "Dohwa Refuses the King",
+		"kind": "scene",
+		"subject": "Dohwa, a tall grown woman of twenty-two, a beautiful stubborn commoner in a plain cream dress with a red sash, her black hair tied low, stands straight with her chin up in the middle of a dark lacquered hall and…",
+		"person": "dohwa",
+		"year": 578,
+		"themes": [
+			"court",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"dohwa"
+		],
+		"url": "https://cdn.midjourney.com/02174de8-1269-4646-9dce-413e2f225574/0_1.png",
+		"file": "dohwa-refuses-the-king-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "sosuno-binds-his-hand-03",
+		"title": "Sosuno Binds His Hand",
+		"kind": "scene",
+		"subject": "Sosuno, a sharp, confident woman in her late twenties with long black hair and a red headband, in a pink robe with a black sash, kneels by a campfire and binds the cut bow hand of Jumong, a rugged bearded young man in a…",
+		"person": "sosuno",
+		"year": -37,
+		"themes": [
+			"love",
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"sosuno",
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/ecde8a97-fc8f-4ad4-baf2-0b1e22fffb3b/0_0.png",
+		"file": "sosuno-binds-his-hand-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "samsin-steals-a-look-02",
+		"title": "Samsin Steals a Look",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, sits beside the judge of the dead Yumla, grey hair in a…",
+		"person": "samsin",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/01f715bd-e21f-42be-8e18-af14e4efe2f2/0_1.png",
+		"file": "samsin-steals-a-look-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "under-the-cloak-03",
+		"title": "Under the Cloak",
+		"kind": "scene",
+		"subject": "in a sudden rain over flat wet fields, Prince Hodong, a grinning young man in blue lamellar armour with a red sash, holds his dark riding cloak up over the head of the Princess of Nakrang, a young woman with her black…",
+		"person": "hodong",
+		"year": 32,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"nakrang"
+		],
+		"people": [
+			"hodong",
+			"nakrangso"
+		],
+		"url": "https://cdn.midjourney.com/7fed9a1f-3840-446b-8520-8c661c301f4e/0_0.png",
+		"file": "under-the-cloak-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-coat-string-03",
+		"title": "The Coat String",
+		"kind": "scene",
+		"subject": "Munhee, a graceful young woman of twenty with long black hair and a small gold hair ornament, in a pale blue-green coat over a red dress, kneels close in lamplight sewing the torn coat string of Kim Chunchu, a handsome…",
+		"person": "munhee",
+		"year": 625,
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/622b7202-e7f3-492b-99e8-020ed66266ce/0_0.png",
+		"file": "the-coat-string-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-line-of-feathers-01",
+		"title": "The Line of Feathers",
+		"kind": "scene",
+		"subject": "seen from behind, a long line of Silla soldiers kneeling behind their shields on a ridge, and standing among them the young hwarang officers, each wearing the jougwan, a small black lacquered cap with two long barred…",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/c08a0608-f25e-4ce0-b9f8-f81dea8c83cf/0_0.png",
+		"file": "the-line-of-feathers-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-line-of-feathers-02",
+		"title": "The Line of Feathers",
+		"kind": "scene",
+		"subject": "seen from behind, a long line of Silla soldiers kneeling behind their shields on a ridge, and standing among them the young hwarang officers, each wearing the jougwan, a small black lacquered cap with two long barred…",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/c08a0608-f25e-4ce0-b9f8-f81dea8c83cf/0_2.png",
+		"file": "the-line-of-feathers-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "alchun-catches-the-tiger-02",
+		"title": "Alchun Catches the Tiger",
+		"kind": "scene",
+		"subject": "Alchun, a broad teenage hwarang in a teal coat with a crimson collar, wearing the jougwan, a small black lacquered cap set high over the topknot with two long barred pheasant feathers standing straight up from its…",
+		"person": "alchun",
+		"year": 611,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"alchun"
+		],
+		"url": "https://cdn.midjourney.com/11753862-823b-461a-b810-67f152a26abb/0_0.png",
+		"file": "alchun-catches-the-tiger-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "three-hwarang-and-the-star-02",
+		"title": "Three Hwarang and the Star",
+		"kind": "scene",
+		"subject": "three teenage hwarang, Kim Yushin in a blue coat with a dark sword at his hip, Bidam in a purple coat and Alchun in a teal coat with a crimson collar, all wearing the jougwan, a small black lacquered cap set high over…",
+		"person": "yushin",
+		"year": 616,
+		"themes": [
+			"training",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"bidam",
+			"alchun"
+		],
+		"url": "https://cdn.midjourney.com/a9840245-7048-4d89-a34d-28d5a30bd87f/0_1.png",
+		"file": "three-hwarang-and-the-star-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "yushin-takes-the-charge-02",
+		"title": "Yushin Takes the Charge",
+		"kind": "scene",
+		"subject": "General Kim Yushin, a hard old general in his sixties, a Korean face with monolid black eyes, a low nose bridge and a short black beard streaked with grey, long black hair tied high with a blue band, broad and massively…",
+		"person": "yushin",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/2ae7e055-80e1-4a94-8bc2-7ac70bc8a293/0_2.png",
+		"file": "yushin-takes-the-charge-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "hyulle-watches-longest-03",
+		"title": "Hyulle Watches Longest",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "hyulle",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"hyulle",
+			"narim",
+			"golhwa",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/32b653e1-3f72-4ac0-8f16-b752d8d10925/0_1.png",
+		"file": "hyulle-watches-longest-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "gesomun-breaks-the-ladders-01",
+		"title": "Gesomun Breaks the Ladders",
+		"kind": "scene",
+		"subject": "Yeon Gesomun, the Goguryeo dictator, a Korean face with monolid black eyes, a hard jaw and a short beard, in dark lamellar armour with red cords, five swords on his body, leaps onto the battlement and with one sweep of…",
+		"person": "gesomun",
+		"year": 645,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/d7eb8d27-02e2-4fec-88be-738c37e2e707/0_0.png",
+		"file": "gesomun-breaks-the-ladders-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "hyulle-watches-longest-04",
+		"title": "Hyulle Watches Longest",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "hyulle",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"hyulle",
+			"narim",
+			"golhwa",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/e386cebe-16d3-4c0e-a819-2068c189017b/0_2.png",
+		"file": "hyulle-watches-longest-04.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "narims-counsel-before-the-road-north-03",
+		"title": "Narim's Counsel Before the Road North",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "narim",
+		"year": 642,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim",
+			"hyulle",
+			"golhwa",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/e7787d5e-263b-45e9-8264-c42c37c95911/0_0.png",
+		"file": "narims-counsel-before-the-road-north-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "golhwa-checks-the-shave-04",
+		"title": "Golhwa Checks the Shave",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "golhwa",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"golhwa",
+			"narim",
+			"hyulle",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/cbe0e65d-c283-4337-aede-8457adc5a433/0_0.png",
+		"file": "golhwa-checks-the-shave-04.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "golhwa-checks-the-shave-05",
+		"title": "Golhwa Checks the Shave",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "golhwa",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"golhwa",
+			"narim",
+			"hyulle",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/cbe0e65d-c283-4337-aede-8457adc5a433/0_1.png",
+		"file": "golhwa-checks-the-shave-05.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "golhwa-checks-the-shave-06",
+		"title": "Golhwa Checks the Shave",
+		"kind": "scene",
+		"subject": "the three mountain goddesses, all young women: Narim, the eldest, a green ribbon in her dark hair, white jacket and olive-green skirt; Hyulle, the shy middle one, a blue ribbon in her brown hair, white jacket and…",
+		"person": "golhwa",
+		"year": 642,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"golhwa",
+			"narim",
+			"hyulle",
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/cbe0e65d-c283-4337-aede-8457adc5a433/0_2.png",
+		"file": "golhwa-checks-the-shave-06.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "sobyul-shoots-down-the-second-moon-02",
+		"title": "Sobyul Shoots Down the Second Moon",
+		"kind": "scene",
+		"subject": "the younger twin god Sobyul, young, black hair tied back with a red ribbon, in a white robe splashed with red, holding a red bow, kneels on frozen ground under two full moons, an arrow just loosed and flying upward, one…",
+		"person": "sobyeol",
+		"themes": [
+			"gods"
+		],
+		"nations": [],
+		"people": [
+			"sobyeol"
+		],
+		"url": "https://cdn.midjourney.com/4bbddcb2-8206-401d-ab99-e9a5b5647821/0_0.png",
+		"file": "sobyul-shoots-down-the-second-moon-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "sobyul-shoots-down-the-second-moon-03",
+		"title": "Sobyul Shoots Down the Second Moon",
+		"kind": "scene",
+		"subject": "the younger twin god Sobyul, young, black hair tied back with a red ribbon, in a white robe splashed with red, holding a red bow, kneels on frozen ground under two full moons, an arrow just loosed and flying upward, one…",
+		"person": "sobyeol",
+		"themes": [
+			"gods"
+		],
+		"nations": [],
+		"people": [
+			"sobyeol"
+		],
+		"url": "https://cdn.midjourney.com/4bbddcb2-8206-401d-ab99-e9a5b5647821/0_2.png",
+		"file": "sobyul-shoots-down-the-second-moon-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "samsin-picks-a-life-flower-02",
+		"title": "Samsin Picks a Life Flower",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, her white hair pinned up with a gold pin and a pale green hair ornament, in a deep blue jacket and a red skirt, a small bird on her shoulder, bends among endless dark rows of flowers and lifts…",
+		"person": "samsin",
+		"themes": [
+			"gods"
+		],
+		"nations": [],
+		"people": [
+			"samsin"
+		],
+		"url": "https://cdn.midjourney.com/cb01d7bb-47f4-45d4-9e81-8fe3c369cee9/0_1.png",
+		"file": "samsin-picks-a-life-flower-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-sun-stands-in-the-river-02",
+		"title": "The Sun Stands in the River",
+		"kind": "scene",
+		"subject": "the sun god Haemosu, long white hair under a small black silk crow cap with a thin gold brow-band and two short black crow feathers, in an open white robe and a blue skirt, stands knee deep in a dark river with one hand…",
+		"person": "haemosu",
+		"year": -37,
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [
+			"buyeo",
+			"goguryeo"
+		],
+		"people": [
+			"haemosu",
+			"haewonmek"
+		],
+		"url": "https://cdn.midjourney.com/5b60cfb3-fb1a-43db-8f31-15bcd3c6d193/0_0.png",
+		"file": "the-sun-stands-in-the-river-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-children-in-the-rows-02",
+		"title": "The Children in the Rows",
+		"kind": "scene",
+		"subject": "the flower warden Hallakgungi, forever a boy in his late teens, an oval Korean face, black eyes and a sly closed-mouth smile, black hair in a small topknot under a black cloth headband with loose strands at the temples…",
+		"person": "hallakgungi",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"hallakgungi"
+		],
+		"url": "https://cdn.midjourney.com/7db945bc-beea-4b7d-98b3-6e7a642f84fe/0_3.png",
+		"file": "the-children-in-the-rows-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-extinction-flower-02",
+		"title": "The Extinction Flower",
+		"kind": "scene",
+		"subject": "the flower warden Hallakgungi, forever a boy in his late teens, an oval Korean face, black eyes and a sly closed-mouth smile, black hair in a small topknot under a black cloth headband with loose strands at the temples…",
+		"person": "hallakgungi",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"hallakgungi"
+		],
+		"url": "https://cdn.midjourney.com/a3387a8b-8ee8-4b72-a8aa-f29149b18286/0_2.png",
+		"file": "the-extinction-flower-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-resurrection-flower-02",
+		"title": "The Resurrection Flower",
+		"kind": "scene",
+		"subject": "the flower warden Hallakgungi, forever a boy in his late teens, an oval Korean face, black eyes and a sly closed-mouth smile, black hair in a small topknot under a black cloth headband with loose strands at the temples…",
+		"person": "hallakgungi",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"hallakgungi"
+		],
+		"url": "https://cdn.midjourney.com/f6dc9bb3-2d07-485a-857f-a3e91e6fefb9/0_0.png",
+		"file": "the-resurrection-flower-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "bupmins-three-ring-sword-02",
+		"title": "Bupmin's Three-Ring Sword",
+		"kind": "scene",
+		"subject": "Prince Kim Bupmin, a man in his thirties with a Korean face, monolid black eyes and short black hair, in a red silk robe with gold dragon embroidery, stands in the smoking gateway of the fallen Baekje capital at dawn…",
+		"person": "bupmin",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"bupmin"
+		],
+		"url": "https://cdn.midjourney.com/ebff1255-b7ff-4b50-bc5c-11ad3c297414/0_2.png",
+		"file": "bupmins-three-ring-sword-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "gyebek-breaks-the-ground-02",
+		"title": "Gyebek Breaks the Ground",
+		"kind": "scene",
+		"subject": "General Gyebek of Baekje, a Korean face with monolid black eyes, a stern young-looking jaw, in a steel helmet with a gold plume and red and steel lamellar armour, drives his phoenix blade down into the earth with both…",
+		"person": "gyebek",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje",
+			"silla"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/a188a982-ac9b-4ed4-9c0f-19c75f6ab7f6/0_3.png",
+		"file": "gyebek-breaks-the-ground-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-phoenix-blade-at-yellow-mountain-02",
+		"title": "The Phoenix Blade at Yellow Mountain",
+		"kind": "scene",
+		"subject": "General Gyebek of Baekje, a Korean face with monolid black eyes, a stern young-looking jaw, in a steel helmet with a gold plume and red and steel lamellar armour, plants his single-edged phoenix blade point down in the…",
+		"person": "gyebek",
+		"year": 660,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje",
+			"silla"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/d8acc2a1-9fef-4680-ba98-5bc16b40a502/0_0.png",
+		"file": "the-phoenix-blade-at-yellow-mountain-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "gesomun-on-the-wall-02",
+		"title": "Gesomun on the Wall",
+		"kind": "scene",
+		"subject": "Yeon Gesomun, the Goguryeo dictator, a Korean face with monolid black eyes, a hard jaw and a short beard, in dark lamellar armour with red cords, stands alone on the top of a fortress wall in a gale, five swords on his…",
+		"person": "gesomun",
+		"year": 645,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"gesomun"
+		],
+		"url": "https://cdn.midjourney.com/cda56801-5cbb-498a-9ffb-e6b29f5a6054/0_0.png",
+		"file": "gesomun-on-the-wall-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "father-and-son-in-the-steam-02",
+		"title": "Father and Son in the Steam",
+		"kind": "scene",
+		"subject": "Kim Chunchu, a grown man in his forties, a Korean face with monolid black eyes and a small straight nose, shoulder-length black hair parted in the middle, an amused half smile, completely shirtless and bare-chested…",
+		"person": "chunchu",
+		"year": 647,
+		"themes": [
+			"gods",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"chunchu",
+			"munmu",
+			"narim",
+			"hyulle",
+			"golhwa"
+		],
+		"url": "https://cdn.midjourney.com/5b195310-a590-44a5-9d57-e7c837614f40/0_0.png",
+		"file": "father-and-son-in-the-steam-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "gusamsin-rises-02",
+		"title": "Gusamsin Rises",
+		"kind": "scene",
+		"subject": "the Dragon Lady Gusamsin, an alluring goddess with long white hair in a loose braid, rises slowly through dark water toward the moonlit surface, her dark navy dragon-patterned silk robe and her hair trailing long behind…",
+		"person": "gusamsin",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"nations": [],
+		"people": [
+			"gusamsin"
+		],
+		"url": "https://cdn.midjourney.com/067c5883-b6b3-4ae7-ac35-1f2742e1571d/0_3.png",
+		"file": "gusamsin-rises-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-dragon-lady-waits-02",
+		"title": "The Dragon Lady Waits",
+		"kind": "scene",
+		"subject": "the Dragon Lady Gusamsin, an alluring and glamorous goddess with long white hair in a single heavy braid with small green flowers, green eyes half lidded, a slow knowing smile, lounges sideways across a coral throne in…",
+		"person": "gusamsin",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"nations": [],
+		"people": [
+			"gusamsin"
+		],
+		"url": "https://cdn.midjourney.com/b4fd87a1-0556-462b-839a-a9a100c18a37/0_1.png",
+		"file": "the-dragon-lady-waits-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-dragon-lady-waits-03",
+		"title": "The Dragon Lady Waits",
+		"kind": "scene",
+		"subject": "the Dragon Lady Gusamsin, an alluring and glamorous goddess with long white hair in a single heavy braid with small green flowers, green eyes half lidded, a slow knowing smile, lounges sideways across a coral throne in…",
+		"person": "gusamsin",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"nations": [],
+		"people": [
+			"gusamsin"
+		],
+		"url": "https://cdn.midjourney.com/b4fd87a1-0556-462b-839a-a9a100c18a37/0_3.png",
+		"file": "the-dragon-lady-waits-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "she-leads-the-dance-02",
+		"title": "She Leads the Dance",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, has pulled the judge of the dead Yumla, grey hair in a…",
+		"person": "samsin",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/f5107753-9031-4352-b627-f75b7c46d44d/0_1.png",
+		"file": "she-leads-the-dance-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "her-head-on-his-shoulder-02",
+		"title": "Her Head on His Shoulder",
+		"kind": "scene",
+		"subject": "the birth goddess Samsin, a mature woman with white hair pinned up with a gold pin, knowing eyes and a playful smile, in a deep blue jacket and a full red skirt, sits close beside the judge of the dead Yumla, grey hair…",
+		"person": "samsin",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [],
+		"people": [
+			"samsin",
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/a7f55b9b-168a-4d65-b597-188eb048703c/0_3.png",
+		"file": "her-head-on-his-shoulder-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "bari-poles-the-soul-boat-02",
+		"title": "Bari Poles the Soul Boat",
+		"kind": "scene",
+		"subject": "the psychopomp Bari, wearing her wide black hat with two orange feathers, a black jacket over wide red and rainbow-striped sleeves, red tassels at her waist and a long cream skirt, stands at the stern of a long dark…",
+		"person": "bari",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"bari"
+		],
+		"url": "https://cdn.midjourney.com/41d5ec61-828f-44c0-8d03-cf7ed9177692/0_2.png",
+		"file": "bari-poles-the-soul-boat-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-state-shaman-calls-the-gods-02",
+		"title": "The State Shaman Calls the Gods",
+		"kind": "scene",
+		"subject": "Goguryeo's woman State Shaman, in a white robe and a white hood with red and blue sashes, dances mid-kut in a torchlit hall, a white folding fan raised high in one hand, her long sleeves swinging; the smoke of the torch…",
+		"person": "gukmu",
+		"year": 400,
+		"themes": [
+			"rite",
+			"gods"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gukmu"
+		],
+		"url": "https://cdn.midjourney.com/9599ec66-5427-432d-ab70-be514446545e/0_1.png",
+		"file": "the-state-shaman-calls-the-gods-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-state-shaman-calls-the-gods-03",
+		"title": "The State Shaman Calls the Gods",
+		"kind": "scene",
+		"subject": "Goguryeo's woman State Shaman, in a white robe and a white hood with red and blue sashes, dances mid-kut in a torchlit hall, a white folding fan raised high in one hand, her long sleeves swinging; the smoke of the torch…",
+		"person": "gukmu",
+		"year": 400,
+		"themes": [
+			"rite",
+			"gods"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gukmu"
+		],
+		"url": "https://cdn.midjourney.com/9599ec66-5427-432d-ab70-be514446545e/0_3.png",
+		"file": "the-state-shaman-calls-the-gods-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "daebyul-shoots-down-the-second-sun-02",
+		"title": "Daebyul Shoots Down the Second Sun",
+		"kind": "scene",
+		"subject": "the elder twin god Daebyul, young, black hair tied back with a blue ribbon, in a pale grey robe with a deep navy sash, stands on a high ridge drawing a great bow, an arrow of red molten iron on the string, aimed at one…",
+		"person": "daebyeol",
+		"themes": [
+			"gods"
+		],
+		"nations": [],
+		"people": [
+			"daebyeol"
+		],
+		"url": "https://cdn.midjourney.com/6bc34551-c6be-4310-82b8-6cca39badc67/0_3.png",
+		"file": "daebyul-shoots-down-the-second-sun-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yumla-gives-judgment-02",
+		"title": "Yumla Gives Judgment",
+		"kind": "scene",
+		"subject": "the judge of the dead Yumla, grey hair in a topknot and a short grey beard, a long necklace of wooden beads over a black robe and an orange-red skirt, sits high on a dark bench and lowers his brush onto an open ledger…",
+		"person": "yumla",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"yumla"
+		],
+		"url": "https://cdn.midjourney.com/f4a298ca-dd13-4a8d-83ce-d809183b625b/0_0.png",
+		"file": "yumla-gives-judgment-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "haewonmek-walks-burning-02",
+		"title": "Haewonmek Walks Burning",
+		"kind": "scene",
+		"subject": "the silent reaper Haewonmek, once the extra sun shot down at noon, in a wide black gat, a black coat with a blue sash and rust-red trousers, a long sword at his hip, walks a dark mountain road with a slow gold fire…",
+		"person": "haewonmek",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"haewonmek"
+		],
+		"url": "https://cdn.midjourney.com/ea241eb0-f403-496d-9748-3677cdf7b38c/0_0.png",
+		"file": "haewonmek-walks-burning-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "haewonmek-walks-burning-03",
+		"title": "Haewonmek Walks Burning",
+		"kind": "scene",
+		"subject": "the silent reaper Haewonmek, once the extra sun shot down at noon, in a wide black gat, a black coat with a blue sash and rust-red trousers, a long sword at his hip, walks a dark mountain road with a slow gold fire…",
+		"person": "haewonmek",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"haewonmek"
+		],
+		"url": "https://cdn.midjourney.com/ea241eb0-f403-496d-9748-3677cdf7b38c/0_3.png",
+		"file": "haewonmek-walks-burning-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "kangrim-reads-the-warrant-02",
+		"title": "Kangrim Reads the Warrant",
+		"kind": "scene",
+		"subject": "the reaper Kangrim in a wide black gat, a long black coat over orange-red sleeves and a blue skirt, a sword at his side, stands at a closed wooden gate in the dark holding a narrow dark wooden tablet, the Crimson…",
+		"person": "kangrim",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"kangrim"
+		],
+		"url": "https://cdn.midjourney.com/8b52f140-df64-4fba-bc44-d47934f692c1/0_1.png",
+		"file": "kangrim-reads-the-warrant-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-dragon-ladys-black-flower-02",
+		"title": "The Dragon Lady's Black Flower",
+		"kind": "scene",
+		"subject": "the Dragon Lady Gusamsin, her long white hair in a single braid over her shoulder with small green flowers in it, in a dark navy robe patterned with dull red dragons, sits alone on a coral throne under dark water…",
+		"person": "gusamsin",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"nations": [],
+		"people": [
+			"gusamsin"
+		],
+		"url": "https://cdn.midjourney.com/e38fb1dc-58d7-4246-9788-70354f70162e/0_1.png",
+		"file": "the-dragon-ladys-black-flower-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bari-at-the-spring-gate-02",
+		"title": "Bari at the Spring Gate",
+		"kind": "scene",
+		"subject": "the young woman Bari, in her wide black hat with two orange feathers, a black jacket with red and rainbow-striped sleeves and a long cream skirt, kneels with a small gourd at a stone spring under a huge black gate…",
+		"person": "bari",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"bari"
+		],
+		"url": "https://cdn.midjourney.com/e1b1532a-b276-48da-9035-92b8528ef592/0_1.png",
+		"file": "bari-at-the-spring-gate-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "kangrim-reads-the-warrant-03",
+		"title": "Kangrim Reads the Warrant",
+		"kind": "scene",
+		"subject": "the reaper Kangrim in a wide black gat stands at a closed wooden gate in the dark holding a narrow dark wooden tablet, the Crimson Warrant, as a name in moving red ink rises up across its face; the red writing is the…",
+		"person": "kangrim",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"kangrim"
+		],
+		"url": "https://cdn.midjourney.com/44daffe4-a4c3-4997-9e08-a7da5376ce17/0_1.png",
+		"file": "kangrim-reads-the-warrant-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bari-poles-the-soul-boat-03",
+		"title": "Bari Poles the Soul Boat",
+		"kind": "scene",
+		"subject": "the psychopomp Bari in a wide black hat with two orange feathers and a cream skirt stands at the stern of a long dark dragon-prowed boat with a gold gunwale, poling it forward, one lantern hanging at the prow; where the…",
+		"person": "bari",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"nations": [],
+		"people": [
+			"bari"
+		],
+		"url": "https://cdn.midjourney.com/64da2766-7d17-42c0-9b6e-a023e40398da/0_1.png",
+		"file": "bari-poles-the-soul-boat-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-lantern-night-01",
+		"title": "The Lantern Night",
+		"kind": "scene",
+		"subject": "at a lantern festival by a dark river, the Princess of Nakrang, a grown woman of twenty with long black hair tied with a gold ornament, in a coral-red robe over a cream skirt and a pale blue shawl, lifts a paper lantern…",
+		"person": "nakrangso",
+		"year": 32,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"nakrang",
+			"goguryeo"
+		],
+		"people": [
+			"nakrangso",
+			"hodong"
+		],
+		"url": "https://cdn.midjourney.com/1cd0ff6e-a517-4201-8252-ff0b6778b790/0_3.png",
+		"file": "the-lantern-night-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-shared-umbrella-01",
+		"title": "The Shared Umbrella",
+		"kind": "scene",
+		"subject": "on a rainy night in a palace courtyard, Munhee, a grown woman of twenty with long black hair under a small gold hair crown, in a pale green jacket and a long red skirt, walks beside Kim Chunchu, a handsome young…",
+		"person": "munhee",
+		"year": 625,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/70c4435c-cdfd-4961-bac0-b9b3cb2a58bc/0_2.png",
+		"file": "the-shared-umbrella-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-red-sail-01",
+		"title": "The Red Sail",
+		"kind": "scene",
+		"subject": "Queen Heo Hwang-ok, a grown princess from India in her twenties with warm brown skin and a long black braid with a gold ornament, in a purple jacket with gold patterns and a long violet skirt, steps down from a small…",
+		"person": "heohwangok",
+		"year": 48,
+		"themes": [
+			"love",
+			"sea",
+			"founding"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok",
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/ee86fe39-df93-4251-8649-96f01f27a186/0_0.png",
+		"file": "the-red-sail-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-petal-in-her-hair-01",
+		"title": "The Petal in Her Hair",
+		"kind": "scene",
+		"subject": "under a peach tree in full bloom, Prince Hodong of Goguryeo, a young man in his twenties with black hair tied high, in blue and grey lamellar armor with a red sash, gently picks a petal out of the hair of the Princess…",
+		"person": "hodong",
+		"year": 32,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"nakrang"
+		],
+		"people": [
+			"hodong",
+			"nakrangso"
+		],
+		"url": "https://cdn.midjourney.com/5aff2ff0-597c-47a5-911e-b500baa114f8/0_2.png",
+		"file": "the-petal-in-her-hair-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "jumong-and-sosuno-by-lantern-light-01",
+		"title": "Jumong and Sosuno by Lantern Light",
+		"kind": "scene",
+		"subject": "make the man have a more korean face and a slightly smaller nose and monolids like a koeran",
+		"person": "jumong",
+		"year": -37,
+		"themes": [
+			"love",
+			"founding"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jumong",
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/449a7318-2f83-4a90-91e3-aebd7368357c/0_2.png",
+		"file": "jumong-and-sosuno-by-lantern-light-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "under-the-willow-in-the-rain-01",
+		"title": "Under the Willow in the Rain",
+		"kind": "scene",
+		"subject": "under a willow in soft rain by the river at night, Haemosu leans down until Haemosu's face is inches from Yuhwa's, foreheads almost touching, Yuhwa looking up with wide shining eyes, Yuhwa's fingers curled in the edge…",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/fce56e08-2f18-4064-a26c-847f83ece5be/0_1.png",
+		"file": "under-the-willow-in-the-rain-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-petal-in-her-hair-02",
+		"title": "The Petal in Her Hair",
+		"kind": "scene",
+		"subject": "under a peach tree in full bloom, Prince Hodong of Goguryeo, a man in his mid twenties with black hair tied high, in grey-blue lamellar armor with a red sash over one shoulder, gently picks a petal out of the hair of…",
+		"person": "hodong",
+		"year": 32,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo",
+			"nakrang"
+		],
+		"people": [
+			"hodong",
+			"nakrangso"
+		],
+		"url": "https://cdn.midjourney.com/2b2449f7-aa03-4486-87d0-2f7165d06d61/0_2.png",
+		"file": "the-petal-in-her-hair-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-lady-lifts-his-chin-01",
+		"title": "The Lady Lifts His Chin",
+		"kind": "scene",
+		"subject": "on the rocky summit ridge at night, Ibiga kneels before the Lady of the Right View, the mountain goddess lifting Ibiga's chin with one finger and smiling down with slow, knowing amusement, Ibiga gazing up at the…",
+		"person": "ibiga",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"ibiga",
+			"jeonggyeon"
+		],
+		"url": "https://cdn.midjourney.com/cd6f4452-d23c-45ee-8250-f9df5fbd0aa0/0_2.png",
+		"file": "the-lady-lifts-his-chin-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-night-they-run-01",
+		"title": "The Night They Run",
+		"kind": "scene",
+		"subject": "the night they run away together, young Kim Seohyun has one hand braced flat on the stable wall beside Manmyung's head, leaning down over her, his face close to hers, about to say something; she looks up at him with her…",
+		"person": "seohyeon",
+		"year": 594,
+		"themes": [
+			"love",
+			"freedom"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"seohyeon",
+			"manmyung"
+		],
+		"url": "https://cdn.midjourney.com/11833751-dbf8-4b3d-9d94-a2a7b95597e1/0_3.png",
+		"file": "the-night-they-run-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "carried-down-the-ridge-01",
+		"title": "Carried Down the Ridge",
+		"kind": "scene",
+		"subject": "the stoic sky god Ibiga carries the mountain goddess Jeonggyeon down the misty ridge on his back, his arms locked under her knees, eyes fixed sternly ahead; she rides with her arms looped around his neck and her chin on…",
+		"person": "ibiga",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"ibiga",
+			"jeonggyeon"
+		],
+		"url": "https://cdn.midjourney.com/3d8102f6-e102-451e-84cf-b2791fb942cf/0_0.png",
+		"file": "carried-down-the-ridge-01.jpg",
+		"ratio": 0.56,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-archery-lesson-01",
+		"title": "The Archery Lesson",
+		"kind": "scene",
+		"subject": "Jumong stands close behind Sosuno, a head taller, his arms around her, one big hand steadying her hand on the bow and the other guiding her fingers on the string, his chin almost on her shoulder as he murmurs…",
+		"person": "jumong",
+		"year": -37,
+		"themes": [
+			"love",
+			"training"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jumong",
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/3c2cb7b7-4b29-459e-aef7-20d8a03cdabf/0_3.png",
+		"file": "the-archery-lesson-01.jpg",
+		"ratio": 2.335,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-bootlace-01",
+		"title": "The Bootlace",
+		"kind": "scene",
+		"subject": "in the middle of the snowy training yard Jumong has dropped to one knee in front of Sosuno to retie the loose lace of her boot, head bent, big hands careful; Sosuno stands stiff with her arms crossed, scowling and…",
+		"person": "jumong",
+		"year": -37,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jumong",
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/2a8a3df7-d1fc-4cf3-8b40-d1cd8ba31f04/0_1.png",
+		"file": "the-bootlace-01.jpg",
+		"ratio": 0.8,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-arrow-at-dawn-01",
+		"title": "The Arrow at Dawn",
+		"kind": "scene",
+		"subject": "at dawn on the archery field the archer Jumong, clean-shaven and grinning, has tied his red sleeves back to the shoulder, his strong forearms and biceps showing, the long bow held low in one hand, red headband ends…",
+		"person": "jumong",
+		"year": -37,
+		"themes": [
+			"love",
+			"training"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"jumong",
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/39725ea8-50e4-438c-b9fb-2be679399201/0_2.png",
+		"file": "the-arrow-at-dawn-01.jpg",
+		"ratio": 0.8,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "asleep-in-her-lap-01",
+		"title": "Asleep in Her Lap",
+		"kind": "scene",
+		"subject": "Haemosu, the swaggering sky prince, has fallen asleep with his head in her lap under a flowering plum tree, his robe open at the collar, one muscular arm flung over his eyes, his light silver-white hair spread over her…",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/b10ae85a-274e-4341-b15d-09949e33264c/0_0.png",
+		"file": "asleep-in-her-lap-01.jpg",
+		"ratio": 0.753,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "five-years-on-tamla-01",
+		"title": "Five Years on Tamla",
+		"kind": "scene",
+		"subject": "five years into his training on Tamla, Gyebek stands seen from behind, shirtless, his broad muscular back to us and his orange robe tied at the waist, a wooden staff in one hand, at the centre of a ring of pebbles that…",
+		"person": "gyebek",
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"tamla",
+			"baekje"
+		],
+		"people": [
+			"gyebek"
+		],
+		"url": "https://cdn.midjourney.com/413096f2-6d8a-468b-bf0c-f04b0f9946ec/0_0.png",
+		"file": "five-years-on-tamla-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "muryuk-holds-the-ford-01",
+		"title": "Muryuk Holds the Ford",
+		"kind": "scene",
+		"subject": "young Kim Muryuk of Gaya holds the river ford alone, standing knee-deep in the current at the front of a thin line of Gaya guards, sword drawn, his father's tall iron cone helm on his head, purple cape whipping; on the…",
+		"person": "muryuk",
+		"year": 532,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"gaya",
+			"silla"
+		],
+		"people": [
+			"muryuk"
+		],
+		"url": "https://cdn.midjourney.com/56b5501c-401d-4ae1-88ac-111be0388196/0_1.png",
+		"file": "muryuk-holds-the-ford-01.jpg",
+		"ratio": 2.335,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "mud-and-wooden-swords-01",
+		"title": "Mud and Wooden Swords",
+		"kind": "scene",
+		"subject": "after rain on the hwarang training yard, the two rival cadets Kim Yushin and Bidam are locked mid-bout in the mud, wooden practice swords crossed in an X at the exact centre of the frame, both soaked and filthy, feet…",
+		"person": "yushin",
+		"year": 611,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"bidam"
+		],
+		"url": "https://cdn.midjourney.com/f50ac069-2464-4c52-895c-ce45baff0535/0_1.png",
+		"file": "mud-and-wooden-swords-01.jpg",
+		"ratio": 1,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "taeyang-01",
+		"title": "Taeyang",
+		"kind": "scene",
+		"subject": "Taeyang",
+		"themes": [
+			"war"
+		],
+		"nations": [],
+		"url": "https://cdn.midjourney.com/0b875ec9-4552-4311-b9d2-32105b1cb87d/0_1.png",
+		"file": "taeyang-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "ibiga-falls-from-the-sky-01",
+		"title": "Ibiga Falls from the Sky",
+		"kind": "scene",
+		"subject": "Ibiga, the sky god, plunges head first down through his own storm cloud, one hand reaching, hungry and stunned, as if struck; far below on the pine-covered summit ridge the Lady of the Right View reclines on one elbow…",
+		"person": "ibiga",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"ibiga",
+			"jeonggyeon"
+		],
+		"url": "https://cdn.midjourney.com/d16bc9b2-2af8-4889-ac33-3d6fe818a466/0_1.png",
+		"file": "ibiga-falls-from-the-sky-01.jpg",
+		"ratio": 1,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "ibiga-falls-from-the-sky-02",
+		"title": "Ibiga Falls from the Sky",
+		"kind": "scene",
+		"subject": "Ibiga, the sky god, plunges head first down through his own storm cloud, one hand reaching, hungry and stunned, as if struck; far below on the pine-covered summit ridge the Lady of the Right View reclines on one elbow…",
+		"person": "ibiga",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"ibiga",
+			"jeonggyeon"
+		],
+		"url": "https://cdn.midjourney.com/d16bc9b2-2af8-4889-ac33-3d6fe818a466/0_2.png",
+		"file": "ibiga-falls-from-the-sky-02.jpg",
+		"ratio": 1,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "ibiga-falls-from-the-sky-03",
+		"title": "Ibiga Falls from the Sky",
+		"kind": "scene",
+		"subject": "Ibiga, the sky god, plunges head first down through his own storm cloud, one hand reaching, hungry and stunned, as if struck; far below on the pine-covered summit ridge the Lady of the Right View reclines on one elbow…",
+		"person": "ibiga",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"ibiga",
+			"jeonggyeon"
+		],
+		"url": "https://cdn.midjourney.com/d16bc9b2-2af8-4889-ac33-3d6fe818a466/0_3.png",
+		"file": "ibiga-falls-from-the-sky-03.jpg",
+		"ratio": 1,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "haemosu-leaps-from-the-chariot-01",
+		"title": "Haemosu Leaps from the Chariot",
+		"kind": "scene",
+		"subject": "the sun god Haemosu leaps down out of his gold sun chariot drawn by five small dragons in the upper sky, robe streaming behind him, one arm flung out toward Yuhwa, grinning like he already owns the afternoon; far below…",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu",
+			"yuhwa"
+		],
+		"url": "https://cdn.midjourney.com/2ceb6cd0-b269-4807-a215-8ad5ba61a8d3/0_2.png",
+		"file": "haemosu-leaps-from-the-chariot-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-princess-at-the-stream-01",
+		"title": "The Princess at the Stream",
+		"kind": "scene",
+		"subject": "the Princess of Nakrang kneels on a flat rock by the stream, dipping her fingers in the water, and has just looked up toward the far bank in gentle surprise, petals caught in her jewelled hair, her reflection perfect in…",
+		"person": "nakrangso",
+		"year": 32,
+		"themes": [
+			"love"
+		],
+		"nations": [
+			"nakrang"
+		],
+		"people": [
+			"nakrangso"
+		],
+		"url": "https://cdn.midjourney.com/b3ba120e-5fb4-47b1-9b61-f92da973f9f5/0_2.png",
+		"file": "the-princess-at-the-stream-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-prow-toward-gaya-01",
+		"title": "The Prow toward Gaya",
+		"kind": "scene",
+		"subject": "Princess Heo Hwang-ok stands at the prow of her ship as it nears Gaya, one hand on the rail, the wind lifting her violet silk and loosening a lock of her dark hair, her face turned toward the unknown shore with calm…",
+		"person": "heohwangok",
+		"year": 48,
+		"themes": [
+			"sea",
+			"founding"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"url": "https://cdn.midjourney.com/0e2c77c7-db77-4e84-938c-2203732f4419/0_3.png",
+		"file": "the-prow-toward-gaya-01.jpg",
+		"ratio": 0.8,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "snow-on-the-wall-01",
+		"title": "Snow on the Wall",
+		"kind": "scene",
+		"subject": "Marshal Kim Yushin stands alone on the fortress wall in falling snow, his cape heavy with snow, his long hair loosened by the wind, gazing out over the dark border with a quiet, sorrowful strength, torchlight warm on…",
+		"person": "yushin",
+		"year": 647,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/af53a47d-2558-46f3-8095-edf746f36e1d/0_1.png",
+		"file": "snow-on-the-wall-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "sosuno-rides-the-steppe-01",
+		"title": "Sosuno Rides the Steppe",
+		"kind": "scene",
+		"subject": "Sosuno rides bareback at full gallop across the steppe, her long black hair streaming like a banner, standing in the stirrups with a dagger at her waist, laughing with fierce joy, a herd of horses running with her.",
+		"person": "sosuno",
+		"year": -37,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"sosuno"
+		],
+		"url": "https://cdn.midjourney.com/895ea36b-29e8-4432-b258-6d484a1cfe93/0_1.png",
+		"file": "sosuno-rides-the-steppe-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-lady-of-the-right-view-01",
+		"title": "The Lady of the Right View",
+		"kind": "scene",
+		"subject": "the mountain goddess Jeonggyeon, the lady of the right view, sits on a mossy cliff ledge above the clouds of Mount Gaya with one knee drawn up, her long hair loose in the wind, looking back over her shoulder with a slow…",
+		"person": "jeonggyeon",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"jeonggyeon"
+		],
+		"url": "https://cdn.midjourney.com/2eca42f9-d3c8-408c-91fd-b4c1cf9c7b0f/0_0.png",
+		"file": "the-lady-of-the-right-view-01.jpg",
+		"ratio": 0.56,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-flood-at-salsu-01",
+		"title": "The Flood at Salsu",
+		"kind": "scene",
+		"subject": "at the Salsu River in 612, the Goguryeo general Eulji Mundeok stands alone on the hill with his arm still raised from the signal, as upstream the dammed river breaks loose and a towering wall of water tears down onto…",
+		"person": "munduk",
+		"year": 612,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"sui"
+		],
+		"people": [
+			"munduk"
+		],
+		"url": "https://cdn.midjourney.com/488dca03-37d4-4919-830c-f138fbf4cf37/0_1.png",
+		"file": "the-flood-at-salsu-01.jpg",
+		"ratio": 2.335,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "ungnyeo-among-the-birches-01",
+		"title": "Ungnyeo Among the Birches",
+		"kind": "scene",
+		"subject": "Ungnyeo, the bear who has just become a woman, stands among the birches at dawn raising one hand to her cheek in wonder, a fur collar at her shoulders, a bear cub watching her from the ferns, light falling on her like a…",
+		"person": "ungnyeo",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [],
+		"people": [
+			"ungnyeo"
+		],
+		"url": "https://cdn.midjourney.com/674df98e-67ec-43e8-bd0c-63babdf76835/0_2.png",
+		"file": "ungnyeo-among-the-birches-01.jpg",
+		"ratio": 0.8,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "bidam-in-the-rain-01",
+		"title": "Bidam in the Rain",
+		"kind": "scene",
+		"subject": "Bidam stands alone in the rain in the palace courtyard with his sword lowered, soaked white robe heavy on his shoulders, looking up at the queen's lit window with longing he will not speak.",
+		"person": "bidam",
+		"year": 645,
+		"themes": [
+			"love",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bidam",
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/d5742b3c-9dfd-465b-b6ad-c879afb1bd5b/0_0.png",
+		"file": "bidam-in-the-rain-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-peonies-without-bees-01",
+		"title": "The Peonies Without Bees",
+		"kind": "scene",
+		"subject": "Queen Seondeok holds up the painting of peonies sent from Tang, smiling knowingly as she points out that no bee or butterfly is painted beside the flowers, real peonies blooming around her and her ladies leaning in to…",
+		"person": "sunduk",
+		"year": 632,
+		"themes": [
+			"court",
+			"omen"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"people": [
+			"sunduk"
+		],
+		"url": "https://cdn.midjourney.com/752ee3a3-ba77-480c-9569-ceddbc957cfe/0_2.png",
+		"file": "the-peonies-without-bees-01.jpg",
+		"ratio": 0.8,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "suro-on-gujibong-01",
+		"title": "Suro on Gujibong",
+		"kind": "scene",
+		"subject": "King Suro stands alone on the summit of Gujibong at dawn, the morning sun rising directly behind his head like a halo, robe and sash lifting in the wind, looking down over the land of Gaya as the mist parts.",
+		"person": "suro",
+		"year": 42,
+		"themes": [
+			"founding",
+			"place"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"url": "https://cdn.midjourney.com/9b7f1e82-e632-426b-8bb2-68e6b9094928/0_0.png",
+		"file": "suro-on-gujibong-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "jumong-rides-at-dusk-01",
+		"title": "Jumong Rides at Dusk",
+		"kind": "scene",
+		"subject": "the young archer Jumong rides at full gallop with no hands on the reins, drawing his long bow to the full, the knotted tails of his red headband streaming behind him, a calm half-smile, a flight of geese rising ahead.",
+		"person": "jumong",
+		"year": -37,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"url": "https://cdn.midjourney.com/9d7155db-a521-4e3e-a687-18baa66755fb/0_1.png",
+		"file": "jumong-rides-at-dusk-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-salt-seller-crowned-01",
+		"title": "The Salt Seller Crowned",
+		"kind": "scene",
+		"subject": "Ulbul, the hidden prince who has lived for years as a wandering salt seller, stands astonished with his salt pack on his back as a line of court ministers in robes kneels in the shallow water before him, offering him…",
+		"person": "micheon",
+		"year": 300,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"micheon"
+		],
+		"url": "https://cdn.midjourney.com/f27e65da-a7af-430e-b762-5d9a735c2d5b/0_3.png",
+		"file": "the-salt-seller-crowned-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "gaero-at-the-baduk-board-01",
+		"title": "Gaero at the Baduk Board",
+		"kind": "scene",
+		"subject": "King Gaero of Baekje sits utterly absorbed over a game of baduk with the monk Dorim, who smiles calmly as he places a stone; through the open screen behind them, far off on the dark horizon, the fires of an advancing…",
+		"person": "gaero",
+		"year": 475,
+		"themes": [
+			"court",
+			"war"
+		],
+		"nations": [
+			"baekje",
+			"goguryeo"
+		],
+		"people": [
+			"gaero"
+		],
+		"url": "https://cdn.midjourney.com/43812294-ce2f-4fd9-a1af-b3a469697355/0_2.png",
+		"file": "gaero-at-the-baduk-board-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7"
 	}
 ]

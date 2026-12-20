@@ -129,3 +129,11 @@ On 2026-12-17 an agent read the whole Midjourney archive through the signed-in s
 - Without an age of the chronicle they hang by year, so the Genesis flashbacks sort before Solomon. Their edits go into `picture-edits.json` as `kings:<id>`.
 
 **RECORD** (concept wall, 2026-12-17): every concept picture's `episode` was checked against story.json. 262 of 422 now name the episode whose events they show. Guesses, later ages and scenes the story does not tell have no episode.
+
+## Liked clips play on their stills (2026-12-20)
+
+**CANON** (Heewon, 2026-12-20): a liked animation clip (Midjourney Animate or Kling) is matched to the concept still it was made from, and the wall plays it while the mouse rests on that still.
+
+- The clip is `video` on the concept entry: an object in the concept bucket, `video/<id>.mp4` (H.264, long edge 960, no sound, fast start). The tile shows a small play mark; on hover a muted looping `<video>` covers the still. Touch has no hover, so phones keep the still.
+- `node scripts/concept-video.mjs <clip or folder>` finds the still by eye: the clip's first frame against every concept picture, each shrunk to 24×24 grey. Both tools start a clip on its still, so a true match scores under 0.03 and the next picture over 0.14. Add `--save` to make the web copy, upload it with wrangler and set `video`; `--as <id>` skips the match. A clip that is not from a concept still (a cut that opens elsewhere, or a still that is not on the wall) reports NO MATCH with its three nearest pictures.
+- **RECORD** (2026-12-20): four clips hung first: Haemosu reaches for Yuhwa (Kling, 30 s draft), Yushin's sword of stars, Golhwa holds the mountain's fire, and Samsin in the Western Flower Field (Midjourney).

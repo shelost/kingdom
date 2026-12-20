@@ -43,6 +43,12 @@ export type ConceptArt = {
 	grade?: 1 | 2 | 3 | 4 | 5;
 	/** Removed from the page by Heewon. The entry and its file are kept, so the choice can be undone. */
 	hidden?: boolean;
+	/**
+	 * A liked clip animated from this still (Midjourney Animate or Kling), as an object in the concept
+	 * bucket: `video/<id>.mp4`. The wall plays it while the pointer rests on the still. Set by
+	 * `scripts/concept-video.mjs`, which matches a clip to its still by its first frame.
+	 */
+	video?: string;
 };
 
 export const CONCEPT_KINDS: { id: ConceptKind; en: string; ko: string }[] = [
@@ -64,6 +70,11 @@ const CONCEPT_BASE = import.meta.env?.DEV ? CONCEPT_BUCKET : '/r2c';
 export function conceptSrc(a: ConceptArt): string | null {
 	if (a.file) return `${CONCEPT_BASE}/${a.file}`;
 	return a.url ?? null;
+}
+
+/** Where an entry's clip is served from, when it has one. */
+export function conceptVideo(a: ConceptArt): string | null {
+	return a.video ? `${CONCEPT_BASE}/${a.video}` : null;
 }
 
 /** The Midjourney job and image index an entry came from, read off its `url`. */
