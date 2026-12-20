@@ -1897,7 +1897,17 @@
 		{@const src = pictureSrc(open)}
 		<figure>
 			{#if src}<span class="view-img"
-					><img {src} alt={titleOf(open)} />{#each shownLayers(open) as l, i (i)}<span
+					>{#if open.video}<!-- svelte-ignore a11y_media_has_caption --><video
+							class="view-clip"
+							src={conceptVideo(open)}
+							poster={src}
+							aria-label={titleOf(open)}
+							autoplay
+							muted
+							loop
+							playsinline
+							controls
+						></video>{:else}<img {src} alt={titleOf(open)} />{/if}{#each shownLayers(open) as l, i (i)}<span
 							class="layer"
 							style:background-color={l.color}
 							style:opacity={l.opacity / 100}
@@ -3256,7 +3266,8 @@
 		padding: 1rem;
 	}
 
-	.viewer img {
+	.viewer img,
+	.viewer .view-clip {
 		max-width: min(94vw, 110rem);
 		max-height: calc(100dvh - 7rem);
 		border-radius: 4px;
@@ -3266,7 +3277,8 @@
 		.viewer.editing figure {
 			padding-right: 21rem;
 		}
-		.viewer.editing img {
+		.viewer.editing img,
+		.viewer.editing .view-clip {
 			max-width: min(calc(100vw - 23rem), 110rem);
 		}
 	}
@@ -3275,7 +3287,8 @@
 			align-self: start;
 			padding-top: 4rem;
 		}
-		.viewer.editing img {
+		.viewer.editing img,
+		.viewer.editing .view-clip {
 			max-height: calc(56dvh - 6rem);
 		}
 	}

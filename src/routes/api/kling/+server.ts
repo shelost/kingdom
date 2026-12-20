@@ -1,7 +1,7 @@
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireDev } from '$lib/server/jsonStore';
-import { buildPacket, savePacket, type KlingBeat, type KlingRatio } from '$lib/server/klingPacket';
+import type { KlingBeat, KlingRatio } from '$lib/kling';
 
 /**
  * Kling packets for the concept wall's Animate button (`/images?tab=concept`).
@@ -12,6 +12,9 @@ const RATIOS: KlingRatio[] = ['16:9', '9:16', '1:1'];
 
 export const POST: RequestHandler = async ({ request }) => {
 	requireDev('Kling packets');
+	// Loaded only here: the packet reads the visual canon from disk when it loads, which a build's
+	// route analysis cannot do (it broke every production build from 087925f4 to 0cabc1a9).
+	const { buildPacket, savePacket } = await import('$lib/server/klingPacket');
 	const body = (await request.json()) as { ids?: unknown; seconds?: unknown; ratio?: unknown; save?: unknown; prompt?: unknown; keep?: unknown; storyboard?: unknown };
 	const ids = Array.isArray(body.ids) ? body.ids.filter((x): x is string => typeof x === 'string') : [];
 	if (!ids.length || ids.length > 2) error(400, 'Pick one start frame, or a start and an end frame');
