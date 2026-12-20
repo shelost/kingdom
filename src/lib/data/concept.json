@@ -592,7 +592,8 @@
 		"ratio": 1.786,
 		"file": "bidam-forest-duel-02.jpg",
 		"grade": 5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bidam-forest-duel-02.mp4"
 	},
 	{
 		"id": "bidam-forest-duel-03",
@@ -728,7 +729,8 @@
 		"ratio": 1.786,
 		"file": "sunduk-golden-hour-02.jpg",
 		"grade": 5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "sunduk-golden-hour-02.mp4"
 	},
 	{
 		"id": "second-emperor-audience-01",
@@ -1330,7 +1332,8 @@
 		"ratio": 1.784,
 		"file": "bidam-harmony-council-01.jpg",
 		"grade": 4,
-		"model": "Midjourney"
+		"model": "Midjourney",
+		"video": "bidam-harmony-council-01.mp4"
 	},
 	{
 		"id": "bidam-harmony-council-02",
@@ -2738,7 +2741,8 @@
 		"url": "https://cdn.midjourney.com/05b9d6e9-685a-4274-b66a-dfb858d733f6/0_3.png",
 		"ratio": 2.335,
 		"file": "ibiga-weaves-the-weather-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "ibiga-weaves-the-weather-01.mp4"
 	},
 	{
 		"id": "ibiga-weaves-the-weather-02",
@@ -4140,7 +4144,8 @@
 			"chunmyung"
 		],
 		"episode": "Kim Yongsu",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"video": "house-by-the-stream-01.mp4"
 	},
 	{
 		"id": "autumn-bluff-seorabeol-01",
@@ -8739,7 +8744,8 @@
 		"url": "https://cdn.midjourney.com/7b79bffa-d524-46b8-8cbe-5e1c588c1712/0_1.png",
 		"ratio": 2.335,
 		"file": "queen-hu-lantern-window-01.jpg",
-		"model": "Midjourney V7.0"
+		"model": "Midjourney V7.0",
+		"video": "queen-hu-lantern-window-01.mp4"
 	},
 	{
 		"id": "queen-hu-lantern-window-02",

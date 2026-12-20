@@ -118,7 +118,7 @@ for (const v of videos) {
 	try {
 		execFileSync(
 			'npx',
-			['-y', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${id}.mp4`, '--file', web, '--remote', '--content-type', 'video/mp4', '--cache-control', 'public, max-age=31536000, immutable'],
+			['-y', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${id}.mp4`, '--file', web, '--remote', '--content-type', 'video/mp4', '--cache-control', 'public, max-age=86400'],
 			{ stdio: 'pipe' }
 		);
 	} catch {
