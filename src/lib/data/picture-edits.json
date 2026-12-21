@@ -1,5 +1,5 @@
 {
-	"updatedAt": "2026-12-17T20:24:14.181Z",
+	"updatedAt": "2026-12-21T22:38:56.109Z",
 	"edits": {
 		"cue:sobyeol-red-star-palm": {
 			"hidden": true
@@ -11,10 +11,24 @@
 			"title": "The Big Dipper Man"
 		},
 		"concept:bidam-harmony-council-01": {
-			"title": "Bidam Alone"
+			"title": "Bidam Alone",
+			"layers": [
+				{
+					"color": "#0073ff",
+					"opacity": 53,
+					"blend": "soft-light"
+				}
+			]
 		},
 		"concept:undersea-white-dragon-01": {
-			"title": "Nice To Meet You, No Name"
+			"title": "Nice To Meet You, No Name",
+			"layers": [
+				{
+					"color": "#b37a10",
+					"opacity": 89,
+					"blend": "overlay"
+				}
+			]
 		},
 		"concept:munhee-needle-02": {
 			"title": "A Woman's Sense"
@@ -30,10 +44,18 @@
 			"title": "Kanghwa"
 		},
 		"concept:kings-small-room-01": {
-			"title": "The Ghost Boy"
+			"grade": 3,
+			"title": "The Ghost Boy",
+			"layers": [
+				{
+					"color": "#2505c3",
+					"opacity": 50,
+					"blend": "soft-light"
+				}
+			]
 		},
 		"concept:queen-hu-lantern-window-01": {
-			"title": "My Queen"
+			"title": "Don't Look At Me Like That..."
 		},
 		"concept:samsin-western-flower-field-01": {
 			"title": "The Goddess of Life"
@@ -69,7 +91,1167 @@
 			"hidden": true
 		},
 		"concept:wihwa-island-turning-back-01": {
-			"grade": 5
+			"grade": 5,
+			"title": "Yi Bang Won"
+		},
+		"concept:peninsula-rises-02": {
+			"hidden": true
+		},
+		"concept:line-of-light-the-gap-01": {
+			"rank": 147.5,
+			"title": "Gap"
+		},
+		"concept:hannim-lifts-the-sky-01": {
+			"rank": 147.75,
+			"layers": [
+				{
+					"color": "#ffffff",
+					"opacity": 54,
+					"blend": "color"
+				}
+			]
+		},
+		"concept:heaven-earth-king-descends-01": {
+			"rank": 491.6875,
+			"sub": "opening"
+		},
+		"concept:daebyul-shoots-down-the-second-sun-01": {
+			"rank": 153.875,
+			"title": "Daebyul, the Elder Star",
+			"sub": "greatwar",
+			"layers": [
+				{
+					"color": "#0040ff",
+					"opacity": 39,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:first-lightning-sea-01": {
+			"rank": 488.25,
+			"title": "Lightning",
+			"layers": [
+				{
+					"color": "#ffaa00",
+					"opacity": 100,
+					"blend": "multiply"
+				}
+			]
+		},
+		"concept:spine-rises-b01": {
+			"grade": 3,
+			"rank": 438,
+			"title": "The Great Spine",
+			"layers": [
+				{
+					"color": "#ffffff",
+					"opacity": 54,
+					"blend": "color"
+				}
+			]
+		},
+		"concept:sumyung-jangja-ninth-storehouse-01": {
+			"rank": 488.40625,
+			"sub": "opening"
+		},
+		"concept:sulmun-builds-the-mountain-01": {
+			"year": -2333,
+			"rank": 91,
+			"era": null,
+			"sub": null
+		},
+		"concept:two-hounds-in-the-rainstorm-01": {
+			"hidden": true
+		},
+		"concept:barrier-people-and-spirits-02": {
+			"rank": 366.5,
+			"title": "Separation of Humans and Spirits"
+		},
+		"concept:silencing-of-the-animals-01": {
+			"rank": 401.75,
+			"title": "Silencing of the Beasts"
+		},
+		"concept:barrier-people-and-spirits-01": {
+			"rank": 196.25
+		},
+		"concept:the-bear-woman-steps-out-01": {
+			"hidden": true
+		},
+		"concept:hwanung-comes-down-to-the-birch-01": {
+			"hidden": true
+		},
+		"concept:kangrim-guide-of-the-dead-01": {
+			"hidden": true
+		},
+		"concept:kangrim-gate-western-heavens-01": {
+			"hidden": true
+		},
+		"concept:opening-of-heaven-and-earth-01": {
+			"hidden": true
+		},
+		"concept:haewonmek-walks-burning-01": {
+			"rank": 341.5,
+			"title": "The Reapers",
+			"layers": [
+				{
+					"color": "#0f00db",
+					"opacity": 71,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:she-takes-his-hand-01": {
+			"hidden": true
+		},
+		"concept:the-resurrection-flower-01": {
+			"hidden": true
+		},
+		"concept:the-children-in-the-rows-01": {
+			"hidden": true
+		},
+		"concept:the-dragon-ladys-black-flower-01": {
+			"hidden": true
+		},
+		"concept:ninety-nine-rolls-01": {
+			"hidden": true
+		},
+		"concept:dangun-boy-sandalwood-01": {
+			"rank": 88
+		},
+		"concept:mudang-dances-white-cloth-01": {
+			"year": -2333,
+			"rank": 90,
+			"era": null,
+			"sub": null
+		},
+		"concept:five-dragon-chariot-01": {
+			"hidden": true
+		},
+		"concept:three-divine-warriors-01": {
+			"rank": 153.5
+		},
+		"concept:suro-trains-at-dawn-02": {
+			"hidden": true
+		},
+		"concept:the-forge-of-gaya-01": {
+			"hidden": true
+		},
+		"concept:the-plain-tent-01": {
+			"hidden": true
+		},
+		"concept:geunchogo-at-the-northern-wall-01": {
+			"hidden": true
+		},
+		"concept:the-great-stele-01": {
+			"hidden": true
+		},
+		"concept:the-oranges-01": {
+			"title": "Ulbul"
+		},
+		"concept:gildal-calls-him-majesty-01": {
+			"hidden": true
+		},
+		"concept:the-ghost-children-01": {
+			"hidden": true
+		},
+		"concept:gildal-comes-to-court-01": {
+			"hidden": true
+		},
+		"concept:the-door-charm-01": {
+			"hidden": true
+		},
+		"concept:noble-house-at-dusk-01": {
+			"title": "Again?"
+		},
+		"concept:golhwa-holds-the-mountains-fire-01": {
+			"grade": 5,
+			"year": 612,
+			"rank": 138.5,
+			"title": "Golhwa",
+			"sub": "abroad"
+		},
+		"concept:hyulle-calls-the-springs-01": {
+			"grade": 3,
+			"title": "Hyullé"
+		},
+		"concept:narim-wakes-the-forest-01": {
+			"grade": 2,
+			"title": "Narim"
+		},
+		"concept:seodong-hands-out-yams-01": {
+			"hidden": true
+		},
+		"concept:satek-seals-document-02": {
+			"title": "Elder Satek",
+			"layers": [
+				{
+					"color": "#de9d14",
+					"opacity": 82,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:pyeonggang-mountain-hut-01": {
+			"hidden": true
+		},
+		"concept:sunduk-golden-hour-02": {
+			"title": "Golden Hour"
+		},
+		"concept:sunduk-courtyard-03": {
+			"title": "Your Majesty"
+		},
+		"concept:sunduk-star-tower-wide-01": {
+			"title": "Sky of Surabol"
+		},
+		"concept:yushin-splits-the-stone-02": {
+			"grade": 3,
+			"title": "Rise, Young Hwarang"
+		},
+		"concept:chunchu-talks-his-way-in-01": {
+			"hidden": true
+		},
+		"concept:bidam-night-waterfall-02": {
+			"grade": 2,
+			"title": "Waterfall",
+			"layers": [
+				{
+					"color": "#00afa6",
+					"opacity": 58,
+					"blend": "hue"
+				}
+			]
+		},
+		"concept:bidam-night-waterfall-01": {
+			"hidden": true
+		},
+		"concept:snow-on-his-shoulder-01": {
+			"hidden": true
+		},
+		"concept:under-his-cloak-01": {
+			"hidden": true
+		},
+		"concept:yushin-holds-the-gate-01": {
+			"hidden": true
+		},
+		"concept:hyulle-watches-longest-01": {
+			"hidden": true
+		},
+		"concept:second-emperor-audience-01": {
+			"title": "Emperor",
+			"layers": [
+				{
+					"color": "#513700",
+					"opacity": 55,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:gesomun-on-the-wall-01": {
+			"grade": 2,
+			"title": "Supreme Commander"
+		},
+		"concept:sobyul-shoots-down-the-second-moon-01": {
+			"rank": 154.25,
+			"title": "Sobyul, the Junior Star",
+			"sub": "greatwar",
+			"layers": [
+				{
+					"color": "#c82e2e",
+					"opacity": 100,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:two-hounds-in-the-rainstorm-02": {
+			"title": "Uré, the Thunder"
+		},
+		"concept:first-hearth-taebaek-02": {
+			"year": null,
+			"rank": 488.34765625,
+			"title": "Mountain",
+			"sub": "opening"
+		},
+		"concept:lone-cloud-veil-of-rain-01": {
+			"rank": 488.2890625,
+			"title": "Cloud",
+			"sub": "opening",
+			"layers": [
+				{
+					"color": "#0dbafe",
+					"opacity": 46,
+					"blend": "multiply"
+				}
+			]
+		},
+		"concept:the-warden-at-rest-01": {
+			"grade": 4,
+			"title": "A Boy and His Flowers"
+		},
+		"concept:yuhwa-moonlit-river-01": {
+			"title": "Yuhwa",
+			"layers": [
+				{
+					"color": "#ff00a2",
+					"opacity": 33,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:jumong-bow-dark-02": {
+			"hidden": true
+		},
+		"concept:in-the-blades-light-01": {
+			"hidden": true
+		},
+		"concept:the-last-oath-01": {
+			"title": "Your Majesty"
+		},
+		"concept:wu-zetian-above-changan-01": {
+			"title": "Consort of the West"
+		},
+		"concept:gungye-proclaims-maitreya-01": {
+			"title": "I am Miruk"
+		},
+		"concept:the-crooked-helmet-02": {
+			"hidden": true
+		},
+		"concept:the-coat-string-01": {
+			"hidden": true
+		},
+		"concept:gwanggeto-frozen-ridge-01": {
+			"title": "Gwanggeto"
+		},
+		"concept:red-sails-dawn-01": {
+			"hidden": true
+		},
+		"concept:jang-bogo-fort-wall-01": {
+			"title": "The Sea God"
+		},
+		"concept:seohyun-manmyung-run-01": {
+			"title": "Seohyun & Manmyung"
+		},
+		"concept:sadaham-snowy-grave-01": {
+			"title": "Sadaham mourns"
+		},
+		"concept:seven-days-by-the-grave-01": {
+			"hidden": true
+		},
+		"concept:goguryeo-prince-hunting-road-01": {
+			"title": "First Encounter",
+			"layers": [
+				{
+					"color": "#ff0000",
+					"opacity": 56,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:munhee-buys-dream-01": {
+			"layers": [
+				{
+					"color": "#2edcff",
+					"opacity": 30,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:queen-hu-lantern-window-02": {
+			"hidden": true
+		},
+		"concept:queen-hu-harvest-dance-01": {
+			"hidden": true
+		},
+		"concept:the-brothers-part-at-the-river-01": {
+			"hidden": true
+		},
+		"concept:house-by-the-stream-01": {
+			"title": "Young Chunchu",
+			"layers": [
+				{
+					"color": "#9d00ff",
+					"opacity": 41,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:munduk-salsu-hill-b01": {
+			"title": "Salsu"
+		},
+		"concept:silla-nine-storey-pagoda-01": {
+			"hidden": true
+		},
+		"concept:the-straightened-band-01": {
+			"hidden": true
+		},
+		"concept:beneath-the-star-tower-01": {
+			"hidden": true
+		},
+		"concept:the-man-from-the-plateau-01": {
+			"hidden": true
+		},
+		"concept:the-phoenix-blade-at-yellow-mountain-01": {
+			"title": "Gyebek"
+		},
+		"concept:ungnyeo-hundredth-morning-01": {
+			"title": "Ungnyeo"
+		},
+		"concept:green-shoot-in-the-gap-01": {
+			"title": "Life"
+		},
+		"concept:wu-zetian-above-changan-02": {
+			"hidden": true
+		},
+		"concept:gungye-falls-b02": {
+			"title": "Sack of Surabol"
+		},
+		"concept:jinju-lanterns-on-the-river-01": {
+			"hidden": true
+		},
+		"concept:hostage-prince-shenyang-b03": {
+			"hidden": true
+		},
+		"concept:old-king-waits-hamheung-01": {
+			"hidden": true
+		},
+		"concept:carving-the-tripitaka-01": {
+			"hidden": true
+		},
+		"concept:brothers-pyongyang-01": {
+			"hidden": true
+		},
+		"concept:gwanchang-rides-alone-01": {
+			"hidden": true
+		},
+		"concept:yushin-takes-the-charge-01": {
+			"hidden": true
+		},
+		"concept:chunchus-dragon-sword-01": {
+			"hidden": true
+		},
+		"concept:three-goddesses-one-general-01": {
+			"hidden": true
+		},
+		"concept:father-and-son-in-the-steam-01": {
+			"hidden": true
+		},
+		"concept:the-queens-hand-01": {
+			"hidden": true
+		},
+		"concept:hyulle-watches-longest-02": {
+			"hidden": true
+		},
+		"concept:yushin-lifts-the-beam-01": {
+			"hidden": true
+		},
+		"concept:do-you-like-the-name-01": {
+			"layers": [
+				{
+					"color": "#ffb417",
+					"opacity": 100,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:sunduk-golden-hour-01": {
+			"layers": [
+				{
+					"color": "#0066ff",
+					"opacity": 100,
+					"blend": "overlay"
+				},
+				{
+					"color": "#8ba4ff",
+					"opacity": 100,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:sadaham-leads-the-vanguard-01": {
+			"hidden": true
+		},
+		"concept:the-gold-flames-of-muryeong-01": {
+			"hidden": true
+		},
+		"concept:the-fall-of-hanseong-01": {
+			"hidden": true
+		},
+		"concept:suro-wine-on-the-cliff-01": {
+			"hidden": true
+		},
+		"concept:the-sword-between-them-01": {
+			"hidden": true
+		},
+		"concept:the-sun-stops-once-01": {
+			"hidden": true
+		},
+		"concept:the-cut-mist-01": {
+			"hidden": true
+		},
+		"concept:habeks-court-under-the-current-01": {
+			"hidden": true
+		},
+		"concept:haemosus-sun-chariot-01": {
+			"hidden": true
+		},
+		"concept:the-light-on-the-water-01": {
+			"hidden": true
+		},
+		"concept:jumong-buyeo-hunt-01": {
+			"hidden": true
+		},
+		"concept:jumong-crosses-on-turtles-02": {
+			"hidden": true
+		},
+		"concept:sosuno-binds-jumong-cut-01": {
+			"hidden": true
+		},
+		"concept:queen-hu-deck-at-sea-01": {
+			"hidden": true
+		},
+		"concept:queen-hu-feast-fire-01": {
+			"hidden": true
+		},
+		"concept:queen-hu-lotus-pool-01": {
+			"hidden": true
+		},
+		"concept:queen-hu-arrives-01": {
+			"hidden": true
+		},
+		"concept:queen-hu-night-shore-01": {
+			"title": "Queen Heo"
+		},
+		"concept:she-leads-the-dance-01": {
+			"hidden": true
+		},
+		"concept:sanbangduk-back-to-the-cliff-01": {
+			"hidden": true
+		},
+		"concept:heaven-earth-king-descends-02": {
+			"rank": 490.75,
+			"sub": "opening"
+		},
+		"concept:dangun-white-robe-sheepskin-01": {
+			"rank": 91.5
+		},
+		"concept:the-warden-walks-the-rows-01": {
+			"hidden": true
+		},
+		"concept:burning-fleet-naju-01": {
+			"hidden": true
+		},
+		"concept:gungye-falls-b03": {
+			"hidden": true
+		},
+		"concept:last-poem-gayasan-01": {
+			"hidden": true
+		},
+		"concept:cheoyong-dances-01": {
+			"hidden": true
+		},
+		"concept:bidam-forest-duel-02": {
+			"grade": 3
+		},
+		"concept:gesomun-five-swords-01": {
+			"hidden": true
+		},
+		"concept:gesomun-five-swords-02": {
+			"layers": [
+				{
+					"color": "#ff0909",
+					"opacity": 40,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:hwangsan-field-b-02": {
+			"layers": [
+				{
+					"color": "#ffad01",
+					"opacity": 100,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:sunduk-star-tower-01": {
+			"layers": [
+				{
+					"color": "#5764f0",
+					"opacity": 61,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:bidam-horse-vigil-01": {
+			"layers": [
+				{
+					"color": "#350eab",
+					"opacity": 52,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:haemosu-waterfall-01": {
+			"layers": [
+				{
+					"color": "#ff0000",
+					"opacity": 46,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:the-sun-stands-in-the-river-01": {
+			"hidden": true
+		},
+		"concept:biryu-tastes-the-water-01": {
+			"hidden": true
+		},
+		"concept:king-on-the-peak-01": {
+			"layers": [
+				{
+					"color": "#c82e2e",
+					"opacity": 50,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:gyebek-breaks-the-ground-01": {
+			"hidden": true
+		},
+		"concept:gesomun-fights-the-reapers-01": {
+			"layers": [
+				{
+					"color": "#c82e2e",
+					"opacity": 100,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:soldier-full-of-arrows-01": {
+			"layers": [
+				{
+					"color": "#0818ff",
+					"opacity": 31,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:first-mountains-sword-01": {
+			"hidden": true
+		},
+		"concept:first-hearth-taebaek-01": {
+			"hidden": true
+		},
+		"concept:mugwort-in-moonlight-01": {
+			"rank": 488.38671875,
+			"title": "Cave",
+			"sub": "opening"
+		},
+		"concept:three-seams-of-light-01": {
+			"rank": 289.875
+		},
+		"concept:first-mountains-sword-02": {
+			"rank": 360.9375
+		},
+		"concept:twins-shoot-the-extra-sun-01": {
+			"rank": 442.25,
+			"sub": "hwanung"
+		},
+		"concept:heaven-earth-king-lightning-01": {
+			"rank": 488.328125,
+			"sub": "opening"
+		},
+		"concept:hwanung-under-sandalwood-01": {
+			"rank": 488.396484375,
+			"sub": "opening"
+		},
+		"concept:ungnyeo-leaves-the-cave-01": {
+			"hidden": true
+		},
+		"concept:mugwort-in-moonlight-02": {
+			"hidden": true
+		},
+		"concept:the-hundred-days-01": {
+			"hidden": true
+		},
+		"concept:lone-tree-taebaek-ridge-01": {
+			"rank": 488.4013671875,
+			"sub": "opening"
+		},
+		"concept:march-first-seoul-01": {
+			"title": "Mansae"
+		},
+		"concept:march-first-seoul-02": {
+			"hidden": true
+		},
+		"concept:the-coat-string-02": {
+			"hidden": true
+		},
+		"concept:munhee-torn-coat-string-03": {
+			"hidden": true
+		},
+		"concept:the-annals-on-the-bridge-01": {
+			"hidden": true
+		},
+		"concept:talking-to-the-crack-01": {
+			"hidden": true
+		},
+		"concept:the-ghost-bridge-01": {
+			"year": null,
+			"rank": 181.5,
+			"title": "Ghost Bridge",
+			"era": "hwarang",
+			"sub": "first",
+			"layers": [
+				{
+					"color": "#004cff",
+					"opacity": 30,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:hwarang-flutes-sacred-mountains-01": {
+			"layers": [
+				{
+					"color": "#1e71d5",
+					"opacity": 30,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:the-envoys-of-the-world-01": {
+			"hidden": true
+		},
+		"concept:the-men-from-fulin-01": {
+			"hidden": true
+		},
+		"concept:waiting-for-the-emperor-01": {
+			"hidden": true
+		},
+		"concept:golhwa-checks-the-shave-01": {
+			"hidden": true
+		},
+		"concept:golhwa-checks-the-shave-03": {
+			"hidden": true
+		},
+		"concept:golhwa-checks-the-shave-02": {
+			"hidden": true
+		},
+		"concept:sea-tomb-gameunpo-01": {
+			"hidden": true
+		},
+		"concept:myeongnyang-thirteen-ships-b01": {
+			"grade": 3,
+			"title": "Smoking"
+		},
+		"concept:eulmi-moment-before-02": {
+			"hidden": true
+		},
+		"concept:harbin-platform-02": {
+			"hidden": true
+		},
+		"concept:harbin-platform-04": {
+			"hidden": true
+		},
+		"concept:the-frog-02": {
+			"hidden": true
+		},
+		"concept:the-frog-03": {
+			"hidden": true
+		},
+		"concept:the-frog-04": {
+			"hidden": true
+		},
+		"concept:south-1947-01": {
+			"hidden": true
+		},
+		"concept:goguryeo-rides-the-silence-01": {
+			"hidden": true
+		},
+		"concept:the-princess-cuts-the-drum-01": {
+			"hidden": true
+		},
+		"concept:sambyeolcho-jindo-02": {
+			"hidden": true
+		},
+		"concept:sambyeolcho-jindo-01": {
+			"hidden": true
+		},
+		"concept:three-banners-iricheon-01": {
+			"hidden": true
+		},
+		"concept:crown-prince-leaves-b03": {
+			"hidden": true
+		},
+		"concept:gungye-falls-b01": {
+			"hidden": true
+		},
+		"concept:crown-prince-leaves-b02": {
+			"hidden": true
+		},
+		"concept:prince-in-hemp-02": {
+			"hidden": true
+		},
+		"concept:hu-princess-in-purple-01": {
+			"title": "Princess of Ayuta"
+		},
+		"concept:dangun-raises-the-first-throne-01": {
+			"hidden": true
+		},
+		"concept:the-extinction-flower-01": {
+			"hidden": true
+		},
+		"concept:blooms-for-the-grain-goddess-01": {
+			"hidden": true
+		},
+		"concept:the-children-water-the-rows-01": {
+			"hidden": true
+		},
+		"concept:kangrim-meets-mujangsung-01": {
+			"hidden": true
+		},
+		"concept:kangrim-reads-the-warrant-01": {
+			"hidden": true
+		},
+		"concept:twins-shoot-the-extra-sun-02": {
+			"hidden": true
+		},
+		"concept:hwanung-descent-taebaek-01": {
+			"hidden": true
+		},
+		"concept:sadaham-basin-rain-02": {
+			"hidden": true
+		},
+		"concept:sadaham-basin-rain-01": {
+			"hidden": true
+		},
+		"concept:jinheung-the-cloud-01": {
+			"hidden": true
+		},
+		"concept:yushin-seven-stars-on-his-back-01": {
+			"hidden": true
+		},
+		"concept:night-on-the-bank-01": {
+			"title": "I Like You, Kid",
+			"layers": [
+				{
+					"color": "#ffac00",
+					"opacity": 55,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:yushin-splits-the-stone-01": {
+			"hidden": true
+		},
+		"concept:the-inner-room-02": {
+			"title": "Death of Gotaso and Pumsuk"
+		},
+		"concept:narims-counsel-before-the-road-north-01": {
+			"hidden": true
+		},
+		"concept:the-earth-mound-02": {
+			"hidden": true
+		},
+		"concept:bidams-heavenly-horse-sword-01": {
+			"hidden": true
+		},
+		"concept:gyebek-exile-on-tamla-01": {
+			"hidden": true
+		},
+		"concept:gyebek-farewell-01": {
+			"layers": [
+				{
+					"color": "#ff8c00",
+					"opacity": 73,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:gwanchang-before-the-charge-01": {
+			"layers": [
+				{
+					"color": "#0364ff",
+					"opacity": 44,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:gwanchang-rides-out-01": {
+			"layers": [
+				{
+					"color": "#009ffb",
+					"opacity": 62,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:wonhyos-night-01": {
+			"layers": [
+				{
+					"color": "#0048ff",
+					"opacity": 60,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:yushin-on-the-white-horse-01": {
+			"layers": [
+				{
+					"color": "#00a1ff",
+					"opacity": 73,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:gesomun-faces-the-reapers-01": {
+			"layers": [
+				{
+					"color": "#ff0000",
+					"opacity": 66,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:black-dragon-01": {
+			"layers": [
+				{
+					"color": "#000000",
+					"opacity": 45,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:red-dragon-01": {
+			"layers": [
+				{
+					"color": "#9b0303",
+					"opacity": 41,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:blue-dragon-02": {
+			"hidden": true
+		},
+		"concept:white-dragon-qibi-heli-01": {
+			"layers": [
+				{
+					"color": "#ffffff",
+					"opacity": 49,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:black-dragon-02": {
+			"hidden": true
+		},
+		"concept:blue-dragon-03": {
+			"hidden": true
+		},
+		"concept:the-secretariat-01": {
+			"layers": [
+				{
+					"color": "#ff8b4c",
+					"opacity": 61,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:six-chiefs-red-egg-01": {
+			"layers": [
+				{
+					"color": "#1100ff",
+					"opacity": 82,
+					"blend": "hue"
+				}
+			]
+		},
+		"concept:the-ghost-bridge-02": {
+			"hidden": true
+		},
+		"concept:the-five-precepts-01": {
+			"hidden": true
+		},
+		"concept:gildal-on-the-south-road-01": {
+			"hidden": true
+		},
+		"concept:three-sisters-warn-yushin-01": {
+			"hidden": true
+		},
+		"concept:red-banners-in-snow-01": {
+			"year": 632,
+			"rank": 16.5,
+			"era": null,
+			"sub": null
+		},
+		"concept:silla-half-moon-palace-01": {
+			"layers": [
+				{
+					"color": "#2e73c8",
+					"opacity": 100,
+					"blend": "overlay"
+				}
+			]
+		},
+		"concept:the-last-morning-02": {
+			"layers": [
+				{
+					"color": "#0059ff",
+					"opacity": 46,
+					"blend": "soft-light"
+				}
+			]
+		},
+		"concept:shanghai-moment-before-01": {
+			"hidden": true
+		},
+		"concept:the-chariot-over-the-river-01": {
+			"hidden": true
+		},
+		"concept:the-lady-lifts-his-chin-02": {
+			"title": "Sky Father"
+		},
+		"concept:the-white-blossom-at-the-well-01": {
+			"title": "The Two Saints"
+		},
+		"concept:the-prow-toward-gaya-01": {
+			"grade": 2,
+			"title": "Princess of Ayuta"
+		},
+		"concept:the-lady-of-the-right-view-01": {
+			"title": "Jeonggyun Moju"
+		},
+		"concept:five-years-on-tamla-01": {
+			"grade": 1,
+			"title": "Training on Tamla"
+		},
+		"concept:samsin-picks-a-life-flower-02": {
+			"grade": 3,
+			"title": "Samsin Plucks a Life Flower"
+		},
+		"concept:sobyul-shoots-down-the-second-moon-03": {
+			"grade": 3
+		},
+		"concept:sobyul-shoots-down-the-second-moon-02": {
+			"hidden": true
+		},
+		"concept:jumong-and-sosuno-by-lantern-light-01": {
+			"title": "Jumong and Sosuno"
+		},
+		"concept:asleep-in-her-lap-01": {
+			"title": "Haemosu with a Maiden"
+		},
+		"concept:the-gift-by-the-river-01": {
+			"title": "Haemosu at the River"
+		},
+		"concept:she-leads-the-dance-02": {
+			"title": "Life and Death"
+		},
+		"concept:the-dragon-lady-waits-03": {
+			"title": "We'll See About That"
+		},
+		"concept:carried-down-the-ridge-01": {
+			"grade": 2,
+			"title": "Sky and Mountain"
+		},
+		"concept:bari-at-the-spring-gate-03": {
+			"title": "Bari and Mujangsung"
+		},
+		"concept:bidam-in-the-rain-01": {
+			"title": "Lord Bidam"
+		},
+		"concept:narims-counsel-before-the-road-north-03": {
+			"title": "The Three Goddesses"
+		},
+		"concept:hyulle-watches-longest-03": {
+			"hidden": true
+		},
+		"concept:five-crow-blades-01": {
+			"hidden": true
+		},
+		"concept:mud-and-wooden-swords-01": {
+			"title": "Duel #106"
+		},
+		"concept:the-state-shaman-calls-the-gods-01": {
+			"hidden": true
+		},
+		"concept:golhwa-checks-the-shave-04": {
+			"title": "Goddess Squat"
+		},
+		"concept:narims-counsel-before-the-road-north-02": {
+			"hidden": true
+		},
+		"concept:hyulle-watches-longest-04": {
+			"title": "The Three Maidens"
+		},
+		"concept:the-cheap-screen-02": {
+			"hidden": true
+		},
+		"concept:the-peonies-without-bees-01": {
+			"title": "Princess Dukman"
+		},
+		"concept:the-dragon-lady-waits-01": {
+			"rank": 526
+		},
+		"concept:the-extinction-flower-02": {
+			"hidden": true
+		},
+		"concept:haemosus-sun-chariot-03": {
+			"title": "The Almighty Sun God"
+		},
+		"concept:under-the-willow-in-the-rain-01": {
+			"title": "Divine Love"
+		},
+		"concept:under-the-cloak-02": {
+			"title": "Hodong and Nakrang"
+		},
+		"concept:bul-flings-the-river-of-flame-01": {
+			"title": "Fire"
+		},
+		"concept:elemental-sages-make-the-sky-01": {
+			"rank": 124.5,
+			"title": "Elemental Sages"
+		},
+		"concept:ure-hurls-the-thunderbolt-01": {
+			"title": "Thunder"
+		},
+		"concept:bi-tilts-the-gourd-01": {
+			"title": "Rain"
+		},
+		"concept:gurum-on-the-highest-summit-01": {
+			"title": "Clouds"
+		},
+		"concept:byurak-strikes-the-lone-tree-01": {
+			"title": "Lightning"
+		},
+		"concept:bul-at-the-source-of-the-fire-01": {
+			"rank": 119.5,
+			"title": "Bul, Lord of Fire"
+		},
+		"concept:bul-overhead-01": {
+			"rank": 116.5,
+			"title": "Firestorm"
+		},
+		"concept:bul-the-falling-comet-01": {
+			"rank": 118
+		},
+		"concept:gurum-among-the-cloud-mountains-01": {
+			"title": "Gurum, Sage of Clouds"
+		},
+		"concept:bi-under-the-downpour-01": {
+			"title": "Downpour"
+		},
+		"concept:baram-in-the-whirlwind-01": {
+			"title": "Hurricane"
+		},
+		"concept:byurak-rides-the-bolt-01": {
+			"title": "Byurak, Warrior of Lightning"
+		},
+		"concept:elemental-warriors-make-the-sun-01": {
+			"title": "Elemental Warriors"
+		},
+		"concept:sandalwood-tree-streamers-02": {
+			"hidden": true
 		}
 	}
 }
