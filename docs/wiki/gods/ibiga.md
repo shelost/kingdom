@@ -15,23 +15,23 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 
 ## What it is
 
-- Arc: Made in Hanul by Hwanung’s three Elemental Sages, Pungbek, Usa and Unsa, of wind, rain and cloud: their son in all but birth. God of the sky under Sobyul’s 이승 — Class II beside Haemosu (sun) and the Samsin (life). Below Heaven’s lordship, beside the mountain’s claim. He descends to the Lady of the Right View’s ridge and cannot leave; Gaya’s eggs are born of that overnight sovereignty. Territorial weather: the deep blue over the ridge is his.
+- Arc: Made in Hanul by Hwanung’s three Elemental Sages, Baram, Bí and Gurum, of wind, rain and cloud: their son in all but birth. God of the sky under Sobyul’s 이승 — Class II beside Haemosu (sun) and the Samsin (life). Below Heaven’s lordship, beside the mountain’s claim. He descends to the Lady of the Right View’s ridge and cannot leave; Gaya’s eggs are born of that overnight sovereignty. Territorial weather: the deep blue over the ridge is his.
 - Realm: Sky.
 - Nature: Optimistic life-god energy with a sensual, flirty edge — weather as seduction. Extroverted and carefree; less jock than Haemosu, less bluntly carnal than Samsin.
 - Temperament: sensual; flirty; optimistic life-god; extroverted; carefree weather; sky hunger
 
 ## Timeline
 
-- Made by the three Elemental Sages, Pungbek, Usa and Unsa, of wind, rain and cloud.
+- Made by the three Elemental Sages, Baram, Bí and Gurum, of wind, rain and cloud.
 - Sees the Lady of the Right View on her ridge from the sky; comes down; two sons are born of that night.
 
 ## Links
 
 ### Family
 
-- [[pungbaek|Pungbek]] (Maker)
-- [[usa|Usa]] (Maker)
-- [[unsa|Unsa]] (Maker)
+- [[pungbaek|Baram]] (Maker)
+- [[usa|Bí]] (Maker)
+- [[unsa|Gurum]] (Maker)
 
 ### Bonds
 
@@ -52,9 +52,9 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 - [[heaven|Sky]]
 - [[hwanung|Hwanung]]
 - [[divineministers|The Elemental Sages]]
-- [[pungbaek|Pungbek]]
-- [[usa|Usa]]
-- [[unsa|Unsa]]
+- [[pungbaek|Baram]]
+- [[usa|Bí]]
+- [[unsa|Gurum]]
 - [[godfather|God]]
 - [[sobyeol|Sobyul]]
 - [[living_world|Living World]]
@@ -65,12 +65,12 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 
 ### Often in the same episodes
 
+- [[unsa|Gurum]] (3 episodes)
 - [[bidam|Bidam]] (2 episodes)
 - [[daegaya|Great Gaya]] (2 episodes)
 - [[geumgwan|Golden Gaya]] (2 episodes)
 - [[heohwangok|Queen Hu]] (2 episodes)
-- [[hwadeok|Hwaduk]] (2 episodes)
-- [[surabol|Surabol]] (2 episodes)
+- [[hwadeok|Bul]] (2 episodes)
 
 ## In the story (3 episodes)
 
@@ -87,4 +87,4 @@ Sky. Looked down from the sky, saw her guarding the mountain, and could not keep
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
 
-- [[pungbaek|Pungbek]], [[usa|Usa]] and [[unsa|Unsa]] made him; he is their one creation.
+- [[pungbaek|Baram]], [[usa|Bí]] and [[unsa|Gurum]] made him; he is their one creation.

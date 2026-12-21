@@ -47,7 +47,7 @@ wiki: /wiki?id=talhae
 - [[ajinpo|Ajinpo]]
 - [[aejin|Grandma Ajin]]
 - [[suro|King Suro]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[heohwangok|Queen Hu]]
 - [[hogong|Hogong]]
 - [[namhae|King Namhae]]

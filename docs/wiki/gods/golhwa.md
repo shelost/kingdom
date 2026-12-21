@@ -39,7 +39,7 @@ Goddess of Mt. Golhwa · Youngest of the three. Youngest — body talk, bad joke
 ### Named in its entry
 
 - [[samsin|Samsin]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[yushin|Kim Yushin]]
 - [[narim|Narim]]
 

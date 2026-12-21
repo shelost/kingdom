@@ -45,7 +45,7 @@ Left. Right. How many. Now. He can see. He cannot shoot. They made a language ou
 ### Named in its entry
 
 - [[cheon|Kim Cheon]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[begun|Begun]]
 
 ## Rules

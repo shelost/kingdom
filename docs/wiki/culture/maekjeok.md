@@ -25,7 +25,7 @@ The Maek roast. Meat seasoned before it meets the fire, and each man cuts his ow
 
 ### Named in its entry
 
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[nation-goguryeo|Goguryeo]]
 - [[namhan|The Southerners (Namhan)]]
 - [[nation-tang|the West]]

@@ -145,7 +145,7 @@ const POSTS: Record<string, Post> = {
  * The order the gods joined the pantheon, earliest first, read from the tales.
  * Hannim is 0001, Hwanung 0002, the Heaven–Earth King 0003. The two suns come
  * with him (Haemosu, then the extra sun who becomes Haewonmek, long before
- * Yumla), then Sara, the Furies and the gate-keeper who was Hwadeok, the twins
+ * Yumla), then Sara, the Furies and the gate-keeper who was Bul, the twins
  * and their realms, Sulmun's island, Yumla and his court, Samsin's cluster with
  * her three daughters, the Joseon line, the Tamla tales, the Amnok and the
  * founders, Gaya, and last Cheoyong (Heongang's reign). The staff number is the

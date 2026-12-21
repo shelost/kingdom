@@ -51,7 +51,7 @@ Nando. He can see. He cannot shoot. He talks in numbers.
 
 ### Named in its entry
 
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[begun|Begun]]
 - [[hwarang|The Hwarang]]
 

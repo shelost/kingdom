@@ -49,7 +49,7 @@ Royal Guild of bronze and gold. They cast the mountain of the immortals in one p
 - [[incenseburner|The Gilt-Bronze Incense Burner of Baekje]]
 - [[sobi|Queen Buyeo]]
 - [[baekyeonsu|Baek Yeonsu]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[asuka|Asuka]]
 - [[sabi|Sabi]]
 

@@ -61,7 +61,7 @@ Goguryeo’s council of Commanders. Commanders (대가) under a Grand Commander 
 
 - [[gesomun|Yeon Gesomun]] (8 episodes)
 - [[pyongyang|Pyongyang]] (8 episodes)
-- [[hwadeok|Hwaduk]] (6 episodes)
+- [[hwadeok|Bul]] (6 episodes)
 - [[dosuryu|Yeon Soryu]] (4 episodes)
 - [[gusesa|Yeon Gusesa]] (4 episodes)
 - [[han|Hangaram]] (4 episodes)

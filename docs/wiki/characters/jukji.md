@@ -73,7 +73,7 @@ First Premier (중시) of the Royal Secretariat. True Bone Hwarang of Class 74 �
 ### Often in the same episodes
 
 - [[chunchu|King Muyeol]] (6 episodes)
-- [[hwadeok|Hwaduk]] (6 episodes)
+- [[hwadeok|Bul]] (6 episodes)
 - [[munmu|King Munmu]] (6 episodes)
 - [[gesomun|Yeon Gesomun]] (5 episodes)
 - [[hwarang|The Hwarang]] (5 episodes)

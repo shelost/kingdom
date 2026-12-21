@@ -158,7 +158,7 @@ const CLUSTERS: Cluster[] = [
 	{
 		key: 'sages',
 		realm: 'sky',
-		label: { en: 'Elemental Sages', ko: '풍백 · 우사 · 운사' },
+		label: { en: 'Elemental Sages', ko: '바람 · 비 · 구름' },
 		x: 900,
 		y: 252,
 		ids: ['pungbaek', 'usa', 'unsa']

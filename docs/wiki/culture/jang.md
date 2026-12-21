@@ -29,7 +29,7 @@ Fermenting: what the Samhan kitchen is built on. Soy paste, salted fish, wine. G
 - [[nation-goguryeo|Goguryeo]]
 - [[era-three|Three Kingdoms]]
 - [[sinmun|Kim Jeongmyeong]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[hwa|Huaxia]]
 
 ## Rules

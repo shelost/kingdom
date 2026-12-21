@@ -67,7 +67,7 @@ First queen of Golden Gaya. Sailed in from a country nobody had heard of, and ke
 - [[bidam|Bidam]] (3 episodes)
 - [[geumgwan|Golden Gaya]] (3 episodes)
 - [[han|Hangaram]] (3 episodes)
-- [[hwadeok|Hwaduk]] (3 episodes)
+- [[hwadeok|Bul]] (3 episodes)
 
 ## In the story (5 episodes)
 

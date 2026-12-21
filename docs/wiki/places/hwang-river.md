@@ -35,7 +35,7 @@ The middle of the three. Yellow water between the White and the Red on the road 
 ### Often in the same episodes
 
 - [[alji|Kim Alji]] (2 episodes)
-- [[hwadeok|Hwaduk]] (2 episodes)
+- [[hwadeok|Bul]] (2 episodes)
 - [[jayi|Jahee]] (2 episodes)
 - [[yodong|Yodong]] (2 episodes)
 

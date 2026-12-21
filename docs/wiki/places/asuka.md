@@ -39,7 +39,7 @@ City / Fortress. the East’s court. Jesang walks into it as a traitor and asks 
 ### Often in the same episodes
 
 - [[abe|Abe no Hirafu]] (2 episodes)
-- [[hwadeok|Hwaduk]] (2 episodes)
+- [[hwadeok|Bul]] (2 episodes)
 - [[jesang|Park Momal]] (2 episodes)
 - [[pung|Prince Pung]] (2 episodes)
 - [[sabi|Sabi]] (2 episodes)

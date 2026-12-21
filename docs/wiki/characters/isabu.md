@@ -44,7 +44,7 @@ General of Silla. Took an island with wooden lions, and Gaya with a white banner
 - [[surabol|Surabol]] (5 episodes)
 - [[hwarang|The Hwarang]] (4 episodes)
 - [[alchun|Alchun]] (3 episodes)
-- [[hwadeok|Hwaduk]] (3 episodes)
+- [[hwadeok|Bul]] (3 episodes)
 - [[jinheung|Kim Sumek]] (3 episodes)
 - [[mugwan|Mugwan]] (3 episodes)
 

@@ -1,10 +1,10 @@
 ---
 id: byeorak
 name: "Byurak"
-korean: 벼락장군
+korean: 벼락
 ---
 
-# Byurak 벼락장군: what always holds
+# Byurak 벼락: what always holds
 
 Elemental Warrior, Tamla. Read this before writing or drawing Byurak. Wiki profile: `/wiki?id=byeorak`.
 

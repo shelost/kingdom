@@ -2,13 +2,13 @@
 id: byeorak
 kind: god
 name: "Byurak"
-korean: "벼락장군"
+korean: "벼락"
 kingdom: tamla
 aliases: ["Byurak the Lightning", "the Lightning", "Lightning General", "Thunder Marshal", "Thunder General", "Byeorak", "벼락장군"]
 wiki: /wiki?id=byeorak
 ---
 
-# Byurak 벼락장군
+# Byurak 벼락
 
 Elemental Warrior. Married to the thunder, and already on her side of the field when he arrives.
 
@@ -18,11 +18,11 @@ Elemental Warrior. Married to the thunder, and already on her side of the field 
 
 - Arc: 「천지왕본풀이」: with her husband, breaks Sumyung Jangja’s hired men. She is in place first.
 - Realm: Hanul · the Heaven–Earth King’s warriors.
-- Nature: Byeorak Janggun, the lightning general: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so. With her husband and Hwaduk she made Haemosu, the sun: the flash was hers. (That the three warriors made the sun is the chronicle’s.)
+- Nature: Byurak, General of Lightning: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so. With her husband and Bul she made Haemosu, the sun: the flash was hers. (That the three warriors made the sun is the chronicle’s.) Fun fact: the rites call her 벼락장군 (Byeorak Janggun), the lightning general; 벼락 is the Korean word, the title after it is Chinese-made, and she goes by Byurak alone.
 
 ## Timeline
 
-- With Uré and Hwaduk, makes Haemosu, the sun, of lightning, thunder and fire.
+- With Uré and Bul, makes Haemosu, the sun, of lightning, thunder and fire.
 - With Uré the Thunder, breaks the scoundrel’s men.
 
 ## Links
@@ -47,7 +47,7 @@ Elemental Warrior. Married to the thunder, and already on her side of the field 
 - [[heavenearthking|Heaven–Earth King]]
 - [[resource-gold|Gold]]
 - [[beongae|Uré]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[haemosu|Haemosu]]
 
 ## In the story (1 episode)

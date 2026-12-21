@@ -29,7 +29,7 @@ The warm floor. Fire under the stones. People sit, eat and sleep on the floor, a
 - [[nation-tang|the West]]
 - [[nation-goguryeo|Goguryeo]]
 - [[changan|Chang’an]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[hwa|Huaxia]]
 - [[wa|Yamato]]
 

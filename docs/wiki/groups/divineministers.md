@@ -2,15 +2,15 @@
 id: divineministers
 kind: group
 name: "The Elemental Sages"
-korean: "풍백·우사·운사"
+korean: "바람·비·구름"
 kingdom: joseon
 aliases: ["Elemental Sages", "Three Elemental Sages", "Three Sages", "Hwanung’s Sages", "Sages", "풍백 우사 운사", "Wind, Rain and Clouds"]
 wiki: /wiki?id=divineministers
 ---
 
-# The Elemental Sages 풍백·우사·운사
+# The Elemental Sages 바람·비·구름
 
-Hwanung’s sages, whom he made, and who bring wind, rain and clouds to earth. Pungbek, Usa and Unsa — the wind, the rain and the clouds. Each brings their element down to earth.
+Hwanung’s sages, whom he made, and who bring wind, rain and clouds to earth. Baram, Bí and Gurum — the wind, the rain and the clouds. Each brings their element down to earth.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
@@ -22,9 +22,9 @@ Hwanung’s sages, whom he made, and who bring wind, rain and clouds to earth. P
 
 ### Members
 
-- [[pungbaek|Pungbek]]
-- [[usa|Usa]]
-- [[unsa|Unsa]]
+- [[pungbaek|Baram]]
+- [[usa|Bí]]
+- [[unsa|Gurum]]
 
 ### Nation
 
@@ -33,9 +33,9 @@ Hwanung’s sages, whom he made, and who bring wind, rain and clouds to earth. P
 ### Named in its entry
 
 - [[hwanung|Hwanung]]
-- [[pungbaek|Pungbek]]
-- [[usa|Usa]]
-- [[unsa|Unsa]]
+- [[pungbaek|Baram]]
+- [[usa|Bí]]
+- [[unsa|Gurum]]
 - [[divinewarriors|The Elemental Warriors]]
 - [[heavenearthking|Heaven–Earth King]]
 - [[ibiga|Ibiga]]

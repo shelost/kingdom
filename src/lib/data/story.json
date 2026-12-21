@@ -157868,7 +157868,7 @@
 						"action": true,
 						"tone": "#3E79E4",
 						"at": "He waits until she is at his shoulder.",
-						"alt": "Lightning waits until Thunder is at his shoulder",
+						"alt": "Thunder waits until Lightning is at his shoulder",
 						"people": [
 							"beongae",
 							"byeorak"
@@ -158700,8 +158700,8 @@
 					{
 						"kind": "card",
 						"person": "beongae",
-						"caption": "Lightning. He does not start until his wife is beside him.",
-						"ko": "번개. 아내가 옆에 서기 전에는 시작하지 않는다.",
+						"caption": "Thunder. He does not start until his wife is beside him.",
+						"ko": "우레. 아내가 옆에 서기 전에는 시작하지 않는다.",
 						"still": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hek-married-storm.jpg?v=1794202718892"
 					},
 					{
@@ -158720,8 +158720,8 @@
 					{
 						"kind": "card",
 						"person": "byeorak",
-						"caption": "Thunder. Married to the lightning, and already on her side of the field.",
-						"ko": "벼락. 번개의 아내이고, 제 쪽에는 이미 서 있다.",
+						"caption": "Lightning. Married to the thunder, and already on her side of the field.",
+						"ko": "벼락. 우레의 아내이고, 제 쪽에는 이미 서 있다.",
 						"still": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hek-married-storm.jpg?v=1794202718892"
 					},
 					{
@@ -166359,8 +166359,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Kangrim has heard it three times. He still has no face for it. This is the man who burned nine storehouses, and the field beside them. The sky called him Hwadeok then. His work was fire. The rank was taken. The next one was not said. They sat what remained on this gate.",
-						"ko": "강림은 그 이름을 세 번 들었다. 얼굴은 아직 없다. 곳간 아홉과 그 옆의 밭을 태운 자다. 하늘이 화덕이라 부르던 때다. 하는 일은 불이었다. 직책은 거둬 갔다. 다음 직책은 말하지 않았다. 남은 것을 이 문에 앉혔다."
+						"html": "Kangrim has heard it three times. He still has no face for it. This is the man who burned nine storehouses, and the field beside them. The sky called him Bul then. His work was fire. The rank was taken. The next one was not said. They sat what remained on this gate.",
+						"ko": "강림은 그 이름을 세 번 들었다. 얼굴은 아직 없다. 곳간 아홉과 그 옆의 밭을 태운 자다. 하늘이 불이라 부르던 때다. 하는 일은 불이었다. 직책은 거둬 갔다. 다음 직책은 말하지 않았다. 남은 것을 이 문에 앉혔다."
 					},
 					{
 						"kind": "p",

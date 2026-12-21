@@ -1,15 +1,14 @@
 ---
 id: usa
 kind: god
-name: "Usa"
-korean: "우사"
-hanja: "雨師"
+name: "Bí"
+korean: "비"
 kingdom: joseon
-aliases: ["U-sa", "Master of Rain", "Rain Master", "우사", "雨師"]
+aliases: ["Usa", "U-sa", "Master of Rain", "Rain Master", "우사", "雨師"]
 wiki: /wiki?id=usa
 ---
 
-# Usa 우사
+# Bí 비
 
 Elemental Sage. The second of Hwanung’s three sages. She decides which fields drink.
 
@@ -19,12 +18,12 @@ Elemental Sage. The second of Hwanung’s three sages. She decides which fields 
 
 - Arc: Samguk Yusa 1: comes down with Hwanung to Mount Taebek, one of the three by whom he keeps the three hundred and sixty human matters. In the chronicle she keeps the grain-rains of the Samhan, and the farmers who pray for rain are, without knowing her name, praying to her. Hwanung made her, with the wind and the clouds; and of the three of them came Ibiga, the sky. (That Hwanung made her, and Ibiga’s making, are the chronicle’s.)
 - Realm: Hanul · Hwanung’s sages.
-- Nature: Usa, the Master of Rain: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A woman in rain-dark blue-green, hair loose and always wet at the ends, with a gourd dipper (표주박) at her hip that never empties. The grain matters were Hwanung’s first charge, and rain is the half of grain that no farmer can make. (Record: the Samguk Yusa names the Master of Rain among those who came down with Hwanung. That she is a woman, and her look, are the chronicle’s.)
+- Nature: Bí, Sage of Rain: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A woman in rain-dark blue-green, hair loose and always wet at the ends, with a gourd dipper (표주박) at her hip that never empties. The grain matters were Hwanung’s first charge, and rain is the half of grain that no farmer can make. (Record: the Samguk Yusa names the Master of Rain among those who came down with Hwanung. That she is a woman, and her look, are the chronicle’s.) Fun fact: the old books call her 우사 (雨師, Usa), the Master of Rain; Samguk Yusa names her so. That name is Chinese-made, and she does not go by it.
 
 ## Timeline
 
 - Made by Hwanung in Hanul, the second of his three sages.
-- With Pungbek and Unsa, makes Ibiga, the sky, of wind, rain and cloud.
+- With Baram and Gurum, makes Ibiga, the sky, of wind, rain and cloud.
 - Comes down with Hwanung to Mount Taebek. (Samguk Yusa)
 
 ## Links
@@ -49,8 +48,8 @@ Elemental Sage. The second of Hwanung’s three sages. She decides which fields 
 - [[ibiga|Ibiga]]
 - [[heaven|Sky]]
 - [[divineministers|The Elemental Sages]]
-- [[pungbaek|Pungbek]]
-- [[unsa|Unsa]]
+- [[pungbaek|Baram]]
+- [[unsa|Gurum]]
 
 ## Rules
 

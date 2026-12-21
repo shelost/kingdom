@@ -81,8 +81,8 @@ Lord of the Life Realm. Class I of 삼계 — cheated for the living world after
 - [[living_world|Living World]] (4 episodes)
 - [[gyebek|Gyebek]] (3 episodes)
 - [[heavenearthking|Heaven–Earth King]] (3 episodes)
+- [[pungbaek|Baram]] (3 episodes)
 - [[samsin|Samsin]] (3 episodes)
-- [[underworld|Underworld]] (3 episodes)
 
 ## In the story (5 episodes)
 

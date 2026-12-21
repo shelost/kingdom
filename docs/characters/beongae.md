@@ -1,10 +1,10 @@
 ---
 id: beongae
 name: "Uré"
-korean: 우레사자
+korean: 우레
 ---
 
-# Uré 우레사자: what always holds
+# Uré 우레: what always holds
 
 Elemental Warrior, Tamla. Read this before writing or drawing Uré. Wiki profile: `/wiki?id=beongae`.
 

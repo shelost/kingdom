@@ -43,7 +43,7 @@ Counted the quiet gate, then the ridge — held in the Pine Kingdom until the sh
 - [[yushin|Kim Yushin]] (9 episodes)
 - [[gesomun|Yeon Gesomun]] (8 episodes)
 - [[munmu|King Munmu]] (8 episodes)
-- [[hwadeok|Hwaduk]] (7 episodes)
+- [[hwadeok|Bul]] (7 episodes)
 
 ## In the story (19 episodes)
 

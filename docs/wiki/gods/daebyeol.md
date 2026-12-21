@@ -83,7 +83,7 @@ Lord of the Death Realm. Class I of 삼계 — inherited 저승 after Father ret
 - [[kangrim|Kangrim]] (3 episodes)
 - [[living_world|Living World]] (3 episodes)
 - [[samsin|Samsin]] (3 episodes)
-- [[western_flower_field|Western Flower Field]] (3 episodes)
+- [[unsa|Gurum]] (3 episodes)
 
 ## In the story (5 episodes)
 

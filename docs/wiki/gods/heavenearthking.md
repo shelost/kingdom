@@ -68,10 +68,10 @@ Retired Class I — once held all three realms under Hannim. Class I · retired 
 
 - [[daebyeol|Daebyul]] (3 episodes)
 - [[gyebek|Gyebek]] (3 episodes)
+- [[pungbaek|Baram]] (3 episodes)
 - [[sobyeol|Sobyul]] (3 episodes)
 - [[yuridora|Yuri Dora]] (3 episodes)
 - [[bloodhounds|The Bloodhounds]] (2 episodes)
-- [[hwanin|Hannim]] (2 episodes)
 
 ## In the story (4 episodes)
 

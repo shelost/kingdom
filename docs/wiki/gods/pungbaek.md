@@ -1,15 +1,14 @@
 ---
 id: pungbaek
 kind: god
-name: "Pungbek"
-korean: "풍백"
-hanja: "風伯"
+name: "Baram"
+korean: "바람"
 kingdom: joseon
-aliases: ["Pungbaek", "Pung-baek", "Earl of the Wind", "Lord of the Wind", "풍백", "風伯"]
+aliases: ["Pungbek", "Pungbaek", "Pung-baek", "Earl of the Wind", "Lord of the Wind", "풍백", "風伯"]
 wiki: /wiki?id=pungbaek
 ---
 
-# Pungbek 풍백
+# Baram 바람
 
 Elemental Sage. The first of Hwanung’s three sages. He goes down ahead, so the mountain knows who is coming.
 
@@ -19,12 +18,12 @@ Elemental Sage. The first of Hwanung’s three sages. He goes down ahead, so the
 
 - Arc: Samguk Yusa 1, the founding of Gojoseon: Hwanung comes down under the sacred sandalwood on Mount Taebek with three thousand followers, and with the Earl of the Wind, the Master of Rain and the Master of Clouds takes charge of grain, life, sickness, punishment, and good and evil: three hundred and sixty human matters. The chronicle makes the three Hwanung’s own work: he made them in Hanul, his Elemental Sages, and they stand at his right hand before Hannim. Of wind, rain and cloud the three of them made Ibiga, the sky, their son in all but birth. (That Hwanung made them, and that they made Ibiga, are the chronicle’s.)
 - Realm: Hanul · Hwanung’s sages.
-- Nature: Pungbek, the Earl of the Wind: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A lean old man in sky-grey with a long white scarf that never settles, and a conch trumpet (나각) on a cord, the horn a Korean army still blows to move its ranks. He is the one who arrives first and is heard before he is seen. (Record: the Samguk Yusa names the Earl of the Wind among those who came down with Hwanung. His face, his dress and his manner are the chronicle’s.)
+- Nature: Baram, Earl of Wind: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A lean old man in sky-grey with a long white scarf that never settles, and a conch trumpet (나각) on a cord, the horn a Korean army still blows to move its ranks. He is the one who arrives first and is heard before he is seen. (Record: the Samguk Yusa names the Earl of the Wind among those who came down with Hwanung. His face, his dress and his manner are the chronicle’s.) Fun fact: the old books call him 풍백 (風伯, Pungbaek), the Earl of the Wind; Samguk Yusa names him so. That name is Chinese-made, and he does not go by it.
 
 ## Timeline
 
 - Made by Hwanung in Hanul, the first of his three sages.
-- With Usa and Unsa, makes Ibiga, the sky, of wind, rain and cloud.
+- With Bí and Gurum, makes Ibiga, the sky, of wind, rain and cloud.
 - Comes down with Hwanung to Mount Taebek. (Samguk Yusa)
 
 ## Links
@@ -46,16 +45,32 @@ Elemental Sage. The first of Hwanung’s three sages. He goes down ahead, so the
 
 - [[hwanung|Hwanung]]
 - [[nation-joseon|Joseon]]
-- [[usa|Usa]]
-- [[unsa|Unsa]]
+- [[usa|Bí]]
+- [[unsa|Gurum]]
 - [[divineministers|The Elemental Sages]]
 - [[hwanin|Hannim]]
 - [[ibiga|Ibiga]]
 - [[heaven|Sky]]
 
-## In the story (1 episode)
+### Often in the same episodes
 
-- The Fall of Baekje: Heaven–Earth King
+- [[hwarang|The Hwarang]] (8 episodes)
+- [[surabol|Surabol]] (8 episodes)
+- [[chunchu|King Muyeol]] (7 episodes)
+- [[hwarang_yard|Hwarang Yard]] (7 episodes)
+- [[alchun|Alchun]] (6 episodes)
+- [[gyebek|Gyebek]] (6 episodes)
+
+## In the story (15 episodes)
+
+- The Three Kingdoms: Prince Euija
+- The Five Precepts: Bupmin, Sadaham, Munhee
+- Iron Will: Maehwa
+- Goguryeo–Tang War: Haemosu
+- The Chunchu Era: Seung, Muryuk, Jeon, Royal Secretariat
+- Haedong Jeungja: Sunchung
+- The Fall of Baekje: Yuri Dora, Heaven–Earth King, Gardener
+- Silla-Tang War: Dangun
 
 ## Rules
 

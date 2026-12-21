@@ -1655,8 +1655,8 @@ export const GOD_SHELF_GROUPS: {
 	{ id: 'realmgods', title: 'Three Realm Gods', subtitle: 'Sobyul · Daebyul · Hallakgungi' },
 	{ id: 'lifegods', title: 'The Life Gods', subtitle: 'Haemosu · Ibiga · Samsin' },
 	{ id: 'deathgods', title: 'The Death Gods', subtitle: 'Yumla · Bari · Gusamsin' },
-	{ id: 'divinewarriors', title: 'The Elemental Warriors', subtitle: 'Byurak · Uré · Hwaduk' },
-	{ id: 'divineministers', title: 'The Elemental Sages', subtitle: 'Pungbek · Usa · Unsa' },
+	{ id: 'divinewarriors', title: 'The Elemental Warriors', subtitle: 'Byurak · Uré · Bul' },
+	{ id: 'divineministers', title: 'The Elemental Sages', subtitle: 'Baram · Bí · Gurum' },
 	{
 		id: 'caverngoddesses',
 		title: 'Three Mountain Goddesses',

@@ -53,7 +53,7 @@ Eldest son of the last Gaya king — learned the Silla bow in a week.
 - [[jinheung|Kim Sumek]] (3 episodes)
 - [[moon_palace|Moon Palace]] (3 episodes)
 - [[surabol|Surabol]] (3 episodes)
-- [[animal-damul|Damul]] (2 episodes)
+- [[unsa|Gurum]] (3 episodes)
 
 ## In the story (3 episodes)
 

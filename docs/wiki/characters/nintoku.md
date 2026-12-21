@@ -49,7 +49,7 @@ King of Wa. Lent a traitor a fleet. Got a burned man back instead of a capital.
 - [[katsuragi|Katsuragi no Sotsuhiko]]
 - [[tsushima|Mountain Island]]
 - [[nation-silla|Silla]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 
 ## In the story (1 episode)
 

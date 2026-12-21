@@ -6,18 +6,18 @@ This is a list of every place in the chronicle where fire, lightning, thunder, w
 
 | Element | Governor | Instances | Episodes |
 |---|---|---|---|
-| Fire | Hwaduk | 33 | 28 |
+| Fire | Bul | 33 | 28 |
 | Lightning | Byurak | 5 | 5 |
 | Thunder | Uré | 4 | 4 |
-| Wind | Pungbek | 17 | 15 |
-| Rain | Usa | 21 | 19 |
-| Clouds | Unsa | 11 | 11 |
+| Wind | Baram | 17 | 15 |
+| Rain | Bí | 21 | 19 |
+| Clouds | Gurum | 11 | 11 |
 
 69 distinct events in all; 47 episodes.
 
-**Open question, lightning and thunder.** The brain and the wiki notes have Byurak (벼락, the wife) as the lightning and Uré (`beongae`, the husband) as the thunder; this list follows them. The Heaven–Earth King episode has it the other way: its cards caption `beongae` (번개) "Lightning. He does not start until his wife is beside him" and `byeorak` (벼락) "Thunder. Married to the lightning". Who holds which has to be settled one way.
+**Lightning and thunder** were settled on 2026-12-21: Byurak (the wife) is the lightning and Uré (her husband) the thunder; the Heaven–Earth King episode's two cards, which had them the other way, now agree. The Elementals go by their native names (Baram, Bí, Gurum; Bul, Uré, Byurak); the old Chinese-made names are fun facts only.
 
-## Fire (Hwaduk)
+## Fire (Bul)
 
 1. **Harmony Council** (632): The council may only begin once the brazier flame turns from red to blue; when it goes red again, time is up.
 2. **Jade Gate Valley** (636): Torches catch along both ridges and five hundred Baekje men wake inside a ring of fire; Bidam rides through the smoke.
@@ -41,8 +41,8 @@ This is a list of every place in the chronicle where fire, lightning, thunder, w
 20. **Wa** (647): Villagers tie Chunchu to a stake over green wood, which only smokes and will not catch.
 21. **Tang** (648–649): Fire arrows set the embassy ship's sail alight off Gunhae in a storm, and the burning mast brings it down. *Also: wind.*
 22. **Tang** (648–649): For two summers Tang boats cross the Liao and burn Goguryeo's harvests.
-23. **Heaven–Earth King** (태초): Hwaduk, told to burn one gate, burns nine roofs and a field as well, and the king takes his rank away.
-24. **Grim Reaper** (태초): The gatekeeper Mujangsung turns out to be Hwaduk, who burned nine storehouses and a field (the burning in Heaven–Earth King).
+23. **Heaven–Earth King** (태초): Bul, told to burn one gate, burns nine roofs and a field as well, and the king takes his rank away.
+24. **Grim Reaper** (태초): The gatekeeper Mujangsung turns out to be Bul, who burned nine storehouses and a field (the burning in Heaven–Earth King).
 25. **Bonpuri** (태초): A young magistrate goes into the serpent's cave with a spear and a great deal of smoke, and kills it.
 26. **Echi** (661): Rebel fires light the hills around Sabi, one then forty, and go out one by one ten days later.
 27. **White River** (663): Fire arrows burn four hundred ships at the White River; smoke and flame fill the sky and the king's ship burns.
@@ -68,7 +68,7 @@ This is a list of every place in the chronicle where fire, lightning, thunder, w
 3. **Seohyun** (593): Lightning, then late thunder, splits the barred door that keeps Manmyung in; the cousins come back smelling of burned pine. *Also: lightning.*
 4. **Heaven–Earth King** (태초): Lightning and thunder, a married pair, strike the rich man's men, and the men go down under the thunder. *Also: lightning.*
 
-## Wind (Pungbek)
+## Wind (Baram)
 
 1. **Jade Gate Valley** (636): The winter wind has built a snow cornice on the valley lip, and a boy kicks it down onto the men climbing out.
 2. **Momal** (408–418): The sail takes the wind and carries the hostage prince Mihae home, leaving Momal behind.
@@ -79,7 +79,7 @@ This is a list of every place in the chronicle where fire, lightning, thunder, w
 7. **Wa** (647): A storm in the strait snaps the mast and wrecks Chunchu's ship; lightning shows the hull for one blink. *Also: rain, lightning.*
 8. **Tang** (648–649): Fire arrows set the embassy ship's sail alight off Gunhae in a storm, and the burning mast brings it down. *Also: fire.*
 9. **The Fall** (659): Omens before Baekje falls: storm winds, rain, lightning and black clouds fighting like dragons over the temples. *Also: rain, lightning, clouds.*
-10. **Heaven–Earth King** (태초): Pungbek attacks the rich man's beasts: rain on their snouts, wind under their feet, and the beasts go down. *Also: rain.*
+10. **Heaven–Earth King** (태초): Baram attacks the rich man's beasts: rain on their snouts, wind under their feet, and the beasts go down. *Also: rain.*
 11. **Heaven–Earth King** (태초): What is left of the rich man is given to the wind, which turns it into flies, mosquitoes and lice.
 12. **Heaven–Earth King** (태초): On the island the lava-stone field walls are stacked loose so the wind can pass; a tight wall gets knocked flat.
 13. **Buyeo Euija** (660): For three days wind blows the Tang boats back and rain comes sideways from a clear sky; after a horse is sacrificed the wind drops. *Also: rain.*
@@ -88,7 +88,7 @@ This is a list of every place in the chronicle where fire, lightning, thunder, w
 16. **Dangun** (Long ago): Wind, rain and cloud come down to Mount Taebek after Hwanung, and the bear-woman finds them already there. *Also: rain, clouds.*
 17. **Balhae** (698): In deep snow the ridge wind drives them into a cave, where a fire the size of two hands lights the gold branch. *Also: fire.*
 
-## Rain (Usa)
+## Rain (Bí)
 
 1. **Sadaham** (560–564): Silla rides on Great Gaya in the rain, smoke on the hill; Sadaham takes the gate and smoke fills the street. *Also: fire.*
 2. **Gotaso** (641): Rain catches Gotaso and Chunchu on the palace steps, and neither moves to go inside.
@@ -105,14 +105,14 @@ This is a list of every place in the chronicle where fire, lightning, thunder, w
 13. **Jahee** (644): A hard rain-curtain off the eave closes Jahee and her lover in with a wet ledger, and they kiss.
 14. **The Fall** (659): Omens before Baekje falls: storm winds, rain, lightning and black clouds fighting like dragons over the temples. *Also: wind, lightning, clouds.*
 15. **Hungsu** (660): On the twelfth day it rains, the rivers run together, and Hungsu stops drawing his map and walks north.
-16. **Heaven–Earth King** (태초): Pungbek attacks the rich man's beasts: rain on their snouts, wind under their feet, and the beasts go down. *Also: wind.*
+16. **Heaven–Earth King** (태초): Baram attacks the rich man's beasts: rain on their snouts, wind under their feet, and the beasts go down. *Also: wind.*
 17. **Goddess Supreme** (태초): The western heaven is cloud: clouds for a floor, cloud-petals in the comb, and letters from the sea arrive as rain. *Also: clouds.*
 18. **Buyeo Euija** (660): For three days wind blows the Tang boats back and rain comes sideways from a clear sky; after a horse is sacrificed the wind drops. *Also: wind.*
 19. **Buyeo Euija** (660): Ye Gun says he spent the day downriver watching the weather; it has rained since noon, and he comes back dry.
 20. **Dangun** (Long ago): Wind, rain and cloud come down to Mount Taebek after Hwanung, and the bear-woman finds them already there. *Also: wind, clouds.*
 21. **King of Samhan** (676): The dragon's flute Manpasikjeok, when played, breaks droughts into rain and lays a rough sea flat.
 
-## Clouds (Unsa)
+## Clouds (Gurum)
 
 1. **Jade Gate Valley** (636): Night fog off a warm spring hides Bidam as he clears the sentries, then rolls downhill with the fleeing Baekje men.
 2. **Deer Rock Council** (632): River mist climbs the hill before dawn and leaves the council rock wet and running by first light.

@@ -36,7 +36,7 @@ The Land of Fire. Pasa · Ērān, 𐭠𐭩𐭫𐭠𐭭 in its own Pahlavi. Conqu
 - [[lang-persian|Persian and Sogdian]]
 - [[daesik|Daesik]]
 - [[nation-baekje|Baekje]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[southern-seas|Namyang]]
 - [[hwa|Huaxia]]
 - [[samhan|Samhan]]

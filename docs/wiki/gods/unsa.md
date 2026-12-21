@@ -1,15 +1,14 @@
 ---
 id: unsa
 kind: god
-name: "Unsa"
-korean: "운사"
-hanja: "雲師"
+name: "Gurum"
+korean: "구름"
 kingdom: joseon
-aliases: ["Un-sa", "Master of Clouds", "Cloud Master", "운사", "雲師"]
+aliases: ["Unsa", "Un-sa", "Master of Clouds", "Cloud Master", "운사", "雲師"]
 wiki: /wiki?id=unsa
 ---
 
-# Unsa 운사
+# Gurum 구름
 
 Elemental Sage. The third of Hwanung’s three sages. He carries the others.
 
@@ -19,12 +18,12 @@ Elemental Sage. The third of Hwanung’s three sages. He carries the others.
 
 - Arc: Samguk Yusa 1: comes down with Hwanung to Mount Taebek, the cloud the descent rides on. In the chronicle the clouds of Hanul are his, and the arc of light from Hanul to Taebek is the road he keeps open for any god who goes down to the earth. Hwanung made him, the third of his sages; and the sky those three made, Ibiga, was first of all a cloud. (That Hwanung made him, and Ibiga’s making, are the chronicle’s.)
 - Realm: Hanul · Hwanung’s sages.
-- Nature: Unsa, the Master of Clouds: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A broad, slow old man in white with a cloud-grey cape and a long white beard, a staff of white wood. Hanul itself is cloud, so in a sense he is the floor the gods stand on; he never says so. (Record: the Samguk Yusa names the Master of Clouds among those who came down with Hwanung. His look and his temper are the chronicle’s.)
+- Nature: Gurum, Sage of Clouds: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A broad, slow old man in white with a cloud-grey cape and a long white beard, a staff of white wood. Hanul itself is cloud, so in a sense he is the floor the gods stand on; he never says so. (Record: the Samguk Yusa names the Master of Clouds among those who came down with Hwanung. His look and his temper are the chronicle’s.) Fun fact: the old books call him 운사 (雲師, Unsa), the Master of Clouds; Samguk Yusa names him so. That name is Chinese-made, and he does not go by it.
 
 ## Timeline
 
 - Made by Hwanung in Hanul, the third of his three sages.
-- With Pungbek and Usa, makes Ibiga, the sky, of wind, rain and cloud.
+- With Baram and Bí, makes Ibiga, the sky, of wind, rain and cloud.
 - Comes down with Hwanung to Mount Taebek. (Samguk Yusa)
 
 ## Links
@@ -49,8 +48,26 @@ Elemental Sage. The third of Hwanung’s three sages. He carries the others.
 - [[ibiga|Ibiga]]
 - [[divineministers|The Elemental Sages]]
 - [[pantheon|The Pantheon]]
-- [[pungbaek|Pungbek]]
-- [[usa|Usa]]
+- [[pungbaek|Baram]]
+- [[usa|Bí]]
+
+### Often in the same episodes
+
+- [[surabol|Surabol]] (7 episodes)
+- [[jinheung|Kim Sumek]] (5 episodes)
+- [[hwadeok|Bul]] (4 episodes)
+- [[hwarang|The Hwarang]] (4 episodes)
+- [[mari|Mari]] (4 episodes)
+- [[munmu|King Munmu]] (4 episodes)
+
+## In the story (11 episodes)
+
+- The Five Precepts: Sadaham, King Seong
+- The Chunchu Era: Suro, Muryuk, Bihyung, Kim Yongsu
+- Haedong Jeungja: The Fall
+- Epilogue: Three Realms
+- The Fall of Baekje: Goddess Supreme, Pyongyang
+- Silla-Tang War: Dangun
 
 ## Rules
 

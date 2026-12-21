@@ -3,8 +3,8 @@ import * as THREE from 'three';
 /**
  * What some gods carry around them, as live effects on the figure itself, so the
  * hall of dress and the 3D cosmos show the same thing: the Elemental Warriors each
- * in their element (Byurak's lightning, Uré's thunder, Hwaduk's fire), Hwanung's three
- * sages in theirs (Pungbek's wind, Usa's rain, Unsa's clouds),
+ * in their element (Byurak's lightning, Uré's thunder, Bul's fire), Hwanung's three
+ * sages in theirs (Baram's wind, Bí's rain, Gurum's clouds),
  * Haemosu's sun, the two stars' glitter, the water gods' spray, the three mountain
  * goddesses' leaves, water and heat, Yumla's smoke, and a little light about Hannim.
  *
@@ -256,7 +256,7 @@ function orbit(f: Fig, tex: THREE.Texture, color: string, count: number, opts: {
 
 /* —————————————— the gods —————————————— */
 
-/** Hwaduk: fire that will not stop where it is told. A ring of flame at his feet, fire in both hands, embers going up. */
+/** Bul: fire that will not stop where it is told. A ring of flame at his feet, fire in both hands, embers going up. */
 const fire: Effect = (f) => {
 	const tex = flameTex();
 	const ring = Array.from({ length: 10 }, (_, i) =>
@@ -428,13 +428,13 @@ function rainFall(f: Fig, from: number, spread: number, color = '#b8d8f0', drops
 	});
 }
 
-/** Pungbek, the wind: rings of wind turning round him at every height, and leaves carried on it. */
+/** Baram, the wind: rings of wind turning round him at every height, and leaves carried on it. */
 const wind: Effect = (f) => [
 	...[0.15, 0.45, 0.75, 1.02].map((y, j) => windRing(f, y, j, 0.6)),
 	...orbit(f, leafTex(), '#cfe3b0', 7, { y: 0.55, r: 0.42, size: 0.05, speed: 2.6, opacity: 0.9, wobble: 0.3, additive: false })
 ];
 
-/** Usa, the rain: a rain cloud over her head and the rain out of it, the drops ringing the ground. */
+/** Bí, the rain: a rain cloud over her head and the rain out of it, the drops ringing the ground. */
 const rain: Effect = (f) => {
 	const cloud = cloudTex();
 	const cap = [-0.14, 0.14].map((dx, i) =>
@@ -446,7 +446,7 @@ const rain: Effect = (f) => {
 	return [aura(f, '#5fa8d0', 0.3, 1.1), ...cap, rainFall(f, 1.2, 0.7, '#a8d4ee', 44), ...orbit(f, glowTex(), '#9fd0ee', 8, { y: 0.02, r: 0.3, size: 0.06, speed: 0.8, opacity: 0.6 })];
 };
 
-/** Unsa, the clouds: a bank of cloud turning round him and a cloud under his feet. */
+/** Gurum, the clouds: a bank of cloud turning round him and a cloud under his feet. */
 const clouds: Effect = (f) => {
 	const cloud = cloudTex();
 	return [

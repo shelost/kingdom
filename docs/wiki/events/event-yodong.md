@@ -28,7 +28,7 @@ wiki: /wiki?id=event-yodong
 
 - [[lishiji|Blue Dragon]]
 - [[yodong|Yodong]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 
 ## Rules
 

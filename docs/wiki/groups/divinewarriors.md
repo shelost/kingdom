@@ -11,7 +11,7 @@ wiki: /wiki?id=divinewarriors
 
 # The Elemental Warriors 삼신장
 
-The Heaven–Earth King’s warriors, who bring lightning, thunder and fire to earth. Byurak, Uré and Hwaduk — the lightning, the thunder and the fire. Each brings their element down to earth.
+The Heaven–Earth King’s warriors, who bring lightning, thunder and fire to earth. Byurak, Uré and Bul — the lightning, the thunder and the fire. Each brings their element down to earth.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
@@ -25,7 +25,7 @@ The Heaven–Earth King’s warriors, who bring lightning, thunder and fire to e
 
 - [[beongae|Uré]]
 - [[byeorak|Byurak]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 
 ### Nation
 
@@ -36,7 +36,7 @@ The Heaven–Earth King’s warriors, who bring lightning, thunder and fire to e
 - [[heavenearthking|Heaven–Earth King]]
 - [[byeorak|Byurak]]
 - [[beongae|Uré]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[sumyeongjangja|Sumyung Jangja]]
 - [[hwanung|Hwanung]]
 - [[haemosu|Haemosu]]

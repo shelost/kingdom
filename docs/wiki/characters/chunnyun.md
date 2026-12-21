@@ -49,7 +49,7 @@ Master of the thousand-year house. Bought a pregnant woman. Waited fifteen years
 
 - [[alji|Kim Alji]] (2 episodes)
 - [[gyebek|Gyebek]] (2 episodes)
-- [[hwadeok|Hwaduk]] (2 episodes)
+- [[hwadeok|Bul]] (2 episodes)
 - [[sara|Hallakgungi]] (2 episodes)
 - [[yuridora|Yuri Dora]] (2 episodes)
 

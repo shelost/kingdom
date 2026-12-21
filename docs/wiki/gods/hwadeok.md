@@ -1,14 +1,14 @@
 ---
 id: hwadeok
 kind: god
-name: "Hwaduk"
-korean: "화덕진군"
+name: "Bul"
+korean: "불"
 kingdom: tamla
-aliases: ["Flame Warrior", "Fire Commander", "Hwadeok", "Hwadeok Jingun", "화덕진군", "the fire"]
+aliases: ["Hwaduk", "Flame Warrior", "Fire Commander", "Hwadeok", "Hwadeok Jingun", "화덕진군", "the fire"]
 wiki: /wiki?id=hwadeok
 ---
 
-# Hwaduk 화덕진군
+# Bul 불
 
 Elemental Warrior. Told to burn a gate. The gate was touching the roof, and the roof was touching a field.
 
@@ -18,7 +18,7 @@ Elemental Warrior. Told to burn a gate. The gate was touching the roof, and the 
 
 - Arc: 「천지왕본풀이」: ordered to burn Sumyung Jangja’s gate. Burns the gate, the roofs, and a field beside them. Heaven–Earth King takes the rank and does not name another. He leaves the line. The rank he is given afterward is not spoken in this tale.
 - Realm: Hanul · the Heaven–Earth King’s warriors.
-- Nature: Hwadeok Jingun. Red robe, black gat, prayer beads, white eyes with no light in them, fire that does not stop where it is told. He is given one gate. He takes the storehouses and a field that was not in the order. The rank is taken back in the same breath. The next rank is not said. Before all that, with Uré and Byurak, he made Haemosu, the sun: the heat in that boy is his. (That the three warriors made the sun is the chronicle’s.)
+- Nature: Bul, Lord of Fire. Red robe, black gat, prayer beads, white eyes with no light in them, fire that does not stop where it is told. He is given one gate. He takes the storehouses and a field that was not in the order. The rank is taken back in the same breath. The next rank is not said. Before all that, with Uré and Byurak, he made Haemosu, the sun: the heat in that boy is his. (That the three warriors made the sun is the chronicle’s.) Fun fact: the rites call him 화덕진군 (火德眞君, Hwadeok Jingun), the True Lord of the Virtue of Fire, a Chinese-made title. He does not go by it.
 
 ## Timeline
 

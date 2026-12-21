@@ -37,9 +37,22 @@ order: 19
 
 ## The Elemental Warriors and the Elemental Sages
 
-**CANON** (Heewon, 2026-12-17): the three who stand with the Heaven–Earth King (Byurak the lightning, Uré the thunder, Hwaduk the fire) are **the Elemental Warriors**. Each brings their own element down to earth. Their old name, the Three Divine Warriors, is kept only as a search alias (`divinewarriors` in people.ts). Mujangsung, the gatekeeper of the Western Heavens, is not one of them.
+**CANON** (Heewon, 2026-12-21): **the Elementals go by native names.** Their Chinese-made names are kept only as fun facts (in each one's profile, and as search aliases); no one in the story calls them by those names.
 
-**CANON** (Heewon, 2026-12-19): the three who came down with Hwanung (Pungbek the wind, Usa the rain, Unsa the clouds) are **the Elemental Sages** (현자), no longer "ministers"; the word is gone from the data, the wiki and the notes. The group keeps its old id, `divineministers`, so links and addresses still work; the id is never shown.
+| Element | Goes by | Korean | Fun fact only |
+|---|---|---|---|
+| Wind | **Baram**, Earl of Wind (Earl Baram) | 바람 | 풍백 風伯 Pungbaek, Samguk Yusa |
+| Rain | **Bí**, Sage of Rain (Sage Bí) | 비 | 우사 雨師 Usa, Samguk Yusa |
+| Clouds | **Gurum**, Sage of Clouds (Sage Gurum) | 구름 | 운사 雲師 Unsa, Samguk Yusa |
+| Fire | **Bul**, Lord of Fire | 불 | 화덕진군 Hwadeok Jingun, the rites |
+| Thunder | **Uré**, Emissary of Thunder | 우레 | 우레사자 Uré Saja, the rites |
+| Lightning | **Byurak**, General of Lightning | 벼락 | 벼락장군 Byeorak Janggun, the rites |
+
+The ids stay as they were (`pungbaek`, `usa`, `unsa`, `hwadeok`, `beongae`, `byeorak`) so links and addresses keep working; ids are never shown. This also settles who holds which: Byurak (the wife) is the lightning, Uré (the husband) the thunder. The Heaven–Earth King episode's two cards had them the other way and were corrected the same day.
+
+**CANON** (Heewon, 2026-12-17): the three who stand with the Heaven–Earth King (Byurak the lightning, Uré the thunder, Bul the fire) are **the Elemental Warriors**. Each brings their own element down to earth. Their old name, the Three Divine Warriors, is kept only as a search alias (`divinewarriors` in people.ts). Mujangsung, the gatekeeper of the Western Heavens, is not one of them.
+
+**CANON** (Heewon, 2026-12-19): the three who came down with Hwanung (Baram the wind, Bí the rain, Gurum the clouds) are **the Elemental Sages** (현자), no longer "ministers"; the word is gone from the data, the wiki and the notes. The group keeps its old id, `divineministers`, so links and addresses still work; the id is never shown.
 
 **CANON** (Heewon, 2026-12-19), who stands under whom and who made whom:
 

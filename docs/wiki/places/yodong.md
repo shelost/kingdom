@@ -39,7 +39,7 @@ City / Fortress. The great western fortress guarding the Liao. Taizong storms it
 - [[lishiji|Blue Dragon]] (3 episodes)
 - [[pyongyang|Pyongyang]] (3 episodes)
 - [[ansi|Ansi]] (2 episodes)
-- [[hwadeok|Hwaduk]] (2 episodes)
+- [[hwadeok|Bul]] (2 episodes)
 - [[hwang-river|Yellow River]] (2 episodes)
 
 ## In the story (4 episodes)

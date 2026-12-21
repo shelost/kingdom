@@ -782,13 +782,13 @@ export const PEOPLE: Person[] = [
 		realm: { en: 'Sun', ko: '태양' },
 		tagline: 'Drove the sun’s chariot every day of his life and stopped it exactly once.',
 		quote: "I stop the chariot once. That once is enough.",
-		arc: 'Made in Hanul by the Heaven–Earth King’s three Elemental Warriors, Hwaduk, Uré and Byurak, of fire, thunder and lightning: their son in all but birth. Sun under Sobyul’s 이승 — Class II beside Ibiga (sky) and the Samsin (life). Not Lord of Heaven, not Son of Heaven, but the light that still answers desire. He is the sun that was not shot: when Heaven–Earth King’s twins drop the extra noon, the long-haired 해 keeps flying. Sobyul gives him their father’s five-dragon chariot so the sky stays on time. His younger brother falls with a golden arrow in his chest; Daebyul names that one Haewonmek and sets him on the night-road. He crosses the sky on schedule until Yuhwa in the Amnok shallows breaks the schedule; Habek casts her out; Jumong is born of that heat. Haemosu leaves the fetch-job alone until the river, once, for his son — Class II still outranks the fetch. When Yuhwa dies he does not send the dark: he comes himself, and she takes the night as moon. A territorial god: where the chariot passes, the day belongs to him.',
+		arc: 'Made in Hanul by the Heaven–Earth King’s three Elemental Warriors, Bul, Uré and Byurak, of fire, thunder and lightning: their son in all but birth. Sun under Sobyul’s 이승 — Class II beside Ibiga (sky) and the Samsin (life). Not Lord of Heaven, not Son of Heaven, but the light that still answers desire. He is the sun that was not shot: when Heaven–Earth King’s twins drop the extra noon, the long-haired 해 keeps flying. Sobyul gives him their father’s five-dragon chariot so the sky stays on time. His younger brother falls with a golden arrow in his chest; Daebyul names that one Haewonmek and sets him on the night-road. He crosses the sky on schedule until Yuhwa in the Amnok shallows breaks the schedule; Habek casts her out; Jumong is born of that heat. Haemosu leaves the fetch-job alone until the river, once, for his son — Class II still outranks the fetch. When Yuhwa dies he does not send the dark: he comes himself, and she takes the night as moon. A territorial god: where the chariot passes, the day belongs to him.',
 		nature:
 			'Feral horny sun-god — optimistic jock of the life gods, most extroverted of Haemosu–Ibiga–Samsin. Easy, greedy, heat-as-appetite; stops the chariot once and never apologizes for wanting. In the copper room he is a fuckboy overridden by lust, not a romantic: Mommae-register body talk (몸매, thighs, bounce), unfinished and filthy, soft sexy skin wiping his brain. Not a tourist: he does not count the girls out loud or ask the river for a tour. Talks like a bright athlete who broke the rules on purpose — “hey,” “wait,” grab first. Has a younger 해 who walked the dark instead of the sun’s chariot; he will shove that one off a riverbank for Jumong and clap him on the shoulder afterward. Death is not his office — except once, for her.',
 		voice:
 			'Feral, greedy, sunny. Want comes before thought (“hey”, “wait”, “stop the chariot”): short boasts and commands, and no shame when he talks about Yuhwa or Jumong. He never sounds like a tourist describing the view, and among the gods he pulls rank like a big brother. Korean: easy 반말 to everyone.',
 		events: [
-			{ label: 'Made by the three Elemental Warriors, Hwaduk, Uré and Byurak, of fire, thunder and lightning.' },
+			{ label: 'Made by the three Elemental Warriors, Bul, Uré and Byurak, of fire, thunder and lightning.' },
 			{ label: 'Sobyul gives him Heaven–Earth King’s five-dragon chariot; he keeps the sky on time.' },
 			{ label: 'Sees Yuhwa in the shallows of the Ubal and comes down.' },
 			{ label: 'Builds a copper room on the riverbank in an afternoon.' },
@@ -1071,13 +1071,13 @@ export const PEOPLE: Person[] = [
 		realm: { en: 'Sky', ko: '하늘' },
 		tagline: 'Looked down from the sky, saw her guarding the mountain, and could not keep the hour.',
 		quote: "Desire is a kind of weather — it does not ask permission.",
-		arc: 'Made in Hanul by Hwanung’s three Elemental Sages, Pungbek, Usa and Unsa, of wind, rain and cloud: their son in all but birth. God of the sky under Sobyul’s 이승 — Class II beside Haemosu (sun) and the Samsin (life). Below Heaven’s lordship, beside the mountain’s claim. He descends to the Lady of the Right View’s ridge and cannot leave; Gaya’s eggs are born of that overnight sovereignty. Territorial weather: the deep blue over the ridge is his.',
+		arc: 'Made in Hanul by Hwanung’s three Elemental Sages, Baram, Bí and Gurum, of wind, rain and cloud: their son in all but birth. God of the sky under Sobyul’s 이승 — Class II beside Haemosu (sun) and the Samsin (life). Below Heaven’s lordship, beside the mountain’s claim. He descends to the Lady of the Right View’s ridge and cannot leave; Gaya’s eggs are born of that overnight sovereignty. Territorial weather: the deep blue over the ridge is his.',
 		nature:
 			'Optimistic life-god energy with a sensual, flirty edge — weather as seduction. Extroverted and carefree; less jock than Haemosu, less bluntly carnal than Samsin.',
 		voice:
 			'Smooth and playful: weather metaphors and invitations, landscape and body praised in the same breath. Korean: casual 반말 among the gods, a poetic -구나 when he flirts.',
 		events: [
-			{ label: 'Made by the three Elemental Sages, Pungbek, Usa and Unsa, of wind, rain and cloud.' },
+			{ label: 'Made by the three Elemental Sages, Baram, Bí and Gurum, of wind, rain and cloud.' },
 			{ label: 'Sees the Lady of the Right View on her ridge from the sky; comes down; two sons are born of that night.' }
 		],
 		family: [
@@ -1400,7 +1400,7 @@ export const PEOPLE: Person[] = [
 			'Heaven’s son, shy and formal with Ungnyeo: short 하오체 sentences that slip into 반말 when he is flustered.',
 		arc: 'Son of Heaven — the Creator’s heir. He asks to go down as an ordinary man, not to rule a realm, and picks one hill, Taebek. Hannim is reluctant until the retired Heaven–Earth King speaks for him, then sends him. Three seals go with him, and the three Elemental Sages he made in Hanul — wind, rain and clouds. The gravity of the descent is the story: heaven’s word made flesh among garlic, mugwort, and a woman who used to be a bear. Their son Dangun inherits the mandate as earthly steward. Island banter still asks what mortals did with that son.',
 		events: [
-			{ label: 'Makes the three Elemental Sages in Hanul: Pungbek the wind, Usa the rain, Unsa the clouds.' },
+			{ label: 'Makes the three Elemental Sages in Hanul: Baram the wind, Bí the rain, Gurum the clouds.' },
 			{ label: 'Marries Ungnyeo under the sacred tree; fathers Dangun.' }
 		],
 		career: [
@@ -11709,19 +11709,19 @@ export const CONCEPTS: Person[] = [
 		id: 'beongae',
 		avatar: '/ch_lightning_general_armor.png',
 		name: 'Uré',
-		korean: '우레사자',
+		korean: '우레',
 		entity: 'god',
 		godTier: 'III',
 		gender: 'm',
 		kingdom: 'tamla',
 		color: '#3E79E4',
-		epithet: 'the Thunder',
+		epithet: 'Emissary of Thunder',
 		title: 'Elemental Warrior',
 		realm: { en: 'Hanul · the Heaven–Earth King’s warriors', ko: '하늘 · 천지왕의 신장' },
 		tagline: 'Married to the lightning. He always comes after her, and louder.',
 		quote: 'The left side is mine.',
 		nature:
-			'Uré Saja, the thunder envoy: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Steel-blue lamellar, a blue helmet crowned with a trident, black beard, the boom gathered in both fists. Husband of Byurak the Lightning. She strikes first; he answers, the way thunder answers a flash, and then he takes the men on the left. With his wife and Hwaduk he made Haemosu, the sun, and gave him his voice. (That the three warriors made the sun is the chronicle’s.)',
+			'Uré, Emissary of Thunder: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Steel-blue lamellar, a blue helmet crowned with a trident, black beard, the boom gathered in both fists. Husband of Byurak the Lightning. She strikes first; he answers, the way thunder answers a flash, and then he takes the men on the left. With his wife and Bul he made Haemosu, the sun, and gave him his voice. (That the three warriors made the sun is the chronicle’s.) Fun fact: the rites call him 우레사자 (Uré Saja), the thunder envoy; 우레 is the old Korean word for thunder, the title after it is Chinese-made, and he goes by Uré alone.',
 		stages: [
 			{
 				id: 'robe',
@@ -11734,7 +11734,7 @@ export const CONCEPTS: Person[] = [
 			'Short, to his wife more than to the field. Korean: 반말, the tone of a long marriage.',
 		arc: '「천지왕본풀이」: the Jeju song has heaven send its thunder and lightning on Sumyung Jangja. The chronicle makes them a married pair. With his wife he breaks the hired men; he does not start until she has struck.',
 		events: [
-			{ label: 'With Byurak and Hwaduk, makes Haemosu, the sun, of thunder, lightning and fire.' },
+			{ label: 'With Byurak and Bul, makes Haemosu, the sun, of thunder, lightning and fire.' },
 			{ label: 'With Byurak the Lightning, breaks the scoundrel’s men.' }
 		],
 		family: [
@@ -11747,24 +11747,24 @@ export const CONCEPTS: Person[] = [
 		id: 'byeorak',
 		avatar: '/ch_thunder_marshal.png',
 		name: 'Byurak',
-		korean: '벼락장군',
+		korean: '벼락',
 		entity: 'god',
 		godTier: 'III',
 		gender: 'f',
 		kingdom: 'tamla',
 		color: '#c4a04a',
-		epithet: 'the Lightning',
+		epithet: 'General of Lightning',
 		title: 'Elemental Warrior',
 		realm: { en: 'Hanul · the Heaven–Earth King’s warriors', ko: '하늘 · 천지왕의 신장' },
 		tagline: 'Married to the thunder, and already on her side of the field when he arrives.',
 		quote: 'You are late. Again.',
 		nature:
-			'Byeorak Janggun, the lightning general: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so. With her husband and Hwaduk she made Haemosu, the sun: the flash was hers. (That the three warriors made the sun is the chronicle’s.)',
+			'Byurak, General of Lightning: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so. With her husband and Bul she made Haemosu, the sun: the flash was hers. (That the three warriors made the sun is the chronicle’s.) Fun fact: the rites call her 벼락장군 (Byeorak Janggun), the lightning general; 벼락 is the Korean word, the title after it is Chinese-made, and she goes by Byurak alone.',
 		voice:
 			'Dry, fond, louder than her husband. Korean: 반말 to him, no patience for a late start.',
 		arc: '「천지왕본풀이」: with her husband, breaks Sumyung Jangja’s hired men. She is in place first.',
 		events: [
-			{ label: 'With Uré and Hwaduk, makes Haemosu, the sun, of lightning, thunder and fire.' },
+			{ label: 'With Uré and Bul, makes Haemosu, the sun, of lightning, thunder and fire.' },
 			{ label: 'With Uré the Thunder, breaks the scoundrel’s men.' }
 		],
 		family: [
@@ -11785,20 +11785,20 @@ export const CONCEPTS: Person[] = [
 	{
 		id: 'hwadeok',
 		avatar: '/ch_fire_warrior.png',
-		name: 'Hwaduk',
-		korean: '화덕진군',
+		name: 'Bul',
+		korean: '불',
 		entity: 'god',
 		godTier: 'III',
 		gender: 'm',
 		kingdom: 'tamla',
 		color: '#C30000',
-		epithet: 'the Fire',
+		epithet: 'Lord of Fire',
 		title: 'Elemental Warrior',
 		realm: { en: 'Hanul · the Heaven–Earth King’s warriors', ko: '하늘 · 천지왕의 신장' },
 		tagline: 'Told to burn a gate. The gate was touching the roof, and the roof was touching a field.',
 		quote: 'They were all touching.',
 		nature:
-			'Hwadeok Jingun. Red robe, black gat, prayer beads, white eyes with no light in them, fire that does not stop where it is told. He is given one gate. He takes the storehouses and a field that was not in the order. The rank is taken back in the same breath. The next rank is not said. Before all that, with Uré and Byurak, he made Haemosu, the sun: the heat in that boy is his. (That the three warriors made the sun is the chronicle’s.)',
+			'Bul, Lord of Fire. Red robe, black gat, prayer beads, white eyes with no light in them, fire that does not stop where it is told. He is given one gate. He takes the storehouses and a field that was not in the order. The rank is taken back in the same breath. The next rank is not said. Before all that, with Uré and Byurak, he made Haemosu, the sun: the heat in that boy is his. (That the three warriors made the sun is the chronicle’s.) Fun fact: the rites call him 화덕진군 (火德眞君, Hwadeok Jingun), the True Lord of the Virtue of Fire, a Chinese-made title. He does not go by it.',
 		voice:
 			'Pleased with a fire, and not sorry. Korean: short 반말, already moving while he answers.',
 		arc: '「천지왕본풀이」: ordered to burn Sumyung Jangja’s gate. Burns the gate, the roofs, and a field beside them. Heaven–Earth King takes the rank and does not name another. He leaves the line. The rank he is given afterward is not spoken in this tale.',
@@ -11821,26 +11821,25 @@ export const CONCEPTS: Person[] = [
 	{
 		id: 'pungbaek',
 		avatar: '/ch_wind_sage.png',
-		name: 'Pungbek',
-		korean: '풍백',
-		hanja: '風伯',
+		name: 'Baram',
+		korean: '바람',
 		entity: 'god',
 		godTier: 'III',
 		gender: 'm',
 		kingdom: 'joseon',
 		color: '#9fb8b0',
-		epithet: 'the Wind',
+		epithet: 'Earl of Wind',
 		title: 'Elemental Sage',
 		realm: { en: 'Hanul · Hwanung’s sages', ko: '하늘 · 환웅의 현자' },
 		tagline: 'The first of Hwanung’s three sages. He goes down ahead, so the mountain knows who is coming.',
 		quote: 'Hold your hats.',
 		nature:
-			'Pungbek, the Earl of the Wind: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A lean old man in sky-grey with a long white scarf that never settles, and a conch trumpet (나각) on a cord, the horn a Korean army still blows to move its ranks. He is the one who arrives first and is heard before he is seen. (Record: the Samguk Yusa names the Earl of the Wind among those who came down with Hwanung. His face, his dress and his manner are the chronicle’s.)',
+			'Baram, Earl of Wind: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A lean old man in sky-grey with a long white scarf that never settles, and a conch trumpet (나각) on a cord, the horn a Korean army still blows to move its ranks. He is the one who arrives first and is heard before he is seen. (Record: the Samguk Yusa names the Earl of the Wind among those who came down with Hwanung. His face, his dress and his manner are the chronicle’s.) Fun fact: the old books call him 풍백 (風伯, Pungbaek), the Earl of the Wind; Samguk Yusa names him so. That name is Chinese-made, and he does not go by it.',
 		voice: 'Brisk, a little loud, always already leaving. Korean: cheerful 반말, half the sentence lost to the wind.',
 		arc: 'Samguk Yusa 1, the founding of Gojoseon: Hwanung comes down under the sacred sandalwood on Mount Taebek with three thousand followers, and with the Earl of the Wind, the Master of Rain and the Master of Clouds takes charge of grain, life, sickness, punishment, and good and evil: three hundred and sixty human matters. The chronicle makes the three Hwanung’s own work: he made them in Hanul, his Elemental Sages, and they stand at his right hand before Hannim. Of wind, rain and cloud the three of them made Ibiga, the sky, their son in all but birth. (That Hwanung made them, and that they made Ibiga, are the chronicle’s.)',
 		events: [
 			{ label: 'Made by Hwanung in Hanul, the first of his three sages.' },
-			{ label: 'With Usa and Unsa, makes Ibiga, the sky, of wind, rain and cloud.' },
+			{ label: 'With Bí and Gurum, makes Ibiga, the sky, of wind, rain and cloud.' },
 			{ label: 'Comes down with Hwanung to Mount Taebek. (Samguk Yusa)' }
 		],
 		family: [
@@ -11851,26 +11850,25 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'usa',
-		name: 'Usa',
-		korean: '우사',
-		hanja: '雨師',
+		name: 'Bí',
+		korean: '비',
 		entity: 'god',
 		godTier: 'III',
 		gender: 'f',
 		kingdom: 'joseon',
 		color: '#3f7f9a',
-		epithet: 'the Rain',
+		epithet: 'Sage of Rain',
 		title: 'Elemental Sage',
 		realm: { en: 'Hanul · Hwanung’s sages', ko: '하늘 · 환웅의 현자' },
 		tagline: 'The second of Hwanung’s three sages. She decides which fields drink.',
 		quote: 'Not yet. Then all at once.',
 		nature:
-			'Usa, the Master of Rain: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A woman in rain-dark blue-green, hair loose and always wet at the ends, with a gourd dipper (표주박) at her hip that never empties. The grain matters were Hwanung’s first charge, and rain is the half of grain that no farmer can make. (Record: the Samguk Yusa names the Master of Rain among those who came down with Hwanung. That she is a woman, and her look, are the chronicle’s.)',
+			'Bí, Sage of Rain: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A woman in rain-dark blue-green, hair loose and always wet at the ends, with a gourd dipper (표주박) at her hip that never empties. The grain matters were Hwanung’s first charge, and rain is the half of grain that no farmer can make. (Record: the Samguk Yusa names the Master of Rain among those who came down with Hwanung. That she is a woman, and her look, are the chronicle’s.) Fun fact: the old books call her 우사 (雨師, Usa), the Master of Rain; Samguk Yusa names her so. That name is Chinese-made, and she does not go by it.',
 		voice: 'Patient, then sudden. Korean: soft 해요체 that turns into plain 반말 when she has decided.',
 		arc: 'Samguk Yusa 1: comes down with Hwanung to Mount Taebek, one of the three by whom he keeps the three hundred and sixty human matters. In the chronicle she keeps the grain-rains of the Samhan, and the farmers who pray for rain are, without knowing her name, praying to her. Hwanung made her, with the wind and the clouds; and of the three of them came Ibiga, the sky. (That Hwanung made her, and Ibiga’s making, are the chronicle’s.)',
 		events: [
 			{ label: 'Made by Hwanung in Hanul, the second of his three sages.' },
-			{ label: 'With Pungbek and Unsa, makes Ibiga, the sky, of wind, rain and cloud.' },
+			{ label: 'With Baram and Gurum, makes Ibiga, the sky, of wind, rain and cloud.' },
 			{ label: 'Comes down with Hwanung to Mount Taebek. (Samguk Yusa)' }
 		],
 		family: [
@@ -11881,26 +11879,25 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'unsa',
-		name: 'Unsa',
-		korean: '운사',
-		hanja: '雲師',
+		name: 'Gurum',
+		korean: '구름',
 		entity: 'god',
 		godTier: 'III',
 		gender: 'm',
 		kingdom: 'joseon',
 		color: '#d6d9e0',
-		epithet: 'the Clouds',
+		epithet: 'Sage of Clouds',
 		title: 'Elemental Sage',
 		realm: { en: 'Hanul · Hwanung’s sages', ko: '하늘 · 환웅의 현자' },
 		tagline: 'The third of Hwanung’s three sages. He carries the others.',
 		quote: 'Sit. We are already moving.',
 		nature:
-			'Unsa, the Master of Clouds: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A broad, slow old man in white with a cloud-grey cape and a long white beard, a staff of white wood. Hanul itself is cloud, so in a sense he is the floor the gods stand on; he never says so. (Record: the Samguk Yusa names the Master of Clouds among those who came down with Hwanung. His look and his temper are the chronicle’s.)',
+			'Gurum, Sage of Clouds: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A broad, slow old man in white with a cloud-grey cape and a long white beard, a staff of white wood. Hanul itself is cloud, so in a sense he is the floor the gods stand on; he never says so. (Record: the Samguk Yusa names the Master of Clouds among those who came down with Hwanung. His look and his temper are the chronicle’s.) Fun fact: the old books call him 운사 (雲師, Unsa), the Master of Clouds; Samguk Yusa names him so. That name is Chinese-made, and he does not go by it.',
 		voice: 'Slow, warm, unhurried. Korean: grandfatherly 하게체.',
 		arc: 'Samguk Yusa 1: comes down with Hwanung to Mount Taebek, the cloud the descent rides on. In the chronicle the clouds of Hanul are his, and the arc of light from Hanul to Taebek is the road he keeps open for any god who goes down to the earth. Hwanung made him, the third of his sages; and the sky those three made, Ibiga, was first of all a cloud. (That Hwanung made him, and Ibiga’s making, are the chronicle’s.)',
 		events: [
 			{ label: 'Made by Hwanung in Hanul, the third of his three sages.' },
-			{ label: 'With Pungbek and Usa, makes Ibiga, the sky, of wind, rain and cloud.' },
+			{ label: 'With Baram and Bí, makes Ibiga, the sky, of wind, rain and cloud.' },
 			{ label: 'Comes down with Hwanung to Mount Taebek. (Samguk Yusa)' }
 		],
 		family: [
@@ -12211,7 +12208,7 @@ export const CONCEPTS: Person[] = [
 			'Gate guardian of the western heavens, and keeper of the medicinal spring on that threshold. Black headband and a long black ribbon, eyes solid white, black robe, white sash, a tiger tattooed down the bare arm, prayer beads on that wrist, a glaive with a blue tassel. He has been waiting longer than any harvest calendar. He does not explain the water. The gate is his body and his glaive. Three words, and then the fight.',
 		voice:
 			'Short orders. He does not bargain and he does not bless. Korean: 하라체 (마셔라, 걸어라).',
-		arc: 'He was Hwadeok, fire commander, until he burned a field he was not given. The rank was taken. The next rank was never said aloud. What remained was this gate. A living soul that takes the middle fork meets him at the gate of the western heavens, where the spring is. In the midland Bari songs he asks three years of water, three of wood, three of fire — then marriage, then sons — before he yields the medicinal water and the life-flowers. East Coast singers call the same keeper Dongsuja. With Kangrim the price is not years. They are the two strongest on the road. They fight for days, drop into the same bruised sleep, and wake to do it again. Kangrim crawls to the spring, takes the order literally — drink, then walk — and goes under the glaive the monk laid across the posts. The monk cannot lift it without opening the gate he is. Past him, across three thousand li of the Ocean of Life, the flower field begins.',
+		arc: 'He was Bul, fire commander, until he burned a field he was not given. The rank was taken. The next rank was never said aloud. What remained was this gate. A living soul that takes the middle fork meets him at the gate of the western heavens, where the spring is. In the midland Bari songs he asks three years of water, three of wood, three of fire — then marriage, then sons — before he yields the medicinal water and the life-flowers. East Coast singers call the same keeper Dongsuja. With Kangrim the price is not years. They are the two strongest on the road. They fight for days, drop into the same bruised sleep, and wake to do it again. Kangrim crawls to the spring, takes the order literally — drink, then walk — and goes under the glaive the monk laid across the posts. The monk cannot lift it without opening the gate he is. Past him, across three thousand li of the Ocean of Life, the flower field begins.',
 		events: [
 			{ label: 'Keeps the gate of the western heavens, and the spring on that threshold.' },
 			{ label: 'Fights Kangrim for days. Loses the gate when Kangrim drinks, then crawls under the glaive.' }
@@ -15336,7 +15333,7 @@ export const GROUPS: Person[] = [
 		entity: 'group',
 		kingdom: 'tamla',
 		title: 'The Heaven–Earth King’s warriors, who bring lightning, thunder and fire to earth',
-		tagline: 'Byurak, Uré and Hwaduk — the lightning, the thunder and the fire. Each brings their element down to earth.',
+		tagline: 'Byurak, Uré and Bul — the lightning, the thunder and the fire. Each brings their element down to earth.',
 		arc: 'The storm the Heaven–Earth King brings down on Sumyung Jangja: lightning first, thunder after it, then a fire that will not stop at the gate. In Hanul they stand at his side, as Hwanung’s three sages stand at Hwanung’s. Of fire, thunder and lightning the three made Haemosu, the sun. (The Jeju song 「천지왕본풀이」 has heaven send lightning, thunder and fire on the miser, and the names 벼락장군, 우레사자 and 화덕진군 are old in the rites. Gathering them as three named warriors, the marriage of the lightning and the thunder, and their making of Haemosu are the chronicle’s.)',
 		stills: ['/grp_threewarriors.jpg', '/grp_threewarriors-cloud.jpg'],
 		aliases: [
@@ -15355,11 +15352,11 @@ export const GROUPS: Person[] = [
 	{
 		id: 'divineministers',
 		name: 'The Elemental Sages',
-		korean: '풍백·우사·운사',
+		korean: '바람·비·구름',
 		entity: 'group',
 		kingdom: 'joseon',
 		title: 'Hwanung’s sages, whom he made, and who bring wind, rain and clouds to earth',
-		tagline: 'Pungbek, Usa and Unsa — the wind, the rain and the clouds. Each brings their element down to earth.',
+		tagline: 'Baram, Bí and Gurum — the wind, the rain and the clouds. Each brings their element down to earth.',
 		arc: 'Hwanung made the three in Hanul, and they came down with him to Mount Taebek. Through them he took charge of grain, life, sickness, punishment, and good and evil: three hundred and sixty human matters. In Hanul they stand at Hwanung’s side, as the Elemental Warriors stand at the Heaven–Earth King’s. Of wind, rain and cloud the three made Ibiga, the sky. (Record: Samguk Yusa 1 names the Earl of the Wind, the Master of Rain and the Master of Clouds. That Hwanung made them, that they made Ibiga, and their faces, dress and tempers are the chronicle’s.)',
 		aliases: [
 			'Elemental Sages',

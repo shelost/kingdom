@@ -26,7 +26,7 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 
 ## Timeline
 
-- Makes the three Elemental Sages in Hanul: Pungbek the wind, Usa the rain, Unsa the clouds.
+- Makes the three Elemental Sages in Hanul: Baram the wind, Bí the rain, Gurum the clouds.
 - Marries Ungnyeo under the sacred tree; fathers Dangun.
 
 ## Links
@@ -36,9 +36,9 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 - [[hwanin|Hannim]] (Father)
 - [[ungnyeo|Ungnyeo]] (Wife)
 - [[dangun|Dangun]] (Son)
-- [[pungbaek|Pungbek]] (Creation)
-- [[usa|Usa]] (Creation)
-- [[unsa|Unsa]] (Creation)
+- [[pungbaek|Baram]] (Creation)
+- [[usa|Bí]] (Creation)
+- [[unsa|Gurum]] (Creation)
 
 ### Bonds
 
@@ -65,9 +65,9 @@ Son of Heaven. Sent down to farm a kingdom, and stopped at the birch.
 - [[heavenearthking|Heaven–Earth King]]
 - [[divineministers|The Elemental Sages]]
 - [[dangun|Dangun]]
-- [[pungbaek|Pungbek]]
-- [[usa|Usa]]
-- [[unsa|Unsa]]
+- [[pungbaek|Baram]]
+- [[usa|Bí]]
+- [[unsa|Gurum]]
 - [[ungnyeo|Ungnyeo]]
 
 ### Often in the same episodes

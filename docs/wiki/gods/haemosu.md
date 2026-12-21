@@ -24,7 +24,7 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 
 ## Timeline
 
-- Made by the three Elemental Warriors, Hwaduk, Uré and Byurak, of fire, thunder and lightning.
+- Made by the three Elemental Warriors, Bul, Uré and Byurak, of fire, thunder and lightning.
 - Sobyul gives him Heaven–Earth King’s five-dragon chariot; he keeps the sky on time.
 - Sees Yuhwa in the shallows of the Ubal and comes down.
 - Builds a copper room on the riverbank in an afternoon.
@@ -36,7 +36,7 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 
 ### Family
 
-- [[hwadeok|Hwaduk]] (Maker)
+- [[hwadeok|Bul]] (Maker)
 - [[beongae|Uré]] (Maker)
 - [[byeorak|Byurak]] (Maker)
 - [[haewonmek|Haewonmek]] (Brother)
@@ -75,7 +75,7 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 - [[samsin|Samsin]]
 - [[jumong|Jumong]]
 - [[divinewarriors|The Elemental Warriors]]
-- [[hwadeok|Hwaduk]]
+- [[hwadeok|Bul]]
 - [[beongae|Uré]]
 - [[byeorak|Byurak]]
 - [[sobyeol|Sobyul]]
@@ -113,4 +113,4 @@ Sun. Drove the sun’s chariot every day of his life and stopped it exactly once
 
 <!-- Hand-written. How this entry meets the others: what passes between them, what each does to the other, what never happens. Link each one as [[id]] (or [[id|Name]]); the link joins the graph. Kept when the note is rebuilt. -->
 
-- [[hwadeok|Hwaduk]], [[beongae|Uré]] and [[byeorak|Byurak]] made him; he is their one creation.
+- [[hwadeok|Bul]], [[beongae|Uré]] and [[byeorak|Byurak]] made him; he is their one creation.

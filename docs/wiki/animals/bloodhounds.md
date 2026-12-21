@@ -29,6 +29,7 @@ The magistrate’s hunting pair. Older than the roof. One thousand li. Ten thous
 
 - [[gyebek|Gyebek]] (2 episodes)
 - [[heavenearthking|Heaven–Earth King]] (2 episodes)
+- [[pungbaek|Baram]] (2 episodes)
 - [[yuridora|Yuri Dora]] (2 episodes)
 
 ## In the story (2 episodes)

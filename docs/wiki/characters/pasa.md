@@ -55,7 +55,7 @@ Pasa Isagum, 5th of Silla. Let Suro count a border, then took both roofs anyway.
 - [[chunchu|King Muyeol]] (2 episodes)
 - [[gyebek|Gyebek]] (2 episodes)
 - [[haewonmek|Haewonmek]] (2 episodes)
-- [[hwadeok|Hwaduk]] (2 episodes)
+- [[hwadeok|Bul]] (2 episodes)
 
 ## In the story (5 episodes)
 
