@@ -16371,5 +16371,370 @@
 		"file": "yushin-drinks-at-his-gate-01.jpg",
 		"ratio": 0.667,
 		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "michu-crowned-by-the-six-elders-02",
+		"title": "King Michu crowned by the six elders (alt)",
+		"kind": "scene",
+		"subject": "Young Michu kneels on a stone altar under a vast tree as the eldest of the six white-robed elders lowers the gold tree crown onto his head at dawn",
+		"person": "michu",
+		"year": 262,
+		"themes": [
+			"founding",
+			"rite",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"michu"
+		],
+		"url": "https://cdn.midjourney.com/039a57d6-4c28-453b-8b5c-790a69552791/0_3.png",
+		"file": "michu-crowned-by-the-six-elders-02.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gwanggaeto-rescues-silla-01",
+		"title": "Gwanggaeto's riders rescue Silla",
+		"kind": "scene",
+		"subject": "Gwanggaeto crests a ridge, sword pointed down at a besieged Silla town, his riders pouring over the hills as the Wa raiders flee to their boats",
+		"person": "gwanggaeto",
+		"year": 400,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"goguryeo",
+			"silla",
+			"yamato"
+		],
+		"people": [
+			"gwanggaeto"
+		],
+		"url": "https://cdn.midjourney.com/55b4998f-dd15-4983-93df-aef907f1f790/0_1.png",
+		"file": "gwanggaeto-rescues-silla-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "geunchogo-on-the-prow-01",
+		"title": "Geunchogo on the prow of his flagship",
+		"kind": "scene",
+		"subject": "Geunchogo in vermilion with his twin gold flame headdress stands on the carved prow of his red-sailed flagship at dawn, gazing toward a far shore",
+		"person": "gyeonggeunchogo",
+		"year": 371,
+		"themes": [
+			"sea",
+			"war"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyeonggeunchogo"
+		],
+		"url": "https://cdn.midjourney.com/3308c136-352d-46ae-9b4a-ca0506c5d7f8/0_1.png",
+		"file": "geunchogo-on-the-prow-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "geunchogo-enthroned-01",
+		"title": "Geunchogo enthroned as the envoys kneel",
+		"kind": "scene",
+		"subject": "Geunchogo sits high on a stepped dais in a red-pillared hall, legs apart, as foreign envoys advance on their knees in a shaft of morning light",
+		"person": "gyeonggeunchogo",
+		"year": 372,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyeonggeunchogo"
+		],
+		"url": "https://cdn.midjourney.com/456b50bf-856a-4083-95d0-c5a94684e46e/0_1.png",
+		"file": "geunchogo-enthroned-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "geunchogo-at-the-forge-01",
+		"title": "Geunchogo at the forge of the Seven-Branched Sword",
+		"kind": "scene",
+		"subject": "Smiths lift the glowing Seven-Branched Sword from the furnace with long tongs as Geunchogo stands at the centre of the dark forge",
+		"person": "gyeonggeunchogo",
+		"year": 369,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"baekje",
+			"yamato"
+		],
+		"people": [
+			"gyeonggeunchogo"
+		],
+		"url": "https://cdn.midjourney.com/e1a7cd91-29f6-40a5-99a1-be60228835bf/0_0.png",
+		"file": "geunchogo-at-the-forge-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "geunchogo-at-the-forge-02",
+		"title": "Geunchogo at the forge of the Seven-Branched Sword (alt)",
+		"kind": "scene",
+		"subject": "Smiths lift the glowing Seven-Branched Sword from the furnace with long tongs as Geunchogo stands at the centre of the dark forge",
+		"person": "gyeonggeunchogo",
+		"year": 369,
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"baekje",
+			"yamato"
+		],
+		"people": [
+			"gyeonggeunchogo"
+		],
+		"url": "https://cdn.midjourney.com/e1a7cd91-29f6-40a5-99a1-be60228835bf/0_2.png",
+		"file": "geunchogo-at-the-forge-02.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney"
+	},
+	{
+		"id": "xue-rengui-reads-munmus-letter-01",
+		"title": "Xue Rengui reads Munmu's letter",
+		"kind": "scene",
+		"subject": "At the stern of his beaten flagship in the river mouth, Xue Rengui in white armour reads Munmu's long letter of reproach, his halberd leaning unused against the rail",
+		"person": "xuerengui",
+		"year": 671,
+		"themes": [
+			"war",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"silla"
+		],
+		"people": [
+			"xuerengui",
+			"munmu"
+		],
+		"url": "https://cdn.midjourney.com/6d2af7e8-7784-449e-96c0-236787624907/0_2.png",
+		"file": "xue-rengui-reads-munmus-letter-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "yushin-at-chungwans-gate-01",
+		"title": "Young Yushin's horse at Chungwan's gate",
+		"kind": "scene",
+		"subject": "Young Yushin wakes in the saddle at Chungwan's gate, where his horse carried him by habit; he raises his sword in grief as she holds up her lantern and reaches for him",
+		"person": "yushin",
+		"year": 609,
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin",
+			"cheongwan"
+		],
+		"url": "https://cdn.midjourney.com/6bbbd7d1-a206-40f5-8084-e670114fa717/0_1.png",
+		"file": "yushin-at-chungwans-gate-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "wongwangs-five-precepts-01",
+		"title": "Wongwang's five precepts for Gwisan and Chuhang",
+		"kind": "scene",
+		"subject": "Under a twisted pine at dawn the old monk Wongwang counts the five precepts on his fingers as the young hwarang Gwisan and Chuhang kneel before him, swords laid down",
+		"person": "gwisan",
+		"year": 601,
+		"themes": [
+			"training",
+			"rite"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gwisan",
+			"chuhang"
+		],
+		"url": "https://cdn.midjourney.com/b1e0f175-783d-43af-9844-0ebb8e18c83e/0_0.png",
+		"file": "wongwangs-five-precepts-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "yushin-rides-back-from-nangbi-01",
+		"title": "Yushin rides back from Nangbi with the banner",
+		"kind": "scene",
+		"subject": "The young hwarang Yushin gallops out of the smoke of Nangbi fortress with a captured banner held high, his horse leaping a broken palisade as the Silla army charges after him",
+		"person": "yushin",
+		"year": 629,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"goguryeo"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/0bcc16c5-aaf8-459e-9fe8-1d4e4d7b0930/0_3.png",
+		"file": "yushin-rides-back-from-nangbi-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "haemosu-on-the-five-dragon-chariot-01",
+		"title": "Haemosu descends on the five-dragon chariot",
+		"kind": "scene",
+		"subject": "Haemosu, silver-white hair and open white robe, comes down from high clouds on a chariot drawn by five pale dragons, his sword a long beam of white light",
+		"person": "haemosu",
+		"year": -59,
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/2f9a2fac-e95d-4fa2-816e-f6571f61cf01/0_0.png",
+		"era": "descent",
+		"sub": "north",
+		"episode": "Haemosu",
+		"file": "haemosu-on-the-five-dragon-chariot-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "geunchogo-among-the-yellow-banners-01",
+		"title": "Geunchogo among the yellow banners",
+		"kind": "scene",
+		"subject": "Geunchogo in red on horseback, seen small from behind on a vast pale plain, a field of yellow banners leaning in the wind before him",
+		"person": "gyeonggeunchogo",
+		"year": 369,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyeonggeunchogo"
+		],
+		"url": "https://cdn.midjourney.com/d76d7d87-1688-432e-a8b2-b3534bac88d1/0_3.png",
+		"file": "geunchogo-among-the-yellow-banners-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "prince-pung-comes-home-01",
+		"title": "Prince Pung comes home from Wa",
+		"kind": "scene",
+		"subject": "Prince Pung steps from his boat onto the sand as Gwisil Boksin kneels in the surf holding up the royal seal, the rebel army kneeling in ranks behind him and a Wa fleet in the bay",
+		"person": "pung",
+		"year": 661,
+		"themes": [
+			"war",
+			"sea",
+			"court"
+		],
+		"nations": [
+			"baekje",
+			"yamato"
+		],
+		"people": [
+			"pung",
+			"boksin"
+		],
+		"url": "https://cdn.midjourney.com/1e086f8e-e613-45b6-8f75-7e8646d37526/0_1.png",
+		"file": "prince-pung-comes-home-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "chunchu-frozen-in-the-doorway-01",
+		"title": "Chunchu frozen in the doorway",
+		"kind": "scene",
+		"subject": "Chunchu in magenta stands frozen in a palace doorway, staring without seeing, a servant kneeling far off with a letter across the empty grey courtyard",
+		"person": "chunchu",
+		"year": 642,
+		"themes": [
+			"death",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"chunchu"
+		],
+		"url": "https://cdn.midjourney.com/b03e9d10-2fbb-4346-9191-be31a39ddac6/0_0.png",
+		"file": "chunchu-frozen-in-the-doorway-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gyeon-hwon-escapes-by-night-boat-01",
+		"title": "Gyeon Hwon escapes by night boat",
+		"kind": "scene",
+		"subject": "Old Gyeon Hwon in grey armour and a blue cloak slips away alone in a tiny rowing boat across a black river at night, the temple dark behind him",
+		"person": "kyunhwon",
+		"year": 935,
+		"themes": [
+			"family",
+			"war"
+		],
+		"nations": [
+			"laterbaekje"
+		],
+		"people": [
+			"kyunhwon"
+		],
+		"url": "https://cdn.midjourney.com/0f6e95eb-05c0-4983-a6af-61dbfbae6ad1/0_2.png",
+		"file": "gyeon-hwon-escapes-by-night-boat-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "mishil-alone-on-the-high-dais-01",
+		"title": "Mishil alone on the high dais",
+		"kind": "scene",
+		"subject": "Mishil in cream and blue sits alone atop a high dais in a vast dark hall, her robe spilling down the steps under one shaft of light",
+		"person": "mishil",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"mishil"
+		],
+		"url": "https://cdn.midjourney.com/f7b18919-44b9-4d97-b992-e1b7f759398f/0_0.png",
+		"year": 579,
+		"file": "mishil-alone-on-the-high-dais-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
 	}
 ]
