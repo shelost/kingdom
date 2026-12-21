@@ -6,6 +6,8 @@
  *   node scripts/concept-video.mjs <video.mp4 | folder> …          match only, and report
  *   node scripts/concept-video.mjs --save <video.mp4 | folder> …   also upload and set `video`
  *   node scripts/concept-video.mjs --save --as <concept-id> <video.mp4>   skip matching
+ *   … --name <file-name>   upload as `<file-name>.mp4` instead of `<id>.mp4` (a Kling take hung from
+ *     the wall keeps its own name, so the clip it replaces stays in the bucket)
  *
  * A clip starts on its still (both tools animate from the picture), so the match is by eye: the
  * clip's first frame against every concept picture, each shrunk to 24×24 grey, by mean difference
@@ -34,7 +36,13 @@ const args = process.argv.slice(2);
 const save = args.includes('--save');
 const asAt = args.indexOf('--as');
 const forced = asAt >= 0 ? args[asAt + 1] : null;
-const inputs = args.filter((a, i) => !a.startsWith('--') && (asAt < 0 || i !== asAt + 1));
+const nameAt = args.indexOf('--name');
+const named = nameAt >= 0 ? args[nameAt + 1] : null;
+if (named != null && !/^[\w-]{1,120}$/.test(named)) {
+	console.error('--name takes letters, digits, - and _ only');
+	process.exit(1);
+}
+const inputs = args.filter((a, i) => !a.startsWith('--') && (asAt < 0 || i !== asAt + 1) && (nameAt < 0 || i !== nameAt + 1));
 if (!inputs.length) {
 	console.error('Usage: node scripts/concept-video.mjs [--save] [--as <concept-id>] <video.mp4 | folder> …');
 	process.exit(1);
@@ -113,19 +121,20 @@ for (const v of videos) {
 		report.push(`MATCH     ${path.basename(v)} → ${id}\n          ${note}`);
 		continue;
 	}
-	const web = path.join(OUT, `${id}.mp4`);
+	const key = `${named ?? id}.mp4`;
+	const web = path.join(OUT, key);
 	execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', v, '-an', '-vf', "scale='if(gt(iw,ih),960,-2)':'if(gt(iw,ih),-2,960)'", '-c:v', 'libx264', '-crf', '24', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', web]);
 	try {
 		execFileSync(
 			'npx',
-			['-y', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${id}.mp4`, '--file', web, '--remote', '--content-type', 'video/mp4', '--cache-control', 'public, max-age=86400'],
+			['-y', 'wrangler', 'r2', 'object', 'put', `${BUCKET}/${key}`, '--file', web, '--remote', '--content-type', 'video/mp4', '--cache-control', 'public, max-age=86400'],
 			{ stdio: 'pipe' }
 		);
 	} catch {
 		report.push(`UPLOAD FAILED  ${path.basename(v)} → ${id} (is wrangler signed in?)`);
 		continue;
 	}
-	entry.video = `${id}.mp4`;
+	entry.video = key;
 	report.push(`SAVED     ${path.basename(v)} → ${id} (${(fs.statSync(web).size / 1e6).toFixed(1)} MB)\n          ${note}`);
 }
 if (save) fs.writeFileSync(JSON_PATH, JSON.stringify(entries, null, '\t') + '\n');

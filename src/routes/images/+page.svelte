@@ -545,7 +545,7 @@
 
 	function openMenu(a: Picture, x: number, y: number) {
 		const w = 216;
-		const h = (pictureEdits.editor ? 325 : 170) + (editUi.enabled ? 110 : 0);
+		const h = (pictureEdits.editor ? 325 : 170) + (editUi.enabled ? 110 : 0) + (canKling(a) ? 36 : 0);
 		const left = Math.max(8, Math.min(x, innerWidth - w - 8));
 		const top = Math.max(8, Math.min(y, innerHeight - h - 8));
 		hot = null;
@@ -744,6 +744,14 @@
 	function toggleAnim(a: Picture) {
 		if (animIds.includes(a.id)) animIds = animIds.filter((x) => x !== a.id);
 		else animIds = animIds.length < 2 ? [...animIds, a.id] : [animIds[0], a.id];
+	}
+	/** Start a Kling animation (dev, right-click on a concept picture): its packet, with this picture as the start frame. */
+	let klingFrom = $state<string | null>(null);
+	const canKling = (a: Picture) => dev && a.ek === `concept:${a.id}` && !!a.file;
+	function startKling(a: Picture) {
+		if (!armed) return;
+		menu = null;
+		klingFrom = a.id;
 	}
 	function toggleAnimate() {
 		animating = !animating;
@@ -1680,6 +1688,9 @@
 	{#if klingOpen && animIds.length}
 		<KlingPanel ids={animIds} {ko} onclose={() => (klingOpen = false)} />
 	{/if}
+	{#if klingFrom}
+		<KlingPanel ids={[klingFrom]} {ko} onclose={() => (klingFrom = null)} />
+	{/if}
 </main>
 
 {#if menu}
@@ -1740,6 +1751,12 @@
 			<span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
 			{ko ? '프롬프트 복사' : 'Copy the prompt'}
 		</button>
+		{#if canKling(a)}
+			<button type="button" role="menuitem" class="row" onclick={() => startKling(a)}>
+				<span class="material-symbols-outlined" aria-hidden="true">movie</span>
+				{ko ? '이 그림으로 클링 영상 시작' : 'Start a Kling animation'}
+			</button>
+		{/if}
 		{#if conceptJobLink(a)}
 			<a role="menuitem" class="row" href={conceptJobLink(a)} target="_blank" rel="noopener" onclick={() => closeMenu()}>
 				<span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>

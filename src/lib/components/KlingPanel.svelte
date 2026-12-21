@@ -9,6 +9,7 @@
 	import { untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import type { KlingPacket, KlingRatio } from '$lib/kling';
+	import { CONCEPT_ART } from '$lib/concept';
 
 	let { ids, ko = false, onclose }: { ids: string[]; ko?: boolean; onclose: () => void } = $props();
 
@@ -142,6 +143,31 @@
 		}, 10_000);
 	}
 	$effect(() => () => clearTimeout(timer));
+
+	/* Hang the finished take on the start still, so the wall plays it (dev; uploads to the clips' bucket). */
+	const startHas = $derived(!!CONCEPT_ART.find((a) => a.id === ids[0])?.video);
+	let hanging = $state(false);
+	let hung = $state('');
+	async function hang() {
+		if (!task?.file || !packet || hanging) return;
+		if (startHas && !confirm(ko ? '이 그림의 지금 영상을 바꿀까? 옛 영상은 버킷에 남는다.' : 'Replace the clip this still plays now? The old one stays in the bucket.')) return;
+		hanging = true;
+		note = '';
+		try {
+			const res = await fetch('/api/kling/hang', {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify({ id: ids[0], task: task.id, slug: packet.slug })
+			});
+			if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? res.statusText);
+			hung = ((await res.json()) as { video: string }).video;
+			note = ko ? '그림에 걸었다. 벽에서 마우스를 올리면 움직인다.' : 'Hung on the still: it plays on the wall on hover.';
+		} catch (e) {
+			note = (e as Error).message;
+		} finally {
+			hanging = false;
+		}
+	}
 
 	const STATUS: Record<string, [string, string]> = {
 		submitted: ['Sent to Kling, waiting in line…', '클링에 보냈다, 차례를 기다리는 중…'],
@@ -302,7 +328,24 @@
 				{#if task.url}
 					<!-- svelte-ignore a11y_media_has_caption -->
 					<video src={task.url} controls autoplay muted loop playsinline></video>
-					{#if task.file}<span class="saved">{ko ? '저장' : 'Saved to'} {task.file.replace(/^\/Users\/[^/]+/, '~')}</span>{/if}
+					{#if task.file}<span class="saved">{ko ? '저장' : 'Saved to'} {task.file.replace(/^\/Users\/[^/]+/, '~')}</span>
+						<button type="button" class="btn" disabled={hanging || !!hung} onclick={hang}
+							>{hung
+								? ko
+									? '그림에 걸었다'
+									: 'Hung on the still'
+								: hanging
+									? ko
+										? '거는 중'
+										: 'Hanging'
+									: ko
+										? startHas
+											? '그림에 걸기 (지금 영상을 바꾼다)'
+											: '그림에 걸기'
+										: startHas
+											? 'Hang on the still (replaces its clip)'
+											: 'Hang on the still'}</button
+						>{/if}
 				{/if}
 			</div>
 		{/if}

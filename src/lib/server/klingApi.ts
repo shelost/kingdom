@@ -52,7 +52,7 @@ export async function sendTask(o: { first: string; last?: string; prompt: string
 }
 
 /** Where a finished clip is kept: beside the packet, since Kling's own link lasts 30 days. */
-const clipFile = (slug: string, id: string) => path.join(os.homedir(), 'Downloads', 'kling-packets', slug, `kling-${id}.mp4`);
+export const clipFile = (slug: string, id: string) => path.join(os.homedir(), 'Downloads', 'kling-packets', slug, `kling-${id}.mp4`);
 
 export async function checkTask(id: string, slug: string): Promise<KlingTask> {
 	const data = await call(`/tasks?task_ids=${encodeURIComponent(id)}`);
