@@ -117,7 +117,7 @@
 			const res = await fetch('/api/kling/send', {
 				method: 'POST',
 				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ ids, prompt, seconds, resolution })
+				body: JSON.stringify({ ids, prompt, seconds, resolution, slug: packet.slug })
 			});
 			if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? res.statusText);
 			task = await res.json();
@@ -143,6 +143,23 @@
 		}, 10_000);
 	}
 	$effect(() => () => clearTimeout(timer));
+
+	/* A take sent earlier from this packet (the panel may have been closed while Kling worked): pick it up again. */
+	let resumedFor = '';
+	$effect(() => {
+		const slug = packet?.slug;
+		if (!slug || slug === resumedFor || task) return;
+		resumedFor = slug;
+		fetch(`/api/kling/send?slug=${encodeURIComponent(slug)}`)
+			.then((r) => (r.ok ? r.json() : null))
+			.then((t) => {
+				if (t && !task && packet?.slug === slug) {
+					task = t;
+					poll();
+				}
+			})
+			.catch(() => {});
+	});
 
 	/* Hang the finished take on the start still, so the wall plays it (dev; uploads to the clips' bucket). */
 	const startHas = $derived(!!CONCEPT_ART.find((a) => a.id === ids[0])?.video);

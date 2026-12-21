@@ -2626,6 +2626,410 @@
 		"model": "Midjourney"
 	},
 	{
+		"id": "elemental-warriors-make-the-sun-01",
+		"title": "The Elemental Warriors make the sun",
+		"kind": "scene",
+		"subject": "Bul, Uré and Byurak stand in a triangle on a dark peak, each raising a hand to a pillar of white light where Haemosu is taking shape",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok",
+			"beongae",
+			"byeorak",
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/8d00f237-6361-40ad-9343-c1070ee30e60/0_3.png",
+		"file": "elemental-warriors-make-the-sun-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "elemental-sages-make-the-sky-01",
+		"title": "The Elemental Sages make the sky",
+		"kind": "scene",
+		"subject": "Baram, Bí and Gurum on a mountaintop above a sea of clouds, their breath and sleeves spiralling into the faint shape of Ibiga",
+		"person": "pungbaek",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"pungbaek",
+			"usa",
+			"unsa",
+			"ibiga"
+		],
+		"url": "https://cdn.midjourney.com/1cf77b31-9741-4ab0-b8d2-ccdaa3e23006/0_2.png",
+		"file": "elemental-sages-make-the-sky-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gurum-on-the-cumulus-01",
+		"title": "Gurum on the cumulus",
+		"kind": "character",
+		"subject": "Gurum, Sage of Clouds, sits cross-legged with his white staff on the summit of one towering cumulus in a deep blue sky",
+		"person": "unsa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"unsa"
+		],
+		"url": "https://cdn.midjourney.com/60d19efd-5b7e-4df0-8bc8-5326a14cce68/0_0.png",
+		"model": "Midjourney V7.0",
+		"file": "gurum-on-the-cumulus-01.jpg",
+		"ratio": 0.667
+	},
+	{
+		"id": "bul-the-falling-comet-01",
+		"title": "Bul, the falling comet",
+		"kind": "scene",
+		"subject": "Bul, Lord of Fire, plunges head first through the night sky, fist forward, a colossal comet of red-orange fire behind him",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/333bc05a-4993-474d-a0c4-a3e751f2d080/0_1.png",
+		"file": "bul-the-falling-comet-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bul-flings-the-river-of-flame-01",
+		"title": "Bul flings the river of flame",
+		"kind": "scene",
+		"subject": "Bul hangs mid-swing in the dark sky, hurling a curling river of flame across the clouds from horizon to horizon",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/53f85cab-97f0-4a02-afff-ce76502c08c0/0_2.png",
+		"file": "bul-flings-the-river-of-flame-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "ure-leaps-into-the-thunderhead-01",
+		"title": "Uré leaps into the thunderhead",
+		"kind": "scene",
+		"subject": "Uré, Emissary of Thunder, in steel-blue lamellar and trident helmet, leaps upward, fist raised, under a blue-white thunderhead",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"url": "https://cdn.midjourney.com/a2291775-afde-4ab3-8876-372663f14978/0_2.png",
+		"file": "ure-leaps-into-the-thunderhead-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bi-flings-the-river-of-rain-01",
+		"title": "Bí flings the river of rain",
+		"kind": "scene",
+		"subject": "Bí, Sage of Rain, in a white robe turning to foam, hurls a curling river of silver-blue rain across the sky",
+		"person": "usa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"usa"
+		],
+		"url": "https://cdn.midjourney.com/3e607367-ba0e-44b9-a41b-e22a707748f2/0_3.png",
+		"file": "bi-flings-the-river-of-rain-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "byurak-rides-the-bolt-01",
+		"title": "Byurak rides the bolt",
+		"kind": "scene",
+		"subject": "Byurak, General of Lightning, in gold with black hair flying, rides the head of a white-gold bolt that crosses the whole sky",
+		"person": "byeorak",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"byeorak"
+		],
+		"url": "https://cdn.midjourney.com/9c20112c-91a8-4344-ae65-7617eefdae79/0_0.png",
+		"file": "byurak-rides-the-bolt-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "baram-in-the-whirlwind-01",
+		"title": "Baram in the whirlwind",
+		"kind": "scene",
+		"subject": "Baram, Earl of Wind, a lean old white-bearded man in sky-grey with a long white scarf, spins small at the heart of a silver whirlwind of leaves and petals",
+		"person": "pungbaek",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"pungbaek"
+		],
+		"url": "https://cdn.midjourney.com/022fdb0a-34b0-47ed-9006-53ee0bd7afbc/0_3.png",
+		"file": "baram-in-the-whirlwind-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bi-under-the-downpour-01",
+		"title": "Bí under the downpour",
+		"kind": "scene",
+		"subject": "A colossal rain cloud pours silver curtains of rain; Bí rises small beneath it with both arms lifted",
+		"person": "usa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"usa"
+		],
+		"url": "https://cdn.midjourney.com/66b4c02a-9fd8-4268-86dc-608f8fb1135a/0_3.png",
+		"file": "bi-under-the-downpour-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gurum-among-the-cloud-mountains-01",
+		"title": "Gurum among the cloud mountains",
+		"kind": "scene",
+		"subject": "Gurum leaps small between towering cumulus lit from within like glowing white mountains, staff raised",
+		"person": "unsa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"unsa"
+		],
+		"url": "https://cdn.midjourney.com/cbba5f1a-7f0e-4788-8882-56e4c3e6d8fe/0_1.png",
+		"file": "gurum-among-the-cloud-mountains-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bul-overhead-01",
+		"title": "Bul overhead",
+		"kind": "scene",
+		"subject": "Seen straight up from the ground: Bul, small high in the night sky, hurls a spiral of flame that curls across the whole sky",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/7c4ddc6b-985c-463f-a512-49eb782857d5/0_2.png",
+		"file": "bul-overhead-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "ure-on-the-thunderhead-01",
+		"title": "Uré on the edge of the thunderhead",
+		"kind": "scene",
+		"subject": "Seen straight up: rings of pale-blue thunder ripple across a black thunderhead, Uré small on its edge, his trident crest glowing like a star",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"url": "https://cdn.midjourney.com/e663e1bb-2862-4dc0-8a67-b6fbab3eb0e0/0_2.png",
+		"file": "ure-on-the-thunderhead-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bul-at-the-source-of-the-fire-01",
+		"title": "Bul at the source of the fire",
+		"kind": "scene",
+		"subject": "A curling river of red-orange fire sweeps across the night sky above a dark plain; Bul, tiny, leaps at its source",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/1866aecc-5f70-4dd6-8c48-1a0e0b7c33bf/0_2.png",
+		"file": "bul-at-the-source-of-the-fire-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "ure-hurls-the-thunderbolt-01",
+		"title": "Uré hurls the thunderbolt",
+		"kind": "scene",
+		"subject": "Seen straight up into a black thunderhead: rings of thunder roll outward, and at its heart Uré, tiny, hurls a thunderbolt",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"url": "https://cdn.midjourney.com/d24b255a-6e78-4544-9cd6-758334d2b8ea/0_1.png",
+		"file": "ure-hurls-the-thunderbolt-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "byurak-strikes-the-lone-tree-01",
+		"title": "Byurak strikes the lone tree",
+		"kind": "scene",
+		"subject": "A branching white-gold bolt splits the night sky and strikes a lone tree on a dark plain; Byurak, tiny, hurls it from the top",
+		"person": "byeorak",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"byeorak"
+		],
+		"url": "https://cdn.midjourney.com/470538a2-3c5a-423f-9092-a832314e33b5/0_0.png",
+		"file": "byurak-strikes-the-lone-tree-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bi-tilts-the-gourd-01",
+		"title": "Bí tilts the gourd",
+		"kind": "scene",
+		"subject": "Looking straight up into a downpour of glowing silver rain; high in the break of the cloud Bí, tiny, tilts a gourd dipper",
+		"person": "usa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"usa"
+		],
+		"url": "https://cdn.midjourney.com/d226e5bf-e8ba-4834-aa57-51b0f3f95a1d/0_1.png",
+		"file": "bi-tilts-the-gourd-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gurum-on-the-highest-summit-01",
+		"title": "Gurum on the highest summit",
+		"kind": "scene",
+		"subject": "Cumulus lit from within rise like white mountains over a tiny dark land; on the highest summit Gurum raises his staff",
+		"person": "unsa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"unsa"
+		],
+		"url": "https://cdn.midjourney.com/45ad747f-aea6-4c71-b8f6-648e1a80ea04/0_1.png",
+		"file": "gurum-on-the-highest-summit-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
 		"id": "steam-cavern-three-sisters-01",
 		"title": "The steam cavern of the three sisters",
 		"kind": "scene",
@@ -3507,6 +3911,32 @@
 		"file": "twins-shoot-the-extra-sun-02.jpg",
 		"model": "Midjourney V7",
 		"episode": "Heaven–Earth King"
+	},
+	{
+		"id": "the-flower-contest-01",
+		"title": "Daebyul and Sobyul: the flower contest",
+		"kind": "scene",
+		"subject": "The two brother gods kneel facing each other at night, a silver pot before each; one holds a red flower, the other bare earth, while Daebyul in black sleeps",
+		"person": "sobyul",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"family",
+			"omen"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"sobyul",
+			"daebyul"
+		],
+		"url": "https://cdn.midjourney.com/b311ce00-dbc2-427a-9db2-dfe978d7cb57/0_0.png",
+		"episode": "Heaven–Earth King",
+		"file": "the-flower-contest-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
 	},
 	{
 		"id": "gesomun-faces-the-reapers-01",
@@ -15893,5 +16323,53 @@
 		"file": "the-white-frogs-at-the-jade-gate-pond-01.jpg",
 		"ratio": 0.8,
 		"model": "Midjourney V7"
+	},
+	{
+		"id": "chisul-turns-to-stone-01",
+		"title": "Lady Chisul turns to stone",
+		"kind": "scene",
+		"subject": "Chisul sits alone on a bare cliff top facing the grey sea toward Wa, waiting for Bak Jesang, the lower half of her body already turning to pale stone",
+		"person": "chisul",
+		"year": 418,
+		"themes": [
+			"love",
+			"death",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"yamato"
+		],
+		"people": [
+			"chisul",
+			"jesang"
+		],
+		"url": "https://cdn.midjourney.com/607395c9-415b-402e-b754-6b1ddde0f401/0_2.png",
+		"file": "chisul-turns-to-stone-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "yushin-drinks-at-his-gate-01",
+		"title": "Yushin drinks at his own gate",
+		"kind": "scene",
+		"subject": "General Kim Yushin in blue armour rides past his own house without stopping, called back to war, turning only to drink from a cup of water a servant holds up; his family small in the doorway",
+		"person": "yushin",
+		"year": 645,
+		"themes": [
+			"war",
+			"family"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"yushin"
+		],
+		"url": "https://cdn.midjourney.com/023bdcea-205f-4ddd-8a67-0a0d2634167c/0_2.png",
+		"file": "yushin-drinks-at-his-gate-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
 	}
 ]

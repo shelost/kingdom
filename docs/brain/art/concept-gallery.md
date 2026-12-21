@@ -145,3 +145,11 @@ On 2026-12-17 an agent read the whole Midjourney archive through the signed-in s
 
 - `/images/korean-titles` lists every concept picture still on the wall, in story order, one to a row: the picture, its English title, and a box for its Korean title. It opens on the pictures that have no Korean title yet. A title typed there is the same edit as Rename… in Korean on the wall (`ko` in `picture-edits.json`), saved the same way; an empty box puts back the title it came with. Editing follows the wall: always in dev, `?edit=true` on the live site. The concept tab links to it for editors.
 - The wall's hover caption and the full-size viewer show the title alone: the `subject` line (the short description under it) is gone. `subject` stays in the data and in search, and the Korean titles page still shows it, faint, to help write the title.
+
+## Picks P683–P703 (2026-12-21)
+
+Heewon's 21 latest likes on 2026-12-21, read from the signed-in Midjourney list (`/api/imagine`, `image_likes`; the request needs the header `x-csrf-protection: 1`), not from the files in Downloads, since several were never downloaded and several downloads were not liked. P683 is Lady Chisul, P703 Gurum on the highest summit; `~/Downloads/midjourney-liked/session-2026-12-21/` holds the PNGs and `mj-picks-P683-P703.json` (pick, job, index, prompt).
+
+- **The 18 Elementals** hang in the Primordial Age, sub-era The Great War, right after *Three elemental warriors* and so before Hwanung on Mount Taebaek (Heewon: "first in the story order, before Hwanung's descent"). The two making pictures (warriors make Haemosu, sages make Ibiga) lead.
+- **The brother gods' flower contest** hangs after Daebyul and Sobyul's sun-shooting; the brother in black who sleeps is Daebyul, by his canon dress. **Lady Chisul** stands at 418, **Yushin drinking at his own gate** at 645 (Samguk Sagi has him pass his house without going in that year; RECORD).
+- PNGs fetched straight from the CDN carry no prompt chunk, so the prompts and model were written from the saved list, not by `concept-import.mjs`.

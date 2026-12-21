@@ -54,6 +54,35 @@ export async function sendTask(o: { first: string; last?: string; prompt: string
 /** Where a finished clip is kept: beside the packet, since Kling's own link lasts 30 days. */
 export const clipFile = (slug: string, id: string) => path.join(os.homedir(), 'Downloads', 'kling-packets', slug, `kling-${id}.mp4`);
 
+/**
+ * Every task sent is written down here at once, so a clip is never lost when the panel is closed
+ * before Kling finishes: Kling's API has no list of past tasks (a task is found only by its id),
+ * and API tasks never show in the Kling website's library.
+ */
+export const TASK_LOG = path.join(os.homedir(), 'Downloads', 'kling-packets', 'tasks.jsonl');
+
+export type LoggedTask = { id: string; slug: string; start: string; end?: string; seconds: number; resolution: string; sent: string };
+
+export function logTask(t: LoggedTask) {
+	fs.mkdirSync(path.dirname(TASK_LOG), { recursive: true });
+	fs.appendFileSync(TASK_LOG, JSON.stringify(t) + '\n');
+}
+
+export function loggedTasks(): LoggedTask[] {
+	if (!fs.existsSync(TASK_LOG)) return [];
+	return fs
+		.readFileSync(TASK_LOG, 'utf8')
+		.split('\n')
+		.filter(Boolean)
+		.flatMap((l) => {
+			try {
+				return [JSON.parse(l) as LoggedTask];
+			} catch {
+				return [];
+			}
+		});
+}
+
 export async function checkTask(id: string, slug: string): Promise<KlingTask> {
 	const data = await call(`/tasks?task_ids=${encodeURIComponent(id)}`);
 	const t = Array.isArray(data) ? data[0] : data;
