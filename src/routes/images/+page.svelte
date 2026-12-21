@@ -1293,7 +1293,6 @@
 							aria-label={ko ? '손으로 바꾼 제목' : 'Renamed by hand'}>edit</span
 						>{/if}</span
 				>
-				<span class="subject">{a.subject}</span>
 				<span class="meta">
 					{#if order !== 'added' && a.year != null}<span class="when">{yearLabel(a.year)}</span>{/if}
 					<span class="src">{sourceLabel(a, ko)}</span>
@@ -1356,6 +1355,11 @@
 					: 'Every still in the chronicle, in the order it happened. Open one to go to its episode.'}
 			{/if}
 		</p>
+		{#if tab === 'concept' && pictureEdits.editor}
+			<a class="ko-titles" href={`${resolve('/images/korean-titles')}${editUi.enabled ? '?edit=true' : ''}`}
+				><span class="material-symbols-outlined" aria-hidden="true">translate</span>{ko ? '한글 제목 쓰기' : 'Korean titles'}</a
+			>
+		{/if}
 	</header>
 
 	{#if tabCount.stills || tabCount.concept || tab === 'kings'}
@@ -1917,7 +1921,6 @@
 				>{/if}
 			<figcaption>
 				<span class="title">{titleOf(open)}</span>
-				<span class="subject">{open.subject}</span>
 				{#if personOf(open)}
 					<a class="subject" href={`${resolve('/wiki')}?${wikiIdQuery(open.person!)}`}>{personOf(open)}</a>
 				{/if}
@@ -2045,6 +2048,23 @@
 		line-height: 1.05;
 		letter-spacing: var(--tracking-display);
 		color: var(--fg-strong);
+	}
+
+	.ko-titles {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		margin-top: 0.5rem;
+		font-family: var(--ui);
+		font-size: 0.78rem;
+		color: var(--fg-dim);
+		text-decoration: none;
+	}
+	.ko-titles:hover {
+		color: var(--fg-strong);
+	}
+	.ko-titles .material-symbols-outlined {
+		font-size: 1rem;
 	}
 
 	.lede {
@@ -2702,7 +2722,6 @@
 		color: #fff;
 	}
 
-	.cap .subject,
 	.cap .when {
 		color: rgb(255 255 255 / 0.78);
 	}
