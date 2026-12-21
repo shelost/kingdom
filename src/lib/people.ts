@@ -11850,6 +11850,7 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'usa',
+		avatar: '/ch_rain_sage.png',
 		name: 'Bí',
 		korean: '비',
 		entity: 'god',
@@ -11879,6 +11880,7 @@ export const CONCEPTS: Person[] = [
 	},
 	{
 		id: 'unsa',
+		avatar: '/ch_cloud_sage.png',
 		name: 'Gurum',
 		korean: '구름',
 		entity: 'god',

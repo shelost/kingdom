@@ -4472,6 +4472,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'A woman in rain-dark blue-green over white, her hair loose, a gourd at her hip that never empties. The Samguk Yusa names the Master of Rain (雨師) among the three who come down with Hwanung; it does not say what the Master of Rain looks like. That she is a woman, and her dress, are the chronicle’s.',
 		look: ['Rain-dark blue-green, white beneath', 'A gourd at the hip'],
 		story: 'She decides which fields drink. Not yet, and then all at once.',
+		board: '/ch_rain_sage.png',
 		...fig({
 			woman: true,
 			height: 2,
@@ -4500,6 +4501,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		note: 'A broad, slow old man in white under a cloud-grey cape, a long white beard and a staff of pale wood. The Samguk Yusa names the Master of Clouds (雲師) among the three who come down with Hwanung. His look is the chronicle’s: the clouds of Hanul are his, so he is dressed as one.',
 		look: ['White under cloud-grey', 'A long white beard and a pale staff'],
 		story: 'He carries the others. Hanul is cloud, and he never says so.',
+		board: '/ch_cloud_sage.png',
 		...fig({
 			build: 'large',
 			height: 2,
