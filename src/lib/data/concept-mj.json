@@ -259,6 +259,14 @@
 		"job": "45755a7c-c195-4a20-a8d5-04aad9ea4c77/3",
 		"made": "2026-12-15"
 	},
+	"hwanung-makes-the-three-sages-01": {
+		"job": "a5938acf-f899-43df-873e-713fcd564549/3",
+		"made": "2026-12-21"
+	},
+	"hwanung-descends-with-the-sages-01": {
+		"job": "0636637e-ec3b-4e9b-8abd-2781df3e7d32/1",
+		"made": "2026-12-21"
+	},
 	"hwanung-descent-taebaek-01": {
 		"job": "4e8d687a-774d-436e-a989-3a611cba7fc5/2",
 		"made": "2026-12-15"
@@ -494,7 +502,9 @@
 	},
 	"bul-flings-the-river-of-flame-01": {
 		"job": "53f85cab-97f0-4a02-afff-ce76502c08c0/2",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "Bul, Lord of Fire, in a red robe and black gat, hangs in the dark sky mid-swing with one arm flung wide, hurling a vast curling river of flame across the clouds from horizon to horizon, a tiny dark land far below. An epic, minimal, iconic composition high in the sky: the figure tiny against the vast natural force that fills the frame, one dynamic heroic action pose with the whole body twisting with power, a single focal point, bold simple shapes and wide empty sky. Hand-painted loose watercolour on rough cold-press paper, clearly a hand-made painting, with visible wet brush strokes, pigment blooms, bleeding wet-in-wet edges, granulation, dry-brush texture and bare white paper showing through, soft brushed edges everywhere, a limited palette of two or three colours, distinctly Korean faces like Korean drama actors, monolid or subtle inner-fold eyes, small low-bridged noses, face and costume true to the reference sheet, every frame a painting. --ar 91:51 --motion high --video 1",
+		"clipJob": "7410be03-0bfd-4e9c-8c23-4731b12a716c/1"
 	},
 	"ure-leaps-into-the-thunderhead-01": {
 		"job": "a2291775-afde-4ab3-8876-372663f14978/2",
@@ -530,11 +540,15 @@
 	},
 	"bul-at-the-source-of-the-fire-01": {
 		"job": "1866aecc-5f70-4dd6-8c48-1a0e0b7c33bf/2",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "A vast curling river of red-orange fire sweeps across the whole night sky above a dark plain, and at its source Bul, Lord of Fire, in a red robe and black gat, is a tiny figure mid-leap with one arm flung wide. A wide horizontal epic composition where the natural force fills almost the whole frame and the figure is a tiny silhouette, very small but clearly there, lit by the element, deep tenebrism, near-black teal and indigo darkness with the element as the one fierce single light source, extreme chiaroscuro, everything else lost in shadow, a low dark horizon or dark silhouettes at the bottom edge, one bold readable shape. Hand-painted loose watercolour on rough cold-press paper, clearly a hand-made painting, with visible wet brush strokes, pigment blooms, bleeding wet-in-wet edges, granulation and dry-brush texture, soft brushed edges, a limited palette of the element's glowing colour against near-black teal, costume true to the reference sheet, every frame a painting. --ar 91:51 --motion high --video 1",
+		"clipJob": "70d4b13e-1521-4c1c-8f01-55da037546e5/0"
 	},
 	"ure-hurls-the-thunderbolt-01": {
 		"job": "d24b255a-6e78-4544-9cd6-758334d2b8ea/1",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "Looking straight up from the ground into a colossal black thunderhead, great rings of pale-blue thunder shockwave rolling outward through the cloud, and at its heart Ure, Emissary of Thunder, in steel-blue armour, the trident crest on his helmet glowing bright white-blue like a star, is a tiny figure hurling a thunderbolt. A wide horizontal epic composition where the natural force fills almost the whole frame and the figure is a tiny silhouette, very small but clearly there, lit by the element, deep tenebrism, near-black teal and indigo darkness with the element as the one fierce single light source, extreme chiaroscuro, everything else lost in shadow, a low dark horizon or dark silhouettes at the bottom edge, one bold readable shape. Hand-painted loose watercolour on rough cold-press paper, clearly a hand-made painting, with visible wet brush strokes, pigment blooms, bleeding wet-in-wet edges, granulation and dry-brush texture, soft brushed edges, a limited palette of the element's glowing colour against near-black teal, costume true to the reference sheet, every frame a painting. --ar 91:51 --motion high --video 1",
+		"clipJob": "1e8c8264-c11c-44d1-8039-d1aac95dc261/1"
 	},
 	"byurak-strikes-the-lone-tree-01": {
 		"job": "470538a2-3c5a-423f-9092-a832314e33b5/0",
@@ -562,11 +576,15 @@
 	},
 	"bi-calls-the-wall-of-rain-01": {
 		"job": "781f13d1-0d4e-4f5e-a16c-f9d0dd1bd50d/2",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "A vast moving wall of silver rain sweeps across a dark sea under black clouds, the curtain of rain filling almost the whole frame, and Bi, Sage of Rain, a woman with short wavy black hair and a pearl necklace in a white robe of foaming water with a blue sash, is a barely visible tiny speck of a figure on a lone rock at its foot, one hand raised to call it. A wide horizontal epic composition where the natural force fills almost the whole frame and the figure is a tiny silhouette, very small but clearly there, lit by the element, deep tenebrism, near-black teal and indigo darkness with the element as the one fierce single light source, extreme chiaroscuro, everything else lost in shadow, a low dark horizon or dark silhouettes at the bottom edge, one bold readable shape. Hand-painted loose watercolour on rough cold-press paper, clearly a hand-made painting, with visible wet brush strokes, pigment blooms, bleeding wet-in-wet edges, granulation and dry-brush texture, soft brushed edges, a limited palette of the element's glowing colour against near-black teal, costume true to the reference sheet, every frame a painting. --ar 91:51 --motion high --video 1",
+		"clipJob": "e425bb38-5939-4a8d-b073-238e2e3e7303/1"
 	},
 	"byurak-crown-of-lightning-01": {
 		"job": "c88d241b-f1a6-46fb-9826-767afaa4115b/1",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "Looking straight up into a black sky where dozens of gold lightning bolts converge into one blazing crown of light, and at its centre Byurak, General of Lightning, a woman in a gold robe, is a tiny figure with arms spread wide, robe flaring. A wide horizontal epic composition where the natural force fills almost the whole frame and the figure is a tiny silhouette, very small but clearly there, lit by the element, deep tenebrism, near-black teal and indigo darkness with the element as the one fierce single light source, extreme chiaroscuro, everything else lost in shadow, a low dark horizon or dark silhouettes at the bottom edge, one bold readable shape. Hand-painted loose watercolour on rough cold-press paper, clearly a hand-made painting, with visible wet brush strokes, pigment blooms, bleeding wet-in-wet edges, granulation and dry-brush texture, soft brushed edges, a limited palette of the element's glowing colour against near-black teal, costume true to the reference sheet, every frame a painting. --ar 91:51 --motion high --video 1",
+		"clipJob": "4e30610c-85b0-4de8-b4c1-ce73d10aa6be/1"
 	},
 	"byurak-hurls-the-forked-bolt-01": {
 		"job": "323499af-eb94-4f66-a1bd-65dd940fb622/2",
@@ -574,7 +592,9 @@
 	},
 	"ure-in-the-eye-of-the-storm-01": {
 		"job": "95ef3223-2822-4f40-a66c-5ac003434bf0/2",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "thunder pulse waves, destruction --motion high --video 1 --aspect 91:51",
+		"clipJob": "79568882-b628-4348-b70c-db046c55e9d2/0"
 	},
 	"ure-on-the-storm-cloud-01": {
 		"job": "aebc54a4-8b0e-4998-9589-5125d06234ea/3",
@@ -582,7 +602,9 @@
 	},
 	"ure-draws-back-the-thunderbolt-01": {
 		"job": "6e8e90e5-fe61-4976-a041-5853e18cdc8c/2",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "thunder god coming down, plunging trident into ground creating shockwaves --motion high --video 1 --aspect 91:51",
+		"clipJob": "cacb91c0-82cd-4b53-895e-4704dc07a7ab/3"
 	},
 	"ure-looses-the-shockwave-01": {
 		"job": "aed4ea7e-badc-469c-a651-d652922101a8/2",
@@ -598,7 +620,9 @@
 	},
 	"bul-rains-the-comets-01": {
 		"job": "52f53434-8b4b-4885-8701-0f682d4ff90f/1",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "fire comets falling and burning the world --motion high --video 1 --aspect 91:51",
+		"clipJob": "7f86a661-feee-4606-8634-540a75633cb8/0"
 	},
 	"bul-raises-the-pillar-of-fire-01": {
 		"job": "1e3436ca-d104-4c96-9aae-be79845c6fe9/2",
@@ -764,6 +788,14 @@
 		"job": "1d14b7c2-601f-4e78-a3eb-e2a947431cba/0",
 		"made": "2026-12-16"
 	},
+	"the-heaven-earth-king-rides-to-war-01": {
+		"job": "0350683b-d394-43a4-a865-482e2bf06cc6/0",
+		"made": "2026-12-21"
+	},
+	"the-round-world-in-the-void-01": {
+		"job": "01e9eee3-baac-4024-b8ef-da217c260fa4/3",
+		"made": "2026-12-21"
+	},
 	"twins-shoot-the-extra-sun-01": {
 		"job": "7d7302c4-985a-46d9-9423-674a0cb7a0ae/2",
 		"made": "2026-12-16"
@@ -774,6 +806,10 @@
 	},
 	"the-flower-contest-01": {
 		"job": "b311ce00-dbc2-427a-9db2-dfe978d7cb57/0",
+		"made": "2026-12-21"
+	},
+	"the-settled-cosmos-01": {
+		"job": "c7ed7904-3448-4516-994a-f5510c1987a3/1",
 		"made": "2026-12-21"
 	},
 	"gesomun-faces-the-reapers-01": {

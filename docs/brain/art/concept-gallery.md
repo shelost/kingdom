@@ -170,3 +170,22 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
 - **The dialog** (`parseMjCommand` in `src/lib/concept.ts`) shows: image prompts with `--iw`; style, omni and character references with `--sw`, `--ow`, `--cw`; the images an edit started from (`--edit`); the words; every parameter; the clip prompt.
 - **Not found:** `bidam-horse-vigil-01` and `three-divine-warriors-01` carry no Midjourney URL, so their job, prompt and version are unknown.
 - **To refresh after new pictures**: fetch the archive again and rerun the same matching (job id and index from `url`); copy any new `s.mj.run` codes into `refs/`.
+
+## The last of the 2026-12-21 likes (hung 2026-12-22)
+
+- **RECORD.** The list `new-liked-2026-12-21.tsv` never reached Downloads (it went to a cloud folder); another session passed its contents on, and they match Heewon's likes in the Midjourney archive.
+- **Five stills**, all primordial:
+  - `the-round-world-in-the-void-01`, before the twins shoot the extra sun. The prompt asked for two suns and two moons; one red sun shows.
+  - `the-heaven-earth-king-rides-to-war-01`, after his descent. He is in red wreathed in fire, with Byurak and Uré; Bul is not drawn apart from him.
+  - `the-settled-cosmos-01`, after the flower contest.
+  - `hwanung-makes-the-three-sages-01` and `hwanung-descends-with-the-sages-01`, just before the descent to Taebaek. Gurum is named in both prompts but not visible in either picture, so he is not tagged.
+- **Eight clips**, each matched by first frame (0.004–0.006 against 0.13 or more for the next best) to the start still in the list:
+  - Bul's river of fire on `bul-at-the-source-of-the-fire-01`
+  - Uré plunging his trident on `ure-draws-back-the-thunderbolt-01`
+  - thunder pulses on `ure-in-the-eye-of-the-storm-01`
+  - fire comets on `bul-rains-the-comets-01`
+  - the wall of rain on `bi-calls-the-wall-of-rain-01`
+  - Bul hurling the river of flame on `bul-flings-the-river-of-flame-01`
+  - Uré in the thunderhead on `ure-hurls-the-thunderbolt-01`
+  - Byurak in the crown of lightning on `byurak-crown-of-lightning-01`
+- **Open question**: the relaying session said Bí is a man in the story. `people.ts` has Bí (`usa`) as `gender: 'f'`, and the stills draw a woman. Captions here use no pronoun for Bí until Heewon settles it.

@@ -1408,6 +1408,56 @@
 		"model": "Midjourney V7"
 	},
 	{
+		"id": "hwanung-makes-the-three-sages-01",
+		"title": "Hwanung makes the sages",
+		"kind": "scene",
+		"subject": "In Hanul, Hwanung in his white fur collar strides between Bí, rising out of foaming water, and bald white-bearded Baram, the sages taking form out of the swirling elements around him",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"url": "https://cdn.midjourney.com/a5938acf-f899-43df-873e-713fcd564549/0_3.png",
+		"person": "hwanung",
+		"people": [
+			"hwanung",
+			"pungbaek",
+			"usa"
+		],
+		"file": "hwanung-makes-the-three-sages-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "hwanung-descends-with-the-sages-01",
+		"title": "Hwanung descends with the sages",
+		"kind": "scene",
+		"subject": "Seen from below, Hwanung in white fur steps down through the windy sky toward the mountain, Baram with his flying white beard and Bí behind him",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"url": "https://cdn.midjourney.com/0636637e-ec3b-4e9b-8abd-2781df3e7d32/0_1.png",
+		"person": "hwanung",
+		"people": [
+			"hwanung",
+			"pungbaek",
+			"usa"
+		],
+		"file": "hwanung-descends-with-the-sages-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
 		"id": "hwanung-descent-taebaek-01",
 		"title": "The descent on Mount Taebaek",
 		"kind": "scene",
@@ -2820,7 +2870,8 @@
 		"url": "https://cdn.midjourney.com/53f85cab-97f0-4a02-afff-ce76502c08c0/0_2.png",
 		"file": "bul-flings-the-river-of-flame-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bul-flings-the-river-of-flame-01.mp4"
 	},
 	{
 		"id": "ure-leaps-into-the-thunderhead-01",
@@ -3018,7 +3069,8 @@
 		"url": "https://cdn.midjourney.com/1866aecc-5f70-4dd6-8c48-1a0e0b7c33bf/0_2.png",
 		"file": "bul-at-the-source-of-the-fire-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bul-at-the-source-of-the-fire-01.mp4"
 	},
 	{
 		"id": "ure-hurls-the-thunderbolt-01",
@@ -3040,7 +3092,8 @@
 		"url": "https://cdn.midjourney.com/d24b255a-6e78-4544-9cd6-758334d2b8ea/0_1.png",
 		"file": "ure-hurls-the-thunderbolt-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "ure-hurls-the-thunderbolt-01.mp4"
 	},
 	{
 		"id": "byurak-strikes-the-lone-tree-01",
@@ -3194,7 +3247,8 @@
 		"url": "https://cdn.midjourney.com/781f13d1-0d4e-4f5e-a16c-f9d0dd1bd50d/0_2.png",
 		"file": "bi-calls-the-wall-of-rain-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bi-calls-the-wall-of-rain-01.mp4"
 	},
 	{
 		"id": "byurak-crown-of-lightning-01",
@@ -3216,7 +3270,8 @@
 		"url": "https://cdn.midjourney.com/c88d241b-f1a6-46fb-9826-767afaa4115b/0_1.png",
 		"file": "byurak-crown-of-lightning-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "byurak-crown-of-lightning-01.mp4"
 	},
 	{
 		"id": "byurak-hurls-the-forked-bolt-01",
@@ -3260,7 +3315,8 @@
 		"url": "https://cdn.midjourney.com/95ef3223-2822-4f40-a66c-5ac003434bf0/0_2.png",
 		"file": "ure-in-the-eye-of-the-storm-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "ure-in-the-eye-of-the-storm-01.mp4"
 	},
 	{
 		"id": "ure-on-the-storm-cloud-01",
@@ -3304,7 +3360,8 @@
 		"url": "https://cdn.midjourney.com/6e8e90e5-fe61-4976-a041-5853e18cdc8c/0_2.png",
 		"file": "ure-draws-back-the-thunderbolt-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "ure-draws-back-the-thunderbolt-01.mp4"
 	},
 	{
 		"id": "ure-looses-the-shockwave-01",
@@ -3392,7 +3449,8 @@
 		"url": "https://cdn.midjourney.com/52f53434-8b4b-4885-8701-0f682d4ff90f/0_1.png",
 		"file": "bul-rains-the-comets-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bul-rains-the-comets-01.mp4"
 	},
 	{
 		"id": "bul-raises-the-pillar-of-fire-01",
@@ -4258,6 +4316,51 @@
 		"episode": "Heaven–Earth King"
 	},
 	{
+		"id": "the-heaven-earth-king-rides-to-war-01",
+		"title": "The Heaven–Earth King rides to war",
+		"kind": "scene",
+		"subject": "The Heaven–Earth King, white-topknotted in a red court robe wreathed in fire, charges across the night sky with Byurak in gold and Uré in steel blue, lightning and thunder in their hands",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"nations": [
+			"myth"
+		],
+		"url": "https://cdn.midjourney.com/0350683b-d394-43a4-a865-482e2bf06cc6/0_0.png",
+		"person": "heavenearthking",
+		"people": [
+			"heavenearthking",
+			"byeorak",
+			"beongae",
+			"hwadeok"
+		],
+		"file": "the-heaven-earth-king-rides-to-war-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-round-world-in-the-void-01",
+		"title": "The round world in the void",
+		"kind": "scene",
+		"subject": "A flat round disc of land floats in a dark void, mountains, forest and a shining sea on it, its rim crumbling into waterfalls, a blazing sun hanging beside it",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"nations": [
+			"myth"
+		],
+		"url": "https://cdn.midjourney.com/01e9eee3-baac-4024-b8ef-da217c260fa4/0_3.png",
+		"file": "the-round-world-in-the-void-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
 		"id": "twins-shoot-the-extra-sun-01",
 		"title": "Daebyul and Sobyul shoot down the extra sun",
 		"kind": "scene",
@@ -4322,6 +4425,26 @@
 		"url": "https://cdn.midjourney.com/b311ce00-dbc2-427a-9db2-dfe978d7cb57/0_0.png",
 		"episode": "Heaven–Earth King",
 		"file": "the-flower-contest-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7"
+	},
+	{
+		"id": "the-settled-cosmos-01",
+		"title": "The settled cosmos",
+		"kind": "scene",
+		"subject": "Two round discs of land float in the void, the land of the living gold and green, the land of the dead grey-blue, joined by a glowing flower garden where they meet, a thread of light falling between them",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"place",
+			"death"
+		],
+		"nations": [
+			"myth"
+		],
+		"url": "https://cdn.midjourney.com/c7ed7904-3448-4516-994a-f5510c1987a3/0_1.png",
+		"file": "the-settled-cosmos-01.jpg",
 		"ratio": 1.786,
 		"model": "Midjourney V7"
 	},
