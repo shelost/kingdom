@@ -475,7 +475,7 @@ export function wikiSubsOf(kind: WikiKind | 'all'): readonly WikiSubSpec[] {
 }
 
 /** How a shelf is arranged. `default` keeps that shelf’s own order. */
-export type WikiSortId = 'default' | 'nation' | 'year' | 'power' | 'episodes' | 'tiers';
+export type WikiSortId = 'default' | 'nation' | 'year' | 'power' | 'episodes' | 'tiers' | 'beauty';
 
 export type WikiSortSpec = { id: WikiSortId; en: string; ko: string };
 
@@ -492,7 +492,8 @@ export const WIKI_SORTS: Partial<Record<WikiKind | 'all', readonly WikiSortSpec[
 	],
 	character: [
 		{ id: 'default', en: 'Episodes', ko: '등장' },
-		SORT_NATION
+		SORT_NATION,
+		{ id: 'beauty', en: 'Beauty', ko: '미모' }
 	],
 	god: [
 		{ id: 'default', en: 'Realm', ko: '계' },
@@ -552,7 +553,8 @@ const GENERAL_SORTS: readonly WikiSortSpec[] = [
 	{ id: 'tiers', en: 'Tiers', ko: '등급' },
 	{ id: 'power', en: 'Power', ko: '전력' },
 	{ id: 'nation', en: 'Kingdom', ko: '나라' },
-	{ id: 'episodes', en: 'Episodes', ko: '등장' }
+	{ id: 'episodes', en: 'Episodes', ko: '등장' },
+	{ id: 'beauty', en: 'Beauty', ko: '미모' }
 ];
 
 /** Sorts a category offers. Warriors add a power ranking and a kingdom grouping. */
@@ -561,7 +563,7 @@ export function wikiSortsOf(kind: WikiKind | 'all', sub: string | 'all' = 'all')
 	return WIKI_SORTS[kind] ?? [];
 }
 
-const CHARACTER_SORTS = new Set<string>(['default', 'nation', 'power', 'episodes', 'tiers']);
+const CHARACTER_SORTS = new Set<string>(['default', 'nation', 'power', 'episodes', 'tiers', 'beauty']);
 
 export function isWikiSort(
 	kind: WikiKind | 'all',
@@ -643,6 +645,43 @@ const GENERAL_POWER: Record<string, number> = {
 /** Martial score out of 100, or undefined when this person is not ranked. */
 export function powerOf(p: Person): number | undefined {
 	return GENERAL_POWER[p.id];
+}
+
+/**
+ * Beauty out of 100, by Heewon's word (2026-12-22). Unlisted names are not scored.
+ * Chunchu is the ceiling: the Samguk Yusa remembers him as a handsome man. His father Yongsu
+ * looks like him and has his looks from his mother Dohwa; Bupmin has some of both. Gumil is
+ * the best-looking man in Daeya. Dodo is the low end.
+ */
+const BEAUTY: Record<string, number> = {
+	chunchu: 99,
+	gumilwife: 96, // Maehwa
+	yongsu: 95,
+	dohwa: 95,
+	munmu: 94, // Bupmin
+	yushin: 93,
+	munhee: 90,
+	sunhwa: 88,
+	chunmyung: 86,
+	sunduk: 85,
+	seohyeon: 85,
+	jinduk: 80,
+	muryuk: 80,
+	gumil: 70,
+	dodo: 30
+};
+
+/** Beauty score out of 100, or undefined when this person is not scored. */
+export function beautyOf(p: Person): number | undefined {
+	return BEAUTY[p.id];
+}
+
+/** Most beautiful first. Unscored names follow, then by name. */
+export function compareByBeauty(a: Person, b: Person): number {
+	const pa = beautyOf(a) ?? -1;
+	const pb = beautyOf(b) ?? -1;
+	if (pa !== pb) return pb - pa;
+	return compareNames(a, b);
 }
 
 /** Strongest first. Unranked names follow, then by name. */

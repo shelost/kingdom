@@ -153,6 +153,7 @@ const KO: Record<string, string> = {
 	'What is real, and what is not': '사실과 지어낸 것',
 	'Parody · a slogan of our own age in seventh-century dress. Nobody is recorded saying it.': '패러디 · 오늘의 구호를 7세기로 옮긴 것. 기록에는 없는 말.',
 	Power: '전력',
+	Beauty: '미모',
 	Realm: '영역',
 	Lands: '자리',
 	City: '고을',

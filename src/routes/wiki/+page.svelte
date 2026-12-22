@@ -60,6 +60,8 @@
 		groupByPowerTier,
 		compareByPower,
 		powerOf,
+		beautyOf,
+		compareByBeauty,
 		groupByObjectKind,
 		groupByCultureKind,
 		cultureOriginTag,
@@ -355,6 +357,15 @@
 				reading.lang === 'ko',
 				sub === 'general' ? compareByPower : undefined
 			);
+		}
+		if (kind === 'character' && sort === 'beauty') {
+			const ko = reading.lang === 'ko';
+			const scored = filtered.filter((p) => beautyOf(p) != null).sort(compareByBeauty);
+			const rest = filtered.filter((p) => beautyOf(p) == null).sort(compareByBeauty);
+			return [
+				{ key: 'beauty', title: ko ? '미모' : 'Beauty', subtitle: ko ? '아름다운 순' : 'Most beautiful first', items: scored },
+				{ key: 'beauty-none', title: ko ? '미정' : 'Unscored', subtitle: '', items: rest }
+			].filter((g) => g.items.length);
 		}
 		if (kind === 'character' && sub === 'general' && (sort === 'tiers' || sort === 'power')) {
 			const ko = reading.lang === 'ko';
@@ -1225,6 +1236,8 @@
 						? '· by tier'
 						: sort === 'power'
 						? '· by power'
+						: sort === 'beauty'
+						? '· by beauty'
 						: sort === 'nation'
 							? sub === 'general'
 								? '· by kingdom'
@@ -1886,7 +1899,9 @@
 													{koMode ? (koName || profileNameOf(p)) : profileNameOf(p)}
 												{/if}
 												{#if p.main}<em class="lead-dot" title="Lead">●</em>{/if}
-												{#if sub === 'general' && powerOf(p) != null}
+												{#if sort === 'beauty' && beautyOf(p) != null}
+													<span class="card-power" title="Beauty {beautyOf(p)} / 100">{beautyOf(p)}</span>
+												{:else if sub === 'general' && powerOf(p) != null}
 													<span class="card-power" title="Power {powerOf(p)} / 100">{powerOf(p)}</span>
 												{/if}
 											</span>

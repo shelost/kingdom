@@ -62,6 +62,7 @@
 		betweenPeople,
 		appearanceCount,
 		powerOf,
+		beautyOf,
 		godTierLabel,
 		godWikiOf,
 		domainMarkOf,
@@ -865,6 +866,12 @@
 				<div>
 					<dt>{ui('Power')}</dt>
 					<dd>{powerOf(entry)}<span class="realm-ko"> / 100</span></dd>
+				</div>
+			{/if}
+			{#if beautyOf(entry) != null}
+				<div>
+					<dt>{ui('Beauty')}</dt>
+					<dd>{beautyOf(entry)}<span class="realm-ko"> / 100</span></dd>
 				</div>
 			{/if}
 			{#if role && !(isGod || entry.godTier === 'demigod')}
