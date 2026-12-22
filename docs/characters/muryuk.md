@@ -54,3 +54,4 @@ Gaya. Read this before writing or drawing Kim Muryuk. Wiki profile: `/wiki?id=mu
 ## Also holds
 
 <!-- Hand-written rules the files above do not hold. One per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date). Kept when the file is rebuilt. -->
+- He carries his father's final order for thirty-eight years (counting the king's guards every New Year) and abandons it the night Seohyun is born, shutting it in the grain chest under the helm. (Heewon, 2026-12-22; `docs/brain/devices/guhaes-final-order.md`)

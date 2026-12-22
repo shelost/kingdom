@@ -102527,6 +102527,84 @@
 						]
 					},
 					{
+						"kind": "dialogue",
+						"person": "guhae",
+						"lines": [
+							"한 줄 더 적어 주십시오, 폐하.",
+							"제 아들들만이 아닙니다. 포구 사람들, 대장간 사람들, 강 마을 사람들. 저들도 오늘부로 폐하의 백성입니다."
+						],
+						"en": [
+							"One more line, Majesty.",
+							"Not only my sons. The harbour people, the smiths, the river villages. As of today they are your people too."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "beopheung",
+						"lines": [
+							"그래서?"
+						],
+						"en": [
+							"And?"
+						],
+						"chip": "#2f6fd4"
+					},
+					{
+						"kind": "dialogue",
+						"person": "guhae",
+						"lines": [
+							"종으로 끌고 가지 마십시오. 품을 주십시오.",
+							"신라 백성 대부분보다 높은 품을요. 쇠를 다룰 줄 아는 백성입니다. 그 값은 폐하께서 더 잘 아시지요."
+						],
+						"en": [
+							"Don’t take them as slaves. Give them rank.",
+							"Higher than most of Silla’s own. They can work iron. Your Majesty knows better than I do what that is worth."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "beopheung",
+						"lines": [
+							"내 진골들이 아주 좋아하겠군.",
+							"망한 나라 대장장이가 자기네 마름보다 윗자리에 앉는다라. 저녁상마다 투덜대겠어."
+						],
+						"en": [
+							"My True Bones will be delighted.",
+							"The smiths of a beaten country, seated above their own stewards. They’ll grumble at every dinner."
+						],
+						"chip": "#2f6fd4"
+					},
+					{
+						"kind": "dialogue",
+						"person": "guhae",
+						"lines": [
+							"투덜대는 건 반란보다 쌉니다, 폐하."
+						],
+						"en": [
+							"Grumbling comes cheaper than rebellion, Majesty."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The king of Silla looks at him for a long moment. He has bought harbours before. He knows the difference between a price and a warning, and this once he can’t tell which he has been given. He decides a quiet country is worth a noisy dinner.",
+						"ko": "신라 임금은 한참 그를 바라본다. 포구를 사 본 적이 있는 임금이다. 값과 경고가 어떻게 다른지 안다. 그런데 이번만은 지금 받은 게 어느 쪽인지 모르겠다. 그는 조용한 나라가 시끄러운 저녁상보다 낫다고 정한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "beopheung",
+						"lines": [
+							"붓 가져오너라. 어명이다.",
+							"오늘부터 가야와 신라는 한 몸이다. 핏줄로 가야 사람을 가르는 자는 과인을 가르는 것으로 알겠다. 가야 사람은 과인이 친히 지킨다.",
+							"…이만하면 저녁상이 꽤 시끄럽겠군."
+						],
+						"en": [
+							"Bring a brush. This is Our decree.",
+							"From this day Gaya and Silla are one body. Whoever divides a man of Gaya from us by his blood, We shall take it that he divides himself from Us. The people of Gaya are under Our own protection.",
+							"…That should make for some loud dinners."
+						],
+						"chip": "#2f6fd4"
+					},
+					{
 						"kind": "battle",
 						"battle": "geumgwan-532",
 						"full": true
@@ -102610,6 +102688,43 @@
 						"kind": "p",
 						"html": "They will call it the Royal Edict. It will be read aloud in the Surabol market, and a good many True Bone houses will spend the next sixty years complaining about it at dinner.",
 						"ko": "사람들은 그것을 어명이라 부를 것이다. 서라벌 저잣거리에서 소리 내어 읽힐 것이고, 꽤 많은 진골 집안이 그 뒤 육십 년 동안 저녁상에서 그걸 두고 투덜댈 것이다."
+					},
+					{
+						"kind": "scene",
+						"label": "The Iron Shed",
+						"ko": "쇠 헛간"
+					},
+					{
+						"kind": "p",
+						"html": "That night the king of Golden Gaya, who is not a king any more, asks his captors for one hour at the harbour. He gets it. Buyers are generous on the first night.",
+						"ko": "그날 밤, 이제는 임금이 아닌 금관가야의 임금이 포구에서 한 시진만 달라고 청한다. 청은 받아들여진다. 사 간 쪽은 첫날 밤엔 너그러운 법이다."
+					},
+					{
+						"kind": "p",
+						"html": "In the biggest of the iron sheds the furnaces are cold for the first time in five hundred years. The harbour has come anyway: smiths, boatmen, the headmen of the river villages, and an old woman who sold fish to his grandfather’s grandfather. Somebody has found a lamp.",
+						"ko": "제일 큰 쇠 헛간의 화덕이 오백 년 만에 처음으로 식어 있다. 그래도 포구 사람들은 왔다. 대장장이들, 뱃사람들, 강 마을 촌장들, 그리고 그의 할아버지의 할아버지에게 생선을 팔던 노파 하나. 누군가 등잔을 하나 찾아 왔다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "guhae",
+						"lines": [
+							"다 왔나.",
+							"문 닫아라. …무력아, 니는 안에 있거라."
+						],
+						"en": [
+							"Everyone here?",
+							"Shut the door. …Muryuk, you stay inside."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "So this time the boy is inside, and the door shuts, and you are left out in the yard with the Silla sentry, who is cold and bored and hears nothing. You hear nothing either. Not yet.",
+						"ko": "그래서 이번에는 소년이 안에 있고, 문이 닫히고, 당신은 신라 보초와 함께 마당에 남는다. 보초는 춥고 지루하고 아무것도 듣지 못한다. 당신도 못 듣는다. 아직은."
+					},
+					{
+						"kind": "p",
+						"html": "Within the hour they come out one at a time and go home by different lanes, like men who have agreed they were never there. The old fishwife comes out last. On her way past she touches the cone on the boy’s head, the way you touch a door you mean to come back to.",
+						"ko": "한 시진이 다 가기 전에 사람들은 하나씩 나와 저마다 다른 골목으로 집에 간다. 거기 간 적이 없기로 입을 맞춘 사람들처럼. 생선 팔던 노파가 맨 마지막에 나온다. 지나가면서 소년의 머리에 얹힌 고깔을 만진다. 다시 돌아올 집 대문을 만지듯이."
 					},
 					{
 						"kind": "scene",
@@ -102860,8 +102975,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "That winter he decides Gaya lost because Gaya deserved to. A harbour that sells itself is a shop, and the prince of a shop is a clerk. He keeps the helm on in the street. Better they look at that than at his face.",
-						"ko": "그 겨울 그는 결론을 내린다. 가야는 질 만해서 졌다고. 제 몸을 파는 포구는 가게고, 가게의 왕자는 점원이다. 그는 길에서도 투구를 벗지 않는다. 얼굴보다는 그걸 보는 게 낫다."
+						"html": "That winter he decides Gaya lost because Gaya deserved to. A harbour that sells itself is a shop, and the prince of a shop is a clerk. He keeps the helm on in the street. Better they look at that than at his face. He keeps one other thing from the harbour, and he keeps it where nobody can check.",
+						"ko": "그 겨울 그는 결론을 내린다. 가야는 질 만해서 졌다고. 제 몸을 파는 포구는 가게고, 가게의 왕자는 점원이다. 그는 길에서도 투구를 벗지 않는다. 얼굴보다는 그걸 보는 게 낫다. 포구에서 가져온 것이 하나 더 있다. 그는 그걸 아무도 뒤져 볼 수 없는 곳에 둔다."
 					},
 					{
 						"kind": "scene",
@@ -102892,10 +103007,12 @@
 						"kind": "dialogue",
 						"person": "guhae",
 						"lines": [
+							"품삯은 약조에 없다.",
 							"다 일나라. 골목 젖었다.",
 							"이 집엔 마마 없다. 임금은 저 언덕 위에 계신다. 인자 그분한테 절해라."
 						],
 						"en": [
+							"Wages weren’t in the promise.",
 							"Get up, all of you. The lane’s wet.",
 							"There’s no Majesty in this house. The king lives up the hill. You bow to him now."
 						]
@@ -103063,6 +103180,11 @@
 							"ko": "그 뒤로 여러 해…"
 						},
 						"year": 541
+					},
+					{
+						"kind": "p",
+						"html": "He keeps two promises now, and only one of them was made in daylight. Every New Year, when the king of Silla rides out to the founder’s shrine, the Gaya lane turns out to watch, and Muryuk stands at the front, closer than anybody needs to stand, and counts the guards. He never does anything with the number. He only makes sure, every year, that he still knows it.",
+						"ko": "이제 그가 지키는 약속은 둘이고, 그중 하나만 대낮에 한 것이다. 해마다 정월, 신라 임금이 시조의 사당으로 행차하면 가야 골목 사람들이 구경을 나오고, 무력은 맨 앞에, 아무도 그렇게까지 가까이 설 까닭이 없는 자리에 서서 호위 군사를 센다. 그 숫자로 무얼 하지는 않는다. 해마다 그 숫자를 아직 알고 있는지 확인할 뿐이다."
 					},
 					{
 						"kind": "p",
@@ -103379,8 +103501,132 @@
 					},
 					{
 						"kind": "p",
-						"html": "An hour later the king’s prize is roped in a line across the square below the hall: three hundred Gaya, the boy-general’s to keep. From the hall steps Muryuk watches the boy walk down the line once, and start cutting.",
-						"ko": "한 시진 뒤, 임금이 내린 상이 전각 아래 광장에 줄줄이 묶여 있다. 가야 사람 삼백, 소년 장수의 몫이다. 무력은 전각 계단에서, 소년이 줄을 따라 한 번 걸어 내려가더니 밧줄을 끊기 시작하는 것을 본다."
+						"html": "An hour later the king’s prize is roped in a line across the square below the hall: three hundred Gaya, the boy-general’s to keep.",
+						"ko": "한 시진 뒤, 임금이 내린 상이 전각 아래 광장에 줄줄이 묶여 있다. 가야 사람 삼백, 소년 장수의 몫이다."
+					},
+					{
+						"kind": "flashback",
+						"year": "532",
+						"title": "The iron shed · thirty years before",
+						"blocks": [
+							{
+								"kind": "p",
+								"html": "The lamp. The cold furnaces. The harbour sitting in the cinders with the door shut. This time you are inside.",
+								"ko": "등잔 하나. 식은 화덕. 문 닫힌 헛간, 재 위에 앉은 포구 사람들. 이번엔 당신도 안에 있다."
+							},
+							{
+								"kind": "dialogue",
+								"person": "guhae",
+								"lines": [
+									"내일부터 너거는 신라 사람이다.",
+									"싸우지 마라. 숨지도 마라. 신라 말 배우고, 신라 절 배우고, 신라 임금한테 세금 내라.",
+									"그 임금이 적어 줬다. 가야하고 신라는 한 몸이고, 핏줄로 가르는 놈은 임금을 가르는 기고, 너거는 임금이 손수 지킨다꼬. 신라 백성 태반보다 높은 자리다."
+								],
+								"en": [
+									"From tomorrow you are Silla.",
+									"Don’t fight. Don’t hide either. Learn their speech, learn their bow, pay their king his tax.",
+									"That king wrote it down. Gaya and Silla are one body, whoever divides you by blood divides the king, and the king guards you himself. It’s a higher place than most of his own people have."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"chip": "#7f96b5",
+								"speaker": "A Gaya smith",
+								"gender": "m",
+								"lines": [
+									"종이 한 장 아입니꺼, 마마."
+								],
+								"en": [
+									"It’s one sheet of paper, Majesty."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "guhae",
+								"lines": [
+									"그래. 그래서 종이는 안 믿는다. 너거를 믿지.",
+									"잘 들어라. 이기 내 마지막 명이다."
+								],
+								"en": [
+									"It is. So I don’t trust the paper. I trust you.",
+									"Listen now. This is my last order."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "Somebody’s knee cracks in the cinders. Nobody else moves.",
+								"ko": "누군가의 무릎이 재 위에서 뚝 소리를 낸다. 다른 사람은 아무도 움직이지 않는다."
+							},
+							{
+								"kind": "dialogue",
+								"person": "guhae",
+								"lines": [
+									"그 약조가 지켜지는 동안은, 너거는 신라에서 제일 좋은 신라 사람이 돼라. 아들 낳고, 쇠 두드리고, 그 임금 위해 싸워라.",
+									"그라고 그 약조가 깨지는 날—",
+									"한 번이라도. 눈 한 번 깜빡할 동안이라도.",
+									"그날은 다 같이 일나가, 신라 임금을 죽이라."
+								],
+								"en": [
+									"As long as that promise is kept, you be the best Silla people Silla has. Have sons, work iron, fight for that king.",
+									"And the day that promise is broken—",
+									"Once. For as long as it takes to blink.",
+									"That day you all rise together, and you kill the king of Silla."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"chip": "#7f96b5",
+								"speaker": "An old fishwife",
+								"gender": "f",
+								"lines": [
+									"…몇 대 뒤라도예?"
+								],
+								"en": [
+									"…However many kings from now?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "guhae",
+								"lines": [
+									"백 년 뒤라도. 약조 깬 임금은 임금이 아이다.",
+									"그라고 죽이거든 숨지 마라. 그 자리에 서서 이름 대고, 와 죽였는지 말해라.",
+									"원수 갚는 기 아이다. 약조 값을 받는 기다."
+								],
+								"en": [
+									"A hundred years from now. A king who breaks his word is no king.",
+									"And when you kill him, don’t run. Stand where you are, give your name, and tell them why.",
+									"It isn’t revenge. It’s collecting on a promise."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "guhae",
+								"lines": [
+									"무력아.",
+									"니가 젤 어리다. 니가 젤 오래 기억할 끼다."
+								],
+								"en": [
+									"Muryuk.",
+									"You’re the youngest. You’ll remember the longest."
+								]
+							},
+							{
+								"kind": "p",
+								"html": "The boy under the cone helm says yes. He has said very little all day. He means it more than anything he said at the ford.",
+								"ko": "고깔 투구 아래의 소년이 예, 한다. 종일 말이 거의 없던 아이다. 여울에서 한 어떤 말보다 이 말이 더 진심이다."
+							}
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Thirty New Years he has counted the guards. And here it is at last, on a rope across a square: three hundred Gaya handed out like cattle, thirty years after a decree that called them one body with Silla. Once, his father said. For as long as it takes to blink. Muryuk stands on the hall steps and finds that his sword hand is perfectly steady. Then he sees what the boy-general is doing.",
+						"ko": "서른 번의 정월 동안 그는 호위 군사를 셌다. 그리고 마침내 여기, 광장을 가로지른 밧줄 위에 그것이 있다. 가야를 신라와 한 몸이라 한 어명이 내린 지 서른 해 만에, 소 떼처럼 나눠 주는 가야 사람 삼백. 한 번이라도, 하고 아버지는 말했다. 눈 한 번 깜빡할 동안이라도. 전각 계단에 선 무력은 칼 쥘 손이 조금도 떨리지 않는 것을 안다. 그때 소년 장수가 무얼 하고 있는지가 눈에 들어온다."
+					},
+					{
+						"kind": "p",
+						"html": "The boy has walked down the line once. Now he is cutting.",
+						"ko": "소년은 줄을 따라 한 번 걸어 내려갔다. 이제 밧줄을 끊고 있다."
 					},
 					{
 						"kind": "p",
@@ -103897,6 +104143,11 @@
 						"kind": "p",
 						"html": "That night, when the house is asleep, he takes the helm off its stand and carries it to the back room. The grain chest is heavy to open. He lays the cone at the bottom, spreads the winter bedding over it, and sits on the lid until his knees remind him how old he is.",
 						"ko": "그날 밤 집이 잠들자, 그는 받침대에서 투구를 내려 뒷방으로 들고 간다. 곡식 궤는 뚜껑이 무겁다. 맨 밑에 투구를 누이고 겨울 이불을 덮은 뒤, 무릎이 제 나이를 일깨워 줄 때까지 뚜껑 위에 앉아 있는다."
+					},
+					{
+						"kind": "p",
+						"html": "He puts one more thing in the chest, and it weighs nothing: an hour in an iron shed, thirty-eight years of New Year counts, and the last order of a father he loved. A boy on a rope told him that everyone under heaven came out of a mother. Tonight he watched it happen. He shuts the lid on it, and for the first time in his life Muryuk disobeys his father.",
+						"ko": "그는 궤에 하나를 더 넣는다. 무게가 하나도 없는 것이다. 쇠 헛간에서의 한 시진, 서른여덟 해 동안 정월마다 센 숫자, 그리고 사랑한 아버지의 마지막 명. 밧줄 위의 소년은 하늘 아래 사람은 다 어미 배에서 나왔다고 했다. 오늘 밤 그는 그 일이 일어나는 것을 보았다. 그는 그 위로 뚜껑을 닫는다. 그리고 태어나 처음으로, 무력은 아버지의 명을 어긴다."
 					},
 					{
 						"kind": "dialogue",

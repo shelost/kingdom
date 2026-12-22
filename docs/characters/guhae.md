@@ -30,3 +30,4 @@ Last king of Golden Gaya, Gaya. Read this before writing or drawing Kim Guhae. W
 ## Also holds
 
 <!-- Hand-written rules the files above do not hold. One per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date). Kept when the file is rebuilt. -->
+- After the surrender he gives the people of Golden Gaya a secret final order in the iron shed: integrate in peace while Buphung's decree is kept; if it is broken even for a blink, rise and kill the king of Silla, openly and by name. Revealed only in 562. (Heewon, 2026-12-22; `docs/brain/devices/guhaes-final-order.md`)

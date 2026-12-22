@@ -30,17 +30,17 @@ One shoe. One winter. She used both.
 
 ### Often in the same episodes
 
+- [[moon_palace|Moon Palace]] (5 episodes)
+- [[surabol|Surabol]] (5 episodes)
+- [[bidam|Bidam]] (4 episodes)
 - [[chunchu|King Muyeol]] (4 episodes)
-- [[moon_palace|Moon Palace]] (4 episodes)
-- [[queenwon|Queen Won]] (4 episodes)
-- [[surabol|Surabol]] (4 episodes)
-- [[bidam|Bidam]] (3 episodes)
-- [[harmonycouncil|The Harmony Council]] (3 episodes)
+- [[harmonycouncil|The Harmony Council]] (4 episodes)
+- [[hwarang|The Hwarang]] (4 episodes)
 
-## In the story (6 episodes)
+## In the story (7 episodes)
 
 - The Five Precepts: Ulbul
-- The Chunchu Era: Jeon, Bihyung, Kim Yongsu
+- The Chunchu Era: Muryuk, Jeon, Bihyung, Kim Yongsu
 - Silla-Tang War: Talhae, Alji
 
 ## Rules

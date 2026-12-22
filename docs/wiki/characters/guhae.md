@@ -17,7 +17,7 @@ Last king of Golden Gaya. Promised his youngest son everything the sun touched, 
 
 ## What it is
 
-- Arc: Last king of Golden Gaya, of Suro’s line. Before dawn he walks his youngest down the painted hall (Ibiga, the six eggs, Suro, Queen Hu) and promises him the harbour. When Silla’s army breaks his own at the river, he kneels to King Buphung and spends the kingdom on one condition: that his son live in Silla as True Bone, neither a prisoner nor a prince of nothing. Muryuk hears it from behind a pine and never tells him so. He asks Buphung to write it down, and the Royal Edict forbids any Silla house to shut its door on Suro’s line — and gives the surrendered house the Kim surname, the king’s own. In Surabol he refuses to be anyone’s Majesty (Gaya smiths kneel in his lane and he sends them up the hill to their new king), walks past the river-village men who shout “traitor king” every morning, and takes a seat on the Harmony Council that ends in the High Councillor’s chair.
+- Arc: Last king of Golden Gaya, of Suro’s line. Before dawn he walks his youngest down the painted hall (Ibiga, the six eggs, Suro, Queen Hu) and promises him the harbour. When Silla’s army breaks his own at the river, he kneels to King Buphung and spends the kingdom on one condition: that his son live in Silla as True Bone, neither a prisoner nor a prince of nothing. Muryuk hears it from behind a pine and never tells him so. He asks Buphung to write it down, and asks for his people too: rank for the Gaya above most of Silla’s own, though the True Bones will grumble. The Royal Edict (어명) forbids any Silla house to shut its door on Suro’s line, makes Gaya and Silla one body under the king’s own protection, and gives the surrendered house the Kim surname, the king’s own. That night, in a cold iron shed with the door shut, he gives the people of Golden Gaya his final order; the reader hears it only thirty years later: be Silla’s best people while the promise is kept, and if it is ever broken, even for a blink, rise together and kill the king of Silla, openly and by name. In Surabol he refuses to be anyone’s Majesty (Gaya smiths kneel in his lane and he sends them up the hill to their new king), walks past the river-village men who shout “traitor king” every morning, and takes a seat on the Harmony Council that ends in the High Councillor’s chair.
 
 ## Offices
 
@@ -66,8 +66,9 @@ Last king of Golden Gaya. Promised his youngest son everything the sun touched, 
 - [[heohwangok|Queen Hu]]
 - [[beopheung|King Buphung]]
 - [[muryuk|Kim Muryuk]]
-- [[surabol|Surabol]]
 - [[nation-gaya|Gaya]]
+- [[threepairs|The Three Pairs]]
+- [[surabol|Surabol]]
 - [[harmonycouncil|The Harmony Council]]
 
 ### Often in the same episodes

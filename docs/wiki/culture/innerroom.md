@@ -29,14 +29,14 @@ The things of the inner room. A clay lamp, gilt scissors to trim its wick, a low
 - [[nation-baekje|Baekje]]
 - [[ondol|Gudeul]]
 
-## In the story (48 episodes)
+## In the story (49 episodes)
 
 - The Three Kingdoms: Queen Sunduk, Harmony Council, The Crowning, Prince Euija, Deer Rock Council, Five Tribes, High Summit
 - The Five Precepts: Bupmin, Sadaham, Gotaso, Munhee, Momal, The Stele, Ulbul
 - Iron Will: Gumil, Maehwa, Dragon Flower Order
 - Epilogue: Four Dragons
 - Goguryeo–Tang War: Lord of Ansi, Haemosu, Jumong, Hodong
-- The Chunchu Era: Gi, Suro, Seung, Jeon, Seohyun, Gyul, Wa, Tang, Wonhyo, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol, Jahee
+- The Chunchu Era: Gi, Suro, Seung, Muryuk, Jeon, Seohyun, Gyul, Wa, Tang, Wonhyo, Royal Secretariat, Bihyung, Kim Yongsu, King Muyeol, Jahee
 - Haedong Jeungja: Lady Ungo, The Fall, Onjo, Sunchung
 - The Fall of Baekje: Goddess Supreme, Gardener, Grim Reaper, Pyongyang
 - Silla-Tang War: Talhae, Wonsul, Kim Yushin, Munmu
