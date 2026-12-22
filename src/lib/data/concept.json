@@ -1263,6 +1263,33 @@
 		"model": "Midjourney"
 	},
 	{
+		"id": "jumong-turtle-bridge-03",
+		"title": "The turtle bridge (variant)",
+		"kind": "scene",
+		"subject": "A wide grey river in flood under storm clouds; Jumong, a tiny rider, crosses on a bridge of fish and turtles with three companions, Buyeo horsemen behind",
+		"person": "jumong",
+		"year": -37,
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"episode": "Haemosu",
+		"url": "https://cdn.midjourney.com/4edc48c6-154c-4788-ab99-4cbc596e29d5/0_0.png",
+		"file": "jumong-turtle-bridge-03.jpg",
+		"ratio": 2.335,
+		"model": "Midjourney V7.0",
+		"video": "jumong-turtle-bridge-03.mp4"
+	},
+	{
 		"id": "gungye-burning-palace-01",
 		"title": "The Maitreya king: Gung Ye before the burning palace",
 		"kind": "character",
@@ -2652,6 +2679,58 @@
 		"model": "Midjourney V7.0"
 	},
 	{
+		"id": "elemental-warriors-make-the-sun-02",
+		"title": "The Elemental Warriors make the sun (variant)",
+		"kind": "scene",
+		"subject": "Bul in fire, Byurak in lightning and Uré in thunder stand in a triangle on a dark peak, raising their hands to a pillar of white light where Haemosu is taking shape",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok",
+			"beongae",
+			"byeorak",
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/63b3ccdc-4568-48b6-b392-33f156d214f3/0_2.png",
+		"file": "elemental-warriors-make-the-sun-02.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "elemental-warriors-make-the-sun-03",
+		"title": "The Elemental Warriors make the sun (variant)",
+		"kind": "scene",
+		"subject": "The three Elemental Warriors stand in a triangle on a cloud-wrapped peak, a pillar of white light rising between them where Haemosu is taking shape",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok",
+			"beongae",
+			"byeorak",
+			"haemosu"
+		],
+		"url": "https://cdn.midjourney.com/da49df19-8659-48fa-a9f5-8aa6385ed064/0_0.png",
+		"file": "elemental-warriors-make-the-sun-03.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
 		"id": "elemental-sages-make-the-sky-01",
 		"title": "The Elemental Sages make the sky",
 		"kind": "scene",
@@ -3026,6 +3105,314 @@
 		],
 		"url": "https://cdn.midjourney.com/45ad747f-aea6-4c71-b8f6-648e1a80ea04/0_1.png",
 		"file": "gurum-on-the-highest-summit-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gurum-on-the-cloud-castle-01",
+		"title": "Gurum on the cloud castle",
+		"kind": "scene",
+		"subject": "A castle of cumulus rises miles high above a dark valley, its summit lit gold, and Gurum stands a tiny speck on its highest peak with his staff",
+		"person": "unsa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"unsa"
+		],
+		"url": "https://cdn.midjourney.com/438b7358-6163-4c45-9528-a3ed78515ea3/0_1.png",
+		"file": "gurum-on-the-cloud-castle-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "gurum-rises-with-the-cloud-01",
+		"title": "Gurum rises with the cloud",
+		"kind": "character",
+		"subject": "Gurum leaps upward through the dark sky as a glowing white cloud billows up beneath and behind him",
+		"person": "unsa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"unsa"
+		],
+		"url": "https://cdn.midjourney.com/4dd05477-b54c-43e2-9ea0-d8466171e032/0_2.png",
+		"file": "gurum-rises-with-the-cloud-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bi-pours-the-endless-rain-01",
+		"title": "Bí pours the endless rain",
+		"kind": "scene",
+		"subject": "Looking straight up into an endless storm of silver rain; Bí, in a white robe of foaming water and a pearl necklace, pours it down from the underside of the cloud",
+		"person": "usa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"usa"
+		],
+		"url": "https://cdn.midjourney.com/fb1adaf5-b681-4497-969e-20adcd0edcd9/0_2.png",
+		"file": "bi-pours-the-endless-rain-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bi-calls-the-wall-of-rain-01",
+		"title": "Bí calls the wall of rain",
+		"kind": "scene",
+		"subject": "A moving wall of silver rain sweeps across a dark sea, and Bí stands a tiny figure on a lone rock at its foot, one hand raised to call it",
+		"person": "usa",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"usa"
+		],
+		"url": "https://cdn.midjourney.com/781f13d1-0d4e-4f5e-a16c-f9d0dd1bd50d/0_2.png",
+		"file": "bi-calls-the-wall-of-rain-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "byurak-crown-of-lightning-01",
+		"title": "Byurak in the crown of lightning",
+		"kind": "scene",
+		"subject": "Dozens of gold lightning bolts converge into one blazing crown, and at its centre Byurak spreads her arms, her gold robe flaring",
+		"person": "byeorak",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"byeorak"
+		],
+		"url": "https://cdn.midjourney.com/c88d241b-f1a6-46fb-9826-767afaa4115b/0_1.png",
+		"file": "byurak-crown-of-lightning-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "byurak-hurls-the-forked-bolt-01",
+		"title": "Byurak hurls the forked bolt",
+		"kind": "character",
+		"subject": "Byurak springs off the edge of a storm cloud and hurls a giant forked white bolt that splits the sky down to the tiny earth",
+		"person": "byeorak",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"byeorak"
+		],
+		"url": "https://cdn.midjourney.com/323499af-eb94-4f66-a1bd-65dd940fb622/0_2.png",
+		"file": "byurak-hurls-the-forked-bolt-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "ure-in-the-eye-of-the-storm-01",
+		"title": "Uré in the eye of the storm",
+		"kind": "scene",
+		"subject": "Looking straight up into a spiral of storm cloud bursting with rings of thunder; at its eye Uré holds a bolt in each fist, his trident crest blazing",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"url": "https://cdn.midjourney.com/95ef3223-2822-4f40-a66c-5ac003434bf0/0_2.png",
+		"file": "ure-in-the-eye-of-the-storm-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "ure-on-the-storm-cloud-01",
+		"title": "Uré on the storm cloud",
+		"kind": "scene",
+		"subject": "Uré stands atop a towering black storm cloud, a giant jagged bolt raised over his head like a spear, the cloud lit from inside",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"url": "https://cdn.midjourney.com/aebc54a4-8b0e-4998-9589-5125d06234ea/0_3.png",
+		"file": "ure-on-the-storm-cloud-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "ure-draws-back-the-thunderbolt-01",
+		"title": "Uré draws back the thunderbolt",
+		"kind": "scene",
+		"subject": "Uré, black-bearded in steel-blue lamellar, stands on a storm cloud with a crackling thunderbolt in each fist, one arm drawn back to hurl it at the land",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"url": "https://cdn.midjourney.com/6e8e90e5-fe61-4976-a041-5853e18cdc8c/0_2.png",
+		"file": "ure-draws-back-the-thunderbolt-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "ure-looses-the-shockwave-01",
+		"title": "Uré looses the shockwave",
+		"kind": "scene",
+		"subject": "Uré hangs mid-swing in the dark sky, both fists driven forward, a vast rolling shockwave of pale-blue thunder bursting from them across the sky",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"url": "https://cdn.midjourney.com/aed4ea7e-badc-469c-a651-d652922101a8/0_2.png",
+		"file": "ure-looses-the-shockwave-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bul-the-falling-comet-02",
+		"title": "Bul, the falling comet (variant)",
+		"kind": "character",
+		"subject": "Bul plunges head first down through the sky, fist forward, a colossal comet of red-orange fire behind him",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/333bc05a-4993-474d-a0c4-a3e751f2d080/0_0.png",
+		"file": "bul-the-falling-comet-02.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bul-before-the-wall-of-flame-01",
+		"title": "Bul before the wall of flame",
+		"kind": "character",
+		"subject": "Bul stands small and still on a black plain, pale eyes calm, while a wall of flame rises behind him from horizon to horizon",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/be17d92c-48c7-4c16-a79e-e51314758104/0_1.png",
+		"file": "bul-before-the-wall-of-flame-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bul-rains-the-comets-01",
+		"title": "Bul rains the comets",
+		"kind": "scene",
+		"subject": "Seen from the dark ground, great comets of fire rain across the night sky, and on a black cliff edge Bul, tiny, hurls another down",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/52f53434-8b4b-4885-8701-0f682d4ff90f/0_1.png",
+		"file": "bul-rains-the-comets-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "bul-raises-the-pillar-of-fire-01",
+		"title": "Bul raises the pillar of fire",
+		"kind": "scene",
+		"subject": "A colossal pillar of fire roars up from a black ridge and spreads into a burning canopy across the clouds as Bul, tiny on the ridge, summons it",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"url": "https://cdn.midjourney.com/1e3436ca-d104-4c96-9aae-be79845c6fe9/0_2.png",
+		"file": "bul-raises-the-pillar-of-fire-01.jpg",
 		"ratio": 1.786,
 		"model": "Midjourney V7.0"
 	},
@@ -4363,6 +4750,31 @@
 			"chunchu"
 		],
 		"model": "Midjourney V8.2"
+	},
+	{
+		"id": "noble-house-at-dusk-03",
+		"title": "Munhee sews Chunchu’s torn coat string (variant)",
+		"kind": "scene",
+		"subject": "At dusk in a lamplit room Munhee kneels and sews the torn string of Chunchu’s coat, glancing up at him with a half smile, the kickball beside them",
+		"person": "munhee",
+		"year": 625,
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"episode": "Munhee",
+		"url": "https://cdn.midjourney.com/c912ae89-0de5-4187-962b-51b5a55e6049/0_0.png",
+		"file": "noble-house-at-dusk-03.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V8.2",
+		"video": "noble-house-at-dusk-03.mp4"
 	},
 	{
 		"id": "goguryeo-prince-hunting-road-01",
@@ -16373,6 +16785,29 @@
 		"model": "Midjourney V7.0"
 	},
 	{
+		"id": "michu-crowned-by-the-six-elders-01",
+		"title": "King Michu crowned by the six elders",
+		"kind": "scene",
+		"subject": "Young Michu kneels on a stone altar under a vast tree as the eldest of the six white-robed elders lowers the gold tree crown onto his head at dawn",
+		"person": "michu",
+		"year": 262,
+		"themes": [
+			"founding",
+			"rite",
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"michu"
+		],
+		"url": "https://cdn.midjourney.com/039a57d6-4c28-453b-8b5c-790a69552791/0_0.png",
+		"file": "michu-crowned-by-the-six-elders-01.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
 		"id": "michu-crowned-by-the-six-elders-02",
 		"title": "King Michu crowned by the six elders (alt)",
 		"kind": "scene",
@@ -16735,6 +17170,74 @@
 		"year": 579,
 		"file": "mishil-alone-on-the-high-dais-01.jpg",
 		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "mishil-alone-on-the-high-dais-02",
+		"title": "Mishil alone on the high dais (variant)",
+		"kind": "scene",
+		"subject": "Mishil in cream and blue sits alone on the steps of a high dais, her robe spilling down them in one shaft of light",
+		"person": "mishil",
+		"year": 579,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"mishil"
+		],
+		"url": "https://cdn.midjourney.com/f7b18919-44b9-4d97-b992-e1b7f759398f/0_3.png",
+		"file": "mishil-alone-on-the-high-dais-02.jpg",
+		"ratio": 0.667,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "seonmyo-becomes-the-dragon-01",
+		"title": "Seonmyo becomes the dragon",
+		"kind": "scene",
+		"subject": "As Uisang’s small ship sails home from Tang through a stormy night sea, the maiden Seonmyo becomes a vast jade dragon that lifts it over the waves, Uisang at the prow",
+		"person": "uisang",
+		"year": 670,
+		"themes": [
+			"love",
+			"sea",
+			"gods"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"people": [
+			"uisang"
+		],
+		"url": "https://cdn.midjourney.com/9ab61707-54a2-4eda-a508-ff8a806042c6/0_3.png",
+		"file": "seonmyo-becomes-the-dragon-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7.0"
+	},
+	{
+		"id": "wang-geon-offered-the-dragon-robe-01",
+		"title": "Wang Geon offered the dragon robe",
+		"kind": "scene",
+		"subject": "In a frosted courtyard before dawn four generals kneel in a half circle before Wang Geon, offering him the folded dragon robe; he stands still, looking past them",
+		"person": "wanggun",
+		"year": 918,
+		"themes": [
+			"court",
+			"founding"
+		],
+		"nations": [
+			"taebong",
+			"goryeo"
+		],
+		"people": [
+			"wanggun"
+		],
+		"url": "https://cdn.midjourney.com/800ee996-8015-4595-bf7c-08cbbd158b61/0_1.png",
+		"file": "wang-geon-offered-the-dragon-robe-01.jpg",
+		"ratio": 1.5,
 		"model": "Midjourney V7.0"
 	}
 ]
