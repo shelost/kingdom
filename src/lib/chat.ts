@@ -117,7 +117,7 @@ export function exchangesOf(blocks: Block[]): Exchange[] {
 export function chatForms(blocks: Block[], style: DialogueStyle, year?: number | null): Map<Block, ChatForm> {
 	const forms = new Map<Block, ChatForm>();
 	const fixed: ChatForm | undefined =
-		style === 'script' ? 'script' : style === 'comic' ? 'message' : style === 'tweet' ? 'post' : undefined;
+		style === 'script' || style === 'novel' ? 'script' : style === 'comic' ? 'message' : style === 'tweet' ? 'post' : undefined;
 	for (const { room, context } of exchangesOf(blocks)) {
 		const talk = room.filter((b) => b.chat !== 'mail');
 		const form = fixed ?? (talk.length ? roomForm(talk, context, year) : 'message');

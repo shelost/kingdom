@@ -57,7 +57,8 @@
 		{ id: 'script', label: 'Script', hint: 'Lines set as a screenplay' },
 		{ id: 'comic', label: 'Comic', hint: 'Message bubbles, and balloons over the stills where the speaker is in frame' },
 		{ id: 'tweet', label: 'Tweet', hint: 'Every line a post; exchanges run as threads' },
-		{ id: 'hybrid', label: 'Hybrid', hint: 'Messages between people close to each other; posts for councils, rivals and strangers' }
+		{ id: 'hybrid', label: 'Hybrid', hint: 'Messages between people close to each other; posts for councils, rivals and strangers' },
+		{ id: 'novel', label: 'Novel', hint: 'Speech set inline in the prose, in quotation marks, like a printed novel' }
 	];
 
 	const SCOPES: { id: ViewScope; label: string; short: string; hint: string }[] = [

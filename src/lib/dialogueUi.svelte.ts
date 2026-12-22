@@ -1,14 +1,15 @@
 /**
  * How dialogue is lettered: a screenplay (`script`), message bubbles with
  * balloons over the stills (`comic`), posts and threads (`tweet`), or each
- * by the room (`hybrid`): messages between intimates, posts for the rest.
+ * by the room (`hybrid`): messages between intimates, posts for the rest; or
+ * set inline in the prose like a printed novel (`novel`, Heewon 2026-12-22).
  * Mirrored onto `<html data-dialogue>` so stylesheets can follow it.
  */
 import { browser } from '$app/environment';
 
-export type DialogueStyle = 'script' | 'comic' | 'tweet' | 'hybrid';
+export type DialogueStyle = 'script' | 'comic' | 'tweet' | 'hybrid' | 'novel';
 
-const STYLES: DialogueStyle[] = ['script', 'comic', 'tweet', 'hybrid'];
+const STYLES: DialogueStyle[] = ['script', 'comic', 'tweet', 'hybrid', 'novel'];
 const STORAGE_KEY = 'kingdom:dialogue';
 
 export const dialogueUi = $state<{ style: DialogueStyle }>({ style: 'script' });

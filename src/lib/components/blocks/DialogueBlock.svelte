@@ -14,6 +14,7 @@
 		type Person
 	} from '$lib/people';
 	import { reading, isStageMode, leadLang, activateDialogue } from '$lib/reading.svelte';
+	import { dialogueUi } from '$lib/dialogueUi.svelte';
 	import { unnamedKo } from '$lib/unnamedKo';
 	import { affiliationOf, badgeOf, handleOf } from '$lib/tweet';
 	import { speakerName } from '$lib/chat';
@@ -49,6 +50,24 @@
 	let form = $derived(scene.formOf(block));
 	let thread = $derived(scene.threadOf(block));
 	let spoken = $derived(utteranceOf(block.lines, block.en, p?.id ?? null));
+
+	/*
+	 * Novel (Heewon, 2026-12-22): the lines run in the prose as quoted speech, one paragraph per
+	 * block, no face and no name label, as a printed novel sets them. The text is shown as written;
+	 * the speaker's name stays on hover and for screen readers. A line that already opens on a
+	 * quotation mark keeps its own.
+	 */
+	let novel = $derived(dialogueUi.style === 'novel');
+	const QUOTED = /^\s*(<[^>]+>\s*)*["“「『'‘]/;
+	const quote = (s: string) => (QUOTED.test(s) ? s : `“${s}”`);
+	let whoName = $derived(p ? speakerName(p, year, look, nameLang) : block.speaker ? (nameLang === 'ko' ? unnamedKo(block.speaker) : block.speaker) : undefined);
+	let novelLead = $derived.by(() => {
+		const ko = reading.lang !== 'en' ? block.lines : undefined;
+		const en = reading.lang !== 'ko' ? block.en : undefined;
+		const lead = koFirst ? (ko?.length ? ko : en) : en?.length ? en : ko;
+		const other = reading.lang === 'both' ? (lead === ko ? en : ko) : undefined;
+		return { lead: lead ?? [], leadKo: lead === ko, other: other ?? [] };
+	});
 </script>
 
 <!-- Who is talking, then the lines. Shared by the plain rendering and the clickable stage one. -->
@@ -144,6 +163,23 @@
 	{/each}
 {/snippet}
 
+{#if novel}
+	<p
+		class="novel-line"
+		data-speaker={p?.id ?? undefined}
+		title={whoName}
+		lang={novelLead.leadKo ? 'ko' : undefined}
+		{@attach arrive}
+	>
+		{#if whoName}<span class="sr-only">{whoName}: </span>{/if}
+		{#each novelLead.lead as l, j (j)}{#if j}{' '}{/if}{@html markHonorifics(linkPeople(quote(l), year))}{/each}
+		{#if novelLead.other.length}
+			<span class="novel-other" lang={novelLead.leadKo ? undefined : 'ko'}
+				>{#each novelLead.other as l, j (j)}{#if j}{' '}{/if}{@html markHonorifics(linkPeople(quote(l), year))}{/each}</span
+			>
+		{/if}
+	</p>
+{:else}
 <div
 	class="dialogue"
 	class:as-msg={form === 'message'}
@@ -213,8 +249,23 @@
 	     text's way, and out of flow so it changes no measurement. -->
 	<SpeakButton utterance={spoken} />
 </div>
+{/if}
 
 <style lang="scss">
+	/* Novel: a plain paragraph of the prose, set like the narration around it. */
+	.novel-line {
+		margin: 0 0 1.2rem;
+		line-height: 1.5;
+		color: var(--fg);
+	}
+	.novel-other {
+		display: block;
+		margin-top: 0.28rem;
+		font-size: 0.86em;
+		line-height: 1.45;
+		color: var(--fg-dim);
+	}
+
 	.dialogue {
 		position: relative;
 		display: grid;
