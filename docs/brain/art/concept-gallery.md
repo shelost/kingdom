@@ -188,4 +188,4 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
   - Bul hurling the river of flame on `bul-flings-the-river-of-flame-01`
   - Uré in the thunderhead on `ure-hurls-the-thunderbolt-01`
   - Byurak in the crown of lightning on `byurak-crown-of-lightning-01`
-- **Open question**: the relaying session said Bí is a man in the story. `people.ts` has Bí (`usa`) as `gender: 'f'`, and the stills draw a woman. Captions here use no pronoun for Bí until Heewon settles it.
+- **CANON (Heewon, 2026-12-22): Bí is a man.** `people.ts` (`usa`), the wiki note and the attire-hall figure now say so. The Midjourney stills, the clips and the character sheet `ch_rain_sage.png` still draw a woman; they stay on the wall as studies until he is drawn again. New prompts for Bí must ask for a man.

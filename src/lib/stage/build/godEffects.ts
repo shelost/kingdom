@@ -434,7 +434,7 @@ const wind: Effect = (f) => [
 	...orbit(f, leafTex(), '#cfe3b0', 7, { y: 0.55, r: 0.42, size: 0.05, speed: 2.6, opacity: 0.9, wobble: 0.3, additive: false })
 ];
 
-/** Bí, the rain: a rain cloud over her head and the rain out of it, the drops ringing the ground. */
+/** Bí, the rain: a rain cloud over his head and the rain out of it, the drops ringing the ground. */
 const rain: Effect = (f) => {
 	const cloud = cloudTex();
 	const cap = [-0.14, 0.14].map((dx, i) =>
