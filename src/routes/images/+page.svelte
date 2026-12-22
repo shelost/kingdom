@@ -1119,6 +1119,8 @@
 		x: number;
 		y: number;
 		text: string;
+		/** In `title` mode: the Korean title (`ko`), beside the title. */
+		koText: string;
 		busy: boolean;
 		error: string;
 	} | null>(null);
@@ -1133,7 +1135,8 @@
 			mode,
 			x: Math.max(8, Math.min(at.x - 40, innerWidth - w - 8)),
 			y: Math.max(8, Math.min(at.y, innerHeight - 260)),
-			text: mode === 'title' ? titleOf(a) : '',
+			text: mode === 'title' ? (ko ? (a.ko ?? '') : a.title) : '',
+			koText: mode === 'title' ? (ko ? a.title : (a.ko ?? '')) : '',
 			busy: false,
 			error: ''
 		};
@@ -1142,19 +1145,26 @@
 			if (mode === 'title') askEl?.select();
 		});
 	}
-	/** A title typed by hand. In Korean it sets the Korean title; empty puts back the one it came with. */
+	/**
+	 * Titles typed by hand: the title and the Korean title (`ko`, the same field the Korean titles page
+	 * writes), saved as one step. In the Korean page the first box is the Korean title. An empty box
+	 * puts back the one the picture came with.
+	 */
 	function sendTitle() {
 		if (!ask || ask.mode !== 'title') return;
 		const a = ask.a;
 		const base = baseOf.get(a.ek) as { title?: string; ko?: string } | undefined;
-		const field = ko ? 'ko' : 'title';
-		const typed = ask.text.trim().replace(/\s+/g, ' ').slice(0, 300);
-		const now = (ko ? a.ko : a.title) ?? '';
+		const clean = (t: string) => t.trim().replace(/\s+/g, ' ').slice(0, 300);
+		const typedTitle = clean(ko ? ask.koText : ask.text);
+		const typedKo = clean(ko ? ask.text : ask.koText);
 		ask = null;
-		if (typed === now) return;
-		const value = typed || (ko ? (base?.ko ?? null) : (base?.title ?? a.title));
-		const done = change(a, { [field]: value }, ko ? '제목' : 'Title');
-		if (done.length) say(ko ? `제목을 바꿨다: ${value ?? a.title}` : `Renamed: ${value}`, () => undoStep());
+		const patch: { title?: string; ko?: string | null } = {};
+		if (typedTitle !== a.title) patch.title = typedTitle || (base?.title ?? a.title);
+		if (typedKo !== (a.ko ?? '')) patch.ko = typedKo || (base?.ko ?? null);
+		if (!Object.keys(patch).length) return;
+		const done = change(a, patch, ko ? '제목' : 'Title');
+		const shown = ko ? (patch.ko ?? patch.title) : (patch.title ?? patch.ko);
+		if (done.length) say(ko ? `제목을 바꿨다: ${shown ?? a.title}` : `Renamed: ${shown ?? a.title}`, () => undoStep());
 	}
 	const currentOf = (a: Picture) => ({
 		title: a.title,
@@ -1824,6 +1834,16 @@
 				bind:value={ask.text}
 				maxlength="300"
 				placeholder={ko ? '비우면 원래 제목으로' : 'Leave empty for the title it came with'}
+				onkeydown={askKey}
+			/>
+			<label class="ask-sub" for="ask-second">{ko ? 'English title' : '한국어 제목'}</label>
+			<input
+				id="ask-second"
+				class="ask-line"
+				lang={ko ? 'en' : 'ko'}
+				bind:value={ask.koText}
+				maxlength="300"
+				placeholder={ko ? 'Leave empty for the title it came with' : '아직 없음 · 비우면 원래대로'}
 				onkeydown={askKey}
 			/>
 			<div class="ask-foot">
@@ -3682,6 +3702,12 @@
 	}
 	.ask .ask-line:focus {
 		border-color: rgb(255 255 255 / 0.3);
+	}
+	.ask .ask-sub {
+		margin: 0.15rem 0 -0.2rem;
+		color: var(--fg-muted, rgb(255 255 255 / 0.55));
+		font-size: 0.72rem;
+		letter-spacing: 0.02em;
 	}
 	.ask textarea:focus {
 		border-color: rgb(255 255 255 / 0.28);
