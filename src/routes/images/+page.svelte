@@ -63,7 +63,14 @@
 		conceptPeriod,
 		conceptPlace,
 		conceptPrompt,
+		conceptMj,
+		conceptRefs,
+		conceptRefSrc,
+		parseMjCommand,
 		conceptVideo,
+		type ConceptMj,
+		type ConceptRef,
+		type MjImage,
 		type ConceptEra,
 		type ConceptKind,
 		type ConceptSub
@@ -669,7 +676,39 @@
 	}
 
 	/* The prompt sheet: the whole Midjourney prompt behind a picture, to read and copy. */
-	let promptOf = $state<{ art: Picture; text: string | null; loading: boolean } | null>(null);
+	let promptOf = $state<{
+		art: Picture;
+		text: string | null;
+		loading: boolean;
+		mj?: ConceptMj | null;
+		refs?: Record<string, ConceptRef>;
+	} | null>(null);
+	/** The command taken apart, for a concept picture: its reference pictures, parameters and version. */
+	const promptParts = $derived(promptOf?.text && !promptOf.art.still ? parseMjCommand(promptOf.text) : null);
+	const clipParts = $derived(promptOf?.mj?.clip ? parseMjCommand(promptOf.mj.clip) : null);
+	/** Image-taking parameters, named for people. */
+	const MJ_REF_LABEL: Record<string, [string, string]> = {
+		sref: ['Style reference', '스타일 참조'],
+		oref: ['Omni reference', '옴니 참조'],
+		cref: ['Character reference', '캐릭터 참조'],
+		edit: ['Edited from', '고친 원본'],
+		start: ['Start frame', '시작 그림'],
+		end: ['End frame', '끝 그림']
+	};
+	const MJ_KIND: Record<string, [string, string]> = {
+		edit: ['Edit', '편집'],
+		inpaint: ['Inpaint', '부분 편집'],
+		outpaint: ['Outpaint', '바깥 그리기'],
+		upscale: ['Upscale', '업스케일'],
+		retexture: ['Retexture', '리텍스처']
+	};
+	/** A reference that is itself a picture on the wall. */
+	const wallPictureOf = (job?: string) => {
+		if (!job) return null;
+		const [id, i] = job.split('/');
+		return art.find((p) => p.url?.includes(`${id}/0_${i}`)) ?? null;
+	};
+	const refSrc = (im: MjImage) => (im.code && promptOf?.refs?.[im.code] ? conceptRefSrc(im.code) : null);
 	/** A still keeps its prompt on its slot; a concept picture's is loaded from concept-prompts.json. */
 	const promptFor = async (a: Picture) => (a.still ? (a.still.prompt ?? null) : conceptPrompt(a));
 	let promptDialog = $state<HTMLDialogElement | null>(null);
@@ -679,8 +718,12 @@
 		closeMenu();
 		promptOf = { art: a, text: null, loading: true };
 		promptDialog?.showModal();
-		const text = await promptFor(a).catch(() => null);
-		if (promptOf?.art === a) promptOf = { art: a, text, loading: false };
+		const [text, mj, refs] = await Promise.all([
+			promptFor(a).catch(() => null),
+			a.still ? null : conceptMj(a).catch(() => null),
+			a.still ? undefined : conceptRefs().catch(() => undefined)
+		]);
+		if (promptOf?.art === a) promptOf = { art: a, text, loading: false, mj, refs };
 	}
 
 	async function copyPrompt(a: Picture) {
@@ -2002,6 +2045,59 @@
 		</header>
 		{#if promptOf.loading}
 			<p class="prompt-none">…</p>
+		{:else if promptParts}
+			{@const mj = promptOf.mj}
+			<p class="mj-version">
+				<span>{a.model ?? 'Midjourney'}</span>
+				{#if mj?.kind}<span>{(MJ_KIND[mj.kind] ?? [mj.kind, mj.kind])[ko ? 1 : 0]}</span>{/if}
+				{#if mj?.made}<span>{mj.made}</span>{/if}
+			</p>
+			{#snippet refRow(label: string, images: MjImage[], weight?: string)}
+				<div class="mj-refs">
+					<p class="mj-label">{label}{#if weight}<span class="mj-w">{weight}</span>{/if}</p>
+					<div class="mj-thumbs">
+						{#each images as im (im.url)}
+							{@const src = refSrc(im)}
+							{@const on = wallPictureOf(im.code ? promptOf?.refs?.[im.code]?.job : undefined)}
+							<a class="mj-thumb" href={im.url} target="_blank" rel="noopener" title={on ? titleOf(on) : im.url}>
+								{#if src}<img {src} alt="" loading="lazy" />{:else}<span class="mj-missing">{ko ? '그림 없음' : 'no copy'}</span>{/if}
+								{#if im.weight}<span class="mj-wt">::{im.weight}</span>{/if}
+								{#if on}<span class="mj-on">{titleOf(on)}</span>{/if}
+							</a>
+						{/each}
+					</div>
+				</div>
+			{/snippet}
+			{#if promptParts.images.length}
+				{@render refRow(ko ? '이미지 프롬프트' : 'Image prompts', promptParts.images, promptParts.params.find((x) => x.name === 'iw')?.value)}
+			{/if}
+			{#each promptParts.params.filter((x) => x.images.length) as prm (prm.name)}
+				{@const w = { sref: 'sw', oref: 'ow', cref: 'cw' }[prm.name]}
+				{@render refRow(
+					(MJ_REF_LABEL[prm.name] ?? ['--' + prm.name, '--' + prm.name])[ko ? 1 : 0],
+					prm.images,
+					w ? promptParts.params.find((x) => x.name === w)?.value : undefined
+				)}
+			{/each}
+			<p class="prompt-text">{promptParts.text}</p>
+			<dl class="mj-params">
+				{#each promptParts.params.filter((x) => !x.images.length || x.value) as prm, i (i)}
+					<dt>--{prm.name}</dt>
+					<dd class:long={prm.value.length > 40}>{prm.value || '✓'}</dd>
+				{/each}
+			</dl>
+			{#if clipParts}
+				<p class="mj-label clip">{ko ? '영상 프롬프트' : 'Clip prompt'}</p>
+				<p class="prompt-text">{clipParts.text}</p>
+				<dl class="mj-params">
+					{#each clipParts.params as prm, i (i)}
+						<dt>--{prm.name}</dt>
+						<dd>{prm.value || '✓'}</dd>
+					{/each}
+				</dl>
+			{:else if a.video && mj?.clipNote}
+				<p class="prompt-none">{ko ? '이 영상은 미드저니에서 만든 것이 아니다.' : 'This clip was not made in Midjourney, so it has no Midjourney prompt.'}</p>
+			{/if}
 		{:else if promptOf.text}
 			<p class="prompt-text">{promptOf.text}</p>
 		{:else}
@@ -3182,6 +3278,103 @@
 		user-select: text;
 	}
 
+	.mj-version {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0 0 0.8rem;
+	}
+	.mj-version span {
+		padding: 0.15rem 0.55rem;
+		border: 1px solid rgb(255 255 255 / 0.14);
+		border-radius: 999px;
+		font-size: 0.74rem;
+		color: var(--fg-strong);
+	}
+	.mj-refs {
+		margin: 0 0 0.8rem;
+	}
+	.mj-label {
+		margin: 0 0 0.35rem;
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		opacity: 0.6;
+	}
+	.mj-label.clip {
+		margin-top: 1rem;
+	}
+	.mj-w {
+		margin-left: 0.4rem;
+		text-transform: none;
+	}
+	.mj-w::before {
+		content: 'weight ';
+	}
+	.mj-thumbs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+	.mj-thumb {
+		position: relative;
+		display: block;
+		height: 96px;
+		border-radius: 8px;
+		overflow: hidden;
+		background: rgb(255 255 255 / 0.05);
+	}
+	.mj-thumb img {
+		display: block;
+		height: 100%;
+		width: auto;
+	}
+	.mj-missing {
+		display: grid;
+		place-items: center;
+		width: 96px;
+		height: 100%;
+		font-size: 0.7rem;
+		opacity: 0.6;
+	}
+	.mj-wt,
+	.mj-on {
+		position: absolute;
+		left: 0.25rem;
+		padding: 0 0.3rem;
+		border-radius: 4px;
+		background: rgb(0 0 0 / 0.65);
+		font-size: 0.66rem;
+		color: #fff;
+	}
+	.mj-wt {
+		top: 0.25rem;
+	}
+	.mj-on {
+		bottom: 0.25rem;
+		right: 0.25rem;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.mj-params {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+		gap: 0.2rem 0.8rem;
+		margin: 0.7rem 0 0;
+		font-size: 0.8rem;
+	}
+	.mj-params dt {
+		font-family: ui-monospace, monospace;
+		opacity: 0.65;
+	}
+	.mj-params dd {
+		margin: 0;
+	}
+	.mj-params dd.long {
+		opacity: 0.8;
+		font-size: 0.75rem;
+	}
 	.prompt-none {
 		margin: 0;
 		font-family: var(--ui);

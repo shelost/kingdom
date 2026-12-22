@@ -106,6 +106,74 @@ export async function conceptPrompt(a: ConceptArt): Promise<string | null> {
 	return (await prompts)[a.id] ?? null;
 }
 
+/** What Midjourney says of a picture's job (`concept-mj.json`, read from the logged-in archive). */
+export type ConceptMj = {
+	/** `<job id>/<image index>`. */
+	job: string;
+	/** The day the job ran. */
+	made: string;
+	/** Set when the job was not a plain generation: `edit`, `inpaint`, `outpaint`, `upscale`, `retexture`. */
+	kind?: string;
+	/** The prompt of the Midjourney video job behind the hung clip, when the clip came from Midjourney. */
+	clip?: string;
+	clipJob?: string;
+	clipNote?: string;
+};
+/** A reference image copied into the concept bucket as `refs/<code>.jpg`; `job` when it is itself a Midjourney picture. */
+export type ConceptRef = { w: number; h: number; job?: string };
+
+let mjMeta: Promise<Record<string, ConceptMj>> | null = null;
+let mjRefs: Promise<Record<string, ConceptRef>> | null = null;
+export async function conceptMj(a: ConceptArt): Promise<ConceptMj | null> {
+	mjMeta ??= import('$lib/data/concept-mj.json').then((m) => m.default as Record<string, ConceptMj>);
+	return (await mjMeta)[a.id] ?? null;
+}
+export async function conceptRefs(): Promise<Record<string, ConceptRef>> {
+	mjRefs ??= import('$lib/data/concept-refs.json').then((m) => m.default as Record<string, ConceptRef>);
+	return mjRefs;
+}
+/** Where a reference image (by its `s.mj.run` code) is served from. */
+export const conceptRefSrc = (code: string) => `${CONCEPT_BASE}/refs/${code}.jpg`;
+
+/** One image named in a command: its `s.mj.run` code (or a full URL when it is not a short link) and its `::` weight. */
+export type MjImage = { code: string | null; url: string; weight?: string };
+/** A Midjourney command taken apart. */
+export type MjCommand = {
+	/** Images placed before the words (image prompts). */
+	images: MjImage[];
+	text: string;
+	/** Every `--name value`, in order; image-taking ones also carry their images. */
+	params: { name: string; value: string; images: MjImage[] }[];
+};
+const MJ_IMAGE = /^(https?:\/\/\S+?)(?:::([\d.]+))?$/;
+function mjImages(words: string[]): { images: MjImage[]; rest: string[] } {
+	const images: MjImage[] = [];
+	const rest: string[] = [];
+	for (let i = 0; i < words.length; i++) {
+		const m = words[i].match(MJ_IMAGE);
+		if (m) {
+			let weight = m[2];
+			if (!weight && /^::[\d.]+$/.test(words[i + 1] ?? '')) weight = words[++i].slice(2);
+			const code = m[1].match(/s\.mj\.run\/([A-Za-z0-9_-]+)/)?.[1] ?? null;
+			images.push({ code, url: m[1], weight });
+		} else rest.push(words[i]);
+	}
+	return { images, rest };
+}
+export function parseMjCommand(cmd: string): MjCommand {
+	const [head, ...parts] = cmd.trim().split(/\s--(?=[a-z])/);
+	const words = head.trim().split(/\s+/);
+	let lead = 0;
+	while (lead < words.length && (MJ_IMAGE.test(words[lead]) || /^::[\d.]+$/.test(words[lead]))) lead++;
+	const { images } = mjImages(words.slice(0, lead));
+	const params = parts.map((p) => {
+		const [name, ...v] = p.trim().split(/\s+/);
+		const { images, rest } = mjImages(v);
+		return { name, value: rest.join(' '), images };
+	});
+	return { images, text: words.slice(lead).join(' '), params };
+}
+
 /**
  * The ages the gallery's story order walks through. The twelve ages are Heewon's (2026-12-16); each
  * names the era of the Bonpuri Cycle it belongs to (`docs/brain/world/the-seven-eras.md`), and may be
