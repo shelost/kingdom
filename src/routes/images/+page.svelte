@@ -2087,7 +2087,7 @@
 				{/each}
 			</dl>
 			{#if clipParts}
-				<p class="mj-label clip">{ko ? '영상 프롬프트' : 'Clip prompt'}</p>
+				<p class="mj-label mj-cliphead">{ko ? '영상 프롬프트' : 'Clip prompt'}</p>
 				<p class="prompt-text">{clipParts.text}</p>
 				<dl class="mj-params">
 					{#each clipParts.params as prm, i (i)}
@@ -3301,7 +3301,7 @@
 		text-transform: uppercase;
 		opacity: 0.6;
 	}
-	.mj-label.clip {
+	.mj-label.mj-cliphead {
 		margin-top: 1rem;
 	}
 	.mj-w {
