@@ -640,7 +640,8 @@
 		"ratio": 1.786,
 		"file": "gwanchang-from-below-01.jpg",
 		"grade": 2,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "gwanchang-from-below-01.mp4"
 	},
 	{
 		"id": "yushin-shore-dawn-01",
@@ -1130,7 +1131,8 @@
 		"ratio": 2.333,
 		"file": "gungye-proclaims-maitreya-01.jpg",
 		"grade": 2,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "gungye-proclaims-maitreya-01.mp4"
 	},
 	{
 		"id": "yuhwa-moonlit-river-01",
@@ -1311,7 +1313,8 @@
 		"ratio": 2.333,
 		"file": "gungye-burning-palace-01.jpg",
 		"grade": 2,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "gungye-burning-palace-01.mp4"
 	},
 	{
 		"id": "haemosu-carries-yuhwa-01",
@@ -1703,7 +1706,8 @@
 		"ratio": 2.333,
 		"file": "hu-princess-in-purple-01.jpg",
 		"grade": 2,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "hu-princess-in-purple-01.mp4"
 	},
 	{
 		"id": "second-emperor-below-ansi-01",
@@ -1863,7 +1867,8 @@
 		"ratio": 2.333,
 		"file": "yushin-burning-kite-01.jpg",
 		"grade": 5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "yushin-burning-kite-01.mp4"
 	},
 	{
 		"id": "bidam-sword-practice-dawn-01",
@@ -2591,7 +2596,8 @@
 		"url": "https://cdn.midjourney.com/f87c05e9-d9fe-4bde-884b-62e2a6c7c0c7/0_2.png",
 		"ratio": 1.784,
 		"file": "satek-seals-document-02.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "satek-seals-document-02.mp4"
 	},
 	{
 		"id": "sosuno-binds-jumong-cut-01",
@@ -3636,7 +3642,8 @@
 		"file": "samsin-in-her-garden-01.jpg",
 		"grade": 2,
 		"model": "Midjourney V7",
-		"episode": "Goddess Supreme"
+		"episode": "Goddess Supreme",
+		"video": "samsin-in-her-garden-01.mp4"
 	},
 	{
 		"id": "samsin-in-her-garden-02",
@@ -4115,7 +4122,8 @@
 		"ratio": 1.5,
 		"file": "gusamsin-underworld-gate-01.jpg",
 		"model": "Midjourney V7",
-		"episode": "Goddess Supreme"
+		"episode": "Goddess Supreme",
+		"video": "gusamsin-underworld-gate-01.mp4"
 	},
 	{
 		"id": "yushin-seven-stars-on-his-back-03",
@@ -4610,7 +4618,8 @@
 		"url": "https://cdn.midjourney.com/ea188fa8-4536-44b5-8815-5b2579f29bc3/0_0.png",
 		"ratio": 2.335,
 		"file": "two-hounds-in-the-rainstorm-02.jpg",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"video": "two-hounds-in-the-rainstorm-02.mp4"
 	},
 	{
 		"id": "ungnyeo-hundredth-morning-01",
@@ -4926,7 +4935,8 @@
 		],
 		"year": 32,
 		"episode": "Hodong",
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"video": "goguryeo-prince-hunting-road-01.mp4"
 	},
 	{
 		"id": "jumong-timber-hall-jolbon-01",
@@ -9597,7 +9607,8 @@
 		"url": "https://cdn.midjourney.com/b1cb270b-d5df-4d46-901f-edce3e9e6f20/0_3.png",
 		"ratio": 2.335,
 		"file": "sunlight-follows-yuhwa-02.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "sunlight-follows-yuhwa-02.mp4"
 	},
 	{
 		"id": "haemosu-light-sword-01",
@@ -9858,7 +9869,8 @@
 		"url": "https://cdn.midjourney.com/9b4fb7a5-76ed-4cf9-9d6d-7c08a7ec89c0/0_0.png",
 		"ratio": 2.335,
 		"file": "queen-hu-night-shore-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "queen-hu-night-shore-01.mp4"
 	},
 	{
 		"id": "suro-bathes-in-the-river-01",
@@ -11196,7 +11208,8 @@
 		"url": "https://cdn.midjourney.com/b28410ae-4c39-4685-97b4-ddccdbfb2f7b/0_2.png",
 		"file": "munduk-salsu-hill-b01.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"video": "munduk-salsu-hill-b01.mp4"
 	},
 	{
 		"id": "ansi-earthen-mound-b01",
@@ -11424,7 +11437,8 @@
 		"url": "https://cdn.midjourney.com/af82fc76-e83a-4921-b07e-d9c9f4ec1c75/0_1.png",
 		"file": "gungye-falls-b02.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"video": "gungye-falls-b02.mp4"
 	},
 	{
 		"id": "gungye-falls-b03",
@@ -11481,7 +11495,8 @@
 		"url": "https://cdn.midjourney.com/b30c4fc0-f3c0-4212-b6ae-218fd1f4479e/0_1.png",
 		"file": "spine-rises-b01.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"video": "spine-rises-b01.mp4"
 	},
 	{
 		"id": "spine-rises-b02",
@@ -11919,7 +11934,8 @@
 		"url": "https://cdn.midjourney.com/ebff1255-b7ff-4b50-bc5c-11ad3c297414/0_1.png",
 		"model": "Midjourney V7",
 		"file": "bupmins-three-ring-sword-01.jpg",
-		"ratio": 1.5
+		"ratio": 1.5,
+		"video": "bupmins-three-ring-sword-01.mp4"
 	},
 	{
 		"id": "daebyul-shoots-down-the-second-sun-01",
@@ -14902,7 +14918,8 @@
 		"url": "https://cdn.midjourney.com/e7787d5e-263b-45e9-8264-c42c37c95911/0_0.png",
 		"file": "narims-counsel-before-the-road-north-03.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "narims-counsel-before-the-road-north-03.mp4"
 	},
 	{
 		"id": "golhwa-checks-the-shave-04",
@@ -15031,7 +15048,8 @@
 		"url": "https://cdn.midjourney.com/cb01d7bb-47f4-45d4-9e81-8fe3c369cee9/0_1.png",
 		"file": "samsin-picks-a-life-flower-02.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "samsin-picks-a-life-flower-02.mp4"
 	},
 	{
 		"id": "the-sun-stands-in-the-river-02",
@@ -15284,7 +15302,8 @@
 		"url": "https://cdn.midjourney.com/b4fd87a1-0556-462b-839a-a9a100c18a37/0_3.png",
 		"file": "the-dragon-lady-waits-03.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-dragon-lady-waits-03.mp4"
 	},
 	{
 		"id": "she-leads-the-dance-02",
@@ -15365,7 +15384,8 @@
 		"url": "https://cdn.midjourney.com/9599ec66-5427-432d-ab70-be514446545e/0_1.png",
 		"file": "the-state-shaman-calls-the-gods-02.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-state-shaman-calls-the-gods-02.mp4"
 	},
 	{
 		"id": "the-state-shaman-calls-the-gods-03",
@@ -15387,7 +15407,8 @@
 		"url": "https://cdn.midjourney.com/9599ec66-5427-432d-ab70-be514446545e/0_3.png",
 		"file": "the-state-shaman-calls-the-gods-03.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-state-shaman-calls-the-gods-03.mp4"
 	},
 	{
 		"id": "daebyul-shoots-down-the-second-sun-02",
@@ -15673,7 +15694,8 @@
 		"url": "https://cdn.midjourney.com/449a7318-2f83-4a90-91e3-aebd7368357c/0_2.png",
 		"file": "jumong-and-sosuno-by-lantern-light-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V8.2"
+		"model": "Midjourney V8.2",
+		"video": "jumong-and-sosuno-by-lantern-light-01.mp4"
 	},
 	{
 		"id": "under-the-willow-in-the-rain-01",
@@ -15786,7 +15808,8 @@
 		"url": "https://cdn.midjourney.com/3d8102f6-e102-451e-84cf-b2791fb942cf/0_0.png",
 		"file": "carried-down-the-ridge-01.jpg",
 		"ratio": 0.56,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "carried-down-the-ridge-01.mp4"
 	},
 	{
 		"id": "the-archery-lesson-01",
@@ -15942,7 +15965,8 @@
 		"url": "https://cdn.midjourney.com/f50ac069-2464-4c52-895c-ce45baff0535/0_1.png",
 		"file": "mud-and-wooden-swords-01.jpg",
 		"ratio": 1,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "mud-and-wooden-swords-01.mp4"
 	},
 	{
 		"id": "taeyang-01",
@@ -16067,7 +16091,8 @@
 		"url": "https://cdn.midjourney.com/b3ba120e-5fb4-47b1-9b61-f92da973f9f5/0_2.png",
 		"file": "the-princess-at-the-stream-01.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-princess-at-the-stream-01.mp4"
 	},
 	{
 		"id": "the-prow-toward-gaya-01",
@@ -16110,7 +16135,8 @@
 		"url": "https://cdn.midjourney.com/af53a47d-2558-46f3-8095-edf746f36e1d/0_1.png",
 		"file": "snow-on-the-wall-01.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "snow-on-the-wall-01.mp4"
 	},
 	{
 		"id": "sosuno-rides-the-steppe-01",
@@ -16263,7 +16289,8 @@
 		"url": "https://cdn.midjourney.com/9b7f1e82-e632-426b-8bb2-68e6b9094928/0_0.png",
 		"file": "suro-on-gujibong-01.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "suro-on-gujibong-01.mp4"
 	},
 	{
 		"id": "jumong-rides-at-dusk-01",
@@ -16824,7 +16851,8 @@
 		"url": "https://cdn.midjourney.com/5d1ea8db-c2a8-4e61-8813-7f92180eed14/0_0.png",
 		"file": "the-white-blossom-at-the-well-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-white-blossom-at-the-well-01.mp4"
 	},
 	{
 		"id": "his-robe-on-her-shoulders-01",
@@ -16894,7 +16922,8 @@
 		"url": "https://cdn.midjourney.com/d792f0f2-c187-4cb3-8f59-05b02f3967d7/0_2.png",
 		"file": "the-white-frogs-at-the-jade-gate-pond-01.jpg",
 		"ratio": 0.8,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-white-frogs-at-the-jade-gate-pond-01.mp4"
 	},
 	{
 		"id": "chisul-turns-to-stone-01",
@@ -17056,7 +17085,8 @@
 		"url": "https://cdn.midjourney.com/456b50bf-856a-4083-95d0-c5a94684e46e/0_1.png",
 		"file": "geunchogo-enthroned-01.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "geunchogo-enthroned-01.mp4"
 	},
 	{
 		"id": "geunchogo-at-the-forge-01",
@@ -17079,7 +17109,8 @@
 		"url": "https://cdn.midjourney.com/e1a7cd91-29f6-40a5-99a1-be60228835bf/0_0.png",
 		"file": "geunchogo-at-the-forge-01.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "geunchogo-at-the-forge-01.mp4"
 	},
 	{
 		"id": "geunchogo-at-the-forge-02",
@@ -17102,7 +17133,8 @@
 		"url": "https://cdn.midjourney.com/e1a7cd91-29f6-40a5-99a1-be60228835bf/0_2.png",
 		"file": "geunchogo-at-the-forge-02.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "geunchogo-at-the-forge-02.mp4"
 	},
 	{
 		"id": "xue-rengui-reads-munmus-letter-01",
@@ -17127,7 +17159,8 @@
 		"url": "https://cdn.midjourney.com/6d2af7e8-7784-449e-96c0-236787624907/0_2.png",
 		"file": "xue-rengui-reads-munmus-letter-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "xue-rengui-reads-munmus-letter-01.mp4"
 	},
 	{
 		"id": "yushin-at-chungwans-gate-01",
@@ -17150,7 +17183,8 @@
 		"url": "https://cdn.midjourney.com/6bbbd7d1-a206-40f5-8084-e670114fa717/0_1.png",
 		"file": "yushin-at-chungwans-gate-01.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "yushin-at-chungwans-gate-01.mp4"
 	},
 	{
 		"id": "wongwangs-five-precepts-01",

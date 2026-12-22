@@ -198,3 +198,10 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
   - Wihwa Island has two liked takes; the wall plays the later one ("people scurrying past", `90b11fba`), and "smoky battlefield" (`c2acd7ca`) is left off.
 - **One new still**, hung with its clip: `three-beacon-fires-01` (`895c3990`/1), not itself liked; its clip ("creation of the world") was. Three fires on the peninsula at night, read as the three kingdoms standing at once, so it opens the Kings era. INVENTION as an image of the story.
 - **Not hung, still waiting for Heewon's word** (the same group the record above says to ask about): 62 liked stills from 2026-12-17 to 2026-12-20 that are not on the wall — the prison cell, the dawn sea battle and the burning river mouth (2026-12-20), one daylight still (`d6b17cd1`/0), and about 57 ink-and-wash and faded-memory studies of 2026-12-17. Two of those jobs (`fb257407`, `db48fe3b`) already serve the kings page.
+
+## Hearts of 2026-12-22, late night (hung the same night)
+
+- **RECORD.** Read the same way, from the full archive (8,529 jobs, after a hard refresh of the liked page; the newest 3,000 saved to `~/Downloads/midjourney-liked/session-2026-12-22c/`). New hearts are found by comparing each `job_image` against every earlier export, not by date, so a heart on an old job counts too.
+- **34 new hearts, all clips, all hung.** Each one's first frame matched its still (under 0.01 against 0.10 or more for the next picture), and in every case the still is the clip's own Midjourney parent. None of these pictures had a clip before. Two pictures got two clips each from different stills of theirs: Geunchogo at the forge (01, 02) and the state shaman calls the gods (02, 03).
+- **One heart taken away:** `ef1a964e`/2, the still of `seohyun-manmyung-run-01`. The picture stays on the wall; Heewon decides whether it goes.
+- The scratch script that fills `concept-mj.json` keeps Yuhwa's hand-set clip (the extended take) on every rerun.
