@@ -649,7 +649,7 @@ export function powerOf(p: Person): number | undefined {
 
 /**
  * Beauty out of 100, by Heewon's word (2026-12-22). Unlisted names are not scored.
- * Chunchu is the ceiling: the Samguk Yusa remembers him as a handsome man. His father Yongsu
+ * Chunchu is the ceiling: the Nihon Shoki (647) records him as handsome. His father Yongsu
  * looks like him and has his looks from his mother Dohwa; Bupmin has some of both. Gumil is
  * the best-looking man in Daeya. Dodo is the low end.
  */
