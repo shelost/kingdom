@@ -770,6 +770,53 @@
 
 	/* A still with a liked clip plays it while a mouse rests on it (touch has no hover: the still stays). */
 	let hoverClip = $state<string | null>(null);
+	/*
+	 * Animation (Heewon, 2026-12-22): on by default, every picture with a clip plays it in a loop,
+	 * not only under the mouse. Only the clips near the screen are mounted, so a long wall still
+	 * scrolls smoothly. Off goes back to play-on-hover. Kept in localStorage.
+	 */
+	let loopClips = $state(true);
+	const clipsNear = new SvelteSet<string>();
+	let clipWatch: IntersectionObserver | null = null;
+	function nearScreen(el: HTMLElement, key: string) {
+		clipWatch ??= new IntersectionObserver(
+			(entries) => {
+				for (const en of entries) {
+					const k = (en.target as HTMLElement).dataset.clipKey;
+					if (!k) continue;
+					if (en.isIntersecting) clipsNear.add(k);
+					else clipsNear.delete(k);
+				}
+			},
+			{ rootMargin: '200px 0px' }
+		);
+		el.dataset.clipKey = key;
+		clipWatch.observe(el);
+		return {
+			destroy() {
+				clipWatch?.unobserve(el);
+				clipsNear.delete(key);
+			}
+		};
+	}
+	onMount(() => {
+		try {
+			loopClips = localStorage.getItem('concept-animation') !== 'off';
+		} catch {
+			/* a blocked store keeps the default */
+		}
+		return () => clipWatch?.disconnect();
+	});
+	function toggleLoopClips() {
+		loopClips = !loopClips;
+		try {
+			localStorage.setItem('concept-animation', loopClips ? 'on' : 'off');
+		} catch {
+			/* not kept */
+		}
+	}
+	const clipPlays = (a: Picture) => !!a.video && (hoverClip === a.key || (loopClips && clipsNear.has(a.key)));
+
 	function clipIn(e: PointerEvent, a: Picture) {
 		if (a.video && e.pointerType === 'mouse') hoverClip = a.key;
 	}
@@ -1332,11 +1379,12 @@
 					{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
 				</span>
 			{/if}
-			{#if a.video && hoverClip === a.key}
+			{#if a.video}<span class="clip-watch" use:nearScreen={a.key}></span>{/if}
+			{#if clipPlays(a)}
 				<!-- svelte-ignore a11y_media_has_caption -->
 				<video class="clip" src={conceptVideo(a)} autoplay muted loop playsinline aria-hidden="true"></video>
 			{/if}
-			{#if a.video}<span class="has-clip material-symbols-outlined" class:playing={hoverClip === a.key} aria-label={ko ? '움직이는 그림' : 'Has a clip'}
+			{#if a.video}<span class="has-clip material-symbols-outlined" class:playing={clipPlays(a)} aria-label={ko ? '움직이는 그림' : 'Has a clip'}
 					>play_circle</span
 				>{/if}
 			{#each shownLayers(a) as l, i (i)}<span
@@ -1555,6 +1603,19 @@
 				>
 					{ko ? '편집' : 'Edits'}{showEdits ? '' : ko ? ' 숨김' : ' hidden'}
 				</button>
+
+				{#if tab === 'concept'}
+					<button
+						type="button"
+						class="tool-btn"
+						class:on={loopClips}
+						aria-pressed={loopClips}
+						title={ko ? '영상이 있는 그림을 늘 움직이게 한다 (끄면 마우스를 올릴 때만)' : 'Play every clip in a loop (off: only under the mouse)'}
+						onclick={toggleLoopClips}
+					>
+						{ko ? '애니메이션' : 'Animation'}{loopClips ? '' : ko ? ' 꺼짐' : ' off'}
+					</button>
+				{/if}
 
 				<details class="pop">
 					<summary class:on={labelsOn}>
@@ -3374,6 +3435,11 @@
 	.mj-params dd.long {
 		opacity: 0.8;
 		font-size: 0.75rem;
+	}
+	.clip-watch {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
 	}
 	.prompt-none {
 		margin: 0;
