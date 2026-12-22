@@ -671,9 +671,116 @@ const BEAUTY: Record<string, number> = {
 	dodo: 30
 };
 
-/** Beauty score out of 100, or undefined when this person is not scored. */
+/**
+ * Claude's estimates for the people Heewon did not name ("use your best judgment", 2026-12-22).
+ * Grown-up mortal characters only: no gods, no one who is only a child in the story.
+ * Read from each character's face rules and family likeness, inside Heewon's two limits:
+ * no man reaches Chunchu's 99, and no one at Daeya passes Gumil's 70.
+ * Heewon's scores above always win; move a name up there to make it his.
+ */
+const BEAUTY_JUDGED: Record<string, number> = {
+	// Silla
+	mishil: 94,
+	bidam: 92, // the same Jinji-hall bone as Chunchu
+	sadaham: 90,
+	munwang: 89, // "the handsome spare brother"
+	manmyung: 87, // Yushin's mother; her face runs in the family
+	jehu: 86,
+	kimjiso: 85, // Munhee's daughter
+	ayang: 84,
+	yoseok: 84,
+	mugwan: 84,
+	inmun: 82,
+	jukji: 82,
+	cheon: 82,
+	begun: 80,
+	gaewon: 80,
+	gwisan: 80,
+	chuhang: 80,
+	sukwon: 78, // Biryun
+	gildal: 78,
+	intae: 78,
+	geunrang: 76,
+	jigyeong: 76,
+	pumil: 76,
+	jinheung: 75,
+	alchun: 74,
+	seonpum: 72,
+	nocha: 72,
+	geodeuk: 72,
+	geomgun: 72,
+	sukhuljong: 70,
+	gaejimun: 68,
+	pumsuk: 68, // Daeya's commander: under Gumil's 70, though his rules file calls him handsome
+	jukjuk: 55, // died at Daeya
+	gujincheon: 60,
+	// Gaya
+	heohwangok: 92, // Queen Hu
+	talhae: 72,
+	guhae: 70,
+	// Goguryeo and Nakrang
+	nakrangso: 92, // the Princess
+	hodong: 91,
+	queenwon: 90,
+	sosuno: 90,
+	yeonwife: 82,
+	ansung: 76,
+	choiri: 74,
+	namseng: 72,
+	gesomun: 70,
+	namgun: 70,
+	munduk: 68,
+	namsan: 66,
+	mojam: 62,
+	yeontaejo: 55,
+	// Baekje
+	sobi: 88, // Queen Buyeo
+	kimi: 86,
+	pung: 80,
+	kingmu: 80,
+	euija: 78,
+	gyogi: 78,
+	yung: 74,
+	gyebek: 72,
+	gyeonggeunchogo: 70,
+	heungsu: 60,
+	dochim: 58,
+	sangji: 58,
+	seongchung: 55,
+	unsang: 55,
+	sateksangya: 52,
+	yunchung: 50,
+	boksin: 50,
+	// Tang and Yamato
+	wuzetian: 92,
+	saimei: 86,
+	suiko: 85,
+	takutsu: 84,
+	tenji: 80,
+	xuerengui: 76,
+	taizong: 74,
+	liurengui: 58,
+	abe: 55,
+	// the tales
+	chunnyun: 94, // the Magistrate: "very attractive", by his rules file
+	beknyun: 84,
+	swinyun: 82,
+	sipnyun: 82,
+	chongmyeong: 84, // the Lady of Wisdom
+	wongang: 82,
+	aejin: 45,
+	nopa: 40,
+	hogong: 40
+};
+
+/** Beauty score out of 100, or undefined when this person is not scored. Heewon's own score wins over an estimate. */
 export function beautyOf(p: Person): number | undefined {
-	return BEAUTY[p.id];
+	return BEAUTY[p.id] ?? BEAUTY_JUDGED[p.id];
+}
+
+/** True when the beauty score is Claude's estimate, not one Heewon gave. */
+export function beautyIsEstimate(p: Person): boolean {
+	return BEAUTY[p.id] == null && BEAUTY_JUDGED[p.id] != null;
 }
 
 /** Most beautiful first. Unscored names follow, then by name. */
