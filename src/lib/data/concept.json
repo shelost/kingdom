@@ -102,7 +102,8 @@
 		"ratio": 2.335,
 		"file": "jumong-bow-dark-01.jpg",
 		"grade": 4,
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"video": "jumong-bow-dark-01.mp4"
 	},
 	{
 		"id": "yushin-sword-stars-01",
@@ -1154,7 +1155,8 @@
 		"url": "https://cdn.midjourney.com/10defbf7-be1e-40b0-9956-0e213365b87e/0_2.png",
 		"ratio": 2.333,
 		"file": "yuhwa-moonlit-river-01.jpg",
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "yuhwa-moonlit-river-01.mp4"
 	},
 	{
 		"id": "haemosu-waterfall-01",
@@ -2981,7 +2983,8 @@
 		"url": "https://cdn.midjourney.com/66b4c02a-9fd8-4268-86dc-608f8fb1135a/0_3.png",
 		"file": "bi-under-the-downpour-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bi-under-the-downpour-01.mp4"
 	},
 	{
 		"id": "gurum-among-the-cloud-mountains-01",
@@ -3181,7 +3184,8 @@
 		"url": "https://cdn.midjourney.com/438b7358-6163-4c45-9528-a3ed78515ea3/0_1.png",
 		"file": "gurum-on-the-cloud-castle-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "gurum-on-the-cloud-castle-01.mp4"
 	},
 	{
 		"id": "gurum-rises-with-the-cloud-01",
@@ -5988,7 +5992,8 @@
 		"url": "https://cdn.midjourney.com/69ef5eff-e8cb-4cfe-8abc-afb54198aca3/0_2.png",
 		"ratio": 1.5,
 		"file": "harbin-platform-03.jpg",
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"video": "harbin-platform-03.mp4"
 	},
 	{
 		"id": "harbin-platform-04",
@@ -7790,7 +7795,8 @@
 		"ratio": 1.5,
 		"file": "the-crooked-helmet-01.jpg",
 		"model": "Midjourney V8.2",
-		"episode": "Nangbi"
+		"episode": "Nangbi",
+		"video": "the-crooked-helmet-01.mp4"
 	},
 	{
 		"id": "the-crooked-helmet-02",
@@ -8495,7 +8501,8 @@
 		"url": "https://cdn.midjourney.com/228f1d74-5f10-457b-bf32-e5a5bd3d44ca/0_2.png",
 		"ratio": 1.5,
 		"file": "wihwa-island-turning-back-01.jpg",
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"video": "wihwa-island-turning-back-01.mp4"
 	},
 	{
 		"id": "wihwa-island-turning-back-02",
@@ -10292,6 +10299,26 @@
 		"file": "hwangnyong-pagoda-snow-01.jpg",
 		"ratio": 1.5,
 		"model": "Midjourney V9"
+	},
+	{
+		"id": "three-beacon-fires-01",
+		"title": "Three beacon fires",
+		"kind": "scene",
+		"subject": "Night over the peninsula's mountains and sea: three beacon fires burn far apart, one on a cliff where a few small figures stand, two out over the dark water, their light the only light under a teal sky",
+		"era": "kings",
+		"themes": [
+			"place"
+		],
+		"nations": [
+			"goguryeo",
+			"baekje",
+			"silla"
+		],
+		"url": "https://cdn.midjourney.com/895c3990-afbd-46a6-b255-efe543970717/0_1.png",
+		"file": "three-beacon-fires-01.jpg",
+		"ratio": 1.786,
+		"model": "Midjourney V7",
+		"video": "three-beacon-fires-01.mp4"
 	},
 	{
 		"id": "usan-island-moonrise-01",
@@ -12158,7 +12185,8 @@
 		"url": "https://cdn.midjourney.com/aa790738-0e99-47bd-948e-96b0c6f03bcd/0_0.png",
 		"model": "Midjourney V7",
 		"file": "the-warden-at-rest-01.jpg",
-		"ratio": 1.5
+		"ratio": 1.5,
+		"video": "the-warden-at-rest-01.mp4"
 	},
 	{
 		"id": "blooms-for-the-grain-goddess-01",
@@ -12261,7 +12289,8 @@
 		"url": "https://cdn.midjourney.com/172da6ed-0373-4374-b6ae-ab40484797e3/0_0.png",
 		"model": "Midjourney V7",
 		"file": "hyulle-calls-the-springs-01.jpg",
-		"ratio": 1.5
+		"ratio": 1.5,
+		"video": "hyulle-calls-the-springs-01.mp4"
 	},
 	{
 		"id": "jachungbi-brings-the-five-grains-01",
@@ -12393,7 +12422,8 @@
 		"url": "https://cdn.midjourney.com/d0360861-3695-4857-82d6-f04f48b3ce63/0_1.png",
 		"model": "Midjourney V7",
 		"file": "narim-wakes-the-forest-01.jpg",
-		"ratio": 1.5
+		"ratio": 1.5,
+		"video": "narim-wakes-the-forest-01.mp4"
 	},
 	{
 		"id": "golhwa-holds-the-mountains-fire-01",
@@ -14651,7 +14681,8 @@
 		"url": "https://cdn.midjourney.com/7fed9a1f-3840-446b-8520-8c661c301f4e/0_0.png",
 		"file": "under-the-cloak-03.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "under-the-cloak-03.mp4"
 	},
 	{
 		"id": "the-coat-string-03",
@@ -15103,7 +15134,8 @@
 		"url": "https://cdn.midjourney.com/ebff1255-b7ff-4b50-bc5c-11ad3c297414/0_2.png",
 		"file": "bupmins-three-ring-sword-02.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bupmins-three-ring-sword-02.mp4"
 	},
 	{
 		"id": "gyebek-breaks-the-ground-02",
@@ -15487,7 +15519,8 @@
 		"url": "https://cdn.midjourney.com/e1b1532a-b276-48da-9035-92b8528ef592/0_1.png",
 		"file": "bari-at-the-spring-gate-02.jpg",
 		"ratio": 1.5,
-		"model": "Midjourney V9"
+		"model": "Midjourney V9",
+		"video": "bari-at-the-spring-gate-02.mp4"
 	},
 	{
 		"id": "kangrim-reads-the-warrant-03",
@@ -15989,7 +16022,8 @@
 		"url": "https://cdn.midjourney.com/d16bc9b2-2af8-4889-ac33-3d6fe818a466/0_3.png",
 		"file": "ibiga-falls-from-the-sky-03.jpg",
 		"ratio": 1,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "ibiga-falls-from-the-sky-03.mp4"
 	},
 	{
 		"id": "haemosu-leaps-from-the-chariot-01",
@@ -16118,7 +16152,8 @@
 		"url": "https://cdn.midjourney.com/2eca42f9-d3c8-408c-91fd-b4c1cf9c7b0f/0_0.png",
 		"file": "the-lady-of-the-right-view-01.jpg",
 		"ratio": 0.56,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-lady-of-the-right-view-01.mp4"
 	},
 	{
 		"id": "the-flood-at-salsu-01",
@@ -16182,7 +16217,8 @@
 		"url": "https://cdn.midjourney.com/d5742b3c-9dfd-465b-b6ad-c879afb1bd5b/0_0.png",
 		"file": "bidam-in-the-rain-01.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "bidam-in-the-rain-01.mp4"
 	},
 	{
 		"id": "the-peonies-without-bees-01",
@@ -16699,7 +16735,8 @@
 		"url": "https://cdn.midjourney.com/cd6f4452-d23c-45ee-8250-f9df5fbd0aa0/0_0.png",
 		"file": "the-lady-lifts-his-chin-02.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "the-lady-lifts-his-chin-02.mp4"
 	},
 	{
 		"id": "the-lady-lifts-his-chin-03",
@@ -17158,7 +17195,8 @@
 		"url": "https://cdn.midjourney.com/0bcc16c5-aaf8-459e-9fe8-1d4e4d7b0930/0_3.png",
 		"file": "yushin-rides-back-from-nangbi-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "yushin-rides-back-from-nangbi-01.mp4"
 	},
 	{
 		"id": "haemosu-on-the-five-dragon-chariot-01",
@@ -17182,7 +17220,8 @@
 		"episode": "Haemosu",
 		"file": "haemosu-on-the-five-dragon-chariot-01.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "haemosu-on-the-five-dragon-chariot-01.mp4"
 	},
 	{
 		"id": "geunchogo-among-the-yellow-banners-01",
@@ -17203,7 +17242,8 @@
 		"url": "https://cdn.midjourney.com/d76d7d87-1688-432e-a8b2-b3534bac88d1/0_3.png",
 		"file": "geunchogo-among-the-yellow-banners-01.jpg",
 		"ratio": 1.786,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "geunchogo-among-the-yellow-banners-01.mp4"
 	},
 	{
 		"id": "prince-pung-comes-home-01",
@@ -17314,7 +17354,8 @@
 		"url": "https://cdn.midjourney.com/f7b18919-44b9-4d97-b992-e1b7f759398f/0_3.png",
 		"file": "mishil-alone-on-the-high-dais-02.jpg",
 		"ratio": 0.667,
-		"model": "Midjourney V7"
+		"model": "Midjourney V7",
+		"video": "mishil-alone-on-the-high-dais-02.mp4"
 	},
 	{
 		"id": "seonmyo-becomes-the-dragon-01",

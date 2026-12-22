@@ -18,7 +18,9 @@
 	},
 	"jumong-bow-dark-01": {
 		"job": "4bdba5d8-d656-4c0e-8727-77737cf16d9d/2",
-		"made": "2026-12-14"
+		"made": "2026-12-14",
+		"clip": "draws bow dramatically --motion high --video 1 --aspect 7:3",
+		"clipJob": "3d098d03-b66a-44c4-80cf-b8ff26a149c0/0"
 	},
 	"yushin-sword-stars-01": {
 		"job": "217fe6e9-fae5-4d21-8657-a0cbb67525f8/2",
@@ -213,7 +215,10 @@
 	},
 	"yuhwa-moonlit-river-01": {
 		"job": "10defbf7-be1e-40b0-9956-0e213365b87e/2",
-		"made": "2026-12-15"
+		"made": "2026-12-15",
+		"clip": "moonlight, flowing hair --ar 58:25 --motion low --video 1",
+		"clipJob": "fa315a69-2349-4c2a-bae3-dacb04f41332/0",
+		"clipNote": "Extended in Midjourney from the first take (397429ef/2, \"moonlight, flowing hair --motion high --video 1 --aspect 7:3\"); the wall plays the extended 9-second clip"
 	},
 	"haemosu-waterfall-01": {
 		"job": "223fdd58-c79b-45d7-8a44-b1aac26a3b9f/1",
@@ -524,7 +529,9 @@
 	},
 	"bi-under-the-downpour-01": {
 		"job": "66b4c02a-9fd8-4268-86dc-608f8fb1135a/3",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "downpour rain goddess, beautifully gracefully animated --motion high --video 1 --aspect 91:51",
+		"clipJob": "edabadc0-fe4e-4348-aa0d-e86ec08deb6f/0"
 	},
 	"gurum-among-the-cloud-mountains-01": {
 		"job": "cbba5f1a-7f0e-4788-8882-56e4c3e6d8fe/1",
@@ -564,7 +571,9 @@
 	},
 	"gurum-on-the-cloud-castle-01": {
 		"job": "438b7358-6163-4c45-9528-a3ed78515ea3/1",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "creating clouds --motion high --video 1 --aspect 91:51",
+		"clipJob": "48ba8934-b60a-44a4-80da-e47c09b55371/0"
 	},
 	"gurum-rises-with-the-cloud-01": {
 		"job": "4dd05477-b54c-43e2-9ea0-d8466171e032/2",
@@ -1141,7 +1150,9 @@
 	},
 	"harbin-platform-03": {
 		"job": "69ef5eff-e8cb-4cfe-8abc-afb54198aca3/2",
-		"made": "2026-12-17"
+		"made": "2026-12-17",
+		"clip": "man standing still, other people and train moving past him --motion high --video 1 --aspect 3:2",
+		"clipJob": "b4096ef5-6831-4d7c-8fe7-9c83849e03f3/3"
 	},
 	"harbin-platform-04": {
 		"job": "69ef5eff-e8cb-4cfe-8abc-afb54198aca3/3",
@@ -1523,7 +1534,9 @@
 	"the-crooked-helmet-01": {
 		"job": "a911185b-6abd-48b0-86f1-a3284e88ec6f/2",
 		"made": "2026-12-17",
-		"kind": "edit"
+		"kind": "edit",
+		"clip": "turning around in regret and riding away on horse --motion high --video 1 --aspect 3:2",
+		"clipJob": "00f12be9-3475-4dd2-a383-8893f97d8ba2/3"
 	},
 	"the-crooked-helmet-02": {
 		"job": "a911185b-6abd-48b0-86f1-a3284e88ec6f/3",
@@ -1678,7 +1691,9 @@
 	},
 	"wihwa-island-turning-back-01": {
 		"job": "228f1d74-5f10-457b-bf32-e5a5bd3d44ca/2",
-		"made": "2026-12-17"
+		"made": "2026-12-17",
+		"clip": "man standing still, smoke and other people scurrying past --motion high --video 1 --aspect 3:2",
+		"clipJob": "90b11fba-0a3a-4ed7-ae03-ae0544b2d1c6/0"
 	},
 	"wihwa-island-turning-back-02": {
 		"job": "228f1d74-5f10-457b-bf32-e5a5bd3d44ca/3",
@@ -2034,6 +2049,12 @@
 	"hwangnyong-pagoda-snow-01": {
 		"job": "28a0b33a-322c-4582-b64b-e2d7ea4bccea/1",
 		"made": "2026-12-17"
+	},
+	"three-beacon-fires-01": {
+		"job": "895c3990-afbd-46a6-b255-efe543970717/1",
+		"made": "2026-12-21",
+		"clip": "creation of the world --motion high --video 1 --aspect 91:51",
+		"clipJob": "455c44b0-efe3-432a-9c43-c51c814c5bbe/3"
 	},
 	"usan-island-moonrise-01": {
 		"job": "43199875-0d8b-4387-b7bd-11d9642e3c09/1",
@@ -2397,7 +2418,9 @@
 	},
 	"the-warden-at-rest-01": {
 		"job": "aa790738-0e99-47bd-948e-96b0c6f03bcd/0",
-		"made": "2026-12-18"
+		"made": "2026-12-18",
+		"clip": "rolling around garden --motion high --video 1 --aspect 3:2",
+		"clipJob": "56712403-62ee-4549-8057-e59357a9dd33/2"
 	},
 	"blooms-for-the-grain-goddess-01": {
 		"job": "bde09e2b-be4b-48eb-9993-5db3017848da/0",
@@ -2417,7 +2440,9 @@
 	},
 	"hyulle-calls-the-springs-01": {
 		"job": "172da6ed-0373-4374-b6ae-ab40484797e3/0",
-		"made": "2026-12-18"
+		"made": "2026-12-18",
+		"clip": "A hand-painted 2D anime film still, painterly and tenebrist: one warm light source, most of the frame in shadow, broken visible brushwork, haze and film grain, the scene ruled by cold spring blue and silver against dark umber, a mountain goddess in a white jacket and a sky-blue skirt, the figures are hand-painted 2D anime characters with simple stylised faces, drawn not photographed. A held moment, nobody posing for the viewer. A mountain gorge, in the time of myth. Hyulle Calls the Springs: the mountain goddess Hyulle, a blue ribbon in her brown hair, in a white jacket and a sky-blue skirt, kneels and presses her palm to a cliff of dark rock, and cold clear springs burst out of the stone around her hand, spray hanging in the air and catching the morning light. Painterly and tenebrist in a cinematic frame, every frame a painting, one idea readable at a glance. --ar 3:2 --motion high --video 1",
+		"clipJob": "e9c3b3c2-c6d3-4d41-b9d3-59e011d6ba16/3"
 	},
 	"jachungbi-brings-the-five-grains-01": {
 		"job": "32ef6b7e-e2bd-4487-9b89-a8309d274347/1",
@@ -2441,7 +2466,9 @@
 	},
 	"narim-wakes-the-forest-01": {
 		"job": "d0360861-3695-4857-82d6-f04f48b3ce63/1",
-		"made": "2026-12-18"
+		"made": "2026-12-18",
+		"clip": "A hand-painted 2D anime film still, painterly and tenebrist: one warm light source, most of the frame in shadow, broken visible brushwork, haze and film grain, the scene ruled by moss green and lantern amber against dark umber, a mountain goddess in a white jacket and an olive-green skirt, the figures are hand-painted 2D anime characters with simple stylised faces, drawn not photographed. A held moment, nobody posing for the viewer. A mountain forest, in the time of myth. Narim Wakes the Forest: the mountain goddess Narim, a green ribbon in her dark hair, in a white jacket and an olive-green skirt, walks through a dark winter forest and the bare branches burst into new leaves wherever her sleeve passes, moss spreading in green light across the stones at her feet. Painterly and tenebrist in a cinematic frame, every frame a painting, one idea readable at a glance. --ar 3:2 --motion high --video 1",
+		"clipJob": "1cd01fee-5e0a-47b2-80dc-9fbc62bd1c0f/3"
 	},
 	"golhwa-holds-the-mountains-fire-01": {
 		"job": "dd22235b-9c40-4dcc-946d-7d3a42723b3e/1",
@@ -2847,7 +2874,9 @@
 	},
 	"under-the-cloak-03": {
 		"job": "7fed9a1f-3840-446b-8520-8c661c301f4e/0",
-		"made": "2026-12-19"
+		"made": "2026-12-19",
+		"clip": "longing and flirting --motion high --video 1 --aspect 3:2",
+		"clipJob": "60eed10e-dcad-47b8-a7cf-3e93bb0a0aee/2"
 	},
 	"the-coat-string-03": {
 		"job": "622b7202-e7f3-492b-99e8-020ed66266ce/0",
@@ -2931,7 +2960,9 @@
 	},
 	"bupmins-three-ring-sword-02": {
 		"job": "ebff1255-b7ff-4b50-bc5c-11ad3c297414/2",
-		"made": "2026-12-18"
+		"made": "2026-12-18",
+		"clip": "A hand-painted 2D anime film still, painterly and tenebrist: one warm light source, most of the frame in shadow, broken visible brushwork, haze and film grain, the scene ruled by silver and dawn red against dark umber, Korean warriors of the Three Kingdoms, Korean faces with monolid black eyes and small noses with a low bridge, the figures are hand-painted 2D anime characters with simple stylised faces, drawn not photographed. A held moment, nobody posing for the viewer. The fallen gate of Sabi, Baekje, 660. Bupmin's Three-Ring Sword: Prince Kim Bupmin, a man in his thirties with a Korean face, monolid black eyes and short black hair, in a red silk robe with gold dragon embroidery, stands in the smoking gateway of the fallen Baekje capital at dawn holding his three-ring sword point down before him, three gold rings joined at the pommel and a silver grip punched like fish scales, the first light striking the rings while the captured city burns low behind him. Painterly and tenebrist in a cinematic frame, every frame a painting, one idea readable at a glance. --ar 3:2 --motion high --video 1",
+		"clipJob": "90a26bc6-5a5b-4e43-869a-09e9e35e68b8/0"
 	},
 	"gyebek-breaks-the-ground-02": {
 		"job": "a188a982-ac9b-4ed4-9c0f-19c75f6ab7f6/3",
@@ -3007,7 +3038,9 @@
 	},
 	"bari-at-the-spring-gate-02": {
 		"job": "e1b1532a-b276-48da-9035-92b8528ef592/1",
-		"made": "2026-12-18"
+		"made": "2026-12-18",
+		"clip": "loving flirting --motion high --video 1 --aspect 3:2",
+		"clipJob": "9244c5f7-25c9-46f9-ba97-4623eed0b8df/2"
 	},
 	"kangrim-reads-the-warrant-03": {
 		"job": "44daffe4-a4c3-4997-9e08-a7da5376ce17/1",
@@ -3100,7 +3133,9 @@
 	},
 	"ibiga-falls-from-the-sky-03": {
 		"job": "d16bc9b2-2af8-4889-ac33-3d6fe818a466/3",
-		"made": "2026-12-19"
+		"made": "2026-12-19",
+		"clip": "flying through the sky together --motion high --video 1 --aspect 1:1",
+		"clipJob": "f698919a-e710-44fa-aafc-8d3644ab9caf/0"
 	},
 	"haemosu-leaps-from-the-chariot-01": {
 		"job": "2ceb6cd0-b269-4807-a215-8ad5ba61a8d3/2",
@@ -3124,7 +3159,9 @@
 	},
 	"the-lady-of-the-right-view-01": {
 		"job": "2eca42f9-d3c8-408c-91fd-b4c1cf9c7b0f/0",
-		"made": "2026-12-20"
+		"made": "2026-12-20",
+		"clip": "seductively standing on mountain and dress merging with mountain --motion high --video 1 --aspect 51:91",
+		"clipJob": "6734042b-c10c-4d19-b071-a4201c91df13/1"
 	},
 	"the-flood-at-salsu-01": {
 		"job": "488dca03-37d4-4919-830c-f138fbf4cf37/1",
@@ -3136,7 +3173,9 @@
 	},
 	"bidam-in-the-rain-01": {
 		"job": "d5742b3c-9dfd-465b-b6ad-c879afb1bd5b/0",
-		"made": "2026-12-20"
+		"made": "2026-12-20",
+		"clip": "gentle rain and wind --motion high --video 1 --aspect 2:3",
+		"clipJob": "2d96c60e-3c2c-4229-a052-31f4c45711bd/0"
 	},
 	"the-peonies-without-bees-01": {
 		"job": "752ee3a3-ba77-480c-9569-ceddbc957cfe/2",
@@ -3236,7 +3275,9 @@
 	},
 	"the-lady-lifts-his-chin-02": {
 		"job": "cd6f4452-d23c-45ee-8250-f9df5fbd0aa0/0",
-		"made": "2026-12-19"
+		"made": "2026-12-19",
+		"clip": "rolling clouds, gently wind in hair, sky god --motion high --video 1 --aspect 91:51",
+		"clipJob": "233b8ad7-654a-4fc7-87a3-6f0aea68a89b/0"
 	},
 	"the-lady-lifts-his-chin-03": {
 		"job": "cd6f4452-d23c-45ee-8250-f9df5fbd0aa0/1",
@@ -3316,15 +3357,21 @@
 	},
 	"yushin-rides-back-from-nangbi-01": {
 		"job": "0bcc16c5-aaf8-459e-9fe8-1d4e4d7b0930/3",
-		"made": "2026-12-20"
+		"made": "2026-12-20",
+		"clip": "aggressive wild cavalry charge --motion high --video 1 --end loop --aspect 91:51",
+		"clipJob": "c4c9e15e-e208-4359-b773-371bdb8f0e4a/2"
 	},
 	"haemosu-on-the-five-dragon-chariot-01": {
 		"job": "2f9a2fac-e95d-4fa2-816e-f6571f61cf01/0",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "gently swinging light sword --motion high --video 1 --aspect 2:3",
+		"clipJob": "c1c12d60-4b6b-48a9-ba1c-d2dcdce09534/0"
 	},
 	"geunchogo-among-the-yellow-banners-01": {
 		"job": "d76d7d87-1688-432e-a8b2-b3534bac88d1/3",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "dramatically walking toward battlefield, unsheathing straight shining sword --motion high --video 1 --aspect 91:51",
+		"clipJob": "843fd946-3289-4d09-98b3-2ca62374b140/0"
 	},
 	"prince-pung-comes-home-01": {
 		"job": "1e086f8e-e613-45b6-8f75-7e8646d37526/1",
@@ -3344,7 +3391,9 @@
 	},
 	"mishil-alone-on-the-high-dais-02": {
 		"job": "f7b18919-44b9-4d97-b992-e1b7f759398f/3",
-		"made": "2026-12-21"
+		"made": "2026-12-21",
+		"clip": "Mishil, a regal woman in cream and blue court robes, sits alone at the top of a high dais in a vast dark palace hall, her long robe spilling down the steps, one shaft of light from above, the empty floor before her a sea of shadow. A minimal, iconic composition: one bold silhouette shape against vast empty space, the figures small, a single focal point, calm classical balance. Painted in loose East Asian watercolour with clearly visible wet brush strokes, pigment blooms, bleeding wet-in-wet edges, granulation, dry-brush texture and untouched white paper showing through, ink-wash accents, a limited palette of two or three colours, distinctly Korean faces like Korean drama actors, monolid or subtle inner-fold eyes, small low-bridged noses, true to the reference sheet, every frame a painting. --ar 2:3 --motion high --video 1",
+		"clipJob": "a7aee77d-5fe2-4d63-b1de-4b58bffb0ef4/0"
 	},
 	"seonmyo-becomes-the-dragon-01": {
 		"job": "9ab61707-54a2-4eda-a508-ff8a806042c6/3",

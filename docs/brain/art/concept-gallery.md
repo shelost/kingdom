@@ -189,3 +189,12 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
   - Uré in the thunderhead on `ure-hurls-the-thunderbolt-01`
   - Byurak in the crown of lightning on `byurak-crown-of-lightning-01`
 - **CANON (Heewon, 2026-12-22): Bí is a man.** `people.ts` (`usa`), the wiki note and the attire-hall figure now say so. The Midjourney stills, the clips and the character sheet `ch_rain_sage.png` still draw a woman; they stay on the wall as studies until he is drawn again. New prompts for Bí must ask for a man.
+
+## Likes read straight from Midjourney (2026-12-22, evening)
+
+- **RECORD.** No list this time: the likes were read from Heewon's signed-in Midjourney archive (`/api/imagine`, the newest 3,000 jobs, saved to `~/Downloads/midjourney-liked/session-2026-12-22b/`). In that export `image_likes` is the list of liked image numbers (`[2]` means image 2), not one flag per image.
+- **24 liked clips, 22 hung**, each matched by first frame (0.002–0.012 against 0.13 or more for the next picture). One picture holds one clip, so:
+  - Yuhwa by the moonlit river plays the **extended** take (`fa315a69`, 9 s), which continues the first liked take (`397429ef`, 5 s) and contains it.
+  - Wihwa Island has two liked takes; the wall plays the later one ("people scurrying past", `90b11fba`), and "smoky battlefield" (`c2acd7ca`) is left off.
+- **One new still**, hung with its clip: `three-beacon-fires-01` (`895c3990`/1), not itself liked; its clip ("creation of the world") was. Three fires on the peninsula at night, read as the three kingdoms standing at once, so it opens the Kings era. INVENTION as an image of the story.
+- **Not hung, still waiting for Heewon's word** (the same group the record above says to ask about): 62 liked stills from 2026-12-17 to 2026-12-20 that are not on the wall — the prison cell, the dawn sea battle and the burning river mouth (2026-12-20), one daylight still (`d6b17cd1`/0), and about 57 ink-and-wash and faded-memory studies of 2026-12-17. Two of those jobs (`fb257407`, `db48fe3b`) already serve the kings page.
