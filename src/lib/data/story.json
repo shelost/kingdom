@@ -16184,15 +16184,6 @@
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gc-kill-color.jpg?v=1794202202775"
 					},
 					{
-						"id": "concept-geunchogo-on-the-prow-01",
-						"concept": "geunchogo-on-the-prow-01",
-						"ratio": 1.786,
-						"src": "/r2c/geunchogo-on-the-prow-01.jpg",
-						"at": "Baekje has the river, the",
-						"alt": "King Gunchogo at the prow, red sails behind him",
-						"wide": true
-					},
-					{
 						"id": "concept-geunchogo-among-the-yellow-banners-01",
 						"concept": "geunchogo-among-the-yellow-banners-01",
 						"ratio": 1.786,
@@ -17007,15 +16998,6 @@
 						"src": "/r2c/red-banners-in-snow-01.jpg",
 						"at": "This one starts in the",
 						"alt": "A fort on a snowy ridge under a low red sun",
-						"wide": true
-					},
-					{
-						"id": "concept-gesomun-five-swords-02",
-						"concept": "gesomun-five-swords-02",
-						"ratio": 1.786,
-						"src": "/r2c/gesomun-five-swords-02.jpg",
-						"at": "He leaves at first light.",
-						"alt": "Yeon Gesomun riding out through the snow, swords at his side",
 						"wide": true
 					}
 				],
@@ -55342,15 +55324,6 @@
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/jukjuk-ribs.jpg?v=1794202304821"
 					},
 					{
-						"id": "concept-jukjuk-broken-gate-01",
-						"concept": "jukjuk-broken-gate-01",
-						"ratio": 2.333,
-						"src": "/r2c/jukjuk-broken-gate-01.jpg",
-						"at": "They come up the hill from",
-						"alt": "Jukjuk in the broken gate, fire behind him",
-						"wide": true
-					},
-					{
 						"id": "concept-chunchu-frozen-in-the-doorway-01",
 						"concept": "chunchu-frozen-in-the-doorway-01",
 						"ratio": 0.667,
@@ -59076,15 +59049,6 @@
 							"chunchu",
 							"yushin"
 						]
-					},
-					{
-						"id": "concept-chunchu-before-gesomun-02",
-						"concept": "chunchu-before-gesomun-02",
-						"ratio": 2.335,
-						"src": "/r2c/chunchu-before-gesomun-02.jpg",
-						"at": "이 땅의 위기를 기회 삼아 영토를 내놓으라",
-						"alt": "Chunchu on his knees in a shaft of light before Yeon Gesomun",
-						"wide": true
 					},
 					{
 						"id": "concept-the-empty-saddle-01",
@@ -66618,16 +66582,6 @@
 						"alt": "The Black Dragon over the war map by one candle",
 						"width": 0.6,
 						"wide": true
-					},
-					{
-						"id": "concept-white-dragon-qibi-heli-01",
-						"concept": "white-dragon-qibi-heli-01",
-						"ratio": 0.667,
-						"src": "/r2c/white-dragon-qibi-heli-01.jpg",
-						"at": "Nobody gossips about the",
-						"alt": "The White Dragon kneeling, spear upright",
-						"width": 0.6,
-						"wide": true
 					}
 				],
 				"blocks": [
@@ -72716,16 +72670,6 @@
 						"people": [
 							"gesomun"
 						]
-					},
-					{
-						"id": "concept-red-dragon-01",
-						"concept": "red-dragon-01",
-						"ratio": 0.667,
-						"src": "/r2c/red-dragon-01.jpg",
-						"at": "At the back of the retreat",
-						"alt": "The Red Dragon, red plume against a red sky",
-						"width": 0.6,
-						"wide": true
 					},
 					{
 						"id": "concept-black-dragon-01",
@@ -80911,15 +80855,6 @@
 						"wide": true
 					},
 					{
-						"id": "concept-yuhwa-sews-by-lamplight-01",
-						"concept": "yuhwa-sews-by-lamplight-01",
-						"ratio": 2.335,
-						"src": "/r2c/yuhwa-sews-by-lamplight-01.jpg",
-						"at": "Yuhwa watches from the",
-						"alt": "Yuhwa by the open door at night, a small boy asleep behind her",
-						"wide": true
-					},
-					{
 						"id": "concept-jumong-crosses-on-turtles-01",
 						"concept": "jumong-crosses-on-turtles-01",
 						"ratio": 1.5,
@@ -86573,16 +86508,6 @@
 						"wide": true
 					},
 					{
-						"id": "concept-the-arrow-at-dawn-01",
-						"concept": "the-arrow-at-dawn-01",
-						"ratio": 0.8,
-						"src": "/r2c/the-arrow-at-dawn-01.jpg",
-						"at": "For a week Tabal uses him",
-						"alt": "Jumong crouched in the grass with his bow",
-						"width": 0.6,
-						"wide": true
-					},
-					{
 						"id": "concept-jumong-shoots-from-the-saddle-01",
 						"concept": "jumong-shoots-from-the-saddle-01",
 						"ratio": 2.335,
@@ -86625,15 +86550,6 @@
 						"src": "/r2c/under-the-willow-in-the-rain-01.jpg",
 						"at": "He does not ask a question.",
 						"alt": "Haemosu and Yuhwa, forehead to forehead at night",
-						"wide": true
-					},
-					{
-						"id": "concept-jumong-and-sosuno-ride-01",
-						"concept": "jumong-and-sosuno-ride-01",
-						"ratio": 2.335,
-						"src": "/r2c/jumong-and-sosuno-ride-01.jpg",
-						"at": "Jumong comes as a king",
-						"alt": "Jumong and Sosuno riding in side by side",
 						"wide": true
 					}
 				],
@@ -97814,16 +97730,6 @@
 						"at": "Of course he comes. Yushin",
 						"alt": "Yushin and Bidam at tea between the camps, watch fires on both sides",
 						"wide": true
-					},
-					{
-						"id": "concept-mud-and-wooden-swords-01",
-						"concept": "mud-and-wooden-swords-01",
-						"ratio": 1,
-						"src": "/r2c/mud-and-wooden-swords-01.jpg",
-						"at": "The yard after rain. Two",
-						"alt": "Two hwarang crossing blades in the mud, blue against purple",
-						"width": 0.8,
-						"wide": true
 					}
 				],
 				"blocks": [
@@ -103184,7 +103090,7 @@
 						"ratio": 1.5,
 						"src": "/r2c/yushin-at-chungwans-gate-01.jpg",
 						"at": "Twenty-one, drunk, and",
-						"alt": "Yushin asleep in the saddle at a gate, a lantern already lifted",
+						"alt": "Yushin in the saddle at a gate, a lantern already lifted",
 						"wide": true
 					},
 					{
@@ -106735,16 +106641,6 @@
 							"/pl_cave.png",
 							"/ref_hanbok_silla.png"
 						]
-					},
-					{
-						"id": "concept-the-night-they-run-01",
-						"concept": "the-night-they-run-01",
-						"ratio": 0.667,
-						"src": "/r2c/the-night-they-run-01.jpg",
-						"at": "He gets the fire going",
-						"alt": "Seohyun and Manmyung on their knees face to face, two horses looking on",
-						"width": 0.6,
-						"wide": true
 					}
 				],
 				"blocks": [
@@ -111745,15 +111641,6 @@
 							"seohyeon"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/seohyeon-older-wide.jpg?v=1794202561029"
-					},
-					{
-						"id": "concept-bidam-horse-vigil-01",
-						"concept": "bidam-horse-vigil-01",
-						"ratio": 2,
-						"src": "/r2c/bidam-horse-vigil-01.jpg",
-						"at": "원광 스님 다섯째 계율. 살생유택. 부리는",
-						"alt": "Bidam with his forehead to his horse, fires across the field",
-						"wide": true
 					},
 					{
 						"id": "concept-the-last-morning-02",
@@ -154080,16 +153967,6 @@
 						"wide": true
 					},
 					{
-						"id": "concept-five-years-on-tamla-01",
-						"concept": "five-years-on-tamla-01",
-						"ratio": 0.667,
-						"src": "/r2c/five-years-on-tamla-01.jpg",
-						"at": "The boulder is pebbles.",
-						"alt": "Gyebek with the staff before the great boulder, his teacher sitting by",
-						"width": 0.6,
-						"wide": true
-					},
-					{
 						"id": "concept-jeju-oreum-milky-way-01",
 						"concept": "jeju-oreum-milky-way-01",
 						"ratio": 1.5,
@@ -158866,15 +158743,6 @@
 						"wide": true
 					},
 					{
-						"id": "concept-gusamsin-underworld-gate-01",
-						"concept": "gusamsin-underworld-gate-01",
-						"ratio": 1.5,
-						"src": "/r2c/gusamsin-underworld-gate-01.jpg",
-						"at": "바다는 내 거야. The sea stays",
-						"alt": "The Dragon Lady looking back over her shoulder",
-						"wide": true
-					},
-					{
 						"id": "concept-the-dragon-ladys-black-flower-02",
 						"concept": "the-dragon-ladys-black-flower-02",
 						"ratio": 1.5,
@@ -158890,15 +158758,6 @@
 						"src": "/r2c/samsin-picks-a-life-flower-02.jpg",
 						"at": "She is the one who finds",
 						"alt": "Samsin bent over small lit flowers in the dark",
-						"wide": true
-					},
-					{
-						"id": "concept-samsin-in-her-garden-02",
-						"concept": "samsin-in-her-garden-02",
-						"ratio": 2.335,
-						"src": "/r2c/samsin-in-her-garden-02.jpg",
-						"at": "She kneels in the palace",
-						"alt": "Samsin setting a seedling in the earth",
 						"wide": true
 					},
 					{
@@ -163571,15 +163430,6 @@
 						"src": "/r2c/kangrim-winds-the-red-string-01.jpg",
 						"at": "In the coat is a skein",
 						"alt": "A reaper winding red thread by firelight",
-						"wide": true
-					},
-					{
-						"id": "concept-kangrim-reads-the-warrant-03",
-						"concept": "kangrim-reads-the-warrant-03",
-						"ratio": 1.5,
-						"src": "/r2c/kangrim-reads-the-warrant-03.jpg",
-						"at": "That is why he asks a question",
-						"alt": "Kangrim at a wooden door, his face lit by the tablet",
 						"wide": true
 					}
 				],
@@ -169975,30 +169825,12 @@
 						"wide": true
 					},
 					{
-						"id": "concept-hwangsan-field-b-02",
-						"concept": "hwangsan-field-b-02",
-						"ratio": 1.786,
-						"src": "/r2c/hwangsan-field-b-02.jpg",
-						"at": "The second time Silla does",
-						"alt": "Horsemen coming in one fist through yellow dust",
-						"wide": true
-					},
-					{
 						"id": "concept-yushin-on-the-white-horse-01",
 						"concept": "yushin-on-the-white-horse-01",
 						"ratio": 2.335,
 						"src": "/r2c/yushin-on-the-white-horse-01.jpg",
 						"at": "장군, 백마입니다. 그 사람이유. 유신이",
 						"alt": "Yushin on the white horse, sword up",
-						"wide": true
-					},
-					{
-						"id": "concept-hwangsan-baekje-general-01",
-						"concept": "hwangsan-baekje-general-01",
-						"ratio": 2.335,
-						"src": "/r2c/hwangsan-baekje-general-01.jpg",
-						"at": "내 아이는 겨우 열여섯이나, 뜻과 기개가",
-						"alt": "A father on foot, his son on horseback, the armies below",
 						"wide": true
 					},
 					{
@@ -180387,15 +180219,6 @@
 						]
 					},
 					{
-						"id": "concept-yushin-shore-dawn-02",
-						"concept": "yushin-shore-dawn-02",
-						"ratio": 1.786,
-						"src": "/r2c/yushin-shore-dawn-02.jpg",
-						"at": "The Black Tortoise has",
-						"alt": "Yushin on the shore in the haze",
-						"wide": true
-					},
-					{
 						"id": "concept-wa-fleet-sails-01",
 						"concept": "wa-fleet-sails-01",
 						"ratio": 2.335,
@@ -180411,16 +180234,6 @@
 						"src": "/r2c/white-river-burning-ships-01.jpg",
 						"at": "They burned four hundred",
 						"alt": "One figure before a burning fleet",
-						"wide": true
-					},
-					{
-						"id": "concept-black-tortoise-at-the-prow-01",
-						"concept": "black-tortoise-at-the-prow-01",
-						"ratio": 0.667,
-						"src": "/r2c/black-tortoise-at-the-prow-01.jpg",
-						"at": "대열을 지켜라. 활시위가 시작한 일을 밀물이",
-						"alt": "The Black Tortoise watching ships burn",
-						"width": 0.6,
 						"wide": true
 					}
 				],
@@ -185346,30 +185159,12 @@
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/talhae-silla-forge.jpg?v=1794202864814"
 					},
 					{
-						"id": "concept-suro-at-the-forge-01",
-						"concept": "suro-at-the-forge-01",
-						"ratio": 2.335,
-						"src": "/r2c/suro-at-the-forge-01.jpg",
-						"at": "She names it. She always",
-						"alt": "Suro bent over the forge fire",
-						"wide": true
-					},
-					{
 						"id": "concept-the-hawk-and-the-eagle-01",
 						"concept": "the-hawk-and-the-eagle-01",
 						"ratio": 2.335,
 						"src": "/r2c/the-hawk-and-the-eagle-01.jpg",
 						"at": "So they fight the way kings",
 						"alt": "Two great birds over the harbour roofs of Gaya",
-						"wide": true
-					},
-					{
-						"id": "concept-talhae-charcoal-trick-01",
-						"concept": "talhae-charcoal-trick-01",
-						"ratio": 2.335,
-						"src": "/r2c/talhae-charcoal-trick-01.jpg",
-						"at": "Talhae does not have a",
-						"alt": "Talhae on his knees at night, digging in a yard",
 						"wide": true
 					}
 				],
@@ -192669,15 +192464,6 @@
 						"src": "/r2c/dangun-asadal-crag-02.jpg",
 						"at": "Every later crown in these",
 						"alt": "The peak above the clouds, nobody on it",
-						"wide": true
-					},
-					{
-						"id": "concept-the-last-wall-of-old-joseon-01",
-						"concept": "the-last-wall-of-old-joseon-01",
-						"ratio": 1.5,
-						"src": "/r2c/the-last-wall-of-old-joseon-01.jpg",
-						"at": "has stopped sleeping in",
-						"alt": "Fires along the wall and a black column coming over the ice",
 						"wide": true
 					}
 				],
