@@ -3,7 +3,8 @@ import raw from '$lib/data/concept.json';
 /**
  * Concept art made in Midjourney: the images Heewon starred there, shown on the Concept tab of `/images`.
  * The list is `src/lib/data/concept.json`; the files are in the R2 bucket `kingforall-concept`, one object per `file`.
- * These are studies, not canon stills: nothing here feeds the chronicle or the wiki.
+ * These are studies, not canon stills. Some also stand in the reader beside the line they fit, as slots
+ * with `concept` set in story.json (docs/brain/art/concept-gallery.md, "In the story"); none feeds the wiki.
  */
 export type ConceptKind = 'character' | 'scene';
 

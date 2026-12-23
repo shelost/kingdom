@@ -313,7 +313,8 @@ function cueImage(
 }
 
 /**
- * All cue images in chronicle reading order.
+ * All cue images in chronicle reading order, minus the borrowed concept pictures (`slot.concept`),
+ * which the Concept tab already shows.
  *
  * With no `source`, the beat grouping and the places come baked from the build
  * (`STORY_FACTS.cues`), so a gallery never downloads the script; `cueContext`
@@ -331,7 +332,7 @@ export function flattenStoryImages(source?: Chapter[]): StoryCueImage[] {
 				const near = STORY_FACTS.entryNear[ci]?.[entryIndex] ?? [];
 				for (const [image, beatIndex, inBeat, beatNear, places] of STORY_FACTS.cues[ci]?.[entryIndex] ?? []) {
 					const slot = entry.images[image];
-					if (!slot) continue;
+					if (!slot || slot.concept) continue;
 					list.push(
 						cueImage(usedTitles, ch, entry, entryIndex, year, beatIndex, inBeat, slot, beatNear, () => near, '', places)
 					);
@@ -348,6 +349,7 @@ export function flattenStoryImages(source?: Chapter[]): StoryCueImage[] {
 			const entryNear = () => personIdsNear(blocks);
 			buildBeats(entry).forEach((beat, beatIndex) => {
 				beat.images.forEach((slot, imageIndexInBeat) => {
+					if (slot.concept) return;
 					const placeIds = [
 						...new Set([...placeIdsInBlocks(beat.blocks), ...placeContextAt(blocks, blockIndexForSlot(blocks, slot.at))])
 					];

@@ -59,6 +59,11 @@ export interface ImageSlot {
 	motion?: StillMotion;
 	/** Shown only inside an emotion card's gallery (`EmotionGallery`), never in the reading flow. */
 	gallery?: boolean;
+	/**
+	 * The concept picture (id in `concept.json`) this slot borrows for the reader; `src` is its `/r2c/` file.
+	 * It hangs on the Concept tab already, so the Stills tab and the wiki leave the slot out (`flattenStoryImages`).
+	 */
+	concept?: string;
 	/** Script mode: stands alone at the column's full width instead of pairing in the masonry. */
 	wide?: boolean;
 	/** Display shape (width / height) set by dragging the frame's edge; the picture fills it, cropped. */
