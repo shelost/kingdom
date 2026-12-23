@@ -39,18 +39,11 @@ All four names are **INVENTION**. "munmu later one" is read as: Munmu becomes Pu
 - **RECORD**: 미르 is the old Korean word for a dragon (Hunmong Jahoe, 1527). An imugi of a thousand years may become a dragon, and a dragon needs a yeouiju to rise (Encyclopedia of Korean Culture, 용).
 - **Not record**: four claws in the seventh century. Four-clawed dragons belong to the later Korean courts. Say so wherever a reader might take it for history.
 
-## In the story
-
-Heewon approved these three passages on 2026-12-23 ("Put them live"). The lines are **INVENTION**.
-
-- **Emperor** (645): Tang recruits under the red banner ask why it has three claws. A veteran of the Liao tells them of the mir.
-- **Buyeo Euija** (660): the Tang soldiers count Sabimir's claws and cannot find his jewel. He put it down before he took the bait. It still lights the deep pool, and a small black imugi lies beside it, waiting. **A payoff is owed.**
-- **King of Samhan** (681): Munmu wakes under the rock as an imugi. Mirhan tells him it takes a thousand years. He guards the shore badly for a winter, and the fishers with no bone call him a mir, and that is what makes him one. It answers Kangrim's question at the bedside. The rule that an imugi called a snake stays a snake is ours; no source for it was found.
-
 ## Waiting for Heewon
 
 How the imugi rule fits these. Do not settle them on your own.
 
+- Purumir was a man, not a serpent.
 - Dakmir has a hen's head and no jewel in the pictures.
 - The five mir of Haemosu's chariot already live in the sky.
 - The Dragon Lady is a mir's daughter.

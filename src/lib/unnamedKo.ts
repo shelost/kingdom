@@ -445,8 +445,6 @@ const EXACT: Record<string, string> = {
 	Uisang: '의상',
 	'Voices at the well': '우물가의 목소리들',
 	'Western diviner': '서국 점쟁이',
-	'Western soldier': '서국 군사',
-	'A net-mender': '그물 깁는 여인',
 	'Yeon rider': '연씨 기병'
 };
 
