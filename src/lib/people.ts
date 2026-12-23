@@ -837,9 +837,8 @@ export const PEOPLE: Person[] = [
 	},
 	{
 		id: 'suhoryong',
-		name: 'Suhoryong',
-		korean: '수호룡',
-		hanja: '守護龍',
+		name: 'Sabimir',
+		korean: '사비미르',
 		entity: 'god',
 		godTier: 'IV',
 		gender: 'm',
@@ -851,7 +850,7 @@ export const PEOPLE: Person[] = [
 		tagline: 'He keeps the White River. He does not keep the king.',
 		quote: 'I keep the water. Somebody older keeps the keeper.',
 		nature:
-			'The river dragon of Baekje, the one the Sabi fishermen will not name above a whisper. Pearl-white scales, a mane of river weed gone silver, eyes the colour of a coin seen through current, and a coil as long as the pool is deep. He lies round whatever the Baekje kings have dropped in the White River over seven centuries and counts it, because counting is what a guardian does. Heavy, slow, courteous; he speaks the way deep water moves, a word at a time and nothing wasted. He is not a lord of the dead and not a lord of the living: he is a gate-warden of one river, grade seven in the chronicle’s own civil service, and he knows it. Older than the kingdom, he has outlasted three dynasties of river-kings and is not in any hurry to meet a fourth. He judges a swimmer by one test, whether the man meant to give back what he took. Korean: 하오체, low and unhurried.',
+			'The river dragon of Baekje, the one the Sabi fishermen will not name above a whisper. Pearl-white scales, a mane of river weed gone silver, eyes the colour of a coin seen through current, and a coil as long as the pool is deep. He lies round whatever the Baekje kings have dropped in the White River over seven centuries and counts it, because counting is what a guardian does. Heavy, slow, courteous; he speaks the way deep water moves, a word at a time and nothing wasted. He is not a lord of the dead and not a lord of the living: he is a gate-warden of one river, grade seven in the chronicle’s own civil service, and he knows it. Older than the kingdom, he has outlasted three dynasties of river-kings and is not in any hurry to meet a fourth. He judges a swimmer by one test, whether the man meant to give back what he took. His name is plain Korean, Sabi and 미르, the old native word for a dragon (record: the Hunmong Jahoe of 1527 glosses 龍 as 미르; the name itself is ours). Korean: 하오체, low and unhurried.',
 		voice:
 			'Deep, slow, formal, unhurried. Short sentences with long silences between them. He asks questions the way a ferryman names a fare. He is never cruel and never kind on purpose. Korean: 하오체.',
 		arc: 'The guardian dragon of Baekje. Kings drop gold in his river for luck; he lies round it. In the seventh century a boy with no name dives the White River for five days to bring a gilt-bronze incense burner back to a clan that despises him, and in the deepest dive the dragon takes him in his coil and asks one question: whose is it? The boy answers with the plain truth, and the dragon lets him go. Twenty years on, when Silla and the Tang come up the river, the dragon holds the water for Baekje to the end. The tale told at Buyeo is that a Tang general baited a white horse on the rock and hooked him out of the pool, and the river never again answered to Sabi.',
@@ -860,17 +859,18 @@ export const PEOPLE: Person[] = [
 			{ year: 660, label: 'Legend: hooked out of the pool at Buyeo by a Tang general baiting a white horse; Sabi falls within days.' }
 		],
 		aliases: [
-			'Suhoryong',
-			'Suhyoryong',
-			'수호룡',
-			'守護龍',
+			'Sabimir',
+			'Sabi Mireu',
+			'Sabimireu',
+			'사비미르',
+			'사비 미르',
 			'Guardian Dragon of Baekje',
 			'the Guardian Dragon',
 			'the White River dragon',
 			'White River dragon',
 			'Baekma River dragon',
 			'백마강 용',
-			'백제의 수호룡',
+			'백제를 지키는 용',
 			'the dragon'
 		]
 	},

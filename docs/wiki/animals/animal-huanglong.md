@@ -41,7 +41,7 @@ Yellow dragon of the West throne. The beast at the centre of the five directions
 - [[pangxiaotai|White Tiger]]
 - [[sudingfang|Red Fowl]]
 - [[liurengui|Black Tortoise]]
-- [[suhoryong|Suhoryong]]
+- [[suhoryong|Sabimir]]
 - [[taizong|The Second Emperor]]
 - [[changan|Chang’an]]
 

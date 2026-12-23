@@ -41,7 +41,7 @@ Tomb in the sea · tomb. Tomb in the sea, c. 681. King Munmu. Confirmed.
 - [[nation-goguryeo|Goguryeo]]
 - [[nation-tang|the West]]
 - [[nation-yamato|the East]]
-- [[suhoryong|Suhoryong]]
+- [[suhoryong|Sabimir]]
 - [[nation-silla|Silla]]
 - [[sinmun|Kim Jeongmyeong]]
 

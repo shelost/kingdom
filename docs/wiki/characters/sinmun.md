@@ -44,7 +44,7 @@ wiki: /wiki?id=sinmun
 - [[nation-silla|Silla]]
 - [[munmu|King Munmu]]
 - [[jayi|Jahee]]
-- [[suhoryong|Suhoryong]]
+- [[suhoryong|Sabimir]]
 
 ## In the story (1 episode)
 

@@ -33,7 +33,7 @@ Ring-pommel blade. Ring-pommel court sword — a dragon’s head out of the ring
 
 - [[chunchu|King Muyeol]]
 - [[yonggeom|Kyun Yong'gum]]
-- [[suhoryong|Suhoryong]]
+- [[suhoryong|Sabimir]]
 
 ## Rules
 

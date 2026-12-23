@@ -123,6 +123,21 @@ const TANG = { source: 'Old and New Book of Tang', sourceKo: '구당서 · 신�
 
 /** Hand-written rows, by person id. */
 export const PERSON_NAMES: Record<string, PersonName[]> = {
+	suhoryong: [
+		{
+			kind: 'name',
+			name: 'Sabimir',
+			korean: '사비미르',
+			meaning: 'Dragon of Sabi',
+			meaningKo: '사비의 용',
+			origin: 'native',
+			from: 'What the river calls him.',
+			fromKo: '강이 부르는 이름.',
+			truth: 'invention',
+			note: 'Mir (미르) is the old Korean word for a dragon: the Hunmong Jahoe (1527) glosses 龍 with it. The name is ours.',
+			noteKo: '미르는 용을 뜻하는 옛 우리말이다. 『훈몽자회』(1527)가 龍을 “미르”로 새겼다. 이름은 창작.'
+		}
+	],
 	yongsu: [
 		{
 			kind: 'birth',

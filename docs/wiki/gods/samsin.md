@@ -65,7 +65,7 @@ Goddess of Life & Birth. Was the Sky Princess. Beat the Dragon Lady. Opens the b
 - [[haemosu|Haemosu]]
 - [[pantheon|The Pantheon]]
 - [[yumla|Yumla]]
-- [[suhoryong|Suhoryong]]
+- [[suhoryong|Sabimir]]
 - [[queenwon|Queen Won]]
 - [[four_divisions|The Three Realms]]
 
