@@ -1,12 +1,12 @@
 ---
 id: dragonking
-name: "Dragon King"
-korean: 동해용왕
+name: "Mirhan"
+korean: 미르한
 ---
 
-# Dragon King 동해용왕: what always holds
+# Mirhan 미르한: what always holds
 
-Father of the Dragon Lady. Read this before writing or drawing Dragon King. Wiki profile: `/wiki?id=dragonking`.
+Dragon King of the East Sea. Read this before writing or drawing Mirhan. Wiki profile: `/wiki?id=dragonking`.
 
 <!-- Built by scripts/character-rules.mjs from visual-canon.json, swords.ts and people.ts. Do not edit above "Also holds": change the source and run the script. -->
 

@@ -850,7 +850,7 @@ export const PEOPLE: Person[] = [
 		tagline: 'He keeps the White River. He does not keep the king.',
 		quote: 'I keep the water. Somebody older keeps the keeper.',
 		nature:
-			'The river dragon of Baekje, the one the Sabi fishermen will not name above a whisper. Pearl-white scales, a mane of river weed gone silver, eyes the colour of a coin seen through current, and a coil as long as the pool is deep. He lies round whatever the Baekje kings have dropped in the White River over seven centuries and counts it, because counting is what a guardian does. Heavy, slow, courteous; he speaks the way deep water moves, a word at a time and nothing wasted. He is not a lord of the dead and not a lord of the living: he is a gate-warden of one river, grade seven in the chronicle’s own civil service, and he knows it. Older than the kingdom, he has outlasted three dynasties of river-kings and is not in any hurry to meet a fourth. He judges a swimmer by one test, whether the man meant to give back what he took. His name is plain Korean, Sabi and 미르, the old native word for a dragon (record: the Hunmong Jahoe of 1527 glosses 龍 as 미르; the name itself is ours). Korean: 하오체, low and unhurried.',
+			'The river dragon of Baekje, the one the Sabi fishermen will not name above a whisper. Pearl-white scales, a mane of river weed gone silver, four claws to a foot, a yeouiju in his mouth, eyes the colour of a coin seen through current, and a coil as long as the pool is deep. He lies round whatever the Baekje kings have dropped in the White River over seven centuries and counts it, because counting is what a guardian does. Heavy, slow, courteous; he speaks the way deep water moves, a word at a time and nothing wasted. He is not a lord of the dead and not a lord of the living: he is a gate-warden of one river, grade seven in the chronicle’s own civil service, and he knows it. Older than the kingdom, he has outlasted three dynasties of river-kings and is not in any hurry to meet a fourth. He judges a swimmer by one test, whether the man meant to give back what he took. His name is plain Korean, Sabi and 미르, the old native word for a dragon (record: the Hunmong Jahoe of 1527 glosses 龍 as 미르; the name itself is ours). Korean: 하오체, low and unhurried.',
 		voice:
 			'Deep, slow, formal, unhurried. Short sentences with long silences between them. He asks questions the way a ferryman names a fare. He is never cruel and never kind on purpose. Korean: 하오체.',
 		arc: 'The guardian dragon of Baekje. Kings drop gold in his river for luck; he lies round it. In the seventh century a boy with no name dives the White River for five days to bring a gilt-bronze incense burner back to a clan that despises him, and in the deepest dive the dragon takes him in his coil and asks one question: whose is it? The boy answers with the plain truth, and the dragon lets him go. Twenty years on, when Silla and the Tang come up the river, the dragon holds the water for Baekje to the end. The tale told at Buyeo is that a Tang general baited a white horse on the rock and hooked him out of the pool, and the river never again answered to Sabi.',
@@ -870,8 +870,7 @@ export const PEOPLE: Person[] = [
 			'White River dragon',
 			'Baekma River dragon',
 			'백마강 용',
-			'백제를 지키는 용',
-			'the dragon'
+			'백제를 지키는 용'
 		]
 	},
 	{
@@ -1227,25 +1226,24 @@ export const PEOPLE: Person[] = [
 	{
 		id: 'dragonking',
 		avatar: '/ch_dragon_king.png',
-		name: 'Dragon King',
-		korean: '동해용왕',
-		hanja: '東海龍王',
+		name: 'Mirhan',
+		korean: '미르한',
 		entity: 'god',
 		godTier: 'III',
 		gender: 'm',
 		kingdom: 'other',
-		title: 'Father of the Dragon Lady',
+		title: 'Dragon King of the East Sea',
 		realm: { en: 'East end of the living world', ko: '이승의 동쪽 끝' },
 		color: '#1a6a8a',
 		colorSecondary: '#e08a2e',
 		tagline: 'He keeps the sea, and tells her to eat.',
 		quote: 'Eat.',
 		nature:
-			'Dragon King of the East Sea, and father of the Dragon Lady. Stocky, black-bearded, a black headband with one gold bead, a blue robe over silver scale and an orange sash. His hall is under the sea, at the opposite end of the living world from the rabbit’s clouds. Lanterns burn orange in the blue. Goldfish nose the table. He loves his daughter and will not say a birth is failing. He tells her to sit, and to eat.',
+			'Mirhan is the Dragon King of the East Sea, and father of the Dragon Lady. His name is mir, the old word for a dragon, and han, an old word for great. Stocky, black-bearded, a black headband with one gold bead, a blue robe over silver scale and an orange sash. His hall is under the sea, at the opposite end of the living world from the rabbit’s clouds. Lanterns burn orange in the blue. Goldfish nose the table. He loves his daughter and will not say a birth is failing. He tells her to sit, and to eat.',
 		voice:
 			'Loud, wet, proud, and short. Korean: 반말 that sounds like a tide. He does not write letters west.',
 		arc: 'Keeps the East Sea palace at the east end of the living world. Father of the Dragon Lady, who becomes Gusamsin. The births fail in her hands. He feeds her and will not say so.',
-		aliases: ['Dragon King', '동해용왕', '東海龍王', 'the dragon king', 'East Sea Dragon King'],
+		aliases: ['Mirhan', '미르한', 'Dragon King', '동해용왕', '東海龍王', 'the dragon king', 'East Sea Dragon King'],
 		family: [{ id: 'yongnyeo', role: 'Daughter' }]
 	},
 	{
@@ -2407,7 +2405,7 @@ export const PEOPLE: Person[] = [
 		korean: '문무왕',
 		hanja: '文武王',
 		title: '30th sovereign of Silla',
-		epithet: 'The Dragon King',
+		epithet: 'Purumir',
 		kingdom: 'silla',
 		born: 626,
 		died: 681,
@@ -2485,9 +2483,10 @@ export const PEOPLE: Person[] = [
 			{ year: 670, label: 'Summons Wonhyo to Hwangnyongsa on the Benevolent Kings; backs Ilsim on the conquered roads.' },
 			{ year: 671, label: 'When Xue is pulled west to the plateau, remembers Chunchu’s bird from off the map.' },
 			{ year: 673, label: 'After Yushin’s death, enters the steam cavern; Dangun names the wanggeom’s work.' },
-			{ year: 676, label: 'Expels the West; becomes King of Samhan.' }
+			{ year: 676, label: 'Expels the West; becomes King of Samhan.' },
+			{ year: 681, label: 'Dies, and is burned and laid in the East Sea, as he asked. He becomes Purumir, the guardian dragon of Surabol.' }
 		],
-		sobriquets: ['The Dragon King', 'King for All', 'Dragon of the East Sea'],
+		sobriquets: ['Purumir', 'King for All', 'Dragon of the East Sea'],
 		career: [
 			{ title: 'Prince of Silla', korean: '왕자', org: 'clan-gyeongju-kim', from: 632, to: 661 },
 			{ title: 'Hwarang', korean: '화랑', hanja: '花郎', org: 'hwarang', from: 641, to: 661 },
@@ -2495,7 +2494,7 @@ export const PEOPLE: Person[] = [
 			{ title: 'King Munmu', korean: '문무왕', hanja: '文武王', org: 'clan-gyeongju-kim', from: 661, to: 676 },
 			{ title: 'King of Samhan', korean: '삼한의 왕', org: 'clan-gyeongju-kim', from: 676 }
 		],
-		aliases: ['King Munmu', 'Bupmin', 'Munmu', 'Dragon of the East Sea'],
+		aliases: ['King Munmu', 'Bupmin', 'Munmu', 'Purumir', '푸르미르', 'Dragon of the East Sea'],
 		family: [
 			{ id: 'jayi', role: 'Spouse' },
 			{ id: 'chunchu', role: 'Father' },
@@ -6984,8 +6983,27 @@ export const PEOPLE: Person[] = [
 		aliases: ['Hyukgosé', 'Hyukgose', 'Hyeokgeose', 'Park Hyukgose', '박혁거세']
 	},
 	{
+		id: 'dakmir',
+		family: [{ id: 'alyoung', role: 'Creation' }],
+		avatar: '/chicken_dragon.png',
+		name: 'Dakmir',
+		korean: '닭미르',
+		entity: 'god',
+		godTier: 'IV',
+		kingdom: 'silla',
+		title: 'The chicken dragon of Alyungjung well',
+		realm: { en: 'Alyungjung well · Surabol', ko: '알영정 · 서라벌' },
+		color: '#3f9fc4',
+		tagline: 'A dragon with a hen’s head, who left Silla its first queen.',
+		nature:
+			'A mir with a chicken’s head: red comb, yellow beak, white body, a blue mane and tail. Record: the Samguk Yusa says a chicken dragon (계룡) came to Alyungjung well and bore a girl from its left rib, and that her lips were a chicken’s beak until she was washed in the stream. The book gives the dragon no name. Dakmir is ours, from 닭, a chicken, and 미르, the old word for a dragon.',
+		arc: 'Comes up at Alyungjung well on the day the six villages find their king in an egg. Leaves a girl behind, and is not seen again. She is Lady Alyoung, Silla’s first queen.',
+		events: [{ year: -57, label: 'Bears Alyoung from its left rib at Alyungjung well.' }],
+		aliases: ['Dakmir', '닭미르', 'Chicken Dragon', 'the chicken dragon', '계룡']
+	},
+	{
 		id: 'alyoung',
-		family: [{ id: 'hyukgose', role: 'Husband' }],
+		family: [{ id: 'hyukgose', role: 'Husband' }, { id: 'dakmir', role: 'Maker' }],
 		gender: 'f',
 		avatar: '/ch_alyoung.png',
 		name: 'Lady Alyoung',
@@ -6996,14 +7014,14 @@ export const PEOPLE: Person[] = [
 		kingdom: 'silla',
 		title: 'First queen of Surabol',
 		boneRank: 'Sacred Bone (성골)',
-		tagline: 'Born from a Chicken Dragon’s rib at Alyungjung — matched omen, matched will.',
+		tagline: 'Born from Dakmir’s rib at Alyungjung — matched omen, matched will.',
 		quote: 'Two births for one kingdom — egg and dragon, not alliance alone.',
-		nature: 'Dragon-born parallel to the egg: at Alyungjung (알영정) well a Chicken Dragon (계룡) left its left rib in the earth, and from it Alyoung rose — extraordinary birth, not a later political match. As capable as Hyukgosé; co-founder queen who reads omens and rooms with the same speed. Sacred Bone by the same exception as her husband — well-born, not elder-descended — and the chronicle never lets her become scenery.',
+		nature: 'Dragon-born parallel to the egg: at Alyungjung (알영정) well Dakmir, the chicken dragon, bore her from its left rib — extraordinary birth, not a later political match. As capable as Hyukgosé; co-founder queen who reads omens and rooms with the same speed. Sacred Bone by the same exception as her husband — well-born, not elder-descended — and the chronicle never lets her become scenery.',
 		arc: 'She and Hyukgosé fall in love as two omen-children who know what the other is — marriage as desire and destiny, the sacred pair of early Silla. Beside him she co-rules Surabol through the long founding years: rites, villages, the six clans learning to answer one crown. The herald will joke that the country started in a kitchen — one from an egg, one from a chicken — and miss that both births were throne-sized. With Hyukgosé she sets the pattern later Sacred Bone queens will exhaust: holiness worn as duty, not decoration.',
 		binyeo: 'Porcelain egg binyeo — blue-white glaze on a gold plum branch; the well-born mark beside the egg-born king.',
 		binyeoImage: '/bn_alyoung.png',
 		events: [
-			{ label: 'Born from a Chicken Dragon at Alyungjung well.' },
+			{ label: 'Born from Dakmir, the chicken dragon, at Alyungjung well.' },
 			{ label: 'Marries Hyukgosé; co-founds Surabol through a long joint reign.' }
 		],
 		career: [
@@ -13337,6 +13355,24 @@ export const CONCEPTS: Person[] = [
 		aliases: ['Three Great Sins', 'The Three Great Sins', '삼대죄', '三大罪', 'the three charges']
 	},
 	{
+		id: 'mir',
+		name: 'Mir',
+		korean: '미르',
+		entity: 'concept',
+		conceptKind: 'belief',
+		kingdom: 'other',
+		title: 'The Korean dragon',
+		tagline: 'Four claws, a jewel in its mouth, and a long wait as a serpent before any of it.',
+		nature:
+			'A mir is a dragon of this land. It has four claws to a foot and carries a yeouiju (여의주), a jewel that grants wishes, in its mouth. No mir begins as one. It starts as an imugi (이무기), a great water serpent, and it has to wait and earn the jewel before it can rise. A lung is the dragon of the West. In this chronicle the lung of the Tang court has three claws, belongs to a throne, and never had to be anything smaller. A mir keeps a place: one river, one well, one sea. Record: 미르 is the old Korean word for a dragon, written down in the Hunmong Jahoe of 1527. Record: folk tales say an imugi of a thousand years may become a dragon, and that a dragon needs a yeouiju to rise to heaven. Record: Tang mirrors show dragons with three claws; the five-clawed dragon becomes the emperor’s own much later, under the Yuan. Record: four-clawed dragons belong to the later Korean courts. Ours: that every Korean dragon of the seventh century has four, and that the two are rival kinds.',
+		arc: 'Mirhan is the Dragon King of the East Sea. Dakmir leaves Silla its first queen at a well. Sabimir keeps the White River below Sabi. Five mir pull the chariot of the sun. King Munmu asks to be laid in the sea, and becomes Purumir, who guards Surabol.',
+		natureKo:
+			'미르는 이 땅의 용이다. 발마다 발톱이 넷이고, 소원을 들어준다는 구슬 여의주를 입에 문다. 처음부터 미르인 미르는 없다. 큰 물뱀 이무기로 시작해, 기다리고 여의주를 얻어야 하늘에 오른다. 서국의 용은 룽이라 한다. 이 이야기에서 당나라 궁정의 룽은 발톱이 셋이고, 옥좌에 딸려 있으며, 더 작은 것이었던 적이 없다. 미르는 한곳을 지킨다. 강 하나, 우물 하나, 바다 하나. 기록: 미르는 용을 뜻하는 옛 우리말로, 『훈몽자회』(1527)에 적혀 있다. 기록: 천 년 묵은 이무기는 용이 된다고도 하고, 용은 여의주를 지녀야 하늘에 오른다고도 한다. 기록: 당나라 거울의 용은 발톱이 셋이다. 발톱 다섯인 용이 황제의 것이 되는 것은 훨씬 뒤인 원나라 때다. 기록: 발톱 넷인 용은 후대 한국 왕실의 것이다. 창작: 칠 세기 이 땅의 용이 모두 발톱 넷이라는 것, 그리고 미르와 룽이 서로 다른 족속이라는 것.',
+		arcKo:
+			'미르한은 동해의 용왕이다. 닭미르는 우물가에 신라의 첫 왕비를 두고 간다. 사비미르는 사비 아래 백마강을 지킨다. 해의 수레는 미르 다섯이 끈다. 문무왕은 바다에 묻어 달라 하고, 푸르미르가 되어 서라벌을 지킨다.',
+		aliases: ['Mir', 'mir', '미르', 'Mireu', 'Korean dragon', 'yeouiju', '여의주']
+	},
+	{
 		id: 'musok',
 		avatar: '/cpt_musok.jpg',
 		crest: '/crest_musok.png',
@@ -15530,7 +15566,7 @@ export const GROUPS: Person[] = [
 		kingdom: 'other',
 		title: 'The founding mothers of the kingdoms',
 		tagline: 'Alyoung, Sosuno, Hu — the three women at the root of Silla, Baekje, and Gaya.',
-		arc: 'The founders get the eggs and the arrows; these three get the kingdoms to keep. Alyoung, born of a Chicken Dragon beside Silla’s first king; Sosuno, who founded one kingdom with her husband and another with her sons; Hu, who sailed in from a country nobody had heard of and kept her own name.',
+		arc: 'The founders get the eggs and the arrows; these three get the kingdoms to keep. Alyoung, born of Dakmir the chicken dragon beside Silla’s first king; Sosuno, who founded one kingdom with her husband and another with her sons; Hu, who sailed in from a country nobody had heard of and kept her own name.',
 		aliases: ['Three Great Women', 'The Three Great Women', '삼대성녀']
 	},
 	{
@@ -16180,7 +16216,7 @@ export const NATIONS: Person[] = [
 				episodes: ['King Jinhung', 'King Seong'],
 				mark: 'high'
 			},
-			{ year: 676, event: 'Battle of Gibulpo', who: 'Munmu, 30th, the Dragon King', episodes: ['Gibulpo'], mark: 'high' }
+			{ year: 676, event: 'Battle of Gibulpo', who: 'Munmu, 30th, later Purumir', episodes: ['Gibulpo'], mark: 'high' }
 		],
 		sobriquets: ['the Divine Country', 'Land of the Rooster Forest'],
 		aliases: [

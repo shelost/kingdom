@@ -47,7 +47,7 @@ export const GODS: God[] = [
 	g('hwahye', 'hwahye', 'living', 'habek', T('Hwonhwa', '훤화'), T('Habek’s eldest daughter', '하백의 맏딸'), T('Look up if you must. We are leaving.', '올려다보려면 봐. 우리는 간다.')),
 	g('wihye', 'wihye', 'living', 'habek', T('Wihwa', '위화'), T('Habek’s middle daughter', '하백의 둘째 딸'), T('If he is watching, he is already too late.', '그가 보고 있다면, 이미 늦은 거야.')),
 	// the sea kings
-	g('dragonking', 'dragonking', 'living', 'sea', T('Dragon King', '동해용왕'), T('King of the East Sea', '동쪽 바다의 왕'), T('Eat.', '먹어라.')),
+	g('dragonking', 'dragonking', 'living', 'sea', T('Mirhan', '미르한'), T('Dragon King of the East Sea', '동해용왕'), T('Eat.', '먹어라.')),
 	g('rabbitking', 'rabbitking', 'living', 'sea', T('Rabbit King', '서천토왕'), T('Keeper of the clouds of the western heaven', '서쪽 하늘 구름의 왕'), T('Hold still.', '가만히 있어.')),
 	// the mountain mothers of Gaya and Tamla
 	g('jeonggyeon', 'jeonggyeon', 'living', 'mothers', T('Lady of the Right View', '정견모주'), T('Goddess of Mount Gaya', '가야산의 여신'), T('Nights when heaven kneels are not so common.', '하늘이 무릎 꿇는 밤은 그리 흔하지 않지.')),

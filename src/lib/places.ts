@@ -1923,7 +1923,7 @@ export const PLACES: Record<string, Place> = {
 		side: 'silla',
 		cityId: 'surabol',
 		offMap: true,
-		blurb: 'The well where a Chicken Dragon left a girl in the earth: Alyoung, Hyukgosé’s queen. It still stands east of the Five Tombs.',
+		blurb: 'The well where Dakmir, the chicken dragon, left a girl in the earth: Alyoung, Hyukgosé’s queen. It still stands east of the Five Tombs.',
 		aliases: ['Alyungjung', '알영정', '閼英井', 'Aryeongjeong', 'Aryeong Well']
 	},
 	samseonghyeol: {
@@ -2165,7 +2165,7 @@ export const PLACES: Record<string, Place> = {
 		cityId: 'living_world',
 		avatar: '/pl_dragon_palace.png',
 		title: 'The dragon’s hall',
-		blurb: 'The Dragon King’s hall under the east sea, at the other end of the living world.',
+		blurb: 'The hall of Mirhan, the Dragon King, under the east sea, at the other end of the living world.',
 		arc: 'An underwater palace in a cyan trench, orange lanterns in the windows, at the east end of 이승. Goldfish nose the table. The Dragon King’s daughter comes up the water-stair with empty hands. West of this hall is the whole of the living world, and then a rabbit.',
 		aliases: ['Eastern Sea Kingdom', '동해동진국', 'East Sea Palace', '동해용궁', '東海龍宮', 'Dragon Palace', 'the underwater palace']
 	},

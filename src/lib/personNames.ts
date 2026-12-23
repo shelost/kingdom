@@ -123,6 +123,37 @@ const TANG = { source: 'Old and New Book of Tang', sourceKo: '구당서 · 신�
 
 /** Hand-written rows, by person id. */
 export const PERSON_NAMES: Record<string, PersonName[]> = {
+	dakmir: [
+		{
+			kind: 'name',
+			name: 'Dakmir',
+			korean: '닭미르',
+			meaning: 'Chicken Dragon',
+			meaningKo: '닭 + 미르(용)',
+			origin: 'native',
+			from: 'The dragon with a chicken’s head at Alyungjung well.',
+			fromKo: '알영정에 나타난 닭 머리의 용.',
+			truth: 'invention',
+			note: 'The Samguk Yusa calls it only 계룡 (鷄龍), a chicken dragon. The name is ours.',
+			noteKo: '『삼국유사』는 계룡(鷄龍)이라고만 적는다. 이름은 창작.'
+		}
+	],
+	dragonking: [
+		{
+			kind: 'name',
+			name: 'Mirhan',
+			korean: '미르한',
+			meaning: 'Great Dragon',
+			meaningKo: '미르(용) + 한(큰)',
+			origin: 'native',
+			from: 'The Dragon King of the East Sea.',
+			fromKo: '동해의 용왕.',
+			truth: 'invention',
+			note: 'Mir (미르) is the old word for a dragon and han (한) an old word for great. The name is ours.',
+			noteKo: '미르는 용, 한은 크다는 뜻의 옛 우리말. 이름은 창작.'
+		},
+		{ kind: 'title', name: 'Dragon King of the East Sea', korean: '동해용왕', hanja: '東海龍王', truth: 'legend' }
+	],
 	suhoryong: [
 		{
 			kind: 'name',
@@ -369,6 +400,19 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	munmu: [
 		{ kind: 'birth', name: 'Kim Bupmin', korean: '김법민', hanja: '金法敏', meaning: 'Quick in the Dharma', meaningKo: '법에 밝음', origin: 'buddhist', truth: 'record', ...SAGI },
 		{ kind: 'posthumous', name: 'King Munmu', korean: '문무왕', hanja: '文武王', meaning: 'Letters and Arms', meaningKo: '글과 무', origin: 'sinic', truth: 'record', ...SAGI },
+		{
+			kind: 'epithet',
+			name: 'Purumir',
+			korean: '푸르미르',
+			meaning: 'Blue Dragon',
+			meaningKo: '푸른 미르(용)',
+			origin: 'native',
+			from: 'What the shore calls him once he guards Surabol from the sea.',
+			fromKo: '바다에서 서라벌을 지키는 그를 바닷가에서 부르는 이름.',
+			truth: 'invention',
+			note: 'The Samguk Yusa says he became a dragon that guards the country. The name is ours.',
+			noteKo: '『삼국유사』는 그가 호국룡이 되었다고 전한다. 이름은 창작.'
+		},
 		{ kind: 'epithet', name: 'Dragon of the East Sea', korean: '동해의 용', from: 'Buried at sea to guard Silla as a dragon.', fromKo: '용이 되어 나라를 지키겠다며 바다에 묻혔다.', truth: 'legend', ...YUSA }
 	],
 

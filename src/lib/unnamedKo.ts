@@ -430,7 +430,7 @@ const EXACT: Record<string, string> = {
 	'The archer': '궁수',
 	'The bride': '신부',
 	'The Chancellor': '재상',
-	'The dragon': '용',
+	Purumir: '푸르미르',
 	'The elder daughter': '큰딸',
 	'The household': '집안 사람들',
 	'The Khitan Khan': '거란 칸',

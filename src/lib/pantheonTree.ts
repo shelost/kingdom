@@ -46,7 +46,7 @@ const NAMES: Record<string, { ko: string; en: string }> = {
 	samsin: { ko: '삼신', en: 'Samsin' },
 	ibiga: { ko: '이비가', en: 'Ibiga' },
 	yuhwa: { ko: '유화', en: 'Yuhwa' },
-	dragonking: { ko: '동해용왕', en: 'Dragon King' },
+	dragonking: { ko: '미르한', en: 'Mirhan' },
 	daebyeol: { ko: '대별왕', en: 'Big Star' },
 	yumla: { ko: '염라', en: 'Yumla' },
 	yongnyeo: { ko: '구삼신', en: 'Gusamsin' },

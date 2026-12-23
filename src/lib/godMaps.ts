@@ -67,6 +67,7 @@ export const GOD_DOMAIN_WORD: Record<string, { en: string; ko: string }> = {
 	dragonking: { en: 'East Sea', ko: '동해' },
 	rabbitking: { en: 'West end', ko: '서쪽 끝' },
 	suhoryong: { en: 'White River', ko: '백마강' },
+	dakmir: { en: 'Alyungjung well', ko: '알영정' },
 	ungnyeo: { en: 'Mt. Taebek', ko: '태백산' },
 	jeonggyeon: { en: 'Mt. Gaya', ko: '가야산' },
 	narim: { en: 'Mt. Narim', ko: '나림산' },
@@ -189,7 +190,7 @@ const CLUSTERS: Cluster[] = [
 		realm: 'living',
 		x: 830,
 		y: 645,
-		ids: ['rabbitking', 'habek', 'hwahye', 'wihye', 'suhoryong', 'dragonking']
+		ids: ['rabbitking', 'habek', 'hwahye', 'wihye', 'suhoryong', 'dakmir', 'dragonking']
 	},
 	{
 		key: 'mountains',
@@ -335,6 +336,7 @@ const GENERATION_OF: Record<string, number> = {
 	golhwa: 3,
 	jeonggyeon: 3,
 	sulmun: 3,
+	dakmir: 3,
 
 	kangrim: 4,
 	mundoryeong: 4,
