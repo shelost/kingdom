@@ -30,6 +30,20 @@ export default defineConfig({
 		include: ['three']
 	},
 	server: {
+		// The concept pictures and clips through our own origin, as `vercel.json` does in a build,
+		// so a download can fetch them (the clip bucket sends no CORS headers).
+		proxy: {
+			'/r2c/': {
+				target: 'https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.dev',
+				changeOrigin: true,
+				rewrite: (p) => p.replace(/^\/r2c/, '')
+			},
+			'/r2v/': {
+				target: 'https://pub-ec047d81e4c449a1958b30aaa0cdda63.r2.dev',
+				changeOrigin: true,
+				rewrite: (p) => p.replace(/^\/r2v/, '')
+			}
+		},
 		watch: {
 			ignored: [
 			// agent worktrees: a tsconfig rewritten in one of them forces a full reload here.

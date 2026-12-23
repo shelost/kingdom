@@ -84,6 +84,17 @@ export function conceptVideo(a: ConceptArt): string | null {
 	return a.video ? `${VIDEO_BASE}/${a.video}` : null;
 }
 
+/**
+ * The full-size files to save, always through our own origin (proxied in `vercel.json`, and in dev
+ * by `vite.config.ts`): the video bucket sends no CORS headers, so a cross-origin fetch of it fails.
+ */
+export function conceptFileHref(a: ConceptArt): string | null {
+	return a.file ? `/r2c/${a.file}` : (a.url ?? null);
+}
+export function conceptVideoHref(a: ConceptArt): string | null {
+	return a.video ? `/r2v/${a.video}` : null;
+}
+
 /** The Midjourney job and image index an entry came from, read off its `url`. */
 export function conceptJob(a: ConceptArt): { job: string; index: number } | null {
 	const m = a.url?.match(/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/\d+_(\d+)/i);

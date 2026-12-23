@@ -18,7 +18,8 @@
 	import { deleteGalleryItems, editUi, permanentlyDeleteImage } from '$lib/editUi.svelte';
 	import type { GalleryDeleteItem } from '$lib/galleryDelete';
 	import { ensureStars, isStarred, toggleStar } from '$lib/imageStarsUi.svelte';
-	import { downloadImage } from '$lib/imageMenu.svelte';
+	import ClipPlayer from '$lib/components/ClipPlayer.svelte';
+	import { extOf, fileTitle, saveFile } from '$lib/saveFile';
 	import {
 		PIC_SOURCES,
 		conceptPictures,
@@ -68,6 +69,8 @@
 		conceptRefSrc,
 		parseMjCommand,
 		conceptVideo,
+		conceptFileHref,
+		conceptVideoHref,
 		type ConceptMj,
 		type ConceptRef,
 		type MjImage,
@@ -543,6 +546,21 @@
 	/** False while the finger that opened the menu is still down: its release must not press what appeared under it. */
 	let armed = true;
 	let downAt = { x: 0, y: 0 };
+
+	/**
+	 * Save a picture's full-size file, or its clip, named by its title. Concept files come through
+	 * our own origin (`/r2c/`, `/r2v/`), so the browser saves them instead of opening a tab.
+	 */
+	async function download(a: Picture, kind: 'image' | 'video'): Promise<boolean> {
+		const raw = kind === 'video' ? conceptVideoHref(a) : a.still ? a.still.src.split('?')[0] : conceptFileHref(a);
+		if (!raw) return false;
+		const href = /^(https?:|\/)/.test(raw) ? raw : `/${raw}`;
+		const name = fileTitle(titleOf(a), extOf(href, kind === 'video' ? 'mp4' : 'jpg'), a.id);
+		say(kind === 'video' ? (ko ? '영상을 내려받는 중…' : 'Downloading the video…') : ko ? '그림을 내려받는 중…' : 'Downloading the image…');
+		const ok = await saveFile(href, name);
+		say(ok ? (ko ? `내려받았다: ${name}` : `Downloaded ${name}`) : ko ? '내려받지 못했다.' : 'Could not download it.');
+		return ok;
+	}
 
 	function say(text: string, undo?: () => void) {
 		clearTimeout(noteTimer);
@@ -1310,7 +1328,11 @@
 		open = shown[(i + by + shown.length) % shown.length];
 	}
 
+	/** The opened clip's player, which takes its keys first (Space, K, J, L, M, F…). */
+	let player = $state<ClipPlayer | null>(null);
+
 	function onkeydown(e: KeyboardEvent) {
+		if (open?.video && player?.handleKey(e)) return;
 		if (e.key === 'ArrowRight') step(1);
 		else if (e.key === 'ArrowLeft') step(-1);
 	}
@@ -1877,6 +1899,18 @@
 				{ko ? '미드저니에서 열기' : 'Open in Midjourney'}
 			</a>
 		{/if}
+		{#if pictureSrc(a)}
+			<button type="button" role="menuitem" class="row" onclick={() => (closeMenu(), download(a, 'image'))}>
+				<span class="material-symbols-outlined" aria-hidden="true">download</span>
+				{ko ? '그림 내려받기' : 'Download image'}
+			</button>
+		{/if}
+		{#if a.video}
+			<button type="button" role="menuitem" class="row" onclick={() => (closeMenu(), download(a, 'video'))}>
+				<span class="material-symbols-outlined" aria-hidden="true">video_file</span>
+				{ko ? '영상 내려받기' : 'Download video'}
+			</button>
+		{/if}
 		{#if a.still?.episodeId}
 			<a role="menuitem" class="row" href={`${resolve(READ_PATH)}?${EP_QUERY}=${a.still.episodeId}`} onclick={() => closeMenu()}>
 				<span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
@@ -1895,10 +1929,6 @@
 						{isStarred(a.still.starKey) ? (ko ? '별표 빼기' : 'Unstar the file') : ko ? '별표 (지우지 않게)' : 'Star the file (never delete)'}
 					</button>
 				{/if}
-				<button type="button" role="menuitem" class="row" onclick={() => (closeMenu(), a.still && downloadImage(a.still.src))}>
-					<span class="material-symbols-outlined" aria-hidden="true">download</span>
-					{ko ? '내려받기' : 'Download'}
-				</button>
 			{/if}
 		{/if}
 		{#if pictureEdits.editor}
@@ -2041,25 +2071,26 @@
 	{#if open}
 		{@const src = pictureSrc(open)}
 		<figure>
-			{#if src}<span class="view-img"
-					>{#if open.video}<!-- svelte-ignore a11y_media_has_caption --><video
-							class="view-clip"
-							src={conceptVideo(open)}
-							poster={src}
-							aria-label={titleOf(open)}
-							autoplay
-							muted
-							loop
-							playsinline
-							controls
-						></video>{:else}<img {src} alt={titleOf(open)} />{/if}{#each shownLayers(open) as l, i (i)}<span
-							class="layer"
-							style:background-color={l.color}
-							style:opacity={l.opacity / 100}
-							style:mix-blend-mode={l.blend}
-							aria-hidden="true"
-						></span>{/each}</span
-				>{/if}
+			{#snippet layers(at: Picture)}{#each shownLayers(at) as l, i (i)}<span
+						class="layer"
+						style:background-color={l.color}
+						style:opacity={l.opacity / 100}
+						style:mix-blend-mode={l.blend}
+						aria-hidden="true"
+					></span>{/each}{/snippet}
+			{#if src && open.video}
+				{@const at = open}
+				{#key at.key}
+					<ClipPlayer
+						bind:this={player}
+						src={conceptVideo(at) ?? ''}
+						poster={src}
+						label={titleOf(at)}
+						{ko}
+						ondownload={(kind) => download(at, kind)}>{@render layers(at)}</ClipPlayer
+					>
+				{/key}
+			{:else if src}<span class="view-img"><img {src} alt={titleOf(open)} />{@render layers(open)}</span>{/if}
 			<figcaption>
 				<span class="title">{titleOf(open)}</span>
 				{#if personOf(open)}
@@ -2069,6 +2100,12 @@
 				<button type="button" class="prompt-link" onclick={() => open && showPrompt(open)}>
 					{ko ? '프롬프트' : 'Prompt'}
 				</button>
+				{#if src && !open.video}
+					{@const at = open}
+					<button type="button" class="prompt-link save-link" onclick={() => download(at, 'image')}>
+						<span class="material-symbols-outlined" aria-hidden="true">download</span>{ko ? '내려받기' : 'Download'}
+					</button>
+				{/if}
 			</figcaption>
 		</figure>
 		{#if pictureEdits.editor}
@@ -3296,6 +3333,16 @@
 		opacity: 1;
 	}
 
+	.save-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		text-decoration: none;
+	}
+	.save-link .material-symbols-outlined {
+		font-size: 0.95rem;
+	}
+
 	.prompt-sheet {
 		width: min(40rem, calc(100vw - 2rem));
 		max-height: min(80dvh, 46rem);
@@ -3582,7 +3629,7 @@
 	}
 
 	.viewer img,
-	.viewer .view-clip {
+	.viewer :global(.view-clip) {
 		max-width: min(94vw, 110rem);
 		max-height: calc(100dvh - 7rem);
 		border-radius: 4px;
@@ -3593,7 +3640,7 @@
 			padding-right: 21rem;
 		}
 		.viewer.editing img,
-		.viewer.editing .view-clip {
+		.viewer.editing :global(.view-clip) {
 			max-width: min(calc(100vw - 23rem), 110rem);
 		}
 	}
@@ -3603,7 +3650,7 @@
 			padding-top: 4rem;
 		}
 		.viewer.editing img,
-		.viewer.editing .view-clip {
+		.viewer.editing :global(.view-clip) {
 			max-height: calc(56dvh - 6rem);
 		}
 	}
