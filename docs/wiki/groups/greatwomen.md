@@ -16,7 +16,7 @@ The founding mothers of the kingdoms. Alyoung, Sosuno, Hu — the three women at
 
 ## What it is
 
-- Arc: The founders get the eggs and the arrows; these three get the kingdoms to keep. Alyoung, born of a Chicken Dragon beside Silla’s first king; Sosuno, who founded one kingdom with her husband and another with her sons; Hu, who sailed in from a country nobody had heard of and kept her own name.
+- Arc: The founders get the eggs and the arrows; these three get the kingdoms to keep. Alyoung, born of Dakmir the chicken dragon beside Silla’s first king; Sosuno, who founded one kingdom with her husband and another with her sons; Hu, who sailed in from a country nobody had heard of and kept her own name.
 - In the record.
 
 ## Links
@@ -34,6 +34,7 @@ The founding mothers of the kingdoms. Alyoung, Sosuno, Hu — the three women at
 - [[nation-silla|Silla]]
 - [[nation-baekje|Baekje]]
 - [[nation-gaya|Gaya]]
+- [[dakmir|Dakmir]]
 
 ## Rules
 

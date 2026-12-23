@@ -1,17 +1,16 @@
 ---
 id: dragonking
 kind: god
-name: "Dragon King"
-korean: "동해용왕"
-hanja: "東海龍王"
+name: "Mirhan"
+korean: "미르한"
 kingdom: other
-aliases: ["동해용왕", "東海龍王", "the dragon king", "East Sea Dragon King"]
+aliases: ["미르한", "Dragon King", "동해용왕", "東海龍王", "the dragon king", "East Sea Dragon King"]
 wiki: /wiki?id=dragonking
 ---
 
-# Dragon King 동해용왕
+# Mirhan 미르한
 
-Father of the Dragon Lady. He keeps the sea, and tells her to eat.
+Dragon King of the East Sea. He keeps the sea, and tells her to eat.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
@@ -19,7 +18,7 @@ Father of the Dragon Lady. He keeps the sea, and tells her to eat.
 
 - Arc: Keeps the East Sea palace at the east end of the living world. Father of the Dragon Lady, who becomes Gusamsin. The births fail in her hands. He feeds her and will not say so.
 - Realm: East end of the living world.
-- Nature: Dragon King of the East Sea, and father of the Dragon Lady. Stocky, black-bearded, a black headband with one gold bead, a blue robe over silver scale and an orange sash. His hall is under the sea, at the opposite end of the living world from the rabbit’s clouds. Lanterns burn orange in the blue. Goldfish nose the table. He loves his daughter and will not say a birth is failing. He tells her to sit, and to eat.
+- Nature: Mirhan is the Dragon King of the East Sea, and father of the Dragon Lady. His name is mir, the old word for a dragon, and han, an old word for great. Stocky, black-bearded, a black headband with one gold bead, a blue robe over silver scale and an orange sash. His hall is under the sea, at the opposite end of the living world from the rabbit’s clouds. Lanterns burn orange in the blue. Goldfish nose the table. He loves his daughter and will not say a birth is failing. He tells her to sit, and to eat.
 
 ## Links
 
@@ -29,9 +28,10 @@ Father of the Dragon Lady. He keeps the sea, and tells her to eat.
 
 ### Named in its entry
 
-- [[yongnyeo|Gusamsin]]
 - [[nation-yamato|the East]]
 - [[living_world|Living World]]
+- [[yongnyeo|Gusamsin]]
+- [[mir|Mir]]
 
 ### Often in the same episodes
 

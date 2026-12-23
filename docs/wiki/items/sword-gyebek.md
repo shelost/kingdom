@@ -37,7 +37,6 @@ Ring-pommel blade. Single-edged phoenix blade — straight, held backwards along
 
 - [[gyebek|Gyebek]]
 - [[hwangsan|Yellow Mountain]]
-- [[suhoryong|Sabimir]]
 - [[hwandudaedo|Gorikal]]
 - [[guild-sword|The Sword Guild]]
 - [[gwangmo|Gwangmo]]

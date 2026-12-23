@@ -10,7 +10,7 @@ wiki: /wiki?id=dragon_palace
 
 # Eastern Sea Kingdom 동해동진국
 
-The dragon’s hall. The Dragon King’s hall under the east sea, at the other end of the living world.
+The dragon’s hall. The hall of Mirhan, the Dragon King, under the east sea, at the other end of the living world.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
@@ -27,7 +27,7 @@ The dragon’s hall. The Dragon King’s hall under the east sea, at the other e
 
 ### Named in its entry
 
-- [[dragonking|Dragon King]]
+- [[dragonking|Mirhan]]
 - [[living_world|Living World]]
 
 ## In the story (1 episode)

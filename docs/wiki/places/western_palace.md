@@ -30,7 +30,7 @@ The rabbit’s clouds. The Rabbit King’s palace, on the clouds, at the west en
 - [[rabbitking|Rabbit King]]
 - [[living_world|Living World]]
 - [[samsin|Samsin]]
-- [[dragonking|Dragon King]]
+- [[dragonking|Mirhan]]
 
 ## In the story (1 episode)
 

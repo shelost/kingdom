@@ -5,7 +5,7 @@ name: "King Munmu"
 korean: "문무왕"
 hanja: "文武王"
 kingdom: silla
-aliases: ["Bupmin", "Munmu", "Dragon of the East Sea"]
+aliases: ["Bupmin", "Munmu", "Purumir", "푸르미르", "Dragon of the East Sea"]
 wiki: /wiki?id=munmu
 ---
 
@@ -43,6 +43,7 @@ wiki: /wiki?id=munmu
 - 671: When Xue is pulled west to the plateau, remembers Chunchu’s bird from off the map.
 - 673: After Yushin’s death, enters the steam cavern; Dangun names the wanggeom’s work.
 - 676: Expels the West; becomes King of Samhan.
+- 681: Dies, and is burned and laid in the East Sea, as he asked. He becomes Purumir, the guardian dragon of Surabol.
 
 ## How it always looks
 
@@ -123,6 +124,8 @@ wiki: /wiki?id=munmu
 - [[ilsim|Ilsim]]
 - [[dangun|Dangun]]
 - [[nation-tang|the West]]
+- [[nation-yamato|the East]]
+- [[surabol|Surabol]]
 
 ### Often in the same episodes
 

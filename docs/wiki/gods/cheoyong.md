@@ -36,7 +36,6 @@ Dragon’s son · plague-ward. The face on the door the plague spirit swore neve
 
 ### Named in its entry
 
-- [[suhoryong|Sabimir]]
 - [[nation-joseon|Joseon]]
 - [[yongsu|Kim Yongsu]]
 - [[nation-yamato|the East]]
