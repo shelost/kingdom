@@ -1831,6 +1831,24 @@
 							"sara"
 						],
 						"tempImage": "/temp/sunduk-wake-pov.jpg"
+					},
+					{
+						"id": "concept-the-dokkaebi-01",
+						"concept": "the-dokkaebi-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-dokkaebi-01.jpg",
+						"at": "Then it leaps straight",
+						"alt": "A horned goblin leaps for the moon with a bundle of light, a robed boy jumping after it",
+						"wide": true
+					},
+					{
+						"id": "concept-sunduk-star-tower-wide-01",
+						"concept": "sunduk-star-tower-wide-01",
+						"ratio": 2.333,
+						"src": "/r2c/sunduk-star-tower-wide-01.jpg",
+						"at": "So the first time the crown",
+						"alt": "Dukman, crowned, on a dark ridge above the palace lamps",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -4287,6 +4305,15 @@
 						],
 						"prompt": "HEEWON STYLE night, 2:1 letterbox crop. Over-shoulder dutch at a small timber pavilion door by a moon pond. ONE device: the FULL Bihyung door charm on the iron-bossed timber leaf, large and sharp in midground. FULL Bihyung charm from the attached board: LEFT half = Bihyung on a dark horse holding an orange fox by the scruff; RIGHT half = FOUR vertical columns of bold black hanja, readable, exactly 聖帝魂生子 / 鼻荊郞室亭 / 飛馳諸鬼衆 / 此處莫留停 (rightmost column first). Aged hanji with fold creases. Do NOT crop away the poem. Do NOT invent different characters. No Latin captions, no English, no watermark elsewhere. Foreground dark post; one oil-lamp key; empty mats beyond in bokeh. Wolji / Moon Palace place DNA. NIGHT GROUND on BLACK. No named people. Composed for 2:1 crop.",
 						"tempImage": "/temp/hc-pavilion-charm.jpg"
+					},
+					{
+						"id": "concept-bidam-harmony-council-01",
+						"concept": "bidam-harmony-council-01",
+						"ratio": 1.784,
+						"src": "/r2c/bidam-harmony-council-01.jpg",
+						"at": "The newest sleeve in the",
+						"alt": "Bidam on his feet, alone in the light, the lords of the Council seated in the dark",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -7146,6 +7173,33 @@
 							"alchun"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/jade-disciples-rim.jpg?v=1794202183476"
+					},
+					{
+						"id": "concept-sunduk-courtyard-03",
+						"concept": "sunduk-courtyard-03",
+						"ratio": 1.786,
+						"src": "/r2c/sunduk-courtyard-03.jpg",
+						"at": "Four winters into the reign,",
+						"alt": "The queen in her doorway, evening light on the crown",
+						"wide": true
+					},
+					{
+						"id": "concept-sunduk-star-tower-b01",
+						"concept": "sunduk-star-tower-b01",
+						"ratio": 1.5,
+						"src": "/r2c/sunduk-star-tower-b01.jpg",
+						"at": "In Surabol the queen is",
+						"alt": "One small figure and one lamp on a hill under the stars",
+						"wide": true
+					},
+					{
+						"id": "concept-sunduk-white-frogs-01",
+						"concept": "sunduk-white-frogs-01",
+						"ratio": 1.786,
+						"src": "/r2c/sunduk-white-frogs-01.jpg",
+						"at": "By spring the court has",
+						"alt": "The queen kneeling on the ice at the edge of a winter pond",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -8813,6 +8867,15 @@
 							"jinji"
 						],
 						"tempImage": "/temp/jh-saryun-step.jpg"
+					},
+					{
+						"id": "concept-king-on-the-peak-01",
+						"concept": "king-on-the-peak-01",
+						"ratio": 1.5,
+						"src": "/r2c/king-on-the-peak-01.jpg",
+						"at": "자랑은 잃을까 봐 걱정하는 사람 일이다.",
+						"alt": "King Jinhung on the northern height, cloud below him",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -14138,6 +14201,15 @@
 							"euija",
 							"gyebek"
 						]
+					},
+					{
+						"id": "concept-satek-seals-document-01",
+						"concept": "satek-seals-document-01",
+						"ratio": 1.784,
+						"src": "/r2c/satek-seals-document-01.jpg",
+						"at": "He scratches the river",
+						"alt": "Elder Satek with the brush over the page, the other lords watching",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -15287,6 +15359,15 @@
 							"gyebek",
 							"euija"
 						]
+					},
+					{
+						"id": "concept-deer-rock-at-dawn-01",
+						"concept": "deer-rock-at-dawn-01",
+						"ratio": 1.5,
+						"src": "/r2c/deer-rock-at-dawn-01.jpg",
+						"at": "저하. 스님이 함을 열었습니다. Highness.",
+						"alt": "A monk by a low table in the dark, smoke going up",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -16101,6 +16182,43 @@
 						],
 						"parallel": "king-kill-color",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gc-kill-color.jpg?v=1794202202775"
+					},
+					{
+						"id": "concept-geunchogo-on-the-prow-01",
+						"concept": "geunchogo-on-the-prow-01",
+						"ratio": 1.786,
+						"src": "/r2c/geunchogo-on-the-prow-01.jpg",
+						"at": "Baekje has the river, the",
+						"alt": "King Gunchogo at the prow, red sails behind him",
+						"wide": true
+					},
+					{
+						"id": "concept-geunchogo-among-the-yellow-banners-01",
+						"concept": "geunchogo-among-the-yellow-banners-01",
+						"ratio": 1.786,
+						"src": "/r2c/geunchogo-among-the-yellow-banners-01.jpg",
+						"at": "Two winters later Buyeo",
+						"alt": "King Gunchogo from behind, walking out onto a pale plain of banners",
+						"wide": true
+					},
+					{
+						"id": "concept-geunchogo-at-the-forge-01",
+						"concept": "geunchogo-at-the-forge-01",
+						"ratio": 1.5,
+						"src": "/r2c/geunchogo-at-the-forge-01.jpg",
+						"at": "잘됐다. 빈 성 볼라구 이 먼 길 왔으믄",
+						"alt": "King Gunchogo at the forge fire, old men behind him",
+						"wide": true
+					},
+					{
+						"id": "concept-geunchogo-enthroned-01",
+						"concept": "geunchogo-enthroned-01",
+						"ratio": 0.667,
+						"src": "/r2c/geunchogo-enthroned-01.jpg",
+						"at": "Back in the south they",
+						"alt": "King Gunchogo on the throne, his court in the shadow",
+						"width": 0.6,
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -16881,6 +16999,24 @@
 							"dosuryu",
 							"gesomun"
 						]
+					},
+					{
+						"id": "concept-red-banners-in-snow-01",
+						"concept": "red-banners-in-snow-01",
+						"ratio": 1.5,
+						"src": "/r2c/red-banners-in-snow-01.jpg",
+						"at": "This one starts in the",
+						"alt": "A fort on a snowy ridge under a low red sun",
+						"wide": true
+					},
+					{
+						"id": "concept-gesomun-five-swords-02",
+						"concept": "gesomun-five-swords-02",
+						"ratio": 1.786,
+						"src": "/r2c/gesomun-five-swords-02.jpg",
+						"at": "He leaves at first light.",
+						"alt": "Yeon Gesomun riding out through the snow, swords at his side",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -21398,6 +21534,24 @@
 						],
 						"parallel": "king-kill-color",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gw-kill-color.jpg?v=1794202217325"
+					},
+					{
+						"id": "concept-gwanggeto-conqueror-king-01",
+						"concept": "gwanggeto-conqueror-king-01",
+						"ratio": 2.335,
+						"src": "/r2c/gwanggeto-conqueror-king-01.jpg",
+						"at": "The west folds the way",
+						"alt": "Gwanggeto on a dark horse, the army red below him",
+						"wide": true
+					},
+					{
+						"id": "concept-gwanggeto-frozen-ridge-01",
+						"concept": "gwanggeto-frozen-ridge-01",
+						"ratio": 2.333,
+						"src": "/r2c/gwanggeto-frozen-ridge-01.jpg",
+						"at": "A red sun. The three-legged",
+						"alt": "Gwanggeto before a low sun, banners riding behind",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -23494,6 +23648,15 @@
 							"geomgun"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/geomgun-feast.jpg?v=1794202230244"
+					},
+					{
+						"id": "concept-flower-boys-ride-01",
+						"concept": "flower-boys-ride-01",
+						"ratio": 1.5,
+						"src": "/r2c/flower-boys-ride-01.jpg",
+						"at": "The Hwarang train under",
+						"alt": "Three hwarang racing through yellow flowers",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -27913,6 +28076,33 @@
 							"sadaham"
 						],
 						"tempImage": "/temp/sda-gaya-morning.jpg"
+					},
+					{
+						"id": "concept-silla-half-moon-palace-01",
+						"concept": "silla-half-moon-palace-01",
+						"ratio": 2.335,
+						"src": "/r2c/silla-half-moon-palace-01.jpg",
+						"at": "알아. 이기고 나서 심심해지면 뭘 하는지",
+						"alt": "Riders crossing the river plain under a huge moon, Surabol beyond",
+						"wide": true
+					},
+					{
+						"id": "concept-sadaham-takes-the-bear-02",
+						"concept": "sadaham-takes-the-bear-02",
+						"ratio": 1.5,
+						"src": "/r2c/sadaham-takes-the-bear-02.jpg",
+						"at": "Sadaham does not wait.",
+						"alt": "Sadaham with his staff, the bear in the dark behind him",
+						"wide": true
+					},
+					{
+						"id": "concept-the-first-hwarang-01",
+						"concept": "the-first-hwarang-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-first-hwarang-01.jpg",
+						"at": "By the next spring the",
+						"alt": "Hwarang in a ring round one fire under the pines",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -37193,6 +37383,25 @@
 							"jesang"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/jesang-mast-flame.jpg?v=1794202265274"
+					},
+					{
+						"id": "concept-the-northern-riders-save-the-coast-01",
+						"concept": "the-northern-riders-save-the-coast-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-northern-riders-save-the-coast-01.jpg",
+						"at": "Silla asked. That is the",
+						"alt": "Northern riders on a slope full of dust and spears",
+						"wide": true
+					},
+					{
+						"id": "concept-chisul-turns-to-stone-01",
+						"concept": "chisul-turns-to-stone-01",
+						"ratio": 0.667,
+						"src": "/r2c/chisul-turns-to-stone-01.jpg",
+						"at": "The ridge keeps her. Weather",
+						"alt": "Lady Chisul alone on a cliff over a grey sea",
+						"width": 0.6,
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -41234,6 +41443,15 @@
 							"kimi"
 						],
 						"tempImage": "/temp/emo-gyogi-kimi-exile.jpg"
+					},
+					{
+						"id": "concept-euija-rock-above-river-01",
+						"concept": "euija-rock-above-river-01",
+						"ratio": 2.333,
+						"src": "/r2c/euija-rock-above-river-01.jpg",
+						"at": "바위가 동의하는군. 바위의 취향이 이리 좋다니,",
+						"alt": "Euija in red on the river rock, his ministers waiting behind",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -42745,6 +42963,15 @@
 						],
 						"parallel": "king-kill-color",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gs-kill-color.jpg?v=1794202273100"
+					},
+					{
+						"id": "concept-gwansan-01",
+						"concept": "gwansan-01",
+						"ratio": 1.5,
+						"src": "/r2c/gwansan-01.jpg",
+						"at": "He looks up. The breath",
+						"alt": "An old king on his knees in the grass, one rider on the ridge",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -43281,6 +43508,15 @@
 						],
 						"parallel": "king-kill-color",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gaero-kill-color.jpg?v=1794202273943"
+					},
+					{
+						"id": "concept-the-capital-moves-01",
+						"concept": "the-capital-moves-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-capital-moves-01.jpg",
+						"at": "Jangsu is the Great King’s",
+						"alt": "One rider with a lamp above a dark valley",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -48415,6 +48651,24 @@
 							"micheon"
 						],
 						"tempImage": "/temp/ulbul-just-salt.jpg"
+					},
+					{
+						"id": "concept-the-oranges-01",
+						"concept": "the-oranges-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-oranges-01.jpg",
+						"at": "Jaemo is already shouting",
+						"alt": "A young man in a straw hat bent over a basket in a shaft of light",
+						"wide": true
+					},
+					{
+						"id": "concept-the-salt-seller-crowned-01",
+						"concept": "the-salt-seller-crowned-01",
+						"ratio": 1.786,
+						"src": "/r2c/the-salt-seller-crowned-01.jpg",
+						"at": "Court shoes in the mud.",
+						"alt": "Ulbul crouched in the shallows with his pack, five court men across the water",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -55086,6 +55340,25 @@
 							"jukjuk"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/jukjuk-ribs.jpg?v=1794202304821"
+					},
+					{
+						"id": "concept-jukjuk-broken-gate-01",
+						"concept": "jukjuk-broken-gate-01",
+						"ratio": 2.333,
+						"src": "/r2c/jukjuk-broken-gate-01.jpg",
+						"at": "They come up the hill from",
+						"alt": "Jukjuk in the broken gate, fire behind him",
+						"wide": true
+					},
+					{
+						"id": "concept-chunchu-frozen-in-the-doorway-01",
+						"concept": "chunchu-frozen-in-the-doorway-01",
+						"ratio": 0.667,
+						"src": "/r2c/chunchu-frozen-in-the-doorway-01.jpg",
+						"at": "The record says one day.",
+						"alt": "Chunchu in magenta, back to us, in the mouth of a dark gate",
+						"width": 0.6,
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -58803,6 +59076,24 @@
 							"chunchu",
 							"yushin"
 						]
+					},
+					{
+						"id": "concept-chunchu-before-gesomun-02",
+						"concept": "chunchu-before-gesomun-02",
+						"ratio": 2.335,
+						"src": "/r2c/chunchu-before-gesomun-02.jpg",
+						"at": "이 땅의 위기를 기회 삼아 영토를 내놓으라",
+						"alt": "Chunchu on his knees in a shaft of light before Yeon Gesomun",
+						"wide": true
+					},
+					{
+						"id": "concept-the-empty-saddle-01",
+						"concept": "the-empty-saddle-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-empty-saddle-01.jpg",
+						"at": "On the Silla side of the",
+						"alt": "Yushin holding a saddled horse with no rider",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -59883,6 +60174,15 @@
 							"euija",
 							"gyebek"
 						]
+					},
+					{
+						"id": "concept-blade-on-the-table-01",
+						"concept": "blade-on-the-table-01",
+						"ratio": 1.5,
+						"src": "/r2c/blade-on-the-table-01.jpg",
+						"at": "Yeon puts the blade on",
+						"alt": "Two men, one lamp, a drawn sword on the table between them",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -60980,6 +61280,15 @@
 						"people": [
 							"gesomun"
 						]
+					},
+					{
+						"id": "concept-yushin-rides-back-from-nangbi-01",
+						"concept": "yushin-rides-back-from-nangbi-01",
+						"ratio": 1.786,
+						"src": "/r2c/yushin-rides-back-from-nangbi-01.jpg",
+						"at": "Nobody waits for the officers.",
+						"alt": "Yushin in front on the pale horse, the riders coming after him uphill",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -61862,6 +62171,51 @@
 							"golhwa"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/yushin-cavern-shirt.jpg?v=1794202320458"
+					},
+					{
+						"id": "concept-narims-counsel-before-the-road-north-03",
+						"concept": "narims-counsel-before-the-road-north-03",
+						"ratio": 1.5,
+						"src": "/r2c/narims-counsel-before-the-road-north-03.jpg",
+						"at": "Inside, three women sit",
+						"alt": "The three mountain goddesses in the steam",
+						"wide": true
+					},
+					{
+						"id": "concept-golhwa-hot-spring-01",
+						"concept": "golhwa-hot-spring-01",
+						"ratio": 2.335,
+						"src": "/r2c/golhwa-hot-spring-01.jpg",
+						"at": "통만 받겠소. Just the bucket.",
+						"alt": "Golhwa laughing by the pool, a jar beside her",
+						"wide": true
+					},
+					{
+						"id": "concept-hyulle-calls-the-springs-01",
+						"concept": "hyulle-calls-the-springs-01",
+						"ratio": 1.5,
+						"src": "/r2c/hyulle-calls-the-springs-01.jpg",
+						"at": "He does not say. Hyullé",
+						"alt": "Hyullé bent over the rock with both hands in the spring",
+						"wide": true
+					},
+					{
+						"id": "concept-steam-cavern-three-sisters-01",
+						"concept": "steam-cavern-three-sisters-01",
+						"ratio": 2.335,
+						"src": "/r2c/steam-cavern-three-sisters-01.jpg",
+						"at": "김 씨한테 주는 물은 처음 봐. …잘 가.",
+						"alt": "Two tiny figures in the steam under a cliff",
+						"wide": true
+					},
+					{
+						"id": "concept-three-beacon-fires-01",
+						"concept": "three-beacon-fires-01",
+						"ratio": 1.786,
+						"src": "/r2c/three-beacon-fires-01.jpg",
+						"at": "He does not take a second",
+						"alt": "Beacon fires far apart on dark ridges",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -63619,6 +63973,15 @@
 							"/pl_moon_palace.png"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/star-yongsu-azalea.jpg?v=1794202325960"
+					},
+					{
+						"id": "concept-the-east-star-01",
+						"concept": "the-east-star-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-east-star-01.jpg",
+						"at": "Chunchu was nine that first",
+						"alt": "Two young hwarang on their backs on a hill, one pointing at a star",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -65326,6 +65689,15 @@
 							"taizong"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/taizong-worms-eye-crown.jpg?v=1794202327370"
+					},
+					{
+						"id": "concept-the-report-01",
+						"concept": "the-report-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-report-01.jpg",
+						"at": "The courier has ridden",
+						"alt": "The Second Emperor reading a report by one lamp",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -66227,6 +66599,35 @@
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/lishiji-blue-count.jpg?v=1794202332561",
 						"motion": "drift"
+					},
+					{
+						"id": "concept-gesomun-breaks-the-ladders-01",
+						"concept": "gesomun-breaks-the-ladders-01",
+						"ratio": 1.5,
+						"src": "/r2c/gesomun-breaks-the-ladders-01.jpg",
+						"at": "In the new year the emperor",
+						"alt": "Gesomun and his men on a slope under a red sun",
+						"wide": true
+					},
+					{
+						"id": "concept-black-dragon-war-map-01",
+						"concept": "black-dragon-war-map-01",
+						"ratio": 0.667,
+						"src": "/r2c/black-dragon-war-map-01.jpg",
+						"at": "The Black Dragon. The emperor’s",
+						"alt": "The Black Dragon over the war map by one candle",
+						"width": 0.6,
+						"wide": true
+					},
+					{
+						"id": "concept-white-dragon-qibi-heli-01",
+						"concept": "white-dragon-qibi-heli-01",
+						"ratio": 0.667,
+						"src": "/r2c/white-dragon-qibi-heli-01.jpg",
+						"at": "Nobody gossips about the",
+						"alt": "The White Dragon kneeling, spear upright",
+						"width": 0.6,
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -68944,6 +69345,25 @@
 						"people": [
 							"gesomun"
 						]
+					},
+					{
+						"id": "concept-blue-dragon-01",
+						"concept": "blue-dragon-01",
+						"ratio": 0.667,
+						"src": "/r2c/blue-dragon-01.jpg",
+						"at": "The Holy King isn’t consulted",
+						"alt": "The Blue Dragon on a hill, a town burning below",
+						"width": 0.6,
+						"wide": true
+					},
+					{
+						"id": "concept-second-emperor-below-ansi-01",
+						"concept": "second-emperor-below-ansi-01",
+						"ratio": 2.333,
+						"src": "/r2c/second-emperor-below-ansi-01.jpg",
+						"at": "The emperor does not ask",
+						"alt": "The Second Emperor in yellow, turning to look at the ground",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -70011,6 +70431,15 @@
 						"alt": "The king rides home and tells everyone the Western Chancellor is his friend. For a while, it is even true.",
 						"prompt": "CLOSING STILL of the episode: the final scene of this story as it ends (not the next episode). The line: “The king rides home and tells everyone the Western Chancellor is his friend. For a while, it is even true.” Context: I’m old. I say things twice, so one of them stays. A word about vows between kingdoms. Two men make them on a riverbank. Courts that were not there keep them. The old man means every word. He will spend his last years very busy at court, which is a long way from any river. The king rides home and tells everyone the Western Chancellor is his friend. For a while, it is even true. A quiet, resonant final frame; leave space around the subject. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: BOLD, THICK digital-ink linework with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat.",
 						"people": []
+					},
+					{
+						"id": "concept-the-borrowed-cloak-01",
+						"concept": "the-borrowed-cloak-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-borrowed-cloak-01.jpg",
+						"at": "He rides back up the valley",
+						"alt": "A lone rider in the king’s red cloak in a dark valley",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -72287,6 +72716,44 @@
 						"people": [
 							"gesomun"
 						]
+					},
+					{
+						"id": "concept-red-dragon-01",
+						"concept": "red-dragon-01",
+						"ratio": 0.667,
+						"src": "/r2c/red-dragon-01.jpg",
+						"at": "At the back of the retreat",
+						"alt": "The Red Dragon, red plume against a red sky",
+						"width": 0.6,
+						"wide": true
+					},
+					{
+						"id": "concept-black-dragon-01",
+						"concept": "black-dragon-01",
+						"ratio": 0.667,
+						"src": "/r2c/black-dragon-01.jpg",
+						"at": "장군. 산 우에 뭐이 움직입네다. 많이요.",
+						"alt": "The Black Dragon in a pine wood at night, blade held low",
+						"width": 0.6,
+						"wide": true
+					},
+					{
+						"id": "concept-the-white-rider-01",
+						"concept": "the-white-rider-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-white-rider-01.jpg",
+						"at": "The one in white is a low",
+						"alt": "A man in white on a white horse, light on the slope",
+						"wide": true
+					},
+					{
+						"id": "concept-white-robed-general-at-ansi-02",
+						"concept": "white-robed-general-at-ansi-02",
+						"ratio": 1.5,
+						"src": "/r2c/white-robed-general-at-ansi-02.jpg",
+						"at": "Fame is a short leash.",
+						"alt": "The man in white with his halberd before a torchlit fortress",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -73821,6 +74288,42 @@
 							"yangmanchun"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/ansi-bow-silk.jpg?v=1794202343465"
+					},
+					{
+						"id": "concept-the-earth-mound-01",
+						"concept": "the-earth-mound-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-earth-mound-01.jpg",
+						"at": "Ansi is a hill town inside",
+						"alt": "Ansi on its hill above the cloud",
+						"wide": true
+					},
+					{
+						"id": "concept-second-emperor-night-before-ansi-01",
+						"concept": "second-emperor-night-before-ansi-01",
+						"ratio": 1.5,
+						"src": "/r2c/second-emperor-night-before-ansi-01.jpg",
+						"at": "Two summers later the emperor",
+						"alt": "The Second Emperor by a camp fire, the fortress torches far off",
+						"wide": true
+					},
+					{
+						"id": "concept-siege-of-ansi-01",
+						"concept": "siege-of-ansi-01",
+						"ratio": 2.335,
+						"src": "/r2c/siege-of-ansi-01.jpg",
+						"at": "When the wall does not",
+						"alt": "The Second Emperor on raw earth, pointing at the wall of Ansi",
+						"wide": true
+					},
+					{
+						"id": "concept-ansi-earthen-mound-b01",
+						"concept": "ansi-earthen-mound-b01",
+						"ratio": 1.5,
+						"src": "/r2c/ansi-earthen-mound-b01.jpg",
+						"at": "A few hundred men are standing",
+						"alt": "Red cloaks and banners on the mound in the firelight",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -75668,6 +76171,24 @@
 							"munduk"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/salsu-gravel-dead.jpg?v=1794202347420"
+					},
+					{
+						"id": "concept-the-retreat-salsu-01",
+						"concept": "the-retreat-salsu-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-retreat-salsu-01.jpg",
+						"at": "The Colossal River is low",
+						"alt": "Munduk in the reeds, watching an army wade the river",
+						"wide": true
+					},
+					{
+						"id": "concept-munduk-salsu-hill-b01",
+						"concept": "munduk-salsu-hill-b01",
+						"ratio": 1.5,
+						"src": "/r2c/munduk-salsu-hill-b01.jpg",
+						"at": "기다려. …기다려. 지금이다. 발이 젖었을",
+						"alt": "One raised arm on the ridge under red banners",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -80352,6 +80873,69 @@
 						],
 						"prompt": "HEEWON STYLE. Day, high-key. Haemosu, face from the portrait, stands in a small gold chariot. A cap of black crow feathers with one red sun-disc. A straight slender sun-gold sword at his hip, undrawn, no ring pommel, a god’s blade. Sky vast, chariot small. No text.",
 						"tempImage": "/temp/haemosu-crow-and-sword.jpg"
+					},
+					{
+						"id": "concept-haemosus-sun-chariot-04",
+						"concept": "haemosus-sun-chariot-04",
+						"ratio": 1.5,
+						"src": "/r2c/haemosus-sun-chariot-04.jpg",
+						"at": "On his head is a cap of",
+						"alt": "Haemosu standing in the sun chariot among the dragons",
+						"wide": true
+					},
+					{
+						"id": "concept-the-sun-stops-once-02",
+						"concept": "the-sun-stops-once-02",
+						"ratio": 1.5,
+						"src": "/r2c/the-sun-stops-once-02.jpg",
+						"at": "…멈춰라. 수레를 멈춰. …Stop. Stop",
+						"alt": "Haemosu leaning down out of a gold sky to look",
+						"wide": true
+					},
+					{
+						"id": "concept-his-robe-on-her-shoulders-01",
+						"concept": "his-robe-on-her-shoulders-01",
+						"ratio": 1.786,
+						"src": "/r2c/his-robe-on-her-shoulders-01.jpg",
+						"at": "알아요. 늦어 본 건 처음입니다. 원래 이렇게",
+						"alt": "Haemosu with a huge low sun behind him",
+						"wide": true
+					},
+					{
+						"id": "concept-sunlight-follows-yuhwa-02",
+						"concept": "sunlight-follows-yuhwa-02",
+						"ratio": 2.335,
+						"src": "/r2c/sunlight-follows-yuhwa-02.jpg",
+						"at": "Yuhwa’s ice-blue sleeve",
+						"alt": "Sunlight finding Yuhwa on the floor of a dark room",
+						"wide": true
+					},
+					{
+						"id": "concept-yuhwa-sews-by-lamplight-01",
+						"concept": "yuhwa-sews-by-lamplight-01",
+						"ratio": 2.335,
+						"src": "/r2c/yuhwa-sews-by-lamplight-01.jpg",
+						"at": "Yuhwa watches from the",
+						"alt": "Yuhwa by the open door at night, a small boy asleep behind her",
+						"wide": true
+					},
+					{
+						"id": "concept-jumong-crosses-on-turtles-01",
+						"concept": "jumong-crosses-on-turtles-01",
+						"ratio": 1.5,
+						"src": "/r2c/jumong-crosses-on-turtles-01.jpg",
+						"at": "Of old, the founder King",
+						"alt": "One tiny rider on a white track over black water",
+						"wide": true
+					},
+					{
+						"id": "concept-sun-crow-eyes-01",
+						"concept": "sun-crow-eyes-01",
+						"ratio": 2.335,
+						"src": "/r2c/sun-crow-eyes-01.jpg",
+						"at": "The bird that watches him",
+						"alt": "The three-legged sun crow on a red field",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -85978,6 +86562,79 @@
 							"/ref_hanbok_goguryeo.png"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hodong-one-shaft.jpg?v=1794202489741"
+					},
+					{
+						"id": "concept-jolbon-first-capital-01",
+						"concept": "jolbon-first-capital-01",
+						"ratio": 2.335,
+						"src": "/r2c/jolbon-first-capital-01.jpg",
+						"at": "Tabal walks him across",
+						"alt": "Jolbon under its flat mountain, cooking smoke over the roofs",
+						"wide": true
+					},
+					{
+						"id": "concept-the-arrow-at-dawn-01",
+						"concept": "the-arrow-at-dawn-01",
+						"ratio": 0.8,
+						"src": "/r2c/the-arrow-at-dawn-01.jpg",
+						"at": "For a week Tabal uses him",
+						"alt": "Jumong crouched in the grass with his bow",
+						"width": 0.6,
+						"wide": true
+					},
+					{
+						"id": "concept-jumong-shoots-from-the-saddle-01",
+						"concept": "jumong-shoots-from-the-saddle-01",
+						"ratio": 2.335,
+						"src": "/r2c/jumong-shoots-from-the-saddle-01.jpg",
+						"at": "우리 애도 셈할 줄 알디. 팔 좋아. 대청에",
+						"alt": "Jumong at full gallop, drawing on a crane",
+						"wide": true
+					},
+					{
+						"id": "concept-jumong-bow-dark-01",
+						"concept": "jumong-bow-dark-01",
+						"ratio": 2.335,
+						"src": "/r2c/jumong-bow-dark-01.jpg",
+						"at": "The pine stands a hundred",
+						"alt": "The red-wrapped bow at full draw",
+						"wide": true
+					},
+					{
+						"id": "concept-jumong-timber-hall-jolbon-01",
+						"concept": "jumong-timber-hall-jolbon-01",
+						"ratio": 1.5,
+						"src": "/r2c/jumong-timber-hall-jolbon-01.jpg",
+						"at": "그럼 대청을 하나로 하시오. 불 다섯, 지붕",
+						"alt": "Jumong and Sosuno over a map by the fire",
+						"wide": true
+					},
+					{
+						"id": "concept-haemosu-descends-buyeo-01",
+						"concept": "haemosu-descends-buyeo-01",
+						"ratio": 2.333,
+						"src": "/r2c/haemosu-descends-buyeo-01.jpg",
+						"at": "Heat in a room that had",
+						"alt": "A small sun blazing over the dark roofs of Buyeo",
+						"wide": true
+					},
+					{
+						"id": "concept-under-the-willow-in-the-rain-01",
+						"concept": "under-the-willow-in-the-rain-01",
+						"ratio": 1.786,
+						"src": "/r2c/under-the-willow-in-the-rain-01.jpg",
+						"at": "He does not ask a question.",
+						"alt": "Haemosu and Yuhwa, forehead to forehead at night",
+						"wide": true
+					},
+					{
+						"id": "concept-jumong-and-sosuno-ride-01",
+						"concept": "jumong-and-sosuno-ride-01",
+						"ratio": 2.335,
+						"src": "/r2c/jumong-and-sosuno-ride-01.jpg",
+						"at": "Jumong comes as a king",
+						"alt": "Jumong and Sosuno riding in side by side",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -88757,6 +89414,15 @@
 							"hodong"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hodong-sword-overhead.jpg?v=1794202495542"
+					},
+					{
+						"id": "concept-nakrang-drum-01",
+						"concept": "nakrang-drum-01",
+						"ratio": 2.335,
+						"src": "/r2c/nakrang-drum-01.jpg",
+						"at": "미안해. 북아. 네가 울면 집이 살았어.",
+						"alt": "The Princess of Nakrang before the red drum",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -90541,6 +91207,33 @@
 							"alchun"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/samhwarang-turn.jpg?v=1794202502909"
+					},
+					{
+						"id": "concept-the-lone-hand-01",
+						"concept": "the-lone-hand-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-lone-hand-01.jpg",
+						"at": "The room does the small",
+						"alt": "Five bowed backs round a brazier, one man upright",
+						"wide": true
+					},
+					{
+						"id": "concept-bidam-sword-practice-dawn-01",
+						"concept": "bidam-sword-practice-dawn-01",
+						"ratio": 2.333,
+						"src": "/r2c/bidam-sword-practice-dawn-01.jpg",
+						"at": "He bows the full bow, the",
+						"alt": "Bidam walking away under a storm sky, a woman in red watching from the gate",
+						"wide": true
+					},
+					{
+						"id": "concept-sunduk-deathbed-02",
+						"concept": "sunduk-deathbed-02",
+						"ratio": 2.335,
+						"src": "/r2c/sunduk-deathbed-02.jpg",
+						"at": "I shall die in such a year,",
+						"alt": "The queen speaking across a candle to her old ministers",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -97112,6 +97805,25 @@
 							"yushin"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/seung-108-mud.jpg?v=1794202523807"
+					},
+					{
+						"id": "concept-nightly-tea-01",
+						"concept": "nightly-tea-01",
+						"ratio": 1.5,
+						"src": "/r2c/nightly-tea-01.jpg",
+						"at": "Of course he comes. Yushin",
+						"alt": "Yushin and Bidam at tea between the camps, watch fires on both sides",
+						"wide": true
+					},
+					{
+						"id": "concept-mud-and-wooden-swords-01",
+						"concept": "mud-and-wooden-swords-01",
+						"ratio": 1,
+						"src": "/r2c/mud-and-wooden-swords-01.jpg",
+						"at": "The yard after rain. Two",
+						"alt": "Two hwarang crossing blades in the mud, blue against purple",
+						"width": 0.8,
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -102437,6 +103149,52 @@
 							"bidam"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/bidam-nakdong-sutra.jpg?v=1794202539183"
+					},
+					{
+						"id": "concept-bidam-night-waterfall-02",
+						"concept": "bidam-night-waterfall-02",
+						"ratio": 0.667,
+						"src": "/r2c/bidam-night-waterfall-02.jpg",
+						"at": "Shirt off. Beads. The river.",
+						"alt": "A man standing in a night river, his back to us",
+						"width": 0.6,
+						"wide": true
+					},
+					{
+						"id": "concept-bidam-falling-star-01",
+						"concept": "bidam-falling-star-01",
+						"ratio": 2.335,
+						"src": "/r2c/bidam-falling-star-01.jpg",
+						"at": "Not a shooting star. Those",
+						"alt": "Bidam looking up at a falling star",
+						"wide": true
+					},
+					{
+						"id": "concept-yushin-burning-kite-02",
+						"concept": "yushin-burning-kite-02",
+						"ratio": 1.5,
+						"src": "/r2c/yushin-burning-kite-02.jpg",
+						"at": "올려 보아라. 하늘이 마음을 바꿨다 — 아니면",
+						"alt": "A ball of fire over the torch-lit wall, Yushin watching it",
+						"wide": true
+					},
+					{
+						"id": "concept-yushin-at-chungwans-gate-01",
+						"concept": "yushin-at-chungwans-gate-01",
+						"ratio": 1.5,
+						"src": "/r2c/yushin-at-chungwans-gate-01.jpg",
+						"at": "Twenty-one, drunk, and",
+						"alt": "Yushin asleep in the saddle at a gate, a lantern already lifted",
+						"wide": true
+					},
+					{
+						"id": "concept-falling-star-lit-kite-01",
+						"concept": "falling-star-lit-kite-01",
+						"ratio": 1.5,
+						"src": "/r2c/falling-star-lit-kite-01.jpg",
+						"at": "He slaughtered a white",
+						"alt": "Yushin with his head bowed in smoke and embers",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -105977,6 +106735,16 @@
 							"/pl_cave.png",
 							"/ref_hanbok_silla.png"
 						]
+					},
+					{
+						"id": "concept-the-night-they-run-01",
+						"concept": "the-night-they-run-01",
+						"ratio": 0.667,
+						"src": "/r2c/the-night-they-run-01.jpg",
+						"at": "He gets the fire going",
+						"alt": "Seohyun and Manmyung on their knees face to face, two horses looking on",
+						"width": 0.6,
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -110977,6 +111745,33 @@
 							"seohyeon"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/seohyeon-older-wide.jpg?v=1794202561029"
+					},
+					{
+						"id": "concept-bidam-horse-vigil-01",
+						"concept": "bidam-horse-vigil-01",
+						"ratio": 2,
+						"src": "/r2c/bidam-horse-vigil-01.jpg",
+						"at": "원광 스님 다섯째 계율. 살생유택. 부리는",
+						"alt": "Bidam with his forehead to his horse, fires across the field",
+						"wide": true
+					},
+					{
+						"id": "concept-the-last-morning-02",
+						"concept": "the-last-morning-02",
+						"ratio": 1.5,
+						"src": "/r2c/the-last-morning-02.jpg",
+						"at": "Bidam rides out to meet",
+						"alt": "Two riders facing each other between the armies",
+						"wide": true
+					},
+					{
+						"id": "concept-snow-on-his-shoulder-04",
+						"concept": "snow-on-his-shoulder-04",
+						"ratio": 1.5,
+						"src": "/r2c/snow-on-his-shoulder-04.jpg",
+						"at": "will serve you",
+						"alt": "The young queen and her general in the snow",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -112985,6 +113780,15 @@
 						],
 						"parallel": "coronation",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/par-coro-jinduk.jpg?v=1794202561465"
+					},
+					{
+						"id": "concept-jinduk-at-the-loom-01",
+						"concept": "jinduk-at-the-loom-01",
+						"ratio": 1.5,
+						"src": "/r2c/jinduk-at-the-loom-01.jpg",
+						"at": "At night she sits at a",
+						"alt": "Queen Jinduk at the loom at night, her crown set aside",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -116673,6 +117477,24 @@
 							"chunchu"
 						],
 						"tempImage": "/temp/faraway-table-napkin.jpg"
+					},
+					{
+						"id": "concept-changan-night-01",
+						"concept": "changan-night-01",
+						"ratio": 2.335,
+						"src": "/r2c/changan-night-01.jpg",
+						"at": "Chang’an is a hundred and",
+						"alt": "Camels and hooded travellers under a huge moon, Chang’an behind",
+						"wide": true
+					},
+					{
+						"id": "concept-the-alliance-01",
+						"concept": "the-alliance-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-alliance-01.jpg",
+						"at": "삼주시대부터, 삼한과 중원은 떼려야 뗄 수",
+						"alt": "Chunchu at the foot of a long stair, holding his letter up to the emperor",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -120482,7 +121304,17 @@
 					"wonhyo",
 					"uisang"
 				],
-				"images": [],
+				"images": [
+					{
+						"id": "concept-wonhyos-night-01",
+						"concept": "wonhyos-night-01",
+						"ratio": 1.5,
+						"src": "/r2c/wonhyos-night-01.jpg",
+						"at": "아, 좋다. 달다. 의상아. 누가 여기 그릇을",
+						"alt": "Wonhyo in the dark, bent over a round bowl",
+						"wide": true
+					}
+				],
 				"blocks": [
 					{
 						"kind": "p",
@@ -126750,6 +127582,42 @@
 						],
 						"prompt": "Jinpyung is in his THIRTIES (not elderly) — thick black brows, BLACK MOUSTACHE, Silla crown. HEEWON STYLE day, 2:1 letterbox crop. Low three-quarter of King Jinpyung on a timber porch or hall threshold. ONE device: he holds the Bihyung charm out toward the city / an officer — sheet large and readable — FULL Bihyung charm from the attached board: LEFT = Bihyung on a dark horse holding an orange fox by the scruff; RIGHT = FOUR vertical readable hanja columns 聖帝魂生子 / 鼻荊郞室亭 / 飛馳諸鬼衆 / 此處莫留停. Aged hanji. Do NOT invent different characters. No Latin captions. Jinpyung (LEFT face) thick black brows, BLACK MOUSTACHE, Silla crown, dry royal mouth mid-order. Tiny officer or empty Surabol roofs beyond in haze. DAY GROUND on WHITE. No Latin beyond charm hanja. No watermark. Composed for 2:1 crop.",
 						"tempImage": "/temp/bh-charm-decree.jpg"
+					},
+					{
+						"id": "concept-dohwa-refuses-the-king-01",
+						"concept": "dohwa-refuses-the-king-01",
+						"ratio": 1.5,
+						"src": "/r2c/dohwa-refuses-the-king-01.jpg",
+						"at": "저는 남편이 있어요, 전하. 여자는 남편이",
+						"alt": "Dohwa standing straight before the seated king",
+						"wide": true
+					},
+					{
+						"id": "concept-kings-small-room-01",
+						"concept": "kings-small-room-01",
+						"ratio": 1.5,
+						"src": "/r2c/kings-small-room-01.jpg",
+						"at": "At night he does not sleep.",
+						"alt": "A boy folded into the corner of a bare room, light through the door",
+						"wide": true
+					},
+					{
+						"id": "concept-house-by-the-stream-01",
+						"concept": "house-by-the-stream-01",
+						"ratio": 2.335,
+						"src": "/r2c/house-by-the-stream-01.jpg",
+						"at": "Tonight his father is kneeling",
+						"alt": "A man in the stream with a small boy, a lady reading by the water",
+						"wide": true
+					},
+					{
+						"id": "concept-autumn-bluff-seorabeol-01",
+						"concept": "autumn-bluff-seorabeol-01",
+						"ratio": 2.335,
+						"src": "/r2c/autumn-bluff-seorabeol-01.jpg",
+						"at": "That is the song. Now the",
+						"alt": "A white-haired man on an autumn bluff, a young man in red beside him",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -132068,6 +132936,24 @@
 						],
 						"prompt": "Jinpyung is in his THIRTIES (not elderly) — thick black brows, BLACK MOUSTACHE, Silla crown. HEEWON STYLE day, 2:1 letterbox crop. Low three-quarter of King Jinpyung on a timber porch or hall threshold. ONE device: he holds the Bihyung charm out toward the city / an officer — sheet large and readable — FULL Bihyung charm from the attached board: LEFT = Bihyung on a dark horse holding an orange fox by the scruff; RIGHT = FOUR vertical readable hanja columns 聖帝魂生子 / 鼻荊郞室亭 / 飛馳諸鬼衆 / 此處莫留停. Aged hanji. Do NOT invent different characters. No Latin captions. Jinpyung (LEFT face) thick black brows, BLACK MOUSTACHE, Silla crown, dry royal mouth mid-order. Tiny officer or empty Surabol roofs beyond in haze. DAY GROUND on WHITE. No Latin beyond charm hanja. No watermark. Composed for 2:1 crop.",
 						"tempImage": "/temp/ys-charm-decree.jpg"
+					},
+					{
+						"id": "concept-the-ghost-bridge-01",
+						"concept": "the-ghost-bridge-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-ghost-bridge-01.jpg",
+						"at": "Here is how a miracle is",
+						"alt": "A young man on the bank at first light, the new bridge behind him",
+						"wide": true
+					},
+					{
+						"id": "concept-the-nine-storeys-01",
+						"concept": "the-nine-storeys-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-nine-storeys-01.jpg",
+						"at": "The tower goes up within",
+						"alt": "The nine-storey pagoda at night, scaffolding still at its foot",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -138380,6 +139266,15 @@
 						],
 						"prompt": "HEEWON STYLE. Night interior. An empty Korean study: timber, one lamp on a low writing table, lattice. On the wall, a tall conical steel helm with a purple plume and, beside it, a long sky-blue silk headband. No person. The objects are the subject. Tenebrist oil. No text.",
 						"tempImage": "/temp/chunchu-study-relics.jpg"
+					},
+					{
+						"id": "concept-the-coronation-654-01",
+						"concept": "the-coronation-654-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-coronation-654-01.jpg",
+						"at": "So it is done. A True Bone",
+						"alt": "The new king alone on the dais in one shaft of light",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -139370,6 +140265,15 @@
 						],
 						"parallel": "wedding",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/par-wed-bupmin.jpg?v=1794202622250"
+					},
+					{
+						"id": "concept-your-sums-are-wrong-01",
+						"concept": "your-sums-are-wrong-01",
+						"ratio": 1.5,
+						"src": "/r2c/your-sums-are-wrong-01.jpg",
+						"at": "Rain finds the eave. They",
+						"alt": "A prince and a harbour girl over the count in the rain, grain sacks beside them",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -140854,6 +141758,15 @@
 							"chunbok",
 							"gaozong"
 						]
+					},
+					{
+						"id": "concept-the-new-assembly-01",
+						"concept": "the-new-assembly-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-new-assembly-01.jpg",
+						"at": "Forty-one sons need forty-one",
+						"alt": "Euija standing in a shaft of light before his kneeling sons",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -145847,6 +146760,15 @@
 							"euija",
 							"chunbok"
 						]
+					},
+					{
+						"id": "concept-toads-in-the-pines-01",
+						"concept": "toads-in-the-pines-01",
+						"ratio": 1.5,
+						"src": "/r2c/toads-in-the-pines-01.jpg",
+						"at": "The ghost, and the trees",
+						"alt": "A guard lifting his lantern into black branches",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -146929,6 +147851,33 @@
 							"onjo"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/onjo-ten-south.jpg?v=1794202669699"
+					},
+					{
+						"id": "concept-the-white-stag-01",
+						"concept": "the-white-stag-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-white-stag-01.jpg",
+						"at": "비류. 내려. ……오마니 말 들으라우. 활",
+						"alt": "A woman bowing to a white stag, a young man with his bow held down",
+						"wide": true
+					},
+					{
+						"id": "concept-onjo-founds-wiryeseong-01",
+						"concept": "onjo-founds-wiryeseong-01",
+						"ratio": 2.335,
+						"src": "/r2c/onjo-founds-wiryeseong-01.jpg",
+						"at": "On the third day it takes",
+						"alt": "Two riders on a ridge, the river red across the plain",
+						"wide": true
+					},
+					{
+						"id": "concept-onjo-founds-baekje-01",
+						"concept": "onjo-founds-baekje-01",
+						"ratio": 2.335,
+						"src": "/r2c/onjo-founds-baekje-01.jpg",
+						"at": "People keep coming — Mahan",
+						"alt": "Onjo and a white deer above the river, a walled town beyond",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -150227,6 +151176,24 @@
 							"gyebek"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gyebek-lands-armour.jpg?v=1794202675064"
+					},
+					{
+						"id": "concept-gyebek-exile-on-tamla-02",
+						"concept": "gyebek-exile-on-tamla-02",
+						"ratio": 2.335,
+						"src": "/r2c/gyebek-exile-on-tamla-02.jpg",
+						"at": "Five years ago that would",
+						"alt": "Gyebek on the shore of Tamla, looking out to sea",
+						"wide": true
+					},
+					{
+						"id": "concept-gyebek-farewell-01",
+						"concept": "gyebek-farewell-01",
+						"ratio": 1.786,
+						"src": "/r2c/gyebek-farewell-01.jpg",
+						"at": "맞었어유? Was it right, sir?",
+						"alt": "Gyebek in armour, seated low before his wife and son",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -151870,6 +152837,24 @@
 						"alt": "Three vertical brush strokes, spaced, each a different weight, flying white.",
 						"at": "Before the principals",
 						"prompt": "Original sumi on white paper. No pasted gods. Story: three life gods as three pillars. Three vertical brush strokes, spaced, each a different weight, flying white. No figures. Monochrome. No text, no seal."
+					},
+					{
+						"id": "concept-seam-of-fire-three-realms-01",
+						"concept": "seam-of-fire-three-realms-01",
+						"ratio": 1.5,
+						"src": "/r2c/seam-of-fire-three-realms-01.jpg",
+						"at": "One river comes up vermilion,",
+						"alt": "A red river cutting through blue dark",
+						"wide": true
+					},
+					{
+						"id": "concept-lone-cloud-veil-of-rain-01",
+						"concept": "lone-cloud-veil-of-rain-01",
+						"ratio": 1.5,
+						"src": "/r2c/lone-cloud-veil-of-rain-01.jpg",
+						"at": "Ibiga is already on the",
+						"alt": "One lone cloud over an empty plain",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -153084,6 +154069,34 @@
 							"gyebek"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/tamla-pebbles-back.jpg?v=1794202711664"
+					},
+					{
+						"id": "concept-first-mountains-sword-02",
+						"concept": "first-mountains-sword-02",
+						"ratio": 1.5,
+						"src": "/r2c/first-mountains-sword-02.jpg",
+						"at": "He looks north. There is",
+						"alt": "A tiny figure on a headland over a dark sea",
+						"wide": true
+					},
+					{
+						"id": "concept-five-years-on-tamla-01",
+						"concept": "five-years-on-tamla-01",
+						"ratio": 0.667,
+						"src": "/r2c/five-years-on-tamla-01.jpg",
+						"at": "The boulder is pebbles.",
+						"alt": "Gyebek with the staff before the great boulder, his teacher sitting by",
+						"width": 0.6,
+						"wide": true
+					},
+					{
+						"id": "concept-jeju-oreum-milky-way-01",
+						"concept": "jeju-oreum-milky-way-01",
+						"ratio": 1.5,
+						"src": "/r2c/jeju-oreum-milky-way-01.jpg",
+						"at": "First night on the island.",
+						"alt": "The Milky Way over a Tamla hill",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -157833,6 +158846,69 @@
 							"/pl_dragon_palace.png"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gs-dragon-seat.jpg?v=1794295860489"
+					},
+					{
+						"id": "concept-the-dragon-king-raises-the-sea-02",
+						"concept": "the-dragon-king-raises-the-sea-02",
+						"ratio": 1.5,
+						"src": "/r2c/the-dragon-king-raises-the-sea-02.jpg",
+						"at": "웃겨 둬. 바다는 우리 거야. 먹어. Let",
+						"alt": "The Dragon King lifting a hand, the sea rising behind him",
+						"wide": true
+					},
+					{
+						"id": "concept-gusamsin-rises-01",
+						"concept": "gusamsin-rises-01",
+						"ratio": 1.5,
+						"src": "/r2c/gusamsin-rises-01.jpg",
+						"at": "나 간다. I'm going.",
+						"alt": "The Dragon Lady turning up through black water",
+						"wide": true
+					},
+					{
+						"id": "concept-gusamsin-underworld-gate-01",
+						"concept": "gusamsin-underworld-gate-01",
+						"ratio": 1.5,
+						"src": "/r2c/gusamsin-underworld-gate-01.jpg",
+						"at": "바다는 내 거야. The sea stays",
+						"alt": "The Dragon Lady looking back over her shoulder",
+						"wide": true
+					},
+					{
+						"id": "concept-the-dragon-ladys-black-flower-02",
+						"concept": "the-dragon-ladys-black-flower-02",
+						"ratio": 1.5,
+						"src": "/r2c/the-dragon-ladys-black-flower-02.jpg",
+						"at": "그럼 이름을 외우지. Then I will",
+						"alt": "The Dragon Lady alone, a flower in her palm",
+						"wide": true
+					},
+					{
+						"id": "concept-samsin-picks-a-life-flower-02",
+						"concept": "samsin-picks-a-life-flower-02",
+						"ratio": 1.5,
+						"src": "/r2c/samsin-picks-a-life-flower-02.jpg",
+						"at": "She is the one who finds",
+						"alt": "Samsin bent over small lit flowers in the dark",
+						"wide": true
+					},
+					{
+						"id": "concept-samsin-in-her-garden-02",
+						"concept": "samsin-in-her-garden-02",
+						"ratio": 2.335,
+						"src": "/r2c/samsin-in-her-garden-02.jpg",
+						"at": "She kneels in the palace",
+						"alt": "Samsin setting a seedling in the earth",
+						"wide": true
+					},
+					{
+						"id": "concept-samsin-western-flower-field-01",
+						"concept": "samsin-western-flower-field-01",
+						"ratio": 2.335,
+						"src": "/r2c/samsin-western-flower-field-01.jpg",
+						"at": "여기가 좋은가 봐. 이랑마다 걷고 숨마다",
+						"alt": "Samsin from behind among red and blue flowers",
+						"wide": true
 					}
 				],
 				"kinds": [
@@ -159954,6 +161030,24 @@
 							"/flower_evil.png"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/hlk-named-rows.jpg?v=1794293551748"
+					},
+					{
+						"id": "concept-the-children-in-the-rows-02",
+						"concept": "the-children-in-the-rows-02",
+						"ratio": 1.5,
+						"src": "/r2c/the-children-in-the-rows-02.jpg",
+						"at": "The boy looks at the end",
+						"alt": "A boy filling his basket at the end of the row",
+						"wide": true
+					},
+					{
+						"id": "concept-the-warden-at-rest-01",
+						"concept": "the-warden-at-rest-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-warden-at-rest-01.jpg",
+						"at": "The smile stays. That is",
+						"alt": "Hallakgungi lying in his flowers",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -162433,6 +163527,60 @@
 						],
 						"prompt": "HEEWON STYLE. Night. Kangrim, face from the portrait, white coat, one lamp on the floor. In his hand a skein of red silk, one loose end hanging, not tied. The string is the subject as much as the man. Crushed black. No text.",
 						"tempImage": "/temp/kangrim-red-skein.jpg"
+					},
+					{
+						"id": "concept-the-resurrection-flower-02",
+						"concept": "the-resurrection-flower-02",
+						"ratio": 1.5,
+						"src": "/r2c/the-resurrection-flower-02.jpg",
+						"at": "He looks at what the road",
+						"alt": "A young man in the flower rows, looking up",
+						"wide": true
+					},
+					{
+						"id": "concept-the-warden-lends-a-doom-flower-01",
+						"concept": "the-warden-lends-a-doom-flower-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-warden-lends-a-doom-flower-01.jpg",
+						"at": "셋이야. 섞지 마. 이건 띠를 붙잡아. 이건",
+						"alt": "Hallakgungi holding out white flowers, smiling",
+						"wide": true
+					},
+					{
+						"id": "concept-haewonmek-walks-burning-02",
+						"concept": "haewonmek-walks-burning-02",
+						"ratio": 1.5,
+						"src": "/r2c/haewonmek-walks-burning-02.jpg",
+						"at": "Someone is already walking",
+						"alt": "Haewonmek in silhouette on the night road",
+						"wide": true
+					},
+					{
+						"id": "concept-yumla-gives-judgment-01",
+						"concept": "yumla-gives-judgment-01",
+						"ratio": 1.5,
+						"src": "/r2c/yumla-gives-judgment-01.jpg",
+						"at": "The judge of the dead.",
+						"alt": "Yumla writing by one low light",
+						"wide": true
+					},
+					{
+						"id": "concept-kangrim-winds-the-red-string-01",
+						"concept": "kangrim-winds-the-red-string-01",
+						"ratio": 1.5,
+						"src": "/r2c/kangrim-winds-the-red-string-01.jpg",
+						"at": "In the coat is a skein",
+						"alt": "A reaper winding red thread by firelight",
+						"wide": true
+					},
+					{
+						"id": "concept-kangrim-reads-the-warrant-03",
+						"concept": "kangrim-reads-the-warrant-03",
+						"ratio": 1.5,
+						"src": "/r2c/kangrim-reads-the-warrant-03.jpg",
+						"at": "That is why he asks a question",
+						"alt": "Kangrim at a wooden door, his face lit by the tablet",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -165126,6 +166274,42 @@
 						],
 						"prompt": "HEEWON WEBTOON — character-introduction splash as a movie still (match the house look of hek-vine-up / hek-still-burning / hek-basin-swap / hek-flower-steal: bold manhwa ink faces, watercolor-and-oil world, crushed blacks, ONE hard practical key, monumental emptiness, few hues). A 2:1 movie frame composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Dramatic camera (low three-quarter, worm's-eye, dutch). FACE ONLY from the attached portrait(s); invent a new pose — never a standing catalogue clone. Named people LARGE in frame. No text. No watermark. Not photoreal. Not 3D. Day ground. Sulmun enormous against a pale sea, scooping black earth into a mountain with her apron; tiny oreum hills fall from holes in the cloth. FACE from attached portrait. ONE device: the apron as a dark triangle. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: BOLD, THICK digital-ink linework with real line weight — a heavy tapered black contour around the whole silhouette and the hair mass, medium lines for folds and features, fine lines only for lashes and loose strands, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat.",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/tp-sulmun-intro.jpg?v=1794285291148"
+					},
+					{
+						"id": "concept-three-gods-rise-from-tamla-01",
+						"concept": "three-gods-rise-from-tamla-01",
+						"ratio": 2.335,
+						"src": "/r2c/three-gods-rise-from-tamla-01.jpg",
+						"at": "They are not kings yet.",
+						"alt": "Three small robed figures under a peak",
+						"wide": true
+					},
+					{
+						"id": "concept-three-princes-shoot-for-the-island-02",
+						"concept": "three-princes-shoot-for-the-island-02",
+						"ratio": 1.5,
+						"src": "/r2c/three-princes-shoot-for-the-island-02.jpg",
+						"at": "…쟈는 뒷말 헐 거여. …He’s going",
+						"alt": "Three princes watching an arrow come down like a comet",
+						"wide": true
+					},
+					{
+						"id": "concept-sulmun-builds-the-mountain-01",
+						"concept": "sulmun-builds-the-mountain-01",
+						"ratio": 1.5,
+						"src": "/r2c/sulmun-builds-the-mountain-01.jpg",
+						"at": "Grandmother Sulmun. The",
+						"alt": "A woman the size of the weather, red skirt breaking into foam",
+						"wide": true
+					},
+					{
+						"id": "concept-halla-crater-above-clouds-01",
+						"concept": "halla-crater-above-clouds-01",
+						"ratio": 1.5,
+						"src": "/r2c/halla-crater-above-clouds-01.jpg",
+						"at": "Gyebek comes down off the",
+						"alt": "A crater lake above the clouds",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -166159,6 +167343,33 @@
 							"/pl_mount_halla.png"
 						],
 						"people": []
+					},
+					{
+						"id": "concept-the-warden-of-the-flower-field-01",
+						"concept": "the-warden-of-the-flower-field-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-warden-of-the-flower-field-01.jpg",
+						"at": "The sky’s garden has a",
+						"alt": "Hallakgungi on the path between lit rows of flowers",
+						"wide": true
+					},
+					{
+						"id": "concept-the-warden-gives-the-resurrection-blooms-01",
+						"concept": "the-warden-gives-the-resurrection-blooms-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-warden-gives-the-resurrection-blooms-01.jpg",
+						"at": "줄기에 손대지 마라. 다섯 — 뼈, 살,",
+						"alt": "Hallakgungi giving Jachungbi an armful of flowers",
+						"wide": true
+					},
+					{
+						"id": "concept-jachungbi-brings-the-five-grains-01",
+						"concept": "jachungbi-brings-the-five-grains-01",
+						"ratio": 1.5,
+						"src": "/r2c/jachungbi-brings-the-five-grains-01.jpg",
+						"at": "Then she brings the five",
+						"alt": "Jachungbi with the sheaves in her arms",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -168755,15 +169966,6 @@
 						"wide": true
 					},
 					{
-						"id": "concept-yushin-takes-the-charge-02",
-						"concept": "yushin-takes-the-charge-02",
-						"ratio": 1.5,
-						"src": "/r2c/yushin-takes-the-charge-02.jpg",
-						"at": "The same morning, forty",
-						"alt": "Yushin at the head of the Silla foot",
-						"wide": true
-					},
-					{
 						"id": "concept-the-phoenix-blade-at-yellow-mountain-02",
 						"concept": "the-phoenix-blade-at-yellow-mountain-02",
 						"ratio": 1.5,
@@ -171028,6 +172230,33 @@
 						"people": [
 							"yushin"
 						]
+					},
+					{
+						"id": "concept-the-night-flight-01",
+						"concept": "the-night-flight-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-night-flight-01.jpg",
+						"at": "On the river he sits in",
+						"alt": "King Euija in the bow of a boat in the dark",
+						"wide": true
+					},
+					{
+						"id": "concept-baengma-gold-sunset-01",
+						"concept": "baengma-gold-sunset-01",
+						"ratio": 1.5,
+						"src": "/r2c/baengma-gold-sunset-01.jpg",
+						"at": "(낮게) 지켜 준다고 하셨는데. (low)",
+						"alt": "A still gold river, one small figure on the bar",
+						"wide": true
+					},
+					{
+						"id": "concept-the-cup-01",
+						"concept": "the-cup-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-cup-01.jpg",
+						"at": "He pours for the Red Fowl",
+						"alt": "Euija on his knees, pouring for a standing man",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -174082,6 +175311,15 @@
 						],
 						"parallel": "coronation",
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/par-coro-pung.jpg?v=1794202822158"
+					},
+					{
+						"id": "concept-eastern-empress-water-rite-01",
+						"concept": "eastern-empress-water-rite-01",
+						"ratio": 1.5,
+						"src": "/r2c/eastern-empress-water-rite-01.jpg",
+						"at": "The empress died this summer,",
+						"alt": "The old Empress alone, seen from behind over the temple roofs",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -176467,6 +177705,15 @@
 							"/pl_mugun_fortress.png"
 						],
 						"people": []
+					},
+					{
+						"id": "concept-gesomun-icy-river-02",
+						"concept": "gesomun-icy-river-02",
+						"ratio": 2.335,
+						"src": "/r2c/gesomun-icy-river-02.jpg",
+						"at": "Gesomun lets him get halfway.",
+						"alt": "Gesomun seated at the icy river, swords beside him",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -178058,6 +179305,15 @@
 						"people": [
 							"yung"
 						]
+					},
+					{
+						"id": "concept-the-sickbed-juryu-01",
+						"concept": "the-sickbed-juryu-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-sickbed-juryu-01.jpg",
+						"at": "Sangji goes down the hill",
+						"alt": "Boksin in a dim room by one lamp",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -179129,6 +180385,43 @@
 						"people": [
 							"sangji"
 						]
+					},
+					{
+						"id": "concept-yushin-shore-dawn-02",
+						"concept": "yushin-shore-dawn-02",
+						"ratio": 1.786,
+						"src": "/r2c/yushin-shore-dawn-02.jpg",
+						"at": "The Black Tortoise has",
+						"alt": "Yushin on the shore in the haze",
+						"wide": true
+					},
+					{
+						"id": "concept-wa-fleet-sails-01",
+						"concept": "wa-fleet-sails-01",
+						"ratio": 2.335,
+						"src": "/r2c/wa-fleet-sails-01.jpg",
+						"at": "아무도 쫓지 마라. 내일 저들이 한꺼번에",
+						"alt": "Boats lying off in the evening mist",
+						"wide": true
+					},
+					{
+						"id": "concept-white-river-burning-ships-01",
+						"concept": "white-river-burning-ships-01",
+						"ratio": 2.335,
+						"src": "/r2c/white-river-burning-ships-01.jpg",
+						"at": "They burned four hundred",
+						"alt": "One figure before a burning fleet",
+						"wide": true
+					},
+					{
+						"id": "concept-black-tortoise-at-the-prow-01",
+						"concept": "black-tortoise-at-the-prow-01",
+						"ratio": 0.667,
+						"src": "/r2c/black-tortoise-at-the-prow-01.jpg",
+						"at": "대열을 지켜라. 활시위가 시작한 일을 밀물이",
+						"alt": "The Black Tortoise watching ships burn",
+						"width": 0.6,
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -180770,6 +182063,33 @@
 							"namseng"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/gsc-gold-ring.jpg?v=1794202851202"
+					},
+					{
+						"id": "concept-the-shut-gate-01",
+						"concept": "the-shut-gate-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-shut-gate-01.jpg",
+						"at": "남건아. 나를 봐라. 요하에서, 매는 누가",
+						"alt": "Namseng on his horse below a shut gate, torches on the wall",
+						"wide": true
+					},
+					{
+						"id": "concept-namseng-frozen-riverbank-01",
+						"concept": "namseng-frozen-riverbank-01",
+						"ratio": 2.333,
+						"src": "/r2c/namseng-frozen-riverbank-01.jpg",
+						"at": "Namseng gets down from",
+						"alt": "Namseng on his knees in shallow water at dusk",
+						"wide": true
+					},
+					{
+						"id": "concept-the-son-who-left-01",
+						"concept": "the-son-who-left-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-son-who-left-01.jpg",
+						"at": "Namseng breaks out of Gungnae",
+						"alt": "Namseng riding out of a fortress gate at night",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -182635,6 +183955,16 @@
 							"/chicken_dragon.png"
 						],
 						"tempImage": "/temp/hyuk-ref-dragon.jpg"
+					},
+					{
+						"id": "concept-the-kneeling-horse-01",
+						"concept": "the-kneeling-horse-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-kneeling-horse-01.jpg",
+						"at": "날개 달린 말 본 적 있어? 난 없어. ……근데",
+						"alt": "A white winged horse bowed over a glowing egg",
+						"wide": true,
+						"crop": 1.96
 					}
 				],
 				"blocks": [
@@ -184014,6 +185344,33 @@
 							"hogong"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/talhae-silla-forge.jpg?v=1794202864814"
+					},
+					{
+						"id": "concept-suro-at-the-forge-01",
+						"concept": "suro-at-the-forge-01",
+						"ratio": 2.335,
+						"src": "/r2c/suro-at-the-forge-01.jpg",
+						"at": "She names it. She always",
+						"alt": "Suro bent over the forge fire",
+						"wide": true
+					},
+					{
+						"id": "concept-the-hawk-and-the-eagle-01",
+						"concept": "the-hawk-and-the-eagle-01",
+						"ratio": 2.335,
+						"src": "/r2c/the-hawk-and-the-eagle-01.jpg",
+						"at": "So they fight the way kings",
+						"alt": "Two great birds over the harbour roofs of Gaya",
+						"wide": true
+					},
+					{
+						"id": "concept-talhae-charcoal-trick-01",
+						"concept": "talhae-charcoal-trick-01",
+						"ratio": 2.335,
+						"src": "/r2c/talhae-charcoal-trick-01.jpg",
+						"at": "Talhae does not have a",
+						"alt": "Talhae on his knees at night, digging in a yard",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -185784,6 +187141,15 @@
 						"alt": "The burial mound — King Talhae’s tomb: a round earthen mound at the foot of Mount Toham among old pines, a smith’s whetstone and lumps of charcoal at its foot",
 						"prompt": "HEEWON STYLE: Korean webtoon figures with bold tapered ink contours and drawn faces, painted into a watercolor-and-oil world; old-master tenebrist canvas for night and interiors. Movie tenebrism: 75% of the frame in deep painted shadow, one hard practical key raking the subject, crushed blacks, long shadows, three depth planes with bokeh. FULL-BLEED 2:1 movie frame composed for a 2:1 letterbox crop, nothing important at the top or bottom edge. Not photoreal, not a 3D render. No text, no lettering, no watermark. A THREE KINGDOMS ERA BURIAL MOUND, dramatic and tenebrist, not a postcard. King Talhae’s tomb: a round earthen mound at the foot of Mount Toham among old pines, a smith’s whetstone and lumps of charcoal at its foot. Night sea-fog rolling in from the east, a magpie on a branch against a moon in haze. No people except where stated. Romanticist layout: the tomb on the thirds, half the frame sky, one cloud-break or lamp as the only key, long raking shadow across the grass.",
 						"refs": []
+					},
+					{
+						"id": "concept-gyerim-forest-of-the-rooster-02",
+						"concept": "gyerim-forest-of-the-rooster-02",
+						"ratio": 2.335,
+						"src": "/r2c/gyerim-forest-of-the-rooster-02.jpg",
+						"at": "At first light Hogong walks",
+						"alt": "Two small figures under a giant tree with one light in the branches",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -186534,6 +187900,15 @@
 						"ratio": 2,
 						"nsfw": false,
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still, composed for a 2:1 letterbox crop; nothing important at the top or bottom edge. Usan cliff and sea: Isa’s ships beach wooden lions, island chief on the rock. ONE device: the cliff wall. No text. No watermark."
+					},
+					{
+						"id": "concept-usan-island-moonrise-01",
+						"concept": "usan-island-moonrise-01",
+						"ratio": 1.5,
+						"src": "/r2c/usan-island-moonrise-01.jpg",
+						"at": "Usan is an island so far",
+						"alt": "Usan rising out of a moonlit sea, small lit boats below",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -187092,6 +188467,15 @@
 						"people": [
 							"munmu"
 						]
+					},
+					{
+						"id": "concept-xue-rengui-reads-munmus-letter-01",
+						"concept": "xue-rengui-reads-munmus-letter-01",
+						"ratio": 1.786,
+						"src": "/r2c/xue-rengui-reads-munmus-letter-01.jpg",
+						"at": "그럼 사과는 제가 직접 받으러 가겠습니다.",
+						"alt": "Xue Rengui in white on deck, the red-sailed fleet behind him",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -187821,6 +189205,15 @@
 							"mojam"
 						],
 						"tempImage": "/temp/worm-mojam-ecu.jpg"
+					},
+					{
+						"id": "concept-going-south-01",
+						"concept": "going-south-01",
+						"ratio": 1.5,
+						"src": "/r2c/going-south-01.jpg",
+						"at": "In the morning the men",
+						"alt": "A young man alone in the dawn smoke",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -188683,6 +190076,15 @@
 							"/pl_stone_gate.png"
 						],
 						"people": []
+					},
+					{
+						"id": "concept-maeso-charge-02",
+						"concept": "maeso-charge-02",
+						"ratio": 2.335,
+						"src": "/r2c/maeso-charge-02.jpg",
+						"at": "And he’s gone, with his",
+						"alt": "Silla riders at full gallop against the sun",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -189327,6 +190729,15 @@
 						"people": [
 							"wonsul"
 						]
+					},
+					{
+						"id": "concept-wonsul-at-the-gate-01",
+						"concept": "wonsul-at-the-gate-01",
+						"ratio": 1.786,
+						"src": "/r2c/wonsul-at-the-gate-01.jpg",
+						"at": "Wonsul does not go home.",
+						"alt": "Wonsul before a shut gate in the snow",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -193064,6 +194475,15 @@
 						"scene": "Minimal iconic 2:1 still. Intimate medium-close. Chunchu’s hand in Munmu’s wet hair; Gotaso watching; On Gunhae’s high cap a dark shape at Chunchu’s shoulder. ONE device: the empty supper seat behind them as a black rectangle. Magenta #D8258C as lamp catch. No text. No watermark.",
 						"prompt": "HEEWON STYLE. Minimal iconic 2:1 still composed for a 2:1 letterbox crop. INTRO-CARD look. Intimate medium-close. Chunchu's hand in Munmu's wet hair; Gotaso watching close; On Gunhae's high cap a dark shape at Chunchu's shoulder. ONE device: the empty supper seat behind them as a black rectangle. Magenta #D8258C as lamp catch on silk — NOT a glow aura. No text. No watermark.",
 						"tempImage": "/temp/wg-you-beloved.jpg"
+					},
+					{
+						"id": "concept-the-old-architect-at-the-stream-01",
+						"concept": "the-old-architect-at-the-stream-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-old-architect-at-the-stream-01.jpg",
+						"at": "Grey topknot, a little",
+						"alt": "The old architect crouched against dark rock",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -196578,6 +197998,24 @@
 						"people": [
 							"munmu"
 						]
+					},
+					{
+						"id": "concept-maeso-riders-on-the-ridge-01",
+						"concept": "maeso-riders-on-the-ridge-01",
+						"ratio": 2.335,
+						"src": "/r2c/maeso-riders-on-the-ridge-01.jpg",
+						"at": "The army at Maeso is mostly",
+						"alt": "Riders strung along a river valley",
+						"wide": true
+					},
+					{
+						"id": "concept-the-horses-maeso-01",
+						"concept": "the-horses-maeso-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-horses-maeso-01.jpg",
+						"at": "보내 줘라. 말부터 세라. 창은 그다음이데이.",
+						"alt": "One soldier above a misty valley of horses",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -197422,6 +198860,33 @@
 						"people": [
 							"munmu"
 						]
+					},
+					{
+						"id": "concept-gibeolpo-fleet-01",
+						"concept": "gibeolpo-fleet-01",
+						"ratio": 2.335,
+						"src": "/r2c/gibeolpo-fleet-01.jpg",
+						"at": "The Silla ships belong",
+						"alt": "Tall Western ships in the bay at low sun, small boats round them",
+						"wide": true
+					},
+					{
+						"id": "concept-the-last-sea-battle-02",
+						"concept": "the-last-sea-battle-02",
+						"ratio": 1.5,
+						"src": "/r2c/the-last-sea-battle-02.jpg",
+						"at": "The third time, Siduk does",
+						"alt": "A man in a small boat facing a line of tall ships",
+						"wide": true
+					},
+					{
+						"id": "concept-the-last-sea-battle-01",
+						"concept": "the-last-sea-battle-01",
+						"ratio": 1.5,
+						"src": "/r2c/the-last-sea-battle-01.jpg",
+						"at": "나머지는 철을 잘못 맞춰 심은 밭이오. 뜨는",
+						"alt": "One lantern boat on black water",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -198073,6 +199538,24 @@
 							"/pl_eastern_palace.png"
 						],
 						"people": []
+					},
+					{
+						"id": "concept-munmu-sea-tomb-01",
+						"concept": "munmu-sea-tomb-01",
+						"ratio": 2.335,
+						"src": "/r2c/munmu-sea-tomb-01.jpg",
+						"at": "After I am gone I wish",
+						"alt": "A white-draped ship, the sea rock, a pale guardian above it",
+						"wide": true
+					},
+					{
+						"id": "concept-sinmun-flute-calm-sea-01",
+						"concept": "sinmun-flute-calm-sea-01",
+						"ratio": 1.5,
+						"src": "/r2c/sinmun-flute-calm-sea-01.jpg",
+						"at": "The flute is named Manpasikjeok,",
+						"alt": "Sinmun playing the flute on a rock, the sea flat",
+						"wide": true
 					}
 				],
 				"blocks": [
@@ -199039,6 +200522,15 @@
 							"daejoyoung"
 						],
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/scenes-yeon-balhae-lullaby.jpg?v=1794202897136"
+					},
+					{
+						"id": "concept-balhae-cave-01",
+						"concept": "balhae-cave-01",
+						"ratio": 1.786,
+						"src": "/r2c/balhae-cave-01.jpg",
+						"at": "The boy sleeps. Gulgul",
+						"alt": "A man by a small fire in a cave, a sleeping boy in his arms",
+						"wide": true
 					}
 				],
 				"blocks": [
