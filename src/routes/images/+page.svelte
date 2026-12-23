@@ -43,7 +43,6 @@
 		redo,
 		undo
 	} from '$lib/pictureEditsUi.svelte';
-	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { byId } from '$lib/people';
 	import { wikiIdQuery } from '$lib/lifeArcView';
@@ -1328,6 +1327,57 @@
 		open = shown[(i + by + shown.length) % shown.length];
 	}
 
+	/* ---- the floating dock: steps back while scrolling down, returns on scroll up or near the bottom ---- */
+	let dockAway = $state(false);
+	let lastY = 0;
+	/** The group on screen, read off the hidden headings: its name (a link for an episode) and its label section. */
+	let where = $state<{ label: string; href?: string; sub?: string }>({ label: '' });
+	let whereRaf = 0;
+	function readWhere() {
+		whereRaf = 0;
+		const line = innerHeight * 0.35;
+		let label = '';
+		let href: string | undefined;
+		let sub: string | undefined;
+		let subTop = -Infinity;
+		let labelTop = -Infinity;
+		for (const h of document.querySelectorAll<HTMLElement>('main.concept [data-where], main.concept [data-where-sub]')) {
+			const top = h.getBoundingClientRect().top;
+			if (top > line) break;
+			if (h.dataset.where != null) {
+				label = h.dataset.where;
+				href = h.dataset.href;
+				labelTop = top;
+			} else {
+				sub = h.dataset.whereSub;
+				subTop = top;
+			}
+		}
+		// a label section belongs to the group above it only
+		if (subTop < labelTop) sub = undefined;
+		if (!label && sub) [label, sub] = [sub, undefined];
+		if (label !== where.label || href !== where.href || sub !== where.sub) where = { label, href, sub };
+	}
+	function onscrollDock() {
+		const y = window.scrollY;
+		const open = document.querySelector('.dock details[open]');
+		if (!open && !document.querySelector('.dock')?.contains(document.activeElement)) {
+			if (y > lastY + 6 && y > 160) dockAway = true;
+			else if (y < lastY - 6) dockAway = false;
+		}
+		if (Math.abs(y - lastY) > 6) lastY = y;
+		if (!whereRaf) whereRaf = requestAnimationFrame(readWhere);
+	}
+	function nearBottom(e: PointerEvent) {
+		if (dockAway && e.pointerType === 'mouse' && e.clientY > innerHeight - 90) dockAway = false;
+	}
+	$effect(() => {
+		// read the caption again whenever the wall is laid out anew
+		void [order, tab, labelsOn, shown.length, ko];
+		const id = requestAnimationFrame(readWhere);
+		return () => cancelAnimationFrame(id);
+	});
+
 	/** The opened clip's player, which takes its keys first (Space, K, J, L, M, F…). */
 	let player = $state<ClipPlayer | null>(null);
 
@@ -1342,7 +1392,8 @@
 	onclick={outside}
 	onpointerup={() => (onup(), onwindowup())}
 	onpointercancel={() => (onup(), cancelDrag())}
-	onpointermove={onwindowmove}
+	onpointermove={(e) => (onwindowmove(e), nearBottom(e))}
+	onscroll={onscrollDock}
 	onkeydown={(e) => (drag && e.key === 'Escape' ? cancelDrag() : onwindowkey(e))}
 	bind:scrollY
 	bind:innerHeight={viewH}
@@ -1446,7 +1497,7 @@
 	{#if labelsOn}
 		<!-- Labels on: the wall breaks into sections, each headed by its labels, each its own masonry. -->
 		{#each sectionsOf(items) as sec (sec.key)}
-			<h3 class="label-head">{sec.label} <span class="n">{sec.items.length}</span></h3>
+			<h3 class="label-head sr-only" data-where-sub={sec.label}>{sec.label} <span class="n">{sec.items.length}</span></h3>
 			<ul class="grid" data-group={group} use:masonry={{}}>
 				{#each sec.items as a (a.key)}
 					<li data-ratio={a.ratio ?? 0.8} data-key={a.key}>
@@ -1467,11 +1518,9 @@
 {/snippet}
 
 <main class="concept">
-	<SiteNavSpace />
-
-	<header class="head">
+	<header class="sr-only">
 		<h1>{ko ? '그림' : 'Images'}</h1>
-		<p class="lede">
+		<p>
 			{#if tab === 'kings'}
 				{ko
 					? '새 이야기 「여호와의 나라」: 열왕기를 따라 솔로몬부터 바벨론 포로까지, 창조와 창세기, 출애굽, 사사 시대까지 거슬러 오르는 회상과 함께. 중요한 순간들을 그린 장면이다.'
@@ -1486,32 +1535,95 @@
 					: 'Every still in the chronicle, in the order it happened. Open one to go to its episode.'}
 			{/if}
 		</p>
-		{#if tab === 'concept' && pictureEdits.editor}
-			<a class="ko-titles" href={`${resolve('/images/korean-titles')}${editUi.enabled ? '?edit=true' : ''}`}
-				><span class="material-symbols-outlined" aria-hidden="true">translate</span>{ko ? '한글 제목 쓰기' : 'Korean titles'}</a
-			>
-		{/if}
 	</header>
 
 	{#if tabCount.stills || tabCount.concept || tab === 'kings'}
-		<div class="bar">
-			<div class="kinds" role="tablist">
-				<button type="button" role="tab" aria-selected={tab === 'stills'} onclick={() => setTab('stills')}>
-					{ko ? '장면' : 'Stills'} <span class="n">{tabCount.stills}</span>
-				</button>
-				<button type="button" role="tab" aria-selected={tab === 'concept'} onclick={() => setTab('concept')}>
-					{ko ? '콘셉트' : 'Concept'} <span class="n">{tabCount.concept}</span>
-				</button>
-				<button type="button" role="tab" aria-selected={tab === 'kings'} onclick={() => setTab('kings')}>
-					{ko ? '여호와의 나라' : 'Kingdom of the Lord'} <span class="n">{tabCount.kings}</span>
-				</button>
-			</div>
+		<!-- The controls float over the wall in one glass pill: the tabs, search and View, which holds
+		     the rest. It steps back while scrolling down and returns on scroll up or near the bottom edge. -->
+		<div class="dock" class:away={dockAway} role="toolbar" aria-label={ko ? '그림 도구' : 'Picture tools'} tabindex="-1" onfocusin={() => (dockAway = false)} onpointerenter={() => (dockAway = false)}>
+			{#if where.label}
+				<p class="where">
+					{#if where.href}<a href={where.href}>{where.label}</a>{:else}<span>{where.label}</span>{/if}
+					{#if where.sub}<span class="where-sub">{where.sub}</span>{/if}
+				</p>
+			{/if}
+			<div class="bar">
+				<div class="kinds" role="tablist" aria-label={ko ? '그림 갈래' : 'Kinds of picture'}>
+					<button type="button" role="tab" aria-selected={tab === 'stills'} onclick={() => setTab('stills')}>
+						{ko ? '장면' : 'Stills'} <span class="n">{tabCount.stills}</span>
+					</button>
+					<button type="button" role="tab" aria-selected={tab === 'concept'} onclick={() => setTab('concept')}>
+						{ko ? '콘셉트' : 'Concept'} <span class="n">{tabCount.concept}</span>
+					</button>
+					<button type="button" role="tab" aria-selected={tab === 'kings'} onclick={() => setTab('kings')}>
+						<span class="long">{ko ? '여호와의 나라' : 'Kingdom of the Lord'}</span><span class="short">{ko ? '여호와' : 'Kingdom'}</span>
+						<span class="n">{tabCount.kings}</span>
+					</button>
+				</div>
 
-			<div class="tools">
-				<label class="field search">
+				<label class="search" class:filled={!!query}>
 					<span class="material-symbols-outlined" aria-hidden="true">search</span>
 					<input type="search" placeholder={ko ? '찾기' : 'Search'} aria-label={ko ? '그림 찾기' : 'Search pictures'} bind:value={query} />
 				</label>
+
+				{#if pictureEdits.editor}
+					<div class="history" role="group" aria-label={ko ? '되돌리기' : 'History'}>
+						<button
+							type="button"
+							class="icon-btn"
+							disabled={!pictureEdits.past.length}
+							title={pictureEdits.past.length ? `${ko ? '되돌리기' : 'Undo'}: ${pictureEdits.past.at(-1)?.label} (⌘Z)` : ko ? '되돌릴 것이 없다' : 'Nothing to undo'}
+							aria-label={ko ? '되돌리기' : 'Undo'}
+							onclick={undoStep}
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">undo</span>
+						</button>
+						<button
+							type="button"
+							class="icon-btn"
+							disabled={!pictureEdits.future.length}
+							title={pictureEdits.future.length ? `${ko ? '다시 하기' : 'Redo'}: ${pictureEdits.future.at(-1)?.label} (⇧⌘Z)` : ko ? '다시 할 것이 없다' : 'Nothing to redo'}
+							aria-label={ko ? '다시 하기' : 'Redo'}
+							onclick={redoStep}
+						>
+							<span class="material-symbols-outlined" aria-hidden="true">redo</span>
+						</button>
+						<span
+							class="saved"
+							class:busy={pictureEdits.saving || pictureEdits.pending}
+							class:bad={!!pictureEdits.error || !pictureEdits.canSave}
+							title={pictureEdits.error || (!pictureEdits.canSave ? 'This server cannot save yet. Your edits are kept in this browser and sent once it can.' : '')}
+						>
+							{#if !pictureEdits.canSave}
+								{pictureEdits.pending
+									? ko
+										? `이 브라우저에 ${pictureEdits.pending}개 보관`
+										: `${pictureEdits.pending} kept in this browser`
+									: ko
+										? '저장 안 됨'
+										: 'Not saving'}
+							{:else if pictureEdits.error}
+								{ko ? '저장 실패, 다시 시도' : 'Save failed, retrying'}
+							{:else if pictureEdits.saving || pictureEdits.pending}
+								{ko ? '저장 중' : 'Saving'}
+							{:else if pictureEdits.past.length}
+								{ko ? '저장됨' : 'Saved'}
+							{/if}
+						</span>
+					</div>
+				{/if}
+
+
+				<details class="pop view">
+					<summary class:on={filtersOn || labelsOn} aria-label={ko ? '보기와 거르기' : 'View and filter'}>
+						<span class="material-symbols-outlined" aria-hidden="true">tune</span>
+						<span class="view-word">{ko ? '보기' : 'View'}</span>
+						{#if filtersOn + labelsOn}<b>{filtersOn + labelsOn}</b>{/if}
+					</summary>
+					<div class="panel">
+						<section>
+							<h2 class="panel-head">{ko ? '정렬' : 'Order'}</h2>
+							<div class="panel-row">
 				<label class="field">
 					<span>{ko ? '정렬' : 'Order'}</span>
 					<select bind:value={order} aria-label={ko ? '정렬' : 'Order'}>
@@ -1532,11 +1644,10 @@
 					</div>
 				{/if}
 
-				<details class="pop">
-					<summary class:on={filtersOn}>
-						{ko ? '거르기' : 'Filter'}{#if filtersOn}<b>{filtersOn}</b>{/if}
-					</summary>
-					<div class="panel">
+							</div>
+						</section>
+						<section class="filters">
+							<h2 class="panel-head">{ko ? '거르기' : 'Filter'}</h2>
 						<label>
 							<span>{tab !== 'stills' ? (ko ? '모델' : 'Model') : ko ? '출처' : 'Source'}</span>
 							<select bind:value={source} class:on={source}>
@@ -1612,9 +1723,10 @@
 								{ko ? '모두 지우기' : 'Clear all'} <span class="n">{picked.length}</span>
 							</button>
 						{/if}
-					</div>
-				</details>
-
+						</section>
+						<section>
+							<h2 class="panel-head">{ko ? '보이기' : 'Show'}</h2>
+							<div class="panel-row">
 				<button
 					type="button"
 					class="tool-btn"
@@ -1639,67 +1751,26 @@
 					</button>
 				{/if}
 
-				<details class="pop">
-					<summary class:on={labelsOn}>
-						{ko ? '이름표' : 'Labels'}{#if labelsOn}<b>{labelsOn}</b>{/if}
-					</summary>
-					<div class="panel">
+							</div>
+						</section>
+						<section>
+							<h2 class="panel-head">{ko ? '이름표' : 'Labels'}</h2>
 						{#each LABEL_KEYS as k (k.id)}
 							<label class="opt">
 								<input type="checkbox" bind:checked={labels[k.id]} onchange={remember} />
 								<span class="what">{ko ? k.ko : k.en}<small>{ko ? k.hintKo : k.hint}</small></span>
 							</label>
 						{/each}
-					</div>
-				</details>
-
-				{#if pictureEdits.editor}
-					<div class="history" role="group" aria-label={ko ? '되돌리기' : 'History'}>
-						<button
-							type="button"
-							class="icon-btn"
-							disabled={!pictureEdits.past.length}
-							title={pictureEdits.past.length ? `${ko ? '되돌리기' : 'Undo'}: ${pictureEdits.past.at(-1)?.label} (⌘Z)` : ko ? '되돌릴 것이 없다' : 'Nothing to undo'}
-							aria-label={ko ? '되돌리기' : 'Undo'}
-							onclick={undoStep}
-						>
-							<span class="material-symbols-outlined" aria-hidden="true">undo</span>
-						</button>
-						<button
-							type="button"
-							class="icon-btn"
-							disabled={!pictureEdits.future.length}
-							title={pictureEdits.future.length ? `${ko ? '다시 하기' : 'Redo'}: ${pictureEdits.future.at(-1)?.label} (⇧⌘Z)` : ko ? '다시 할 것이 없다' : 'Nothing to redo'}
-							aria-label={ko ? '다시 하기' : 'Redo'}
-							onclick={redoStep}
-						>
-							<span class="material-symbols-outlined" aria-hidden="true">redo</span>
-						</button>
-						<span
-							class="saved"
-							class:busy={pictureEdits.saving || pictureEdits.pending}
-							class:bad={!!pictureEdits.error || !pictureEdits.canSave}
-							title={pictureEdits.error || (!pictureEdits.canSave ? 'This server cannot save yet. Your edits are kept in this browser and sent once it can.' : '')}
-						>
-							{#if !pictureEdits.canSave}
-								{pictureEdits.pending
-									? ko
-										? `이 브라우저에 ${pictureEdits.pending}개 보관`
-										: `${pictureEdits.pending} kept in this browser`
-									: ko
-										? '저장 안 됨'
-										: 'Not saving'}
-							{:else if pictureEdits.error}
-								{ko ? '저장 실패, 다시 시도' : 'Save failed, retrying'}
-							{:else if pictureEdits.saving || pictureEdits.pending}
-								{ko ? '저장 중' : 'Saving'}
-							{:else if pictureEdits.past.length}
-								{ko ? '저장됨' : 'Saved'}
-							{/if}
-						</span>
-					</div>
-				{/if}
-
+						</section>
+						{#if (tab === 'concept' && pictureEdits.editor) || (dev && tab === 'concept') || (editUi.enabled && tab === 'stills')}
+							<section>
+								<h2 class="panel-head">{ko ? '편집' : 'Editing'}</h2>
+								<div class="panel-row">
+									{#if tab === 'concept' && pictureEdits.editor}
+										<a class="tool-btn" href={`${resolve('/images/korean-titles')}${editUi.enabled ? '?edit=true' : ''}`}
+											><span class="material-symbols-outlined" aria-hidden="true">translate</span>{ko ? '한글 제목 쓰기' : 'Korean titles'}</a
+										>
+									{/if}
 				{#if dev && tab === 'concept'}
 					<button
 						type="button"
@@ -1728,6 +1799,11 @@
 						</button>
 					{/if}
 				{/if}
+								</div>
+							</section>
+						{/if}
+					</div>
+				</details>
 			</div>
 		</div>
 	{/if}
@@ -1756,7 +1832,7 @@
 		})}
 	{:else if order === 'nation' && layout === 'columns'}
 		{#each blocks as b (b.key)}
-			<h2 class="ep">{b.label} {#if b.span}<span class="ep-year">{b.span}</span>{/if}</h2>
+			<h2 class="ep sr-only" data-where={b.label}>{b.label} {#if b.span}<span class="ep-year">{b.span}</span>{/if}</h2>
 			{#if b.cols.length}
 				<div class="cols" style:--n={b.cols.length}>
 					{#each b.cols as c (c.id)}
@@ -1778,15 +1854,19 @@
 		{/each}
 	{:else if order === 'theme' || order === 'nation' || order === 'person'}
 		{#each budget(tagged) as g (g.key)}
-			<h2 class="ep">{g.label} <span class="ep-year">{g.items.length}</span></h2>
+			<h2 class="ep sr-only" data-where={g.label}>{g.label} <span class="ep-year">{g.items.length}</span></h2>
 			{@render wall(g.items, g.key)}
 		{/each}
 	{:else}
 		{#each budget(groups) as g (g.key)}
 			{#if order === 'episode'}
-				<h2 class="ep">
+				<h2
+					class="ep sr-only"
+					data-where={g.ep ? (ko && g.ep.ko ? g.ep.ko : g.ep.title) : ko ? '회차 미정' : 'No episode yet'}
+					data-href={g.ep ? `${resolve(READ_PATH)}?${EP_QUERY}=${g.ep.slug}` : undefined}
+				>
 					{#if g.ep}
-						<a href={`${resolve(READ_PATH)}?${EP_QUERY}=${g.ep.slug}`}>{ko && g.ep.ko ? g.ep.ko : g.ep.title}</a>
+						{ko && g.ep.ko ? g.ep.ko : g.ep.title}
 						<span class="ep-year">{g.ep.year}</span>
 					{:else}
 						{ko ? '회차 미정' : 'No episode yet'}
@@ -2260,50 +2340,10 @@
 	}
 
 	/* Everything but the wall keeps a margin; the pictures run edge to edge. */
-	.head,
-	.ep,
 	.none,
 	.empty {
 		margin-inline: clamp(0.6rem, 1.2vw, 1.1rem);
-	}
-
-	.head {
-		max-width: 44rem;
-	}
-
-	h1 {
-		margin: 1.5rem 0 0.3rem;
-		font-family: var(--serif);
-		font-size: 1.35rem;
-		font-weight: 500;
-		line-height: 1.05;
-		letter-spacing: var(--tracking-display);
-		color: var(--fg-strong);
-	}
-
-	.ko-titles {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3rem;
-		margin-top: 0.5rem;
-		font-family: var(--ui);
-		font-size: 0.78rem;
-		color: var(--fg-dim);
-		text-decoration: none;
-	}
-	.ko-titles:hover {
-		color: var(--fg-strong);
-	}
-	.ko-titles .material-symbols-outlined {
-		font-size: 1rem;
-	}
-
-	.lede {
-		margin: 0;
-		font-family: var(--serif);
-		font-size: 0.86rem;
-		line-height: 1.55;
-		color: var(--fg-dim);
+		padding-top: 4.5rem;
 	}
 
 	/* A black page, whatever the site's theme: the pictures are the light. */
@@ -2328,59 +2368,6 @@
 		background: #000;
 	}
 
-	/* The bar: kinds on the left as plain words, the few controls on the right. */
-	.bar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.6rem 1.5rem;
-		margin: 1rem clamp(0.6rem, 1.2vw, 1.1rem) 0;
-		padding-bottom: 0.55rem;
-		border-bottom: 1px solid var(--hairline);
-		font-family: var(--ui);
-		font-size: 0.74rem;
-	}
-
-	.kinds {
-		display: flex;
-		gap: 1.1rem;
-	}
-
-	.kinds button {
-		padding: 0.15rem 0;
-		border: 0;
-		border-bottom: 1px solid transparent;
-		background: none;
-		color: var(--fg-dim);
-		font: inherit;
-		cursor: pointer;
-		transition: color 160ms ease;
-	}
-
-	.kinds button:hover {
-		color: var(--fg-strong);
-	}
-
-	.kinds button[aria-selected='true'] {
-		border-bottom-color: var(--fg-strong);
-		color: var(--fg-strong);
-	}
-
-	.kinds .n {
-		margin-left: 0.2rem;
-		opacity: 0.55;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.tools {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.4rem 1.3rem;
-		color: var(--fg-dim);
-	}
-
 	.field {
 		display: inline-flex;
 		align-items: baseline;
@@ -2392,7 +2379,6 @@
 		color: var(--fg-faint);
 	}
 
-	.tools select,
 	.panel select {
 		padding: 0.1rem 0.15rem;
 		border: 0;
@@ -2411,7 +2397,7 @@
 		background: rgb(255 255 255 / 0.04);
 	}
 
-	.tools > .field select {
+	.panel .field select {
 		padding: 0.2rem 0.5rem;
 		border: 1px solid rgb(255 255 255 / 0.28);
 		border-radius: var(--radius-pill);
@@ -2436,7 +2422,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 
-	.tools option {
+	.panel option {
 		background: #111;
 		color: #eee;
 	}
@@ -2466,74 +2452,33 @@
 		position: relative;
 	}
 
-	.pop > summary {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 0.35rem;
-		padding: 0.2rem 0.7rem;
-		border: 1px solid rgb(255 255 255 / 0.28);
-		border-radius: var(--radius-pill);
-		list-style: none;
-		cursor: pointer;
-		color: var(--fg-dim);
-		transition: color 160ms ease, border-color 160ms ease;
-	}
-
-	.pop > summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.pop > summary::after {
-		content: '';
-		width: 0.32rem;
-		height: 0.32rem;
-		border-right: 1px solid currentColor;
-		border-bottom: 1px solid currentColor;
-		rotate: 45deg;
-		translate: 0 -0.12rem;
-		transition: rotate 180ms ease;
-	}
-
-	.pop[open] > summary::after {
-		rotate: 225deg;
-		translate: 0 0.06rem;
-	}
-
-	.pop > summary:hover,
-	.pop[open] > summary,
-	.pop > summary.on {
-		color: var(--fg-strong);
-		border-color: rgb(255 255 255 / 0.55);
-	}
-
-	.pop > summary b {
-		min-width: 1.05rem;
-		padding: 0 0.3rem;
-		border-radius: var(--radius-pill);
-		background: rgb(255 255 255 / 0.16);
-		font-size: 0.64rem;
-		font-weight: 500;
-		line-height: 1.25rem;
-		text-align: center;
-	}
-
 	.panel {
 		position: absolute;
 		z-index: 30;
-		top: calc(100% + 0.6rem);
-		right: 0;
+		bottom: calc(100% + 0.6rem);
+		right: -0.35rem;
 		display: grid;
-		gap: 0.7rem;
-		min-width: 15rem;
-		max-width: calc(100vw - 2rem);
-		max-height: min(70vh, 34rem);
+		gap: 1rem;
+		width: min(26rem, calc(100vw - 1.5rem));
+		max-height: min(72dvh, 40rem);
 		overflow: auto;
-		padding: 0.9rem 1rem;
-		/* clearly bounded on the black wall: a lighter panel, a firm edge */
-		border: 1px solid rgb(255 255 255 / 0.32);
-		border-radius: 10px;
-		background: #1f1e1c;
-		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.9), 0 18px 40px rgb(0 0 0 / 0.7);
+		overscroll-behavior: contain;
+		padding: 0.95rem 1rem 1.05rem;
+		border-radius: 16px;
+		background: rgb(22 20 18 / 0.9);
+		backdrop-filter: blur(22px) saturate(1.3);
+		-webkit-backdrop-filter: blur(22px) saturate(1.3);
+		box-shadow:
+			inset 0 0 0 1px rgb(255 255 255 / 0.1),
+			0 24px 60px -12px rgb(0 0 0 / 0.75);
+		transform-origin: bottom right;
+		transition:
+			opacity 160ms ease,
+			transform 200ms var(--ease-out-strong);
+		@starting-style {
+			opacity: 0;
+			transform: scale(0.97) translateY(6px);
+		}
 	}
 
 	.panel label {
@@ -2644,14 +2589,6 @@
 		color: var(--fg-strong);
 	}
 
-	.ep a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.ep a:hover {
-		text-decoration: underline;
-	}
 
 	.ep-year,
 	.when {
@@ -2669,7 +2606,8 @@
 	/* The wall is laid out by the masonry action: each tile sits at its own left/top. */
 	.grid {
 		position: relative;
-		margin: 0.9rem 0 0;
+		/* one wall from the top edge, groups joined with no gap (their names float in the caption) */
+		margin: 0;
 		padding: 0;
 		list-style: none;
 		background: #000;
@@ -3259,38 +3197,380 @@
 		opacity: 0.35;
 	}
 
-	.field.search {
-		gap: 0.3rem;
-	}
-
-	.field.search .material-symbols-outlined {
-		font-size: 1rem;
-		opacity: 0.7;
-	}
-
-	.field.search input {
-		width: 8rem;
-		padding: 0.25rem 0;
-		border: 0;
-		background: none;
-		color: inherit;
-		font: inherit;
-		outline: none;
-	}
-
 	.tool-btn {
-		padding: 0.3rem 0.7rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.38rem 0.75rem;
 		border: 1px solid var(--hairline);
 		border-radius: 999px;
 		background: none;
-		color: inherit;
+		color: var(--fg-dim);
 		font: inherit;
-		font-size: 0.74rem;
+		font-size: 0.76rem;
+		text-decoration: none;
 		cursor: pointer;
+		transition:
+			color 140ms ease,
+			border-color 140ms ease,
+			background-color 140ms ease,
+			transform 140ms var(--ease-out-strong);
+	}
+	.tool-btn .material-symbols-outlined {
+		font-size: 1rem;
+	}
+	.tool-btn:active {
+		transform: scale(0.97);
+	}
+	.tool-btn.on {
+		border-color: rgb(217 172 84 / 0.6);
+		background: rgb(217 172 84 / 0.12);
+		color: var(--fg-strong);
 	}
 
-	.tool-btn.on {
-		border-color: currentColor;
+	/* ---- the dock: one glass pill floating over the wall, bottom centre ---- */
+	.concept {
+		--ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+		--glass: rgb(16 14 12 / 0.7);
+	}
+	.sr-only {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: 0 !important;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+	/* the hidden group headings stay where their group starts, so the caption can read them */
+	.ep.sr-only,
+	.label-head.sr-only {
+		position: relative !important;
+		display: block;
+	}
+	.dock {
+		position: fixed;
+		z-index: 35;
+		left: 50%;
+		bottom: calc(var(--tabbar-space, 0px) + max(1rem, env(safe-area-inset-bottom, 0px)));
+		translate: -50% 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.45rem;
+		max-width: calc(100vw - 22rem);
+		font-family: var(--ui);
+		transition:
+			transform 320ms var(--ease-out-strong),
+			opacity 240ms ease;
+	}
+	.dock.away {
+		transform: translateY(calc(100% + 1.5rem));
+		opacity: 0;
+		transition:
+			transform 360ms cubic-bezier(0.32, 0.72, 0, 1),
+			opacity 300ms ease;
+	}
+	.dock.away .where {
+		/* the caption stays while the pill steps back: it is what tells you where you are */
+		transform: translateY(calc(-100% - 1rem));
+	}
+	.where {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		max-width: 100%;
+		margin: 0;
+		padding: 0.28rem 0.75rem;
+		border-radius: 999px;
+		background: var(--glass);
+		backdrop-filter: blur(16px) saturate(1.3);
+		-webkit-backdrop-filter: blur(16px) saturate(1.3);
+		box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+		color: var(--fg-strong);
+		font-family: var(--serif);
+		font-size: 0.82rem;
+		white-space: nowrap;
+		transition: transform 320ms var(--ease-out-strong);
+	}
+	.where > :first-child {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.where a {
+		color: inherit;
+		text-decoration: none;
+	}
+	.where a:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+	.where-sub {
+		font-family: var(--ui);
+		font-size: 0.7rem;
+		color: var(--fg-dim);
+	}
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		max-width: 100%;
+		padding: 0.3rem;
+		border-radius: 999px;
+		background: var(--glass);
+		backdrop-filter: blur(20px) saturate(1.4);
+		-webkit-backdrop-filter: blur(20px) saturate(1.4);
+		box-shadow:
+			inset 0 0 0 1px rgb(255 255 255 / 0.09),
+			0 18px 48px -14px rgb(0 0 0 / 0.7);
+		font-size: 0.78rem;
+		color: var(--fg-dim);
+	}
+	.kinds {
+		display: flex;
+		flex: 0 0 auto;
+		gap: 0.1rem;
+	}
+	.kinds button,
+	.view > summary,
+	.search {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		height: 2.2rem;
+		padding: 0 0.85rem;
+		border: 0;
+		border-radius: 999px;
+		background: none;
+		color: var(--fg-dim);
+		font: inherit;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			color 140ms ease,
+			background-color 160ms ease,
+			transform 140ms var(--ease-out-strong);
+	}
+	.kinds button:active,
+	.view > summary:active {
+		transform: scale(0.97);
+	}
+	.kinds button[aria-selected='true'] {
+		background: rgb(255 255 255 / 0.14);
+		color: var(--fg-strong);
+	}
+	.kinds .n {
+		opacity: 0.5;
+		font-size: 0.7rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.kinds .short {
+		display: none;
+	}
+	.search {
+		flex: 0 1 auto;
+		min-width: 0;
+		padding: 0 0.7rem;
+		background: rgb(255 255 255 / 0.06);
+		cursor: text;
+	}
+	.search .material-symbols-outlined {
+		font-size: 1.05rem;
+		opacity: 0.7;
+	}
+	.search input {
+		width: 6.5rem;
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--fg-strong);
+		font: inherit;
+		outline: none;
+		transition: width 220ms var(--ease-out-strong);
+	}
+	.search:focus-within input,
+	.search.filled input {
+		width: 11rem;
+	}
+	.search:focus-within {
+		box-shadow: inset 0 0 0 1px rgb(217 172 84 / 0.55);
+	}
+	.search input::placeholder {
+		color: var(--fg-dim);
+	}
+	.view {
+		position: relative;
+		flex: 0 0 auto;
+	}
+	.view > summary {
+		list-style: none;
+		padding: 0 0.8rem 0 0.65rem;
+	}
+	.view > summary::-webkit-details-marker {
+		display: none;
+	}
+	.view > summary .material-symbols-outlined {
+		font-size: 1.1rem;
+	}
+	.view[open] > summary,
+	.view > summary.on {
+		color: var(--fg-strong);
+		background: rgb(255 255 255 / 0.1);
+	}
+	.view > summary b {
+		min-width: 1.15rem;
+		padding: 0 0.3rem;
+		border-radius: 999px;
+		background: #d9ac54;
+		color: #1a140a;
+		font-size: 0.64rem;
+		font-weight: 600;
+		line-height: 1.15rem;
+		text-align: center;
+	}
+	.kinds button:focus-visible,
+	.view > summary:focus-visible,
+	.tool-btn:focus-visible,
+	.where a:focus-visible {
+		outline: 2px solid rgb(217 172 84 / 0.85);
+		outline-offset: 1px;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.kinds button:hover,
+		.view > summary:hover {
+			color: var(--fg-strong);
+			background: rgb(255 255 255 / 0.08);
+		}
+		.kinds button[aria-selected='true']:hover {
+			background: rgb(255 255 255 / 0.16);
+		}
+		.tool-btn:hover {
+			color: var(--fg-strong);
+			border-color: rgb(255 255 255 / 0.35);
+		}
+	}
+	.panel section {
+		display: grid;
+		gap: 0.55rem;
+	}
+	.panel .filters {
+		grid-template-columns: 1fr 1fr;
+		gap: 0.55rem 0.6rem;
+	}
+	.panel .filters > .panel-head,
+	.panel .filters > .clear {
+		grid-column: 1 / -1;
+	}
+	.panel .filters label > span:first-child {
+		font-size: 0.7rem;
+	}
+	.panel .filters select {
+		min-width: 0;
+	}
+	.panel-head {
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.66rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--fg-faint);
+	}
+	.panel-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.45rem;
+	}
+	.panel .field {
+		display: grid;
+		flex: 1 1 100%;
+	}
+	.panel .field > span:first-child {
+		display: none;
+	}
+	.bar .history {
+		padding: 0 0.3rem;
+	}
+	.concept:has(.view[open]) .ages {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	@media (max-width: 1100px) {
+		.dock {
+			max-width: calc(100vw - 2rem);
+		}
+		.kinds .long {
+			display: none;
+		}
+		.kinds .short {
+			display: inline;
+		}
+	}
+	@media (max-width: 720px) {
+		/* full width, above the Momal button (which sits over the tab bar's right end) */
+		.dock {
+			left: max(0.6rem, env(safe-area-inset-left, 0px));
+			right: max(0.6rem, env(safe-area-inset-right, 0px));
+			bottom: calc(var(--tabbar-space, 0px) + 4rem);
+			translate: none;
+			max-width: none;
+		}
+		.bar {
+			max-width: 100%;
+		}
+		.kinds .n,
+		.view-word {
+			display: none;
+		}
+		.kinds button {
+			padding: 0 0.65rem;
+		}
+		.search input,
+		.search:focus-within input,
+		.search.filled input {
+			width: 100%;
+		}
+		.search {
+			flex: 1 1 auto;
+			justify-content: center;
+		}
+		/* while typing, the search takes the row from the tabs */
+		.bar:has(.search:focus-within) .kinds,
+		.bar:has(.search:focus-within) .history {
+			display: none;
+		}
+		.view > summary {
+			padding: 0 0.6rem;
+		}
+		.view {
+			position: static;
+		}
+		.bar {
+			position: relative;
+			width: 100%;
+		}
+		.panel {
+			left: 0;
+			right: 0;
+			width: auto;
+			max-height: min(62dvh, 34rem);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.dock,
+		.dock.away,
+		.where,
+		.panel {
+			transition: opacity 200ms ease;
+		}
+		.dock.away {
+			transform: none;
+		}
 	}
 
 	.tool-btn.danger {

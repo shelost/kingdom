@@ -214,3 +214,12 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
 - A download must **save**, never open a tab. A link's `download` name is ignored across origins, so `saveFile` (`src/lib/saveFile.ts`) fetches the file and saves a blob. It fetches through our own origin, `/r2c/…` and `/r2v/…` (`conceptFileHref`, `conceptVideoHref` in `src/lib/concept.ts`), because the clip bucket sends no CORS headers; dev proxies both paths in `vite.config.ts` as `vercel.json` does in a build. If the fetch fails it says so rather than opening the file.
 - **The clip player** (`src/lib/components/ClipPlayer.svelte`) replaces the browser's controls, whose grey gradient sat over the painting. A glass bar inside the frame: play and pause, a scrub bar (gold), time, sound only when the clip has an audio track, loop (on by default), speed (0.25× to 2×), download, fullscreen. It fades after 2.2 s of a still mouse while playing and stays while paused, scrubbing, or focused. Keys: Space or K, J and L (a second), comma and period (a frame, paused), M, F, `<` and `>`, 0. Arrows stay with the viewer for the next picture, except on the focused scrub bar. On a phone a tap shows or hides the bar; the buttons are 40 px. A player only: no trimming or cutting yet.
 
+
+## No headers; the controls float (2026-12-23)
+
+**CANON** (Heewon, 2026-12-23: "remove the headers make the ui and filters floating and more elegant"):
+
+- The page has no visible title, intro or group headings. They stay for screen readers and the browser tab (`.sr-only`), and the wall starts at the top edge, behind the site nav, as one wall with no gaps between groups.
+- The controls are one glass pill at the bottom centre (the **dock**): the tabs, search, and **View**, a panel holding Order, Filter, Show (Edits, Animation), Labels, and the editor's tools. A gold count on View says how many filters and labels are on. It steps down out of sight while scrolling down and returns on scroll up, on a mouse near the bottom edge, or on focus.
+- With no headings, the group on screen (By theme, By episode, By nation, By character, and a label section when labels are on) shows as a small **caption** above the dock, read off the hidden headings (`data-where`, `data-where-sub`). For an episode it links to the episode. Story order has the ages rail instead.
+- On a phone the dock runs full width above the Momal button; while you type, the search takes the row from the tabs. The Stills and Kingdom tabs share the same layout.
