@@ -53,6 +53,10 @@ Buyeo Jogo. Baekje at high tide. The north’s king dies on his own wall by a st
 - [[relic-chiljido|Seven-Branched Sword of Geunchogo]]
 - [[nation-yamato|the East]]
 
+### Often in the same episodes
+
+- [[sobi|Queen Buyeo]] (2 episodes)
+
 ## In the story (2 episodes)
 
 - The Three Kingdoms: King Gunchogo

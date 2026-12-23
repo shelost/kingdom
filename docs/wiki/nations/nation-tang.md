@@ -49,9 +49,9 @@ The empire of the west. The emperor’s armada and army — tower-ships with pla
 - The Three Kingdoms: The Crowning, Eight Great Clans, Commander Yeon, Five Tribes, High Summit
 - The Five Precepts: Yeon Namseng, The Stele
 - Iron Will: The Revolt, The Oath, Nangbi, The Morning Star
-- Goguryeo–Tang War: Emperor, Yodong, King Dongcheon, Stallion Mountain, Lord of Ansi, Eulji Mundeok
+- Goguryeo–Tang War: Emperor, Yodong, King Dongcheon, Stallion Mountain, Lord of Ansi, Eulji Mundeok, Hodong
 - The Chunchu Era: Gi, Suro, Seung, Queen Jinduk, Wa, Tang, Wonhyo, Royal Secretariat
-- Haedong Jeungja: Lady Ungo, Hungsu, Gyebek
+- Haedong Jeungja: Lady Ungo, Hungsu
 - The Fall of Baekje: Hwangsan Field, Buyeo Euija, Kim Chunchu, King Pungjang, Echi, Snake River
 - The Fall of Goguryeo: Kim Jinju, White River, Yeon Namsan
 - Silla-Tang War: Alji, Xue Rengui, Go Anseung, Stone Gate, Dangun, Munmu, Maeso, Gibulpo

@@ -69,8 +69,8 @@ Queen consort — Gyogi’s mother. Gyogi’s mother — the true Baekje sleeve 
 - [[eldersatek|Elder Satek]] (3 episodes)
 - [[euija|King Euija]] (3 episodes)
 - [[gyebek|Gyebek]] (3 episodes)
+- [[queenwon|Queen Won]] (3 episodes)
 - [[sabi|Sabi]] (3 episodes)
-- [[yung|Prince Yung]] (3 episodes)
 
 ## In the story (3 episodes)
 

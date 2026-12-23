@@ -35,11 +35,11 @@ The spear. The weapon that actually wins the battles. Every army of the age is m
 - [[nation-yamato|the East]]
 - [[era-three|Three Kingdoms]]
 
-## In the story (27 episodes)
+## In the story (28 episodes)
 
 - The Three Kingdoms: Jade Gate Valley, High Summit
 - The Five Precepts: Sadaham, Munhee, Momal
-- Iron Will: Jukjuk, The Revolt
+- Iron Will: Jukjuk, The Revolt, The Oath
 - Goguryeo–Tang War: Yodong, King Dongcheon, Stallion Mountain, Lord of Ansi, Jumong
 - The Chunchu Era: Seung, Jeon, Gyul, Royal Secretariat, Kim Yongsu, Jahee
 - Haedong Jeungja: Onjo, Hungsu, Gyebek

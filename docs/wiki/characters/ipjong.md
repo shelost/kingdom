@@ -50,8 +50,18 @@ Beopheung’s brother — the father who never wore the crown his sons would.
 - [[jinheung|Kim Sumek]]
 - [[sukhuljong|Prince Suul]]
 
-## In the story (1 episode)
+### Often in the same episodes
 
+- [[dodo|Dodo]] (2 episodes)
+- [[hwarang|The Hwarang]] (2 episodes)
+- [[hwarang_yard|Hwarang Yard]] (2 episodes)
+- [[jinheung|Kim Sumek]] (2 episodes)
+- [[muryuk|Kim Muryuk]] (2 episodes)
+- [[relic-muryuk-cone-helm|Cone Helmet of Muryuk]] (2 episodes)
+
+## In the story (2 episodes)
+
+- The Three Kingdoms: King Jinhung
 - The Chunchu Era: Seohyun
 
 ## Rules

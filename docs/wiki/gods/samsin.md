@@ -72,11 +72,11 @@ Goddess of Life & Birth. Was the Sky Princess. Beat the Dragon Lady. Opens the b
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (5 episodes)
+- [[mari|Mari]] (4 episodes)
 - [[daebyeol|Daebyul]] (3 episodes)
 - [[daeya|Daeya]] (3 episodes)
 - [[gotaso|Gotaso]] (3 episodes)
 - [[kangrim|Kangrim]] (3 episodes)
-- [[living_world|Living World]] (3 episodes)
 
 ## In the story (9 episodes)
 

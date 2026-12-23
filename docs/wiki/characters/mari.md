@@ -38,17 +38,17 @@ Counted the quiet gate, then the ridge — held in the Pine Kingdom until the sh
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (9 episodes)
-- [[surabol|Surabol]] (9 episodes)
-- [[yushin|Kim Yushin]] (9 episodes)
+- [[chunchu|King Muyeol]] (10 episodes)
+- [[surabol|Surabol]] (10 episodes)
+- [[yushin|Kim Yushin]] (10 episodes)
+- [[munmu|King Munmu]] (9 episodes)
 - [[gesomun|Yeon Gesomun]] (8 episodes)
-- [[munmu|King Munmu]] (8 episodes)
-- [[hwadeok|Bul]] (7 episodes)
+- [[hwarang|The Hwarang]] (8 episodes)
 
-## In the story (19 episodes)
+## In the story (20 episodes)
 
 - The Three Kingdoms: Five Tribes
-- The Five Precepts: Bupmin, Sadaham
+- The Five Precepts: Bupmin, Sadaham, Gotaso
 - Iron Will: Jukjuk, The Oath
 - Goguryeo–Tang War: Stallion Mountain, Haemosu, Jumong
 - The Chunchu Era: Seohyun, Bihyung, Kim Yongsu

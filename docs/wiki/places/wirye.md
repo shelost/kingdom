@@ -39,6 +39,10 @@ City / Fortress. Baekje’s first capital, founded by Onjo — and by the 640s t
 - [[onjo|Onjo]]
 - [[samhan|Samhan]]
 
+### Often in the same episodes
+
+- [[sobi|Queen Buyeo]] (2 episodes)
+
 ## In the story (3 episodes)
 
 - The Three Kingdoms: King Gunchogo

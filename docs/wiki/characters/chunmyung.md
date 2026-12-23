@@ -16,13 +16,13 @@ Gave up her claim, and gave Silla its greatest king instead.
 
 ## What it is
 
-- Lived: c. 585 – 653.
+- Lived: c. 583 – 653.
 - Arc: She found him odd. Then she kept his secret until the last look.
 - Nature: Intelligent and ageing. She reads her son faster than the court does, let his father teach him to count, and has never once been impressed that he got cleverer than her. The crown she gave up is not a subject.
 
 ## Timeline
 
-- 598: Thirteen. Her father threatens to marry her to the madman if she won’t eat her fish.
+- 598: Fifteen. Her father threatens to marry her to the madman if she won’t eat her fish.
 - 602: The arranged match; follows Yongsu down the culvert, keeps the Ghost Children’s secret, and makes him promise her father dies old. Marries him, knowing. The Council quietly crosses her off.
 - 603: Mother of Kim Chunchu.
 - 632: Queen Sunduk orders her, by royal decree, to tell the whole Ghost Children story.

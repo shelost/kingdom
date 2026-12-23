@@ -82,7 +82,7 @@ City / Fortress. Red Sun’s capital — Goguryeo’s seat. Yeon Gesomun butcher
 - [[taizong|The Second Emperor]] (16 episodes)
 - [[chunchu|King Muyeol]] (15 episodes)
 - [[munmu|King Munmu]] (14 episodes)
-- [[changan|Chang’an]] (13 episodes)
+- [[surabol|Surabol]] (14 episodes)
 
 ## In the story (35 episodes)
 

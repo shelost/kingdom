@@ -54,18 +54,18 @@ Elemental Sage. The first of Hwanung’s three sages. He goes down ahead, so the
 
 ### Often in the same episodes
 
-- [[hwarang|The Hwarang]] (8 episodes)
-- [[surabol|Surabol]] (8 episodes)
-- [[chunchu|King Muyeol]] (7 episodes)
-- [[hwarang_yard|Hwarang Yard]] (7 episodes)
+- [[hwarang|The Hwarang]] (9 episodes)
+- [[surabol|Surabol]] (9 episodes)
+- [[chunchu|King Muyeol]] (8 episodes)
+- [[hwarang_yard|Hwarang Yard]] (8 episodes)
+- [[munmu|King Munmu]] (7 episodes)
 - [[alchun|Alchun]] (6 episodes)
-- [[gyebek|Gyebek]] (6 episodes)
 
-## In the story (15 episodes)
+## In the story (16 episodes)
 
 - The Three Kingdoms: Prince Euija
 - The Five Precepts: Bupmin, Sadaham, Munhee
-- Iron Will: Maehwa
+- Iron Will: Maehwa, Jukjuk
 - Goguryeo–Tang War: Haemosu
 - The Chunchu Era: Seung, Muryuk, Jeon, Royal Secretariat
 - Haedong Jeungja: Sunchung

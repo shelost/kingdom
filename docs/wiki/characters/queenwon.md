@@ -63,14 +63,14 @@ Queen of Goryeo. First hall. The story that puts Hodong on the floor.
 - [[sunduk|Queen Sunduk]] (9 episodes)
 - [[bidam|Bidam]] (8 episodes)
 
-## In the story (18 episodes)
+## In the story (19 episodes)
 
 - The Three Kingdoms: Jade Gate Valley, Prince Euija
 - The Five Precepts: King Euija
 - Iron Will: Gumil, The Morning Star
 - Goguryeo–Tang War: Yodong, Hodong
 - The Chunchu Era: Gi, Seung, Jeon, Gyul, Royal Secretariat, Bihyung, Kim Yongsu
-- Haedong Jeungja: Lady Ungo
+- Haedong Jeungja: Cheonbok, Lady Ungo
 - The Fall of Goguryeo: Kim Jinju
 - Silla-Tang War: Talhae, Munmu
 

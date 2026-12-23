@@ -127,7 +127,7 @@ wiki: /wiki?id=munmu
 ### Often in the same episodes
 
 - [[yushin|Kim Yushin]] (30 episodes)
-- [[surabol|Surabol]] (26 episodes)
+- [[surabol|Surabol]] (27 episodes)
 - [[chunchu|King Muyeol]] (23 episodes)
 - [[hwarang|The Hwarang]] (17 episodes)
 - [[changan|Chang’an]] (15 episodes)

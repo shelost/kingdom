@@ -64,9 +64,9 @@ Founder of Golden Gaya. Came out of the first egg, and walked down to the beach 
 
 - [[surabol|Surabol]] (5 episodes)
 - [[heohwangok|Queen Hu]] (4 episodes)
-- [[hwadeok|Bul]] (4 episodes)
 - [[bidam|Bidam]] (3 episodes)
 - [[han|Hangaram]] (3 episodes)
+- [[hwadeok|Bul]] (3 episodes)
 - [[hwarang|The Hwarang]] (3 episodes)
 
 ## In the story (6 episodes)

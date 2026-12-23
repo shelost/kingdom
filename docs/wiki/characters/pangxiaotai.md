@@ -59,18 +59,18 @@ The White Tiger. The White Tiger, drowned at the Snake River with his thirteen s
 
 ### Often in the same episodes
 
-- [[munmu|King Munmu]] (7 episodes)
-- [[pyongyang|Pyongyang]] (6 episodes)
-- [[yushin|Kim Yushin]] (6 episodes)
-- [[changan|Chang’an]] (5 episodes)
-- [[xuerengui|Xue Rengui]] (5 episodes)
+- [[munmu|King Munmu]] (6 episodes)
+- [[pyongyang|Pyongyang]] (5 episodes)
+- [[yushin|Kim Yushin]] (5 episodes)
+- [[changan|Chang’an]] (4 episodes)
 - [[gesomun|Yeon Gesomun]] (4 episodes)
+- [[gulgul|Gulgul]] (4 episodes)
 
-## In the story (8 episodes)
+## In the story (7 episodes)
 
 - The Fall of Baekje: Echi, Pyongyang, Snake River
 - The Fall of Goguryeo: Yeon Gesomun, Yeon Namsan
-- Silla-Tang War: Xue Rengui, Go Anseung, Maeso
+- Silla-Tang War: Xue Rengui, Maeso
 
 ## Rules
 

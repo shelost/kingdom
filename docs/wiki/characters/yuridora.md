@@ -52,7 +52,7 @@ King of the orange island, who keeps the men Baekje cannot kill and tells them s
 ### Often in the same episodes
 
 - [[gyebek|Gyebek]] (8 episodes)
-- [[jayi|Jahee]] (5 episodes)
+- [[jayi|Jahee]] (4 episodes)
 - [[kangrim|Kangrim]] (4 episodes)
 - [[sabi|Sabi]] (4 episodes)
 - [[haewonmek|Haewonmek]] (3 episodes)

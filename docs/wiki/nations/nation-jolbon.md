@@ -49,9 +49,10 @@ Five roofs under pine. Tabal’s packed-earth country — crow largest among fiv
 - [[songyang|Song Yang]]
 - [[pine_kingdom|Pine Kingdom]]
 
-## In the story (2 episodes)
+## In the story (3 episodes)
 
 - The Three Kingdoms: Five Tribes
+- Goguryeo–Tang War: Jumong
 - Haedong Jeungja: Onjo
 
 ## Rules

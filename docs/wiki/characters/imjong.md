@@ -52,18 +52,18 @@ Harmony Councillor — counted among the six when Sungman’s name circled the r
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (5 episodes)
-- [[hwarang|The Hwarang]] (5 episodes)
-- [[hwarang_yard|Hwarang Yard]] (5 episodes)
-- [[surabol|Surabol]] (5 episodes)
-- [[yongsu|Kim Yongsu]] (5 episodes)
-- [[yushin|Kim Yushin]] (5 episodes)
+- [[chunchu|King Muyeol]] (6 episodes)
+- [[hwarang|The Hwarang]] (6 episodes)
+- [[hwarang_yard|Hwarang Yard]] (6 episodes)
+- [[surabol|Surabol]] (6 episodes)
+- [[yongsu|Kim Yongsu]] (6 episodes)
+- [[yushin|Kim Yushin]] (6 episodes)
 
-## In the story (5 episodes)
+## In the story (6 episodes)
 
 - The Three Kingdoms: Harmony Council
 - The Five Precepts: Munhee
-- The Chunchu Era: Royal Secretariat, Bihyung, Kim Yongsu
+- The Chunchu Era: Gi, Royal Secretariat, Bihyung, Kim Yongsu
 
 ## Rules
 

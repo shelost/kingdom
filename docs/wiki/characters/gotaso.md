@@ -12,14 +12,14 @@ wiki: /wiki?id=gotaso
 
 # Gotaso 김고타소
 
-A love-obsessed girl of fourteen. Her father would burn kingdoms to bring her home.
+Fourteen, and asks everyone the same question until they answer it. Her father would burn kingdoms to bring her home.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
 ## What it is
 
 - Lived: c. 627 – 642.
-- Arc: She falls the way teenagers fall.
+- Arc: She asks until somebody answers.
 
 ## Offices
 
@@ -27,7 +27,7 @@ A love-obsessed girl of fourteen. Her father would burn kingdoms to bring her ho
 
 ## Timeline
 
-- 641: Taken; rescued; hammers a gold butterfly for Pumsuk; marries him; moves to Daeya.
+- 641: Hammers a gold butterfly as her guard’s badge; married on paper for Daeya’s sake; moves there with her maid.
 - 642: Dies when Daeya falls.
 - 642: At the Western Flower Field, Hallakgungi offers her the basket. She takes 서천꽃밭 — and tells him to say faster when Father comes.
 
@@ -63,7 +63,6 @@ A love-obsessed girl of fourteen. Her father would burn kingdoms to bring her ho
 
 ### Named in its entry
 
-- [[pumsuk|Kim Pumsuk]]
 - [[daeya|Daeya]]
 - [[western_flower_field|Western Flower Field]]
 - [[sara|Hallakgungi]]

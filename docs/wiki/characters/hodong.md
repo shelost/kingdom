@@ -57,6 +57,7 @@ Prince of Goryeo. Wrote one letter. It opened a country and closed his life.
 ### Often in the same episodes
 
 - [[jumong|Jumong]] (2 episodes)
+- [[yeontabal|Yeon Tabal]] (2 episodes)
 
 ## In the story (2 episodes)
 

@@ -17,7 +17,7 @@ Queen Jayi. “The ocean does not care what bone you were born with — only whe
 
 ## What it is
 
-- Lived: c. 627 – ?.
+- Lived: c. 625 – ?.
 - Arc: The realm is a tide table they keep together.
 - Nature: Sharp, unimpressed, K-drama heroine energy without the helplessness: she steals brushes, vetoes bad arithmetic, and falls for Bupmin only after he stays for the tide book. Daughter of Pajinchan Kim Sunpum. Personal name Jahee; the court later calls her Queen Jayi. Of all the series’ romances, theirs is the one that survives the war without becoming a tragedy or a joke — partnership as a second country.
 
@@ -65,19 +65,20 @@ Queen Jayi. “The ocean does not care what bone you were born with — only whe
 ### Often in the same episodes
 
 - [[gesomun|Yeon Gesomun]] (8 episodes)
-- [[gyebek|Gyebek]] (8 episodes)
 - [[kangrim|Kangrim]] (8 episodes)
-- [[sabi|Sabi]] (8 episodes)
+- [[pyongyang|Pyongyang]] (8 episodes)
 - [[changan|Chang’an]] (7 episodes)
-- [[pyongyang|Pyongyang]] (7 episodes)
+- [[gyebek|Gyebek]] (7 episodes)
+- [[sabi|Sabi]] (7 episodes)
 
 ## In the story (15 episodes)
 
+- The Five Precepts: Momal
 - Iron Will: Jukjuk
 - Goguryeo–Tang War: Emperor, Yodong
 - The Chunchu Era: Tang, Royal Secretariat, Jahee
 - Haedong Jeungja: Cheonbok, Hungsu
-- The Fall of Baekje: Heaven–Earth King, Goddess Supreme, Grim Reaper, Bonpuri, Kim Chunchu, Snake River
+- The Fall of Baekje: Heaven–Earth King, Goddess Supreme, Grim Reaper, Kim Chunchu, Snake River
 - The Fall of Goguryeo: Yeon Gesomun
 
 ## Rules

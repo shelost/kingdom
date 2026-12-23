@@ -63,8 +63,8 @@ The cave in the gorge of the three mountains. Where the valleys of Mount Narim, 
 - [[bidam|Bidam]] (2 episodes)
 - [[chunchu|King Muyeol]] (2 episodes)
 - [[golhwa|Golhwa]] (2 episodes)
-- [[hwadeok|Bul]] (2 episodes)
 - [[hwarang|The Hwarang]] (2 episodes)
+- [[moon_palace|Moon Palace]] (2 episodes)
 
 ## In the story (2 episodes)
 

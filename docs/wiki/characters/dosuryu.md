@@ -51,7 +51,7 @@ Chancellor (대대로) under the Supreme Commander. Old Yeon friend — Chancell
 - [[chunchu|King Muyeol]] (7 episodes)
 - [[yushin|Kim Yushin]] (7 episodes)
 - [[taizong|The Second Emperor]] (6 episodes)
-- [[gusesa|Yeon Gusesa]] (5 episodes)
+- [[daeya|Daeya]] (5 episodes)
 
 ## In the story (14 episodes)
 

@@ -45,14 +45,13 @@ Mountain. Field of the disputed blade — Yellow Mountain, where Hundred-Victori
 
 - [[yushin|Kim Yushin]] (8 episodes)
 - [[changan|Chang’an]] (6 episodes)
-- [[sabi|Sabi]] (6 episodes)
-- [[baekgang|White River]] (5 episodes)
 - [[chunchu|King Muyeol]] (5 episodes)
-- [[euija|King Euija]] (5 episodes)
+- [[kangrim|Kangrim]] (5 episodes)
+- [[munmu|King Munmu]] (5 episodes)
+- [[sabi|Sabi]] (5 episodes)
 
-## In the story (10 episodes)
+## In the story (9 episodes)
 
-- The Three Kingdoms: Prince Euija
 - The Chunchu Era: Jeon
 - Haedong Jeungja: Hungsu
 - Epilogue: Three Realms

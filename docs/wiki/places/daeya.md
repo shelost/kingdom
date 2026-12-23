@@ -43,18 +43,18 @@ City / Fortress. The border fortress lost in the eighth month of 642. Chunchu’
 
 ### Often in the same episodes
 
-- [[chunchu|King Muyeol]] (17 episodes)
+- [[chunchu|King Muyeol]] (18 episodes)
 - [[surabol|Surabol]] (14 episodes)
-- [[yushin|Kim Yushin]] (13 episodes)
-- [[euija|King Euija]] (11 episodes)
+- [[yushin|Kim Yushin]] (14 episodes)
+- [[euija|King Euija]] (12 episodes)
 - [[hwarang|The Hwarang]] (11 episodes)
-- [[munhee|Munhee]] (10 episodes)
+- [[pyongyang|Pyongyang]] (11 episodes)
 
-## In the story (21 episodes)
+## In the story (22 episodes)
 
 - The Three Kingdoms: King Gunchogo
 - The Five Precepts: Gotaso, Munhee, Yunchung
-- Iron Will: Gumil, Maehwa, Jukjuk, The Cut, Dragon Flower Order, The Morning Star
+- Iron Will: Gumil, Maehwa, Jukjuk, The Cut, The Oath, Dragon Flower Order, The Morning Star
 - Goguryeo–Tang War: Emperor
 - The Chunchu Era: Seohyun, Tang, Royal Secretariat, King Muyeol
 - Haedong Jeungja: Lady Ungo, Sunchung

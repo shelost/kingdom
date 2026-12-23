@@ -68,9 +68,9 @@ Junior queen of Silla. King Sung’s daughter — the gift that was a girl, and 
 - [[clan-hae|Hae]] (5 episodes)
 - [[gesomun|Yeon Gesomun]] (5 episodes)
 
-## In the story (11 episodes)
+## In the story (12 episodes)
 
-- The Three Kingdoms: King Jinhung, Prince Euija, Eight Great Clans
+- The Three Kingdoms: King Jinhung, Prince Euija, Eight Great Clans, King Gunchogo
 - The Five Precepts: King Euija
 - Iron Will: The Morning Star
 - Goguryeo–Tang War: Haemosu, Jumong

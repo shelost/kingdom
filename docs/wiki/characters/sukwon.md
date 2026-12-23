@@ -74,7 +74,7 @@ Bidam’s father. “Rather a righteous traitor than an unrighteous king.”
 - [[hwarang|The Hwarang]] (3 episodes)
 - [[hwarang_gate|Hwarang Gate]] (3 episodes)
 - [[hwarang_yard|Hwarang Yard]] (3 episodes)
-- [[jinji|Kim Saryun]] (3 episodes)
+- [[imjong|Kim Imjong]] (3 episodes)
 
 ## In the story (3 episodes)
 

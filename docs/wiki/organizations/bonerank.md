@@ -68,19 +68,19 @@ Silla’s hereditary caste order. Birth decides everything — office, house wid
 
 ### Often in the same episodes
 
-- [[surabol|Surabol]] (5 episodes)
 - [[hwarang|The Hwarang]] (4 episodes)
 - [[hwarang_yard|Hwarang Yard]] (4 episodes)
-- [[bidam|Bidam]] (3 episodes)
+- [[surabol|Surabol]] (4 episodes)
 - [[chunchu|King Muyeol]] (3 episodes)
 - [[daeya|Daeya]] (3 episodes)
+- [[gumilwife|Maehwa]] (3 episodes)
 
-## In the story (6 episodes)
+## In the story (5 episodes)
 
 - The Three Kingdoms: Jade Gate Valley
 - Iron Will: Maehwa, Jukjuk
 - Goguryeo–Tang War: Yodong
-- The Chunchu Era: Suro, Royal Secretariat
+- The Chunchu Era: Royal Secretariat
 
 ## Rules
 

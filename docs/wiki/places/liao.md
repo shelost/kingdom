@@ -37,9 +37,9 @@ River. Two hundred li of marsh between the empire and the wall. The Western host
 - [[gesomun|Yeon Gesomun]] (6 episodes)
 - [[pyongyang|Pyongyang]] (5 episodes)
 - [[taizong|The Second Emperor]] (5 episodes)
-- [[jumong|Jumong]] (4 episodes)
 - [[clan-yeon|Yeon]] (3 episodes)
 - [[dosuryu|Yeon Soryu]] (3 episodes)
+- [[jumong|Jumong]] (3 episodes)
 
 ## In the story (6 episodes)
 

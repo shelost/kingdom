@@ -35,10 +35,9 @@ Deer hunters of the northern islands. Stag tribes — wash under Yamato’s risi
 - [[nation-yamato|the East]]
 - [[abe|Abe no Hirafu]]
 
-## In the story (2 episodes)
+## In the story (1 episode)
 
 - The Fall of Baekje: King Pungjang
-- The Fall of Goguryeo: White River
 
 ## Rules
 

@@ -84,7 +84,7 @@ Reaper. “One question, then we walk.”
 
 - [[yushin|Kim Yushin]] (15 episodes)
 - [[chunchu|King Muyeol]] (13 episodes)
-- [[surabol|Surabol]] (11 episodes)
+- [[surabol|Surabol]] (12 episodes)
 - [[sunduk|Queen Sunduk]] (10 episodes)
 - [[daeya|Daeya]] (9 episodes)
 - [[haewonmek|Haewonmek]] (9 episodes)

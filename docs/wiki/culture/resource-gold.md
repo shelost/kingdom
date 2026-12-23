@@ -29,11 +29,11 @@ Resource. gold crowns and fittings. Sources: Silla gold washings, Hyeongsan gold
 - [[stonemoundtombs|Silla’s Stone-Mound Tombs]]
 - [[tomb-noseori|Noseo-ri Crown Tombs]]
 
-## In the story (11 episodes)
+## In the story (10 episodes)
 
 - The Three Kingdoms: High Summit
 - Iron Will: Maehwa
-- Goguryeo–Tang War: Haemosu, Jumong
+- Goguryeo–Tang War: Jumong
 - The Chunchu Era: Royal Secretariat
 - Epilogue: Three Realms
 - The Fall of Baekje: Heaven–Earth King, Goddess Supreme

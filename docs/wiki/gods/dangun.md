@@ -73,16 +73,15 @@ King of Joseon. Demigod — Grandson of Heaven; first earthly steward of the man
 
 - [[munmu|King Munmu]] (4 episodes)
 - [[chunchu|King Muyeol]] (3 episodes)
-- [[sara|Hallakgungi]] (3 episodes)
 - [[sunduk|Queen Sunduk]] (3 episodes)
 - [[surabol|Surabol]] (3 episodes)
 - [[yushin|Kim Yushin]] (3 episodes)
+- [[bidam|Bidam]] (2 episodes)
 
-## In the story (5 episodes)
+## In the story (4 episodes)
 
 - Prologue: Back When Tigers Smoked
 - The Three Kingdoms: Queen Sunduk
-- Epilogue: Three Realms
 - Silla-Tang War: Dangun, Munmu
 
 ## Rules

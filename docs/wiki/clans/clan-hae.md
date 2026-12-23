@@ -37,19 +37,20 @@ One of the Eight Great Clans. Coast salt — Prince Yun’s maternal hook.
 
 ### Often in the same episodes
 
+- [[gyebek|Gyebek]] (5 episodes)
 - [[sobi|Queen Buyeo]] (5 episodes)
 - [[clan-buyeo|Buyeo]] (4 episodes)
 - [[euija|King Euija]] (4 episodes)
 - [[gesomun|Yeon Gesomun]] (4 episodes)
-- [[gyebek|Gyebek]] (4 episodes)
 - [[sabi|Sabi]] (4 episodes)
 
-## In the story (5 episodes)
+## In the story (6 episodes)
 
 - The Three Kingdoms: Prince Euija, Eight Great Clans
 - Iron Will: The Morning Star
 - Goguryeo–Tang War: Jumong
 - Haedong Jeungja: Onjo
+- The Fall of Baekje: Heaven–Earth King
 
 ## Rules
 

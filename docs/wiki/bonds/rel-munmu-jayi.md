@@ -18,7 +18,7 @@ Harbour ledgers, rain, a queen. She corrected his sums. He kept her tide. The se
 
 - In short: Harbour Sweethearts.
 - Kind of bond: love.
-- Arc: A shy courtship: Under Yushin’s voluntary countryside posting as junior Pajinchan, Bupmin meets Jahee (자희) — daughter of Councillor of Ocean Trade Kim Sunpum — in a K-drama of rain, brushes, and almost-kisses. The court later names her Queen Jayi (자의). Bone rank marries them cleanly later; the harbour married them first. Unlike the tragic and half-finished loves around them, they finish as political partners: queen and king still arguing tide tables when Samhan is finally one.
+- Arc: A shy courtship: Under Yushin’s voluntary countryside posting as junior Pajinchan, Bupmin meets Jahee (자희) — daughter of Councillor of Ocean Trade Kim Sunpum — in a K-drama of rain, brushes, and forty missing sacks of rice. The court later names her Queen Jayi (자의). Bone rank marries them cleanly later; the harbour married them first. Unlike the tragic and half-finished loves around them, they finish as political partners: queen and king still arguing tide tables when Samhan is finally one.
 
 ## Timeline
 

@@ -63,7 +63,6 @@ Nulji Isagum, 19th of Silla. Had two brothers in other countries, and one man wh
 
 - [[han|Hangaram]] (2 episodes)
 - [[highsummit|The High Summit]] (2 episodes)
-- [[hyukgose|Hyukgosé]] (2 episodes)
 - [[jesang|Park Momal]] (2 episodes)
 - [[surabol|Surabol]] (2 episodes)
 

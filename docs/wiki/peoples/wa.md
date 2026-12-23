@@ -55,10 +55,10 @@ The Eastern Islands. The islands east of Samhan. Yamato · 왜국 until 670, whe
 - [[hwanung|Hwanung]]
 - [[munmu|King Munmu]]
 
-## In the story (3 episodes)
+## In the story (2 episodes)
 
 - The Five Precepts: King Euija
-- The Fall of Baekje: Grim Reaper, King Pungjang
+- The Fall of Baekje: King Pungjang
 
 ## Rules
 

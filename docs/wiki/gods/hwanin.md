@@ -68,10 +68,10 @@ Creator · Lord of Heaven · King of Kings. Class S — the Creator. The Big Man
 
 - [[alji|Kim Alji]] (2 episodes)
 - [[daebyeol|Daebyul]] (2 episodes)
-- [[dangun|Dangun]] (2 episodes)
 - [[flower-blood|Blood-Flood]] (2 episodes)
 - [[flower-flesh|Flesh-Refresh]] (2 episodes)
 - [[heavenearthking|Heaven–Earth King]] (2 episodes)
+- [[pungbaek|Baram]] (2 episodes)
 
 ## In the story (3 episodes)
 

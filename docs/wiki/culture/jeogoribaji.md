@@ -35,7 +35,7 @@ The cut of Samhan clothes. A short belted jacket over wide trousers: clothes for
 - [[nation-yamato|the East]]
 - [[yamatodress|Yamato Court Dress]]
 
-## In the story (9 episodes)
+## In the story (8 episodes)
 
 - The Three Kingdoms: Eight Great Clans
 - The Five Precepts: Ulbul
@@ -43,7 +43,6 @@ The cut of Samhan clothes. A short belted jacket over wide trousers: clothes for
 - Goguryeo–Tang War: Jumong
 - The Chunchu Era: Seohyun
 - Haedong Jeungja: Onjo
-- The Fall of Baekje: Gardener
 
 ## Rules
 

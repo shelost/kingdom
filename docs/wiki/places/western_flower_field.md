@@ -66,9 +66,9 @@ Hallakgungi’s rows. The Gardener’s realm — past the living map. Resurrecti
 - [[kangrim|Kangrim]] (5 episodes)
 - [[daebyeol|Daebyul]] (3 episodes)
 - [[gyebek|Gyebek]] (3 episodes)
-- [[jayi|Jahee]] (3 episodes)
 - [[sara|Hallakgungi]] (3 episodes)
 - [[yuridora|Yuri Dora]] (3 episodes)
+- [[alji|Kim Alji]] (2 episodes)
 
 ## In the story (5 episodes)
 

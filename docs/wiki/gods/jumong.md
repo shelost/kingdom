@@ -88,18 +88,18 @@ Demigod founder of Goryeo. Demigod — the archer who crossed the river on fish 
 
 ### Often in the same episodes
 
-- [[gesomun|Yeon Gesomun]] (6 episodes)
-- [[clan-yeon|Yeon]] (4 episodes)
-- [[liao|Liao River]] (4 episodes)
-- [[pyongyang|Pyongyang]] (4 episodes)
+- [[gesomun|Yeon Gesomun]] (5 episodes)
 - [[sobi|Queen Buyeo]] (4 episodes)
-- [[taizong|The Second Emperor]] (4 episodes)
+- [[yeontabal|Yeon Tabal]] (4 episodes)
+- [[biryu|Biryu]] (3 episodes)
+- [[clan-buyeo|Buyeo]] (3 episodes)
+- [[clan-yeon|Yeon]] (3 episodes)
 
-## In the story (9 episodes)
+## In the story (8 episodes)
 
 - The Five Precepts: Ulbul
 - Iron Will: The Revolt
-- Goguryeo–Tang War: Emperor, Yodong, Haemosu, Jumong, Hodong
+- Goguryeo–Tang War: Emperor, Haemosu, Jumong, Hodong
 - Haedong Jeungja: Onjo
 - The Fall of Goguryeo: Yeon Namsan
 

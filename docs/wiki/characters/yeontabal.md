@@ -59,16 +59,16 @@ Chieftain of Jolbon. Suspicious of an exile — until that exile split his arrow
 
 ### Often in the same episodes
 
-- [[jumong|Jumong]] (3 episodes)
+- [[jumong|Jumong]] (4 episodes)
 - [[clan-buyeo|Buyeo]] (2 episodes)
 - [[daeso|Deso]] (2 episodes)
 - [[galsa|Galsa]] (2 episodes)
 - [[gesomun|Yeon Gesomun]] (2 episodes)
 - [[geumwa|King Gumwa]] (2 episodes)
 
-## In the story (3 episodes)
+## In the story (4 episodes)
 
-- Goguryeo–Tang War: Emperor, Haemosu, Jumong
+- Goguryeo–Tang War: Emperor, Haemosu, Jumong, Hodong
 
 ## Rules
 

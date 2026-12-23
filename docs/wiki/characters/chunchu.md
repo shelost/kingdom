@@ -150,7 +150,7 @@ King Muyeol, 29th of Silla. “I am the goal. Everything else is scenery.”
 - [[hwarang|The Hwarang]] (26 episodes)
 - [[munmu|King Munmu]] (23 episodes)
 - [[sunduk|Queen Sunduk]] (22 episodes)
-- [[bidam|Bidam]] (17 episodes)
+- [[daeya|Daeya]] (18 episodes)
 
 ## In the story (43 episodes)
 

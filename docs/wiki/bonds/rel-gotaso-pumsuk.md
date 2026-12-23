@@ -10,19 +10,19 @@ wiki: /wiki?id=rel-gotaso-pumsuk
 
 # Gotaso & Pumsuk 고타소 · 품석
 
-A year of forever, then Daeya. She named their children before he proposed. Then the fortress.
+A vow, a wall, then Daeya. He swore to keep her safe. Then the fortress.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
 ## What it is
 
-- In short: First Love.
+- In short: Princess & Guard.
 - Kind of bond: love.
-- Arc: First love, girl-first: After Chunchu brings her home from the ford, Gotaso falls the way a girl of fifteen falls — completely. Gyuku, rain, forever. At Daeya the oath fails; both die, and the private injury becomes a war.
+- Arc: He is the third guard Chunchu sets on her after the ford, the one who keeps saying sorry. Daeya needs a man tied to the royal house, so she is married to him on paper at fourteen, with her own door, maid and key, and he swears to protect her with his life. At Daeya the oath fails; both die, and the private injury becomes a war.
 
 ## Timeline
 
-- 641: Taken; rescued; married; leave for Daeya.
+- 641: Married on paper for Daeya’s sake; they leave for the border.
 - 642: Die together when the fortress falls.
 
 ## Links
@@ -44,8 +44,6 @@ A year of forever, then Daeya. She named their children before he proposed. Then
 
 - [[daeya|Daeya]]
 - [[chunchu|King Muyeol]]
-- [[gotaso|Gotaso]]
-- [[gyuku|Gyuku]]
 
 ## Rules
 

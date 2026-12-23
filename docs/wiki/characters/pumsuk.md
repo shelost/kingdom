@@ -28,7 +28,7 @@ Guardian of Daeya Fortress. A Surabol noble boy — still startled by a woman wh
 ## Timeline
 
 - 641: Shows the new boy Prince Bupmin round the Hwarang yard: two latrines, one split pine.
-- 641: Marries Gotaso, swearing to protect her with his life; she ties her gold butterfly to his belt.
+- 641: Married on paper to Gotaso so that Daeya will have him, swearing to protect her with his life; she gives him her gold butterfly for a badge.
 - 642: Loses Daeya after betrayal; kills his wife and himself.
 
 ## Drawing and fighting rules

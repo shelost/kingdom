@@ -35,13 +35,13 @@ Iron for the head, from the four shores. Silla rivets upright plates; Goguryeo p
 - [[gesomun|Yeon Gesomun]]
 - [[gyebek|Gyebek]]
 
-## In the story (10 episodes)
+## In the story (9 episodes)
 
 - The Five Precepts: Sadaham
 - Iron Will: Nangbi
 - Goguryeo–Tang War: Stallion Mountain, Lord of Ansi
 - The Chunchu Era: Seung, Muryuk, Seohyun, Tang
-- The Fall of Baekje: Heaven–Earth King, Hwangsan Field
+- The Fall of Baekje: Hwangsan Field
 
 ## Rules
 

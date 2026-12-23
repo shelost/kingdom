@@ -123,7 +123,7 @@ King Euija, 31st Eraha of Baekje. “Find what they fear. Weave it into a story.
 - [[yushin|Kim Yushin]] (16 episodes)
 - [[chunchu|King Muyeol]] (15 episodes)
 - [[gesomun|Yeon Gesomun]] (13 episodes)
-- [[changan|Chang’an]] (11 episodes)
+- [[daeya|Daeya]] (12 episodes)
 
 ## In the story (29 episodes)
 

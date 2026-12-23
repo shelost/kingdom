@@ -141,7 +141,7 @@ Marshal of Silla. “In all this world, wouldn’t it be good to have one person
 
 - [[chunchu|King Muyeol]] (35 episodes)
 - [[munmu|King Munmu]] (30 episodes)
-- [[surabol|Surabol]] (28 episodes)
+- [[surabol|Surabol]] (29 episodes)
 - [[hwarang|The Hwarang]] (24 episodes)
 - [[sunduk|Queen Sunduk]] (23 episodes)
 - [[gesomun|Yeon Gesomun]] (19 episodes)

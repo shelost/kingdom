@@ -47,9 +47,9 @@ The first name of the mandate. Old Joseon — Asadal’s court, and the word lat
 - [[wanggun|Wang Geon]]
 - [[nation-goguryeo|Goguryeo]]
 
-## In the story (2 episodes)
+## In the story (1 episode)
 
-- Silla-Tang War: Park Hyukgosé, Dangun
+- Silla-Tang War: Dangun
 
 ## Rules
 

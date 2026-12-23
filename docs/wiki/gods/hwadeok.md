@@ -51,20 +51,20 @@ Elemental Warrior. Told to burn a gate. The gate was touching the roof, and the 
 
 ### Often in the same episodes
 
-- [[surabol|Surabol]] (13 episodes)
-- [[hwarang|The Hwarang]] (9 episodes)
-- [[bidam|Bidam]] (8 episodes)
-- [[chunchu|King Muyeol]] (8 episodes)
-- [[moon_palace|Moon Palace]] (8 episodes)
-- [[yushin|Kim Yushin]] (8 episodes)
+- [[surabol|Surabol]] (12 episodes)
+- [[hwarang|The Hwarang]] (8 episodes)
+- [[bidam|Bidam]] (7 episodes)
+- [[chunchu|King Muyeol]] (7 episodes)
+- [[gesomun|Yeon Gesomun]] (7 episodes)
+- [[mari|Mari]] (7 episodes)
 
-## In the story (20 episodes)
+## In the story (19 episodes)
 
 - The Three Kingdoms: Harmony Council, Five Tribes
 - The Five Precepts: Bupmin, Sadaham, Momal, Yeon Namseng
 - Iron Will: Jukjuk, Dragon Flower Order
 - Goguryeo–Tang War: Yodong, Lord of Ansi
-- The Chunchu Era: Suro, Muryuk, Seohyun, Gyul, Wa, Kim Yongsu
+- The Chunchu Era: Suro, Muryuk, Seohyun, Wa, Kim Yongsu
 - The Fall of Baekje: Heaven–Earth King, Grim Reaper
 - Silla-Tang War: Talhae
 - Epilogue: Balhae

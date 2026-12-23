@@ -44,14 +44,14 @@ The eastern court across the strait. Rising sun, cherry weather, and sea lanes t
 - [[samhan|Samhan]]
 - [[nation-tang|the West]]
 
-## In the story (22 episodes)
+## In the story (23 episodes)
 
 - The Three Kingdoms: Prince Euija, Five Tribes, High Summit, King Gwanggeto
 - The Five Precepts: Sadaham, Momal, King Euija, The Stele
 - Iron Will: The Revolt
 - Goguryeo–Tang War: Lord of Ansi
 - The Chunchu Era: Gi, Suro, Queen Jinduk, Wa
-- The Fall of Baekje: Heaven–Earth King, Three Princes, Buyeo Euija, King Pungjang
+- The Fall of Baekje: Heaven–Earth King, Grim Reaper, Three Princes, Buyeo Euija, King Pungjang
 - The Fall of Goguryeo: Gwisil Boksin, White River
 - Silla-Tang War: Park Hyukgosé, Talhae
 

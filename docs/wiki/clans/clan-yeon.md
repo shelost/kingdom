@@ -54,9 +54,9 @@ Clan of Yeon Tabal → Gesomun. Salt, iron, and crow-stamped blades — the hall
 
 - [[gesomun|Yeon Gesomun]] (7 episodes)
 - [[pyongyang|Pyongyang]] (5 episodes)
-- [[jumong|Jumong]] (4 episodes)
 - [[taizong|The Second Emperor]] (4 episodes)
 - [[gusesa|Yeon Gusesa]] (3 episodes)
+- [[jumong|Jumong]] (3 episodes)
 - [[liao|Liao River]] (3 episodes)
 
 ## In the story (7 episodes)
