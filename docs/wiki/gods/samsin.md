@@ -52,7 +52,7 @@ Goddess of Life & Birth. Was the Sky Princess. Beat the Dragon Lady. Opens the b
 - [[yongnyeo|Gusamsin]]
 - [[rabbitking|Rabbit King]]
 - [[living_world|Living World]]
-- [[dragonking|Dragon King]]
+- [[dragonking|Mirhan]]
 - [[flower-life|Life Flower]]
 - [[heavenearthking|Heaven–Earth King]]
 - [[western_flower_field|Western Flower Field]]
@@ -65,7 +65,6 @@ Goddess of Life & Birth. Was the Sky Princess. Beat the Dragon Lady. Opens the b
 - [[haemosu|Haemosu]]
 - [[pantheon|The Pantheon]]
 - [[yumla|Yumla]]
-- [[suhoryong|Sabimir]]
 - [[queenwon|Queen Won]]
 - [[four_divisions|The Three Realms]]
 

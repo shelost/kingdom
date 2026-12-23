@@ -38,7 +38,6 @@ The old name, worn again. Kyun Hwon calls the southwest Baekje, and for thirty-s
 - [[nation-baekje|Baekje]]
 - [[nakdong|Nakdong]]
 - [[wanggun|Wang Geon]]
-- [[suhoryong|Sabimir]]
 - [[nation-silla|Silla]]
 
 ## In the story (1 episode)

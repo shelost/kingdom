@@ -11,7 +11,7 @@ wiki: /wiki?id=alyoung_well
 
 # Alyoung Well 알영정
 
-Cavern. The well where a Chicken Dragon left a girl in the earth: Alyoung, Hyukgosé’s queen. It still stands east of the Five Tombs.
+Cavern. The well where Dakmir, the chicken dragon, left a girl in the earth: Alyoung, Hyukgosé’s queen. It still stands east of the Five Tombs.
 
 <!-- Built by scripts/wiki-notes.mjs from people.ts, visual-canon.json and the story. Do not edit above "## Rules": change the source and run the script. -->
 
@@ -31,6 +31,7 @@ Cavern. The well where a Chicken Dragon left a girl in the earth: Alyoung, Hyukg
 
 ### Named in its entry
 
+- [[dakmir|Dakmir]]
 - [[alyoung|Lady Alyoung]]
 - [[hyukgose|Hyukgosé]]
 - [[tomb-oneung|Oneung: the Five Tombs of Hyukgose]]

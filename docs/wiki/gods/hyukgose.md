@@ -61,7 +61,6 @@ Born from the egg at Najung — bright light ruling the world, not luck.
 - [[hojin|Hojin]]
 - [[surabol|Surabol]]
 - [[alyoung|Lady Alyoung]]
-- [[suhoryong|Sabimir]]
 - [[alyoung_well|Alyoung Well]]
 - [[namhae|King Namhae]]
 - [[bonerank|The Bone Rank System]]

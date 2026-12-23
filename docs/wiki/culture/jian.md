@@ -37,7 +37,6 @@ The straight double-edged sword. Two edges and a point. By the seventh century t
 - [[nation-baekje|Baekje]]
 - [[relic-chiljido|Seven-Branched Sword of Geunchogo]]
 - [[hwa|Huaxia]]
-- [[suhoryong|Sabimir]]
 
 ## In the story (2 episodes)
 

@@ -47,7 +47,6 @@ wiki: /wiki?id=yonggeom
 - [[geumgang|Kyun Gumgang]]
 - [[geumsansa|Golden Mountain Temple]]
 - [[yanggeom|Kyun Yang'gum]]
-- [[suhoryong|Sabimir]]
 
 ## Rules
 

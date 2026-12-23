@@ -44,7 +44,6 @@ Son of Crown Prince Yung. Looked at the size of the Western camp and climbed dow
 - [[tae|Prince Tae]]
 - [[sudingfang|Red Fowl]]
 - [[baekgang|White River]]
-- [[suhoryong|Sabimir]]
 - [[nation-tang|the West]]
 
 ## In the story (1 episode)

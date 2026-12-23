@@ -25,7 +25,7 @@ Goddess of Death & Return. Samsin keeps the living children. Gusamsin keeps the 
 
 ### Family
 
-- [[dragonking|Dragon King]] (Father)
+- [[dragonking|Mirhan]] (Father)
 
 ### Belongs to
 
@@ -38,7 +38,7 @@ Goddess of Death & Return. Samsin keeps the living children. Gusamsin keeps the 
 ### Named in its entry
 
 - [[samsin|Samsin]]
-- [[dragonking|Dragon King]]
+- [[dragonking|Mirhan]]
 - [[living_world|Living World]]
 - [[kangrim|Kangrim]]
 - [[gotaso|Gotaso]]
