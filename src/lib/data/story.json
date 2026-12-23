@@ -10897,15 +10897,6 @@
 						"wide": true
 					},
 					{
-						"id": "concept-undersea-white-dragon-01",
-						"concept": "undersea-white-dragon-01",
-						"ratio": 0.753,
-						"src": "/r2c/undersea-white-dragon-01.jpg",
-						"at": "Round the burner, round",
-						"alt": "A white dragon coiled round one tiny figure in the deep",
-						"wide": true
-					},
-					{
 						"id": "concept-the-rear-garden-01",
 						"concept": "the-rear-garden-01",
 						"ratio": 1.5,
@@ -183712,16 +183703,6 @@
 							"/chicken_dragon.png"
 						],
 						"tempImage": "/temp/hyuk-ref-dragon.jpg"
-					},
-					{
-						"id": "concept-the-kneeling-horse-01",
-						"concept": "the-kneeling-horse-01",
-						"ratio": 1.5,
-						"src": "/r2c/the-kneeling-horse-01.jpg",
-						"at": "It cries out once, opens",
-						"alt": "A white winged horse bowed over a glowing egg",
-						"wide": true,
-						"crop": 1.96
 					}
 				],
 				"blocks": [
