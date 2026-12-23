@@ -218,7 +218,7 @@ export const RELATIONSHIPS: Person[] = [
 	{
 		id: 'rel-gotaso-pumsuk',
 		placeId: 'daeya',
-		summary: { en: 'First Love', ko: '첫사랑' },
+		summary: { en: 'Princess & Guard', ko: '공주와 호위' },
 		name: 'Gotaso & Pumsuk',
 		korean: '고타소 · 품석',
 		entity: 'relationship',
@@ -226,11 +226,11 @@ export const RELATIONSHIPS: Person[] = [
 		kingdom: 'silla',
 		bond: 'love',
 		between: ['gotaso', 'pumsuk'],
-		title: 'A year of forever, then Daeya',
-		tagline: 'She named their children before he proposed. Then the fortress.',
-		arc: 'First love, girl-first: After Chunchu brings her home from the ford, Gotaso falls the way a girl of fifteen falls — completely. Gyuku, rain, forever. At Daeya the oath fails; both die, and the private injury becomes a war.',
+		title: 'A vow, a wall, then Daeya',
+		tagline: 'He swore to keep her safe. Then the fortress.',
+		arc: 'He is the third guard Chunchu sets on her after the ford, the one who keeps saying sorry. Daeya needs a man tied to the royal house, so she is married to him on paper at fourteen, with her own door, maid and key, and he swears to protect her with his life. At Daeya the oath fails; both die, and the private injury becomes a war.',
 		events: [
-			{ year: 641, label: 'Taken; rescued; married; leave for Daeya.' },
+			{ year: 641, label: 'Married on paper for Daeya’s sake; they leave for the border.' },
 			{ year: 642, label: 'Die together when the fortress falls.' }
 		],
 		aliases: ['Gotaso & Pumsuk', 'Pumsuk & Gotaso']
@@ -268,7 +268,7 @@ export const RELATIONSHIPS: Person[] = [
 		between: ['munmu', 'jayi'],
 		title: 'Harbour ledgers, rain, a queen',
 		tagline: 'She corrected his sums. He kept her tide. The series’ most successful romance.',
-		arc: 'A shy courtship: Under Yushin’s voluntary countryside posting as junior Pajinchan, Bupmin meets Jahee (자희) — daughter of Councillor of Ocean Trade Kim Sunpum — in a K-drama of rain, brushes, and almost-kisses. The court later names her Queen Jayi (자의). Bone rank marries them cleanly later; the harbour married them first. Unlike the tragic and half-finished loves around them, they finish as political partners: queen and king still arguing tide tables when Samhan is finally one.',
+		arc: 'A shy courtship: Under Yushin’s voluntary countryside posting as junior Pajinchan, Bupmin meets Jahee (자희) — daughter of Councillor of Ocean Trade Kim Sunpum — in a K-drama of rain, brushes, and forty missing sacks of rice. The court later names her Queen Jayi (자의). Bone rank marries them cleanly later; the harbour married them first. Unlike the tragic and half-finished loves around them, they finish as political partners: queen and king still arguing tide tables when Samhan is finally one.',
 		events: [
 			{ year: 644, label: 'Meet over ocean ledgers at the quay.' },
 			{ year: 661, label: 'She becomes Queen Jayi when he takes the throne.' },

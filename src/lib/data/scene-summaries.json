@@ -24,10 +24,9 @@
 		"ko": "밤이 되어 많은 병사들이 고타소를 찾아 언덕을 뒤진다. 춘추가 앞장서서 진지하게 찾는다.",
 		"h": "ce420ac7f90a"
 	},
-	"three-kingdoms-queen-sunduk-the-dokkebi": {
+	"three-kingdoms-queen-sunduk-the-dokkaebi": {
 		"en": "Chunchu finds Gotaso in the grip of a dokkaebi. He fights to save her, and they both fall from the sky.",
-		"ko": "춘추가 도깨비에게 붙잡힌 고타소를 발견하고 구하려다 둘 다 하늘에서 떨어진다.",
-		"h": "22e3ff2003a2"
+		"ko": "춘추가 도깨비에게 붙잡힌 고타소를 발견하고 구하려다 둘 다 하늘에서 떨어진다."
 	},
 	"three-kingdoms-queen-sunduk-the-heavenly-horse": {
 		"en": "A white horse saves Chunchu and Gotaso. Bupmin uses the crown, but it is too much for him. Princess Dukman takes the crown and calms everything.",
@@ -350,29 +349,25 @@
 		"h": "3ed960fa8346"
 	},
 	"five-principles-gotaso": {
-		"en": "Pumsuk asks Chunchu for permission to marry Gotaso, but Chunchu wants to talk about something else first.",
-		"ko": "품석이 춘추에게 가타소와 결혼 허락을 구하지만, 춘추는 다른 이야기를 먼저 하려고 한다.",
-		"h": "6bb0edbf0cb3"
+		"en": "Two years after Gotaso was taken from the lantern market, her father still has not slept properly.",
+		"ko": "고타소가 연등 장터에서 사라졌던 일이 두 해 지났지만, 아버지는 아직도 잠을 제대로 자지 못한다."
 	},
 	"five-principles-gotaso-the-study": {
-		"en": "Pumsuk asks King Muyeol to marry Gotaso. King Muyeol agrees but makes Pumsuk promise to protect her. Munhee warns that promises can hurt, but King Muyeol insists.",
-		"ko": "품석이 무열왕에게 가타소와 결혼 허락을 구한다. 무열왕은 허락하지만 품석에게 반드시 지키라고 맹세하게 한다. 문희는 맹세가 위험하다고 하지만 무열왕은 고집한다.",
-		"h": "2644d8df5352"
+		"en": "Pumsuk comes about the post at Daeya. Chunchu agrees to a marriage on paper only, with a separate room, maid and key for his daughter, and makes him swear to protect her.",
+		"ko": "품석이 대야성 자리 때문에 찾아온다. 춘추는 문서뿐인 혼인만 허락하고, 딸에게 따로 방과 하녀와 열쇠를 두게 하며, 지키겠다는 맹세를 받는다."
 	},
 	"five-principles-gotaso-the-wedding": {
-		"en": "The Queen and Princess Chunmyung watch Gotaso get married. They talk about how many family members have left through that doorway. Gotaso is happy.",
-		"ko": "왕후와 천명공주가 가타소의 결혼을 지켜본다. 두 사람은 이 집에서 몇 명이 떠났는지 이야기한다. 가타소는 행복해한다.",
-		"h": "de88b7c7ce70"
+		"en": "Gotaso is married so that Daeya will have a royal name on its wall. The Queen and Princess Chunmyung count how many of the family have left through that door.",
+		"ko": "대야성에 왕실의 이름을 걸기 위해 고타소가 혼인한다. 여왕과 천명공주는 그 문으로 떠난 식구가 몇인지 센다."
 	},
 	"five-principles-gotaso-the-girl-child": {
 		"en": "Munhee remembers the night Gotaso first arrived as a child, instead of watching the wedding vows.",
 		"ko": "문희는 결혼 서약을 보지 않고, 어릴 적 가타소가 처음 집에 왔던 밤을 떠올린다.",
 		"h": "e314c8994c74"
 	},
-	"five-principles-gotaso-the-wedding-night": {
-		"en": "On their wedding night, Pumsuk and Gotaso talk quietly. She gives him a gold butterfly she made, and they promise to keep it close.",
-		"ko": "결혼 첫날밤, 품석과 가타소는 조용히 대화한다. 가타소는 직접 만든 금나비를 품석에게 주고, 둘은 서로 간직하기로 약속한다.",
-		"h": "8bfa0245617d"
+	"five-principles-gotaso-the-gift": {
+		"en": "Gotaso slips out of the feast and gives her guard the gold butterfly. Then she falls asleep on her maid's shoulder, and Pumsuk spends the night on the wall planning the road.",
+		"ko": "고타소는 잔치에서 빠져나와 호위에게 금나비를 준다. 그러고는 하녀 어깨에 기대 잠들고, 품석은 성벽에서 길을 살피며 밤을 새운다."
 	},
 	"five-principles-gotaso-the-empty-hall": {
 		"en": "After the wedding, the Queen and Marshal Yushin are left alone in the empty hall. They talk about their feelings but decide not to cross the line between them.",
@@ -415,29 +410,24 @@
 		"h": "b10e26dade5f"
 	},
 	"five-principles-gotaso-the-gyuku-match": {
-		"en": "At a spring sports match, Gotaso watches Hwarang Kim Pumsuk and becomes interested in him. Her parents notice, and her father tries to ignore it.",
-		"ko": "봄 경기에서 고타소는 화랑 김품석을 바라보고 관심을 가진다. 부모는 이를 알아차리고, 아버지는 모르는 척한다.",
-		"h": "1b5d2c13233e"
+		"en": "At the spring match, Gotaso, who is fourteen, keeps score and asks why the winning player keeps apologising. Her parents hear that the Council is talking about her.",
+		"ko": "봄 격구에서 열네 살 고타소는 점수를 세며, 이기고 있는 선수가 왜 자꾸 사과하는지 묻는다. 부모는 화백이 딸 이야기를 한다는 말을 듣는다."
 	},
-	"five-principles-gotaso-the-flowering-trees": {
-		"en": "Gotaso and Kim Pumsuk meet secretly under the trees and talk honestly about their feelings. They both know her father disapproves, but they keep meeting.",
-		"ko": "고타소와 김품석은 나무 아래서 몰래 만나 서로의 마음을 솔직하게 나눈다. 아버지가 반대하는 걸 알지만 계속 만난다.",
-		"h": "bae33dd307ee"
+	"five-principles-gotaso-the-third-guard": {
+		"en": "Chunchu makes Pumsuk his daughter's third guard. On their morning walks she asks him about the border.",
+		"ko": "춘추가 품석을 딸의 세 번째 호위로 삼는다. 고타소는 아침 산책길마다 그에게 국경에 대해 묻는다."
 	},
 	"five-principles-gotaso-the-club-box": {
-		"en": "Gotaso makes her brother Bupmin carry her club box to Kim Pumsuk. Bupmin is embarrassed but does it, and Pumsuk is nervous when he gets the box.",
-		"ko": "고타소는 동생 법민에게 자기 클럽 상자를 김품석에게 가져다주게 한다. 법민은 민망해하지만 시키는 대로 하고, 품석은 상자를 받고 긴장한다.",
-		"h": "86338758f2b2"
+		"en": "Gotaso makes her brother Bupmin carry her club box to the seniors' hall. Pumsuk is so startled that he knocks over a rack.",
+		"ko": "고타소가 오라버니 법민에게 채 함을 선배들 숙소로 들고 가게 한다. 품석은 깜짝 놀라 걸이를 넘어뜨린다."
 	},
 	"five-principles-gotaso-the-goldsmiths-lane": {
-		"en": "Gotaso goes to the goldsmiths’ lane to make a butterfly charm for Pumsuk herself. She works hard, burns her fingers, and hides the finished charm for a special day.",
-		"ko": "고타소는 직접 김품석에게 줄 나비 장신구를 만들려고 금은방에 간다. 손가락을 데이면서도 열심히 만들고, 완성된 장신구를 특별한 날을 위해 숨긴다.",
-		"h": "129881de5e75"
+		"en": "Gotaso learns to hammer gold and makes a butterfly badge for her guard. One wing comes out too big and she keeps it that way.",
+		"ko": "고타소가 금 두드리는 법을 배워 호위에게 줄 나비 장식을 만든다. 날개 한쪽이 크게 나왔지만 그대로 둔다."
 	},
-	"five-principles-gotaso-the-palace-steps": {
-		"en": "Gotaso and Kim Pumsuk stand together in the rain on the palace steps, talking about their feelings and future. She says she wants to marry him and has already thought of their children.",
-		"ko": "고타소와 김품석은 궁전 계단에서 비를 맞으며 서로의 마음과 미래에 대해 이야기한다. 고타소는 결혼하고 싶다고 말하며 아이들 이름까지 정해뒀다고 한다.",
-		"h": "d01b5aad399d"
+	"five-principles-gotaso-the-letter-from-daeya": {
+		"en": "The commander of Daeya dies, and the Council will only send someone tied to the royal house. Chunchu has one daughter, and he hates the answer.",
+		"ko": "대야성 성주가 죽고, 화백은 왕실과 이어진 사람만 보내겠다고 한다. 춘추에게는 딸이 하나뿐이고, 그는 그 답이 싫다."
 	},
 	"five-principles-munhee-how-they-met": {
 		"en": "Munhee and her future husband remember how they first met. She reminds him that he was the one without a coat.",
@@ -935,9 +925,8 @@
 		"h": "784225e06700"
 	},
 	"goguryeo-tang-war-haemosu": {
-		"en": "Haemosu, the sun god, sees Yuhwa and her sisters bathing in the river. He falls for Yuhwa, comes down to her, and they sleep together in a copper room by the river.",
-		"ko": "해모수, 해의 신이 유화와 그녀의 자매들이 강에서 목욕하는 모습을 본다. 해모수는 유화에게 반해 강가의 구리방에서 함께 밤을 보낸다.",
-		"h": "67f6f6e313a3"
+		"en": "Haemosu, the sun god, stops his chariot when he sees Yuhwa and her sisters working at the river. They talk past sunset in a copper room he builds, and they marry.",
+		"ko": "해의 신 해모수가 강가에서 일하는 유화와 언니들을 보고 수레를 멈춘다. 그가 지은 구리방에서 둘은 해가 진 뒤까지 이야기하고, 부부가 된다."
 	},
 	"goguryeo-tang-war-haemosu-habeks-court": {
 		"en": "Habek, the river god and Yuhwa’s father, finds out what happened and tells Yuhwa to leave the river. Yuhwa follows a fox away, guided by Haemosu’s voice.",
@@ -1525,9 +1514,8 @@
 		"h": "5c374c28ad5e"
 	},
 	"chunchu-era-jahee": {
-		"en": "The young prince works at the harbour, struggling with numbers under Jahee’s watch. They find missing grain sacks together and share a kiss before he leaves to join the army.",
-		"ko": "어린 왕자는 항구에서 자희의 감시 아래 숫자 계산에 애를 쓴다. 둘이 함께 빠진 곡식 자루를 찾아내고, 떠나기 전에 입을 맞춘다.",
-		"h": "8a71a0f8e1cf"
+		"en": "The young prince works at the harbour and cannot get his sums right. Jahee teaches him, and they find forty missing sacks of grain before he leaves for the army.",
+		"ko": "젊은 왕자가 항구에서 일하지만 셈이 맞지 않는다. 자희가 가르쳐 주고, 왕자가 군대로 떠나기 전에 둘은 비어 있던 쌀 마흔 섬을 찾아낸다."
 	},
 	"chunchu-era-jahee-the-western-forts": {
 		"en": "The prince arrives late to the army camp with the missing rice. Yushin scolds him for disobeying but gives the rice to the soldiers who need it.",
@@ -1535,9 +1523,8 @@
 		"h": "acf5444fe507"
 	},
 	"chunchu-era-jahee-the-quay-again": {
-		"en": "The prince returns and learns Jahee is pregnant. In front of everyone, he admits the child is his, and her father reacts with shock.",
-		"ko": "왕자가 돌아와 자희가 임신한 것을 알게 된다. 모두 앞에서 아이가 자기 것이라고 밝히고, 자희의 아버지는 놀란다.",
-		"h": "fa33df4738ad"
+		"en": "The prince comes back every morning with sums that are already right. When her father asks why, he says he wants to marry Jahee, when she agrees.",
+		"ko": "왕자는 이미 맞는 셈을 매일 아침 들고 온다. 아버지가 까닭을 묻자, 자희가 좋다고 할 때 혼인하고 싶다고 말한다."
 	},
 	"chunchu-era-jahee-the-coronation-year": {
 		"en": "Years later, Jahee is now the prince’s wife. The court gathers to see his father crowned king, while the old noble families feel uneasy about the new changes.",

@@ -2675,7 +2675,7 @@ export const PEOPLE: Person[] = [
 		hanja: '金慈儀',
 		title: 'Queen Jayi',
 		kingdom: 'silla',
-		born: 627,
+		born: 625,
 		bornInvented: true,
 		bornApprox: true,
 		gender: 'f',
@@ -3092,13 +3092,13 @@ export const PEOPLE: Person[] = [
 		spoiler: true,
 		clan: 'clan-gyeongju-kim',
 		boneRank: 'True Bone (진골)',
-		tagline: 'A love-obsessed girl of fourteen. Her father would burn kingdoms to bring her home.',
-		ideology: 'Frontier romantic',
-		ideologyNote: 'Love and border fort as the same risk; no doctrine survives Daeya.',
+		tagline: 'Fourteen, and asks everyone the same question until they answer it. Her father would burn kingdoms to bring her home.',
+		ideology: 'Frontier optimist',
+		ideologyNote: 'A border fort is only four days by cart; no doctrine survives Daeya.',
 		quote: "Forever is a promise you keep in one season.",
 		voice:
-			'Bold, impatient, fourteen, the younger sister. Short demands (“Faster. Father. Faster.”), the same question until it is answered, and she flirts by asking straight out. Korean: 해요체 to her elders and to Pumsuk, never coy.',
-		arc: 'She falls the way teenagers fall — completely, loudly, without a second thought. When she is taken, Chunchu goes quiet. When she marries, she believes in forever. Daeya ends both. Kangrim asks his question on the boards; she answers both. At the Western Flower Field Hallakgungi offers her the basket — she takes 서천꽃밭 so that when her father finally comes, she will already know every flower that puts a body back together.',
+			'Bold, impatient, fourteen, the younger sister. Short demands (“Faster. Father. Faster.”), the same question until it is answered. Korean: 해요체 to her elders and to Pumsuk, never coy.',
+		arc: 'At twelve she is taken from the lantern market, and Chunchu goes quiet. At fourteen she is married on paper to hold a wall: her own door, her own maid, her own key. She makes her guard a gold butterfly for a badge and names four horses. Daeya ends it. Kangrim asks his question on the boards; she answers both. At the Western Flower Field Hallakgungi offers her the basket — she takes 서천꽃밭 so that when her father finally comes, she will already know every flower that puts a body back together.',
 		binyeo: 'Gilt butterfly binyeo — pink bead in the wings, amber at the bud-tip; a girl’s first grown-up pin, packed for a border fort.',
 		binyeoImage: '/bn_gotaso.png',
 		stages: [
@@ -3112,7 +3112,7 @@ export const PEOPLE: Person[] = [
 			}
 		],
 		events: [
-			{ year: 641, label: 'Taken; rescued; hammers a gold butterfly for Pumsuk; marries him; moves to Daeya.' },
+			{ year: 641, label: 'Hammers a gold butterfly as her guard’s badge; married on paper for Daeya’s sake; moves there with her maid.' },
 			{ year: 642, label: 'Dies when Daeya falls.' },
 			{
 				year: 642,
@@ -3157,12 +3157,12 @@ export const PEOPLE: Person[] = [
 		quote: "A fortress falls from the inside first.",
 		voice:
 			'Shy, earnest, overwhelmed: broken sentences, apologies, and his body saying what he can’t (“My hand won’t move.”). Korean: formal 합쇼체 and 하오체, even when he comes undone.',
-		arc: 'Capital-bred, True Bone, given a fortress for his rank. Gotaso loves him with her whole chest. At Daeya he meets Maehwa and discovers how little of the world Surabol prepared him for.',
+		arc: 'Capital-bred, True Bone, given a fortress for his rank. He is Gotaso’s third guard before he is her husband on paper, and he swears to keep her safe. At Daeya he meets Maehwa and discovers how little of the world Surabol prepared him for.',
 		blade: 'Ring-pommel parade sword — fox on the gilt pommel, never blooded until the wrong night.',
 		swordImage: '/sword_fox.png',
 		events: [
 			{ year: 641, label: 'Shows the new boy Prince Bupmin round the Hwarang yard: two latrines, one split pine.' },
-			{ year: 641, label: 'Marries Gotaso, swearing to protect her with his life; she ties her gold butterfly to his belt.' },
+			{ year: 641, label: 'Married on paper to Gotaso so that Daeya will have him, swearing to protect her with his life; she gives him her gold butterfly for a badge.' },
 			{ year: 642, label: 'Loses Daeya after betrayal; kills his wife and himself.' }
 		],
 		career: [
@@ -6572,7 +6572,7 @@ export const PEOPLE: Person[] = [
 		korean: '천명공주',
 		kingdom: 'silla',
 		gender: 'f',
-		born: 585,
+		born: 583,
 		bornInvented: true,
 		bornApprox: true,
 		died: 653,
@@ -6586,9 +6586,9 @@ export const PEOPLE: Person[] = [
 			'Young: sharp, quick, furious about being managed, makes the decision before anyone can make it for her (“Then it’s unanimous. My feet are cold.”). Old: dry, unhurried, a mother who does not ask how you are; short questions, one plain order at the end (“Put your head down.”). Korean: 반말 to Yongsu and Chunchu, 해요체 to her father when she is cross, 하게체 to the court.',
 		binyeo: 'Gold amethyst binyeo — purple orb in filigree, violet at the tip; kept in its box, claim and all.',
 		binyeoImage: '/bn_chunmyung.png',
-		arc: 'At thirteen she decides the madman serving her father’s soup is the most annoying man in Silla. At seventeen her father arranges the match, to bring his uncle’s line back into the house quietly, and introduces them in the garden; Bihyung bows to a tree. She finds him doing the masons’ sums on the Ghost Bridge, meets him there for a month, and one night follows him down the culvert to the Ghost Children. Horrified that they mean to put her father off his chair, she runs to tell him; a girl in a fox mask asks her to say her dead mother’s name when the soldiers come, and she goes back down. She will not help and will not tell, and makes Yongsu promise her father dies old, in his own house, with his name. That is the night the arrangement becomes love. The Council crosses her off without saying her name. When her sister is queen she is ordered, by royal decree, to tell Sunduk everything; she cannot refuse. She tells her son, the night Daeya falls, to stop counting.',
+		arc: 'At fifteen she decides the madman serving her father’s soup is the most annoying man in Silla. At nineteen her father arranges the match, to bring his uncle’s line back into the house quietly, and introduces them in the garden; Bihyung bows to a tree. She finds him doing the masons’ sums on the Ghost Bridge, meets him there for a month, and one night follows him down the culvert to the Ghost Children. Horrified that they mean to put her father off his chair, she runs to tell him; a girl in a fox mask asks her to say her dead mother’s name when the soldiers come, and she goes back down. She will not help and will not tell, and makes Yongsu promise her father dies old, in his own house, with his name. That is the night the arrangement becomes love. The Council crosses her off without saying her name. When her sister is queen she is ordered, by royal decree, to tell Sunduk everything; she cannot refuse. She tells her son, the night Daeya falls, to stop counting.',
 		events: [
-			{ year: 598, label: 'Thirteen. Her father threatens to marry her to the madman if she won’t eat her fish.' },
+			{ year: 598, label: 'Fifteen. Her father threatens to marry her to the madman if she won’t eat her fish.' },
 			{ year: 602, label: 'The arranged match; follows Yongsu down the culvert, keeps the Ghost Children’s secret, and makes him promise her father dies old. Marries him, knowing. The Council quietly crosses her off.' },
 			{ year: 603, label: 'Mother of Kim Chunchu.' },
 			{ year: 632, label: 'Queen Sunduk orders her, by royal decree, to tell the whole Ghost Children story.' },

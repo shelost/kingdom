@@ -644,19 +644,19 @@ export const LIFE_ARCS: Record<string, LifeArcDef> = {
 		})
 	]),
 
-	gotaso: arc('She falls the way teenagers fall.', '십대가 빠지는 방식으로 빠진다.', [
+	gotaso: arc('She asks until somebody answers.', '누가 대답할 때까지 묻는다.', [
 		s({
-			title: 'Forever Girl',
-			titleKo: '영원한 소녀',
-			summary: 'She believes in forever. They post her to the edge.',
-			summaryKo: '영원함을 믿는다. 제일 위험한 변방에 보낸다.',
+			title: 'Girl with the Butterfly',
+			titleKo: '나비 소녀',
+			summary: 'She thinks four days by cart is not far. They post her to the edge.',
+			summaryKo: '수레로 나흘이면 안 멀다고 생각한다. 제일 위험한 변방에 보낸다.',
 			turn: 'Posted to the Border',
 			turnKo: '변방에 부임하다',
 			episode: 'Gotaso'
 		}),
 		s({
-			title: 'Bride at Daeya',
-			titleKo: '대야의 신부',
+			title: 'Princess at Daeya',
+			titleKo: '대야의 공주',
 			summary: 'The fortress falls.',
 			summaryKo: '성이 떨어진다.',
 			year: 642,

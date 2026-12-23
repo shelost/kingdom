@@ -567,21 +567,21 @@
 			]
 		},
 		"Gotaso": {
-			"aPlot": "Gotaso wants to pick her own life before someone picks it for her.",
-			"bPlot": "Chunchu wants his daughter back. Nineteen li.",
-			"development": "Abduction · the ford · gyuku · flowering trees.",
-			"climax": "Four children. There is something on your coat.",
-			"resolution": "She chooses Pumsuk out loud. The coat will wait.",
+			"aPlot": "Gotaso wants answers from the people deciding her life for her.",
+			"bPlot": "Chunchu wants his daughter safe. Nineteen li.",
+			"development": "Abduction · the ford · gyuku · the third guard · the letter from Daeya.",
+			"climax": "A sixth rule. Pumsuk swears to keep her safe.",
+			"resolution": "A girl is married to a wall. She gives her guard a gold butterfly.",
 			"themes": [
 				{
 					"id": "choice",
-					"label": "Picking her own life",
-					"note": "Having been carried home is why she chooses fast."
+					"label": "Who decides",
+					"note": "Everyone in the room decides for her except her."
 				}
 			],
 			"concepts": [
 				"Gyuku",
-				"The flowering trees"
+				"The gold butterfly"
 			],
 			"plant": [
 				"pumsuk-coat"
