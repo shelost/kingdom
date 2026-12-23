@@ -212,7 +212,7 @@ export const THREADS: Thread[] = [
 				episode: 'Harmony Council',
 				year: '632',
 				mark: 'First',
-				line: 'The years. Thank you for those. I asked you two things, once. You did both.',
+				line: 'And tell them thank you. For all those years. I asked you two things, once. You said yes, and you kept your word.',
 				stills: ['hc-jp-yongsu-thanks']
 			},
 			{

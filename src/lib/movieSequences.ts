@@ -79,7 +79,7 @@ export const MOVIE_SEQUENCES: MovieSequence[] = [
 			{ id: 'council-tea-wide', role: 'session', angle: 'dutch pavilion', at: 'debate who the next king should be' },
 			{ id: 'council-flame-close', role: 'High Councillor Euljé', angle: 'table-rim two-shot', at: 'The first count is split' },
 			{ id: 'council-tea-bidam', role: 'Bidam speaks', angle: 'close', at: 'My lords have said one word' },
-			{ id: 'council-alchun-tiger', role: 'Alchun last sleeve', angle: 'hand raised', at: 'A tiger has no sex' },
+			{ id: 'council-alchun-tiger', role: 'Alchun last sleeve', angle: 'hand raised', at: 'I had that tiger by the tail' },
 			{ id: 'council-seq-unanimous', role: '6:0', angle: 'wide', at: 'All six sit on the yes side' }
 		]
 	},
