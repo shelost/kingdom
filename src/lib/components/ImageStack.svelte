@@ -809,7 +809,7 @@
 			class:fitted={it.fitted}
 			class:cropped={it.cropped}
 			class:sized={it.slot.width != null}
-			class:tall={!it.cropped && it.slot.width == null && it.ratio <= TALL_RATIO}
+			class:tall={!it.cropped && it.slot.width == null && (it.ratio <= TALL_RATIO || (!!it.slot.concept && it.ratio < 1))}
 			data-key={it.key}
 			data-slot={it.slot.id}
 			style:--tone={it.slot.tone ?? '#3a3a40'}

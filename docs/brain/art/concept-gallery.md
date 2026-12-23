@@ -24,7 +24,7 @@ order: 20
 **CANON** (Heewon, 2026-12-23): "can we include the concept images inline where they belong within the story?"
 
 - A concept picture in an episode is a slot at the end of the entry's `images` in story.json, with `concept` (the id in `concept.json`), `id` (`concept-<that id>`), `src` (`/r2c/<file>`) and an `at` like any still. No story text changes for it.
-- The rest is an agent's rule, open to change. One picture hangs once, on the line it shows. Landscapes are `wide`, so they stand alone at the column's width; portraits take `width` 0.6.
+- The rest is an agent's rule, open to change. One picture hangs once, on the line it shows. Landscapes are `wide`, so they stand alone at the column's width; portraits are centred with a capped height, like the reader's own tall stills. Where a line already has two or more stills, the picture moves to a bare line of the same moment, or stays off.
 - `alt` says what the frame shows, never the wall title: some titles tell what happens later, and some name something else.
 - Leave a picture off when it shows a couple where one is under 18 or has no stated age ([ages in romance](../story/ages-in-romance.md)), when it was hidden on the wall, or when it has a clear fault (false lettering, a modern object, a broken hand or weapon).
 - `flattenStoryImages` skips these slots, so the Stills tab and the wiki do not show them twice.

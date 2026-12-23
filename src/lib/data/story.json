@@ -6931,7 +6931,7 @@
 						"concept": "the-last-oath-01",
 						"ratio": 1.5,
 						"src": "/r2c/the-last-oath-01.jpg",
-						"at": "화랑 김유신. 언제까지나 덕만공주님께 충성하겠습니다.",
+						"at": "A few hours before that",
 						"alt": "Yushin on his knees before the queen, one lamp between them",
 						"wide": true
 					}
@@ -10892,7 +10892,7 @@
 						"concept": "no-name-a-memory-01",
 						"ratio": 1.5,
 						"src": "/r2c/no-name-a-memory-01.jpg",
-						"at": "They tell him to run and",
+						"at": "이름도 없습니다. 집안도 없습니다. 약조는",
 						"alt": "A small boy hidden in the reeds while a house burns far off",
 						"wide": true
 					},
@@ -10903,7 +10903,6 @@
 						"src": "/r2c/undersea-white-dragon-01.jpg",
 						"at": "Round the burner, round",
 						"alt": "A white dragon coiled round one tiny figure in the deep",
-						"width": 0.6,
 						"wide": true
 					},
 					{
@@ -16208,7 +16207,6 @@
 						"src": "/r2c/geunchogo-enthroned-01.jpg",
 						"at": "Back in the south they",
 						"alt": "King Gunchogo on the throne, his court in the shadow",
-						"width": 0.6,
 						"wide": true
 					}
 				],
@@ -37382,7 +37380,6 @@
 						"src": "/r2c/chisul-turns-to-stone-01.jpg",
 						"at": "The ridge keeps her. Weather",
 						"alt": "Lady Chisul alone on a cliff over a grey sea",
-						"width": 0.6,
 						"wide": true
 					}
 				],
@@ -55330,7 +55327,6 @@
 						"src": "/r2c/chunchu-frozen-in-the-doorway-01.jpg",
 						"at": "The record says one day.",
 						"alt": "Chunchu in magenta, back to us, in the mouth of a dark gate",
-						"width": 0.6,
 						"wide": true
 					}
 				],
@@ -62137,15 +62133,6 @@
 						"tempImage": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/yushin-cavern-shirt.jpg?v=1794202320458"
 					},
 					{
-						"id": "concept-narims-counsel-before-the-road-north-03",
-						"concept": "narims-counsel-before-the-road-north-03",
-						"ratio": 1.5,
-						"src": "/r2c/narims-counsel-before-the-road-north-03.jpg",
-						"at": "Inside, three women sit",
-						"alt": "The three mountain goddesses in the steam",
-						"wide": true
-					},
-					{
 						"id": "concept-golhwa-hot-spring-01",
 						"concept": "golhwa-hot-spring-01",
 						"ratio": 2.335,
@@ -66580,7 +66567,6 @@
 						"src": "/r2c/black-dragon-war-map-01.jpg",
 						"at": "The Black Dragon. The emperor’s",
 						"alt": "The Black Dragon over the war map by one candle",
-						"width": 0.6,
 						"wide": true
 					}
 				],
@@ -69307,7 +69293,6 @@
 						"src": "/r2c/blue-dragon-01.jpg",
 						"at": "The Holy King isn’t consulted",
 						"alt": "The Blue Dragon on a hill, a town burning below",
-						"width": 0.6,
 						"wide": true
 					},
 					{
@@ -72678,7 +72663,6 @@
 						"src": "/r2c/black-dragon-01.jpg",
 						"at": "장군. 산 우에 뭐이 움직입네다. 많이요.",
 						"alt": "The Black Dragon in a pine wood at night, blade held low",
-						"width": 0.6,
 						"wide": true
 					},
 					{
@@ -76121,17 +76105,8 @@
 						"concept": "the-retreat-salsu-01",
 						"ratio": 1.5,
 						"src": "/r2c/the-retreat-salsu-01.jpg",
-						"at": "The Colossal River is low",
+						"at": "They turn for home starving,",
 						"alt": "Munduk in the reeds, watching an army wade the river",
-						"wide": true
-					},
-					{
-						"id": "concept-munduk-salsu-hill-b01",
-						"concept": "munduk-salsu-hill-b01",
-						"ratio": 1.5,
-						"src": "/r2c/munduk-salsu-hill-b01.jpg",
-						"at": "기다려. …기다려. 지금이다. 발이 젖었을",
-						"alt": "One raised arm on the ridge under red banners",
 						"wide": true
 					}
 				],
@@ -80825,15 +80800,6 @@
 						"src": "/r2c/haemosus-sun-chariot-04.jpg",
 						"at": "On his head is a cap of",
 						"alt": "Haemosu standing in the sun chariot among the dragons",
-						"wide": true
-					},
-					{
-						"id": "concept-the-sun-stops-once-02",
-						"concept": "the-sun-stops-once-02",
-						"ratio": 1.5,
-						"src": "/r2c/the-sun-stops-once-02.jpg",
-						"at": "…멈춰라. 수레를 멈춰. …Stop. Stop",
-						"alt": "Haemosu leaning down out of a gold sky to look",
 						"wide": true
 					},
 					{
@@ -94371,7 +94337,6 @@
 						"src": "/r2c/the-lady-of-the-right-view-01.jpg",
 						"at": "The mountain goddess. The",
 						"alt": "The Lady of the Right View on her ridge above the clouds",
-						"width": 0.6,
 						"wide": true
 					},
 					{
@@ -94379,7 +94344,7 @@
 						"concept": "the-lady-lifts-his-chin-05",
 						"ratio": 1.786,
 						"src": "/r2c/the-lady-lifts-his-chin-05.jpg",
-						"at": "He kneels. The cloud kneels",
+						"at": "천천히 하거라, 하늘아. 산은 한나절에 넘어가지",
 						"alt": "Two gods kneeling on a ridge under a moving sky",
 						"wide": true
 					},
@@ -94390,17 +94355,6 @@
 						"src": "/r2c/suro-on-gujibong-01.jpg",
 						"at": ". He looks at the sea,",
 						"alt": "Suro alone on the peak, gold mist below",
-						"width": 0.6,
-						"wide": true
-					},
-					{
-						"id": "concept-the-prow-toward-gaya-01",
-						"concept": "the-prow-toward-gaya-01",
-						"ratio": 0.8,
-						"src": "/r2c/the-prow-toward-gaya-01.jpg",
-						"at": "She arrives on a red-sailed",
-						"alt": "The princess at the rail of her ship, turned toward the shore",
-						"width": 0.6,
 						"wide": true
 					},
 					{
@@ -103063,7 +103017,6 @@
 						"src": "/r2c/bidam-night-waterfall-02.jpg",
 						"at": "Shirt off. Beads. The river.",
 						"alt": "A man standing in a night river, his back to us",
-						"width": 0.6,
 						"wide": true
 					},
 					{
@@ -132829,7 +132782,7 @@
 						"concept": "the-ghost-bridge-01",
 						"ratio": 1.5,
 						"src": "/r2c/the-ghost-bridge-01.jpg",
-						"at": "Here is how a miracle is",
+						"at": "Princess Chunmyung is nineteen,",
 						"alt": "A young man on the bank at first light, the new bridge behind him",
 						"wide": true
 					},
@@ -156110,15 +156063,6 @@
 						"wide": true
 					},
 					{
-						"id": "concept-sumyung-jangja-ninth-storehouse-01",
-						"concept": "sumyung-jangja-ninth-storehouse-01",
-						"ratio": 2.335,
-						"src": "/r2c/sumyung-jangja-ninth-storehouse-01.jpg",
-						"at": "The floor of the ninth",
-						"alt": "A rich man on the floor of his storehouse, animals closing in",
-						"wide": true
-					},
-					{
 						"id": "concept-twins-shoot-the-extra-sun-01",
 						"concept": "twins-shoot-the-extra-sun-01",
 						"ratio": 2.335,
@@ -156132,7 +156076,7 @@
 						"concept": "two-hounds-in-the-rainstorm-02",
 						"ratio": 2.335,
 						"src": "/r2c/two-hounds-in-the-rainstorm-02.jpg",
-						"at": "짐승부터. 코에 비를. 발밑에 바람을. Beasts",
+						"at": "Thunder. He does not start",
 						"alt": "Uré behind the running beasts in the rain",
 						"wide": true
 					},
@@ -156141,7 +156085,7 @@
 						"concept": "byurak-strikes-the-lone-tree-01",
 						"ratio": 1.786,
 						"src": "/r2c/byurak-strikes-the-lone-tree-01.jpg",
-						"at": "오른쪽은 이미 서 있었다. 또 늦었구나.",
+						"at": "Lightning. Married to the",
 						"alt": "Byurak throwing a bolt across the whole field",
 						"wide": true
 					},
@@ -156168,7 +156112,7 @@
 						"concept": "the-flower-contest-01",
 						"ratio": 1.786,
 						"src": "/r2c/the-flower-contest-01.jpg",
-						"at": "They plant them in two",
+						"at": "꽃. 잘 피우는 놈이 이승. ……더는 안",
 						"alt": "Daebyul in black, Sobyul in white, the flower between them",
 						"wide": true
 					},
@@ -183774,7 +183718,7 @@
 						"concept": "the-kneeling-horse-01",
 						"ratio": 1.5,
 						"src": "/r2c/the-kneeling-horse-01.jpg",
-						"at": "날개 달린 말 본 적 있어? 난 없어. ……근데",
+						"at": "It cries out once, opens",
 						"alt": "A white winged horse bowed over a glowing egg",
 						"wide": true,
 						"crop": 1.96
@@ -192426,7 +192370,7 @@
 						"concept": "hwanung-under-sandalwood-01",
 						"ratio": 1.5,
 						"src": "/r2c/hwanung-under-sandalwood-01.jpg",
-						"at": "Hwanung lands on a mountain.",
+						"at": "Hwanung. A son of heaven",
 						"alt": "A tiny white figure on a ridge by a pine",
 						"wide": true
 					},
