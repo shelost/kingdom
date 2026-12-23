@@ -192595,7 +192595,7 @@
 						"id": "wg-you-dangun",
 						"ratio": 2,
 						"time": "night",
-						"at": "You are the King for All.",
+						"at": "You are a king for all.",
 						"alt": "Dangun on the lacquer-still water names Munmu the King for All.",
 						"people": [
 							"dangun",
@@ -195446,10 +195446,12 @@
 						"person": "dangun",
 						"chip": "#b8956a",
 						"en": [
-							"You are the King for All."
+							"You are a king for all. That much I can say.",
+							"The other one was never mine to give away."
 						],
 						"lines": [
-							"너는 만인의 왕이다."
+							"너는 만인을 섬기는 왕이다. 거기까지는 내가 안다.",
+							"다른 하나는, 내가 줄 이름이 아니다."
 						]
 					},
 					{
@@ -195872,8 +195874,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "Munmu does not send another army to teach the conquered how to pray. He sends Wonhyo with a drum. The monk who drank from a skull and turned back from Tang walks the roads where Euija’s dragons used to fly, singing that there is only One Mind under the many names — and the king who wants to be a king for all finally has a doctrine that sounds like his childhood sentence.",
-						"ko": "문무는 정복당한 이들에게 기도법을 가르치려 군대를 또 보내지 않는다. 북 든 원효를 보낸다. 해골 물을 마시고 당나라 길을 돌이킨 중이, 의자의 용이 날던 길을 걷는다. 이름이야 많아도 마음은 하나라고. 모두를 위한 왕이 되고 싶던 아이는, 드디어 어릴 적 문장과 닮은 가르침을 갖는다."
+						"html": "Munmu does not send another army to teach the conquered how to pray. He sends Wonhyo with a drum. The monk who drank from a skull and turned back from Tang walks the roads where Euija’s dragons used to fly, singing that there is only One Mind under the many names — and to the king it sounds a lot like something he said on a beach when he was six.",
+						"ko": "문무는 정복당한 이들에게 기도법을 가르치려 군대를 또 보내지 않는다. 북 든 원효를 보낸다. 해골 물을 마시고 당나라 길을 돌이킨 중이, 의자의 용이 날던 길을 걷는다. 이름이야 많아도 마음은 하나라고. 왕의 귀에는 그게 여섯 살 때 바닷가에서 자기가 한 말과 꽤 비슷하게 들린다."
 					},
 					{
 						"kind": "dialogue",
@@ -197620,7 +197622,7 @@
 					{
 						"id": "munmu-reaper-black",
 						"ratio": 2,
-						"at": "King Munmu of Silla, the King for All",
+						"at": "King Munmu of Silla. His tomb has tides.",
 						"alt": "King Munmu laid on his back in his royal robe alone on black, the reapers’ robes closing in from the edges",
 						"prompt": "HEEWON STYLE: Korean webtoon figures with bold tapered ink contours and drawn faces, painted into a watercolor-and-oil world; old-master tenebrist canvas for night and interiors. Movie tenebrism: 75% of the frame in deep painted shadow, one hard practical key raking the subject, crushed blacks, long shadows, three depth planes with bokeh. FULL-BLEED 2:1 movie frame composed for a 2:1 letterbox crop, nothing important at the top or bottom edge. Not photoreal, not a 3D render. No text, no lettering, no watermark. FINAL FRAME. A pure ALL-BLACK void, no floor, no room, no sky. Straight down from above, centred: King Munmu laid on his back in his royal robe, crown on, a dragon-scale pattern of sea-water beading on the silk — FACE from the attached portrait, eyes closed, still. The body is lit by one cold soft key from directly above, falling off into black. Around the four edges of the frame, and only there, the grim reapers’ cloth: black reaper robes over blue and vermilion silk layers, white gat strings and the wide black gat brims, rendered in ink-brush strokes that dissolve into smoke slowly curl inward in a loose ring, circling the body like a slow whirlpool, never touching it; the centre and most of the frame stay pure black. Silent, monumental, funereal. FACE and garments from the attached sheet.",
 						"refs": [
@@ -198060,6 +198062,104 @@
 						]
 					},
 					{
+						"kind": "scene",
+						"label": "The Shore",
+						"ko": "바닷가"
+					},
+					{
+						"kind": "p",
+						"html": "It turns out to be a beach he knows. He was six here, with a pony of his own, and he told his father that when he was king everyone would have to listen to him. The tide’s a long way out, and it isn’t light yet.",
+						"ko": "와 보니 아는 바닷가다. 여섯 살에 제 조랑말을 타고 와서, 임금이 되면 다들 내 말을 들어야 한다고 아버지에게 큰소리치던 데다. 물은 멀리 빠졌고, 날은 아직 밝지 않았다."
+					},
+					{
+						"kind": "p",
+						"html": "Somebody has a driftwood fire going. It’s an old man, barefoot, in undyed hemp, turning fish over the coals, and you can tell the pot is borrowed because he doesn’t seem to own anything else.",
+						"ko": "누가 떠내려온 나무로 불을 피워 놓았다. 물들이지 않은 삼베옷을 입은 맨발의 노인이 숯불에 생선을 뒤집고 있는데, 달리 가진 게 없는 걸 보니 솥도 빌려 온 모양이다."
+					},
+					{
+						"kind": "p",
+						"html": "Kangrim stops. He looks at the old man for a good while, and then he shuts the ledger, which he’s never done in the middle of a job.",
+						"ko": "강림이 걸음을 멈춘다. 노인을 한참 보더니 장부를 덮는다. 일하는 중에 장부를 덮은 적은 한 번도 없는 사내다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kangrim",
+						"chip": "#5f5f6b",
+						"en": [
+							"I told your father the sky doesn’t make house calls.",
+							"…I’ll have to correct that."
+						],
+						"lines": [
+							"그대 아버지에게, 하늘은 왕진을 오지 않는다고 했소.",
+							"…고쳐 적어야겠군."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Then he goes and stands at the back. People are coming along the shore by now: a woman in white from some well in Baekje, a soldier with no rank who still looks half asleep, a boy from the north who has come to see about his pot. Munmu knows them. They were in the water, the night he asked a cave full of kings one question and couldn’t get a straight answer.",
+						"ko": "그러고는 맨 뒤로 가서 선다. 그사이 사람들이 바닷가를 따라 모여든다. 백제 어느 우물가에서 온 흰옷의 여인, 아직 잠이 덜 깬 관등 없는 군사, 빌려준 솥이 궁금해서 온 북쪽 아이. 문무가 아는 얼굴들이다. 동굴 가득한 왕들에게 질문 하나를 하고도 곧은 대답을 못 들은 그 밤, 물속에 있던 얼굴들이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"en": [
+							"Sir. I’ve asked everyone else.",
+							"Who does a king serve?"
+						],
+						"lines": [
+							"어르신. 다른 분들께는 다 여쭤봤습니다.",
+							"왕은 누구를 섬깁니까?"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The old man holds out a bowl. Munmu takes it, because he’s been a king for twenty years and people hand him things, and then he sees it isn’t for him. It’s for the woman behind him.",
+						"ko": "노인이 사발 하나를 내민다. 문무는 받는다. 스무 해를 왕으로 살았으니 누가 뭘 내밀면 으레 제 것인 줄 안다. 그러다 자기 것이 아니라는 걸 안다. 뒤에 선 여인의 것이다."
+					},
+					{
+						"kind": "p",
+						"html": "So he gives it to her, and by then there’s another one, and that’s for the soldier, and the next is for the boy. More people keep coming. He carries bowls until the sun is up, and somewhere in there he forgets he was waiting for an answer.",
+						"ko": "그래서 여인에게 건네고 나니 벌써 다음 사발이 나와 있고, 그건 군사 것이고, 그다음은 아이 것이다. 사람은 자꾸 온다. 그는 해가 다 뜨도록 사발을 나르고, 그러다 어느 틈엔가 대답을 기다리던 것도 잊어버린다."
+					},
+					{
+						"kind": "p",
+						"html": "When everyone is sitting down with something hot, the old man looks up at him.",
+						"ko": "모두가 따뜻한 것을 들고 앉고 나서야, 노인이 고개를 들어 그를 본다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "An old man",
+						"chip": "#8d8d95",
+						"en": [
+							"Have you eaten?"
+						],
+						"lines": [
+							"밥은 먹었느냐."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He hasn’t. So he sits down in the sand with the rest of them and eats, and looks out at the water the Easterners come across.",
+						"ko": "안 먹었다. 그래서 그도 사람들 틈 모래밭에 앉아 먹으면서, 동국이 건너오는 그 바다를 내다본다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"en": [
+							"Somebody ought to keep an eye on that."
+						],
+						"lines": [
+							"저 바다는 누가 좀 지켜봐야겠습니다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The old man doesn’t say no. The fish was a little burnt, honestly, and nobody said so.",
+						"ko": "노인은 말리지 않는다. 생선은 솔직히 조금 탔는데, 아무도 그 말은 하지 않았다."
+					},
+					{
 						"kind": "verse",
 						"color": "#4a4a58",
 						"person": "munmu",
@@ -198097,8 +198197,8 @@
 						"kind": "card",
 						"person": "munmu",
 						"tab": "epitaph",
-						"caption": "King Munmu of Silla, the King for All. His tomb has tides.",
-						"ko": "신라 문무왕, 만인의 왕. 그의 무덤에는 밀물이 든다."
+						"caption": "King Munmu of Silla. His tomb has tides.",
+						"ko": "신라 문무왕. 그의 무덤에는 밀물이 든다."
 					},
 					{
 						"kind": "quote",
@@ -198308,7 +198408,7 @@
 						"id": "balhae-two-courts",
 						"ratio": 1.778,
 						"tone": "#C30000",
-						"at": "two kings under one sky",
+						"at": "ends with two kings",
 						"alt": "Two courts after the war: Silla blue south, Balhae red north, one pale sea between",
 						"prompt": "Cinematic historical still, 16:9. Two distant courts on one peninsula-plane: south a blue #3E79E4 Silla hall, north a red #C30000 Balhae keep, a pale sea-strip between. Tiny figures only. Flat sky, no clouds. Unified aftermath, not a flag collage. Painterly cinema. No text, no watermark.",
 						"refs": [
@@ -199086,8 +199186,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "So this story ends with two kings under one sky, each sure the sky meant him. In the south, a dead king lies under a rock in the sea, listening for the ones with no bone. In the north, a boy with frozen feet carries a piece of a crown. From high enough up, you can’t tell which of them is the King for All. The sky stopped trying a long time ago. It just watches the boy.",
-						"ko": "그래서 이 이야기는 한 하늘 아래 두 임금으로 끝난다. 저마다 하늘이 자기를 두고 한 말이라 믿는다. 남쪽에서는 죽은 임금이 바닷속 바위 아래 누워, 뼈 없는 사람들의 소리에 귀를 기울인다. 북쪽에서는 발이 언 아이가 왕관 한 조각을 품고 간다. 충분히 높이서 보면, 누가 모두의 왕인지 가려낼 수가 없다. 하늘은 오래전에 가려내기를 그만두었다. 그저 아이를 지켜볼 뿐이다."
+						"html": "So this story ends with two kings. In the south, a dead king lies under a rock in the sea, watching the water and listening for the ones with no bone. In the north, a boy with frozen feet carries a piece of a crown.",
+						"ko": "그래서 이 이야기는 두 임금으로 끝난다. 남쪽에서는 죽은 임금이 바닷속 바위 아래 누워 바다를 지켜보며, 뼈 없는 사람들의 소리에 귀를 기울인다. 북쪽에서는 발이 언 아이가 왕관 한 조각을 품고 간다."
 					},
 					{
 						"kind": "p",
