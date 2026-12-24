@@ -32,6 +32,7 @@
 		unfishFast,
 		discsAt,
 		fishEye,
+		fishScale,
 		lensPoint,
 		lensTips,
 		gazesFor,
@@ -86,7 +87,8 @@
 	import SkyRope from './SkyRope.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
 	import ScrollLand from './scroll/ScrollLand.svelte';
-	import { loadScrollLand, scrollField, scrollHeight, type MapLook, type ScrollLand as ScrollLandData } from '$lib/mapScroll';
+	import Hearths from './scroll/Hearths.svelte';
+	import { loadCalmLand, loadScrollLand, scrollField, scrollHeight, type MapLook, type ScrollLand as ScrollLandData } from '$lib/mapScroll';
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
 	import StageSites from './StageSites.svelte';
@@ -132,7 +134,8 @@
 		seek = null,
 		road,
 		minis,
-		look = null
+		look = null,
+		fullLand = false
 	}: {
 		year: number;
 		/** the exact moment on the timeline (a fractional year: in the story view, the start of a lunar month) */
@@ -210,6 +213,8 @@
 		minis?: { boost: number; onsite: (id: string) => boolean };
 		/** The peninsula in one of the sculpted looks (`mapScroll.ts`), in 3D on Samhan only. */
 		look?: MapLook | null;
+		/** The mist's and the atlas's land in full detail; left off, it lies back behind the map's features. */
+		fullLand?: boolean;
 	} = $props();
 
 	const kit = getKit();
@@ -255,9 +260,17 @@
 		kit.glide(scrollOn);
 		return () => kit.glide(false);
 	});
+	const calmOn = $derived(scrollOn && look !== 'scroll' && !fullLand);
 	let scrollLand = $state.raw<ScrollLandData | null>(null);
 	$effect(() => {
-		if (scrollOn && !untrack(() => scrollLand)) void loadScrollLand().then((l) => (scrollLand = l));
+		if (!scrollOn) return;
+		let gone = false;
+		void (calmOn ? loadCalmLand() : loadScrollLand()).then((l) => {
+			if (l && !gone) scrollLand = l;
+		});
+		return () => {
+			gone = true;
+		};
 	});
 	/** Every scope stands on the cosmos model. The chips only move the camera. */
 	const field = $derived.by(() => {
@@ -2311,6 +2324,8 @@
 	});
 	const pillIds = $derived(new Set(pills.map((p) => p.placeId)));
 	const pillsOn = $derived(showPill(scope, span));
+	/** The towns whose hearths show on the mist and the atlas. */
+	const hearths = $derived(pills.map((p) => ({ id: p.site.id, at: p.at, great: capitalIn(p.placeId, year) })));
 	/** Individual kingdoms on Samhan + Ecumene; World abstracts them away. */
 	/**
 	 * Nation names that would sit on one another (a wide realm's name pulled to its last western ground,
@@ -2557,7 +2572,7 @@
 />
 
 {#if scrollOn}
-	<ScrollLand {year} {data} look={look ?? 'scroll'} inset={scrollGround} window={stablePatch?.box ?? null} land={scrollLand} {lift} {fish} {rivers} {washes} {peoples} trees={nature} {season} campsWalk={nomadsOn} />
+	<ScrollLand {year} {data} look={look ?? 'scroll'} calm={calmOn} inset={scrollGround} window={stablePatch?.box ?? null} land={scrollLand} {lift} {fish} {rivers} {washes} {peoples} trees={nature} {season} campsWalk={nomadsOn} />
 {/if}
 
 {#if sky}
@@ -2866,6 +2881,9 @@
 	</KitLabel>
 {/each}
 
+{#if scrollOn && look !== 'scroll' && cities && pillsOn && pills.length}
+	<Hearths towns={hearths} size={(fishScale() * 3.4) / 50} night={!kit.palette.light} />
+{/if}
 {#if nomads.length}
 	<NomadCamps camps={nomads} light={kit.palette.light} drawn={scrollOn} />
 {/if}

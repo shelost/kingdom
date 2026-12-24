@@ -12,7 +12,6 @@ Each tile with land on it, <out>/t/<i>-<j>…, loaded as the reader comes near:
 And the whole box at once, coarser, for the far view: ink.webp, masks.webp, base.bin (heights a sheet unit
 apart, and one stand of trees in fifteen).
 """
-import gzip
 import os
 import struct
 import sys
@@ -22,17 +21,11 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter
 
 from common import BH, BW, INK, NTX, NTY, PAD, PER, R, STEP, TH, TW, coarse, sm
+from packing import deltas
 
 W, OUT = sys.argv[1:3]
 FEW = 15
 TREE = [("x", "<u2"), ("y", "<u2"), ("k", "u1"), ("s", "u1")]
-
-
-def deltas(land):
-    q = np.round(land / 2).astype("<i2")
-    b = np.diff(q, axis=1, prepend=0).astype("<i2").view(np.uint8).reshape(-1, 2)
-    # low bytes first, then high: the two compress far better apart
-    return gzip.compress(np.concatenate([b[:, 0], b[:, 1]]).tobytes(), 9, mtime=0)
 
 
 def binary(path, land, trees):

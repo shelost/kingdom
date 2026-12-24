@@ -6,6 +6,11 @@
  * scripts/map-scroll/preview.py, after SCROLL_NOISE.
  */
 export const ATLAS = /* glsl */ `
+/** 1: the land as a backdrop for what stands on it (the default); 0: hedges, groves and crags. */
+#ifndef HAS_CALM
+#define HAS_CALM
+uniform float uCalm;
+#endif
 /** 0 close by, 1 on the printed sheet. px: sheet units a CSS pixel, so every screen turns at the same zoom. */
 float aFar(float px) { return smoothstep(0.11, 0.30, px); }
 float aBlot(vec2 p) { return sNoise(p) * 0.6 + sNoise(p * 2.13 + 4.7) * 0.28 + sNoise(p * 4.7 + 1.3) * 0.12; }
@@ -25,7 +30,7 @@ vec2 aPlots(vec2 p) {
 /** The printed sheet under everything: cream stock, a breath of fibre. */
 vec3 aPaper(vec2 s, float night) {
 	float fibre = aBlot(s * 0.030) * 0.6 + sNoise(s * 0.9) * 0.4;
-	return mix(mix(vec3(0.905, 0.885, 0.835), vec3(0.965, 0.950, 0.912), fibre), mix(vec3(0.128, 0.140, 0.150), vec3(0.168, 0.180, 0.188), fibre), night);
+	return mix(mix(vec3(0.915, 0.880, 0.805), vec3(0.972, 0.948, 0.890), fibre), mix(vec3(0.142, 0.132, 0.122), vec3(0.182, 0.170, 0.156), fibre), night);
 }
 /** border: 0 deep inside a nation, 1 on its frontier or shore. n: the ground's normal. */
 vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float field, float wood, float mass, float border, vec4 wash, float night) {
@@ -36,6 +41,7 @@ vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float fi
 	float slow = aBlot(s * 0.16 + 2.0), quick = aBlot(s * 1.7);
 	vec3 grass = mix(vec3(0.330, 0.420, 0.190), vec3(0.500, 0.545, 0.270), slow);
 	grass = mix(grass, vec3(0.600, 0.560, 0.355), smoothstep(0.58, 0.82, aBlot(s * 0.31 + 11.0)) * 0.55);
+	quick = mix(quick, 0.5, uCalm * 0.8);
 	grass *= 0.86 + 0.28 * quick;
 	vec3 forest = mix(vec3(0.120, 0.205, 0.120), vec3(0.205, 0.300, 0.150), quick);
 	vec2 plot = aPlots(s * 1.15);
@@ -47,19 +53,20 @@ vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float fi
 	crop = mix(vec3(0.165, 0.240, 0.115), crop, smoothstep(0.02, 0.02 + max(0.05, px * 1.6), plot.y));
 	vec3 rock = mix(vec3(0.430, 0.425, 0.370), vec3(0.560, 0.545, 0.510), quick);
 	vec3 land = grass;
-	land = mix(land, forest, wood * 0.80 * smoothstep(0.10, 0.60, aBlot(s * 0.8 + 6.0) + wood * 0.30));
-	land = mix(land, crop, smoothstep(0.30, 0.62, field));
+	land = mix(land, forest, wood * 0.80 * smoothstep(0.10, 0.60, aBlot(s * 0.8 + 6.0) + wood * 0.30) * mix(1.0, 0.38, uCalm));
+	land = mix(land, mix(crop, vec3(0.585, 0.565, 0.300), uCalm), smoothstep(0.30, 0.62, field) * mix(1.0, 0.45, uCalm));
 	/* woods on the lower slopes, bare rock where it is steep, snow on the highest */
 	float steep = 1.0 - clamp(n.y, 0.0, 1.0);
-	land = mix(land, forest * 1.12, smoothstep(0.10, 0.45, mass) * 0.78);
-	land = mix(land, rock, smoothstep(0.30, 0.62, steep + tall * 0.22 + (quick - 0.5) * 0.25) * smoothstep(0.15, 0.6, mass) * 0.85);
+	land = mix(land, forest * 1.12, smoothstep(0.10, 0.45, mass) * mix(0.78, 0.42, uCalm));
+	land = mix(land, rock, smoothstep(0.30, 0.62, steep + tall * 0.22 + (quick - 0.5) * 0.25) * smoothstep(0.15, 0.6, mass) * mix(0.85, 0.45, uCalm));
 	land = mix(land, vec3(0.900, 0.925, 0.945), smoothstep(11.0, 16.0, h + quick * 2.5) * smoothstep(0.35, 0.8, n.y) * 0.80);
-	land *= 1.0 - ink * 0.42 * smoothstep(0.1, 0.6, mass);
+	land *= 1.0 - (1.0 - uCalm) * ink * 0.42 * smoothstep(0.1, 0.6, mass);
 	float lit = smoothstep(-0.15, 0.90, sun);
-	land *= mix(vec3(0.480, 0.560, 0.720), vec3(1.300, 1.250, 1.120), lit);
+	land = mix(land, vec3(0.735, 0.700, 0.520), uCalm * 0.55);
+	land *= mix(mix(vec3(0.540, 0.570, 0.640), vec3(1.300, 1.250, 1.120), lit), vec3(1.10, 1.09, 1.04), uCalm * 0.40);
 	/* the nation shows as a stain that gathers at its frontier */
 	land *= mix(vec3(1.0), wash.rgb / max(max(wash.r, wash.g), max(wash.b, 0.05)) * 1.12, border * 0.62 * wash.a);
-	land = mix(land, land * vec3(0.300, 0.390, 0.560) + vec3(0.010, 0.016, 0.032), night);
+	land = mix(land, land * vec3(0.360, 0.365, 0.460) + vec3(0.018, 0.016, 0.024), night);
 
 	/* —— the printed sheet —— */
 	vec3 paper = aPaper(s, night);
@@ -69,7 +76,7 @@ vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float fi
 	vec3 print = mix(paper, mix(paper * dye * 1.12, dye, 0.55) * mix(1.0, 0.80, border), clamp(lay, 0.0, 0.94));
 	if (night > 0.5) print = mix(paper, dye * mix(0.50, 0.72, border), clamp(lay, 0.0, 0.9));
 	/* hills as an engraver shades them: a little light, a little dark, on the wash */
-	float relief = (sun - 0.66) * mix(0.34, 0.40, night);
+	float relief = (sun - 0.66) * mix(0.34, 0.40, night) * (1.0 - 0.45 * uCalm);
 	print *= 1.0 + clamp(relief, -0.24, 0.14) * smoothstep(0.05, 0.4, mass + 0.12);
 	return mix(land, print, far);
 }
@@ -79,13 +86,14 @@ vec3 atlasSea(vec2 s, float px, float far, float t, float off, float night) {
 	vec3 water = mix(vec3(0.200, 0.440, 0.500), deep, smoothstep(0.0, 3.2, off));
 	water = mix(water, vec3(0.420, 0.610, 0.600), (1.0 - smoothstep(0.0, 0.55, off)) * 0.55);
 	float swell = sNoise(s * vec2(1.6, 3.6) + vec2(t * 0.16, -t * 0.10)) * sNoise(s * vec2(2.9, 5.1) - vec2(t * 0.11, t * 0.13));
-	water += vec3(0.120, 0.150, 0.165) * smoothstep(0.42, 0.75, swell) * (1.0 - smoothstep(0.03, 0.12, px));
+	water = mix(water, vec3(0.400, 0.545, 0.570), uCalm * 0.52);
+	water += (1.0 - uCalm) * vec3(0.120, 0.150, 0.165) * smoothstep(0.42, 0.75, swell) * (1.0 - smoothstep(0.03, 0.12, px));
 	/* one slow line of surf */
 	float surf = smoothstep(0.10, 0.0, abs(off - 0.28 - 0.16 * sin(t * 0.7 + sNoise(s * 0.8) * 6.0))) * smoothstep(0.35, 0.7, sNoise(s * 2.1 + t * 0.08));
 	water = mix(water, vec3(0.880, 0.930, 0.930), surf * 0.55 * (1.0 - smoothstep(0.05, 0.14, px)));
 	water = mix(water, water * vec3(0.320, 0.400, 0.560), night);
 
-	vec3 sheet = mix(aPaper(s, night), mix(vec3(0.735, 0.790, 0.800), vec3(0.085, 0.115, 0.140), night), 0.68);
+	vec3 sheet = mix(aPaper(s, night), mix(vec3(0.755, 0.795, 0.780), vec3(0.092, 0.112, 0.128), night), 0.68);
 	/* shore tints printed in steps, as an atlas marks its shallows */
 	float step1 = 1.0 - smoothstep(1.0, 1.0 + px * 1.4, off), step2 = 1.0 - smoothstep(2.6, 2.6 + px * 1.4, off);
 	sheet = mix(sheet, mix(vec3(0.600, 0.715, 0.745), vec3(0.150, 0.205, 0.240), night), step1 * 0.55 + step2 * 0.30);

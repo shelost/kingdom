@@ -48,7 +48,8 @@ def binary(path, nx, ny):
 
 
 # the window's cells: the near tiles close in, the far sheet from afar, as the site chooses
-NEAR = SW / SPAN > 9 / 1.25
+CALM = bool(os.environ.get("CALM"))
+NEAR = SW / SPAN > 9 / 1.25 and not CALM
 hh = SPAN * SH / SW / 2 / np.sin(EL)
 i0, i1 = max(0, int((CX - SPAN / 2 - R["x"]) // TW)), min(NTX, int((CX + SPAN / 2 - R["x"]) // TW) + 1)
 j0, j1 = max(0, int((CY - hh - R["y"]) // TH)), min(NTY, int((CY + hh - R["y"]) // TH) + 2)
@@ -79,6 +80,9 @@ else:
     z = zz[BY - R["y"] : BY - R["y"] + BH_ + 1, BX - R["x"] : BX - R["x"] + BW_ + 1]
     stands.append(np.stack([R["x"] + t["x"] / 65535 * R["w"], R["y"] + t["y"] / 65535 * R["h"], t["k"], t["s"] / 255], -1))
 stands = np.concatenate(stands)
+if CALM:
+    z = binary(f"{DATA}/calm.bin", R["w"] + 1, R["h"] + 1)[0][BY - R["y"] : BY - R["y"] + BH_ + 1, BX - R["x"] : BX - R["x"] + BW_ + 1] * 0.9
+    stands = stands[:0]
 every = 1 if NEAR else 4
 h = np.load(f"{W}/h.npy", mmap_mode="r")[PAD + (BY - R["y"]) * PER : PAD + (BY - R["y"] + BH_) * PER : every, PAD + (BX - R["x"]) * PER : PAD + (BX - R["x"] + BW_) * PER : every]
 ny, nx = z.shape
@@ -162,7 +166,7 @@ void main() {
 	return;
 #endif
 #ifdef ATLAS
-	float far = aFar(px * 2.0);
+	float far = aFar(min(length(dFdx(s)), length(dFdy(s))) * 2.0);
 	float soft = texture(uInk, uv, 0.6).r;
 	float off = max((0.5 - co.g) * 5.5, 0.0);
 	float border = max(1.0 - smoothstep(0.0, mix(1.2, 5.0, far), abs(edge)), (1.0 - smoothstep(0.0, 2.2, (co.g - 0.5) * 5.5)) * 0.6 * far);
@@ -216,11 +220,13 @@ for i, (n, t) in enumerate([("uInk", tex(ink, 1)), ("uMasks", tex(masks, 3)), ("
     if n in prog:
         prog[n] = i
 noise.use(5)
+if "uCalm" in prog:
+    prog["uCalm"] = float(CALM)
 prog["uNoise"] = 5
 vao = ctx.vertex_array(prog, [(ctx.buffer(v.tobytes()), "3f 3f", "at", "nn")], ctx.buffer(idx.tobytes()))
 vao.render()
 extra = os.path.join(ROOT, "scripts/map-scroll/preview_trees.py")
-if os.path.exists(extra):
+if len(stands):
     exec(open(extra).read())
 im = Image.frombytes("RGB", (SW * SS, SH * SS), fbo.read(components=3)).transpose(Image.FLIP_TOP_BOTTOM).resize((SW, SH), Image.LANCZOS)
 im.save(OUT)

@@ -56,6 +56,7 @@
 		year,
 		data,
 		look = 'scroll',
+		calm = false,
 		inset,
 		window: pane = null,
 		land,
@@ -71,6 +72,8 @@
 		year: number;
 		data: CosmosData | null;
 		look?: MapLook;
+		/** The land as a quiet backdrop: the worn ground only, no near tiles and no trees. */
+		calm?: boolean;
 		/** The whole frame's relief, laid down once for the scroll (`scrollField`). */
 		inset: ReliefField | null;
 		/** The part of the fish-eyed sheet the reader has come to rest on: painted again, sharper. */
@@ -480,6 +483,14 @@
 	};
 	function scan() {
 		if (!ready || document.hidden) return;
+		if (calm) {
+			if (near.length) {
+				const old = near;
+				near = [];
+				for (const t of old) drop(t);
+			}
+			return;
+		}
 		const { width, height } = kit.size;
 		if (!width || !height) return;
 		setFishEye(fish);
@@ -519,7 +530,7 @@
 			loadScrollTile(w.i, w.j).then(
 				(tile) => {
 					asked.delete(w.key);
-					if (gone) {
+					if (gone || calm) {
 						tile.ink.close();
 						tile.masks.close();
 						return;
@@ -554,6 +565,7 @@
 	$effect(() => {
 		void ready;
 		void cells;
+		void calm;
 		untrack(scan);
 		const t = setInterval(scan, 300);
 		return () => clearInterval(t);
@@ -598,6 +610,7 @@
 	$effect(() => {
 		setFishEye(fish);
 		uniforms.uLens.value = fishScale();
+		uniforms.uCalm.value = calm ? 1 : 0;
 		for (const m of [around, box, fewMat]) wear(m, look);
 		for (const t of near) {
 			wear(t.mat, look);

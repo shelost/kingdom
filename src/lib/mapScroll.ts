@@ -44,7 +44,8 @@ const EDGE = 5;
 const DEEP = 26;
 
 export type ScrollTree = { x: number; y: number; kind: number; size: number };
-export type ScrollLand = { m: Float32Array; trees: ScrollTree[] };
+/** `stand`: how tall the whole of it is let stand, of its true height (1 when left out). */
+export type ScrollLand = { m: Float32Array; trees: ScrollTree[]; stand?: number };
 export type ScrollTile = ScrollLand & { i: number; j: number; ink: ImageBitmap; masks: ImageBitmap };
 
 export const hasScrollTile = (i: number, j: number) => TILES.has(`${i}-${j}`);
@@ -80,17 +81,30 @@ async function readLand(url: string, nx: number, ny: number, x: number, y: numbe
 	return { m, trees };
 }
 
-let loading: Promise<ScrollLand | null> | null = null;
+/** How tall the calm land stands of its true height. */
+export const CALM_STAND = 0.9;
 
-/** The whole box's heights and its scattered far trees; null where the browser cannot read them. */
-export function loadScrollLand(): Promise<ScrollLand | null> {
+const loading = new Map<string, Promise<ScrollLand | null>>();
+function wholeLand(file: string): Promise<ScrollLand | null> {
 	const B = SCROLL_BOX;
-	loading ??= readLand(`${DIR}/base.bin`, B.nx, B.ny, B.x, B.y, B.w, B.h).catch(() => {
-		loading = null;
-		return null;
-	});
-	return loading;
+	let l = loading.get(file);
+	if (!l)
+		loading.set(
+			file,
+			(l = readLand(`${DIR}/${file}`, B.nx, B.ny, B.x, B.y, B.w, B.h).catch(() => {
+				loading.delete(file);
+				return null;
+			}))
+		);
+	return l;
 }
+/** The whole box's heights and its scattered far trees; null where the browser cannot read them. */
+export const loadScrollLand = () => wholeLand('base.bin');
+/**
+ * The land as a backdrop (Heewon, 2026-12-24: "dont make the landscape so heavy and visually complex because they are
+ * simply the background t the actual features"): the real ground, each range worn round but at its own height (truth.py).
+ */
+export const loadCalmLand = () => wholeLand('calm.bin').then((l) => l && { ...l, stand: CALM_STAND });
 
 /** A picture read off the main thread, its first row the north. */
 export async function scrollPicture(url: string): Promise<ImageBitmap> {
@@ -133,7 +147,7 @@ function read(m: Float32Array, nx: number, ny: number, u: number, v: number): nu
 export function scrollHeight(land: ScrollLand, x: number, y: number): number | null {
 	if (inside(x, y) < 0) return null;
 	const B = SCROLL_BOX;
-	return read(land.m, B.nx, B.ny, x - B.x, y - B.y) * stand(x, y);
+	return read(land.m, B.nx, B.ny, x - B.x, y - B.y) * stand(x, y) * (land.stand ?? 1);
 }
 
 /** The same from a near tile's finer grid. */

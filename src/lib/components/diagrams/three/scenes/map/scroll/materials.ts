@@ -73,6 +73,8 @@ export function scrollUniforms() {
 		/** Device pixels a CSS pixel; and the lens's scale on the land. */
 		uRatio: { value: 1 },
 		uLens: { value: 1 },
+		/** 1: the land laid back behind the map's features; 0: in full detail. */
+		uCalm: { value: 1 },
 		/** How strongly the nations' colours stain the paper. */
 		uWash: { value: 0.3 },
 		/** The screen's height in device pixels, so a tree knows how large it is drawn. */
@@ -257,7 +259,8 @@ void main() {
 	if (dry > 0.0) c = mistLand(s, px, uTime, vH, n, soft, k.r, k.g, k.b, range, vec4(dye, owned * (0.30 + 0.35 * other)), uNight);
 	if (dry < 1.0) c = mix(mix(mistSea(s, px, uTime, off, uNight), mistRiver(s, uTime, uNight), stream), c, smoothstep(0.0, 1.0, land));
 #else
-	float far = aFar(px * uRatio);
+	/* the flatter of the two ways across: a slope turned away from the reader is no farther off */
+	float far = aFar(min(length(dx), length(dy)) * uRatio);
 	float border = max(other, (1.0 - smoothstep(0.55, 0.95, ashore)) * 0.55 * far);
 	if (dry > 0.0) c = atlasLand(s, px, far, vH, n, ink, k.r, k.g, k.b, border, vec4(dye, owned), uNight);
 	if (dry < 1.0) c = mix(mix(atlasSea(s, px, far, uTime, off, uNight), atlasRiver(far, uNight), stream), c, dry);

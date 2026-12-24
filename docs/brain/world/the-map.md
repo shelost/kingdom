@@ -332,7 +332,7 @@ CANON: the stats dialog opens on a board of bars, one row of realms per measure.
 
 ## The painted scroll (Heewon, 2026-12-24)
 
-Heewon shared a Three Kingdoms game drawn as an ink scroll as "kind of the vibe we are going for", tried it on Silla first, then said "Paint the rest". The **Painted / 수묵** switch in the map's panel (or `?look=scroll`) turns it on; it is off by default, and shows on Samhan in 3D with Elevation on.
+Heewon shared a Three Kingdoms game drawn as an ink scroll as "kind of the vibe we are going for", tried it on Silla first, then said "Paint the rest". **Painted / 수묵** in the map panel's Style menu (or `?look=scroll`) turns it on; it is off by default, and shows on Samhan in 3D with Elevation on.
 
 - Korean, not Chinese: hanging strokes down each slope as Jeong Seon laid them, the Baekdu-daegan as the one great spine, the peninsula's true shape. By night it is gold on indigo, as the Goryeo sutras were (감지금니).
 - Nothing on the land is invented: the ranges are the real heights, raised and drawn bolder; fields lie on the map's own farmlands and river floors. Only where each tree stands, and which hills carry woods, is a painter's guess.
@@ -342,10 +342,20 @@ Heewon shared a Three Kingdoms game drawn as an ink scroll as "kind of the vibe 
 
 ### Two more looks on the same land (on trial)
 
-`?look=mist` and `?look=atlas`, or the switches beside Painted. Same sculpted land, tiles and masks; only the shader changes (`scroll/mist.glsl.ts`, `scroll/atlas.glsl.ts`, chosen by the `LOOK` define).
+`?look=mist` and `?look=atlas`, or the Style menu (Heewon, 2026-12-24: "make the styles a dropdown"). Same sculpted land, tiles and masks; only the shader changes (`scroll/mist.glsl.ts`, `scroll/atlas.glsl.ts`, chosen by the `LOOK` define).
 
 - **Mist** (Heewon, 2026-12-24: "was also referring to the smoothness overall. tone down the painted nature and make it appear more mystical"): no brush; stone and jade under a low light, the ranges' feet in a slow sea of cloud, nations as a tint in the air. By night the moon is on the crests and the cloud glows.
 - **Atlas** (the same day: "also do a style based on the game victoria 3"): a printed sheet from afar, each nation a flat wash that deepens at its border; close by the print gives way to green country, hedged fields and dark conifers. Only the general manner: nothing of the game's own art is used.
 - Under any of the looks the ground is laid **once** for the whole frame (`scrollGround`, MapScene). Rebuilding a close relief at every stop held the page for up to three seconds. What follows the reader is only a sharper sheet of the nations' colours, laid on the spare of two canvases and eased in (`ScrollLand`).
 - The nomads' camps (`NomadCamps`) are drawn as a few tents in a broken ring under the looks (`drawn`); the full ovals read as stains on the sheet.
 - Preview off the site: `DREAM=1` or `ATLAS=1` (and `NIGHT=1.0`) before `scripts/map-scroll/preview.py`.
+
+### The land is a backdrop
+
+**CANON** (Heewon, 2026-12-24): "dont make the landscape so heavy and visually complex because they are simply the background t the actual features we weill add. this can be a feature toggle". So the mist and the atlas open **calm**: real relief, smoothed, a few soft tones, no trees, hedges or near tiles (`static/map-scroll/calm.bin`, `loadCalmLand`, the shaders' `uCalm`). **Detailed land / 자세한 땅** (or `?detail=1`) brings the full sculpted land back. The painted scroll is always in full. Test for any change here: with cities, forts and names on, those are what the eye goes to first, near and far, day and night.
+
+"Make it feel homy" (the same day) is Claude's reading: warm paper and sage by day, plum dusk by night, and a pool of hearth light with lit windows round each town (`Hearths.svelte`).
+
+### True heights
+
+The first sculpt had shifted heights (Baekdusan at 70% of its own, lower than Hallasan). `scripts/map-scroll/truth.py` now stretches the sculpted land between the real floors and tops of the elevation data. Check the summits again after any new sculpt.

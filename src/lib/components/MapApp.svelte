@@ -29,6 +29,7 @@
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
 	import { setMotion } from '$lib/components/diagrams/three/scenes/map/ambient';
 	import { isMapLook, type MapLook } from '$lib/mapScroll';
+	import GlassSelect from '$lib/components/GlassSelect.svelte';
 	import { gazesFor, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
 
 	/**
@@ -129,10 +130,21 @@
 			/* private mode */
 		}
 	}
-	const LOOKS: { id: MapLook; icon: string; ko: string; en: string; koTip: string; enTip: string }[] = [
-		{ id: 'mist', icon: 'foggy', ko: '안개', en: 'Mist', koTip: '구름바다 위로 솟은 산, 밤에는 달빛', enTip: 'Mountains out of a sea of cloud, by moonlight at night' },
-		{ id: 'atlas', icon: 'map_search', ko: '지도책', en: 'Atlas', koTip: '멀리서는 인쇄한 지도, 다가가면 햇빛 드는 들과 숲', enTip: 'A printed atlas from afar, sunlit country close by' },
-		{ id: 'scroll', icon: 'brush', ko: '수묵', en: 'Painted', koTip: '수묵 두루마리로 그린 한반도', enTip: 'The peninsula painted as an ink scroll' }
+	/** The land in full (peaks, groves, hedges), or lying back behind the map's features: the default. */
+	let fullLand = $state(false);
+	const DETAIL_KEY = 'map-detail';
+	function setDetail(on: boolean) {
+		fullLand = on;
+		try {
+			localStorage.setItem(DETAIL_KEY, on ? '1' : '');
+		} catch {
+			/* private mode */
+		}
+	}
+	const LOOKS: { id: MapLook; ko: string; en: string; koTip: string; enTip: string }[] = [
+		{ id: 'mist', ko: '안개', en: 'Mist', koTip: '구름바다 위로 솟은 산, 밤에는 달빛', enTip: 'Mountains out of a sea of cloud, by moonlight at night' },
+		{ id: 'atlas', ko: '지도책', en: 'Atlas', koTip: '멀리서는 인쇄한 지도, 다가가면 햇빛 드는 들과 숲', enTip: 'A printed atlas from afar, sunlit country close by' },
+		{ id: 'scroll', ko: '수묵', en: 'Painted', koTip: '수묵 두루마리로 그린 한반도', enTip: 'The peninsula painted as an ink scroll' }
 	];
 	/** Elevation: the relief's heights, tint, hillshade and sea surface, in both views. Natural (forests, fields, shores, names) is its own type. */
 	let terrain = $state(true);
@@ -466,6 +478,12 @@
 
 	/** Modern stands in for the chronicle's map where it is drawn: today's countries, cities and the holy places that still stand. */
 	let modernOn = $derived(modern && groundHere);
+	/** The styles are drawn for the peninsula, in 3D, in the chronicle's own time. */
+	const looksHere = $derived(scope === 'samhan' && view3d && !modernOn);
+	const styleOptions = $derived([
+		{ value: 'relief', label: ko ? '기본 지형' : 'Classic relief', hint: ko ? '색을 입힌 입체 지형' : 'The coloured relief' },
+		...LOOKS.map((l) => ({ value: l.id as string, label: ko ? l.ko : l.en, hint: ko ? l.koTip : l.enTip }))
+	]);
 	let showFish = $derived(scope !== 'samhan' && !beginning);
 	let showNames = $derived(scope !== 'samhan' && !beginning);
 	/** Name categories, on every frame except the Beginning. */
@@ -506,6 +524,7 @@
 			motion = localStorage.getItem(MOTION_KEY) !== '0';
 			const asked = new URLSearchParams(location.search).get('look') ?? localStorage.getItem(LOOK_KEY);
 			look = isMapLook(asked) ? asked : null;
+			fullLand = (new URLSearchParams(location.search).get('detail') ?? localStorage.getItem(DETAIL_KEY)) === '1';
 		} catch {
 			/* private mode */
 		}
@@ -619,6 +638,7 @@
 						tombs: groundHere && !modernOn && layers.tombs,
 						modern,
 						look,
+						fullLand,
 						beginning,
 						onwiki: openWiki,
 						onscope: (s: CosmosScope) => (scope = s),
@@ -686,18 +706,23 @@
 								<MapRangeRings value={scope} {ko} onpick={(s) => (scope = s)} />
 							</section>
 
+							<!-- how the land is drawn: one choice of several, so a menu -->
+							<div class="style-pick" class:off={!looksHere} inert={!looksHere}>
+								<GlassSelect label={ko ? '지도 모양' : 'Style'} value={look ?? 'relief'} options={styleOptions} onchange={(v) => setLook(isMapLook(v) ? v : null)} sheet />
+							</div>
+
 							<!-- the switches: on or off, and nothing else -->
 							<div class="switches">
 								<button type="button" role="switch" class="switch" aria-checked={modern} disabled={!groundHere} onclick={() => (modern = !modern)} title={ko ? '오늘의 지도: 지금의 나라, 도시, 남아 있는 성소' : 'Today’s map: today’s countries and cities, and the holy places that still stand'}>
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
 									<span class="material-symbols-outlined" aria-hidden="true">public</span>{ko ? '현대' : 'Modern'}
 								</button>
-								{#each LOOKS as l (l.id)}
-									<button type="button" role="switch" class="switch" aria-checked={look === l.id} disabled={scope !== 'samhan' || !view3d || modernOn} onclick={() => setLook(look === l.id ? null : l.id)} title={ko ? l.koTip : l.enTip}>
+								{#if look === 'mist' || look === 'atlas'}
+									<button type="button" role="switch" class="switch" aria-checked={fullLand} disabled={!looksHere} onclick={() => setDetail(!fullLand)} title={ko ? '봉우리와 숲, 밭까지 땅을 자세히' : 'Every peak, grove and field on the land'}>
 										<span class="track" aria-hidden="true"><span class="knob"></span></span>
-										<span class="material-symbols-outlined" aria-hidden="true">{l.icon}</span>{ko ? l.ko : l.en}
+										<span class="material-symbols-outlined" aria-hidden="true">landscape</span>{ko ? '자세한 땅' : 'Detailed land'}
 									</button>
-								{/each}
+								{/if}
 								<button type="button" role="switch" class="switch" aria-checked={labels} onclick={() => setNameMode(labels ? 'off' : 'labels')}>
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
 									<span class="material-symbols-outlined" aria-hidden="true">title</span>{ko ? '이름' : 'Names'}
@@ -1132,6 +1157,18 @@
 	}
 
 	/* real switches: a track and a knob, so an on/off reads apart from a filter */
+	.style-pick {
+		display: grid;
+		padding: 0.1rem 0.3rem 0.35rem;
+		transition: opacity 200ms var(--ease);
+		&.off {
+			opacity: 0.4;
+		}
+		& :global(.trigger) {
+			width: 100%;
+			height: 2.2rem;
+		}
+	}
 	.switches {
 		display: flex;
 		flex-wrap: wrap;
