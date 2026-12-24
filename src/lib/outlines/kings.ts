@@ -11,13 +11,13 @@ export const kings: Outline = {
 	years: 'c. 970–561 BC',
 	accent: '#6a3a9a',
 	logline:
-		'David’s son builds a temple of gold and a harem of a thousand. His son splits the kingdom with one arrogant sentence. For four hundred years, two rival kingdoms, Israel in the north and Judah in the south, are ruled by kings good and mostly bad, and hounded by prophets who call down fire, outrun chariots, and walk around naked to make a point. Assyria takes the north. Babylon burns the temple. A blind king is led away in chains.',
+		'Dawid’s son builds a temple of gold and a harem of a thousand. His son splits the kingdom with one arrogant sentence. For four hundred years, two rival kingdoms, Israel in the north and Judah in the south, are ruled by kings good and mostly bad, and hounded by prophets who call down fire, outrun chariots, and walk around naked to make a point. Assyria takes the north. Babylon burns the temple. A blind king is led away in chains.',
 	opening: '“In the beginning there was no king. Then there were forty, and Shelomo asked for wisdom, and God was so pleased that he gave him everything else too. Most of it turned out to be the problem.”',
 	altTitles: [
 		{ title: 'Kings', ko: '열왕', note: 'The working title, after the two books it follows.' },
 		{ title: 'Still Small Voice', ko: '세미한 소리', note: 'What Eliyahu heard after the fire. The quiet title.' },
 		{ title: 'The Driving of Yehu', ko: '예후의 병거', note: 'For an action-forward pitch: “he driveth furiously.”' },
-		{ title: 'Painted Eyes', ko: '눈을 그린 왕비', note: 'Izevel’s last scene.' },
+		{ title: 'Painted Eyes', ko: '눈을 그린 왕비', note: 'Izebel’s last scene.' },
 		{ title: 'Divide the Child', ko: '아이를 나누라', note: 'Shelomo’s judgment, and the split kingdom it foreshadows.' },
 		{ title: 'By the Rivers of Babylon', ko: '바벨론 강변에서', note: 'The ending as the title.' }
 	],
@@ -30,7 +30,7 @@ export const kings: Outline = {
 		},
 		{
 			src: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stories/kings/sheba.jpg?v=1794205401882',
-			alt: 'Shelomo and Malkat-Sheva on a moonlit palace balcony, close, her hand on his',
+			alt: 'Shelomo and Malkat-Sheba on a moonlit palace balcony, close, her hand on his',
 			caption: 'Sheba. She came with hard questions. She left with everything she asked for.',
 			kind: 'romance',
 			nsfw: true,
@@ -52,23 +52,23 @@ export const kings: Outline = {
 		{
 			src: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stories/kings/jezebel.jpg?v=1794205401566',
 			alt: 'A queen in purple and gold with painted eyes looks down from a window as a charioteer drives furiously through the city gate below',
-			caption: 'Jezreel. Izevel paints her eyes and does her hair, and waits at the window for Yehu.',
+			caption: 'Jezreel. Izebel paints her eyes and does her hair, and waits at the window for Yehu.',
 			year: '841 BC',
 			episode: 'The Window',
 		},
 		{
 			src: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stories/kings/jerusalem.jpg?v=1794205401088',
 			alt: 'A chained king in purple is led by a Babylonian soldier on a hillside at night as Jerusalem and its temple burn behind',
-			caption: 'Jerusalem burns. Tsidkiyahu is led away to Riblah; it is the last thing he will see.',
+			caption: 'Jerusalem burns. Tsidqiyahu is led away to Riblah; it is the last thing he will see.',
 			year: '586 BC'
 		}
 	],
 	synopsis: [
-		'Shelomo kills his rivals, asks God for wisdom, and judges two prostitutes fighting over a baby by calling for a sword. He builds the Temple and a palace twice its size, trades with Malkat-Sheva, and marries seven hundred princesses, who bring their gods. When he dies, his son Rehavam is asked to lighten the taxes and answers that his little finger is thicker than his father’s loins. Ten tribes walk out and crown Yarovam, who sets up golden calves so nobody needs to go to Jerusalem again.',
-		'In the north, King Ahav marries Izevel, a Phoenician princess who brings Baal and kills the prophets. Eliyahu arrives from nowhere, shuts the sky for three years, and challenges four hundred and fifty prophets of Baal to call down fire on Mount Carmel. He wins, and then runs away and asks to die. God speaks to him not in the wind, earthquake or fire, but in a still small voice. Izevel has a neighbour killed for his vineyard. Eliyahu is taken up in a chariot of fire; Elisha picks up his cloak.',
+		'Shelomo kills his rivals, asks God for wisdom, and judges two prostitutes fighting over a baby by calling for a sword. He builds the Temple and a palace twice its size, trades with Malkat-Sheba, and marries seven hundred princesses, who bring their gods. When he dies, his son Rehabam is asked to lighten the taxes and answers that his little finger is thicker than his father’s loins. Ten tribes walk out and crown Yarobam, who sets up golden calves so nobody needs to go to Jerusalem again.',
+		'In the north, King Ahab marries Izebel, a Phoenician princess who brings Baal and kills the prophets. Eliyahu arrives from nowhere, shuts the sky for three years, and challenges four hundred and fifty prophets of Baal to call down fire on Mount Carmel. He wins, and then runs away and asks to die. God speaks to him not in the wind, earthquake or fire, but in a still small voice. Izebel has a neighbour killed for his vineyard. Eliyahu is taken up in a chariot of fire; Elisha picks up his cloak.',
 		'Elisha’s years are smaller and stranger. A widow’s oil doesn’t run out, a dead boy sneezes, an enemy general washes in the wrong river and is cured, and an army that came to arrest him is given lunch. He can also see what’s coming, and when he meets Hazael of Damascus he cries.',
-		'Elisha has an army commander, Yehu, anointed in secret. Yehu drives his chariot like a madman, shoots one king, kills another, and has Izevel thrown from her window, where she has painted her eyes to meet him. In Judah, Izevel’s daughter Atalya murders her grandchildren to rule, and one baby is hidden in the Temple for six years. Assyria rises, and Samaria falls. In Jerusalem, King Hizkiyahu watches Sin-ahhe-eriba’s army surround the city and prays; in the morning, a hundred and eighty-five thousand are dead.',
-		'The boy king Yoshiyahu finds a lost scroll of the law in the Temple, tears his robes and reforms everything, and dies young at Megiddo. Babylon replaces Assyria. Yirmeyahu warns; the king cuts his scroll into the fire piece by piece. Nabu-kudurri-usur takes Jerusalem twice. The last king, Tsidkiyahu, flees by night, is caught, watches his sons killed, and is blinded. The Temple burns. The book ends in Babylon, with an old exiled king released from prison and given a seat at the conqueror’s table, and the narrator remembers that a Persian is coming.'
+		'Elisha has an army commander, Yehu, anointed in secret. Yehu drives his chariot like a madman, shoots one king, kills another, and has Izebel thrown from her window, where she has painted her eyes to meet him. In Judah, Izebel’s daughter Atalya murders her grandchildren to rule, and one baby is hidden in the Temple for six years. Assyria rises, and Samaria falls. In Jerusalem, King Hizqiyahu watches Sin-ahhe-eriba’s army surround the city and prays; in the morning, a hundred and eighty-five thousand are dead.',
+		'The boy king Yoshiyahu finds a lost scroll of the law in the Temple, tears his robes and reforms everything, and dies young at Megiddo. Babylon replaces Assyria. Yirmeyahu warns; the king cuts his scroll into the fire piece by piece. Nabu-kudurri-usur takes Jerusalem twice. The last king, Tsidqiyahu, flees by night, is caught, watches his sons killed, and is blinded. The Temple burns. The book ends in Babylon, with an old exiled king released from prison and given a seat at the conqueror’s table, and the narrator remembers that a Persian is coming.'
 	],
 	quotes: [
 		{
@@ -78,7 +78,7 @@ export const kings: Outline = {
 		},
 		{
 			text: 'My little finger shall be thicker than my father’s loins.',
-			who: 'Rehavam',
+			who: 'Rehabam',
 			source: '1 Kings 12:10 (KJV)'
 		},
 		{
@@ -99,7 +99,7 @@ export const kings: Outline = {
 		},
 		{
 			text: 'Himself, like a caged bird, I shut up in Jerusalem, his royal city.',
-			who: 'Sin-ahhe-eriba, on Hizkiyahu',
+			who: 'Sin-ahhe-eriba, on Hizqiyahu',
 			source: 'Sin-ahhe-eriba’s annals (Taylor Prism), c. 690 BC'
 		},
 		{
@@ -110,7 +110,7 @@ export const kings: Outline = {
 	],
 	cast: [
 		{
-			name: 'Yehoyakhin',
+			name: 'Yehoyakin',
 			lead: true,
 			ko: '여호야긴',
 			epithet: 'Three Months',
@@ -151,7 +151,7 @@ export const kings: Outline = {
 			arc: 'Crowned by his mother’s plot, kills his rivals, asks for wisdom, builds the Temple, marries the world, turns to other gods.'
 		},
 		{
-			name: 'David',
+			name: 'Dawid',
 			ko: '다윗',
 			epithet: 'The Promise',
 			life: 'r. c. 1010–970 BC',
@@ -163,7 +163,7 @@ export const kings: Outline = {
 			arc: 'Seen at the start on his deathbed, in the middle on a palace roof at his worst, and at the very end on the floor in front of the Ark, being promised a house that lasts for ever.'
 		},
 		{
-			name: 'Bat-Sheva',
+			name: 'Bat-Sheba',
 			ko: '밧세바',
 			epithet: 'The King’s Mother',
 			life: 'fl. c. 990–965 BC',
@@ -172,10 +172,10 @@ export const kings: Outline = {
 			want: 'Her son alive, and then her son on the throne.',
 			voice: 'Says exactly as much as she needs to.',
 			line: '“The eyes of all Israel are upon thee, that thou shouldest tell them who shall sit on the throne.” (1 Kgs 1:20)',
-			arc: 'David took her from her husband and had him killed. Years later she’s the one who gets his last decision out of him. When she walks in, King Shelomo gets up and bows, and has a chair brought for her.'
+			arc: 'Dawid took her from her husband and had him killed. Years later she’s the one who gets his last decision out of him. When she walks in, King Shelomo gets up and bows, and has a chair brought for her.'
 		},
 		{
-			name: 'Malkat-Sheva',
+			name: 'Malkat-Sheba',
 			ko: '스바 여왕',
 			epithet: 'Queen of the South',
 			life: 'fl. c. 950 BC',
@@ -187,7 +187,7 @@ export const kings: Outline = {
 			arc: 'One visit, hard questions, spices and gold; and in Ethiopian tradition, a son.'
 		},
 		{
-			name: 'Yarovam',
+			name: 'Yarobam',
 			ko: '여로보암',
 			epithet: 'Who Made Israel to Sin',
 			life: 'r. 931–910 BC',
@@ -199,7 +199,7 @@ export const kings: Outline = {
 			arc: 'Shelomo’s overseer, told by a prophet tearing a cloak into twelve pieces that ten are his. Calves at Bethel and Dan.'
 		},
 		{
-			name: 'Rehavam',
+			name: 'Rehabam',
 			ko: '르호보암',
 			epithet: 'The Little Finger',
 			life: 'r. 931–913 BC',
@@ -211,19 +211,19 @@ export const kings: Outline = {
 			arc: 'Loses ten tribes in one sentence.'
 		},
 		{
-			name: 'Ahav',
+			name: 'Ahab',
 			ko: '아합',
 			epithet: 'Troubler of Israel',
 			life: 'r. c. 874–853 BC',
 			side: 'Israel',
 			hex: '#5a4a7a',
-			want: 'A quiet life, Navot’s vineyard and a wife who handles things.',
+			want: 'A quiet life, Nabot’s vineyard and a wife who handles things.',
 			voice: 'Sulky, brave in battle, weak at home, half-repentant.',
 			line: '“Art thou he that troubleth Israel?” (1 Kgs 18:17)',
 			arc: 'Strong king, weak man. Sulks on his bed for a vineyard. Dies disguised in battle from a random arrow; dogs lick his blood.'
 		},
 		{
-			name: 'Izevel',
+			name: 'Izebel',
 			lead: true,
 			ko: '이세벨',
 			epithet: 'Daughter of the Sidonians',
@@ -233,10 +233,10 @@ export const kings: Outline = {
 			want: 'Baal on the hill and her husband to act like a king.',
 			voice: 'Imperious, contemptuous, funny, brave to the end.',
 			line: '“Dost thou now govern the kingdom of Israel? arise, and eat bread.” (1 Kgs 21:7)',
-			arc: 'Kills the prophets, threatens Eliyahu, frames Navot, paints her eyes for Yehu.'
+			arc: 'Kills the prophets, threatens Eliyahu, frames Nabot, paints her eyes for Yehu.'
 		},
 		{
-			name: 'Ovadyahu',
+			name: 'Obadyahu',
 			ko: '오바댜',
 			epithet: 'The Steward',
 			life: 'fl. c. 860 BC',
@@ -244,8 +244,8 @@ export const kings: Outline = {
 			hex: '#7f8a5a',
 			want: 'To keep his job, and his conscience, and the hundred men he’s hiding.',
 			voice: 'Terrified, and he does it anyway. He gives five reasons why he can’t and then goes.',
-			line: '“What have I sinned, that thou wouldest deliver thy servant into the hand of Ahav, to slay me?” (1 Kgs 18:9)',
-			arc: 'Runs Ahav’s household by day and feeds the LORD’s prophets in two caves by night. Eliyahu asks him to carry one message, which could get him killed, and he carries it.'
+			line: '“What have I sinned, that thou wouldest deliver thy servant into the hand of Ahab, to slay me?” (1 Kgs 18:9)',
+			arc: 'Runs Ahab’s household by day and feeds the LORD’s prophets in two caves by night. Eliyahu asks him to carry one message, which could get him killed, and he carries it.'
 		},
 		{
 			name: 'Eliyahu',
@@ -258,7 +258,7 @@ export const kings: Outline = {
 			want: 'For Israel to choose.',
 			voice: 'Mocking, then despairing. Hairy, leather-belted, appears and vanishes.',
 			line: '“Cry aloud: for he is a god; either he is talking, or he is pursuing, or he is in a journey, or peradventure he sleepeth.” (1 Kgs 18:27)',
-			arc: 'Drought, ravens, the widow’s son, Carmel, flight, the still small voice, Navot, the chariot of fire.'
+			arc: 'Drought, ravens, the widow’s son, Carmel, flight, the still small voice, Nabot, the chariot of fire.'
 		},
 		{
 			name: 'Elisha',
@@ -327,15 +327,15 @@ export const kings: Outline = {
 			life: 'r. 841–814 BC',
 			side: 'Israel',
 			hex: '#c43030',
-			want: 'To wipe out the house of Ahav, every last one.',
+			want: 'To wipe out the house of Ahab, every last one.',
 			voice: 'Fast, profane, grinning, a soldier who enjoys it.',
 			line: '“What hast thou to do with peace? turn thee behind me.” (2 Kgs 9:18)',
-			arc: 'Anointed in a back room, drives to Jezreel, kills two kings and a queen, seventy princes, the priests of Baal. Later bows to Shulmanu-ashared (Black Obelisk).'
+			arc: 'Anointed in a back room, drives to Jezreel, kills two kings and a queen, seventy princes, the priests of Baal. Later bows to Salmanu-ashared (Black Obelisk).'
 		},
 		{
 			name: 'Atalya',
 			ko: '아달랴',
-			epithet: 'Daughter of Izevel',
+			epithet: 'Daughter of Izebel',
 			life: 'r. 841–835 BC',
 			side: 'Judah',
 			hex: '#5a1a4a',
@@ -345,7 +345,7 @@ export const kings: Outline = {
 			arc: 'Kills the royal seed, rules six years, killed when the hidden boy is crowned.'
 		},
 		{
-			name: 'Yehosheva',
+			name: 'Yehosheba',
 			ko: '여호세바',
 			epithet: 'The Aunt',
 			life: 'fl. 841–835 BC',
@@ -354,10 +354,10 @@ export const kings: Outline = {
 			want: 'One of them alive.',
 			voice: 'She has no lines in the text at all.',
 			line: '(None recorded. She picks up the baby and goes.)',
-			arc: 'A king’s daughter married to the priest. While her brother’s children are being murdered she steals the youngest, and hides him in the Temple for six years. Without her there’s no line of David.'
+			arc: 'A king’s daughter married to the priest. While her brother’s children are being murdered she steals the youngest, and hides him in the Temple for six years. Without her there’s no line of Dawid.'
 		},
 		{
-			name: 'Hizkiyahu',
+			name: 'Hizqiyahu',
 			ko: '히스기야',
 			epithet: 'Who Trusted in the LORD',
 			life: 'r. c. 715–686 BC',
@@ -378,7 +378,7 @@ export const kings: Outline = {
 			want: 'For the king not to trust horses or Egypt.',
 			voice: 'The greatest poet in the book.',
 			line: '“Behold, the days come, that all that is in thine house… shall be carried into Babylon.” (2 Kgs 20:17)',
-			arc: 'Comforts Hizkiyahu in the siege and condemns him after it.'
+			arc: 'Comforts Hizqiyahu in the siege and condemns him after it.'
 		},
 		{
 			name: 'Menashe',
@@ -430,7 +430,7 @@ export const kings: Outline = {
 			arc: 'Warns forty years. Scroll burned, beaten, thrown in a cistern, freed by a foreigner, sees it all come true.'
 		},
 		{
-			name: 'Barukh',
+			name: 'Baruk',
 			ko: '바룩',
 			epithet: 'The Scribe',
 			life: 'fl. c. 605–580 BC',
@@ -442,7 +442,7 @@ export const kings: Outline = {
 			arc: 'Writes the scroll, reads it out to a hall full of officials who go pale, hides, and writes it all out again after the king burns it.'
 		},
 		{
-			name: 'Tsidkiyahu',
+			name: 'Tsidqiyahu',
 			ko: '시드기야',
 			epithet: 'The Last King',
 			life: 'r. 597–586 BC',
@@ -470,7 +470,7 @@ export const kings: Outline = {
 		{
 			title: 'From Lord and Shepherd',
 			body: [
-				'Bat-Sheva, Natan, Yoav and Shimi appear in the opening episode, settling David’s last orders. Avishag’s request brings down Adoniyahu.'
+				'Bat-Sheba, Natan, Yoab and Shimi appear in the opening episode, settling Dawid’s last orders. Abishag’s request brings down Adoniyahu.'
 			]
 		},
 		{
@@ -482,20 +482,20 @@ export const kings: Outline = {
 	],
 	bonds: [
 		{
-			a: 'Yehoyakhin',
+			a: 'Yehoyakin',
 			b: 'Ahushunu',
 			kind: 'The cell',
 			body: 'A prisoner and his guard, and a story that takes thirty-seven years. One lost a kingdom and the other lost a brother in the same war. They’re never quite friends, and nobody else is still there at the end.'
 		},
 		{
 			a: 'Eliyahu',
-			b: 'Izevel',
+			b: 'Izebel',
 			kind: 'Prophet and queen',
 			body: 'They never share a scene. She sends him one message, “So let the gods do to me, and more also, if I make not thy life as the life of one of them by to morrow about this time,” and he runs a hundred miles. His prophecy about her ends with dogs.'
 		},
 		{
-			a: 'Ahav',
-			b: 'Izevel',
+			a: 'Ahab',
+			b: 'Izebel',
 			kind: 'The marriage',
 			body: 'He sulks; she acts. She loves him in her way: “arise, and eat bread, and let thine heart be merry: I will give thee the vineyard.” The most functional couple in Kings, and the most damned.'
 		},
@@ -518,14 +518,14 @@ export const kings: Outline = {
 			body: 'Yehoyada hides him, crowns him and brings him up. Yoash does what’s right for as long as the old man is alive to tell him what that is, and then he has the old man’s son killed.'
 		},
 		{
-			a: 'Hizkiyahu',
+			a: 'Hizqiyahu',
 			b: 'Yeshayahu',
 			kind: 'King and prophet',
-			body: 'In the siege, Yeshayahu is his comfort. When the envoys from Babylon come and Hizkiyahu shows them everything, Yeshayahu says: all of it, and your sons, to Babylon. Hizkiyahu: at least there’ll be peace in my days.'
+			body: 'In the siege, Yeshayahu is his comfort. When the envoys from Babylon come and Hizqiyahu shows them everything, Yeshayahu says: all of it, and your sons, to Babylon. Hizqiyahu: at least there’ll be peace in my days.'
 		},
 		{
 			a: 'Yirmeyahu',
-			b: 'Tsidkiyahu',
+			b: 'Tsidqiyahu',
 			kind: 'The night meetings',
 			body: 'The king throws the prophet in a cistern by day and asks for him by night. Every time, the same answer: surrender and live. Every time, he doesn’t.'
 		}
@@ -542,12 +542,12 @@ export const kings: Outline = {
 					title: 'The Prisoner',
 					ko: '포로',
 					year: '597 BC',
-					hook: 'Yehoyakhin was eighteen, had been king for three months, and was now the property of Babylon.',
+					hook: 'Yehoyakin was eighteen, had been king for three months, and was now the property of Babylon.',
 					beats: [
 						'Nabu-kudurri-usur’s army takes Jerusalem. The boy king walks out to surrender with his mother, his wives and his officers.',
 						'Babylon. A cell near the Ishtar Gate: blue glazed brick, yellow lions, a guard who speaks a little Hebrew.',
 						'The guard is called Ahushunu, which means “their brother”. He had one, who marched west with the army and didn’t come home.',
-						'The guard asks what kind of god lets his own house be robbed. Yehoyakhin says the answer is long, and starts at the beginning.',
+						'The guard asks what kind of god lets his own house be robbed. Yehoyakin says the answer is long, and starts at the beginning.',
 						'The frame of the series: every flashback is something an exile remembers, or is told, in Babylon.'
 					],
 					next: 'In the beginning, God created the heaven and the earth…!'
@@ -562,7 +562,7 @@ export const kings: Outline = {
 						'Darkness upon the face of the deep. The Spirit moves upon the waters.',
 						'“Let there be light.” Six days: sky, sea, land, lights, fish and birds, animals.',
 						'Man and woman made in the image of God and given the earth to rule. The first crown is handed to everyone.',
-						'The seventh day: God rests. In the cell, the guard says Babylon’s gods made the world out of a murdered goddess. Yehoyakhin says his did it by talking.'
+						'The seventh day: God rests. In the cell, the guard says Babylon’s gods made the world out of a murdered goddess. Yehoyakin says his did it by talking.'
 					],
 					next: 'A garden, and one tree they may not touch…!'
 				},
@@ -587,13 +587,13 @@ export const kings: Outline = {
 					flashback: true,
 					hook: 'The first two brothers born into the world brought God a gift each, and one of them came home.',
 					beats: [
-						'Hevel’s firstling of the flock is accepted; Kayin’s fruit is not. Sin crouches at the door.',
+						'Hebel’s firstling of the flock is accepted; Qayin’s fruit is not. Sin crouches at the door.',
 						'In the field. “Am I my brother’s keeper?”',
-						'The blood cries from the ground. Kayin is marked, and builds the first city.',
+						'The blood cries from the ground. Qayin is marked, and builds the first city.',
 						'Ahushunu gets up and goes out before the end of this one.',
-						'Parallel: Shelomo’s reign opens with a brother killed (Adoniyahu). Every throne in the book is built on a Kayin.'
+						'Parallel: Shelomo’s reign opens with a brother killed (Adoniyahu). Every throne in the book is built on a Qayin.'
 					],
-					death: 'Hevel',
+					death: 'Hebel',
 					next: 'The earth is filled with violence…!'
 				},
 				{
@@ -619,10 +619,10 @@ export const kings: Outline = {
 					beats: [
 						'“Let us make us a name.” Brick for stone, slime for mortar.',
 						'God comes down to see the city. Their language is confused; they scatter.',
-						'The guard points out of the window at the great ziggurat of Babylon, Etemenanki. Yehoyakhin says, that one.',
+						'The guard points out of the window at the great ziggurat of Babylon, Etemenanki. Yehoyakin says, that one.',
 						'The exile has come back to the spot where the scattering began.'
 					],
-					next: 'Four hundred and eighty years after the Exodus, a son of David takes the throne…!'
+					next: 'Four hundred and eighty years after the Exodus, a son of Dawid takes the throne…!'
 				}
 			]
 		},
@@ -637,14 +637,14 @@ export const kings: Outline = {
 					title: 'The Mule',
 					ko: '노새',
 					year: '1 Kings 1',
-					hook: 'David was old and couldn’t get warm, and his son Adoniyahu decided not to wait for him to die.',
+					hook: 'Dawid was old and couldn’t get warm, and his son Adoniyahu decided not to wait for him to die.',
 					beats: [
 						'Adoniyahu throws himself a coronation lunch by the spring at En-rogel. He invites all his brothers except Shelomo, which is how Shelomo finds out what will happen to him afterwards.',
-						'Natan the prophet goes to Bat-Sheva and tells her what to say to the king, word for word, and that he’ll walk in halfway through and back her up.',
-						'It works. David puts Shelomo on the royal mule and sends him down to the Gihon spring, where Tsadok the priest pours the oil. The city cheers so loudly that the ground shakes.',
+						'Natan the prophet goes to Bat-Sheba and tells her what to say to the king, word for word, and that he’ll walk in halfway through and back her up.',
+						'It works. Dawid puts Shelomo on the royal mule and sends him down to the Gihon spring, where Tsadoq the priest pours the oil. The city cheers so loudly that the ground shakes.',
 						'Further down the valley they’re just finishing lunch when they hear the trumpet. The guests all remember somewhere else they have to be, and Adoniyahu runs to the altar and holds on to its horns.'
 					],
-					next: 'David has one more thing to give his son, and it’s a list of names…!'
+					next: 'Dawid has one more thing to give his son, and it’s a list of names…!'
 				},
 				{
 					title: 'Settling Accounts',
@@ -652,8 +652,8 @@ export const kings: Outline = {
 					year: '1 Kings 2',
 					hook: 'Shelomo began his reign by carrying out his father’s list.',
 					beats: [
-						'Adoniyahu asks Bat-Sheva to ask for Avishag. Shelomo: “Ask for him the kingdom also.” Benayahu kills him.',
-						'Yoav flees to the altar and holds its horns. “Nay; but I will die here.” He does.',
+						'Adoniyahu asks Bat-Sheba to ask for Abishag. Shelomo: “Ask for him the kingdom also.” Benayahu kills him.',
+						'Yoab flees to the altar and holds its horns. “Nay; but I will die here.” He does.',
 						'Shimi must not cross the Kidron. He does, to fetch two runaway slaves.',
 						'“And the kingdom was established in the hand of Shelomo.”'
 					],
@@ -666,10 +666,10 @@ export const kings: Outline = {
 					flashback: true,
 					hook: 'Shelomo’s mother had been another man’s wife, and his father had had the husband killed.',
 					beats: [
-						'David on the palace roof in spring. Bat-Sheva bathing. He sends for her.',
-						'Uriya the Hittite, loyal, will not go home to his wife while the army sleeps in tents. David sends him back to Yoav with his own death warrant.',
+						'Dawid on the palace roof in spring. Bat-Sheba bathing. He sends for her.',
+						'Uriya the Hittite, loyal, will not go home to his wife while the army sleeps in tents. Dawid sends him back to Yoab with his own death warrant.',
 						'The prophet Natan tells a story about a rich man and a poor man’s one ewe lamb. “Thou art the man.”',
-						'The first child dies. The second is named Shelomo, and the prophet names him Yedidya, beloved of the LORD.'
+						'The first child dies. The second is named Shelomo, and the prophet names him Yedidyah, beloved of the LORD.'
 					],
 					next: 'At Gibeon, God asks: what shall I give thee…?'
 				},
@@ -717,7 +717,7 @@ export const kings: Outline = {
 					title: 'Sheba',
 					ko: '스바',
 					year: '1 Kings 10',
-					hook: 'Malkat-Sheva heard the stories, and came to prove them with hard questions.',
+					hook: 'Malkat-Sheba heard the stories, and came to prove them with hard questions.',
 					beats: [
 						'A caravan of spices, gold and precious stones.',
 						'She asks everything; nothing is hidden.',
@@ -732,9 +732,9 @@ export const kings: Outline = {
 					year: '1 Kings 11',
 					hook: 'Shelomo married seven hundred princesses, and when he was old they turned his heart.',
 					beats: [
-						'Shrines for Kemosh and Molekh on the hill facing Jerusalem.',
-						'The prophet Ahiya meets Yarovam on the road and tears his new cloak into twelve. “Take thee ten pieces.”',
-						'Shelomo tries to kill Yarovam. He flees to Egypt.',
+						'Shrines for Kemosh and Molek on the hill facing Jerusalem.',
+						'The prophet Ahiya meets Yarobam on the road and tears his new cloak into twelve. “Take thee ten pieces.”',
+						'Shelomo tries to kill Yarobam. He flees to Egypt.',
 						'Forty years. Shelomo sleeps with his fathers.'
 					],
 					death: 'Shelomo',
@@ -750,7 +750,7 @@ export const kings: Outline = {
 						'Famine. Noomi’s husband and sons die in Moab. She tells her daughters-in-law to go home.',
 						'Orpa goes. Rut will not: “Thy people shall be my people, and thy God my God.”',
 						'Bethlehem, the barley harvest, the field of Boaz, a night at the threshing floor.',
-						'Their son is Oved, father of Yishai, father of David. Parallel: the foreign woman who brought her heart to Israel’s God, against the foreign wives who carried Shelomo’s heart away.'
+						'Their son is Obed, father of Yishai, father of Dawid. Parallel: the foreign woman who brought her heart to Israel’s God, against the foreign wives who carried Shelomo’s heart away.'
 					],
 					next: 'The people ask the new king for one thing…!'
 				}
@@ -767,37 +767,37 @@ export const kings: Outline = {
 					title: 'Scorpions',
 					ko: '전갈',
 					year: '1 Kings 12',
-					hook: 'The old men told Rehavam to be gentle for one day, and his friends told him to be a man.',
+					hook: 'The old men told Rehabam to be gentle for one day, and his friends told him to be a man.',
 					beats: [
 						'Shechem: lighten the yoke.',
 						'Three days. The elders; the young men he grew up with.',
 						'“My little finger.” “Scorpions.”',
-						'“To your tents, O Israel.” They stone his tax master. Rehavam flees in his chariot.'
+						'“To your tents, O Israel.” They stone his tax master. Rehabam flees in his chariot.'
 					],
-					next: 'Yarovam needs his own temple…!'
+					next: 'Yarobam needs his own temple…!'
 				},
 				{
 					title: 'Shechem',
 					ko: '세겜',
 					year: 'Genesis 37',
 					flashback: true,
-					hook: 'Shechem, where the kingdom split, was where Ya’akov’s sons once sold their brother.',
+					hook: 'Shechem, where the kingdom split, was where Ya’aqob’s sons once sold their brother.',
 					beats: [
-						'Yosef, the favourite, in a coat of many colours, dreams that his brothers bow to him.',
+						'Yosep, the favourite, in a coat of many colours, dreams that his brothers bow to him.',
 						'His father sends him to find them feeding the flock at Shechem.',
 						'“Behold, this dreamer cometh.” A pit, twenty pieces of silver, a goat’s blood on the coat.',
 						'Parallel: the tribes were brothers who could not bear one of them over the rest. At Shechem they walk out again.'
 					],
-					next: 'Yarovam needs his own temple…!'
+					next: 'Yarobam needs his own temple…!'
 				},
 				{
 					title: 'Two Calves',
 					ko: '두 송아지',
 					year: '1 Kings 12–13',
-					hook: 'Yarovam worried that if his people went to Jerusalem to worship, they’d go back to Rehavam, so he gave them gods closer to home.',
+					hook: 'Yarobam worried that if his people went to Jerusalem to worship, they’d go back to Rehabam, so he gave them gods closer to home.',
 					beats: [
 						'Golden calves at Bethel and Dan. “Behold thy gods, O Israel.”',
-						'A man of God from Judah cries against the altar. Yarovam points at him; his hand withers.',
+						'A man of God from Judah cries against the altar. Yarobam points at him; his hand withers.',
 						'The altar splits. The man of God refuses to eat, then is tricked by an old prophet.',
 						'A lion kills him on the road and stands by the body next to his donkey. Neither eats.'
 					],
@@ -808,7 +808,7 @@ export const kings: Outline = {
 					ko: '시내 산의 송아지',
 					year: 'Exodus 32',
 					flashback: true,
-					hook: 'Yarovam’s words over his calves were not new. Aharon had said them first.',
+					hook: 'Yarobam’s words over his calves were not new. Aharon had said them first.',
 					beats: [
 						'Moshe is forty days on the mountain. The people give Aharon their earrings.',
 						'A golden calf. “These be thy gods, O Israel, which brought thee up out of the land of Egypt.”',
@@ -822,12 +822,12 @@ export const kings: Outline = {
 					ko: '벧엘',
 					year: 'Genesis 28',
 					flashback: true,
-					hook: 'Ya’akov ran from his brother and slept on a stone, and saw a ladder to heaven.',
+					hook: 'Ya’aqob ran from his brother and slept on a stone, and saw a ladder to heaven.',
 					beats: [
 						'Angels go up and down it. God stands above and gives him the land he is lying on.',
 						'“Surely the LORD is in this place; and I knew it not.” He names it Bethel, the house of God.',
 						'He sets up his stone pillar and pours oil on it.',
-						'Parallel: Yarovam puts a calf in the house of God. The narrator never forgives him; every northern king is measured by it.'
+						'Parallel: Yarobam puts a calf in the house of God. The narrator never forgives him; every northern king is measured by it.'
 					],
 					next: 'A sick boy, and a disguise that fools nobody…!'
 				},
@@ -835,14 +835,14 @@ export const kings: Outline = {
 					title: 'The Disguise',
 					ko: '변장',
 					year: '1 Kings 14',
-					hook: 'Yarovam’s son was sick, so the king who had made his own gods sent his wife to ask the old one.',
+					hook: 'Yarobam’s son was sick, so the king who had made his own gods sent his wife to ask the old one.',
 					beats: [
 						'He tells her to dress as somebody else and take ten loaves, some cakes and a jar of honey. He doesn’t want the prophet Ahiya to know whose boy it is.',
-						'Ahiya is the man who tore the cloak and handed Yarovam his ten pieces. He has gone blind since then, so she’s wearing a disguise for a man who can’t see.',
-						'He hears her feet at the door. “Come in, thou wife of Yarovam; why feignest thou thyself to be another?”',
+						'Ahiya is the man who tore the cloak and handed Yarobam his ten pieces. He has gone blind since then, so she’s wearing a disguise for a man who can’t see.',
+						'He hears her feet at the door. “Come in, thou wife of Yarobam; why feignest thou thyself to be another?”',
 						'The boy will die when she steps back into her own town, he says, and he’s the only one of the family who’ll get a proper burial, because there was something good in him. She goes home anyway, and he dies as she reaches the door. The book never tells us her name.'
 					],
-					death: 'Aviya',
+					death: 'Abiya',
 					next: 'In Jerusalem, the other king is about to have visitors from Egypt…!'
 				},
 				{
@@ -851,9 +851,9 @@ export const kings: Outline = {
 					year: '1 Kings 14',
 					hook: 'Shelomo had five hundred gold shields hanging in his palace, and five years after he died they were on their way to Egypt.',
 					beats: [
-						'Pharaoh Shoshenq marches up. He’s the one who hid Yarovam when Shelomo wanted him dead, so he already knows a good deal about the family.',
-						'He empties the Temple and the palace. His own list of conquered towns is still on the wall at Karnak and Jerusalem isn’t on it, which may mean that Rehavam paid him to go away.',
-						'Rehavam has new shields made out of bronze. The guards carry them whenever the king walks to the Temple, and then lock them up again as if somebody might steal them.',
+						'Pharaoh Shoshenq marches up. He’s the one who hid Yarobam when Shelomo wanted him dead, so he already knows a good deal about the family.',
+						'He empties the Temple and the palace. His own list of conquered towns is still on the wall at Karnak and Jerusalem isn’t on it, which may mean that Rehabam paid him to go away.',
+						'Rehabam has new shields made out of bronze. The guards carry them whenever the king walks to the Temple, and then lock them up again as if somebody might steal them.',
 						'So the man who promised everyone scorpions spends the rest of his reign hoping that the light’s bad enough for nobody to look closely.'
 					],
 					next: 'Up north, somebody is about to be king for a week…!'
@@ -864,7 +864,7 @@ export const kings: Outline = {
 					year: '1 Kings 15–16',
 					hook: 'Zimri commanded half the king’s chariots, and he was king of Israel for seven days.',
 					beats: [
-						'Yarovam’s son is murdered by Basha, who kills the whole family to be safe. Then Basha’s son Ela is murdered by Zimri while he’s drunk at his steward’s house, and Zimri kills that whole family too.',
+						'Yarobam’s son is murdered by Basha, who kills the whole family to be safe. Then Basha’s son Ela is murdered by Zimri while he’s drunk at his steward’s house, and Zimri kills that whole family too.',
 						'The army is away besieging a Philistine town when it hears. The soldiers don’t want Zimri, so they make their general, Omri, king in the camp that same day and march home.',
 						'Zimri sees that the city’s lost. He walks into the palace, sets it on fire around himself and dies there.',
 						'A few years on, Omri buys a bare hill from a man called Shemer for two talents of silver and builds Samaria on it. The Bible gives his whole reign six verses. The Assyrians were still calling Israel “the house of Omri” more than a hundred years later.'
@@ -879,17 +879,17 @@ export const kings: Outline = {
 			title: 'Fire',
 			ko: '불',
 			years: 'c. 874–850 BC',
-			summary: 'Ahav and Izevel against Eliyahu: drought, Carmel, a still small voice, a vineyard and a chariot of fire.',
+			summary: 'Ahab and Izebel against Eliyahu: drought, Carmel, a still small voice, a vineyard and a chariot of fire.',
 			episodes: [
 				{
 					title: 'The Princess from Sidon',
 					ko: '시돈의 공주',
 					year: '1 Kings 16; 18',
-					hook: 'Izevel grew up in a palace by the sea, and then she was sent inland to marry Ahav, who was already the kind of man who does what he’s told.',
+					hook: 'Izebel grew up in a palace by the sea, and then she was sent inland to marry Ahab, who was already the kind of man who does what he’s told.',
 					beats: [
-						'She’s a king’s daughter and she brings her god with her, as foreign queens do. Shelomo’s wives got shrines on a hill across the valley. Ahav builds hers a temple in the middle of the capital.',
+						'She’s a king’s daughter and she brings her god with her, as foreign queens do. Shelomo’s wives got shrines on a hill across the valley. Ahab builds hers a temple in the middle of the capital.',
 						'She keeps eight hundred and fifty prophets and feeds them at her own table.',
-						'When the LORD’s prophets object, she has them hunted down. Ahav’s own steward, Ovadyahu, hides a hundred of them in two caves and smuggles in bread and water, and then goes back to work for the king.',
+						'When the LORD’s prophets object, she has them hunted down. Ahab’s own steward, Obadyahu, hides a hundred of them in two caves and smuggles in bread and water, and then goes back to work for the king.',
 						'In those same years a builder called Hiel puts Jericho’s walls up again, which nobody has dared to do since Yehoshua cursed the place. He loses his eldest son when he lays the foundation and his youngest when he hangs the gates.'
 					],
 					next: 'A man in a leather belt walks into the palace without an appointment…!'
@@ -903,8 +903,8 @@ export const kings: Outline = {
 					beats: [
 						'For six days they walk once round the walls, seven priests blowing rams’ horns and an army that has been told not to say a word. On the seventh day they go round seven times.',
 						'Then they shout, and the wall falls down flat.',
-						'Rahav, the prostitute who had hidden their two spies on her roof, is brought out with her whole family. She stays, and Matthew’s gospel puts her in David’s family tree.',
-						'“Cursed be the man before the LORD, that riseth up and buildeth this city Jericho.” Parallel: Hiel builds it in Ahav’s time, and it costs him his first son and his last.'
+						'Rahab, the prostitute who had hidden their two spies on her roof, is brought out with her whole family. She stays, and Matthew’s gospel puts her in Dawid’s family tree.',
+						'“Cursed be the man before the LORD, that riseth up and buildeth this city Jericho.” Parallel: Hiel builds it in Ahab’s time, and it costs him his first son and his last.'
 					],
 					next: 'A man in a leather belt walks into the palace without an appointment…!'
 				},
@@ -915,7 +915,7 @@ export const kings: Outline = {
 					hook: 'Eliyahu walked into the king’s court, said there would be no rain until he said so, and walked out.',
 					beats: [
 						'Ravens bring him bread and meat by the brook Cherith. The brook dries.',
-						'Zarephath, in Izevel’s own country. A widow gathering two sticks for her last meal.',
+						'Zarephath, in Izebel’s own country. A widow gathering two sticks for her last meal.',
 						'The barrel of meal shall not waste.',
 						'Her son dies. Eliyahu stretches himself on the child three times.'
 					],
@@ -930,9 +930,9 @@ export const kings: Outline = {
 						'“Art thou he that troubleth Israel?” “I have not troubled Israel; but thou.”',
 						'“How long halt ye between two opinions?”',
 						'Noon: “Cry aloud: for he is a god… peradventure he sleepeth.” They cut themselves.',
-						'Twelve stones, a trench, twelve jars of water. Fire consumes the offering, the wood, the stones, the dust and the water. Then a cloud like a man’s hand, and Eliyahu outruns Ahav’s chariot to Jezreel.'
+						'Twelve stones, a trench, twelve jars of water. Fire consumes the offering, the wood, the stones, the dust and the water. Then a cloud like a man’s hand, and Eliyahu outruns Ahab’s chariot to Jezreel.'
 					],
-					next: 'Izevel sends a message…!'
+					next: 'Izebel sends a message…!'
 				},
 				{
 					title: 'Horeb',
@@ -965,24 +965,24 @@ export const kings: Outline = {
 					title: 'God of the Hills',
 					ko: '산의 신',
 					year: '1 Kings 20',
-					hook: 'Bar-Hadad of Damascus surrounded Samaria with thirty-two kings and asked Ahav for his silver, his gold, his wives and his children, and Ahav said yes.',
+					hook: 'Bar-Hadad of Damascus surrounded Samaria with thirty-two kings and asked Ahab for his silver, his gold, his wives and his children, and Ahab said yes.',
 					beats: [
-						'Then Bar-Hadad adds that his men will be round tomorrow to go through the houses and take whatever Ahav likes best, and that’s the part Ahav says no to.',
-						'“Let not him that girdeth on his harness boast himself as he that putteth it off.” It’s the best line Ahav ever gets, and he wins, because the thirty-two kings are drunk in their tents at noon.',
+						'Then Bar-Hadad adds that his men will be round tomorrow to go through the houses and take whatever Ahab likes best, and that’s the part Ahab says no to.',
+						'“Let not him that girdeth on his harness boast himself as he that putteth it off.” It’s the best line Ahab ever gets, and he wins, because the thirty-two kings are drunk in their tents at noon.',
 						'The Arameans decide that Israel’s god must be a god of the hills, so they come back the next year to fight on flat ground, and they lose there too.',
-						'Bar-Hadad’s men come out in sackcloth with ropes round their heads to beg. Ahav calls Bar-Hadad his brother, takes him up into his chariot and signs a trade agreement. A prophet tells him that the life he has just spared will cost him his own.'
+						'Bar-Hadad’s men come out in sackcloth with ropes round their heads to beg. Ahab calls Bar-Hadad his brother, takes him up into his chariot and signs a trade agreement. A prophet tells him that the life he has just spared will cost him his own.'
 					],
-					next: 'Ahav goes home in a bad mood and looks at his neighbour’s vineyard…!'
+					next: 'Ahab goes home in a bad mood and looks at his neighbour’s vineyard…!'
 				},
 				{
-					title: 'Navot’s Vineyard',
+					title: 'Nabot’s Vineyard',
 					ko: '나봇의 포도원',
 					year: '1 Kings 21',
-					hook: 'Ahav wanted a vegetable garden, and his neighbour wouldn’t sell.',
+					hook: 'Ahab wanted a vegetable garden, and his neighbour wouldn’t sell.',
 					beats: [
 						'“The LORD forbid it me, that I should give the inheritance of my fathers.”',
-						'Ahav lies on his bed with his face to the wall and won’t eat.',
-						'Izevel writes letters in his name: a fast, two false witnesses, stones.',
+						'Ahab lies on his bed with his face to the wall and won’t eat.',
+						'Izebel writes letters in his name: a fast, two false witnesses, stones.',
 						'Eliyahu is waiting in the vineyard. “Hast thou killed, and also taken possession?” Dogs will lick your blood here.'
 					],
 					next: 'Four hundred prophets say go up to battle. One says otherwise…!'
@@ -991,14 +991,14 @@ export const kings: Outline = {
 					title: 'A Bow at a Venture',
 					ko: '무심코 쏜 화살',
 					year: '1 Kings 22',
-					hook: 'Ahav went into battle disguised as a common soldier, and an archer shot an arrow at nobody in particular.',
+					hook: 'Ahab went into battle disguised as a common soldier, and an archer shot an arrow at nobody in particular.',
 					beats: [
-						'Mikhayhu: “I saw all Israel scattered upon the hills, as sheep that have not a shepherd.”',
-						'Ramoth-gilead. The king of Judah in royal robes; Ahav disguised.',
+						'Mikayehu: “I saw all Israel scattered upon the hills, as sheep that have not a shepherd.”',
+						'Ramoth-gilead. The king of Judah in royal robes; Ahab disguised.',
 						'The arrow between the joints of the harness. He is propped up in his chariot facing the enemy all day.',
 						'They wash the chariot by the pool of Samaria. The dogs.'
 					],
-					death: 'Ahav',
+					death: 'Ahab',
 					next: 'His son falls out of a window…!'
 				},
 				{
@@ -1055,10 +1055,10 @@ export const kings: Outline = {
 					title: 'Three Kings and No Water',
 					ko: '물 없는 세 왕',
 					year: '2 Kings 3',
-					hook: 'Mesha of Moab kept sheep, and he paid Israel the wool of two hundred thousand of them, until Ahav died and he stopped.',
+					hook: 'Mesha of Moab kept sheep, and he paid Israel the wool of two hundred thousand of them, until Ahab died and he stopped.',
 					beats: [
-						'King Yehoram of Israel, King Yehoshafat of Judah and the king of Edom march on him the long way round, through the desert, and after seven days there’s nothing to drink.',
-						'One of the servants mentions that Elisha is with them, the one who used to pour water over Eliyahu’s hands. Elisha tells Yehoram to go and ask his mother’s prophets. For Yehoshafat’s sake he’ll try, but he wants somebody to play him some music first.',
+						'King Yehoram of Israel, King Yehoshapat of Judah and the king of Edom march on him the long way round, through the desert, and after seven days there’s nothing to drink.',
+						'One of the servants mentions that Elisha is with them, the one who used to pour water over Eliyahu’s hands. Elisha tells Yehoram to go and ask his mother’s prophets. For Yehoshapat’s sake he’ll try, but he wants somebody to play him some music first.',
 						'In the morning the valley is full of water and the sunrise has turned it red. The Moabites think that it’s blood and that the three kings have killed each other, and they come running down to strip the bodies, and find everyone awake.',
 						'Mesha is shut up in his last city. He takes his eldest son, the one who should have been king after him, and burns him on the wall where both armies can see. Israel goes home. Mesha’s own version is carved on a black stone that’s in the Louvre now, and in that one he wins.'
 					],
@@ -1082,12 +1082,12 @@ export const kings: Outline = {
 					ko: '사라가 웃다',
 					year: 'Genesis 18; 21',
 					flashback: true,
-					hook: 'Three strangers came to Avraham’s tent in the heat of the day, and one of them said that his wife would have a son.',
+					hook: 'Three strangers came to Abraham’s tent in the heat of the day, and one of them said that his wife would have a son.',
 					beats: [
-						'Avraham has been running about since they arrived. There’s water for their feet, there’s bread, there’s a whole calf, and he stands under the tree while they eat.',
+						'Abraham has been running about since they arrived. There’s water for their feet, there’s bread, there’s a whole calf, and he stands under the tree while they eat.',
 						'Sara is about ninety and she’s listening behind the tent door, and she laughs to herself.',
 						'“Wherefore did Sara laugh?” She says that she didn’t. “Nay; but thou didst laugh.”',
-						'The boy is called Yitshak, which means “he laughs”. Parallel: Elisha makes the woman in Shunem the same promise in nearly the same words, “according to the time of life”, and she doesn’t laugh. She asks him not to lie to her.'
+						'The boy is called Yitshaq, which means “he laughs”. Parallel: Elisha makes the woman in Shunem the same promise in nearly the same words, “according to the time of life”, and she doesn’t laugh. She asks him not to lie to her.'
 					],
 					next: 'The best general in Aram has a disease that nobody at home can cure…!'
 				},
@@ -1151,7 +1151,7 @@ export const kings: Outline = {
 			title: 'The Driving',
 			ko: '질주',
 			years: '841–798 BC',
-			summary: 'Yehu wipes out the house of Ahav; Atalya wipes out the house of David, nearly. The baby who got away grows up.',
+			summary: 'Yehu wipes out the house of Ahab; Atalya wipes out the house of Dawid, nearly. The baby who got away grows up.',
 			episodes: [
 				{
 					title: 'Furiously',
@@ -1161,34 +1161,34 @@ export const kings: Outline = {
 					beats: [
 						'They throw their cloaks on the stairs and blow the trumpet. Yehu is king.',
 						'The watchman at Jezreel: “he driveth furiously.”',
-						'King Yoram: “Is it peace, Yehu?” “What peace, so long as the whoredoms of thy mother Izevel…?”',
-						'An arrow through the heart from behind. The body thrown into Navot’s field. The king of Judah, Ahazyahu, is shot too.'
+						'King Yoram: “Is it peace, Yehu?” “What peace, so long as the whoredoms of thy mother Izebel…?”',
+						'An arrow through the heart from behind. The body thrown into Nabot’s field. The king of Judah, Ahazyahu, is shot too.'
 					],
 					death: 'Yoram and Ahazyahu',
-					next: 'Izevel hears that Yehu is coming…!'
+					next: 'Izebel hears that Yehu is coming…!'
 				},
 				{
 					title: 'The Window',
 					ko: '창',
 					year: '2 Kings 9–10',
-					hook: 'When Izevel heard Yehu was coming, she painted her eyes, did her hair, and looked out of the window.',
+					hook: 'When Izebel heard Yehu was coming, she painted her eyes, did her hair, and looked out of the window.',
 					beats: [
 						'“Had Zimri peace, who slew his master?”',
 						'“Who is on my side? who?” Two or three eunuchs look out.',
 						'“Throw her down.” Her blood on the wall and the horses. He goes in and eats.',
 						'“Go, see now this cursed woman, and bury her: for she is a king’s daughter.” Skull, feet, palms. Seventy heads in baskets at the gate. The temple of Baal becomes a latrine.'
 					],
-					death: 'Izevel',
-					next: 'In Jerusalem, Izevel’s daughter hears the news…!'
+					death: 'Izebel',
+					next: 'In Jerusalem, Izebel’s daughter hears the news…!'
 				},
 				{
 					title: 'Sisera’s Mother',
 					ko: '시스라의 어미',
 					year: 'Judges 4–5',
 					flashback: true,
-					hook: 'Izevel was not the first woman in Israel’s songs to wait at a window for a chariot.',
+					hook: 'Izebel was not the first woman in Israel’s songs to wait at a window for a chariot.',
 					beats: [
-						'Devora judges under her palm tree and sends Barak against Sisera’s nine hundred chariots of iron.',
+						'Debora judges under her palm tree and sends Baraq against Sisera’s nine hundred chariots of iron.',
 						'The river Kishon sweeps them away. Sisera runs on foot to the tent of Ya’el.',
 						'Milk in a lordly dish, a tent peg and a hammer.',
 						'The song: “The mother of Sisera looked out at a window, and cried through the lattice, Why is his chariot so long in coming?” Parallel: the woman at Jezreel waiting for Yehu’s.'
@@ -1203,8 +1203,8 @@ export const kings: Outline = {
 					hook: 'Atalya killed all her grandsons, all but one, who was under a bed in the Temple.',
 					beats: [
 						'Her son is dead. She destroys the seed royal.',
-						'His aunt Yehosheva steals baby Yoash from among the dying and hides him with his nurse.',
-						'Six years. The priest Yehoyada arms the guards with King David’s spears from the Temple.',
+						'His aunt Yehosheba steals baby Yoash from among the dying and hides him with his nurse.',
+						'Six years. The priest Yehoyada arms the guards with King Dawid’s spears from the Temple.',
 						'The boy crowned by the pillar. “Treason, treason.” She is killed at the horse gate.'
 					],
 					death: 'Atalya',
@@ -1220,7 +1220,7 @@ export const kings: Outline = {
 						'Pharaoh orders every Hebrew son thrown into the Nile.',
 						'A Levite woman hides hers three months, then puts him in an ark of bulrushes daubed with pitch.',
 						'Pharaoh’s daughter finds him crying, and his sister runs to offer a nurse: his own mother.',
-						'He is named Moshe, drawn out. Parallel: Yehosheva hides the baby Yoash in the Temple six years, while Atalya rules.'
+						'He is named Moshe, drawn out. Parallel: Yehosheba hides the baby Yoash in the Temple six years, while Atalya rules.'
 					],
 					next: 'The boy from the Temple is king now, and the roof leaks…!'
 				},
@@ -1232,10 +1232,10 @@ export const kings: Outline = {
 					beats: [
 						'The priests collect money for the repairs for years, and nothing gets repaired. Yehoyada, who brought him up, bores a hole in the lid of a chest and puts it by the altar, and the builders are paid straight out of that.',
 						'Yehoyada dies very old, and they bury him with the kings. Then the nobles come to see Yoash, and they’re so polite to him.',
-						'Before long the old gods are back. Yehoyada’s son Zekharya stands up in the Temple courtyard and says so, and Yoash has him stoned there, in the place that once hid him.',
+						'Before long the old gods are back. Yehoyada’s son Zekarya stands up in the Temple courtyard and says so, and Yoash has him stoned there, in the place that once hid him.',
 						'“The LORD look upon it, and require it.” Within the year the Arameans have stripped the city, and Yoash is murdered in his bed by his own servants. They bury him in Jerusalem, but not with the kings.'
 					],
-					death: 'Zekharya and Yoash',
+					death: 'Zekarya and Yoash',
 					next: 'In the north there’s another king called Yoash, and he’s crying over an old man’s bed…!'
 				},
 				{
@@ -1247,7 +1247,7 @@ export const kings: Outline = {
 						'Elisha puts his old hands over the king’s on the bow, and they shoot out of the east window, towards Aram.',
 						'Then he tells the king to hit the ground with the rest of the arrows. The king taps three times and stops. Elisha is angry with him. Five or six and you’d have finished them, he says, and now it’ll be three.',
 						'He dies and they bury him. The next year some men at a funeral see raiders coming, and in their hurry they drop the body into the nearest tomb, which is Elisha’s. The dead man touches his bones and stands up.',
-						'The king wins three battles, and that’s all. The book says that God still hasn’t thrown Israel away, because of Avraham, Yitshak and Ya’akov.'
+						'The king wins three battles, and that’s all. The book says that God still hasn’t thrown Israel away, because of Abraham, Yitshaq and Ya’aqob.'
 					],
 					death: 'Elisha',
 					next: 'Forty rich years follow, and a man who keeps sheep doesn’t like the look of them…!'
@@ -1267,7 +1267,7 @@ export const kings: Outline = {
 					year: 'Amos 5–7; 2 Kings 14',
 					hook: 'Business had never been better in Israel, and Amos, who kept sheep in the other kingdom, walked up to Bethel to say that it was over.',
 					beats: [
-						'A second King Yarovam has won back all the old borders. People lie on beds of ivory and make up songs like David, and the poor are sold for a pair of shoes.',
+						'A second King Yarobam has won back all the old borders. People lie on beds of ivory and make up songs like Dawid, and the poor are sold for a pair of shoes.',
 						'Amos stands at the king’s own shrine and says that God hates their feast days and can’t stand the music. “But let judgment run down as waters, and righteousness as a mighty stream.”',
 						'Amatsya, the priest there, tells him to go home and prophesy for his living in Judah, because this is the king’s chapel.',
 						'“I was no prophet, neither was I a prophet’s son; but I was an herdman, and a gatherer of sycomore fruit.” He says the rest of it anyway. In the forty years after him Israel has six more kings, and four of them are murdered.'
@@ -1280,8 +1280,8 @@ export const kings: Outline = {
 					year: 'Isaiah 7; 2 Kings 16',
 					hook: 'God told King Ahaz to ask for any sign he liked, as deep or as high as he wanted, and Ahaz very politely said no, thank you.',
 					beats: [
-						'Retsin of Damascus and Pekah of Israel want to put their own man on Jerusalem’s throne. “And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind.”',
-						'Yeshayahu takes his little boy She’ar-Yashuv along and finds the king out by the upper pool, where the city’s water comes in. He calls the two kings a pair of smoking sticks and tells Ahaz to keep calm.',
+						'Raqyan of Damascus and Peqah of Israel want to put their own man on Jerusalem’s throne. “And his heart was moved, and the heart of his people, as the trees of the wood are moved with the wind.”',
+						'Yeshayahu takes his little boy She’ar-Yashub along and finds the king out by the upper pool, where the city’s water comes in. He calls the two kings a pair of smoking sticks and tells Ahaz to keep calm.',
 						'“Behold, a virgin shall conceive, and bear a son, and shall call his name Immanu-El.” God with us. Before that boy is old enough to know right from wrong, he says, both of those kings will be gone.',
 						'Ahaz has a different plan. He writes to Tukulti-apil-Esharra of Assyria, “I am thy servant and thy son”, and pays him with the Temple’s silver. Damascus falls. Ahaz goes there to say thank you, sees an altar that he likes, and has one made for home.'
 					],
@@ -1320,12 +1320,12 @@ export const kings: Outline = {
 					year: '2 Kings 18–19',
 					hook: 'The Assyrian envoy stood by the city’s aqueduct and spoke Hebrew so everyone on the wall could hear.',
 					beats: [
-						'Hizkiyahu has dug a tunnel under the city to bring water inside.',
+						'Hizqiyahu has dug a tunnel under the city to bring water inside.',
 						'“Speak, I pray thee, to thy servants in the Syrian language.” The envoy shouts louder.',
-						'Hizkiyahu spreads the Assyrian letter before the LORD.',
+						'Hizqiyahu spreads the Assyrian letter before the LORD.',
 						'In the morning: a hundred and eighty-five thousand dead. Sin-ahhe-eriba goes home and is killed by his sons while praying.'
 					],
-					next: 'Hizkiyahu is sick unto death…!'
+					next: 'Hizqiyahu is sick unto death…!'
 				},
 				{
 					title: 'The Night of the Lamb',
@@ -1340,13 +1340,13 @@ export const kings: Outline = {
 						'In the cell, Ahushunu has started bringing a second cup.',
 						'Parallel: the angel of the LORD goes out by night through the Assyrian camp, and in the morning a hundred and eighty-five thousand are dead.'
 					],
-					next: 'Hizkiyahu falls sick…!'
+					next: 'Hizqiyahu falls sick…!'
 				},
 				{
 					title: 'Envoys',
 					ko: '사절',
 					year: '2 Kings 20',
-					hook: 'Hizkiyahu got fifteen more years, and spent one afternoon of them showing the Babylonians his treasury.',
+					hook: 'Hizqiyahu got fifteen more years, and spent one afternoon of them showing the Babylonians his treasury.',
 					beats: [
 						'“Set thine house in order.” He turns his face to the wall and weeps.',
 						'A lump of figs. The shadow goes back ten steps on the stairway.',
@@ -1368,12 +1368,12 @@ export const kings: Outline = {
 					title: 'Fifty-Five Years',
 					ko: '오십오 년',
 					year: '2 Kings 21; 2 Chronicles 33',
-					hook: 'Hizkiyahu was given fifteen extra years, and three years into them he had a son, who turned out to be the worst king Judah ever had.',
+					hook: 'Hizqiyahu was given fifteen extra years, and three years into them he had a son, who turned out to be the worst king Judah ever had.',
 					beats: [
 						'Menashe is twelve when they crown him. He puts back every altar that his father smashed, sets up new ones in the Temple itself, and burns his own son as an offering.',
 						'He fills Jerusalem with innocent blood “from one end to another”. An old Jewish story says that Yeshayahu hid from him inside a tree, and that Menashe had the tree sawn through.',
 						'Kings blames him for everything that comes after. Chronicles remembers something else as well: the Assyrians drag him off to Babylon in chains, and there he prays, and God listens and lets him go home.',
-						'Yehoyakhin takes a long time over this one. He’s a king of Judah in prison in Babylon too.'
+						'Yehoyakin takes a long time over this one. He’s a king of Judah in prison in Babylon too.'
 					],
 					next: 'His son lasts two years, and then there’s a boy of eight…!'
 				},
@@ -1385,7 +1385,7 @@ export const kings: Outline = {
 					beats: [
 						'He’s a priest’s son from Anathoth, a village about an hour’s walk from Jerusalem, and he’s hardly grown.',
 						'“Before I formed thee in the belly I knew thee.” A hand touches his mouth. He’s to root out and pull down, and to build and plant, in that order.',
-						'God shows him an almond branch and makes a pun, because in Hebrew an almond is a shaked and “watching” is shoked. God is watching to see that it happens. After that there’s a boiling pot, tipping over from the north.',
+						'God shows him an almond branch and makes a pun, because in Hebrew an almond is a shaqed and “watching” is shoqed. God is watching to see that it happens. After that there’s a boiling pot, tipping over from the north.',
 						'The kings, the princes, the priests and the people are all going to fight him, he’s told, and they won’t win. He’ll spend the next forty years finding out what that feels like.'
 					],
 					next: 'They’re mending the Temple again, and somebody’s about to find a book…!'
@@ -1399,7 +1399,7 @@ export const kings: Outline = {
 						'Menashe’s fifty-five years: altars in the Temple, innocent blood.',
 						'Yoshiyahu, king at eight. At twenty-six, the scroll is read to him. He tears his robes.',
 						'The prophetess Hulda: the end is coming, but not in your days.',
-						'He smashes the high places, burns the bones on Yarovam’s altar at Bethel, as the man of God foretold. The greatest Passover since the judges.'
+						'He smashes the high places, burns the bones on Yarobam’s altar at Bethel, as the man of God foretold. The greatest Passover since the judges.'
 					],
 					next: 'Pharaoh Nekau marches north…!'
 				},
@@ -1413,7 +1413,7 @@ export const kings: Outline = {
 						'Beyond the Jordan, at the end of his life, Moshe writes the law in a book.',
 						'The Levites put it beside the Ark: a witness against you.',
 						'The law of the king: not many horses, not many wives, not much silver and gold, and a copy of this book.',
-						'Ahushunu has heard so much of this by now that he corrects Yehoyakhin when he gets the order wrong.',
+						'Ahushunu has heard so much of this by now that he corrects Yehoyakin when he gets the order wrong.',
 						'Parallel: three hundred years of kings ignored it. Yoshiyahu, eight years old when crowned, is the first who hears it read and tears his clothes.'
 					],
 					next: 'Pharaoh Nekau marches north…!'
@@ -1441,7 +1441,7 @@ export const kings: Outline = {
 					beats: [
 						'“The kings came and fought, then fought the kings of Canaan in Taanach by the waters of Megiddo.”',
 						'“They fought from heaven; the stars in their courses fought against Sisera.”',
-						'Devora’s song ends: “So let all thine enemies perish, O LORD.”',
+						'Debora’s song ends: “So let all thine enemies perish, O LORD.”',
 						'Parallel: no stars fight for Yoshiyahu. The narrator, who loved him, gives him the best verdict of any king, and an arrow.'
 					],
 					next: 'Yirmeyahu dictates a scroll…!'
@@ -1461,8 +1461,8 @@ export const kings: Outline = {
 					year: 'Jeremiah 36',
 					hook: 'Every time the scribe read three or four columns of Yirmeyahu’s scroll, the king cut them off and threw them in the fire.',
 					beats: [
-						'Winter. Yehoyakim by the brazier in the winter house.',
-						'Barukh has written down every word. The officials go pale.',
+						'Winter. Yehoyaqim by the brazier in the winter house.',
+						'Baruk has written down every word. The officials go pale.',
 						'The penknife. Column by column. Nobody tears his clothes.',
 						'Yirmeyahu dictates it again, with more.'
 					],
@@ -1472,11 +1472,11 @@ export const kings: Outline = {
 					title: 'The First Siege',
 					ko: '첫 번째 포위',
 					year: '597 BC',
-					hook: 'Yehoyakhin was eighteen and king for three months, and he opened the gates.',
+					hook: 'Yehoyakin was eighteen and king for three months, and he opened the gates.',
 					beats: [
 						'Babylon takes the king, his mother, the craftsmen, the smiths and the treasure.',
-						'Yehezkel is among the exiles.',
-						'Nabu-kudurri-usur renames the king’s uncle Tsidkiyahu and puts him on the throne.',
+						'Yehezqel is among the exiles.',
+						'Nabu-kudurri-usur renames the king’s uncle Tsidqiyahu and puts him on the throne.',
 						'Yirmeyahu wears a wooden yoke in the streets.'
 					],
 					next: 'Another prophet has much better news…!'
@@ -1488,11 +1488,11 @@ export const kings: Outline = {
 					hook: 'Hananya told everyone that the exile would be over in two years, and people liked him a lot better than Yirmeyahu.',
 					beats: [
 						'Yirmeyahu has been walking round Jerusalem with an ox’s yoke on his neck, to show everyone what to do about Babylon, which is to carry it and live.',
-						'Hananya stands up in the Temple and promises the whole lot back in two years, the gold cups and King Yehoyakhin too. Yirmeyahu says amen. He’d love it to be true.',
+						'Hananya stands up in the Temple and promises the whole lot back in two years, the gold cups and King Yehoyakin too. Yirmeyahu says amen. He’d love it to be true.',
 						'Hananya takes the yoke off his neck and breaks it. “And the prophet Yirmeyahu went his way.” He doesn’t have an answer yet.',
 						'Then he does. “Thou hast broken the yokes of wood; but thou shalt make for them yokes of iron.” Hananya is dead by the autumn. Yirmeyahu writes to the people in Babylon: build houses, plant gardens, have children, and pray for the city you’re in.'
 					],
-					next: 'Tsidkiyahu listens to Egypt…!'
+					next: 'Tsidqiyahu listens to Egypt…!'
 				},
 				{
 					title: 'The Cistern',
@@ -1502,8 +1502,8 @@ export const kings: Outline = {
 					beats: [
 						'The siege. Famine.',
 						'Yirmeyahu says: surrender. The princes say: he weakens the soldiers.',
-						'Eved-Melekh lets down rags and cords: “Put now these old cast clouts and rotten rags under thine armholes.”',
-						'Tsidkiyahu sends for him secretly. “Is there any word from the LORD?” “There is… thou shalt be delivered into the hand of the king of Babylon.” He asks him to tell no one.'
+						'Ebed-Melek lets down rags and cords: “Put now these old cast clouts and rotten rags under thine armholes.”',
+						'Tsidqiyahu sends for him secretly. “Is there any word from the LORD?” “There is… thou shalt be delivered into the hand of the king of Babylon.” He asks him to tell no one.'
 					],
 					next: 'The wall is breached…!'
 				},
@@ -1525,12 +1525,12 @@ export const kings: Outline = {
 					ko: '삼손의 눈',
 					year: 'Judges 16',
 					flashback: true,
-					hook: 'Tsidkiyahu was not the first strong man of Israel to be blinded and bound in bronze.',
+					hook: 'Tsidqiyahu was not the first strong man of Israel to be blinded and bound in bronze.',
 					beats: [
 						'Delila, eleven hundred pieces of silver from each Philistine lord, three lies and the truth.',
 						'The razor. The Philistines put out his eyes and bind him with fetters of brass.',
 						'He grinds at the mill in the prison at Gaza. His hair begins to grow again.',
-						'The temple of Dagon. “Let me die with the Philistines.” Parallel: Tsidkiyahu, eyes out, in fetters of brass, led to Babylon. The narrator leaves him there with no second chance.'
+						'The temple of Dagon. “Let me die with the Philistines.” Parallel: Tsidqiyahu, eyes out, in fetters of brass, led to Babylon. The narrator leaves him there with no second chance.'
 					],
 					death: 'Shimshon',
 					next: 'A man is walking to Babylon with the news…!'
@@ -1541,9 +1541,9 @@ export const kings: Outline = {
 					year: '585 BC · Ezekiel 33; Psalm 137',
 					hook: 'It takes months to walk from Jerusalem to Babylon, so for months the exiles went on praying towards a Temple that had already burned down.',
 					beats: [
-						'Yehezkel, who used to be a priest, is at home by the canal when a man who got away finally reaches him. “The city is smitten.”',
-						'Ahushunu hears it in the barracks first. He stands outside the cell for a while, and then he goes in and asks Yehoyakhin to tell him about the Temple again, all of it, the two pillars and the bronze sea, and he doesn’t say why.',
-						'When he does say, Yehoyakhin asks about his uncle, and then about his uncle’s boys.',
+						'Yehezqel, who used to be a priest, is at home by the canal when a man who got away finally reaches him. “The city is smitten.”',
+						'Ahushunu hears it in the barracks first. He stands outside the cell for a while, and then he goes in and asks Yehoyakin to tell him about the Temple again, all of it, the two pillars and the bronze sea, and he doesn’t say why.',
+						'When he does say, Yehoyakin asks about his uncle, and then about his uncle’s boys.',
 						'“By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion.” The people who brought them here ask them to sing one of the old songs.'
 					],
 					next: 'At home, a decent man is trying to look after what’s left…!'
@@ -1554,7 +1554,7 @@ export const kings: Outline = {
 					year: '2 Kings 25; Jeremiah 40–43',
 					hook: 'Babylon left a governor to look after the poor who were still in Judah, and he was honest and sensible and wouldn’t hear a bad word about anyone.',
 					beats: [
-						'Gedalyahu’s grandfather was Shafan, who read the lost book out loud to Yoshiyahu. He tells the last soldiers in the hills to come in, get the harvest in and serve Babylon, and they’ll be all right.',
+						'Gedalyahu’s grandfather was Shapan, who read the lost book out loud to Yoshiyahu. He tells the last soldiers in the hills to come in, get the harvest in and serve Babylon, and they’ll be all right.',
 						'Yohanan warns him that a prince called Yishmael is coming to kill him, and offers to deal with it quietly. Gedalyahu says that it’s a lie.',
 						'Yishmael comes to dinner with ten men, and murders him at the table.',
 						'Everyone who’s left is terrified of what Babylon will do. They ask Yirmeyahu what God wants, and swear to do it whatever it is. God says to stay. They go to Egypt and make him come with them, so the people who once walked out of Egypt end up back there.'
@@ -1568,7 +1568,7 @@ export const kings: Outline = {
 					year: '561 BC',
 					hook: 'Thirty-seven years after the first siege, a new king of Babylon let the old king of Judah out of prison.',
 					beats: [
-						'Amel-Marduk speaks kindly to Yehoyakhin and sets his throne above the other captive kings.',
+						'Amel-Marduk speaks kindly to Yehoyakin and sets his throne above the other captive kings.',
 						'He changes his prison clothes.',
 						'Ahushunu is an old man too. He’s the one who brings the razor and the clean clothes.',
 						'He eats bread at the king’s table every day for the rest of his life.',
@@ -1581,12 +1581,12 @@ export const kings: Outline = {
 					ko: '구덩이에서',
 					year: 'Genesis 39–41',
 					flashback: true,
-					hook: 'Yosef went down into a pit and then into a prison, and came out to sit beside a king.',
+					hook: 'Yosep went down into a pit and then into a prison, and came out to sit beside a king.',
 					beats: [
-						'Sold into Egypt. Potifar’s wife. The prison.',
+						'Sold into Egypt. Potipar’s wife. The prison.',
 						'The butler and the baker. The butler forgets him two full years.',
-						'Pharaoh’s dream of fat and lean cattle. Yosef is shaved, changed, and set over all Egypt with the king’s ring.',
-						'Parallel: Amel-Marduk lifts up the head of Yehoyakhin out of prison, changes his prison garments, and gives him a seat at his table all the days of his life.'
+						'Pharaoh’s dream of fat and lean cattle. Yosep is shaved, changed, and set over all Egypt with the king’s ring.',
+						'Parallel: Amel-Marduk lifts up the head of Yehoyakin out of prison, changes his prison garments, and gives him a seat at his table all the days of his life.'
 					],
 					next: 'Where it began, in Ur of the Chaldees…!'
 				},
@@ -1597,10 +1597,10 @@ export const kings: Outline = {
 					flashback: true,
 					hook: 'The story of Israel began in Chaldea, with a man told to leave it.',
 					beats: [
-						'Avram in Ur of the Chaldees. “Get thee out of thy country, and from thy kindred.”',
+						'Abram in Ur of the Chaldees. “Get thee out of thy country, and from thy kindred.”',
 						'He goes, not knowing where.',
 						'At night God brings him outside: “Look now toward heaven, and tell the stars… So shall thy seed be.” He believes, and it is counted to him for righteousness.',
-						'Parallel: the exiles are back where Avraham started. Yehoyakhin tells the guard that his people have been taken out of the land once before, and promised it.'
+						'Parallel: the exiles are back where Abraham started. Yehoyakin tells the guard that his people have been taken out of the land once before, and promised it.'
 					],
 					next: 'One promise is left that no king has broken…!'
 				},
@@ -1609,12 +1609,12 @@ export const kings: Outline = {
 					ko: '영원한 집',
 					year: '2 Samuel 7',
 					flashback: true,
-					hook: 'David wanted to build God a house, and God said he would build David one instead.',
+					hook: 'Dawid wanted to build God a house, and God said he would build Dawid one instead.',
 					beats: [
-						'David in his cedar palace, the Ark in a tent.',
+						'Dawid in his cedar palace, the Ark in a tent.',
 						'Natan, by night: “He shall build an house for my name, and I will stablish the throne of his kingdom for ever.”',
-						'David sits before the LORD: “Who am I, O Lord GOD?”',
-						'The last scene of the series. Every king in the book has failed, the Temple is ash, the last heir eats at a foreign table. The promise has not been withdrawn. The guard asks who the king will be. Yehoyakhin does not know. The kingdom of the Lord is still waiting for its king.'
+						'Dawid sits before the LORD: “Who am I, O Lord GOD?”',
+						'The last scene of the series. Every king in the book has failed, the Temple is ash, the last heir eats at a foreign table. The promise has not been withdrawn. The guard asks who the king will be. Yehoyakin does not know. The kingdom of the Lord is still waiting for its king.'
 					],
 					next: 'THE END. A herdsman’s son in Anshan is about to change everything. Continue in Shahanshah…!'
 				}
@@ -1625,27 +1625,27 @@ export const kings: Outline = {
 		{
 			title: 'Their own names',
 			body: [
-				'Everybody goes by the name they had in their own language, with the English one small beside it. Shelomo, Izevel, Eliyahu and Yirmeyahu are the Hebrew. People from elsewhere go by their own records, so Babylon’s king is Nabu-kudurri-usur, and “Nebuchadnezzar” is how Hebrew writers heard him.',
-				'You can hear who believes what in them. Yahu, or -yah, is the name of the LORD, and it’s in Eliyahu (“my God is Yahu”), Yeshayahu, Hizkiyahu, Yoshiyahu and Yirmeyahu. Babylon’s king even gives his puppet a name with it, Tsidkiyahu, “the LORD is my justice”, and makes him swear loyalty by that same God (2 Chronicles 36:13).'
+				'Everybody goes by the name they had in their own language, with the English one small beside it. Shelomo, Izebel, Eliyahu and Yirmeyahu are the Hebrew. People from elsewhere go by their own records, so Babylon’s king is Nabu-kudurri-usur, and “Nebuchadnezzar” is how Hebrew writers heard him.',
+				'You can hear who believes what in them. Yahu, or -yah, is the name of the LORD, and it’s in Eliyahu (“my God is Yahu”), Yeshayahu, Hizqiyahu, Yoshiyahu and Yirmeyahu. Babylon’s king even gives his puppet a name with it, Tsidqiyahu, “the LORD is my justice”, and makes him swear loyalty by that same God (2 Chronicles 36:13).'
 			]
 		},
 		{
 			title: 'The two of them in the cell',
 			body: [
-				'The frame has its own story. Ahushunu wants to know what his brother died for, and Yehoyakhin is the only person from the other side he can ask. We come back to them a line at a time: he walks out during Kayin and Hevel, he starts bringing a second cup, he begins to correct the order. Then he has to bring the news.'
+				'The frame has its own story. Ahushunu wants to know what his brother died for, and Yehoyakin is the only person from the other side he can ask. We come back to them a line at a time: he walks out during Qayin and Hebel, he starts bringing a second cup, he begins to correct the order. Then he has to bring the news.'
 			]
 		},
 		{
 			title: 'The memory of everything before',
 			body: [
-				'Every series in this collection carries flashbacks to the age before it, for parallels. Here they run all the way back: Creation, Eden, Kayin, the Flood, Babel, the patriarchs, the Exodus, the Judges, Rut and David. Each one sits beside the episode it echoes: Aharon’s calf beside Yarovam’s, Sisera’s mother at her window beside Izevel at hers, Shimshon in bronze fetters beside Tsidkiyahu in his.',
-				'The frame is an exile telling it. Yehoyakhin, carried to Babylon at eighteen, tells a guard the story from the first light. The series ends where Avraham began, in Chaldea, with one promise to David still standing.'
+				'Every series in this collection carries flashbacks to the age before it, for parallels. Here they run all the way back: Creation, Eden, Qayin, the Flood, Babel, the patriarchs, the Exodus, the Judges, Rut and Dawid. Each one sits beside the episode it echoes: Aharon’s calf beside Yarobam’s, Sisera’s mother at her window beside Izebel at hers, Shimshon in bronze fetters beside Tsidqiyahu in his.',
+				'The frame is an exile telling it. Yehoyakin, carried to Babylon at eighteen, tells a guard the story from the first light. The series ends where Abraham began, in Chaldea, with one promise to Dawid still standing.'
 			]
 		},
 		{
 			title: 'Prophet against king',
 			body: [
-				'Every king has a prophet in his face: Natan, Ahiya, Eliyahu, Mikhayhu, Elisha, Yeshayahu, Hulda, Yirmeyahu. Power answers to a man with no army who says no. Kings that listen are rare and are remembered.'
+				'Every king has a prophet in his face: Natan, Ahiya, Eliyahu, Mikayehu, Elisha, Yeshayahu, Hulda, Yirmeyahu. Power answers to a man with no army who says no. Kings that listen are rare and are remembered.'
 			]
 		},
 		{
@@ -1657,15 +1657,15 @@ export const kings: Outline = {
 		{
 			title: 'Things that come back',
 			body: [
-				'The man of God’s prophecy about Bethel is fulfilled three hundred years later by Yoshiyahu. Hizkiyahu’s treasury tour comes true in 586. Jericho’s curse from Yehoshua comes true under Ahav. The narrator is patient.'
+				'The man of God’s prophecy about Bethel is fulfilled three hundred years later by Yoshiyahu. Hizqiyahu’s treasury tour comes true in 586. Jericho’s curse from Yehoshua comes true under Ahab. The narrator is patient.'
 			]
 		}
 	],
 	arcs: [
 		{
-			who: 'Yehoyakhin',
+			who: 'Yehoyakin',
 			steps: ['The gates', 'The cell', 'The first night', 'The news', 'The razor', 'The table'],
-			mirror: 'Yosef: into a pit, into a prison, and out to sit beside a king. He tells that one last.'
+			mirror: 'Yosep: into a pit, into a prison, and out to sit beside a king. He tells that one last.'
 		},
 		{
 			who: 'Shelomo',
@@ -1691,30 +1691,30 @@ export const kings: Outline = {
 	plants: [
 		{ plant: 'At Horeb, Eliyahu is given three names: Hazael, Yehu and Elisha.', payoff: 'Elisha is called the same day. He’s the one who meets Hazael and has Yehu anointed, years after Eliyahu has gone.' },
 		{ plant: 'Yeshayahu meets Ahaz “at the end of the conduit of the upper pool” and tells him not to send for Assyria.', payoff: 'The Rab-shaqe stands on the same spot, a generation later, with Assyria’s army.' },
-		{ plant: 'Yarovam’s cloak, torn into twelve.', payoff: 'Elisha tears his own clothes in two and picks up somebody else’s.' },
+		{ plant: 'Yarobam’s cloak, torn into twelve.', payoff: 'Elisha tears his own clothes in two and picks up somebody else’s.' },
 		{ plant: 'Shelomo’s five hundred gold shields.', payoff: 'Five years after his death they’re in Egypt, and the guards are carrying bronze.' },
-		{ plant: 'Hananya promises that King Yehoyakhin will be home in two years.', payoff: 'It’s thirty-five more before he’s even let out of prison, and he never goes home.' },
-		{ plant: 'Yehoshua’s curse on Jericho.', payoff: 'Hiel rebuilds it under Ahav and loses his sons (1 Kgs 16:34).' },
+		{ plant: 'Hananya promises that King Yehoyakin will be home in two years.', payoff: 'It’s thirty-five more before he’s even let out of prison, and he never goes home.' },
+		{ plant: 'Yehoshua’s curse on Jericho.', payoff: 'Hiel rebuilds it under Ahab and loses his sons (1 Kgs 16:34).' },
 		{ plant: 'The man of God prophesies a king named Yoshiyahu will burn bones on Bethel’s altar.', payoff: 'Yoshiyahu does, three centuries later.' },
 		{ plant: '“Divide the living child.”', payoff: 'The kingdom is divided in the next generation.' },
-		{ plant: 'Eliyahu’s prophecy of dogs at Jezreel.', payoff: 'Ahav’s blood at Samaria, Yoram’s body in Navot’s field, Izevel at the wall.' },
-		{ plant: 'Hizkiyahu shows the envoys everything.', payoff: 'The cups and bowls carried to Babylon.' },
+		{ plant: 'Eliyahu’s prophecy of dogs at Jezreel.', payoff: 'Ahab’s blood at Samaria, Yoram’s body in Nabot’s field, Izebel at the wall.' },
+		{ plant: 'Hizqiyahu shows the envoys everything.', payoff: 'The cups and bowls carried to Babylon.' },
 		{ plant: 'The Temple vessels taken in 586.', payoff: 'Returned by Kurush (Shahanshah).' }
 	],
 	timeline: [
-		{ year: 'Genesis', text: 'Creation, Eden, the Flood, Babel; Avraham leaves Ur (flashbacks).', group: 'Before' },
+		{ year: 'Genesis', text: 'Creation, Eden, the Flood, Babel; Abraham leaves Ur (flashbacks).', group: 'Before' },
 		{ year: 'Exodus', text: 'Passover, Sinai, the calf, the tent; Moshe dies on Nebo (flashbacks).', group: 'Before' },
-		{ year: 'c. 1200–1050 BC', text: 'The Judges: Devora, Shimshon; Rut (flashbacks).', group: 'Before' },
-		{ year: 'c. 1000 BC', text: 'David, Bat-Sheva, the promise of a house forever (flashbacks).', group: 'Before' },
+		{ year: 'c. 1200–1050 BC', text: 'The Judges: Debora, Shimshon; Rut (flashbacks).', group: 'Before' },
+		{ year: 'c. 1000 BC', text: 'Dawid, Bat-Sheba, the promise of a house forever (flashbacks).', group: 'Before' },
 		{ year: 'c. 970 BC', text: 'Shelomo king.' },
 		{ year: 'c. 960 BC', text: 'Temple completed.' },
-		{ year: '931 BC', text: 'Kingdom divides: Rehavam (Judah), Yarovam (Israel).' },
+		{ year: '931 BC', text: 'Kingdom divides: Rehabam (Judah), Yarobam (Israel).' },
 		{ year: 'c. 926 BC', text: 'Pharaoh Shoshenq comes to Jerusalem, and the gold shields go to Egypt.' },
 		{ year: '885 BC', text: 'Zimri’s seven days. Omri king, then Samaria built.' },
-		{ year: 'c. 874 BC', text: 'Ahav king; Eliyahu.' },
-		{ year: '853 BC', text: 'Battle of Qarqar (Ahav against Assyria); Ahav dies at Ramoth-gilead.' },
+		{ year: 'c. 874 BC', text: 'Ahab king; Eliyahu.' },
+		{ year: '853 BC', text: 'Battle of Qarqar (Ahab against Assyria); Ahab dies at Ramoth-gilead.' },
 		{ year: 'c. 852–842 BC', text: 'Elisha: Moab, Shunem, Naaman, Dothan, the siege of Samaria. Hazael takes Damascus.' },
-		{ year: '841 BC', text: 'Yehu’s coup; Izevel dies; Atalya seizes Judah. Yehu pays tribute to Shulmanu-ashared III (Black Obelisk).' },
+		{ year: '841 BC', text: 'Yehu’s coup; Izebel dies; Atalya seizes Judah. Yehu pays tribute to Salmanu-ashared III (Black Obelisk).' },
 		{ year: 'c. 798 BC', text: 'Elisha dies.' },
 		{ year: 'c. 760 BC', text: 'Amos at Bethel.' },
 		{ year: 'c. 734 BC', text: 'Ahaz, the sign, and the letter to Assyria. Damascus falls in 732.' },
@@ -1724,32 +1724,32 @@ export const kings: Outline = {
 		{ year: 'c. 627 BC', text: 'Yirmeyahu is called.' },
 		{ year: '622 BC', text: 'The scroll found; Yoshiyahu’s reform.' },
 		{ year: '609 BC', text: 'Yoshiyahu dies at Megiddo.' },
-		{ year: '597 BC', text: 'First capture of Jerusalem; Yehoyakhin exiled.' },
+		{ year: '597 BC', text: 'First capture of Jerusalem; Yehoyakin exiled.' },
 		{ year: '592 BC', text: 'Babylonian clerks write down an oil ration for “Ya’ukin, king of the land of Yahud” and his five sons.' },
 		{ year: '586 BC', text: 'Jerusalem and the Temple destroyed.' },
 		{ year: 'January 585 BC', text: 'A survivor reaches the exiles with the news. Gedalyahu is murdered at Mizpah around the same time, and the last of them go to Egypt.' },
-		{ year: '561 BC', text: 'Yehoyakhin released.' },
+		{ year: '561 BC', text: 'Yehoyakin released.' },
 		{ year: '539 BC', text: 'Kurush takes Babylon (Shahanshah).' }
 	],
 	sources: [
-		{ title: 'Genesis to 2 Samuel', body: ['The flashbacks: Genesis (creation to Yosef), Exodus, Deuteronomy, Joshua, Judges, Ruth and 2 Samuel, kept to the text. Quotations are from the King James Version.'] },
+		{ title: 'Genesis to 2 Samuel', body: ['The flashbacks: Genesis (creation to Yosep), Exodus, Deuteronomy, Joshua, Judges, Ruth and 2 Samuel, kept to the text. Quotations are from the King James Version.'] },
 		{ title: '1 and 2 Kings', body: ['The main narrative, written from Judah with a theological verdict on every king.'] },
-		{ title: '1 and 2 Chronicles', body: ['A later retelling focused on Judah; adds Menashe’s repentance and more on Hizkiyahu.'] },
+		{ title: '1 and 2 Chronicles', body: ['A later retelling focused on Judah; adds Menashe’s repentance and more on Hizqiyahu.'] },
 		{ title: 'Isaiah, Amos, Jeremiah, Lamentations, Ezekiel', body: ['The prophets’ side of the two sieges and the fall: Isaiah 7 and 36–39, Amos 5–7, Jeremiah 1, 27–29 and 36–43, Ezekiel 33.'] },
-		{ title: 'Names', body: ['Hebrew names follow the pointed text of the Leningrad Codex, each checked at the verse beside it in the list of names on this page. Names from elsewhere follow the inscriptions as scholars transcribe them, without the accent marks. King James quotations keep their wording, and only the names in them are put back.'] },
-		{ title: 'Assyrian and Babylonian records', body: ['The Kurkh monolith (Ahav at Qarqar), the Black Obelisk (Yehu), Sin-ahhe-eriba’s prism and the Lachish reliefs, the Babylonian Chronicle (597 BC), the Yehoyakhin ration tablets.'] }
+		{ title: 'Names', body: ['Hebrew names follow the pointed text of the Leningrad Codex, each checked at the verse beside it in the list of names on this page. They’re spelled the way they were said in the time of the kings, as near as anyone can tell: a w where modern Hebrew has a v, so Dawid, and a hard b, k and p, so Izebel and Yosep. The vowels are the ones medieval scribes wrote down, because nothing older has them all. Names from elsewhere follow the inscriptions as scholars transcribe them, without the accent marks. King James quotations keep their wording, and only the names in them are put back.'] },
+		{ title: 'Assyrian and Babylonian records', body: ['The Kurkh monolith (Ahab at Qarqar), the Black Obelisk (Yehu), Sin-ahhe-eriba’s prism and the Lachish reliefs, the Babylonian Chronicle (597 BC), the Yehoyakin ration tablets.'] }
 	],
 	research: [
 		{
 			title: 'History and archaeology',
 			body: [
-				'The Mesha stele (Moab) and the Tel Dan stele mention Omri’s and David’s houses. Hizkiyahu’s tunnel and its Siloam inscription survive. The Lachish reliefs show Assyrians taking Judah’s second city. Babylonian ration tablets list “Ya’ukin, king of the land of Yahud.”'
+				'The Mesha stele (Moab) and the Tel Dan stele mention Omri’s and Dawid’s houses. Hizqiyahu’s tunnel and its Siloam inscription survive. The Lachish reliefs show Assyrians taking Judah’s second city. Babylonian ration tablets list “Ya’ukin, king of the land of Yahud.”'
 			]
 		},
 		{
 			title: 'Dress and look (production)',
 			body: [
-				'Shelomo: Phoenician-style architecture, cedar, ivory, gold. Ahav’s Samaria: fine ashlar masonry, ivory inlays. Assyrians: conical helmets, scale armour, curled beards. Babylonians: blue glazed brick and long robes.'
+				'Shelomo: Phoenician-style architecture, cedar, ivory, gold. Ahab’s Samaria: fine ashlar masonry, ivory inlays. Assyrians: conical helmets, scale armour, curled beards. Babylonians: blue glazed brick and long robes.'
 			]
 		}
 	],
@@ -1757,7 +1757,7 @@ export const kings: Outline = {
 		{ name: 'Jerusalem', ko: '예루살렘', now: 'Jerusalem', note: 'Temple, palace, siege and fall.' },
 		{ name: 'Shechem', ko: '세겜', now: 'Nablus', note: 'Where the kingdom splits.' },
 		{ name: 'Samaria', ko: '사마리아', now: 'Sebastia, West Bank', note: 'Capital of the north.' },
-		{ name: 'Jezreel', ko: '이스르엘', now: 'Tel Jezreel', note: 'Navot’s vineyard; Izevel’s window.' },
+		{ name: 'Jezreel', ko: '이스르엘', now: 'Tel Jezreel', note: 'Nabot’s vineyard; Izebel’s window.' },
 		{ name: 'Mount Carmel', ko: '갈멜 산', now: 'Haifa', note: 'The fire.' },
 		{ name: 'Shunem', ko: '수넴', now: 'Sulam', note: 'The room on the roof.' },
 		{ name: 'Dothan', ko: '도단', now: 'Tel Dothan', note: 'Hills full of horses and chariots of fire.' },
@@ -1765,31 +1765,31 @@ export const kings: Outline = {
 		{ name: 'Horeb', ko: '호렙', now: 'Sinai (traditional)', note: 'The still small voice.' },
 		{ name: 'Megiddo', ko: '므깃도', now: 'Tel Megiddo', note: 'Yoshiyahu dies.' },
 		{ name: 'Mizpah', ko: '미스바', now: 'Tell en-Nasbeh (likely)', note: 'Gedalyahu’s last dinner.' },
-		{ name: 'Riblah', ko: '리블라', now: 'Syria', note: 'Tsidkiyahu blinded.' },
+		{ name: 'Riblah', ko: '리블라', now: 'Syria', note: 'Tsidqiyahu blinded.' },
 		{ name: 'Babylon', ko: '바벨론', now: 'Iraq', note: 'Exile.' }
 	],
 	contested: [
 		'Every date before about 850 BC, and many after it. The reigns here follow the widely used chronology of Edwin Thiele, and other scholars differ by up to ten years or so.',
 		'Whether the Bible’s Shishak is Shoshenq I, and whether he took Jerusalem or was paid to leave it alone.',
-		'Who the Bar-Hadad of Ahav’s and Elisha’s stories was. Assyria’s list for 853 BC has a Hadadezer in Damascus, fighting on Ahav’s side.',
+		'Who the Bar-Hadad of Ahab’s and Elisha’s stories was. Assyria’s list for 853 BC has a Hadadezer in Damascus, fighting on Ahab’s side.',
 		'Who killed Yoram and Ahazyahu. Kings says Yehu. The Tel Dan stone, probably Hazael’s, says that its own king did.',
 		'How Mesha’s war ended. Kings and his own stone both claim it.',
 		'The word in Isaiah 7:14 that the King James gives as “virgin”. The Hebrew almah means a young woman, the old Greek translation has “virgin”, and Matthew reads it as Jesus.',
 		'Yeshayahu’s death inside a tree. It’s a later Jewish legend and isn’t in the Bible.',
-		'Izevel’s own name. The Hebrew spelling is probably a hostile pun on it.',
+		'Izebel’s own name. The Hebrew spelling is probably a hostile pun on it.',
 		'The scale of Shelomo’s kingdom and buildings.',
 		'What happened to Sin-ahhe-eriba’s army in 701: plague, a deal or retreat. Sin-ahhe-eriba claims victory and tribute.',
 		'The identity and date of the scroll Yoshiyahu found (often linked to Deuteronomy).',
 		'The location and historicity of Sheba.'
 	],
 	invented: [
-		'Ahushunu, his lost brother, and everything that passes between him and Yehoyakhin. His name was a common one in Babylon.',
+		'Ahushunu, his lost brother, and everything that passes between him and Yehoyakin. His name was a common one in Babylon.',
 		'Everyone in a marriage or a love scene is a grown adult in this story. Scripture hardly ever gives an age.',
-		'The frame: Yehoyakhin telling the story to a Babylonian guard named Ahushunu. Scripture records his exile and his release, not what he said in prison.',
-		'The placing of each flashback beside the episode it parallels; the parallels are drawn by the series, though many are drawn by the text itself (Aharon’s and Yarovam’s identical words, the Jordan crossings, the fetters of brass).',
+		'The frame: Yehoyakin telling the story to a Babylonian guard named Ahushunu. Scripture records his exile and his release, not what he said in prison.',
+		'The placing of each flashback beside the episode it parallels; the parallels are drawn by the series, though many are drawn by the text itself (Aharon’s and Yarobam’s identical words, the Jordan crossings, the fetters of brass).',
 		'Dialogue beyond the text.',
 		'The narrator’s glance at Persia in the last episode.',
-		'Inner lives of Izevel and Atalya, which the text is hostile to.'
+		'Inner lives of Izebel and Atalya, which the text is hostile to.'
 	],
 	production: [
 		{
@@ -1801,7 +1801,7 @@ export const kings: Outline = {
 		{
 			title: 'Look',
 			body: [
-				'Gold and cedar for Shelomo, purple for Izevel, fire orange for Eliyahu, Assyrian grey, Babylonian blue. Signature objects: the sword over the baby, the torn cloak, the calves, the jars of water, the mantle, the painted eyes, the scroll in the brazier, the chains.'
+				'Gold and cedar for Shelomo, purple for Izebel, fire orange for Eliyahu, Assyrian grey, Babylonian blue. Signature objects: the sword over the baby, the torn cloak, the calves, the jars of water, the mantle, the painted eyes, the scroll in the brazier, the chains.'
 			]
 		}
 	]

@@ -250,7 +250,7 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			title: 'Two kingdoms',
 			years: '931–586 BC',
 			caption:
-				'Israel in the north with its calves at Dan and Bethel, Judah in the south with the Temple. Eliyahu’s fire falls on Carmel, Izevel dies at Jezreel and Yoshiyahu at Megiddo.',
+				'Israel in the north with its calves at Dan and Bethel, Judah in the south with the Temple. Eliyahu’s fire falls on Carmel, Izebel dies at Jezreel and Yoshiyahu at Megiddo.',
 			frame: [[33.4, 34.6], [31.3, 36.0]],
 			points: [
 				{ id: 'jerusalem', name: 'Jerusalem', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'below' },
@@ -270,7 +270,7 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			title: 'To Babylon',
 			years: '722–538 BC',
 			caption:
-				'Assyria takes the north from Nineveh. Eliyahu runs to Horeb. Tsidkiyahu is taken to Riblah, then everyone goes to Babylon, and Kurush sends them home.',
+				'Assyria takes the north from Nineveh. Eliyahu runs to Horeb. Tsidqiyahu is taken to Riblah, then everyone goes to Babylon, and Kurush sends them home.',
 			points: [
 				{ id: 'jerusalem', name: 'Jerusalem', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'left' },
 				{ id: 'samaria', name: 'Samaria', ko: '사마리아', at: [32.28, 35.2], kind: 'capital', side: 'left' },

@@ -1,5 +1,6 @@
 /**
- * Check each Hebrew name in src/lib/kings/names.ts against the pointed text of the verse it cites.
+ * Check each Hebrew name in src/lib/kings/names.ts against the pointed text of the verse it cites,
+ * and its spelling against the rule at the top of that file.
  * The text is the Westminster Leningrad Codex in the Open Scriptures Hebrew Bible (npm `morphhb`).
  *
  *   npm pack morphhb && tar xzf morphhb-*.tgz
@@ -27,11 +28,52 @@ function verse(ref) {
 const plain = (s) => s.normalize('NFD').replace(/[\u0591-\u05AF\u05BD\u05BE\u05BF\u05C0\u05C3\s/]/g, '').normalize('NFC');
 const letters = (s) => plain(s).normalize('NFD').replace(/[\u05B0-\u05C7]/g, '');
 
+/**
+ * How a pointed Hebrew name should be spelled: the rule at the top of names.ts.
+ * א and ע come out as nothing, and a doubled y or sh is written once.
+ */
+const LETTER = { ב: 'b', ג: 'g', ד: 'd', ה: 'h', ו: 'w', ז: 'z', ח: 'h', ט: 't', י: 'y', כ: 'k', ך: 'k', ל: 'l', מ: 'm', ם: 'm', נ: 'n', ן: 'n', ס: 's', פ: 'p', ף: 'p', צ: 'ts', ץ: 'ts', ק: 'q', ר: 'r', ת: 't', א: '', ע: '' };
+const VOWEL = { '\u05B1': 'e', '\u05B2': 'a', '\u05B3': 'o', '\u05B4': 'i', '\u05B5': 'e', '\u05B6': 'e', '\u05B7': 'a', '\u05B8': 'a', '\u05B9': 'o', '\u05BA': 'o', '\u05BB': 'u' };
+/** Vowels the signs leave open: a short o written like a long a, or a shewa that may or may not sound. */
+const BY_HAND = { Noomi: 'נָעֳמִי', Orpa: 'עָרְפָּה', Omri: 'עָמְרִי', Yarobam: 'יָרָבְעָם', Sisera: 'סִיסְרָא', 'Malkat-Sheba': 'מַלְכַּת־שְׁבָא', Mikayehu: 'מִיכָיְהוּ' };
+
+function spell(word) {
+	const L = [];
+	for (const ch of word.normalize('NFD')) {
+		if (/[א-ת]/.test(ch)) L.push({ c: ch, marks: '' });
+		else if (L.length) L[L.length - 1].marks += ch;
+	}
+	let out = '';
+	L.forEach((l, i) => {
+		const before = L[i - 1];
+		const last = i === L.length - 1;
+		const dot = l.marks.includes('\u05BC');
+		const shewa = l.marks.includes('\u05B0');
+		const vowel = [...l.marks].map((m) => VOWEL[m] ?? '').join('');
+		const vowelBefore = !!before && [...before.marks].some((m) => VOWEL[m]);
+		if (l.c === 'ו' && dot && !vowel && !shewa) return void (out += 'u');
+		if (l.c === 'ו' && vowel === 'o' && !vowelBefore) return void (out += 'o');
+		if (l.c === 'י' && !vowel && !dot && !shewa && before && /[\u05B4-\u05B6]/.test(before.marks)) return;
+		if (l.c === 'ה' && last && !dot) return;
+		const letter = l.c === 'ש' ? (l.marks.includes('\u05C2') ? 's' : 'sh') : LETTER[l.c];
+		if (last && vowel === 'a' && (l.c === 'ח' || l.c === 'ע')) return void (out += 'a' + letter);
+		const twice = dot && vowelBefore && l.c !== 'י' && l.c !== 'ש' && l.c !== 'ה';
+		const sounds = shewa && !last && (!before || before.marks.includes('\u05B0') || (dot && !'בגדכפת'.includes(l.c)));
+		out += (twice ? letter : '') + letter + vowel + (sounds ? 'e' : '');
+	});
+	return out;
+}
+const flat = (s) => s.toLowerCase().replace(/[^a-z]/g, '').replace(/ai$/, 'ay');
+
 let bad = 0;
 const seen = new Set();
 for (const n of KINGS_NAMES) {
 	if (seen.has(n.name)) { console.log('DUPLICATE', n.name); bad++; }
 	seen.add(n.name);
+	if (n.lang === 'he' && BY_HAND[n.name] !== n.script) {
+		const rule = n.script.split(/[\s־]/).map(spell).join('');
+		if (flat(n.name) !== flat(rule)) { console.log('SPELLING', n.name, n.script, 'the rule gives', rule); bad++; }
+	}
 	const heb = n.hebrew ?? (n.lang === 'he' ? n.script : '');
 	if (!heb) continue;
 	const words = verse(n.ref);

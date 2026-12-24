@@ -17,7 +17,7 @@ describe('Kingdom of the Lord names', () => {
 	});
 
 	it('keeps the text whole, possessives and all', () => {
-		const line = 'Navot’s vineyard, Bat-Sheva’s son and Ya’akov’s well.';
+		const line = 'Nabot’s vineyard, Bat-Sheba’s son and Ya’aqob’s well.';
 		expect(splitNames(line).map((p) => p.text).join('')).toBe(line);
 		expect(splitNames(line).filter((p) => p.who).map((p) => p.who?.en)).toEqual(['Naboth', 'Bathsheba', 'Jacob']);
 	});
