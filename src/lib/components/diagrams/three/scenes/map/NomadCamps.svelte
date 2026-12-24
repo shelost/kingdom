@@ -14,11 +14,14 @@
 
 	let {
 		camps,
-		light = false
+		light = false,
+		drawn = false
 	}: {
 		/** each camp, its ground's middle in the world, and world units per sheet unit there */
 		camps: { c: NomadCamp; at: Vec3; scale: number }[];
 		light?: boolean;
+		/** Under the sculpted looks a camp is a mark on the map, a few tents in a fine broken ring: the full oval read as a stain on the sheet. */
+		drawn?: boolean;
 	} = $props();
 
 	const { invalidate } = useThrelte();
@@ -26,7 +29,7 @@
 	const geo = new PlaneGeometry(2, 2);
 	geo.rotateX(-Math.PI / 2);
 	const mat = new ShaderMaterial({
-		uniforms: { opacity: { value: 0.9 } },
+		uniforms: { opacity: { value: 0.9 }, drawn: { value: 0 }, light: { value: 0 } },
 		vertexShader: /* glsl */ `
 			attribute vec3 tint;
 			varying vec2 vUv;
@@ -38,12 +41,27 @@
 			}
 		`,
 		fragmentShader: /* glsl */ `
-			uniform float opacity;
+			uniform float opacity, drawn, light;
+			/* one round tent, seen from above: 1 inside */
+			float tent(vec2 p, vec2 at, float r, float w) { return 1.0 - smoothstep(r - w, r + w, length(p - at)); }
 			varying vec2 vUv;
 			varying vec3 vTint;
 			void main() {
 				float d = length(vUv - 0.5) * 2.0;
 				if (d > 1.0) discard;
+				if (drawn > 0.5) {
+					vec2 p = (vUv - 0.5) * 2.0;
+					float w = max(fwidth(d), 0.012);
+					vec3 line = mix(mix(vTint, vec3(1.0), 0.45), vTint * 0.45, light);
+					float dash = smoothstep(0.30, 0.42, abs(fract(atan(p.y, p.x) * 20.0 / 6.2831853) - 0.5) * 2.0);
+					float ring = (1.0 - smoothstep(w * 0.6, w * 1.5, abs(d - 0.80))) * dash;
+					float tents = max(max(tent(p, vec2(-0.17, 0.02), 0.115, w), tent(p, vec2(0.15, 0.13), 0.095, w)), max(tent(p, vec2(0.09, -0.19), 0.105, w), tent(p, vec2(-0.09, 0.30), 0.075, w)));
+					float fill = (1.0 - smoothstep(0.35, 0.80, d)) * 0.13;
+					float a = max(fill, max(ring * 0.50, tents * 0.78));
+					gl_FragColor = vec4(mix(vTint, line, max(ring, tents)), a);
+					#include <colorspace_fragment>
+					return;
+				}
 				/* a soft-edged camp, a little deeper at its heart where the tents stand */
 				float a = smoothstep(1.0, 0.45, d);
 				vec3 c = mix(vTint, vTint * 0.82, smoothstep(0.55, 0.0, d));
@@ -58,6 +76,8 @@
 	});
 	$effect(() => {
 		mat.uniforms.opacity.value = light ? 0.82 : 0.9;
+		mat.uniforms.light.value = light ? 1 : 0;
+		mat.uniforms.drawn.value = drawn ? 1 : 0;
 		invalidate();
 	});
 

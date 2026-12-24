@@ -2867,7 +2867,7 @@
 {/each}
 
 {#if nomads.length}
-	<NomadCamps camps={nomads} light={kit.palette.light} />
+	<NomadCamps camps={nomads} light={kit.palette.light} drawn={scrollOn} />
 {/if}
 {#each camps as c (c.id)}
 	<KitLabel at={c.at} tone="note" size="sm" moveDelay={0} show={labels && campsOn}>
