@@ -94,7 +94,7 @@ export const FACTIONS: Faction[] = [
 			{ year: 1876, x: 40, y: 44 },
 			{ year: 1882, x: 44, y: 70, with: { en: 'Qing', ko: '청' } },
 			{ year: 1896, x: 50, y: 86, with: { en: 'Russia', ko: '러시아' } },
-			{ year: 1897, x: 57, y: 42 }
+			{ year: 1897, x: 53, y: 37 }
 		],
 		home: 3,
 		whyEn: 'The throne moves most. Qing troops after 1882, the Russian legation in 1896, then an empire of its own, with new schools and factories under an absolute emperor.',
