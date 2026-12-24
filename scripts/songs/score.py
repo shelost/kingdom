@@ -157,6 +157,7 @@ def engrave(xml, width, seed, lines=None):
     svg = re.sub(r'<g[^>]*class="[^"]*(placeholder|pageMilestone)[^"]*"\s*(/>|>\s*(<ellipse[^>]*/>)?\s*</g>)', '', svg)
     svg = re.sub(r'#\w+ g\.[^{}]*\{[^}]*\}', '', svg)
     svg = re.sub(r'<tspan font-family="Leipzig"[^>]*>\s*\uEA65\s*</tspan>', '', svg)
+    svg = re.sub(r'class="harm">[\s\S]*?</text>', lambda m: m[0].replace('486px', '430px'), svg)
     left = set(re.findall(r'[\uE000-\uF8FF]', svg))
     assert not left, [hex(ord(c)) for c in left]
     return re.sub(r'>\s+<', '><', svg).strip()
