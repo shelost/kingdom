@@ -39,14 +39,17 @@ All four names are **INVENTION**. "munmu later one" is read as: Munmu becomes Pu
 - **RECORD**: 미르 is the old Korean word for a dragon (Hunmong Jahoe, 1527). An imugi of a thousand years may become a dragon, and a dragon needs a yeouiju to rise (Encyclopedia of Korean Culture, 용).
 - **Not record**: four claws in the seventh century. Four-clawed dragons belong to the later Korean courts. Say so wherever a reader might take it for history.
 
+## How the imugi rule fits each one
+
+**CANON** (Heewon's picks, 2026-12-24):
+
+- **Purumir**: "Yes, Munmu becomes Purumir." He was a man, not an imugi. The story does not show it: "we dont actually see him die the story does not go that far". The removed scenes are kept in `src/lib/data/archive/king-of-samhan-681-692.json`.
+- **Sabimir**, when he is hooked in 660: a Tang soldier takes his jewel (*Buyeo Euija*).
+- **Dakmir** holds the jewel in its beak (*Park Hyukgosé*). The older pictures have none.
+- **The five mir of Haemosu's chariot** were imugi once, long before the story starts.
+- **The Dragon Lady** is an imugi who has not become a mir yet, though her father is one.
+
 ## Waiting for Heewon
-
-How the imugi rule fits these. Do not settle them on your own.
-
-- Purumir was a man, not a serpent.
-- Dakmir has a hen's head and no jewel in the pictures.
-- The five mir of Haemosu's chariot already live in the sky.
-- The Dragon Lady is a mir's daughter.
 
 These have no name yet: Haemosu's five, the red dragon behind Talhae's chest, the Dragon Lady.
 

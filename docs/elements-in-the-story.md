@@ -110,7 +110,6 @@ This is a list of every place in the chronicle where fire, lightning, thunder, w
 18. **Buyeo Euija** (660): For three days wind blows the Tang boats back and rain comes sideways from a clear sky; after a horse is sacrificed the wind drops. *Also: wind.*
 19. **Buyeo Euija** (660): Ye Gun says he spent the day downriver watching the weather; it has rained since noon, and he comes back dry.
 20. **Dangun** (Long ago): Wind, rain and cloud come down to Mount Taebek after Hwanung, and the bear-woman finds them already there. *Also: wind, clouds.*
-21. **King of Samhan** (676): The dragon's flute Manpasikjeok, when played, breaks droughts into rain and lays a rough sea flat.
 
 ## Clouds (Gurum)
 

@@ -688,8 +688,8 @@
 					West landed sixteen years earlier, a captain who has never won anything loses twice on purpose.
 				</p>
 				<p>
-					<b>King of Samhan</b> is the morning Munmu becomes king of all Samhan and opens the hall to the yard. Five summers
-					later, Kangrim asks him the question. The last epilogue is Balhae, in 698: the winter after Pyongyang falls, an old
+					<b>King of Samhan</b> is the morning Munmu becomes king of all Samhan and opens the hall to the yard, and
+					tells his father which oath he broke. The last epilogue is Balhae, in 698: the winter after Pyongyang falls, an old
 					man carries a piece of a crown through the snow.
 				</p>
 

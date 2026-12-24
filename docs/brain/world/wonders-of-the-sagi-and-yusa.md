@@ -18,8 +18,8 @@ The unification wars are told on two registers (see `AGENTS.md`): armies on eart
 | Gyebek, on his deepest dive, sees the dragon of the White River | *Buyeo Euija*, the 632 flashback | **INVENTION.** It makes an ironic pair with Euija's staged paper-kite dragon of 641 (also the chronicle's own staging), where Gyebek says only what is true. |
 | The blood-weeping statues of Jumong and Yuhwa in Pyongyang, the last winter | *Yeon Namsan* (Part 10) | **INVENTION.** No source found. It was in a pasted AI summary; searches did not confirm it. Do not teach it as the Sagi's. |
 | Myeongnang's silk temple and the Munduru rite that sinks the Tang fleet | *Xue Rengui* (Part 11) | **RECORD** (Samguk Yusa: the rite, the coloured-silk temple and the grass images of the five directions; Sacheonwangsa is then built in stone). The sinking is the Yusa's claim; the Sagi has the seventy grain ships. The chronicle shows both and does not choose. |
-| Munmu as the East Sea dragon | *King of Samhan* (Part 11) | **RECORD**: his will, quoted verbatim from the Sagi. |
-| The floating mountain, the bamboo, the dragon's black jade belt, the flute Manpasikjeok | *King of Samhan* | **RECORD** (Samguk Yusa). The hollow channel under Gameunsa's floor is **RECORD** from the dig. That Munmu is *the dragon who speaks* is the Yusa's own reading ("my father the dragon, Yushin the heavenly god"). |
+| Munmu as the East Sea dragon | Out of the story since 2026-12-24 (it stops while Munmu is alive); kept in `src/lib/data/archive/king-of-samhan-681-692.json` | **RECORD**: his will, quoted verbatim from the Sagi. |
+| The floating mountain, the bamboo, the dragon's black jade belt, the flute Manpasikjeok | Out of the story, kept in the same file | **RECORD** (Samguk Yusa). The hollow channel under Gameunsa's floor is **RECORD** from the dig. That Munmu is *the dragon who speaks* is the Yusa's own reading ("my father the dragon, Yushin the heavenly god"). |
 
 ## How to apply
 
