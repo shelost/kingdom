@@ -236,6 +236,7 @@
 						<SongSheet
 							file={chorus.file}
 							label="{ko ? '악보' : 'Sheet music'}: {song.title[lang]}, {chorus[lang]}"
+							shape={chorus.score.shape}
 							now={live && at > 0 ? noteAt(chorus.score, at) : -1}
 							onnote={(i) => playNote(chorus, i)}
 						/>

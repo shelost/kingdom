@@ -162,6 +162,7 @@ def engrave(xml, width, seed, lines=None):
 
 
 if __name__ == '__main__':
+    out = os.path.abspath(sys.argv[2]) if len(sys.argv) > 2 else None
     os.makedirs(sys.argv[1], exist_ok=True)
     os.chdir(sys.argv[1])
     data = {}
@@ -173,14 +174,17 @@ if __name__ == '__main__':
             x = open(tag + '.musicxml').read()
             x = re.sub(r'<(movement-title|creator)[^>]*>.*?</\1>', '', x, flags=re.S)
             open(tag + '.musicxml', 'w').write(x)
+            shape = {}
             for n, (w, px) in enumerate(WIDTHS.items()):
                 svg = engrave(x, px, 1000 * (j + 1) + 10 * k + n + 1)
                 got = len(re.findall(r'class="note"', svg))
                 assert got == len(marks), (tag, w, got, len(marks))
                 open(f'{tag}-{w}.svg', 'w').write(svg)
+                a, b = re.search(r'viewBox="0 0 (\S+) ([^"]+)"', svg).groups()
+                shape[w] = round(float(a) / float(b), 4)
             beat, L, n = 60 / o['bpm'], BAR[o['ts']], len(o['bars'])
-            data[tag] = dict(meter=o['ts'], tempo=round(o['bpm'] / 1.5) if L == 6 else o['bpm'], key=o['kq'], seconds=round((INTRO + 2 * n + 1) * L * beat, 2),
+            data[tag] = dict(meter=o['ts'], tempo=round(o['bpm'] / 1.5) if L == 6 else o['bpm'], key=o['kq'], shape=shape, seconds=round((INTRO + 2 * n + 1) * L * beat, 2),
                              passes=[round((INTRO + p * n) * L * beat, 3) for p in (0, 1)], notes=[[round(b * beat, 3), round(d * beat, 3)] for b, d in marks])
             print(tag, len(marks), len(svg))
-    if len(sys.argv) > 2:
-        json.dump(data, open(sys.argv[2], 'w'), separators=(',', ':'))
+    if out:
+        json.dump(data, open(out, 'w'), separators=(',', ':'))

@@ -16,6 +16,8 @@ export interface Score {
 	/** What the metronome counts: the quarter, or the dotted quarter in 12/8. */
 	tempo: number;
 	key: string;
+	/** Width over height of the two engravings, so the page can hold their place while they load. */
+	shape: { wide: number; narrow: number };
 	seconds: number;
 	/** Seconds into the sketch where the tune starts, the first time and the second. */
 	passes: [number, number];

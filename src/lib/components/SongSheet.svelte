@@ -1,16 +1,19 @@
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
 	import { asset } from '$app/paths';
+	import type { Score } from '$lib/songs';
 
 	let {
 		file,
 		label,
+		shape,
 		now = -1,
 		onnote
 	}: {
 		/** Stem in static/songs, such as `munhee-a`. */
 		file: string;
 		label: string;
+		shape: Score['shape'];
 		/** The notehead sounding now, counted from the start of the sheet. */
 		now?: number;
 		onnote?: (index: number) => void;
@@ -65,18 +68,24 @@
 	};
 </script>
 
-<div class="sheet" bind:clientWidth={width} bind:this={box} role="img" aria-label={label} {@attach pressable}>
-	{#if failed}
-		<p>The sheet didn’t load. Reload the page to try again.</p>
-	{:else}
-		<!-- our own engraving, from static/songs -->
-		{@html svg}
-	{/if}
+<div class="frame">
+	<div class="sheet" style:--wide={shape.wide} style:--narrow={shape.narrow} bind:clientWidth={width} bind:this={box} role="img" aria-label={label} {@attach pressable}>
+		{#if failed}
+			<p>The sheet didn’t load. Reload the page to try again.</p>
+		{:else}
+			<!-- our own engraving, from static/songs -->
+			{@html svg}
+		{/if}
+	</div>
 </div>
 
 <style lang="scss">
+	.frame {
+		container-type: inline-size;
+	}
+
 	.sheet {
-		min-height: 9rem;
+		aspect-ratio: var(--wide);
 		color: var(--fg);
 
 		& :global(svg) {
@@ -129,6 +138,13 @@
 		}
 		& :global(tspan.en) {
 			display: none;
+		}
+	}
+
+	/* Same width as NARROW above. */
+	@container (max-width: 599.98px) {
+		.sheet {
+			aspect-ratio: var(--narrow);
 		}
 	}
 
