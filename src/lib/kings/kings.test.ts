@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { kings } from '../outlines/kings';
+import { STORY_LORE } from '../outlines/lore';
 import { KINGS_VOLUMES, KINGS_PARTS } from '../kingsBooks';
 import { PROPHETS, RULERS, SIDES, VERDICTS, spread, type Realm } from './board';
 import { KINGS_NAMES, markNames, originalName, splitNames } from './names';
@@ -23,12 +24,21 @@ describe('Kingdom of the Lord names', () => {
 	});
 
 	it('the story never slips back into an English name', () => {
-		const all = JSON.stringify(kings);
+		const all = JSON.stringify([kings, STORY_LORE.kings]);
 		const english = KINGS_NAMES.filter((n) => n.en !== n.name && /^[A-Z][a-z]+$/.test(n.en)).map((n) => n.en);
 		const slips = english.filter((en) => !originalName(en) && new RegExp(`\\b${en}\\b`).test(all));
 		// the books keep their English titles, and two lines speak of an English form as a word
 		const allowed = ['Joshua', 'Ruth', 'Jonah', 'Isaiah', 'Jeremiah', 'Ezekiel', 'Shishak', 'Nebuchadnezzar'];
 		expect(slips.filter((s) => !allowed.includes(s))).toEqual([]);
+	});
+});
+
+describe('Kingdom of the Lord cast and stills', () => {
+	it('the lore and the stills still find the people and episodes they belong to', () => {
+		const cast = kings.cast.map((c) => c.name);
+		const titles = kings.parts.flatMap((p) => p.episodes.map((e) => e.title));
+		for (const n of [...Object.keys(STORY_LORE.kings?.creeds ?? {}), ...Object.keys(STORY_LORE.kings?.sobriquets ?? {})]) expect(cast, n).toContain(n);
+		for (const s of kings.images) if (s.episode) expect(titles, s.episode).toContain(s.episode);
 	});
 });
 

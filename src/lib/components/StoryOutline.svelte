@@ -86,7 +86,7 @@
 			{#if c.portrait}
 				<img src={staticAsset(c.portrait)} alt={c.name} loading="lazy" />
 			{:else}
-				<span aria-hidden="true">{(named && reading.lang !== 'ko' && originalName(c.name)?.script.slice(0, 1)) || c.ko.slice(0, 1)}</span>
+				<span aria-hidden="true">{(named && reading.lang !== 'ko' ? c.name : c.ko).slice(0, 1)}</span>
 			{/if}
 		</div>
 		<div class="person-text">
@@ -109,7 +109,7 @@
 			<p class="epithet">{@render say(c.epithet, [c.name])}</p>
 			{#if c.sobriquets?.length}
 				<ul class="sobriquets">
-					{#each c.sobriquets as s (s)}<li>{s}</li>{/each}
+					{#each c.sobriquets as s (s)}<li>{@render say(s, [c.name])}</li>{/each}
 				</ul>
 			{/if}
 			<p class="person-meta"><span class="swatch"></span><span>{@render say(c.side, [c.name])} · {c.life}</span></p>
@@ -117,7 +117,7 @@
 			<dl>
 				{#if c.creed}
 					<dt>Creed</dt>
-					<dd><b>{c.creed.stance}.</b> {c.creed.wants}</dd>
+					<dd><b>{c.creed.stance}.</b> {@render say(c.creed.wants, [c.name])}</dd>
 				{/if}
 				{#if c.look}
 					<dt>Look</dt>
@@ -141,7 +141,7 @@
 				<dt>
 					{@render bi(l.name, [l.ko, l.hanja].filter(Boolean).join(' '))}
 				</dt>
-				<dd>{l.body}</dd>
+				<dd>{@render say(l.body, [l.name])}</dd>
 			</div>
 		{/each}
 	</dl>
@@ -295,8 +295,8 @@
 										<span class="stance">{c.creed.stance}</span>
 										<span class={`verdict ${c.creed.verdict}`}>{VERDICT[c.creed.verdict]}</span>
 									</div>
-									<p class="creed-wants">{c.creed.wants}</p>
-									<p class="creed-history">{c.creed.history}</p>
+									<p class="creed-wants">{@render say(c.creed.wants, [c.name])}</p>
+									<p class="creed-history">{@render say(c.creed.history, [c.name, c.creed.wants])}</p>
 								</li>
 							{/if}
 						{/each}

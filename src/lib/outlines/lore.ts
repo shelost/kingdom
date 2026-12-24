@@ -493,27 +493,27 @@ export const STORY_LORE: Record<string, StoryLore> = {
 
 	kings: {
 		creeds: {
-			Solomon: { stance: 'Wisdom as statecraft', wants: 'Peace, a temple, and every alliance a marriage can buy.', verdict: 'partly', history: 'The scale of his kingdom is debated by archaeologists; the text itself criticises the wives, horses and forced labour.' },
-			Elijah: { stance: 'Yahweh alone', wants: 'Baal gone from Israel.', verdict: 'backed', history: '1 Kings 17–19, 21 and 2 Kings 2.' },
-			Jezebel: { stance: 'Royal absolutism', wants: 'Baal’s kingdom, and a king who acts like one.', verdict: 'partly', history: 'The text is hostile; a Phoenician princess raised where kings simply took vineyards.' },
-			Jeremiah: { stance: 'Submit to Babylon', wants: 'Judah to live, even in chains.', verdict: 'backed', history: 'His book records the scroll burned, the cistern and the siege. Called a traitor for telling the truth.' }
+			Shelomo: { stance: 'Wisdom as statecraft', wants: 'Peace, a temple, and every alliance a marriage can buy.', verdict: 'partly', history: 'The scale of his kingdom is debated by archaeologists; the text itself criticises the wives, horses and forced labour.' },
+			Eliyahu: { stance: 'Yahweh alone', wants: 'Baal gone from Israel.', verdict: 'backed', history: '1 Kings 17–19, 21 and 2 Kings 2.' },
+			Izebel: { stance: 'Royal absolutism', wants: 'Baal’s kingdom, and a king who acts like one.', verdict: 'partly', history: 'The text is hostile; a Phoenician princess raised where kings simply took vineyards.' },
+			Yirmeyahu: { stance: 'Submit to Babylon', wants: 'Judah to live, even in chains.', verdict: 'backed', history: 'His book records the scroll burned, the cistern and the siege. Called a traitor for telling the truth.' }
 		},
 		sobriquets: {
-			Solomon: ['Jedidiah, Beloved of the Lord', 'The Wise'],
-			Elijah: ['The Tishbite', 'The Troubler of Israel (said by Ahab)'],
-			Jezebel: ['Daughter of the Sidonians'],
-			Jeremiah: ['The Weeping Prophet']
+			Shelomo: ['Yedidyah, Beloved of the Lord', 'The Wise'],
+			Eliyahu: ['The Tishbite', 'The Troubler of Israel (said by Ahab)'],
+			Izebel: ['Daughter of the Sidonians'],
+			Yirmeyahu: ['The Weeping Prophet']
 		},
 		legends: [
-			{ name: 'David’s lamp', body: 'The promise that David’s line will never lose the throne. Every disaster is measured against it.' },
-			{ name: 'Moses and Sinai', body: 'The law the scroll found in the Temple claims to be.' },
-			{ name: 'The Exodus calves', body: 'Jeroboam’s golden calves echo Aaron’s; the text does not miss it.' }
+			{ name: 'Dawid’s lamp', body: 'The promise that Dawid’s line will never lose the throne. Every disaster is measured against it.' },
+			{ name: 'Moshe and Sinai', body: 'The law the scroll found in the Temple claims to be.' },
+			{ name: 'The Exodus calves', body: 'Yarobam’s golden calves echo Aharon’s; the text does not miss it.' }
 		],
 		concepts: [
-			{ name: 'The Temple', body: 'Solomon’s house for God in Jerusalem. The centre the north refuses.' },
+			{ name: 'The Temple', body: 'Shelomo’s house for God in Jerusalem. The centre the north refuses.' },
 			{ name: 'The high places', body: 'Local altars on hills. Kings are graded by whether they tore them down.' },
 			{ name: 'Baal and Asherah', body: 'The storm god and the mother goddess of Canaan, rivals for Israel’s worship.' },
-			{ name: 'Sons of the prophets', body: 'Prophetic guilds attached to Elijah and Elisha.' },
+			{ name: 'Sons of the prophets', body: 'Prophetic guilds attached to Eliyahu and Elisha.' },
 			{ name: 'Assyrian deportation', body: 'Whole populations moved across the empire. Samaria ends this way.' }
 		]
 	},
