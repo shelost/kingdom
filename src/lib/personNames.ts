@@ -134,8 +134,23 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 			from: 'The dragon with a chicken’s head at Alyungjung well.',
 			fromKo: '알영정에 나타난 닭 머리의 용.',
 			truth: 'invention',
-			note: 'The Samguk Yusa calls it only 계룡 (鷄龍), a chicken dragon. The name is ours.',
-			noteKo: '『삼국유사』는 계룡(鷄龍)이라고만 적는다. 이름은 창작.'
+			note: 'The Samguk Yusa calls it only Gyeryong, a chicken dragon. The name Dakmir is ours.',
+			noteKo: '『삼국유사』는 계룡이라고만 적는다. 닭미르라는 이름은 창작.'
+		},
+		{
+			kind: 'alias',
+			label: 'Sinic name',
+			labelKo: '한자 이름',
+			name: 'Gyeryong',
+			korean: '계룡',
+			hanja: '雞龍',
+			meaning: 'Chicken Dragon',
+			meaningKo: '닭 용',
+			origin: 'sinic',
+			from: 'What the Samguk Yusa writes for the dragon that bore Alyoung.',
+			fromKo: '『삼국유사』가 알영을 낳은 용을 적은 말.',
+			truth: 'record',
+			...YUSA
 		}
 	],
 	dragonking: [

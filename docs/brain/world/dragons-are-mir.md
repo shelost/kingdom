@@ -21,7 +21,7 @@ order: 44
 | Name | Who | What the record has |
 |---|---|---|
 | **Sabimir** 사비미르 | Guardian of Sabi, in the White River ([his note](../story/baekje-river-dragon.md)) | A Buyeo **LEGEND** of a dragon hooked at Joryongdae |
-| **Dakmir** 닭미르 | The chicken dragon who bore Alyoung at the well | **RECORD**: 계룡 in the Samguk Yusa |
+| **Dakmir** 닭미르 | The chicken dragon who bore Alyoung at the well | **RECORD**: Gyeryong 계룡 雞龍 in the Samguk Yusa, shown in the wiki as the Sinic name (Heewon, 2026-12-24) |
 | **Purumir** 푸르미르 | King Munmu after his death, guardian of Surabol | **RECORD**: he wished to be a dragon that guards the country (Samguk Yusa) |
 | **Mirhan** 미르한 | The Dragon King of the East Sea | The office 동해용왕 is old; the name is ours |
 

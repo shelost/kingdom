@@ -843,7 +843,6 @@ export const PEOPLE: Person[] = [
 		godTier: 'IV',
 		gender: 'm',
 		kingdom: 'baekje',
-		wikiName: 'Guardian Dragon of Baekje',
 		title: 'Guardian Dragon of Baekje',
 		realm: { en: 'The White River · the deep pool below Sabi', ko: '백마강 · 사비 아래 깊은 못' },
 		color: '#dfe9ea',
@@ -6999,7 +6998,9 @@ export const PEOPLE: Person[] = [
 			'A mir with a chicken’s head: red comb, yellow beak, white body, a blue mane and tail. Record: the Samguk Yusa says a chicken dragon (계룡) came to Alyungjung well and bore a girl from its left rib, and that her lips were a chicken’s beak until she was washed in the stream. The book gives the dragon no name. Dakmir is ours, from 닭, a chicken, and 미르, the old word for a dragon.',
 		arc: 'Comes up at Alyungjung well on the day the six villages find their king in an egg. Leaves a girl behind, and is not seen again. She is Lady Alyoung, Silla’s first queen.',
 		events: [{ year: -57, label: 'Bears Alyoung from its left rib at Alyungjung well.' }],
-		aliases: ['Dakmir', '닭미르', 'Chicken Dragon', 'the chicken dragon', '계룡']
+		aliases: ['Dakmir', '닭미르', 'Chicken Dragon', 'the chicken dragon'],
+		/** The Sinic name is a row in `personNames.ts`. Here it is for search only: as an alias, “Gyeryong” would link the mountain. */
+		tags: ['Gyeryong', '계룡', '雞龍']
 	},
 	{
 		id: 'alyoung',
@@ -19228,6 +19229,11 @@ for (const id of ['sword-gusesa', 'sword-northcmd', 'sword-southcmd', 'sword-wes
 {
 	const sulmun = byId.get('sulmun');
 	if (sulmun) byId.set('seolmundae', sulmun);
+}
+/** The dragon of the White River answers to his new name too (the id kept its old one). */
+{
+	const sabimir = byId.get('suhoryong');
+	if (sabimir) byId.set('sabimir', sabimir);
 }
 /** Former nation id → the underworld place (저승 is a place, not a kingdom). */
 {
