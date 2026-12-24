@@ -9,5 +9,87 @@
 				"ko": "속삭임이 양쪽으로 다니는 것은 양쪽으로 나르기 때문이다. 밤에 개소문의 것 같은 인장이 파인다 — 그 어르신의 퉁명함 그대로, 수라벌에서 배운 손이 빌려 쓴. 평양에선 형제가 위조 서찰을 읽을 때 누가 이득을 보는지 아무도 묻지 않는다."
 			}
 		}
+	},
+	"the monastery": {
+		"episode": "Gyebek",
+		"blocks": {
+			"51": {
+				"kind": "scene",
+				"label": "The monastery",
+				"ko": "산사"
+			},
+			"52": {
+				"kind": "p",
+				"html": "The two old men still meet at night, at a monastery that belongs to neither of them. They have been leading this country into disorder since Euija was a prince. Exile was only the year they agreed.",
+				"ko": "두 늙은이는 아직 밤에 만난다. 어느 쪽 것도 아닌 절에서. 의자가 태자이던 때부터 이 나라를 어지럽혀 온 사람들이다. 유배는 둘이 겨우 합의한 해일 뿐이다."
+			},
+			"53": {
+				"kind": "p",
+				"html": "Gyebek walks in without being counted at the gate. The men in the yard arrange themselves, by habit, into the shape of a fight, and then look at his hands, and stop arranging.",
+				"ko": "계백이 문에서 세이지 않고 들어간다. 마당의 사람들이 버릇대로 싸움의 모양을 잡다, 그의 손을 보고, 그만둔다."
+			},
+			"54": {
+				"kind": "dialogue",
+				"en": [
+					"The one with no house.",
+					"We did you a kindness, son. You lived."
+				],
+				"lines": [
+					"가문 없는 것.",
+					"호의를 베푼 걸세. 살아서 돌아왔잖나."
+				],
+				"person": "eldersatek",
+				"chip": "#b8933f"
+			},
+			"55": {
+				"kind": "dialogue",
+				"en": [
+					"And now you come to the wrong table.",
+					"The chair is Chunbok’s. We only keep the roads."
+				],
+				"lines": [
+					"이젠 틀린 상에 왔구려.",
+					"자리는 춘복이네. 우리는 길만 지킬 뿐이오."
+				],
+				"person": "elderyunbi",
+				"chip": "#7f9b6b"
+			},
+			"56": {
+				"kind": "dialogue",
+				"en": [
+					"The roads are at each other.",
+					"That ends."
+				],
+				"lines": [
+					"길이 서로를 보고 있습니다.",
+					"그건 끝입니다."
+				],
+				"person": "gyebek",
+				"chip": "#d9b13a"
+			},
+			"57": {
+				"kind": "dialogue",
+				"en": [
+					"Spill the cups, then.",
+					"Tonight the doors matter more than the words."
+				],
+				"lines": [
+					"그럼 잔을 엎으시오.",
+					"오늘 밤은 말보다 문이 중요하오."
+				],
+				"person": "eldersatek",
+				"chip": "#b8933f"
+			},
+			"58": {
+				"kind": "p",
+				"html": "Gyebek does not spill anything. He has one sword. Reverse grip. The ring above the thumb, the way the border taught him, and the way the island never asked him to unlearn.",
+				"ko": "계백은 아무것도 엎지 않는다. 칼은 하나다. 역수. 엄지 위로 고리. 변방에서 배운 대로. 섬이 버리라 하지 않은 대로."
+			},
+			"59": {
+				"kind": "p",
+				"html": "Elder Satek starts a sentence about berths. Elder Yunbi starts a sentence about the arm, not the sleeve. Neither sentence finishes. Gyebek does not give a speech. He has never learned how.",
+				"ko": "사택 어른이 선석 얘기를 시작한다. 윤비 어른이 소매가 아니라 팔 얘기를 시작한다. 어느 문장도 끝나지 않는다. 계백은 연설하지 않는다. 배운 적이 없다."
+			}
+		}
 	}
 }

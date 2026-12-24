@@ -3945,10 +3945,8 @@ export const PEOPLE: Person[] = [
 			{ year: 632, label: 'House-head of Satek; Queen Satek keeps Gyogi’s claim warm from this sleeve.' },
 			{ year: 642, label: 'Queen Satek dies; Gyogi and Kimi are exiled — the sleeve loses its prince.' },
 			{ year: 655, label: 'Night truce with Elder Yunbi while Minister Satek holds the seal.' },
-			{ year: 655, label: 'Euija finishes mourning furious; the house is already ash.' },
-			{ year: 660, label: 'Still running the feud from a monastery table; Gyebek kills him and Elder Yunbi.' }
+			{ year: 655, label: 'Euija finishes mourning furious; the house is already ash.' }
 		],
-		died: 660,
 		career: [
 			{ title: 'Senior Minister', korean: '좌평', hanja: '佐平', org: 'ministersassembly', from: 632, to: 660 }
 		],
@@ -4033,10 +4031,8 @@ export const PEOPLE: Person[] = [
 		arc: 'The political Yunbi of the Euija era — “Elder Yunbi” when Satek needs an insult, Munjin when the Assembly needs a majority. Holds the coast road from Sabi to the salt; answers Elder Satek’s sleeve-talk with arm-talk; buries nephews after lantern festivals and still sits down for a night truce when forty-one royal sons threaten every chair.',
 		events: [
 			{ year: 632, label: 'Four-generation feud with Satek already in full voice.' },
-			{ year: 655, label: 'Truces with Elder Satek to remove Gyebek — too late to save the chairs.' },
-			{ year: 660, label: 'Still holding the coast road against Satek; Gyebek kills him and Elder Satek.' }
+			{ year: 655, label: 'Truces with Elder Satek to remove Gyebek — too late to save the chairs.' }
 		],
-		died: 660,
 		career: [
 			{ title: 'Senior Minister', korean: '좌평', hanja: '佐平', org: 'ministersassembly', from: 632, to: 660 }
 		],
@@ -8301,14 +8297,14 @@ export const PEOPLE: Person[] = [
 		voice:
 			'Extremely direct, simple, minimal words, and somewhat autistic in the way he listens. Gyebek answers exactly the question asked and stops: a number, a yes, a name, one short sentence. He takes words literally, misses or ignores flattery, hints and irony, and says plainly when he cannot follow (“I have never learned to read a face.”). He asks only for facts (“How many days.”) and would rather repeat the same words than find nicer ones. No metaphors, jokes, rhetorical questions or speeches. Feeling arrives late and flat, as a plain statement, and silence is a valid reply. Korean: plain 합쇼체 upward (예. 아닙니다. 며칠입니까.), short 하오체 to equals and enemies, no slang and no flourishes. English stays that short. If a borrowed word is unavoidable it is Greek-rooted, and it does not buy him a second sentence. The only books he will quote are a sutra or the Spring and Autumn, one line, then he stops. He does not quote Tang. He is the one man in Baekje who does not talk sideways: the court hears his plainness as strange, never as rude.',
 		personality: ['extremely direct', 'simple', 'minimal words', 'somewhat autistic', 'literal listener', 'epitome of focus', 'loyal to duty'],
-		arc: 'Born at Hanbat, the big field of Usul County (today’s Daejeon), the last child of a small house that kept the stone fort on Gyejoksan and was purged in a clan war, told by his dying father to forget his name, Gyebek dives the White River for five days to keep a promise to a Jinmo boy. A prince in a stable boy’s coat cuts him loose, steals his father’s crown to bring the deer, and gives him the royal surname Buyeo and a name for men of the utmost nobility. Gyebek still has no clan and therefore no ceiling and no floor — passed over for command, then shipped to Tamla by the Eight Clans (Minister Satek reading the sealed order) while Euija is locked in mourning. He comes back from the island without counting, finds Sunchung dead and the elders still running the feud, and kills them. He scrapes ten thousand, kills his family, and five thousand stay for a story. He answers them against fifty thousand, because a promise is a promise.',
+		arc: 'Born at Hanbat, the big field of Usul County (today’s Daejeon), the last child of a small house that kept the stone fort on Gyejoksan and was purged in a clan war, told by his dying father to forget his name, Gyebek dives the White River for five days to keep a promise to a Jinmo boy. A prince in a stable boy’s coat cuts him loose, steals his father’s crown to bring the deer, and gives him the royal surname Buyeo and a name for men of the utmost nobility. Gyebek still has no clan and therefore no ceiling and no floor — passed over for command, then shipped to Tamla by the Eight Clans (Minister Satek reading the sealed order) while Euija is locked in mourning. He comes back from the island without counting, finds Sunchung dead and Hungsu posted away. He scrapes ten thousand, kills his family, and five thousand stay for a story. He answers them against fifty thousand, because a promise is a promise.',
 		blade: 'Single-edged phoenix blade — curved like an eastern sword, phoenix on the ring pommel; one side only, as he is.',
 		swordImage: '/sword_lotus.png',
 		events: [
 			{ year: 620, where: 'Hanbat (Usul County)', label: 'Born under Gyejoksan, in a house that will not last the decade (the chronicle’s).' },
 			{ year: 632, label: 'Named by the crown prince Euija.' },
 			{ year: 655, label: 'Clans exile him to Tamla while Euija mourns; Euija learns and rages.' },
-			{ year: 660, label: 'Returns from Tamla. Finds Sunchung dead, Hungsu posted. Kills Elder Satek and Elder Yunbi. Scrapes ten thousand; kills his family; five thousand stay. Dies at Yellow Mountain — names Kangrim & Haewonmek from 「차사본풀이」.' }
+			{ year: 660, label: 'Returns from Tamla. Finds Sunchung dead, Hungsu posted. Scrapes ten thousand; kills his family; five thousand stay. Dies at Yellow Mountain — names Kangrim & Haewonmek from 「차사본풀이」.' }
 		],
 		sobriquets: [
 			'Greatest Blade of Samhan',
