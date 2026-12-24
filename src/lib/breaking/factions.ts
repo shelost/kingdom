@@ -2,6 +2,9 @@
  * Guhanmal factions for Breaking (대한사람), 1876–1910.
  * The reform party is the radical wing. The Club is its legal second life.
  * Wijeong Cheoksa is a teaching, not the Daewongun, and not Donghak.
+ *
+ * Where each one stands on the graph, and what each emblem follows, is argued with sources in
+ * docs/brain/story/breaking-factions.md. Change the two together.
  */
 
 export type FactionId =
@@ -15,6 +18,24 @@ export type FactionId =
 	| 'uibyeong'
 	| 'iljin';
 
+/** Where a faction stands from a given year. Both scales run 0 to 100 and are our reading, not a measurement. */
+export interface Stop {
+	year: number;
+	/** 0 keeps the old order, 100 builds a new state. */
+	x: number;
+	/** 0 stands alone, 100 leans on a foreign power. */
+	y: number;
+	/** The power it leans on, when there is one. */
+	with?: { en: string; ko: string };
+}
+
+export interface Emblem {
+	en: string;
+	ko: string;
+	/** `own` was used by the group itself or its state; `ours` is drawn for this page after something real. */
+	from: 'own' | 'ours';
+}
+
 export interface Faction {
 	id: FactionId;
 	en: string;
@@ -23,7 +44,18 @@ export interface Faction {
 	alsoEn: string;
 	alsoKo: string;
 	years: string;
+	from: number;
+	to: number;
 	hex: string;
+	/** What it is after, in a few words. */
+	shortEn: string;
+	shortKo: string;
+	stops: Stop[];
+	/** The stop shown when no year is chosen. */
+	home: number;
+	whyEn: string;
+	whyKo: string;
+	emblem: Emblem;
 	wantEn: string;
 	wantKo: string;
 	people: { en: string; ko: string }[];
@@ -44,9 +76,6 @@ export interface Mark {
 	ko: string;
 }
 
-export const START = 1876;
-export const END = 1910;
-
 export const FACTIONS: Faction[] = [
 	{
 		id: 'throne',
@@ -56,7 +85,25 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'Gojong, the building',
 		alsoKo: '고종',
 		years: '1876–1910',
-		hex: '#d8b26a',
+		from: 1876,
+		to: 1910,
+		hex: '#c09535',
+		shortEn: 'Keep the crown',
+		shortKo: '왕좌를 지킨다',
+		stops: [
+			{ year: 1876, x: 40, y: 44 },
+			{ year: 1882, x: 44, y: 70, with: { en: 'Qing', ko: '청' } },
+			{ year: 1896, x: 50, y: 86, with: { en: 'Russia', ko: '러시아' } },
+			{ year: 1897, x: 58, y: 46 }
+		],
+		home: 3,
+		whyEn: 'The throne moves most. Qing troops after 1882, the Russian legation in 1896, then an empire of its own, with new schools and factories under an absolute emperor.',
+		whyKo: '가장 많이 움직인다. 1882년 뒤에는 청군, 1896년에는 러시아 공사관, 그다음은 스스로 세운 제국이다. 학교와 공장은 새로 짓되 황제의 권한은 절대로 둔다.',
+		emblem: {
+			en: 'The plum blossom of the royal house. It appears on coins from 1892 and stands for the state under the Empire.',
+			ko: '왕실의 오얏꽃 무늬다. 1892년 주화에 처음 보이고, 대한제국 때 나라를 상징했다.',
+			from: 'own'
+		},
 		wantEn: 'To still be king in the morning, whichever army is in the courtyard.',
 		wantKo: '마당에 어느 군대가 있든, 아침에도 왕이고 싶다.',
 		people: [{ en: 'Gojong', ko: '고종' }]
@@ -69,7 +116,23 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'Reform party',
 		alsoKo: '급진개화파',
 		years: 'c. 1874–1884',
-		hex: '#c45a3a',
+		from: 1874,
+		to: 1884,
+		hex: '#cc4a3f',
+		shortEn: 'Break with Qing, now',
+		shortKo: '당장 청과 끊는다',
+		stops: [
+			{ year: 1876, x: 82, y: 44 },
+			{ year: 1884, x: 92, y: 74, with: { en: 'Japan', ko: '일본' } }
+		],
+		home: 1,
+		whyEn: 'The widest change of the early groups: every institution remade, on the Meiji model. They want no overlord, but in 1884 they take the palace with Japanese legation guards.',
+		whyKo: '초기 세력 가운데 가장 크게 바꾸려 한다. 메이지를 본떠 제도를 모두 고친다. 상국은 없어야 한다면서도 1884년에는 일본 공사관 병력으로 궁을 잡는다.',
+		emblem: {
+			en: 'Korea’s first postage stamp, November 1884. Hong Yeong-sik ran the post office, and its opening banquet was the coup. The party itself had no emblem we know of.',
+			ko: '1884년 11월에 나온 첫 우표다. 우정국은 홍영식이 맡았고, 그 개국 축하연에서 정변이 일어났다. 당이 쓴 문장은 알려진 것이 없다.',
+			from: 'ours'
+		},
 		wantEn: 'End the tribute. A king who shares the government. In their lifetime, and in 1884 the lever is the Japanese legation.',
 		wantKo: '조공을 끊고, 왕이 정사를 나눈다. 살아 있는 동안. 1884년의 지렛대는 일본 공사관이다.',
 		people: [
@@ -88,7 +151,23 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'The wing that waits',
 		alsoKo: '법령으로',
 		years: '1882–1896',
-		hex: '#c4a35a',
+		from: 1882,
+		to: 1896,
+		hex: '#2f8d88',
+		shortEn: 'Reform by ordinance',
+		shortKo: '법령으로 고친다',
+		stops: [
+			{ year: 1882, x: 66, y: 64, with: { en: 'Qing', ko: '청' } },
+			{ year: 1894, x: 76, y: 78, with: { en: 'Japan', ko: '일본' } }
+		],
+		home: 0,
+		whyEn: 'Western tools on a Confucian base, with Qing as the model. In 1894 the same men pass far wider laws, with Japanese troops in the capital.',
+		whyKo: '유교의 바탕에 서양의 기술을 얹고, 청을 본보기로 삼는다. 1894년에는 같은 사람들이 훨씬 넓은 법을 통과시킨다. 서울에는 일본군이 있다.',
+		emblem: {
+			en: 'Scissors and a topknot. Kim Hong-jip’s cabinet ordered every topknot cut at the end of 1895, and the country rose against it.',
+			ko: '가위와 상투다. 김홍집 내각이 1895년 말 단발령을 내렸고, 나라가 들고일어났다.',
+			from: 'ours'
+		},
 		wantEn: 'The same reforms, slower, without taking the palace. Gabo is that list, under Japanese guns. Kim Hong-jip dies in the street.',
 		wantKo: '같은 개혁을, 궁을 빼앗지 않고, 법령으로. 갑오가 그 목록이다. 일본 총 아래에서. 김홍집은 거리에서 죽는다.',
 		people: [
@@ -105,7 +184,22 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'The paper, then the gate',
 		alsoKo: '독립신문',
 		years: '1896–1898',
-		hex: '#3d6b8a',
+		from: 1896,
+		to: 1898,
+		hex: '#4d7fbd',
+		shortEn: 'A parliament, in hangul',
+		shortKo: '의회를, 한글로',
+		stops: [
+			{ year: 1896, x: 86, y: 30 }
+		],
+		home: 0,
+		whyEn: 'An elected half for the Privy Council, and no concessions to Russia. It stands clear of the bottom because its leaders were friendly to America, Britain and Japan.',
+		whyKo: '중추원 절반을 뽑아서 채우고, 러시아에 이권을 주지 않는다. 이끄는 이들이 미국, 영국, 일본에 우호적이어서 맨 아래에는 두지 않았다.',
+		emblem: {
+			en: 'Independence Gate, which the Club paid for by subscription and finished in 1897. The two stumps in front are what is left of the gate for Chinese envoys.',
+			ko: '독립협회가 성금을 모아 1897년에 세운 독립문이다. 앞의 두 돌기둥은 중국 사신을 맞던 영은문의 자취다.',
+			from: 'ours'
+		},
 		wantEn: 'The same reform, said in hangul, in a room the country can enter. Two years. Then the court closes it.',
 		wantKo: '같은 개혁을 한글로, 나라가 들어올 수 있는 방에서. 두 해. 그리고 조정이 닫는다.',
 		people: [
@@ -121,7 +215,22 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'Traditionalists',
 		alsoKo: '정학을 지킨다',
 		years: '1876–1906',
-		hex: '#8a7040',
+		from: 1876,
+		to: 1906,
+		hex: '#a0714c',
+		shortEn: 'No treaty, no Western learning',
+		shortKo: '조약도 서학도 안 된다',
+		stops: [
+			{ year: 1876, x: 7, y: 20 }
+		],
+		home: 0,
+		whyEn: 'The far end of the old order. Japan and the West are one enemy, and Confucian rule is the thing to save.',
+		whyKo: '옛 질서의 맨 끝이다. 일본과 서양은 한 몸인 적이고, 지켜야 할 것은 유학의 도리다.',
+		emblem: {
+			en: 'Choe Ik-hyeon’s axe. In 1876 he carried one to the palace gate with his memorial: refuse the treaty, or use this on me.',
+			ko: '최익현의 도끼다. 1876년 상소와 함께 들고 대궐 앞에 엎드렸다. 화의를 물리치든지, 이 도끼로 목을 치라는 뜻이었다.',
+			from: 'ours'
+		},
 		wantEn: 'Defend the Confucian order. Reject Catholicism, then Western learning, then a reform that arrives with foreign guns. Donghak is heresy to them too.',
 		wantKo: '유학의 질서를 지킨다. 가톨릭, 그 다음 서학, 그 다음 외국 총으로 들어오는 개혁을 배척한다. 동학도 그들에게는 사학이다.',
 		people: [
@@ -138,7 +247,22 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'The counties',
 		alsoKo: '고을',
 		years: '1893–1895',
-		hex: '#6a8a4a',
+		from: 1893,
+		to: 1895,
+		hex: '#6d9140',
+		shortEn: 'Punish the magistrates, burn the slave rolls',
+		shortKo: '탐관을 벌하고 노비 문서를 태운다',
+		stops: [
+			{ year: 1893, x: 62, y: 12 }
+		],
+		home: 0,
+		whyEn: 'New at the bottom of society, not at the top: no slaves, no corrupt magistrates, no Japanese. The king stays. The twelve demands come from a later memoir, and some historians doubt the wording.',
+		whyKo: '위가 아니라 아래를 새로 한다. 노비도, 탐관오리도, 일본도 없어야 한다. 왕은 그대로 둔다. 열두 조목은 뒷날의 기록에서 나와, 그대로 믿지 않는 학자도 있다.',
+		emblem: {
+			en: 'A bowl-round letter: names signed in a ring, so that no one can tell who leads. One from Gobu in 1893 survives, though its age is argued over.',
+			ko: '사발통문이다. 주모자를 알 수 없게 이름을 둥글게 적었다. 1893년 고부의 것이 전하지만, 언제 쓴 것인지는 논란이 있다.',
+			from: 'own'
+		},
 		wantEn: 'The magistrate, the grain, and a dead teacher’s name. Not the party’s fourteen points. The party is not in the ranks.',
 		wantKo: '수령과 곡식, 그리고 죽은 스승의 이름. 십사조가 아니다. 당은 대열에 없다.',
 		people: [
@@ -154,7 +278,22 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'Qing as the balance',
 		alsoKo: '청을 저울로',
 		years: '1882–1895',
-		hex: '#8a3a4a',
+		from: 1882,
+		to: 1895,
+		hex: '#a4527f',
+		shortEn: 'Hold the palace with Qing',
+		shortKo: '청에 기대 궁을 지킨다',
+		stops: [
+			{ year: 1882, x: 26, y: 84, with: { en: 'Qing', ko: '청' } }
+		],
+		home: 0,
+		whyEn: 'Qing troops keep them in power. They do open ports, hire advisers and train a new army, so they sit to the right of the scholars.',
+		whyKo: '청군이 이들의 자리를 지켜 준다. 그래도 항구를 열고 고문을 들이고 새 군대를 길렀으니, 유생들보다는 오른쪽이다.',
+		emblem: {
+			en: 'Yeongeunmun, the gate where kings met Chinese envoys. It was pulled down in the mid-1890s, and Independence Gate went up behind it.',
+			ko: '중국 사신을 맞던 영은문이다. 1890년대 중반에 헐렸고, 그 뒤에 독립문이 섰다.',
+			from: 'ours'
+		},
 		wantEn: 'Hold the palace with Qing, against Japan and against the Daewongun. The radicals announce themselves by killing these ministers.',
 		wantKo: '청으로 궁을 지킨다. 일본을 막고, 대원군을 막는다. 급진파는 이 대신들을 죽이며 스스로를 알린다.',
 		people: [
@@ -170,7 +309,23 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'The hills',
 		alsoKo: '산',
 		years: '1895–1910',
-		hex: '#3a5a48',
+		from: 1895,
+		to: 1910,
+		hex: '#c8662f',
+		shortEn: 'Fight Japan from the hills',
+		shortKo: '산에서 일본과 싸운다',
+		stops: [
+			{ year: 1895, x: 18, y: 6 },
+			{ year: 1907, x: 36, y: 5 }
+		],
+		home: 1,
+		whyEn: 'In 1895 they are Confucian scholars defending the topknot and the queen. After 1907 the disbanded soldiers join, and the fight is for the country more than the old order.',
+		whyKo: '1895년에는 상투와 왕비를 위해 일어난 유생들이다. 1907년 뒤에는 해산된 군인이 들어오고, 옛 질서보다 나라를 위한 싸움이 된다.',
+		emblem: {
+			en: 'The flag Go Gwang-sun’s band carried in Jeolla, made between 1905 and 1907. The original reads 不遠復 across the top, “soon restored”. Other bands had their own.',
+			ko: '고광순 부대가 전라도에서 든 태극기로, 1905~1907년에 만들었다. 원래는 위쪽에 불원복(不遠復), 머지않아 되찾는다는 글자가 있다. 부대마다 깃발은 달랐다.',
+			from: 'own'
+		},
 		wantEn: 'First the scholars, after the queen is killed. After 1907, the disbanded soldiers too. The Club is already gone.',
 		wantKo: '처음에는 유생이다. 왕비가 죽은 뒤. 1907년 이후에는 해산된 군인까지. 협회는 이미 없다.',
 		people: [
@@ -186,7 +341,22 @@ export const FACTIONS: Faction[] = [
 		alsoEn: 'The other remnant',
 		alsoKo: '동학의 다른 쪽',
 		years: '1904–1910',
-		hex: '#6a4038',
+		from: 1904,
+		to: 1910,
+		hex: '#7f789a',
+		shortEn: 'Merge with Japan',
+		shortKo: '일본과 합친다',
+		stops: [
+			{ year: 1904, x: 80, y: 95, with: { en: 'Japan', ko: '일본' } }
+		],
+		home: 0,
+		whyEn: 'It speaks of civilization and people’s rights, and works for the Japanese army from the start. In 1909 it asks for the merger.',
+		whyKo: '문명과 인민의 권리를 말하면서, 처음부터 일본군을 돕는다. 1909년에는 합방을 청한다.',
+		emblem: {
+			en: 'A locomotive on the Gyeongui line. The society sent some 130,000 labourers to build it for Japan’s war with Russia. We found no emblem of its own.',
+			ko: '경의선 기관차다. 일진회는 러일전쟁을 치르는 일본을 위해 이 철도에 인부 13만 명을 보냈다. 스스로 쓴 문장은 찾지 못했다.',
+			from: 'ours'
+		},
 		wantEn: 'A piece of Donghak that sides with Japan. In 1909 they ask for the annexation the cabinet signs the next year.',
 		wantKo: '동학의 한 조각이 일본 쪽으로 간다. 1909년 그들은 병합을 청하고, 내각이 이듬해 서명한다.',
 		people: [
@@ -194,11 +364,6 @@ export const FACTIONS: Faction[] = [
 			{ en: 'Yi Yong-gu', ko: '이용구' }
 		]
 	}
-];
-
-export const FAMILIES: { id: 'reform' | 'orthodoxy'; en: string; ko: string; ids: FactionId[] }[] = [
-	{ id: 'reform', en: 'Reform', ko: '개화', ids: ['gaehwa', 'gradual', 'sadae', 'club'] },
-	{ id: 'orthodoxy', en: 'Orthodoxy and the counties', ko: '척사와 고을', ids: ['cheoksa', 'uibyeong', 'donghak', 'iljin'] }
 ];
 
 export const BONDS: Bond[] = [
@@ -307,9 +472,11 @@ export const MARKS: Mark[] = [
 	{ id: 'seal', year: 1910, faction: 'throne', en: 'August. The seal goes on the annexation. Every lane on this page stops.', ko: '8월. 옥새가 병합에 찍힌다. 이 페이지의 모든 줄이 멈춘다.' }
 ];
 
-export const CLASHES = [1876, 1882, 1884, 1894, 1895, 1896, 1898, 1905, 1907, 1910];
+/** Reading order down the list: the court first, then outward to the hills. */
+export const ORDER: FactionId[] = ['throne', 'sadae', 'gradual', 'gaehwa', 'club', 'cheoksa', 'donghak', 'uibyeong', 'iljin'];
 
-export const LANE_ORDER: FactionId[] = ['throne', 'sadae', 'gradual', 'gaehwa', 'club', 'cheoksa', 'uibyeong', 'donghak', 'iljin'];
+/** Every year in which something on this page happens. */
+export const YEARS: number[] = [...new Set(MARKS.map((m) => m.year))].sort((a, b) => a - b);
 
 export function factionById(id: FactionId): Faction {
 	const found = FACTIONS.find((f) => f.id === id);
@@ -317,15 +484,16 @@ export function factionById(id: FactionId): Faction {
 	return found;
 }
 
-export function related(a: FactionId, b: FactionId): boolean {
-	if (a === b) return true;
-	return BONDS.some((bond) => (bond.a === a && bond.b === b) || (bond.a === b && bond.b === a));
+export function activeIn(f: Faction, year: number): boolean {
+	return year >= f.from && year <= f.to;
 }
 
-/** Axis labels. The closer clash years stay as hairlines only. */
-export const AXIS = [1876, 1884, 1894, 1905, 1910];
+/** Where a faction stands in a year, or at its best-known moment when no year is chosen. */
+export function stopIn(f: Faction, year: number | null): Stop {
+	if (year === null) return f.stops[f.home];
+	return f.stops.findLast((s) => s.year <= year) ?? f.stops[0];
+}
 
-export function yearPct(year: number): number {
-	const t = (year - START) / (END - START);
-	return 4 + t * 92;
+export function bondsOf(id: FactionId): Bond[] {
+	return BONDS.filter((b) => b.a === id || b.b === id);
 }
