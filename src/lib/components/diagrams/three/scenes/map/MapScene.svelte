@@ -86,7 +86,7 @@
 	import SkyRope from './SkyRope.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
 	import ScrollLand from './scroll/ScrollLand.svelte';
-	import { loadScrollLand, scrollField, scrollHeight, type ScrollLand as ScrollLandData } from '$lib/mapScroll';
+	import { loadScrollLand, scrollField, scrollHeight, type MapLook, type ScrollLand as ScrollLandData } from '$lib/mapScroll';
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
 	import StageSites from './StageSites.svelte';
@@ -132,7 +132,7 @@
 		seek = null,
 		road,
 		minis,
-		scroll = false
+		look = null
 	}: {
 		year: number;
 		/** the exact moment on the timeline (a fractional year: in the story view, the start of a lunar month) */
@@ -208,8 +208,8 @@
 		road?: { here: number; points: RoadPoint[] };
 		/** The Places home: the miniature cities stand even under `select`, `boost` times their usual size, and a click on one opens its 3D site. */
 		minis?: { boost: number; onsite: (id: string) => boolean };
-		/** The peninsula as a painted scroll (`mapScroll.ts`), in 3D on Samhan only. */
-		scroll?: boolean;
+		/** The peninsula in one of the sculpted looks (`mapScroll.ts`), in 3D on Samhan only. */
+		look?: MapLook | null;
 	} = $props();
 
 	const kit = getKit();
@@ -250,7 +250,7 @@
 	});
 
 	/** The painted scroll stands in for the coloured relief: on Samhan, in 3D, with Elevation on. */
-	const scrollOn = $derived(scroll && scope === 'samhan' && view3d && terrain && !beginning && !select && !modern);
+	const scrollOn = $derived(!!look && scope === 'samhan' && view3d && terrain && !beginning && !select && !modern);
 	let scrollLand = $state.raw<ScrollLandData | null>(null);
 	$effect(() => {
 		if (scrollOn && !untrack(() => scrollLand)) void loadScrollLand().then((l) => (scrollLand = l));
@@ -2181,7 +2181,7 @@
 	let tilesIn = $state(0);
 	$effect(() => {
 		const p = stablePatch;
-		if (!p || !view3d || (scope !== 'samhan' && scope !== 'sphere') || p.box.w > TILE_REACH) return;
+		if (!p || !view3d || scrollOn || (scope !== 'samhan' && scope !== 'sphere') || p.box.w > TILE_REACH) return;
 		let gone = false;
 		void loadTerrainTiles(p.box).then((fresh) => {
 			if (fresh && !gone) tilesIn = terrainTilesVersion();
@@ -2190,8 +2190,23 @@
 			gone = true;
 		};
 	});
+	/**
+	 * Under the sculpted looks the ground is laid once for the whole frame and never again: rebuilding a close
+	 * relief of three million samples each time the camera came to rest held the page still for seconds
+	 * (Heewon, 2026-12-24: "the smoothness overall"). The land itself is the sculpted one; this is only what lies
+	 * past it.
+	 */
+	const SCROLL_FRAME = 3200;
+	const scrollGround = $derived.by(() => {
+		setFishEye(fish);
+		if (!data || !dem || !scrollOn) return null;
+		const fit = cameraBox('samhan', false);
+		const box = { x: fit.x + (fit.w - SCROLL_FRAME) / 2, y: fit.y + (fit.h - SCROLL_FRAME) / 2, w: SCROLL_FRAME, h: SCROLL_FRAME };
+		return scrollField(reliefWindow(data, dem, 'sphere', box, 800, layout, scope), scrollLand);
+	});
 	const inset = $derived.by(() => {
 		setFishEye(fish);
+		if (scrollOn) return scrollGround;
 		void tilesIn;
 		if (!data || !dem || beginning) return null;
 		if (stablePatch) {
@@ -2202,7 +2217,6 @@
 			 */
 			const parent = scope === 'world' || scope === 'cosmos' ? scope : 'sphere';
 			const f = reliefWindow(data, dem, parent, stablePatch.box, stablePatch.long, layout, scope, closeSquash(stablePatch.box.w));
-			if (scrollOn) return scrollField(f, scrollLand);
 			return terrain ? f : flatField(f);
 		}
 		if (scope !== 'samhan') return null;
@@ -2539,7 +2553,7 @@
 />
 
 {#if scrollOn}
-	<ScrollLand {year} {data} {inset} land={scrollLand} {lift} {fish} paint={insetPaint} {rivers} {washes} {peoples} trees={nature} {season} campsWalk={nomadsOn} />
+	<ScrollLand {year} {data} look={look ?? 'scroll'} inset={scrollGround} window={stablePatch?.box ?? null} land={scrollLand} {lift} {fish} {rivers} {washes} {peoples} trees={nature} {season} campsWalk={nomadsOn} />
 {/if}
 
 {#if sky}
@@ -2552,7 +2566,7 @@
 <MapMinis active={minisOn && !modernOn} year={slowYear} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
 
 {#if borderWalls.length}
-	<BorderWalls walls={borderWalls} height={scrollOn ? wallH * 0.42 : wallH} brush={scrollOn} />
+	<BorderWalls walls={borderWalls} height={scrollOn ? wallH * (look === 'scroll' ? 0.42 : 0.3) : wallH} brush={look === 'scroll' && scrollOn} opacity={scrollOn && look !== 'scroll' ? 0.5 : 1} />
 {/if}
 {#if farms.length || hubAreas.length}
 	<MapAreas areas={[...farms, ...hubAreas]} ground={areaGround} up={fitWidth * 0.0005} land={landAt} />
@@ -2621,7 +2635,7 @@
 	<CapitalBeams beams={capitalBeams} walls={cityWalls} height={fitWidth * 0.26 * nearK ** 0.5} radius={fitWidth * 0.0048 * nearK} />
 {/if}
 {#if defenceWalls.length}
-	<BorderWalls walls={defenceWalls} height={wallH * 0.5} brush={scrollOn} />
+	<BorderWalls walls={defenceWalls} height={wallH * 0.5} brush={look === 'scroll' && scrollOn} />
 {/if}
 {#each defences as d (d.id)}
 	<!-- a line's rank alone, in its kingdom's colour (its name on hover): the lines carry no names -->

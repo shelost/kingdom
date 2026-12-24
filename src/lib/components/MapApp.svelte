@@ -28,6 +28,7 @@
 	import { Tween } from 'svelte/motion';
 	import { cameraGlide } from '$lib/components/diagrams/three/kit.svelte';
 	import { setMotion } from '$lib/components/diagrams/three/scenes/map/ambient';
+	import { isMapLook, type MapLook } from '$lib/mapScroll';
 	import { gazesFor, FISH_EYES, isFishEye, setCosmosSplit, setFishEye, type CosmosGaze, type CosmosScope, type FishEyeId } from '$lib/cosmos';
 
 	/**
@@ -116,18 +117,23 @@
 	/** Today's borders and city names over the chronicle's map, on every view that has them. */
 	let modern = $state(false);
 	/**
-	 * The peninsula as a painted scroll (a look on trial: `?look=scroll`, or the Painted switch). Kept between visits.
+	 * The peninsula's sculpted looks, on trial: painted scroll, mist, atlas (`?look=mist`, or the switches). Kept between visits.
 	 */
-	let scroll = $state(false);
+	let look = $state<MapLook | null>(null);
 	const LOOK_KEY = 'map-look';
-	function setScroll(on: boolean) {
-		scroll = on;
+	function setLook(to: MapLook | null) {
+		look = to;
 		try {
-			localStorage.setItem(LOOK_KEY, on ? 'scroll' : '');
+			localStorage.setItem(LOOK_KEY, to ?? '');
 		} catch {
 			/* private mode */
 		}
 	}
+	const LOOKS: { id: MapLook; icon: string; ko: string; en: string; koTip: string; enTip: string }[] = [
+		{ id: 'mist', icon: 'foggy', ko: '안개', en: 'Mist', koTip: '구름바다 위로 솟은 산, 밤에는 달빛', enTip: 'Mountains out of a sea of cloud, by moonlight at night' },
+		{ id: 'atlas', icon: 'map_search', ko: '지도책', en: 'Atlas', koTip: '멀리서는 인쇄한 지도, 다가가면 햇빛 드는 들과 숲', enTip: 'A printed atlas from afar, sunlit country close by' },
+		{ id: 'scroll', icon: 'brush', ko: '수묵', en: 'Painted', koTip: '수묵 두루마리로 그린 한반도', enTip: 'The peninsula painted as an ink scroll' }
+	];
 	/** Elevation: the relief's heights, tint, hillshade and sea surface, in both views. Natural (forests, fields, shores, names) is its own type. */
 	let terrain = $state(true);
 	/** Natural's season: the woods' colours, the fields, and how far the snow comes down. */
@@ -498,8 +504,8 @@
 		try {
 			folded = localStorage.getItem(FOLD_KEY) === '1';
 			motion = localStorage.getItem(MOTION_KEY) !== '0';
-			const look = new URLSearchParams(location.search).get('look');
-			scroll = look ? look === 'scroll' : localStorage.getItem(LOOK_KEY) === 'scroll';
+			const asked = new URLSearchParams(location.search).get('look') ?? localStorage.getItem(LOOK_KEY);
+			look = isMapLook(asked) ? asked : null;
 		} catch {
 			/* private mode */
 		}
@@ -534,7 +540,7 @@
 	}}
 />
 
-<main class={['map-page', { scroll: scroll && scope === 'samhan' && view3d && !modernOn && terrain }]}>
+<main class={['map-page', look && scope === 'samhan' && view3d && !modernOn && terrain && ['scroll', `look-${look}`]]}>
 	<h1 class="sr-only">{ko ? '지도' : 'Map'}</h1>
 	<div class="atlas" class:open={!folded}>
 			{#snippet flat()}
@@ -612,7 +618,7 @@
 						population: groundHere && !modernOn && people,
 						tombs: groundHere && !modernOn && layers.tombs,
 						modern,
-						scroll,
+						look,
 						beginning,
 						onwiki: openWiki,
 						onscope: (s: CosmosScope) => (scope = s),
@@ -686,10 +692,12 @@
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
 									<span class="material-symbols-outlined" aria-hidden="true">public</span>{ko ? '현대' : 'Modern'}
 								</button>
-								<button type="button" role="switch" class="switch" aria-checked={scroll} disabled={scope !== 'samhan' || !view3d || modernOn} onclick={() => setScroll(!scroll)} title={ko ? '수묵 두루마리로 그린 한반도 (시험: 서라벌 일대)' : 'The peninsula painted as an ink scroll (on trial round Surabol)'}>
-									<span class="track" aria-hidden="true"><span class="knob"></span></span>
-									<span class="material-symbols-outlined" aria-hidden="true">brush</span>{ko ? '수묵' : 'Painted'}
-								</button>
+								{#each LOOKS as l (l.id)}
+									<button type="button" role="switch" class="switch" aria-checked={look === l.id} disabled={scope !== 'samhan' || !view3d || modernOn} onclick={() => setLook(look === l.id ? null : l.id)} title={ko ? l.koTip : l.enTip}>
+										<span class="track" aria-hidden="true"><span class="knob"></span></span>
+										<span class="material-symbols-outlined" aria-hidden="true">{l.icon}</span>{ko ? l.ko : l.en}
+									</button>
+								{/each}
 								<button type="button" role="switch" class="switch" aria-checked={labels} onclick={() => setNameMode(labels ? 'off' : 'labels')}>
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
 									<span class="material-symbols-outlined" aria-hidden="true">title</span>{ko ? '이름' : 'Names'}
@@ -925,13 +933,27 @@
 		overflow: hidden;
 		background: var(--bg);
 
-		/* the painted scroll's bare paper (SCROLL_PAPER, mapScroll.ts): the sheet has no edge */
+		/* the sculpted looks' bare paper (LOOK_PAPER, mapScroll.ts): the sheet has no edge */
 		&.scroll {
 			--scroll-paper: #171b2a;
 			background: var(--scroll-paper);
 
 			:global(html[data-theme='light']) & {
 				--scroll-paper: #f4eddc;
+			}
+		}
+		&.look-mist {
+			--scroll-paper: #0e1524;
+
+			:global(html[data-theme='light']) & {
+				--scroll-paper: #dde8ea;
+			}
+		}
+		&.look-atlas {
+			--scroll-paper: #23282b;
+
+			:global(html[data-theme='light']) & {
+				--scroll-paper: #ece6d8;
 			}
 		}
 	}

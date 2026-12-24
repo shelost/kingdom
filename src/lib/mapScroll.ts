@@ -20,8 +20,19 @@ const TILES = new Set(
 	'0-0 0-1 0-2 0-3 0-4 0-5 0-6 0-7 0-9 1-0 1-1 1-2 1-3 1-4 1-6 2-0 2-1 2-2 2-3 2-4 3-0 3-1 3-2 3-3 3-4 3-5 3-6 3-9 4-0 4-1 4-2 4-3 4-4 4-5 4-6 4-7 4-8 4-9 5-0 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-9 6-0 6-1 6-2 6-3 6-4 6-5 6-6 6-7 6-8 6-9 7-0 7-1 7-2 7-3 7-4 7-5 7-6 7-7 7-8 7-9 8-0 8-1 8-2 8-3 8-7 8-8 8-9 9-0 9-1 9-2 9-6 9-8 9-9'.split(' ')
 );
 export const SCROLL_FILES = { ink: `${DIR}/ink.webp`, masks: `${DIR}/masks.webp`, trees: `${DIR}/trees.webp` } as const;
-/** The bare paper, day and night: the page behind the map wears it too, so the sheet has no edge. */
-export const SCROLL_PAPER = { light: '#f4eddc', dark: '#171b2a' } as const;
+/**
+ * The same sculpted land drawn three ways: the ink scroll; the mist, its paint put away for soft stone, cloud and
+ * moonlight; and the atlas, a printed sheet from afar that turns to green country close by.
+ */
+export type MapLook = 'scroll' | 'mist' | 'atlas';
+export const isMapLook = (v: unknown): v is MapLook => v === 'scroll' || v === 'mist' || v === 'atlas';
+/** The bare paper, day and night: the page behind the map wears it too (MapApp's `--scroll-paper`), so the sheet has no edge. */
+export const LOOK_PAPER: Record<MapLook, { light: string; dark: string }> = {
+	scroll: { light: '#f4eddc', dark: '#171b2a' },
+	mist: { light: '#dde8ea', dark: '#0e1524' },
+	atlas: { light: '#ece6d8', dark: '#23282b' }
+};
+export const SCROLL_PAPER = LOOK_PAPER.scroll;
 
 /** Sheet units of painted height a metre of sculpted land stands (region.json's lift). */
 const LIFT = 0.0036;

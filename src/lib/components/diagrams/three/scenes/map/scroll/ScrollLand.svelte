@@ -27,7 +27,7 @@
 		Uint32BufferAttribute,
 		UnsignedByteType
 	} from 'three';
-	import { fishEye, fishScale, setFishEye, unfishFast, type FishEyeId } from '$lib/cosmos';
+	import { fishEye, fishScale, setFishEye, unfishFast, type FishEyeId, type SheetBox } from '$lib/cosmos';
 	import { paintCosmos, paintWidth, shoreMask, type CosmosData } from '$lib/cosmosLayer';
 	import { mapPalette, toMapWorld } from '$lib/mapTerrain';
 	import {
@@ -35,13 +35,13 @@
 		loadScrollTile,
 		SCROLL_BOX as B,
 		SCROLL_FILES,
-		SCROLL_PAPER,
+		LOOK_PAPER,
 		SCROLL_TILE as C,
-		scrollCovers,
 		scrollHeight,
 		scrollPicture,
 		scrollSketch,
 		scrollTileHeight,
+		type MapLook,
 		type ScrollLand,
 		type ScrollTile,
 		type ScrollTree
@@ -50,16 +50,17 @@
 	import { getKit } from '../../../kit.svelte';
 	import { ambientBeat } from '../ambient';
 	import { fieldGeometry } from '../reliefMesh';
-	import { scrollGroundMaterial, scrollTileUniforms, scrollTreeMaterial, scrollUniforms } from './materials';
+	import { scrollGroundMaterial, scrollTileUniforms, scrollTreeMaterial, scrollUniforms, wear } from './materials';
 
 	let {
 		year,
 		data,
+		look = 'scroll',
 		inset,
+		window: pane = null,
 		land,
 		lift,
 		fish,
-		paint = 4096,
 		rivers = true,
 		washes = true,
 		peoples = true,
@@ -69,12 +70,14 @@
 	}: {
 		year: number;
 		data: CosmosData | null;
-		/** The close relief already laid down for the scroll (`scrollField`). */
+		look?: MapLook;
+		/** The whole frame's relief, laid down once for the scroll (`scrollField`). */
 		inset: ReliefField | null;
+		/** The part of the fish-eyed sheet the reader has come to rest on: painted again, sharper. */
+		window?: SheetBox | null;
 		land: ScrollLand | null;
 		lift: number;
 		fish: FishEyeId;
-		paint?: number;
 		rivers?: boolean;
 		washes?: boolean;
 		peoples?: boolean;
@@ -94,6 +97,7 @@
 
 	$effect(() => {
 		uniforms.uTall.value = $size.height * renderer.getPixelRatio();
+		uniforms.uRatio.value = renderer.getPixelRatio();
 		invalidate();
 	});
 
@@ -138,27 +142,30 @@
 	$effect(() => {
 		const night = !kit.palette.light;
 		uniforms.uNight.value = night ? 1 : 0;
-		const n = new Color().setStyle(night ? SCROLL_PAPER.dark : SCROLL_PAPER.light, 'srgb-linear');
+		const n = new Color().setStyle(LOOK_PAPER[look][night ? 'dark' : 'light'], 'srgb-linear');
 		uniforms.uPaper.value.copy(n);
 		uniforms.uWash.value = night ? 0.5 : 0.3;
 		invalidate();
 	});
 
-	/* —— the nations and the water, painted flat: colour on land, nothing where there is water —— */
-	const sheet = document.createElement('canvas');
-	let paintTex: CanvasTexture | null = null;
-	$effect(() => {
-		setFishEye(fish);
-		if (!data || !inset) return;
-		const box = inset.box;
+	/*
+	 * —— the nations and the water, painted flat: colour on land, nothing where there is water ——
+	 *
+	 * The whole frame is painted once and stays, so wherever the reader goes there is ground. Where they come to
+	 * rest a sharper sheet is laid over it: on the spare of two canvases, then eased in, so nothing ever jumps.
+	 */
+	type Sheet = { canvas: HTMLCanvasElement; tex: CanvasTexture | null; box: SheetBox | null };
+	const sheet = (): Sheet => ({ canvas: document.createElement('canvas'), tex: null, box: null });
+	const wide = sheet();
+	const panes = [sheet(), sheet()];
+	const narrow = () => $size.width < 700;
+	const lay = $derived.by(() => {
 		const light = kit.palette.light;
-		const changed = paintCosmos(sheet, data, {
+		return {
 			year,
 			pal: { ...mapPalette(light), wash: 0.9 },
 			light,
-			width: paintWidth(box, paint),
-			scope: 'samhan',
-			frame: box,
+			scope: 'samhan' as const,
 			relief: null,
 			elevation: false,
 			nature: false,
@@ -169,25 +176,75 @@
 			season,
 			campsWalk,
 			scroll: true
-		});
-		uniforms.uSheet.value.set(box.x, box.y, box.w, box.h);
-		if (!changed && paintTex) return;
-		if (paintTex) paintTex.needsUpdate = true;
-		else {
-			paintTex = new CanvasTexture(sheet);
-			paintTex.colorSpace = NoColorSpace;
-			paintTex.premultiplyAlpha = true;
-			paintTex.anisotropy = 4;
-			uniforms.uPaint.value = paintTex;
+		};
+	});
+	/** Paints one sheet if what it shows has changed, and hands it to the card. */
+	function brush(t: Sheet, d: CosmosData, how: typeof lay, box: SheetBox, long: number, dense: 'x' | 'y' | 'z', at: Vector4): CanvasTexture {
+		setFishEye(fish);
+		const w = paintWidth(box, long);
+		const changed = paintCosmos(t.canvas, d, { ...how, width: w, frame: box });
+		t.box = box;
+		at.set(box.x, box.y, box.w, box.h);
+		uniforms.uDense.value[dense] = w / box.w;
+		if (!t.tex) {
+			t.tex = new CanvasTexture(t.canvas);
+			t.tex.colorSpace = NoColorSpace;
+			t.tex.premultiplyAlpha = true;
+			t.tex.anisotropy = 4;
+		} else if (changed) t.tex.needsUpdate = true;
+		return t.tex;
+	}
+	let wideOnce = false;
+	const frame = $derived(inset?.box ?? null);
+	$effect(() => {
+		const d = data;
+		const box = frame;
+		const how = lay;
+		void fish;
+		if (!d || !box) return;
+		const go = () => {
+			wideOnce = true;
+			uniforms.uPaint.value = brush(wide, d, how, box, untrack(narrow) ? 2048 : 4096, 'x', uniforms.uSheet.value);
+			invalidate();
+		};
+		/* the sharp pane answers at once; the far sheet, mostly out of sight behind it, once the year holds still */
+		if (!wideOnce || !untrack(() => pane)) return go();
+		const t = setTimeout(go, 220);
+		return () => clearTimeout(t);
+	});
+	/** Which pane shows, and where each is easing to. */
+	let front = 0;
+	const toward = [0, 0];
+	/** A pane as wide as this has nothing to add to the far sheet. */
+	const PANE = 2300;
+	$effect(() => {
+		const d = data;
+		const box = pane;
+		const how = lay;
+		void fish;
+		if (!d || !frame) return;
+		if (!box || box.w > PANE) {
+			toward[0] = toward[1] = 0;
+			invalidate();
+			return;
 		}
+		const long = untrack(narrow) ? 1536 : 3072;
+		const now = panes[front];
+		const same = now.box && toward[front] === 1 && now.box.x === box.x && now.box.y === box.y && now.box.w === box.w && now.box.h === box.h;
+		/* the same window in another year is painted in place: the scrubber must not lag behind a fade */
+		if (!same) front = 1 - front;
+		const at = front === 0 ? uniforms.uSheetA.value : uniforms.uSheetB.value;
+		const tex = brush(panes[front], d, how, box, long, front === 0 ? 'y' : 'z', at);
+		if (front === 0) uniforms.uPaintA.value = tex;
+		else uniforms.uPaintB.value = tex;
+		if (!same) {
+			if (front === 0) uniforms.uMix.value.x = 0;
+			else uniforms.uMix.value.y = 0;
+		}
+		toward[front] = 1;
 		invalidate();
 	});
 
-	/** The painting fills this window: nothing past it to sketch or build. */
-	const covered = $derived.by(() => {
-		setFishEye(fish);
-		return ready && !!inset && scrollCovers(inset.box);
-	});
 	const bytes = (d: Uint8Array, w: number, h: number, two = false) => {
 		const t = new DataTexture(d, w, h, two ? RGFormat : RedFormat, UnsignedByteType);
 		t.magFilter = LinearFilter;
@@ -201,10 +258,10 @@
 		const f = inset;
 		if (!data || !f) return;
 		/* land nearby, blurred over about the same stretch of water at every zoom */
-		const long = Math.max(256, Math.min(2048, Math.round((f.box.w / 6) * 8)));
+		const long = 2560;
 		const { near } = shoreMask(data, f.box, long);
 		const n = bytes(near.data, near.w, near.h);
-		const s = covered ? bytes(new Uint8Array(2), 1, 1, true) : bytes(scrollSketch(f), f.nx, f.ny, true);
+		const s = bytes(scrollSketch(f), f.nx, f.ny, true);
 		uniforms.uNear.value = n;
 		uniforms.uSketch.value = s;
 		invalidate();
@@ -217,19 +274,23 @@
 	/* —— the ground —— */
 	const outer = $derived.by(() => {
 		setFishEye(fish);
-		if (!inset || covered) return null;
+		if (!inset) return null;
 		const f = inset;
-		const geo = fieldGeometry(f, 'circles', f.nx > 900 ? 2 : 1);
-		geo.deleteAttribute('normal');
+		const geo = fieldGeometry(f, 'circles', 2);
 		geo.deleteAttribute('shelf');
 		const uv = geo.getAttribute('uv');
 		const flat = new Float32Array(uv.count * 2);
+		const bent = new Float32Array(uv.count * 2);
 		for (let i = 0; i < uv.count; i++) {
-			const [x, y] = unfishFast(f.box.x + uv.getX(i) * f.box.w, f.box.y + (1 - uv.getY(i)) * f.box.h);
+			bent[i * 2] = f.box.x + uv.getX(i) * f.box.w;
+			bent[i * 2 + 1] = f.box.y + (1 - uv.getY(i)) * f.box.h;
+			const [x, y] = unfishFast(bent[i * 2], bent[i * 2 + 1]);
 			flat[i * 2] = x;
 			flat[i * 2 + 1] = y;
 		}
 		geo.setAttribute('flat2', new Float32BufferAttribute(flat, 2));
+		geo.setAttribute('bent', new Float32BufferAttribute(bent, 2));
+		geo.deleteAttribute('uv');
 		return geo;
 	});
 	$effect(() => {
@@ -286,6 +347,11 @@
 		const flat = new Float32Array(all * 2);
 		const bent = new Float32Array(all * 2);
 		const far = tile ? new Float32Array(all) : null;
+		const up = new Float32Array(all * 3);
+		/* the ground's slope, read half a unit either way on the land itself, so cells agree along their seams */
+		const REACH = tile ? 0.25 : 1;
+		const tall = (x: number, y: number) => (tile ? scrollTileHeight(tile, x, y) : (scrollHeight(l, x, y) ?? 0));
+		const run = (2 * REACH * fishScale()) / 50;
 		/* the lens bends slowly: it is read a sheet unit or so apart and drawn straight between */
 		const kx = C.w / 2;
 		const ky = C.h / 2;
@@ -318,11 +384,18 @@
 			bent[p * 2] = f[0];
 			bent[p * 2 + 1] = f[1];
 			if (far) far[p] = low;
+			const gx = (tall(x + REACH, y) - tall(x - REACH, y)) / run;
+			const gz = (tall(x, y + REACH) - tall(x, y - REACH)) / run;
+			const len = Math.hypot(gx, 1, gz);
+			up[p * 3] = -gx / len;
+			up[p * 3 + 1] = 1 / len;
+			up[p * 3 + 2] = -gz / len;
 		}
 		const geo = new BufferGeometry();
 		geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
 		geo.setAttribute('flat2', new Float32BufferAttribute(flat, 2));
 		geo.setAttribute('bent', new Float32BufferAttribute(bent, 2));
+		geo.setAttribute('normal', new Float32BufferAttribute(up, 3));
 		if (far) geo.setAttribute('far', new Float32BufferAttribute(far, 1));
 		geo.setIndex(triangles(nx, ny));
 		return geo;
@@ -405,7 +478,7 @@
 		t.mat.dispose();
 		t.treeMat.dispose();
 	};
-	function look() {
+	function scan() {
 		if (!ready || document.hidden) return;
 		const { width, height } = kit.size;
 		if (!width || !height) return;
@@ -469,7 +542,7 @@
 						list = list.filter((t) => !old.includes(t) || t.seen >= round);
 					}
 					near = list;
-					look();
+					scan();
 				},
 				() => asked.set(w.key, tries + 1)
 			);
@@ -481,8 +554,8 @@
 	$effect(() => {
 		void ready;
 		void cells;
-		untrack(look);
-		const t = setInterval(look, 300);
+		untrack(scan);
+		const t = setInterval(scan, 300);
 		return () => clearInterval(t);
 	});
 
@@ -521,6 +594,18 @@
 	});
 	const nearKeys = $derived(new Set(near.map((t) => t.key)));
 
+	/* —— the look —— */
+	$effect(() => {
+		setFishEye(fish);
+		uniforms.uLens.value = fishScale();
+		for (const m of [around, box, fewMat]) wear(m, look);
+		for (const t of near) {
+			wear(t.mat, look);
+			wear(t.treeMat, look);
+		}
+		invalidate();
+	});
+
 	/* —— what has come in eases in —— */
 	useTask(
 		(delta) => {
@@ -533,6 +618,20 @@
 				}
 			if (fewIn.value !== wantFew) {
 				fewIn.value = wantFew > fewIn.value ? Math.min(1, fewIn.value + step) : Math.max(0, fewIn.value - step);
+				moving = true;
+			}
+			const m = uniforms.uMix.value;
+			for (const [k, a] of [
+				[0, 'x'],
+				[1, 'y']
+			] as const) {
+				if (m[a] === toward[k]) continue;
+				m[a] = toward[k] > m[a] ? Math.min(1, m[a] + step) : Math.max(0, m[a] - step);
+				/* the new pane lies whole over the last: only then may the last go */
+				if (m[a] === 1 && k === front && toward[1 - k]) {
+					toward[1 - k] = 0;
+					m[a === 'x' ? 'y' : 'x'] = 0;
+				}
 				moving = true;
 			}
 			if (moving) invalidate();
@@ -563,12 +662,14 @@
 			free(g.ground);
 			g.wood?.dispose();
 		}
-		untrack(() => paintTex)?.dispose();
+		for (const t of [wide, ...panes]) {
+			t.tex?.dispose();
+			t.canvas.width = t.canvas.height = 0;
+		}
 		uniforms.uNoise.value.dispose();
 		around.dispose();
 		box.dispose();
 		fewMat.dispose();
-		sheet.width = sheet.height = 0;
 	});
 </script>
 
