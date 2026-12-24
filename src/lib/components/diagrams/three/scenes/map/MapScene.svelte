@@ -2324,8 +2324,11 @@
 	});
 	const pillIds = $derived(new Set(pills.map((p) => p.placeId)));
 	const pillsOn = $derived(showPill(scope, span));
-	/** The towns whose hearths show on the mist and the atlas. */
-	const hearths = $derived(pills.map((p) => ({ id: p.site.id, at: p.at, great: capitalIn(p.placeId, year) })));
+	/** The towns whose hearths show on the mist and the atlas: the capitals, and every city of the year. */
+	const hearths = $derived([
+		...pills.map((p) => ({ id: p.placeId, at: p.at, great: true })),
+		...places.filter((s) => (s.p.kind === 'city' || s.p.kind === 'harbor') && !pillIds.has(s.p.id)).map((s) => ({ id: s.p.id, at: s.at, great: false }))
+	]);
 	/** Individual kingdoms on Samhan + Ecumene; World abstracts them away. */
 	/**
 	 * Nation names that would sit on one another (a wide realm's name pulled to its last western ground,
@@ -2881,8 +2884,8 @@
 	</KitLabel>
 {/each}
 
-{#if scrollOn && look !== 'scroll' && cities && pillsOn && pills.length}
-	<Hearths towns={hearths} size={(fishScale() * 3.4) / 50} night={!kit.palette.light} />
+{#if scrollOn && look !== 'scroll' && cities && !beginning && hearths.length}
+	<Hearths towns={hearths} size={Math.max((fishScale() * 2.6) / 50, fitWidth * 0.0085 * holdK)} night={!kit.palette.light} />
 {/if}
 {#if nomads.length}
 	<NomadCamps camps={nomads} light={kit.palette.light} drawn={scrollOn} />
@@ -3804,6 +3807,7 @@
 		}
 		b {
 			font-weight: 700;
+			color: inherit;
 		}
 		small {
 			font-weight: 500;
@@ -3952,7 +3956,7 @@
 		color: #1d5f8e;
 	}
 	/* the light theme casts no text shadows (app.scss), so on the atlas's dark green country the rim is drawn as an outline */
-	:global(html[data-theme='light'] .map-page.look-atlas) :is(.place, .district, .landform, .river-name, .wood-name, .camp, .island, .route-name, .fort-name, .farm-name:not(.great)) {
+	:global(html[data-theme='light'] .map-page.look-atlas) :is(.place:not(.fort, .port, .pass), .district, .landform, .river-name, .wood-name, .camp, .island, .route-name, .fort-name, .farm-name:not(.great)) {
 		-webkit-text-stroke: 3px rgb(246 241 228 / 0.86);
 		paint-order: stroke fill;
 	}

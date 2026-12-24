@@ -54,7 +54,7 @@ vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float fi
 	vec3 rock = mix(vec3(0.430, 0.425, 0.370), vec3(0.560, 0.545, 0.510), quick);
 	vec3 land = grass;
 	land = mix(land, forest, wood * 0.80 * smoothstep(0.10, 0.60, aBlot(s * 0.8 + 6.0) + wood * 0.30) * mix(1.0, 0.38, uCalm));
-	land = mix(land, mix(crop, vec3(0.585, 0.565, 0.300), uCalm), smoothstep(0.30, 0.62, field) * mix(1.0, 0.45, uCalm));
+	land = mix(land, mix(crop, vec3(0.600, 0.620, 0.350), uCalm), smoothstep(0.30, 0.62, field) * mix(1.0, 0.45, uCalm));
 	/* woods on the lower slopes, bare rock where it is steep, snow on the highest */
 	float steep = 1.0 - clamp(n.y, 0.0, 1.0);
 	land = mix(land, forest * 1.12, smoothstep(0.10, 0.45, mass) * mix(0.78, 0.42, uCalm));
@@ -62,7 +62,7 @@ vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float fi
 	land = mix(land, vec3(0.900, 0.925, 0.945), smoothstep(11.0, 16.0, h + quick * 2.5) * smoothstep(0.35, 0.8, n.y) * 0.80);
 	land *= 1.0 - (1.0 - uCalm) * ink * 0.42 * smoothstep(0.1, 0.6, mass);
 	float lit = smoothstep(-0.15, 0.90, sun);
-	land = mix(land, vec3(0.735, 0.700, 0.520), uCalm * 0.55);
+	land = mix(land, vec3(0.745, 0.775, 0.650), uCalm * 0.62);
 	land *= mix(mix(vec3(0.540, 0.570, 0.640), vec3(1.300, 1.250, 1.120), lit), vec3(1.10, 1.09, 1.04), uCalm * 0.40);
 	/* the nation shows as a stain that gathers at its frontier */
 	land *= mix(vec3(1.0), wash.rgb / max(max(wash.r, wash.g), max(wash.b, 0.05)) * 1.12, border * 0.62 * wash.a);

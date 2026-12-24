@@ -246,7 +246,8 @@ void main() {
 	float other = smoothstep(0.02, 0.30, length(round_ - nation));
 	/* a river is water with land close all round it */
 	float stream = smoothstep(0.30, 0.55, w2.a) * smoothstep(0.30, 0.60, w3.a);
-	vec3 n = normalize(vN);
+	/* the ground is let down to the box's edge and up again past it: a bank that must not catch the light */
+	vec3 n = normalize(mix(vec3(0.0, 1.0, 0.0), normalize(vN), smoothstep(3.0, 16.0, abs(in_))));
 #if LOOK == 1
 	float soft = 0.0;
 #ifdef PAINTED

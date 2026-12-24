@@ -56,8 +56,8 @@
 					float dash = smoothstep(0.30, 0.42, abs(fract(atan(p.y, p.x) * 20.0 / 6.2831853) - 0.5) * 2.0);
 					float ring = (1.0 - smoothstep(w * 0.6, w * 1.5, abs(d - 0.80))) * dash;
 					float tents = max(max(tent(p, vec2(-0.17, 0.02), 0.115, w), tent(p, vec2(0.15, 0.13), 0.095, w)), max(tent(p, vec2(0.09, -0.19), 0.105, w), tent(p, vec2(-0.09, 0.30), 0.075, w)));
-					float fill = (1.0 - smoothstep(0.35, 0.80, d)) * 0.13;
-					float a = max(fill, max(ring * 0.50, tents * 0.78));
+					float fill = (1.0 - smoothstep(0.35, 0.80, d)) * 0.08;
+					float a = max(fill, max(ring * 0.30, tents * 0.66));
 					gl_FragColor = vec4(mix(vTint, line, max(ring, tents)), a);
 					#include <colorspace_fragment>
 					return;

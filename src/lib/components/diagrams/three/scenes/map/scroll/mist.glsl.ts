@@ -53,7 +53,7 @@ vec3 mistLand(vec2 s, float px, float t, float h, vec3 n, float ink, float field
 	vec3 tint = wash.rgb / max(max(wash.r, wash.g), max(wash.b, 0.05));
 	vec3 aura = mix(c * mix(vec3(1.0), tint, 0.62), c * 0.92 + wash.rgb * 0.24, night);
 	c = mix(c, aura, wash.a * mix(0.55, 1.0, smoothstep(0.03, 0.26, px)));
-	c = mix(c, mix(rock, plain, uCalm * 0.30), smoothstep(0.12, 0.70, mass) * 0.92);
+	c = mix(c, mix(rock, plain, uCalm * mix(0.50, 0.30, night)), smoothstep(0.12, 0.70, mass) * 0.92);
 	c *= mix(mix(cool, warm, lit), mix(vec3(0.99), warm, night * 0.55), uCalm * 0.36);
 	/* the rock's own grain, a breath of it */
 	c *= 1.0 - (1.0 - uCalm) * ink * mix(0.34, 0.22, night) * smoothstep(0.1, 0.6, mass);

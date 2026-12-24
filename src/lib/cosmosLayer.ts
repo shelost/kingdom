@@ -2496,7 +2496,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 				ec.lineWidth = 0.55 * hair;
 				ec.stroke(path2d(samhanLines.cuts));
 			}
-			if (everySite) {
+			/* the scroll's shader finds a frontier by where the colour turns, so a province's seam would pass for one */
+			if (everySite && !scroll) {
 				ec.strokeStyle = pal.ink;
 				ec.lineWidth = 0.5 * hair;
 				ec.globalAlpha = 0.32;
