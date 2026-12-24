@@ -89,7 +89,7 @@ void main() {
 	k.b = max(k.b, sketch * 0.6);
 	/* the same green woods lie on the sketch's hills */
 	float hill = texture2D(uSketch, down).g * (1.0 - lay);
-	k.g = max(k.g, hill * smoothstep(0.30, 0.62, sFbm(s * 0.33 + 5.0)));
+	k.g = max(k.g, hill * mix(smoothstep(0.30, 0.62, sFbm(s * 0.33 + 5.0)), 0.42 * smoothstep(0.25, 0.7, sFbm(s * 0.05 + 5.0)), smoothstep(0.18, 0.5, px)));
 	vec4 paint = texture2D(uPaint, vUv2);
 	float land = paint.a;
 	vec3 nation = paint.rgb / max(paint.a, 0.02);

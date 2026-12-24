@@ -37,7 +37,9 @@ vec3 scrollGround(vec2 s, float px, float ink, float field, float wood, float ma
 	vec3 tint = wash.rgb / max(max(wash.r, wash.g), max(wash.b, 0.05));
 	/* close in, the paper and the fields speak; from afar, whose land it is does */
 	wash.a *= mix(0.40, 1.35, smoothstep(0.03, 0.26, px));
-	vec3 stained = mix(c * mix(vec3(1.0), tint, 0.92), c * 0.8 + wash.rgb * 0.22, night);
+	/* and the paper under a cool wash is bleached a little, or blue on cream turns to mud */
+	vec3 bleached = c * mix(vec3(1.0), vec3(1.0, 1.02, 1.09), clamp(tint.b - tint.r, 0.0, 0.5) * 2.0);
+	vec3 stained = mix(bleached * mix(vec3(1.0), tint, 0.92), c * 0.8 + wash.rgb * 0.22, night);
 	c = mix(c, stained, wash.a * (1.0 - 0.45 * f.a));
 	/* mist: paper left bare round a mountain's foot */
 	float mist = smoothstep(0.02, 0.30, mass) * (1.0 - smoothstep(0.35, 0.85, mass));
