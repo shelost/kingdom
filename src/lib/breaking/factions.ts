@@ -221,7 +221,7 @@ export const FACTIONS: Faction[] = [
 		shortEn: 'No treaty, no Western learning',
 		shortKo: '조약도 서학도 안 된다',
 		stops: [
-			{ year: 1876, x: 7, y: 20 }
+			{ year: 1876, x: 6, y: 25 }
 		],
 		home: 0,
 		whyEn: 'The far end of the old order. Japan and the West are one enemy, and Confucian rule is the thing to save.',
@@ -316,7 +316,7 @@ export const FACTIONS: Faction[] = [
 		shortKo: '산에서 일본과 싸운다',
 		stops: [
 			{ year: 1895, x: 18, y: 6 },
-			{ year: 1907, x: 36, y: 5 }
+			{ year: 1907, x: 39, y: 5 }
 		],
 		home: 1,
 		whyEn: 'In 1895 they are Confucian scholars defending the topknot and the queen. After 1907 the disbanded soldiers join, and the fight is for the country more than the old order.',

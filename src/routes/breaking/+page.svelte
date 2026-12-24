@@ -40,7 +40,7 @@
 		if (!picked || innerWidth >= 900) return;
 		requestAnimationFrame(() => {
 			const y = panel?.getBoundingClientRect().top ?? 0;
-			if (y > innerHeight * 0.65) scrollBy({ top: y - innerHeight * 0.55, behavior: 'smooth' });
+			if (y > innerHeight * 0.5) scrollBy({ top: y - innerHeight * 0.45, behavior: 'smooth' });
 		});
 	}
 
