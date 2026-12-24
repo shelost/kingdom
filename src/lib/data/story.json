@@ -10000,7 +10000,7 @@
 						"ratio": 3.333,
 						"tone": "#b45309",
 						"at": "A fine young man… what is your name?",
-						"alt": "Prince Euija crouches beside the soaked nameless boy on the White River bank, giving him the name Gyebek",
+						"alt": "Prince Euija crouches beside the soaked nameless boy on the White River bank and asks his name",
 						"prompt": "Cinematic historical illustration of Prince Euija in fine robes crouching beside a soaked, exhausted teenage boy on the muddy bank of the wide White River below Sabi, clan barges in the distance, the prince smiling as he grants the nameless boy the name Gyebek, warm late-afternoon light on the water, Three Kingdoms of Samhan / Tang era (632), scene: The Eight Great Clans — the naming of Gyebek, painterly digital art, dramatic natural light, rich period costume, no modern elements, no text, no watermark, --ar 3:2 --stylize 250",
 						"refs": [
 							"/ch_gyebek.png",
@@ -10079,8 +10079,8 @@
 						"id": "gyebek-seq-name",
 						"ratio": 1.778,
 						"tone": "#e08a2e",
-						"at": "How about — “Gyebek”?",
-						"alt": "Dutch two-shot: gray-robed Euija naming a kneeling boy in wet white hanbok",
+						"at": "Stand on it for me?",
+						"alt": "Dutch two-shot: gray-robed Euija over a kneeling boy in wet white hanbok",
 						"refs": [
 							"/ch_gyebek_boy.png",
 							"/ch_buyeo_euija.png",
@@ -10624,7 +10624,7 @@
 						"id": "naming-edict",
 						"ratio": 2,
 						"tone": "#e08a2e",
-						"at": "Do you accept my royal edict",
+						"at": "still wearing the crown",
 						"alt": "Dawn on the bank: Euija in a grey robe and the stolen crown stands over the kneeling boy, the pale stag in the reeds behind him",
 						"prompt": "HEEWON STYLE. 2:1 still, composed for a 2:1 letterbox crop. LOW ANGLE TWO-SHOT at sunrise on the riverbank, from the boy's eye level. ONE device: the vertical of Euija standing against the bright break of dawn. Euija in a plain grey robe, hood down, wears the Baekje king's black-silk crown with twin gold flame ornaments, one hand held out palm-down over the boy, half-grinning, half-solemn; the soaked boy in white kneels on the mud at the lower right looking up at him, stunned, lips parted. Behind Euija, among tall reeds, the pale stag stands watching, antlers catching the light. Low amber #e08a2e sunrise key from behind the reeds to the side, raking across both faces and the crown. Dark reeds out of focus in the foreground. Watercolor dawn, webtoon faces. CANON — BUYEO EUIJA — FACE ONLY from attached /ch_buyeo_euija.png; ignore the portrait's clothing and dress exactly as \"Dress\" below (invent a new pose). Look: Broad, bearded king; black hair in a topknot with a yellow-gold headband whose tails trail; heavy brows, cynical eyes. Dress: DISGUISE: the same face, beard and yellow-gold headband as the attached portrait, but dressed only in a plain undyed GREY hemp robe with a deep GREY hood pulled up over the topknot, a rope belt, straw sandals. No crimson, no gold trim, no armor, no jewelry. A prince badly pretending to be nobody. Demeanor: Licensed wit: drinks, smirks, slumps on the throne, speaks in polished aphorisms. Fatalist. #e08a2e as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. Never: heroic battle pose; smiling innocence. | GYEBEK — FACE ONLY from attached /ch_gyebek_boy.png; ignore the portrait's clothing, headgear, jewelry and hair styling — dress exactly as \"Now\" below (invent a new pose). Now: Boyhood (ch_gyebek_boy): a thin nameless river boy of about thirteen, barefoot, in a plain undyed WHITE hemp shirt and trousers with a rope belt; short-to-medium loose black hair, no topknot, no cap, no headband, no scarf, no armor; flat, watchful, unblinking eyes. Demeanor: Says little. Counts under his breath. Grim, tired, absolutely decided; never smiles in a fight. Rose from a nameless White River boy to 백승계백 (Hundred-Victories Gyebek); by Hwangsanbeol the taverns argue he is the stronger blade than Yushin, and one-to-one he is: twenty-five years younger, faster, never beaten in single combat. Rides low and coiled, like he fights. #d9b13a as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo. Never: curved blade, katana or tsuba (ignore the sword drawn on his portrait); forward textbook grip once the fight starts; yellow metal cuirass; smiling in battle. | SINROK (신록, guardian deer of Baekje, guide of onjo and biryu) — attached board /obj_sinrok.png: Pale white-gold stag with tall branching antlers — match the board's animal, but ignore its glow outline: light catches the antlers and coat as real light. Owned by no one; leads the brothers south and stays with Onjo. | PLACE White River (백강 (금강 하구)) — attached board /pl_white_river.png; keep this exact architecture and ground. | COSTUME CHARTS (attached): cut, collar, sleeve, sash, trouser and skirt shapes of every Samhan figure follow the chart for their kingdom; it is a style chart, so ignore its labels, captions, maps, poses and faces. Named people keep their portrait face and colours; extras and soldiers dress like the chart (a commoner like its commoners, an official like its officials, a soldier like its soldiers). Baekje: attached /ref_hanbok_baekje_gaya.png. HEEWON STYLE: a Korean WEBTOON figure painted into a hand-painted WATERCOLOR-AND-OIL world, in a SIMPLE, MINIMAL, ICONIC layout — the benchmark is a lone man in magenta silk walking down a storm-lit grass ridge toward his tied horse with an empty saddle: one diagonal, two subjects, half the frame storm sky, one cloud-break. FIGURES are webtoon / anime: clean digital-ink linework, simplified webtoon faces with expressive eyes, the face and hands keep that clean ink line, but the body and garments are PAINTED, never digitally shaded — broad loaded brushstrokes and dry-brush drag that follow each fold, the shading stepped in three or four painted value planes with soft broken edges, paper-and-canvas grain running right across the silk — no skin pores, no photographic detail, not photoreal, never a smooth airbrushed gradient, never a 3D render (2.5D, see FORM). THE WORLD is WATERCOLOR FIRST, OIL SECOND: skies and ground in granulated wet-in-wet washes and short broken-colour dabs (Turner), dry-brush grass, dust and stone texture, soft bleeding edges, faint paper grain; the accent colour of the scene blooms into the wash near one frame edge and the frame edges dissolve into bare paper; oil only deepens the darks with rich umber-indigo glazes and adds a touch of impasto on the brightest highlight. INTERIORS AND NIGHT SCENES are the webtoon figure painted into a European OLD-MASTER CANVAS — a Renaissance / Baroque TENEBRIST oil painting (Caravaggio, Georges de La Tour, Rembrandt): broken-colour brushwork, glazed umber-to-black darks, sfumato falloff, a touch of impasto on the brightest highlight, over faint watercolor blooms and paper grain; walls, timber, stone, drapery and tables pulled out of the darkness by the one lamp, window or shaft. The same oil-on-canvas texture covers EVERYTHING in the frame, the figures’ silk included — mottled plaster, gritty stone, brushed robes — so the webtoon figures sit INTO that painted space, lit by the same key and sharing its shadows, never pasted onto a flat backdrop. LAYOUT is MINIMAL AND ICONIC, staged like a Romanticist painting (Friedrich, Turner, Delacroix, Géricault): ONE device carries the frame (a ridge diagonal, a road, a waterline, a hall axis, a table ring, a gate) with ONE or TWO subjects placed on the thirds; at least half the frame is quiet negative space (storm sky, empty field, dark floor, bare wall); distant detail stays tiny and dissolving (a line of banners or roofs in haze); no crowds, no clutter, nothing competing with the subject. Heroic diagonal or pyramid, small figures against a sublime sky or vast field, or a bold worm’s-eye / straight-down angle. BLOCKING IS THE RELATIONSHIP: when two people share a frame, the still reads like a history painting with the faces covered — who stands higher and who kneels, the distance or contact between them, whose hand rests on whom, where each one looks (at each other, past each other, the same way), and how their cast shadows meet on the wall or floor; one gesture between them carries the whole bond. LIGHT is movie tenebrism at full strength: 70–85% of the frame sinks into deep painted shadow (oil-glazed umber, indigo, black), an extreme value range with near-white highlights right beside inky black and almost no middle grey; big dark masses (storm cloud, shadowed slope, umber room, black floor) against ONE bright break — a single cloud-break, low sun shaft, lamp or window — that lands on the subject; inky darks right beside small near-white highlights, few middle greys in the subject; ONE hard directional key carves the subject out of the dark. FORM IS 2.5D — drawn webtoon line on the outside, sculpted painted volume on the inside (the interior benchmark: a bearded emperor in yellow silk standing at a stone relief, under-lit by an oil lamp set on the floor beside the lens, palm on the carved horse, his shadow climbing the wall): the key is a PRACTICAL light IN or just outside the frame, CLOSE to the subject, RAKING ACROSS the surfaces the camera sees from below or from the side — never from behind them. So every silk fold protrudes, built the way an oil painter builds it: the lit side of each fold laid in with one opaque loaded stroke, the turn into shadow a crisp painted edge, the shadow side a thin transparent umber glaze with a little warm floor-light dragged into it, brush direction following the fold; gold thread and the brightest ridges flicked in with impasto; cheekbones, beard, knuckles, armor plates and horse muscle are painted the same way. The subject is large in frame (medium or closer, worm’s-eye or low three-quarter) so the folds resolve, and the light falls off into black across the body — that falloff is the darkness. Never a garment filled with one flat colour; never a subject backlit into a flat silhouette with only an edge line (if the camera is behind someone, the key still comes from the side and models their back and shoulder); never a wall flat to the lens — walls and floors recede at an angle so cast shadows can climb them. A thin edge of the same real light may graze the far side of the silhouette to lift it off the background (never a glow outline); long raking shadows. TEXTURE IS TACTILE RELIEF — the raking key exists to reveal it: thick oil impasto that stands up off the canvas on the lit side of every surface, loaded-brush and palette-knife ridges the eye can almost touch. Cloth: heavy silk in deep ridged folds, raised gold embroidery and brocade threads catching pin-point specular, quilted collars, layered sleeves with real thickness, beads and pins as small sculpted volumes. Buildings and ground just as sculpted: carved, weathered timber grain on pillars and brackets, every giwa roof tile and end-cap a rounded relief with its own shadow, rough-cut stone blocks, cracked lime plaster, lattice in deep relief throwing crisp little shadows, packed earth with grit and footprints. Never a smooth flat wall, never a plain colour-fill robe. Default hour is dusk, night, storm or pre-dawn — never flat overcast, never even daylight, never a bright open sky filling the frame. DEPTH is three planes in every still: a dark out-of-focus FOREGROUND shape near the lens (shoulder, rein, post, grass, smoke) framing the shot; the subject razor-sharp in the MIDGROUND; the BACKGROUND melting into soft wash and atmospheric haze, with round painted BOKEH discs wherever small lights sit behind the subject (lamps, torches, embers, sparks, rain, wet highlights). Shallow depth of field, overlapping shapes and receding haze so the frame goes back in space — never flat, never every plane in equal focus. SEPARATION: subject and background never share a value — the lit subject sits in the one pool of light and everything behind it drops three or more steps to near-black (or, reversed, a dark figure against the single bright opening); foreground shapes almost black; the eye lands on the subject first. SHOT VARIETY AND NEGATIVE SPACE: across a set of stills alternate INTIMATE CLOSE-UPS (faces and hands filling the frame, the background a dark blur) with FAR WIDES (the figures small in a lower corner or third, 60% or more of the canvas left as quiet negative space — black hall, night sky, dark water, bare wall — that makes the small lit figures strike). RENAISSANCE CANVAS, CARTOON FIGURES: the world is composed and painted like a Renaissance / Baroque master (Leonardo’s sfumato, Titian’s glazes, Raphael’s pyramids, Caravaggio’s darkness), but every face stays a clean-lined webtoon / anime face — big expressive eyes, simple nose and mouth, smooth cel-like skin with one or two shadow tones — never photographic skin, pores or realistic facial anatomy. COLOR SYMBOLISM reads at a glance: each kingdom's colour lives in its banners and cloth (Silla blue, Baekje yellow, Goguryeo red, Tang vermilion and gold), each named person's hex in the key light on them, and the rest of the frame stays desaturated umber, slate and black so those few colours sing. FACES stay drawn: match the attached portrait's line weight, eye shape and simplification exactly — if a face starts to read as a photograph, flatten it back to ink line and wash; extras are drawn the same way, never photographic. HORSES are drawn to be admired: the whole body readable, arched neck, deep chest, round haunch, clean legs in a true gait, muscle modelled by the key with a bright edge along the topline. 2.5D painterly cinema — drawn webtoon faces, everything else brushed with visible strokes and canvas grain — not photoreal, not live-action, not a smooth digital airbrush or 3D render, not flat cel fill. Same film stock every still: a CAMERA in a real Korean place — anamorphic 2:1 movie frame, shallow DOF, creamy bokeh, rack-focus, film grain, crushed blacks, ONE hard key, long shadows, tenebrism. MOVIE FRAME of the scene a DP could stand in — NEVER a graphic poster, split-screen collage, 3D architectural visualization, black-triangle overlay, spotlight cone deleting the landscape, or neon outline. NO halo, bloom, glow aura, rim-aura, emissive skin, or god-ray envelope around people — character hex is the color of REAL LIGHT in the dark (key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a floor reflection), never a body halo, never magic outline, never neon-painting the figure. FACE ONLY from the attached portrait — silk/hanbok may match; NEVER copy the portrait stance, clasped hands, 3/4 fashion lineup, or a standing clone. Invent a new DRAMATIC body every still (mid-stride, kneel, full-draw, turn, tumble, lean, count, dutch, worm’s-eye, lower-third). CINEMATOGRAPHY: name the shot — dutch angle, worm’s-eye, crane, over-shoulder, rack focus, shallow DOF / bokeh, chiaroscuro, mise-en-scène, long-shadow key. HIGH CONTRAST: crushed blacks + one hard key / long shadows / tenebrism — not even daylight wash, not a flat tourist postcard. ICONIC MINIMAL means one architectural device a lens can see (road, column, waterline, gate, hall axis) plus empty negative space — not deleting the world. COLOR SYMBOLISM: hex tints the hard key / catchlight / bounce — NEVER a glow aura, NEVER recolor the attached portrait’s garments (Sosuno stays dusty-rose hanbok, Geumwa stays red-burgundy court silk, not gold paint). FACE AND CLOTHES match the attached ch_*.png. One of each named person — NEVER clone or duplicate a character. People stand on packed earth at a well RIM — NEVER inside the well shaft. Jumong is fun-loving and laid-back: grin, laugh, wink, easy eyes — not a grim founder mask. BATTLE ARMOR: metallic GRAY steel lamellar (attached steel-armor ref); cloth peeks in the character hex — not gold-painted plate, not glowing armor, not a standing armor catalog. RING-POMMEL SWORDS: one-handed hip 환두대도 from attached sw_bidam.png — handle:blade 1:3; order is RING (pommel at heel of fist) → short grip → thin gold collar → long blade → point. Never reverse handle and blade. Never a tsuba disc in the middle. Never taller than the person. sword_*.png is a pommel ECU only — do not attach it on full-blade stills. Ignore swords on face portraits. Two people = two garment-true figures against crushed black. Real Korean architecture or a locked dark room. No army. No readable text. No watermark. Copy: dynamic poses in a mythology-scale layout; dramatic poses in a mythology-scale one-device layout; one hard key / chiaroscuro; one gesture in empty space — iconic and simple. Never: white / pale studio void as a room; earth places stay real buildings, not color-plane furniture; no pasted portrait pose — new body every still; no floating logo — still must be a movie frame of the scene; unrealistic layout, reptitive; real bottle-shaped Cheomseongdae plus a story beat.",
 						"refs": [
@@ -13101,36 +13101,12 @@
 					},
 					{
 						"kind": "flashback",
-						"title": "The edict · 왕명",
+						"title": "The bank · 강둑",
 						"blocks": [
 							{
 								"kind": "p",
 								"html": "When he woke on the bank, the man in the grey hood was still wearing the crown.",
 								"ko": "강가에서 눈을 떴을 때, 회색 두건의 사내는 아직 왕관을 쓰고 있었다."
-							},
-							{
-								"kind": "dialogue",
-								"person": "euija",
-								"en": [
-									"First, a surname.",
-									"How about… Buyeo?"
-								],
-								"lines": [
-									"먼저 성부터.",
-									"부여… 어떠냐?"
-								]
-							},
-							{
-								"kind": "dialogue",
-								"person": "gyebek",
-								"en": [
-									"Buyeo…",
-									"Is that not the royal surname? How can you…"
-								],
-								"lines": [
-									"부여…",
-									"그건 왕실의 성이 아닙니까? 어떻게…"
-								]
 							},
 							{
 								"kind": "p",
@@ -13141,87 +13117,42 @@
 								"kind": "dialogue",
 								"person": "euija",
 								"en": [
-									"I’ll say it again.",
-									"Do you accept my royal edict…?"
+									"There’s a square of sand in my father’s yard today. Every house has a boy to stand on it.",
+									"I’ve got nobody. Stand on it for me?"
 								],
 								"lines": [
-									"다시 말하마.",
-									"내 왕명을 받겠느냐…?"
+									"오늘 아버지 마당에 모래판이 선다. 가문마다 세울 아이가 있지.",
+									"나는 아무도 없다. 대신 서 주겠느냐?"
 								]
-							},
-							{
-								"kind": "p",
-								"html": "Gyebek does not answer. He has never been given anything he did not have to pay back.",
-								"ko": "계백은 대답하지 못한다. 갚지 않아도 되는 걸 받아 본 적이 없다."
-							},
-							{
-								"kind": "dialogue",
-								"chip": "#e08a2e",
-								"lines": [
-									"이제 이름도 있어야겠지.",
-									"계는 지극함이요, 백은 고귀함이라.",
-									"“계백”. 어떠냐?",
-									"계백… 지극히 고귀한 사내에게만 어울리는 이름이지."
-								],
-								"en": [
-									"Now you’ll need a name as well.",
-									"Gye, for Utmost. Bek, for Nobility.",
-									"How about — “Gyebek”?",
-									"Gyebek… a name only for men of the utmost nobility."
-								],
-								"person": "euija"
-							},
-							{
-								"kind": "dialogue",
-								"person": "euija",
-								"en": [
-									"Gyebek, would you like to serve a higher purpose?"
-								],
-								"lines": [
-									"계백, 더 큰 뜻을 섬겨 보겠느냐?"
-								]
-							},
-							{
-								"kind": "dialogue",
-								"chip": "#8a6f3f",
-								"lines": [
-									"…그 이름이 마음에 드십니까, 제가 마음에 드십니까?"
-								],
-								"en": [
-									"…Do you like the name, or do you like me?"
-								],
-								"person": "gyebek"
-							},
-							{
-								"kind": "dialogue",
-								"chip": "#e0b155",
-								"lines": [
-									"…보통은 그런 걸 안 묻는데."
-								],
-								"en": [
-									"…People don’t usually ask that."
-								],
-								"person": "euija"
-							},
-							{
-								"kind": "dialogue",
-								"chip": "#8a6f3f",
-								"lines": [
-									"저는 물어야 압니다."
-								],
-								"en": [
-									"I have to ask, or I do not know."
-								],
-								"person": "gyebek"
 							},
 							{
 								"kind": "dialogue",
 								"person": "gyebek",
 								"en": [
-									"Yes."
+									"I have to give the burner back first."
 								],
 								"lines": [
-									"예."
+									"향로부터 돌려줘야 합니다."
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "euija",
+								"en": [
+									"Ha! And then?"
+								],
+								"lines": [
+									"하! 그다음엔?"
+								]
+							},
+							{
+								"kind": "dialogue",
+								"person": "gyebek",
+								"en": [
+									"Then yes."
+								],
+								"lines": [
+									"그다음엔, 예."
 								]
 							}
 						]
@@ -13230,10 +13161,33 @@
 						"kind": "dialogue",
 						"person": "herald",
 						"en": [
-							"— Buyeo Gyebek!"
+							"— …",
+							"Your Highness. There is no name here."
 						],
 						"lines": [
-							"— 부여 계백!"
+							"— …",
+							"저하. 여기 이름이 없사옵니다."
+						],
+						"chip": "#8d8d95"
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Then read what’s there."
+						],
+						"lines": [
+							"있는 대로 읽어라."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "herald",
+						"en": [
+							"— A boy!"
+						],
+						"lines": [
+							"— 아이 하나!"
 						],
 						"chip": "#8d8d95"
 					},
@@ -13241,33 +13195,14 @@
 						"kind": "card",
 						"person": "gyebek",
 						"look": "boy",
-						"caption": "A boy with no name until a prince lent him one. He means to pay it back.",
-						"ko": "왕자가 이름을 빌려주기 전까지 이름이 없던 아이. 그는 그 빚을 갚을 작정이다.",
+						"caption": "An eel boy with no name and no house. He gave his word once, and went to the bottom of a river to keep it.",
+						"ko": "이름도 집안도 없는 장어 파는 아이. 약조를 한 번 했고, 그걸 지키러 강바닥까지 내려갔다.",
 						"still": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/intro/gyebek-boy--prince-euija.jpg?v=1794205276536"
 					},
 					{
-						"kind": "hanja",
-						"chars": [
-							{
-								"char": "階",
-								"gloss": "섬돌 계",
-								"meaning": "step; rung; rank"
-							},
-							{
-								"char": "伯",
-								"gloss": "맏 백",
-								"meaning": "eldest; lord"
-							}
-						],
-						"name": "Gyebek",
-						"ko": "계백",
-						"note": "A rung and an elder. A man with no clan, named for a ladder.",
-						"noteKo": "섬돌 하나, 맏이 하나. 가문 없는 사내가 사다리의 이름을 달았다."
-					},
-					{
 						"kind": "p",
-						"html": "The yard says the surname back to itself, louder each time. A royal name on an eel boy. At the edge of the sand the Jinmo boy goes the colour of his burner.",
-						"ko": "마당이 그 성을 되뇐다. 한 번 할 때마다 더 크게. 장어 소년에게 왕실의 성이라니. 모래판 가장자리에서 진모 도령의 얼굴이 제 향로 빛이 된다."
+						"html": "The yard laughs. A whole kingdom to pick from, and the crown prince has brought an eel boy with no name. At the edge of the sand the Jinmo boy goes the colour of his burner.",
+						"ko": "마당이 웃는다. 온 나라에서 고를 수 있는데, 태자가 데려온 건 이름도 없는 장어 소년이다. 모래판 가장자리에서 진모 도령의 얼굴이 제 향로 빛이 된다."
 					},
 					{
 						"kind": "p",
@@ -13649,8 +13584,8 @@
 					},
 					{
 						"kind": "scene",
-						"label": "After the Name",
-						"ko": "이름 이후",
+						"label": "After the Sand",
+						"ko": "모래판 이후",
 						"weather": "dusk",
 						"jump": {
 							"en": "The Years After…",
@@ -13719,8 +13654,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "<b>Eight houses. Eight boys on the sand. And one with a borrowed name…!</b>",
-						"ko": "<b>여덟 가문. 모래판의 아이 여덟. 그리고 이름을 빌린 아이 하나…!</b>"
+						"html": "<b>Eight houses. Eight boys on the sand. And one with no name at all…!</b>",
+						"ko": "<b>여덟 가문. 모래판의 아이 여덟. 그리고 이름도 없는 아이 하나…!</b>"
 					}
 				],
 				"place": "sabi"
@@ -14291,7 +14226,7 @@
 					{
 						"kind": "p",
 						"html": "The Jinmo boy bows to the steps and looks straight past the Hae boy, to the edge of the sand, where the crown prince’s nobody is waiting.",
-						"ko": "진모 도령이 계단을 향해 절하고는, 해씨 소년 너머 모래판 가장자리를 똑바로 본다. 태자의 이름 없던 아이가 기다리는 곳이다."
+						"ko": "진모 도령이 계단을 향해 절하고는, 해씨 소년 너머 모래판 가장자리를 똑바로 본다. 태자의 이름 없는 아이가 기다리는 곳이다."
 					},
 					{
 						"kind": "p",
@@ -14444,49 +14379,29 @@
 					},
 					{
 						"kind": "p",
-						"html": "Last on the sand are the Jinmo boy and the crown prince’s nobody. For five days the Jinmo boy has been telling the steps what he’ll do to a peasant, and now the peasant has a royal surname, and the steps want to see.",
-						"ko": "모래판의 마지막 판은 진모 도령과, 태자의 이름 없던 아이다. 진모 도령은 닷새 내내 천한 놈을 어떻게 해 주겠다고 섬돌에다 떠벌렸는데, 이제 그 천한 놈한테 왕실 성이 붙었으니, 섬돌은 구경하고 싶어 죽겠다."
+						"html": "Last on the sand are the Jinmo boy and the crown prince’s nobody. For five days the Jinmo boy has been telling the steps what he’ll do to a peasant, and now the peasant is standing for the crown prince, and the steps want to see.",
+						"ko": "모래판의 마지막 판은 진모 도령과, 태자의 이름 없는 아이다. 진모 도령은 닷새 내내 천한 놈을 어떻게 해 주겠다고 섬돌에다 떠벌렸는데, 이제 그 천한 놈이 태자를 대신해 서 있으니, 섬돌은 구경하고 싶어 죽겠다."
 					},
 					{
 						"kind": "dialogue",
 						"person": "jinmoboy",
 						"en": [
-							"Buyeo. BUYEO.",
-							"You got that name off a drunk on a riverbank, eel boy. I’ll hand it back to him in pieces."
+							"‘A boy.’ A BOY.",
+							"The herald hadn’t even got anything to call you, eel boy. What’ll they put on your grave? ‘Eels’?"
 						],
 						"lines": [
-							"부여. 부여라구.",
-							"강가서 술 취한 놈한테 얻은 이름이잖여, 장어 새끼야. 조각내서 돌려줄 겨."
+							"‘아이 하나’. 아이 하나라구!",
+							"전령두 널 부를 말이 없더라, 장어 새끼야. 니 무덤엔 뭐라구 적냐? ‘장어’?"
 						]
 					},
 					{
 						"kind": "dialogue",
 						"person": "gyebek",
 						"en": [
-							"It was given."
+							"I am not dead."
 						],
 						"lines": [
-							"받은 것이오."
-						]
-					},
-					{
-						"kind": "dialogue",
-						"person": "jinmoboy",
-						"en": [
-							"…What?"
-						],
-						"lines": [
-							"……뭐?"
-						]
-					},
-					{
-						"kind": "dialogue",
-						"person": "gyebek",
-						"en": [
-							"You said I got it. It was given. That is different."
-						],
-						"lines": [
-							"얻었다고 했소. 받은 것이오. 다르오."
+							"죽지 않았소."
 						]
 					},
 					{
@@ -14568,8 +14483,253 @@
 					},
 					{
 						"kind": "p",
-						"html": "Then someone in the crowd starts the old chant, the one every house in Sabi knows by heart, because a royal name has just won on the sand. Eraha is the old Baekje word for king.",
-						"ko": "그때 군중 속 누군가가 옛 구호를 시작한다. 사비의 집이라면 어디나 외우는 구호다. 방금 왕실의 성이 모래판에서 이겼으니까. 어라하는 백제의 옛말로 임금이다."
+						"html": "He comes down the steps in his new robe and walks straight across the chalk, which nobody does. The yard goes quiet.",
+						"ko": "그가 새 옷을 입은 채 계단을 내려와 분필 선을 그대로 밟고 넘어온다. 아무도 하지 않는 짓이다. 마당이 조용해진다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Who’s your mother, boy?"
+						],
+						"lines": [
+							"어머니가 누구시냐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"I have none, Your Highness."
+						],
+						"lines": [
+							"안 계십니다, 저하."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"And your clan?"
+						],
+						"lines": [
+							"가문은?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"None."
+						],
+						"lines": [
+							"없습니다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Euija knew that already. He heard it on a mudbank at night. He wants the steps to hear it.",
+						"ko": "의자는 이미 아는 대답이다. 한밤중 뻘밭에서 들었다. 섬돌이 듣게 하려는 것이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"First, a surname.",
+							"How about… Buyeo?"
+						],
+						"lines": [
+							"먼저 성부터.",
+							"부여… 어떠냐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"Buyeo…",
+							"Is that not the royal surname? How can you…"
+						],
+						"lines": [
+							"부여…",
+							"그건 왕실의 성이 아닙니까? 어떻게…"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"I’ll say it again.",
+							"Do you accept my royal edict…?"
+						],
+						"lines": [
+							"다시 말하마.",
+							"내 왕명을 받겠느냐…?"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Gyebek does not answer. He has never been given anything he did not have to pay back.",
+						"ko": "계백은 대답하지 못한다. 갚지 않아도 되는 걸 받아 본 적이 없다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e08a2e",
+						"lines": [
+							"이제 이름도 있어야겠지.",
+							"계는 지극함이요, 백은 고귀함이라.",
+							"“계백”. 어떠냐?",
+							"계백… 지극히 고귀한 사내에게만 어울리는 이름이지."
+						],
+						"en": [
+							"Now you’ll need a name as well.",
+							"Gye, for Utmost. Bek, for Nobility.",
+							"How about — “Gyebek”?",
+							"Gyebek… a name only for men of the utmost nobility."
+						],
+						"person": "euija"
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Gyebek, would you like to serve a higher purpose?"
+						],
+						"lines": [
+							"계백, 더 큰 뜻을 섬겨 보겠느냐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"lines": [
+							"…그 이름이 마음에 드십니까, 제가 마음에 드십니까?"
+						],
+						"en": [
+							"…Do you like the name, or do you like me?"
+						],
+						"person": "gyebek"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e0b155",
+						"lines": [
+							"…보통은 그런 걸 안 묻는데."
+						],
+						"en": [
+							"…People don’t usually ask that."
+						],
+						"person": "euija"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"lines": [
+							"저는 물어야 압니다."
+						],
+						"en": [
+							"I have to ask, or I do not know."
+						],
+						"person": "gyebek"
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"Yes."
+						],
+						"lines": [
+							"예."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "herald",
+						"en": [
+							"— Buyeo Gyebek!"
+						],
+						"lines": [
+							"— 부여 계백!"
+						],
+						"chip": "#8d8d95"
+					},
+					{
+						"kind": "card",
+						"person": "gyebek",
+						"look": "boy",
+						"caption": "A boy with no name until a prince lent him one. He means to pay it back.",
+						"ko": "왕자가 이름을 빌려주기 전까지 이름이 없던 아이. 그는 그 빚을 갚을 작정이다."
+					},
+					{
+						"kind": "hanja",
+						"chars": [
+							{
+								"char": "階",
+								"gloss": "섬돌 계",
+								"meaning": "step; rung; rank"
+							},
+							{
+								"char": "伯",
+								"gloss": "맏 백",
+								"meaning": "eldest; lord"
+							}
+						],
+						"name": "Gyebek",
+						"ko": "계백",
+						"note": "A rung and an elder. A man with no clan, named for a ladder.",
+						"noteKo": "섬돌 하나, 맏이 하나. 가문 없는 사내가 사다리의 이름을 달았다."
+					},
+					{
+						"kind": "p",
+						"html": "The yard says the surname back to itself, louder each time. A royal name on an eel boy.",
+						"ko": "마당이 그 성을 되뇐다. 한 번 할 때마다 더 크게. 장어 소년에게 왕실의 성이라니."
+					},
+					{
+						"kind": "dialogue",
+						"person": "jinmoboy",
+						"en": [
+							"Buyeo. BUYEO.",
+							"You got that name for holding still, eel boy."
+						],
+						"lines": [
+							"부여. 부여라구.",
+							"가만히 버티구 얻은 이름이잖여, 장어 새끼야."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"It was given."
+						],
+						"lines": [
+							"받은 것이오."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "jinmoboy",
+						"en": [
+							"…What?"
+						],
+						"lines": [
+							"……뭐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"You said I got it. It was given. That is different."
+						],
+						"lines": [
+							"얻었다고 했소. 받은 것이오. 다르오."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Then someone in the crowd starts the old chant, the one every house in Sabi knows by heart, because a royal name has just been given on the sand. Eraha is the old Baekje word for king.",
+						"ko": "그때 군중 속 누군가가 옛 구호를 시작한다. 사비의 집이라면 어디나 외우는 구호다. 방금 모래판에서 왕실의 성이 내려졌으니까. 어라하는 백제의 옛말로 임금이다."
 					},
 					{
 						"kind": "dialogue",
@@ -146007,11 +146167,11 @@
 						"chip": "#e08a2e",
 						"lines": [
 							"…그 이름은 과인이 지어낸 것이다.",
-							"갯벌에 선 왕자였을 때."
+							"태자가 되던 날, 모래판에서."
 						],
 						"en": [
 							"…That name was one I made up.",
-							"When I was a prince on a mudbank."
+							"The day they made me crown prince. On a square of sand."
 						],
 						"person": "euija"
 					},
@@ -146090,11 +146250,11 @@
 						"kind": "dialogue",
 						"person": "euija",
 						"en": [
-							"I named you here.",
+							"I found you here.",
 							"I will not die drunk on the bank of my own invention."
 						],
 						"lines": [
-							"여기서 네 이름을 지었다.",
+							"여기서 너를 찾았다.",
 							"내 발명품 강둑에서 취해 죽지는 않겠다."
 						],
 						"chip": "#e08a2e"
@@ -150602,8 +150762,8 @@
 					},
 					{
 						"kind": "p",
-						"html": "He gathers everyone still willing to fight for Baekje. Farmers’ sons. Old border men. A few who stood on the mudbank the day a prince named a boy. He scrapes together ten thousand. Chunbok’s year of coming does not arrive in time to help.",
-						"ko": "아직 백제를 위해 싸울 사람을 모은다. 농부의 아들. 늙은 변방. 왕자가 아이를 이름 지어 주던 날 뻘에 섰던 몇. 만 명을 긁어모은다. 춘복의 일 년은 돕러 오지 않는다."
+						"html": "He gathers everyone still willing to fight for Baekje. Farmers’ sons. Old border men. A few who stood round the sand the day a prince named a boy. He scrapes together ten thousand. Chunbok’s year of coming does not arrive in time to help.",
+						"ko": "아직 백제를 위해 싸울 사람을 모은다. 농부의 아들. 늙은 변방. 왕자가 아이를 이름 지어 주던 날 모래판 가에 섰던 몇. 만 명을 긁어모은다. 춘복의 일 년은 돕러 오지 않는다."
 					},
 					{
 						"kind": "p",
@@ -169966,6 +170126,11 @@
 								]
 							},
 							{
+								"kind": "p",
+								"html": "Then a square of sand by daylight, and the same prince in a new robe.",
+								"ko": "그다음은 한낮의 모래판. 같은 왕자가 새 옷을 입고 서 있다."
+							},
+							{
 								"kind": "dialogue",
 								"chip": "#e0b155",
 								"person": "euija",
@@ -170845,7 +171010,7 @@
 							"당신이 준 이름이 아직 명부에 있소."
 						],
 						"en": [
-							"The boy at the White River.",
+							"The boy from the White River.",
 							"The name you gave him is still in the ledger."
 						]
 					},
@@ -171027,6 +171192,11 @@
 								"kind": "p",
 								"html": "A pale deer in the reeds, standing where nobody else is up to see it.",
 								"ko": "갈대숲의 흰 사슴 한 마리. 아무도 깨어 있지 않은 자리에 서 있다."
+							},
+							{
+								"kind": "p",
+								"html": "And later that day, on the sand, a boy who has just been given a name.",
+								"ko": "그리고 그날 늦게, 모래판 위. 방금 이름을 받은 아이."
 							},
 							{
 								"kind": "dialogue",

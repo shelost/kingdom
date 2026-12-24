@@ -91,5 +91,599 @@
 				"ko": "사택 어른이 선석 얘기를 시작한다. 윤비 어른이 소매가 아니라 팔 얘기를 시작한다. 어느 문장도 끝나지 않는다. 계백은 연설하지 않는다. 배운 적이 없다."
 			}
 		}
+	},
+	"naming, Prince Euija": {
+		"episode": "Prince Euija",
+		"blocks": {
+			"246": {
+				"kind": "flashback",
+				"title": "The edict · 왕명",
+				"blocks": [
+					{
+						"kind": "p",
+						"html": "When he woke on the bank, the man in the grey hood was still wearing the crown.",
+						"ko": "강가에서 눈을 떴을 때, 회색 두건의 사내는 아직 왕관을 쓰고 있었다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"First, a surname.",
+							"How about… Buyeo?"
+						],
+						"lines": [
+							"먼저 성부터.",
+							"부여… 어떠냐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"Buyeo…",
+							"Is that not the royal surname? How can you…"
+						],
+						"lines": [
+							"부여…",
+							"그건 왕실의 성이 아닙니까? 어떻게…"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Behind him, in the reeds, the deer is standing.",
+						"ko": "그의 뒤, 갈대숲에 그 사슴이 서 있다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"I’ll say it again.",
+							"Do you accept my royal edict…?"
+						],
+						"lines": [
+							"다시 말하마.",
+							"내 왕명을 받겠느냐…?"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Gyebek does not answer. He has never been given anything he did not have to pay back.",
+						"ko": "계백은 대답하지 못한다. 갚지 않아도 되는 걸 받아 본 적이 없다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e08a2e",
+						"lines": [
+							"이제 이름도 있어야겠지.",
+							"계는 지극함이요, 백은 고귀함이라.",
+							"“계백”. 어떠냐?",
+							"계백… 지극히 고귀한 사내에게만 어울리는 이름이지."
+						],
+						"en": [
+							"Now you’ll need a name as well.",
+							"Gye, for Utmost. Bek, for Nobility.",
+							"How about — “Gyebek”?",
+							"Gyebek… a name only for men of the utmost nobility."
+						],
+						"person": "euija"
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Gyebek, would you like to serve a higher purpose?"
+						],
+						"lines": [
+							"계백, 더 큰 뜻을 섬겨 보겠느냐?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"lines": [
+							"…그 이름이 마음에 드십니까, 제가 마음에 드십니까?"
+						],
+						"en": [
+							"…Do you like the name, or do you like me?"
+						],
+						"person": "gyebek"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e0b155",
+						"lines": [
+							"…보통은 그런 걸 안 묻는데."
+						],
+						"en": [
+							"…People don’t usually ask that."
+						],
+						"person": "euija"
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"lines": [
+							"저는 물어야 압니다."
+						],
+						"en": [
+							"I have to ask, or I do not know."
+						],
+						"person": "gyebek"
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"Yes."
+						],
+						"lines": [
+							"예."
+						]
+					}
+				]
+			},
+			"247": {
+				"kind": "dialogue",
+				"person": "herald",
+				"en": [
+					"— Buyeo Gyebek!"
+				],
+				"lines": [
+					"— 부여 계백!"
+				],
+				"chip": "#8d8d95"
+			},
+			"248": {
+				"kind": "card",
+				"person": "gyebek",
+				"look": "boy",
+				"caption": "A boy with no name until a prince lent him one. He means to pay it back.",
+				"ko": "왕자가 이름을 빌려주기 전까지 이름이 없던 아이. 그는 그 빚을 갚을 작정이다.",
+				"still": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/intro/gyebek-boy--prince-euija.jpg?v=1794205276536"
+			},
+			"249": {
+				"kind": "hanja",
+				"chars": [
+					{
+						"char": "階",
+						"gloss": "섬돌 계",
+						"meaning": "step; rung; rank"
+					},
+					{
+						"char": "伯",
+						"gloss": "맏 백",
+						"meaning": "eldest; lord"
+					}
+				],
+				"name": "Gyebek",
+				"ko": "계백",
+				"note": "A rung and an elder. A man with no clan, named for a ladder.",
+				"noteKo": "섬돌 하나, 맏이 하나. 가문 없는 사내가 사다리의 이름을 달았다."
+			},
+			"250": {
+				"kind": "p",
+				"html": "The yard says the surname back to itself, louder each time. A royal name on an eel boy. At the edge of the sand the Jinmo boy goes the colour of his burner.",
+				"ko": "마당이 그 성을 되뇐다. 한 번 할 때마다 더 크게. 장어 소년에게 왕실의 성이라니. 모래판 가장자리에서 진모 도령의 얼굴이 제 향로 빛이 된다."
+			},
+			"291": {
+				"kind": "scene",
+				"label": "After the Name",
+				"ko": "이름 이후",
+				"weather": "dusk",
+				"jump": {
+					"en": "The Years After…",
+					"ko": "그 후의 해…",
+					"year": 636
+				}
+			},
+			"299": {
+				"kind": "p",
+				"html": "<b>Eight houses. Eight boys on the sand. And one with a borrowed name…!</b>",
+				"ko": "<b>여덟 가문. 모래판의 아이 여덟. 그리고 이름을 빌린 아이 하나…!</b>"
+			}
+		}
+	},
+	"before the naming, Eight Great Clans": {
+		"episode": "Eight Great Clans",
+		"blocks": {
+			"25": {
+				"kind": "p",
+				"html": "The Jinmo boy bows to the steps and looks straight past the Hae boy, to the edge of the sand, where the crown prince’s nobody is waiting.",
+				"ko": "진모 도령이 계단을 향해 절하고는, 해씨 소년 너머 모래판 가장자리를 똑바로 본다. 태자의 이름 없던 아이가 기다리는 곳이다."
+			},
+			"45": {
+				"kind": "p",
+				"html": "Last on the sand are the Jinmo boy and the crown prince’s nobody. For five days the Jinmo boy has been telling the steps what he’ll do to a peasant, and now the peasant has a royal surname, and the steps want to see.",
+				"ko": "모래판의 마지막 판은 진모 도령과, 태자의 이름 없던 아이다. 진모 도령은 닷새 내내 천한 놈을 어떻게 해 주겠다고 섬돌에다 떠벌렸는데, 이제 그 천한 놈한테 왕실 성이 붙었으니, 섬돌은 구경하고 싶어 죽겠다."
+			},
+			"46": {
+				"kind": "dialogue",
+				"person": "jinmoboy",
+				"en": [
+					"Buyeo. BUYEO.",
+					"You got that name off a drunk on a riverbank, eel boy. I’ll hand it back to him in pieces."
+				],
+				"lines": [
+					"부여. 부여라구.",
+					"강가서 술 취한 놈한테 얻은 이름이잖여, 장어 새끼야. 조각내서 돌려줄 겨."
+				]
+			},
+			"47": {
+				"kind": "dialogue",
+				"person": "gyebek",
+				"en": [
+					"It was given."
+				],
+				"lines": [
+					"받은 것이오."
+				]
+			},
+			"48": {
+				"kind": "dialogue",
+				"person": "jinmoboy",
+				"en": [
+					"…What?"
+				],
+				"lines": [
+					"……뭐?"
+				]
+			},
+			"49": {
+				"kind": "dialogue",
+				"person": "gyebek",
+				"en": [
+					"You said I got it. It was given. That is different."
+				],
+				"lines": [
+					"얻었다고 했소. 받은 것이오. 다르오."
+				]
+			},
+			"59": {
+				"kind": "p",
+				"html": "Then someone in the crowd starts the old chant, the one every house in Sabi knows by heart, because a royal name has just won on the sand. Eraha is the old Baekje word for king.",
+				"ko": "그때 군중 속 누군가가 옛 구호를 시작한다. 사비의 집이라면 어디나 외우는 구호다. 방금 왕실의 성이 모래판에서 이겼으니까. 어라하는 백제의 옛말로 임금이다."
+			}
+		}
+	},
+	"The Fall": {
+		"episode": "The Fall",
+		"blocks": {
+			"24": {
+				"kind": "dialogue",
+				"chip": "#e08a2e",
+				"lines": [
+					"…그 이름은 과인이 지어낸 것이다.",
+					"갯벌에 선 왕자였을 때."
+				],
+				"en": [
+					"…That name was one I made up.",
+					"When I was a prince on a mudbank."
+				],
+				"person": "euija"
+			},
+			"34": {
+				"kind": "dialogue",
+				"person": "euija",
+				"en": [
+					"I named you here.",
+					"I will not die drunk on the bank of my own invention."
+				],
+				"lines": [
+					"여기서 네 이름을 지었다.",
+					"내 발명품 강둑에서 취해 죽지는 않겠다."
+				],
+				"chip": "#e08a2e"
+			}
+		}
+	},
+	"Gyebek": {
+		"episode": "Gyebek",
+		"blocks": {
+			"52": {
+				"kind": "p",
+				"html": "He gathers everyone still willing to fight for Baekje. Farmers’ sons. Old border men. A few who stood on the mudbank the day a prince named a boy. He scrapes together ten thousand. Chunbok’s year of coming does not arrive in time to help.",
+				"ko": "아직 백제를 위해 싸울 사람을 모은다. 농부의 아들. 늙은 변방. 왕자가 아이를 이름 지어 주던 날 뻘에 섰던 몇. 만 명을 긁어모은다. 춘복의 일 년은 돕러 오지 않는다."
+			}
+		}
+	},
+	"Hwangsan Field": {
+		"episode": "Hwangsan Field",
+		"blocks": {
+			"164": {
+				"kind": "flashback",
+				"year": "632",
+				"title": "The bank · 강둑",
+				"blocks": [
+					{
+						"kind": "p",
+						"html": "A mudbank on the White River at night. A boy who has gone into the water nineteen times, and a prince in a grey hood with a jar he has not opened.",
+						"ko": "밤의 백강 진흙둑. 열아홉 번 물에 들어간 아이와, 뜯지 않은 술 단지를 든 회색 두건의 왕자."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e0b155",
+						"person": "euija",
+						"lines": [
+							"왜 이런 짓을 허는 겨?"
+						],
+						"en": [
+							"Why on earth do you do all of this?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"person": "gyebek",
+						"lines": [
+							"약조를 했습니다."
+						],
+						"en": [
+							"I gave my word."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"…I want to live."
+						],
+						"lines": [
+							"…살고 싶습니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"You have your word. Now you have mine."
+						],
+						"lines": [
+							"너한텐 네 약조가 있지. 이제 내 약조두 있다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e0b155",
+						"person": "euija",
+						"lines": [
+							"계백, 더 큰 뜻을 섬겨 보겠느냐?"
+						],
+						"en": [
+							"Gyebek, would you like to serve a higher purpose?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"person": "gyebek",
+						"lines": [
+							"…그 이름이 마음에 드십니까, 제가 마음에 드십니까?"
+						],
+						"en": [
+							"…Do you like the name, or do you like me?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e0b155",
+						"person": "euija",
+						"lines": [
+							"…보통은 그런 걸 안 묻는디."
+						],
+						"en": [
+							"…Folks don’t usually ask that."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"person": "gyebek",
+						"lines": [
+							"예."
+						],
+						"en": [
+							"Yes."
+						]
+					}
+				]
+			}
+		}
+	},
+	"Buyeo Euija": {
+		"episode": "Buyeo Euija",
+		"blocks": {
+			"24": {
+				"kind": "dialogue",
+				"chip": "#5f5f6b",
+				"person": "kangrim",
+				"lines": [
+					"백강의 아이.",
+					"당신이 준 이름이 아직 명부에 있소."
+				],
+				"en": [
+					"The boy at the White River.",
+					"The name you gave him is still in the ledger."
+				]
+			},
+			"26": {
+				"kind": "flashback",
+				"year": "632",
+				"title": "The river · 백강",
+				"blocks": [
+					{
+						"kind": "p",
+						"html": "A jar in a hedge, and a prince who ought to be at his own investiture.",
+						"ko": "울타리 밑의 술 단지 하나. 제 책봉식에 가 있어야 할 왕자 하나."
+					},
+					{
+						"kind": "p",
+						"html": "A grey hood at the back of a crowd. A boy going into black water on a rope.",
+						"ko": "구경꾼들 맨 뒤의 회색 두건. 밧줄 하나에 매달려 검은 물로 들어가는 아이."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#e0b155",
+						"person": "euija",
+						"lines": [
+							"몇 번째여?"
+						],
+						"en": [
+							"How many times have you gone in?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"person": "gyebek",
+						"lines": [
+							"열아홉 번입니다."
+						],
+						"en": [
+							"Nineteen."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The last time, there is no rope at all. The boy goes in anyway.",
+						"ko": "마지막에는 밧줄도 없다. 소년은 그래도 들어간다."
+					},
+					{
+						"kind": "p",
+						"html": "The water goes from brown to black to a colour nobody on the bank has a word for. Then something down there turns over, slowly, like a sleeper who has heard his name. It is longer than the ferry. Its eye is as big as the boy’s chest, and it looks at him without any hurry at all.",
+						"ko": "물이 갈색에서 검정으로, 둑 위의 누구도 이름을 모르는 빛깔로 바뀐다. 그러자 저 아래에서 무언가가 천천히 몸을 뒤집는다. 제 이름을 들은 잠꾸러기처럼. 나룻배보다 길다. 눈은 소년의 가슴만 하고, 조금도 서두르지 않고 그를 바라본다."
+					},
+					{
+						"kind": "p",
+						"html": "He counts what he sees, because that is what he does. Then he counts his breath, which is finished. The dark gives him one more number to keep, and lets him go.",
+						"ko": "그는 본 것을 센다. 그것이 그가 하는 일이니까. 그다음에는 숨을 센다. 숨은 다 됐다. 어둠이 그에게 숫자 하나를 더 맡기고, 놓아준다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"chip": "#e0b155",
+						"lines": [
+							"…얼마나 내려갔어?"
+						],
+						"en": [
+							"…How far down did you go?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"chip": "#8a6f3f",
+						"lines": [
+							"바닥까지입니다. 밧줄은 없었습니다."
+						],
+						"en": [
+							"To the floor. There was no rope."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"chip": "#e0b155",
+						"lines": [
+							"뭘 봤는디?"
+						],
+						"en": [
+							"What did you see down there?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"chip": "#8a6f3f",
+						"lines": [
+							"용입니다."
+						],
+						"en": [
+							"A dragon."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Euija laughs first, as he always does. Then he looks at the boy, who has not.",
+						"ko": "의자가 먼저 웃는다. 늘 그렇듯이. 그러다 소년을 본다. 소년은 웃지 않았다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"chip": "#e0b155",
+						"lines": [
+							"…몸집은?"
+						],
+						"en": [
+							"…How big?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"chip": "#8a6f3f",
+						"lines": [
+							"나룻배보다 깁니다. 눈이 제 가슴만 했습니다. 저를 보았습니다."
+						],
+						"en": [
+							"Longer than the ferry. Its eye was the size of my chest. It looked at me."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"chip": "#e0b155",
+						"lines": [
+							"그래서?"
+						],
+						"en": [
+							"And?"
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"chip": "#8a6f3f",
+						"lines": [
+							"다시 오라고 했습니다. 며칠 뒤인지도 말했습니다."
+						],
+						"en": [
+							"It told me to come back. It told me how many days."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"chip": "#e0b155",
+						"lines": [
+							"…누구헌테두 말하지 마라. 나헌테는 또 혀."
+						],
+						"en": [
+							"…Tell nobody. Tell me again."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "Nine summers from now a king will hang four paper kites over this river, and ask the one man in Baekje who has met the real thing to admire them. The man will say what is true.",
+						"ko": "아홉 해 뒤 한 임금이 종이 연 네 개를 이 강 위에 띄우고, 진짜를 만난 백제 유일의 사람에게 감탄해 달라고 청할 것이다. 그 사람은 사실을 말할 것이다."
+					},
+					{
+						"kind": "p",
+						"html": "A pale deer in the reeds, standing where nobody else is up to see it.",
+						"ko": "갈대숲의 흰 사슴 한 마리. 아무도 깨어 있지 않은 자리에 서 있다."
+					},
+					{
+						"kind": "dialogue",
+						"chip": "#8a6f3f",
+						"person": "gyebek",
+						"lines": [
+							"…그 이름이 마음에 드십니까, 제가 마음에 드십니까?"
+						],
+						"en": [
+							"…Do you like the name, or do you like me?"
+						]
+					}
+				]
+			}
+		}
 	}
 }

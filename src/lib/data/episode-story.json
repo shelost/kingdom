@@ -452,15 +452,15 @@
 			"title": "Prince Euija",
 			"want": "Euija, crown prince at last, wants one person the clans don't own.",
 			"conflict": "The eight clans already own his brothers.",
-			"development": "He dives with Gyebek. He gives him a name no clan picked.",
-			"climax": "Do you like the name, or me?",
+			"development": "He dives with Gyebek. He asks him to stand on the sand.",
+			"climax": "I want to live.",
 			"resolution": "Gyebek is his. The court still will not explain Gwansan.",
 			"aPlot": "Euija wants one person the clans do not own.",
 			"bPlot": "Gyebek dives nineteen times for a word he will not explain.",
 			"themes": [
 				{
 					"id": "possession",
-					"label": "A name no clan picked",
+					"label": "A boy no clan owns",
 					"note": "The first thing that is his."
 				}
 			],
@@ -498,7 +498,7 @@
 			"want": "None. The two elders spar but want nothing new.",
 			"conflict": "Satek against Yunbi, frozen by design.",
 			"development": "Roll call · berth-talk · spies.",
-			"climax": "Elder Satek’s thumb.",
+			"climax": "Do you like the name, or me?",
 			"resolution": "King Mu: learn their names. Nobody has settled four generations of anything.",
 			"aPlot": "Satek against Yunbi, frozen by design.",
 			"bPlot": "A tourney that decides nothing. A thumb stays down.",

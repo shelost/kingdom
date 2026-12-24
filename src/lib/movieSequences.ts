@@ -97,10 +97,10 @@ export const MOVIE_SEQUENCES: MovieSequence[] = [
 	},
 	{
 		id: 'gyebek-naming',
-		title: 'White River — nineteen dives, then a name',
+		title: 'White River — nineteen dives',
 		entryTitles: ['Prince Euija'],
 		place: 'White River mouth below Sabi (pl_white_river, pl_sabi_palace)',
-		why: 'Euija in commoner disguise meets a nameless boy who keeps diving. He names him Gyebek. Memory: houses burn, he runs, he begs.',
+		why: 'Euija in commoner disguise meets a nameless boy who keeps diving. He asks him to stand on the sand; the name comes after he wins (Eight Great Clans). Memory: houses burn, he runs, he begs.',
 		canon: 'Euija: face from ch_buyeo_euija; in disguise a plain GREY hood and GREY robe over the same face, beard and headband, amber #e08a2e key. Gyebek: the BOY sheet ch_gyebek_boy — WHITE hanbok, short-medium hair, consistent child, #d9b13a key. 2D cel. Caravaggio. Loud faces. NO glow. Bekgang is a trading estuary (pl_white_river, pl_sabi_port), not an empty graphic river.',
 		shots: [
 			{ id: 'sabi-seq-hall-bird', role: 'Sabi interior', angle: 'bird’s-eye', at: 'The king lives here.' },
@@ -112,7 +112,7 @@ export const MOVIE_SEQUENCES: MovieSequence[] = [
 			{ id: 'gyebek-seq-surface', role: 'nineteen', angle: 'dutch close', at: 'Nineteen' },
 			{ id: 'euija-knife-dive', role: 'the knife', angle: 'foreshortened', at: 'with a knife in his teeth' },
 			{ id: 'sinrok-river-door', role: 'the deer', angle: 'low wide', at: 'walks a pale stag with tall antlers' },
-			{ id: 'naming-edict', role: 'the name', angle: 'low two-shot', at: 'Do you accept my royal edict' },
+			{ id: 'naming-edict', role: 'the crown on the bank', angle: 'low two-shot', at: 'still wearing the crown' },
 			{ id: 'gyebek-fb-burn', role: 'houses burn', angle: 'iconic wide', at: 'Silk burns faster than timber' },
 			{ id: 'gyebek-fb-run', role: 'run', angle: 'dutch', at: 'not say the name' },
 			{ id: 'gyebek-fb-beg', role: 'beg', angle: 'lower-third', at: 'The noble collar is dirty enough' }
