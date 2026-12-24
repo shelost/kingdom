@@ -5,7 +5,7 @@
 export const SCROLL_NIGHT = /* glsl */ `
 vec3 scrollGold(vec3 under, float ink, vec2 s, float px) {
 	float rag = (sNoise(s * 9.0) - 0.5) * 0.12;
-	float v = ink + rag * smoothstep(0.0, 0.12, ink);
+	float v = (ink + rag * smoothstep(0.0, 0.12, ink)) * (1.0 + 0.7 * smoothstep(0.10, 0.34, px));
 	vec3 gold = mix(vec3(0.420, 0.360, 0.250), vec3(0.900, 0.760, 0.460), smoothstep(0.2, 0.8, v));
 	return mix(under, gold, clamp(smoothstep(0.10, 0.75, v) * 0.72, 0.0, 1.0));
 }

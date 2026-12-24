@@ -190,6 +190,8 @@ varying float vPale;
 ${SCROLL_NOISE}${SCROLL_LAY}${SCROLL_TREE_UV}
 void main() {
 	vUv2 = scrollTreeUv(position.xy, stand.x);
+	/* the sheet comes in with its first row at the top */
+	vUv2.y = 1.0 - vUv2.y;
 	vec4 p = modelViewMatrix * vec4(at, 1.0);
 	/*
 	 * A painter draws fewer, larger trees the farther he stands: as the cards shrink on screen a share of
@@ -197,7 +199,7 @@ void main() {
 	 * thin out toward the painted region's edge too, with its ink.
 	 */
 	float tall = stand.y * projectionMatrix[1][1] * length(modelViewMatrix[1].xyz) * uTall * 0.5;
-	float close = smoothstep(5.0, 24.0, tall);
+	float close = smoothstep(8.0, 28.0, tall);
 	float die = sHash(ground * 7.3);
 	vec2 in2 = min(ground - uBox.xy, uBox.xy + uBox.zw - ground);
 #ifdef FEW

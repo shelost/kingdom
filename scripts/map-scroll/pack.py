@@ -93,7 +93,7 @@ def block(bi, bj):
     few = np.random.default_rng([5, bi, bj]).uniform(0, 1, len(tx)) < 1 / FEW
     far.update(x=tx[few] + bi * TW, y=ty[few] + bj * TH, k=kind[few], s=size[few])
     # from afar a painter keeps the great ranges and lets the lesser hills go to a pale wash
-    great = 0.30 + 0.80 * sm(260, 950, gaussian_filter(land, 2.4 * PER))
+    great = 0.40 + 0.75 * sm(240, 900, gaussian_filter(land, 2.4 * PER))
     n = 0
     for q in range(BH):
         for p in range(BW):

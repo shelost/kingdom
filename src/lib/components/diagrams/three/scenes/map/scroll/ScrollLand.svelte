@@ -242,9 +242,9 @@
 	type Cell = { i: number; j: number; x: number; y: number; far: BufferGeometry };
 	/** How deep a cell's hem hangs, so no light shows where a fine cell meets a coarse one. */
 	const HEM = 0.03;
-	const grids = new Map<string, Uint32Array>();
+	const grids = new Map<string, Uint32BufferAttribute>();
 	/** Triangles of an nx × ny grid and of the hem under its four sides, whose points follow the grid's. */
-	function triangles(nx: number, ny: number): Uint32Array {
+	function triangles(nx: number, ny: number): Uint32BufferAttribute {
 		const key = `${nx}x${ny}`;
 		const have = grids.get(key);
 		if (have) return have;
@@ -259,10 +259,15 @@
 			const n = (k + 1) % rim.length;
 			out.push(rim[k], nx * ny + k, rim[n], rim[n], nx * ny + k, nx * ny + n);
 		}
-		const idx = new Uint32Array(out);
+		const idx = new Uint32BufferAttribute(out, 1);
 		grids.set(key, idx);
 		return idx;
 	}
+	/** Every cell of a kind shares its triangles, so a cell lets go of them before it goes, or it would take them off the card for all. */
+	const free = (geo: BufferGeometry | null | undefined) => {
+		geo?.setIndex(null);
+		geo?.dispose();
+	};
 	/** A grid's outer points, once round. */
 	function hem(nx: number, ny: number): number[] {
 		const out: number[] = [];
@@ -281,11 +286,27 @@
 		const flat = new Float32Array(all * 2);
 		const bent = new Float32Array(all * 2);
 		const far = tile ? new Float32Array(all) : null;
+		/* the lens bends slowly: it is read a sheet unit or so apart and drawn straight between */
+		const kx = C.w / 2;
+		const ky = C.h / 2;
+		const lens: [number, number][] = [];
+		for (let j = 0; j <= ky; j++) for (let i = 0; i <= kx; i++) lens.push(fishEye(B.x + (i0 + i / kx) * C.w, B.y + (j0 + j / ky) * C.h));
+		const f: [number, number] = [0, 0];
 		for (let p = 0; p < all; p++) {
 			const q = p < n ? p : rim[p - n];
-			const x = B.x + (i0 + (q % nx) / (nx - 1)) * C.w;
-			const y = B.y + (j0 + Math.floor(q / nx) / (ny - 1)) * C.h;
-			const f = fishEye(x, y);
+			const u = (q % nx) / (nx - 1);
+			const v = Math.floor(q / nx) / (ny - 1);
+			const x = B.x + (i0 + u) * C.w;
+			const y = B.y + (j0 + v) * C.h;
+			const li = Math.min(kx - 1, Math.floor(u * kx));
+			const lj = Math.min(ky - 1, Math.floor(v * ky));
+			const fx = u * kx - li;
+			const fy = v * ky - lj;
+			const a = lens[lj * (kx + 1) + li];
+			const b = lens[lj * (kx + 1) + li + 1];
+			const c = lens[(lj + 1) * (kx + 1) + li];
+			const d = lens[(lj + 1) * (kx + 1) + li + 1];
+			for (const k of [0, 1] as const) f[k] = (a[k] * (1 - fx) + b[k] * fx) * (1 - fy) + (c[k] * (1 - fx) + d[k] * fx) * fy;
 			const [wx, wz] = toMapWorld(f[0], f[1]);
 			const down = p < n ? 0 : HEM;
 			const low = (scrollHeight(l, x, y) ?? 0) - down;
@@ -303,7 +324,7 @@
 		geo.setAttribute('flat2', new Float32BufferAttribute(flat, 2));
 		geo.setAttribute('bent', new Float32BufferAttribute(bent, 2));
 		if (far) geo.setAttribute('far', new Float32BufferAttribute(far, 1));
-		geo.setIndex(new Uint32BufferAttribute(triangles(nx, ny), 1));
+		geo.setIndex(triangles(nx, ny));
 		return geo;
 	}
 	const cells = $derived.by(() => {
@@ -318,7 +339,7 @@
 		const list = cells;
 		invalidate();
 		return () => {
-			for (const c of list) c.far.dispose();
+			for (const c of list) free(c.far);
 		};
 	});
 
@@ -474,7 +495,7 @@
 		return near.map((t) => {
 			let g = built.get(t.key);
 			if (!g || g.lens !== fish || g.when !== season || g.land !== t.tile) {
-				g?.ground.dispose();
+				free(g?.ground);
 				g?.wood?.dispose();
 				g = {
 					lens: fish,
@@ -492,7 +513,7 @@
 		const keep = new Set(near.map((t) => t.key));
 		for (const [key, g] of built)
 			if (!keep.has(key)) {
-				g.ground.dispose();
+				free(g.ground);
 				g.wood?.dispose();
 				built.delete(key);
 			}
@@ -539,7 +560,7 @@
 		for (const t of own) t.dispose();
 		for (const t of untrack(() => near)) drop(t);
 		for (const g of built.values()) {
-			g.ground.dispose();
+			free(g.ground);
 			g.wood?.dispose();
 		}
 		untrack(() => paintTex)?.dispose();
