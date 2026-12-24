@@ -264,8 +264,8 @@ void main() {
 	float g = abs(land - 0.5) / max(slope, 0.0005);
 	float line = (1.0 - smoothstep(0.35, 1.35, g)) * step(0.004, slope) * mix(0.10, 0.62, far) * (1.0 - stream * 0.6);
 	/* a frontier: where the dye turns from one pixel to the next */
-	float turn = smoothstep(0.03, 0.12, length(fwidth(nation))) * smoothstep(0.9, 1.0, land) * smoothstep(0.05, 0.2, other);
-	c = mix(c, atlasLine(far, uNight), max(line, turn * 0.8));
+	float turn = smoothstep(0.03, 0.12, length(fwidth(nation))) * smoothstep(0.9, 1.0, land) * smoothstep(0.14, 0.34, other);
+	c = mix(c, atlasLine(far, uNight), max(line, turn * mix(0.55, 0.85, far)));
 #endif
 #endif
 	/* the sheet's edge: the paint lets go and the bare page goes on */
@@ -287,7 +287,7 @@ export function scrollTreeMaterial(uniforms: ScrollUniforms, few: boolean, grown
 attribute vec3 at;
 attribute vec2 stand;
 attribute vec2 ground;
-uniform float uTall;
+uniform float uTall, uRatio, uLens;
 uniform vec4 uBox;
 uniform float uIn;
 varying vec2 vUv2;
@@ -316,6 +316,11 @@ void main() {
 #else
 	float grow = mix(2.1, 1.0, close);
 	float share = mix(0.10, 1.0, close);
+#endif
+#if LOOK > 0
+	/* the printed sheet has no trees on it, and the cloud swallows them well before that */
+	float wide = 50.0 / (projectionMatrix[1][1] * uTall * 0.5) * uRatio / uLens;
+	share *= 1.0 - smoothstep(0.16, 0.30, wide);
 #endif
 	float stay = step(die, share) * step(fract(die * 91.7), scrollLay(ground, min(in2.x, in2.y)));
 	float size = stand.y * grow * stay * uIn;

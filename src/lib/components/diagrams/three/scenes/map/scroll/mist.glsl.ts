@@ -33,10 +33,10 @@ vec3 mistLand(vec2 s, float px, float t, float h, vec3 n, float ink, float field
 	vec3 rock = mix(vec3(0.520, 0.655, 0.635), vec3(0.300, 0.425, 0.475), tall);
 	vec3 warm = vec3(1.115, 1.055, 0.985), cool = vec3(0.690, 0.775, 0.880);
 	if (night > 0.5) {
-		plain = mix(vec3(0.105, 0.130, 0.195), vec3(0.125, 0.155, 0.225), slow);
-		grove = vec3(0.075, 0.125, 0.165);
+		plain = mix(vec3(0.070, 0.092, 0.150), vec3(0.092, 0.120, 0.185), slow);
+		grove = vec3(0.048, 0.092, 0.125);
 		paddy = mix(vec3(0.130, 0.170, 0.215), vec3(0.150, 0.200, 0.265), smoothstep(0.35, 0.65, sNoise(s * vec2(0.9, 2.1) + 4.0)));
-		rock = mix(vec3(0.120, 0.165, 0.240), vec3(0.185, 0.235, 0.340), tall);
+		rock = mix(vec3(0.085, 0.120, 0.185), vec3(0.150, 0.195, 0.290), tall);
 		warm = vec3(1.850, 1.950, 2.150);
 		cool = vec3(0.520, 0.560, 0.700);
 	}
@@ -45,7 +45,7 @@ vec3 mistLand(vec2 s, float px, float t, float h, vec3 n, float ink, float field
 	c = mix(c, paddy, smoothstep(0.25, 0.75, field) * 0.75);
 	/* the nation is a tint in the air over its land, not a wash on it */
 	vec3 tint = wash.rgb / max(max(wash.r, wash.g), max(wash.b, 0.05));
-	vec3 aura = mix(c * mix(vec3(1.0), tint, 0.62), c + wash.rgb * 0.16, night);
+	vec3 aura = mix(c * mix(vec3(1.0), tint, 0.62), c * 0.92 + wash.rgb * 0.24, night);
 	c = mix(c, aura, wash.a * mix(0.55, 1.0, smoothstep(0.03, 0.26, px)));
 	c = mix(c, rock, smoothstep(0.12, 0.70, mass) * 0.92);
 	c *= mix(cool, warm, lit);
@@ -64,7 +64,7 @@ vec3 mistLand(vec2 s, float px, float t, float h, vec3 n, float ink, float field
 	float swell = mBank(s + vec2(-0.9, -0.7), t, near) - bank;
 	float puff = clamp(0.62 - swell * 3.2 + (bank - 0.5) * 0.35, 0.0, 1.0);
 	vec3 cloud = mix(vec3(0.800, 0.862, 0.890), vec3(0.985, 0.978, 0.955), puff);
-	cloud = mix(cloud, mix(vec3(0.170, 0.220, 0.340), vec3(0.520, 0.620, 0.800), puff), night);
+	cloud = mix(cloud, mix(vec3(0.200, 0.250, 0.375), vec3(0.610, 0.705, 0.870), puff), night);
 	return mix(c, cloud, clamp(fog, 0.0, 1.0));
 }
 

@@ -53,12 +53,12 @@ vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float fi
 	float steep = 1.0 - clamp(n.y, 0.0, 1.0);
 	land = mix(land, forest * 1.12, smoothstep(0.10, 0.45, mass) * 0.78);
 	land = mix(land, rock, smoothstep(0.30, 0.62, steep + tall * 0.22 + (quick - 0.5) * 0.25) * smoothstep(0.15, 0.6, mass) * 0.85);
-	land = mix(land, vec3(0.900, 0.925, 0.945), smoothstep(5.5, 9.5, h + quick * 2.5) * smoothstep(0.35, 0.8, n.y) * 0.80);
+	land = mix(land, vec3(0.900, 0.925, 0.945), smoothstep(11.0, 16.0, h + quick * 2.5) * smoothstep(0.35, 0.8, n.y) * 0.80);
 	land *= 1.0 - ink * 0.42 * smoothstep(0.1, 0.6, mass);
 	float lit = smoothstep(-0.15, 0.90, sun);
 	land *= mix(vec3(0.480, 0.560, 0.720), vec3(1.300, 1.250, 1.120), lit);
 	/* the nation shows as a stain that gathers at its frontier */
-	land = mix(land, wash.rgb * (0.55 + 0.55 * lit), border * 0.42 * wash.a);
+	land *= mix(vec3(1.0), wash.rgb / max(max(wash.r, wash.g), max(wash.b, 0.05)) * 1.12, border * 0.62 * wash.a);
 	land = mix(land, land * vec3(0.300, 0.390, 0.560) + vec3(0.010, 0.016, 0.032), night);
 
 	/* —— the printed sheet —— */
@@ -69,7 +69,7 @@ vec3 atlasLand(vec2 s, float px, float far, float h, vec3 n, float ink, float fi
 	vec3 print = mix(paper, mix(paper * dye * 1.12, dye, 0.55) * mix(1.0, 0.80, border), clamp(lay, 0.0, 0.94));
 	if (night > 0.5) print = mix(paper, dye * mix(0.50, 0.72, border), clamp(lay, 0.0, 0.9));
 	/* hills as an engraver shades them: a little light, a little dark, on the wash */
-	float relief = (sun - 0.66) * mix(0.40, 0.42, night);
+	float relief = (sun - 0.66) * mix(0.34, 0.40, night);
 	print *= 1.0 + clamp(relief, -0.24, 0.14) * smoothstep(0.05, 0.4, mass + 0.12);
 	return mix(land, print, far);
 }

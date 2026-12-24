@@ -339,3 +339,12 @@ Heewon shared a Three Kingdoms game drawn as an ink scroll as "kind of the vibe 
 - The painted box runs from Liaodong and the Songhua to Jeju and Tsushima. Past it (inland Tang, most of Yamato) the same brush sketches the map's relief.
 - From afar the great ranges keep their ink and the lesser hills go to a wash. Close in, fine tiles load where the reader looks.
 - Made by `scripts/map-scroll/`: heights → sculpt → `scripts/blender/map-scroll-light.py` → layers → trees → pack. `preview.py` draws it off the site with the site's own shader.
+
+### Two more looks on the same land (on trial)
+
+`?look=mist` and `?look=atlas`, or the switches beside Painted. Same sculpted land, tiles and masks; only the shader changes (`scroll/mist.glsl.ts`, `scroll/atlas.glsl.ts`, chosen by the `LOOK` define).
+
+- **Mist** (Heewon, 2026-12-24: "was also referring to the smoothness overall. tone down the painted nature and make it appear more mystical"): no brush; stone and jade under a low light, the ranges' feet in a slow sea of cloud, nations as a tint in the air. By night the moon is on the crests and the cloud glows.
+- **Atlas** (the same day: "also do a style based on the game victoria 3"): a printed sheet from afar, each nation a flat wash that deepens at its border; close by the print gives way to green country, hedged fields and dark conifers. Only the general manner: nothing of the game's own art is used.
+- Under any of the looks the ground is laid **once** for the whole frame (`scrollGround`, MapScene). Rebuilding a close relief at every stop held the page for up to three seconds. What follows the reader is only a sharper sheet of the nations' colours, laid on the spare of two canvases and eased in (`ScrollLand`).
+- Preview off the site: `DREAM=1` or `ATLAS=1` (and `NIGHT=1.0`) before `scripts/map-scroll/preview.py`.

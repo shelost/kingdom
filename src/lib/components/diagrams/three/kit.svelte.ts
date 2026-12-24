@@ -201,6 +201,8 @@ export interface KitContext {
 	readonly narrow: boolean;
 	/** Frame the camera on these bounds. */
 	fit(bounds: Bounds, view?: View): void;
+	/** A longer, softer glide for the reader's zoom, pan and turn (the map's sculpted looks), or the kit's own. */
+	glide(soft: boolean): void;
 	/** The DOM layer over the canvas that labels portal into. */
 	readonly layer: HTMLElement | undefined;
 	/**

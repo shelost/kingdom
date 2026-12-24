@@ -251,6 +251,10 @@
 
 	/** The painted scroll stands in for the coloured relief: on Samhan, in 3D, with Elevation on. */
 	const scrollOn = $derived(!!look && scope === 'samhan' && view3d && terrain && !beginning && !select && !modern);
+	$effect(() => {
+		kit.glide(scrollOn);
+		return () => kit.glide(false);
+	});
 	let scrollLand = $state.raw<ScrollLandData | null>(null);
 	$effect(() => {
 		if (scrollOn && !untrack(() => scrollLand)) void loadScrollLand().then((l) => (scrollLand = l));
@@ -2566,7 +2570,7 @@
 <MapMinis active={minisOn && !modernOn} year={slowYear} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
 
 {#if borderWalls.length}
-	<BorderWalls walls={borderWalls} height={scrollOn ? wallH * (look === 'scroll' ? 0.42 : 0.3) : wallH} brush={look === 'scroll' && scrollOn} opacity={scrollOn && look !== 'scroll' ? 0.5 : 1} />
+	<BorderWalls walls={borderWalls} height={scrollOn ? wallH * (look === 'scroll' ? 0.42 : 0.3) : wallH} brush={look === 'scroll' && scrollOn} opacity={!scrollOn || look === 'scroll' ? 1 : look === 'mist' ? 0.5 : 0} />
 {/if}
 {#if farms.length || hubAreas.length}
 	<MapAreas areas={[...farms, ...hubAreas]} ground={areaGround} up={fitWidth * 0.0005} land={landAt} />
@@ -3928,5 +3932,10 @@
 	}
 	:global(html[data-theme='light'] .map-page.scroll) .river-name {
 		color: #1d5f8e;
+	}
+	/* the light theme casts no text shadows (app.scss), so on the atlas's dark green country the rim is drawn as an outline */
+	:global(html[data-theme='light'] .map-page.look-atlas) :is(.place, .district, .landform, .river-name, .wood-name, .camp, .island, .route-name, .fort-name, .farm-name:not(.great)) {
+		-webkit-text-stroke: 3px rgb(246 241 228 / 0.86);
+		paint-order: stroke fill;
 	}
 </style>

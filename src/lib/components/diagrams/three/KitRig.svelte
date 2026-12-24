@@ -106,6 +106,11 @@
 			fitted = true;
 			framing.set(flatten(bounds, view), snap ? { duration: 0 } : undefined);
 		},
+		glide(soft) {
+			reader.stiffness = soft ? 0.13 : 0.3;
+			reader.damping = soft ? 0.86 : 0.92;
+			spin.stiffness = tilt.stiffness = soft ? 0.12 : 0.18;
+		},
 		get layer() {
 			return layer;
 		},
