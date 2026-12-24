@@ -60,7 +60,8 @@
 		'/research': { en: 'The sources under the myth.', ko: '신화 아래의 사료.' },
 		'/images': { en: 'The chronicle as a gallery.', ko: '연대기를 그림으로.' },
 		'/music': { en: 'Leitmotifs and the score.', ko: '주제 선율과 음악.' },
-		'/scenes': { en: 'Scenes, cut by mood.', ko: '분위기별 장면.' }
+		'/scenes': { en: 'Scenes, cut by mood.', ko: '분위기별 장면.' },
+		'/songs': { en: 'Original songs, with sheet music.', ko: '새로 지은 노래와 악보.' }
 	};
 
 	/** The nav calls both readers "Read"; here they sit side by side, so the shelf gets its own name. */

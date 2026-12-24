@@ -176,9 +176,9 @@ const TEMP_KILLMONGER: MotifTemp = {
 };
 
 const TEMP_SEONDEOK: MotifTemp = {
-	title: 'Main Title',
-	source: 'Lee Yoon Jung — 선덕여왕 (Queen Seondeok) OST',
-	year: 2009,
+	title: '꽃이 피고 지듯이 (gayageum cover)',
+	source: 'BY.YEJI, after 조승우 — 사도 (The Throne) OST',
+	year: 2015,
 	url: 'https://www.youtube.com/watch?v=-1JCohwW0EA',
 	youtubeId: '-1JCohwW0EA',
 	note: 'Hymn-like dignity of the woman king — tone only; our notes are original. No licensed public sheet.'

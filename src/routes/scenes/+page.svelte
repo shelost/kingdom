@@ -18,6 +18,8 @@
 	import { openImageMenu } from '$lib/imageMenu.svelte';
 	import { storyImg } from '$lib/img';
 	import { hasLyricsForScene } from '$lib/lyrics';
+	import { leadLang } from '$lib/readingState.svelte';
+	import { songForScene } from '$lib/songs';
 	import { initMusic, playOrPause, playTrack, stopTrack, music, toggleMute } from '$lib/music.svelte';
 	import {
 	scenesForPage,
@@ -140,6 +142,8 @@
 			history.replaceState(history.state, '', url);
 		}
 	});
+	/** The original song written for the scene on screen, if it has one. */
+	let activeSong = $derived(active ? songForScene(active.id) : undefined);
 	let activeIndex = $derived(Math.max(0, scenes.findIndex((s) => s.id === activeId)));
 
 	/** Scene id we are jumping to with play intent (thumb / next / prev). */
@@ -488,6 +492,11 @@
 				<span class="sep" aria-hidden="true">·</span>
 				<span class="now-title">{active.title}</span>
 			{/if}
+			{#if activeSong}
+				<a class="song-link" href="{resolve('/songs')}#{activeSong.id}">
+					{leadLang() === 'ko' ? '새로 지은 노래' : 'Original song'}: {activeSong.title[leadLang()]}
+				</a>
+			{/if}
 		</div>
 		<button
 			type="button"
@@ -699,6 +708,12 @@
 	.now-title {
 		color: #f3f1ec;
 		font-weight: 500;
+	}
+
+	.song-link {
+		margin-left: 0.6rem;
+		color: var(--gold);
+		text-underline-offset: 0.2em;
 	}
 
 	.grid-toggle {

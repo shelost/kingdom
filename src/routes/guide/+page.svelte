@@ -215,6 +215,11 @@
 		</p>
 		{@render shot(shots.scenes, 'Scenes. A still, with its theme under it.')}
 
+		<p>
+			<a href={resolve('/songs')}>Songs</a> is where those scenes get songs of their own: a few
+			tunes for each, with the words, the sheet, and a sketch to play.
+		</p>
+
 		<h2>Beside the book</h2>
 		<p>
 			<a href={resolve('/quotes')}>Quotes</a> keeps three kinds of line. The ones the book itself

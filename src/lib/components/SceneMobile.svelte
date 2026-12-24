@@ -2,10 +2,13 @@
 	import { untrack } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import type { Attachment } from 'svelte/attachments';
+	import { resolve } from '$app/paths';
 	import { storyImg } from '$lib/img';
 	import { hasLyricsForScene } from '$lib/lyrics';
 	import { isAudible, music, playOrPause } from '$lib/music.svelte';
+	import { leadLang } from '$lib/readingState.svelte';
 	import { audioArtist, audioLabel, isLoveScene, isPersonScene, type Scene } from '$lib/scenes';
+	import { songForScene } from '$lib/songs';
 	import SceneLoop from './SceneLoop.svelte';
 	import SceneLyrics from './SceneLyrics.svelte';
 	import SeekBar from './SeekBar.svelte';
@@ -49,6 +52,7 @@
 
 	let active = $derived(scenes.find((s) => s.id === activeId) ?? null);
 	let rows = $derived(scenes.filter(FILTERS.find((f) => f.id === filter)?.test ?? (() => true)));
+	let song = $derived(active ? songForScene(active.id) : undefined);
 	let playing = $derived(isAudible());
 	let progress = $derived(music.duration > 0 ? Math.min(1, music.currentTime / music.duration) : 0);
 	let canLyrics = $derived(!!active && hasLyricsForScene(active));
@@ -263,6 +267,11 @@
 		<div class="info">
 			<h2>{active.title}{@render marks(active)}</h2>
 			<p>{subtitle(active)}</p>
+			{#if song}
+				<a class="song-link" href="{resolve('/songs')}#{song.id}">
+					{leadLang() === 'ko' ? '새로 지은 노래' : 'Original song'}: {song.title[leadLang()]}
+				</a>
+			{/if}
 		</div>
 
 		<SeekBar size="large" />
@@ -662,6 +671,13 @@
 			text-overflow: ellipsis;
 			font-size: 0.92rem;
 			color: var(--gold);
+		}
+		& .song-link {
+			display: inline-block;
+			padding: 0.5rem 0 0.2rem;
+			font-size: 0.88rem;
+			color: inherit;
+			text-underline-offset: 0.2em;
 		}
 	}
 

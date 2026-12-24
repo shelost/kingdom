@@ -238,7 +238,7 @@ export const SCENES: Scene[] = [
 			youtubeId: '-1JCohwW0EA',
 			title: 'As the Flower Blooms and Falls',
 			artist: 'Yushin & Sunduk',
-			credit: 'Lee Yoon Jung — 선덕여왕 OST · youtube.com/watch?v=-1JCohwW0EA'
+			credit: 'BY.YEJI — gayageum cover of 꽃이 피고 지듯이, 조승우, 사도 OST · youtube.com/watch?v=-1JCohwW0EA'
 		})
 	},
 	{
