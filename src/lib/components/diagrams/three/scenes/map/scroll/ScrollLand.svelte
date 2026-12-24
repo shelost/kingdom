@@ -17,6 +17,7 @@
 		LinearMipmapLinearFilter,
 		NoColorSpace,
 		RedFormat,
+		RGFormat,
 		RGBAFormat,
 		TextureLoader,
 		UnsignedByteType,
@@ -65,11 +66,16 @@
 	} = $props();
 
 	const kit = getKit();
-	const { invalidate, renderer } = useThrelte();
+	const { invalidate, renderer, size } = useThrelte();
 	const uniforms = scrollUniforms();
 	const around = scrollGroundMaterial(uniforms, false);
 	const region = scrollGroundMaterial(uniforms, true);
 	const treeMat = scrollTreeMaterial(uniforms);
+
+	$effect(() => {
+		uniforms.uTall.value = $size.height * renderer.getPixelRatio();
+		invalidate();
+	});
 
 	/* —— the painted files —— */
 	const own: Texture[] = [];
@@ -151,8 +157,8 @@
 		invalidate();
 	});
 
-	const bytes = (d: Uint8Array, w: number, h: number) => {
-		const t = new DataTexture(d, w, h, RedFormat, UnsignedByteType);
+	const bytes = (d: Uint8Array, w: number, h: number, two = false) => {
+		const t = new DataTexture(d, w, h, two ? RGFormat : RedFormat, UnsignedByteType);
 		t.magFilter = LinearFilter;
 		t.minFilter = LinearFilter;
 		t.unpackAlignment = 1;
@@ -167,7 +173,7 @@
 		const long = Math.max(256, Math.min(2048, Math.round((f.box.w / 6) * 8)));
 		const { near } = shoreMask(data, f.box, long);
 		const n = bytes(near.data, near.w, near.h);
-		const s = bytes(scrollSketch(f), f.nx, f.ny);
+		const s = bytes(scrollSketch(f), f.nx, f.ny, true);
 		uniforms.uNear.value = n;
 		uniforms.uSketch.value = s;
 		invalidate();
@@ -271,17 +277,20 @@
 		const list = land.trees;
 		const at = new Float32Array(list.length * 3);
 		const stand = new Float32Array(list.length * 2);
+		const ground = new Float32Array(list.length * 2);
 		const unit = (fishScale() * 0.92) / 50;
 		list.forEach((t, k) => {
 			const [wx, wz] = toMapWorld(...fishEye(t.x, t.y));
 			at.set([wx, scrollHeight(land, t.x, t.y) ?? 0, wz], k * 3);
 			stand.set([turned(t.kind, k), t.size * unit], k * 2);
+			ground.set([t.x, t.y], k * 2);
 		});
 		const geo = new InstancedBufferGeometry();
 		geo.setAttribute('position', new Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0], 3));
 		geo.setIndex([0, 1, 2, 2, 1, 3]);
 		geo.setAttribute('at', new InstancedBufferAttribute(at, 3));
 		geo.setAttribute('stand', new InstancedBufferAttribute(stand, 2));
+		geo.setAttribute('ground', new InstancedBufferAttribute(ground, 2));
 		geo.instanceCount = list.length;
 		return geo;
 	});

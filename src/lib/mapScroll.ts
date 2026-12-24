@@ -132,11 +132,11 @@ export function scrollRegionBox(): { x: number; y: number; w: number; h: number 
 
 /**
  * The sketch past the region: how much ink each sample of a relief takes, from its height and the side it
- * turns from the light (upper left, as the painted region's).
+ * turns from the light (upper left, as the painted region's); and in the second byte its wooded hills.
  */
 export function scrollSketch(f: ReliefField): Uint8Array {
 	const { nx, ny, m, box } = f;
-	const out = new Uint8Array(nx * ny);
+	const out = new Uint8Array(nx * ny * 2);
 	const cell = box.w / (nx - 1);
 	/* read slopes over about a sheet unit and a half, whatever the grid, so a zoom does not change the drawing */
 	const s = Math.max(1, Math.round(1.6 / cell));
@@ -153,10 +153,12 @@ export function scrollSketch(f: ReliefField): Uint8Array {
 			const gx = (m[j * nx + r] - m[j * nx + l]) * k;
 			const gy = (m[dn + i] - m[up + i]) * k;
 			const mean = (m[j * nx + r] + m[j * nx + l] + m[dn + i] + m[up + i]) / 4;
-			const dark = Math.max(0, -(gx + gy) / 260);
-			const crest = Math.max(0, (v - mean) / 160);
-			const high = smooth((v - 180) / 620);
-			out[p] = Math.min(1, high * (0.08 + 0.42 * Math.min(1, dark) + 0.38 * Math.min(1, crest))) * 255;
+			/* land falling away to the lower right is the side in shadow */
+			const dark = Math.max(0, -(gx + gy) / 150);
+			const crest = Math.max(0, (v - mean) / 85);
+			const high = smooth((v - 120) / 480);
+			out[p * 2] = Math.min(1, high * (0.07 + 0.62 * Math.min(1, dark) + 0.5 * Math.min(1, crest))) * 255;
+			out[p * 2 + 1] = smooth((v - 70) / 160) * (1 - 0.6 * smooth((v - 700) / 500)) * 255;
 		}
 	}
 	return out;

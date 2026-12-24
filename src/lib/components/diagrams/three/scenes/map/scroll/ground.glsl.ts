@@ -25,14 +25,19 @@ vec3 scrollGround(vec2 s, float px, float ink, float field, float wood, float ma
 	/* the plain's own pale green, in slow pools */
 	float pool = smoothstep(0.35, 0.75, sFbm(s * 0.16 + 3.0));
 	c = mix(c, c * vec3(0.925, 0.965, 0.900), pool * 0.7);
-	/* woods: a green wash under the trees */
+	/* woods: a green wash under the trees, and from afar, where no tree is drawn, in their place */
+	float afar = smoothstep(0.08, 0.30, px);
 	float leaf = sFbm(s * 1.3 + 11.0);
-	c = mix(c, c * vec3(0.800, 0.890, 0.785), wood * smoothstep(0.2, 0.8, leaf + wood * 0.3) * 0.85);
+	c = mix(c, c * mix(vec3(0.800, 0.890, 0.785), vec3(0.690, 0.800, 0.660), afar), wood * smoothstep(0.2, 0.8, leaf + wood * 0.3) * 0.85);
 	vec4 f = scrollFields(s, px, field);
 	f.rgb = mix(f.rgb, f.rgb * vec3(0.30, 0.33, 0.42), night);
 	c = mix(c, f.rgb, f.a * 0.86);
 	/* the nation's colour is a wash: it stains the paper and lets the land show */
-	vec3 stained = mix(c * mix(vec3(1.0), wash.rgb, 0.80) + 0.05 * wash.rgb, c * 0.8 + wash.rgb * 0.22, night);
+	/* its value is lifted to the paper's first, so it tints and does not grey */
+	vec3 tint = wash.rgb / max(max(wash.r, wash.g), max(wash.b, 0.05));
+	/* close in, the paper and the fields speak; from afar, whose land it is does */
+	wash.a *= mix(0.40, 1.35, smoothstep(0.03, 0.26, px));
+	vec3 stained = mix(c * mix(vec3(1.0), tint, 0.92), c * 0.8 + wash.rgb * 0.22, night);
 	c = mix(c, stained, wash.a * (1.0 - 0.45 * f.a));
 	/* mist: paper left bare round a mountain's foot */
 	float mist = smoothstep(0.02, 0.30, mass) * (1.0 - smoothstep(0.35, 0.85, mass));
@@ -40,6 +45,16 @@ vec3 scrollGround(vec2 s, float px, float ink, float field, float wood, float ma
 	/* the mountain's own body, a pale blue-green under the ink */
 	c = mix(c, c * vec3(0.845, 0.905, 0.875), smoothstep(0.35, 0.9, mass) * 0.8);
 	return mix(scrollInk(c, ink, s, px), scrollGold(c, ink, s, px), night);
+}
+`;
+
+/**
+ * How fully the painted region is laid at a sheet point, `d` units in from its box: it lets go in torn
+ * patches over a wide margin, so the painting ends as a brush running dry and not as a box.
+ */
+export const SCROLL_LAY = /* glsl */ `
+float scrollLay(vec2 s, float d) {
+	return smoothstep(1.0, 9.0, d - sFbm(s * 0.16 + 2.0) * 16.0 + 4.0) * smoothstep(0.5, 4.0, d);
 }
 `;
 

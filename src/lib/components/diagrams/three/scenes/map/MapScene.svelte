@@ -2552,7 +2552,7 @@
 <MapMinis active={minisOn && !modernOn} year={slowYear} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
 
 {#if borderWalls.length}
-	<BorderWalls walls={borderWalls} height={wallH} />
+	<BorderWalls walls={borderWalls} height={scrollOn ? wallH * 0.4 : wallH} opacity={scrollOn ? 0.6 : 1} />
 {/if}
 {#if farms.length || hubAreas.length}
 	<MapAreas areas={[...farms, ...hubAreas]} ground={areaGround} up={fitWidth * 0.0005} land={landAt} />

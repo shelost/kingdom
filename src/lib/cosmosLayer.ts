@@ -2718,7 +2718,10 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			const total = along[along.length - 1] || 1;
 			/* the water fills the carved channel floor, wall to wall; from far off, a hairline at least */
 			const wide = riverWide(RIVERS[course.indexOf(pts)].points);
-			const widthAt = (t: number) => Math.max(hair * (1.4 + 4.2 * t ** 1.3), 2 * riverHalf(t) * wide);
+			const widthAt = (t: number) =>
+				scroll
+					? Math.max(hair * (0.45 + 1.9 * t ** 1.3), 1.5 * riverHalf(t) * wide)
+					: Math.max(hair * (1.4 + 4.2 * t ** 1.3), 2 * riverHalf(t) * wide);
 			for (const [color, share, alpha] of [
 				[body, 1, 1],
 				[deep, 0.42, 0.55]

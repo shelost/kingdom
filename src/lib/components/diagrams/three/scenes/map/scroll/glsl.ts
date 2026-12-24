@@ -95,9 +95,12 @@ vec3 scrollInk(vec3 under, float ink, vec2 s, float px) {
 	float near = 1.0 - smoothstep(0.03, 0.16, px);
 	float a = mix(ink, laid, 0.35 + 0.35 * near);
 	vec3 pale = vec3(0.560, 0.650, 0.625);
-	vec3 dark = vec3(0.135, 0.165, 0.180);
+	vec3 dark = vec3(0.165, 0.200, 0.212);
+	/* from afar a mountain is a grey-green wash with a dark crest, not a black mark */
+	float afar = smoothstep(0.10, 0.34, px);
+	dark = mix(dark, vec3(0.270, 0.330, 0.330), afar * 0.75);
 	vec3 tone = mix(pale, dark, smoothstep(0.10, 0.80, a));
-	return mix(under, under * tone * 1.05, clamp(a * 1.45, 0.0, 1.0));
+	return mix(under, under * tone * 1.05, clamp(a * mix(1.45, 1.25, afar), 0.0, 1.0));
 }
 `;
 
@@ -112,7 +115,7 @@ float scrollWaves(vec2 s, float t, float size, float px) {
 		vec2 cell = floor(p);
 		vec2 f = fract(p) - 0.5;
 		float r = sHash(cell);
-		if (r < 0.52) continue;
+		if (r < 0.66) continue;
 		vec2 off = (sHash2(cell + 5.0) - 0.5) * vec2(0.24, 0.42);
 		f -= off;
 		float len = 0.20 + 0.16 * sHash(cell + 9.0);
@@ -130,14 +133,14 @@ float scrollWaves(vec2 s, float t, float size, float px) {
 }
 /** s: sheet point, coast: 1 at the shore falling to 0 offshore. */
 vec3 scrollSea(vec2 s, float px, float t, float coast, vec3 paper, float night) {
-	vec3 blue = mix(vec3(0.560, 0.690, 0.735), vec3(0.085, 0.140, 0.215), night);
-	vec3 deep = mix(vec3(0.400, 0.555, 0.620), vec3(0.060, 0.110, 0.180), night);
+	vec3 blue = mix(vec3(0.615, 0.735, 0.745), vec3(0.085, 0.140, 0.215), night);
+	vec3 deep = mix(vec3(0.470, 0.620, 0.655), vec3(0.060, 0.110, 0.180), night);
 	float pool = sFbm(s * 0.07 + 21.0);
 	vec3 c = mix(blue, deep, smoothstep(0.25, 0.95, coast) * 0.75);
 	c = mix(c, scrollPaper(s, px, paper), (1.0 - smoothstep(0.0, 0.5, coast)) * (0.12 + 0.30 * smoothstep(0.35, 0.75, pool)));
 	c *= 0.965 + 0.07 * sFbm(s * vec2(0.25, 1.1));
 	/* wave lines at two sizes, each drawn only while it is wide enough on screen to be a stroke */
-	float big = scrollWaves(s, t, 3.2, px) * smoothstep(0.022, 0.05, px) * (1.0 - smoothstep(0.30, 0.55, px));
+	float big = scrollWaves(s, t, 3.2, px) * smoothstep(0.022, 0.05, px) * (1.0 - smoothstep(0.16, 0.36, px));
 	float small = scrollWaves(s + 50.0, t, 0.9, px) * (1.0 - smoothstep(0.03, 0.07, px));
 	c = mix(c, mix(vec3(0.200, 0.320, 0.375), vec3(0.560, 0.520, 0.400), night), max(big, small) * 0.62);
 	return c;

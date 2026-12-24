@@ -3,9 +3,9 @@
  * trees on it. Their colours are chosen as they show on screen, so textures are read raw and nothing is
  * converted on the way out.
  */
-import { Color, DoubleSide, ShaderMaterial, Vector2, Vector4, type Texture } from 'three';
+import { Color, DoubleSide, ShaderMaterial, Vector4, type Texture } from 'three';
 import { SCROLL_FIELDS, SCROLL_INK, SCROLL_NOISE, SCROLL_PAPER, SCROLL_SEA } from './glsl';
-import { SCROLL_GROUND, SCROLL_NIGHT, SCROLL_TREE_UV } from './ground.glsl';
+import { SCROLL_GROUND, SCROLL_LAY, SCROLL_NIGHT, SCROLL_TREE_UV } from './ground.glsl';
 import { SCROLL_PAPER as PAPER, SCROLL_REGION as R } from '$lib/mapScroll';
 
 const raw = (hex: string) => {
@@ -32,7 +32,8 @@ export function scrollUniforms() {
 		uSheet: { value: new Vector4(0, 0, 1, 1) },
 		/** How strongly the nations' colours stain the paper. */
 		uWash: { value: 0.3 },
-		uPx: { value: new Vector2(1, 1) }
+		/** The screen's height in device pixels, so a tree knows how large it is drawn. */
+		uTall: { value: 900 }
 	};
 }
 export type ScrollUniforms = ReturnType<typeof scrollUniforms>;
@@ -59,7 +60,7 @@ uniform vec4 uRegion;
 uniform sampler2D uInk, uMasks, uPaint, uNear, uSketch;
 varying vec2 vS;
 varying vec2 vUv2;
-${SCROLL_NOISE}${SCROLL_PAPER}${SCROLL_FIELDS}${SCROLL_INK}${SCROLL_SEA}${SCROLL_NIGHT}${SCROLL_GROUND}
+${SCROLL_NOISE}${SCROLL_PAPER}${SCROLL_FIELDS}${SCROLL_INK}${SCROLL_SEA}${SCROLL_NIGHT}${SCROLL_GROUND}${SCROLL_LAY}
 void main() {
 	vec2 s = vS;
 	vec2 dx = dFdx(s), dy = dFdy(s);
@@ -74,18 +75,21 @@ void main() {
 	vec3 k = vec3(0.0);
 #ifdef REGION
 	/* the painting thins out toward its edge, where the sketch takes over */
-	float lay = smoothstep(1.0, 7.0, in_ + (sFbm(s * 0.5) - 0.5) * 5.0);
+	float lay = scrollLay(s, in_);
 	ink = texture2D(uInk, vec2(at.x, 1.0 - at.y)).r * lay;
-	k = texture2D(uMasks, vec2(at.x, 1.0 - at.y)).rgb * vec3(lay, 1.0, lay);
+	k = texture2D(uMasks, vec2(at.x, 1.0 - at.y)).rgb * lay;
 #else
 	float lay = 0.0;
 #endif
 	vec2 down = vec2(vUv2.x, 1.0 - vUv2.y);
 	float sketch = texture2D(uSketch, down).r * (1.0 - lay);
 	/* a dry brush: the sketch breaks up along its own grain */
-	sketch *= 0.55 + 0.75 * sNoise(vec2(s.x * 2.6, s.y * 0.8)) ;
-	ink = max(ink, sketch * 0.72);
-	k.b = max(k.b, sketch * 0.5);
+	float grain = mix(0.45 + 0.95 * sNoise(vec2(s.x * 2.6 + s.y * 0.7, s.y * 0.8)), 0.92, smoothstep(0.2, 0.6, px));
+	ink = max(ink, sketch * grain);
+	k.b = max(k.b, sketch * 0.6);
+	/* the same green woods lie on the sketch's hills */
+	float hill = texture2D(uSketch, down).g * (1.0 - lay);
+	k.g = max(k.g, hill * smoothstep(0.30, 0.62, sFbm(s * 0.33 + 5.0)));
 	vec4 paint = texture2D(uPaint, vUv2);
 	float land = paint.a;
 	vec3 nation = paint.rgb / max(paint.a, 0.02);
@@ -120,24 +124,42 @@ export function scrollTreeMaterial(uniforms: ScrollUniforms): ShaderMaterial {
 		vertexShader: /* glsl */ `
 attribute vec3 at;
 attribute vec2 stand;
+attribute vec2 ground;
+uniform float uTall;
+uniform vec4 uRegion;
 varying vec2 vUv2;
-${SCROLL_TREE_UV}
+varying float vPale;
+${SCROLL_NOISE}${SCROLL_LAY}${SCROLL_TREE_UV}
 void main() {
 	vUv2 = scrollTreeUv(position.xy, stand.x);
 	vec4 p = modelViewMatrix * vec4(at, 1.0);
+	/*
+	 * A painter draws fewer, larger trees the farther he stands: as the cards shrink on screen a share of
+	 * them goes and the rest grow, so a wood stays a scatter of clumps and never a field of specks. They
+	 * thin out toward the painted region's edge too, with its ink.
+	 */
+	float tall = stand.y * projectionMatrix[1][1] * length(modelViewMatrix[1].xyz) * uTall * 0.5;
+	float close = smoothstep(5.0, 24.0, tall);
+	float die = sHash(ground * 7.3);
+	vec2 in2 = min(ground - uRegion.xy, uRegion.xy + uRegion.zw - ground);
+	float stay = step(die, mix(0.10, 1.0, close)) * step(fract(die * 91.7), scrollLay(ground, min(in2.x, in2.y)));
+	float size = stand.y * mix(2.1, 1.0, close) * stay;
+	vPale = (1.0 - close) * 0.45;
 	/* a card facing the reader; its foot a little below the point it stands on */
-	p.xy += vec2((position.x - 0.5) * stand.y, (position.y - 0.10) * stand.y);
-	p.z += stand.y * 0.35;
+	p.xy += vec2((position.x - 0.5) * size, (position.y - 0.10) * size);
+	p.z += size * 0.35;
 	gl_Position = projectionMatrix * p;
 }`,
 		fragmentShader: /* glsl */ `
 uniform sampler2D uTree;
 uniform float uNight, uFade;
 varying vec2 vUv2;
+varying float vPale;
 void main() {
 	vec4 t = texture2D(uTree, vUv2);
 	if (t.a < 0.42 || uFade < 0.5) discard;
-	vec3 c = mix(t.rgb, t.rgb * vec3(0.52, 0.58, 0.70) + vec3(0.02, 0.03, 0.06), uNight);
+	vec3 day = mix(t.rgb, vec3(0.560, 0.660, 0.540), vPale);
+	vec3 c = mix(day, t.rgb * vec3(0.52, 0.58, 0.70) + vec3(0.02, 0.03, 0.06), uNight);
 	gl_FragColor = vec4(c, 1.0);
 }`
 	});
