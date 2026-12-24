@@ -329,3 +329,13 @@ CANON: the stats dialog opens on a board of bars, one row of realms per measure.
 - **The bar runs to the year 1000** (`YEAR_MAX`). The Goryeo age (936–1000) is the last. Borders do not change after 943 on this map: the last keyframe, Goryeo with Tamla, holds. The readout has three events after the story (956, 958, 993; RECORD, Goryeosa) so it is not stuck on 938. The northern tribes that ran "to the end" (Emishi, Khitan) now run to the new end.
 - **The ages of the three crowns are cut to about fifty years each** (CANON): Baekje 346–396 (Gwanggaeto's 396 victory, the Gwanggaeto stele), Goguryeo 396–475 (the fall of Hanseong), Gaya Renaissance 475–532, Silla 532–576 (Geumgwan Gaya yields in 532; Jinheung is crowned in 540 and takes the Han in 551), then the Three Kingdoms age 576–632. The all-view band widths follow years to the 0.6 power, so a long age shows. The Silla glow now starts in 532, earlier than the Han (551), because the rise is the point.
 - **The timeline's ranges** (CANON): All, **3 Kingdoms** (300–700, year by year, the ages' bands), **600s** (600–700, was "7th century"), **Unification** (632–676, month by month: the story, was "3 Kingdoms") and **Later 3 Kingdoms** (889–938, month by month). The Later view's four phases go Hojok → Later 3 Kingdoms → Reunification → Goryeo.
+
+## The painted scroll (Heewon, 2026-12-24)
+
+Heewon shared a Three Kingdoms game drawn as an ink scroll as "kind of the vibe we are going for", tried it on Silla first, then said "Paint the rest". The **Painted / 수묵** switch in the map's panel (or `?look=scroll`) turns it on; it is off by default, and shows on Samhan in 3D with Elevation on.
+
+- Korean, not Chinese: hanging strokes down each slope as Jeong Seon laid them, the Baekdu-daegan as the one great spine, the peninsula's true shape. By night it is gold on indigo, as the Goryeo sutras were (감지금니).
+- Nothing on the land is invented: the ranges are the real heights, raised and drawn bolder; fields lie on the map's own farmlands and river floors. Only where each tree stands, and which hills carry woods, is a painter's guess.
+- The painted box runs from Liaodong and the Songhua to Jeju and Tsushima. Past it (inland Tang, most of Yamato) the same brush sketches the map's relief.
+- From afar the great ranges keep their ink and the lesser hills go to a wash. Close in, fine tiles load where the reader looks.
+- Made by `scripts/map-scroll/`: heights → sculpt → `scripts/blender/map-scroll-light.py` → layers → trees → pack. `preview.py` draws it off the site with the site's own shader.
