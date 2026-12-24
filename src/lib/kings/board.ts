@@ -87,8 +87,8 @@ export const SIDES: Side[] = [
 		lineEn: 'God is on our side, and it’ll be over in two years.',
 		lineKo: '하나님은 우리 편이고, 두 해면 끝난다.',
 		people: ['Hananya', 'Yehoyakim', 'Tsidkiyahu'],
-		pays: 12,
-		alone: 56
+		pays: 16,
+		alone: 60
 	},
 	{
 		id: 'yehu',
@@ -97,8 +97,8 @@ export const SIDES: Side[] = [
 		lineEn: 'Kill Baal’s people, keep the calves, and pay Assyria.',
 		lineKo: '바알의 사람들은 죽이고, 송아지는 두고, 앗수르에는 바친다.',
 		people: ['Yehu', 'Yehonadav'],
-		pays: 84,
-		alone: 47
+		pays: 82,
+		alone: 35
 	},
 	{
 		id: 'calves',
@@ -107,8 +107,8 @@ export const SIDES: Side[] = [
 		lineEn: 'It’s the same God, only closer to home.',
 		lineKo: '같은 하나님이다. 집에서 더 가까울 뿐이다.',
 		people: ['Yarovam', 'Basha', 'Hoshea'],
-		pays: 47,
-		alone: 38
+		pays: 45,
+		alone: 29
 	},
 	{
 		id: 'omri',

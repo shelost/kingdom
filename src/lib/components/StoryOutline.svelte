@@ -86,7 +86,7 @@
 			{#if c.portrait}
 				<img src={staticAsset(c.portrait)} alt={c.name} loading="lazy" />
 			{:else}
-				<span aria-hidden="true">{c.ko.slice(0, 1)}</span>
+				<span aria-hidden="true">{(named && reading.lang !== 'ko' && originalName(c.name)?.script.slice(0, 1)) || c.ko.slice(0, 1)}</span>
 			{/if}
 		</div>
 		<div class="person-text">
@@ -96,9 +96,11 @@
 					{reading.lang === 'ko' ? c.ko : c.name}
 					{#if own?.script}<span class="script" lang={own.lang} dir="auto">{own.script}</span>{/if}
 				</h3>
-				<p class="english">
-					{reading.lang === 'ko' ? c.name : own?.en}{#if reading.lang === 'both'}{' · '}{c.ko}{/if}
-				</p>
+				{#if reading.lang !== 'en' || own?.en !== c.name}
+					<p class="english">
+						{reading.lang === 'ko' ? c.name : own?.en}{#if reading.lang === 'both'}{' · '}{c.ko}{/if}
+					</p>
+				{/if}
 			{:else}
 				<h3>
 					{@render bi(c.name, c.ko, c.hanja)}
@@ -1215,7 +1217,7 @@
 		font-weight: 400;
 	}
 
-	.kind {
+	.bonds .kind {
 		margin: 0.1rem 0 0.35rem;
 		font-family: var(--serif);
 		font-style: italic;

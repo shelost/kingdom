@@ -10,7 +10,9 @@
 {#snippet who(n: OriginalName)}
 	<b>{reading.lang === 'ko' ? n.ko : n.name}</b>
 	{#if n.script}<span class="script" lang={n.lang} dir="auto">{n.script}</span>{/if}
-	<small>{reading.lang === 'ko' ? n.name : n.en}{#if reading.lang === 'both'}{' · '}{n.ko}{/if}</small>
+	{#if reading.lang !== 'en' || n.en !== n.name}
+		<small>{reading.lang === 'ko' ? n.name : n.en}{#if reading.lang === 'both'}{' · '}{n.ko}{/if}</small>
+	{/if}
 {/snippet}
 
 <p class="lede">

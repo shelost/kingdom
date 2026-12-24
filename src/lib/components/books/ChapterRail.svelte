@@ -680,6 +680,10 @@
 		font-size: 0.75rem;
 		line-height: 1.35;
 		color: var(--ink-dim);
+		/* room for the small English under an original name */
+		&:has(:global(ruby)) {
+			line-height: 1.85;
+		}
 	}
 
 	.type-mark,

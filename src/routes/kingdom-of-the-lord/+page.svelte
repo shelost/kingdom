@@ -102,7 +102,9 @@
 			{ko ? n.ko : n.name}
 			{#if n.script}<span class="script" lang="he" dir="rtl">{n.script}</span>{/if}
 		</h3>
-		<p class="small">{ko ? n.name : n.en}{#if reading.lang === 'both'}{' · '}{n.ko}{/if}</p>
+		{#if reading.lang !== 'en' || n.en !== n.name}
+			<p class="small">{ko ? n.name : n.en}{#if reading.lang === 'both'}{' · '}{n.ko}{/if}</p>
+		{/if}
 		<p class="line">{@render t(item.r.en, item.r.ko)}</p>
 		<p class="verdict">
 			<i class={item.r.verdict}></i>
@@ -156,9 +158,15 @@
 					onclick={() => showRuler(k.r)}
 				>
 					<span>{ko ? k.name.ko : k.name.name}</span>
-					<small>{ko ? k.name.name : k.name.en}</small>
+					{#if ko || k.name.en !== k.name.name}<small>{ko ? k.name.name : k.name.en}</small>{/if}
 				</button>
 			{/each}
+			{#if realm === 'israel'}
+				<p class="empty" style:top="{y(970)}px">{@render t('One kingdom, under Shelomo.', '솔로몬 아래 한 나라.')}</p>
+				<p class="empty" style:top="{y(711)}px">{@render t('Assyria took the north in 722.', '722년, 앗수르가 북쪽을 가져갔다.')}</p>
+			{:else}
+				<p class="empty" style:top="{y(577)}px">{@render t('Babylon took the south in 586.', '586년, 바벨론이 남쪽을 가져갔다.')}</p>
+			{/if}
 		</div>
 	</div>
 {/snippet}
@@ -276,9 +284,6 @@
 						{/each}
 					</div>
 					{@render laneOf('judah')}
-					<p class="empty north" style:top="{y(970)}px">{@render t('One kingdom, under Shelomo.', '솔로몬 아래 한 나라.')}</p>
-					<p class="empty north" style:top="{y(713)}px">{@render t('Assyria took the north in 722.', '722년, 앗수르가 북쪽을 가져갔다.')}</p>
-					<p class="empty south" style:top="{y(578)}px">{@render t('Babylon took the south in 586.', '586년, 바벨론이 남쪽을 가져갔다.')}</p>
 				</div>
 			</div>
 			<aside class={['reading', { open: shown !== null }]} aria-live="polite">
@@ -720,19 +725,14 @@
 	}
 	.empty {
 		position: absolute;
-		width: 7.5rem;
+		width: min(8rem, 100%);
 		font-size: 0.8rem;
 		line-height: 1.35;
 		color: var(--fg-faint);
-		&.north {
-			left: 2.8rem;
-		}
-		&.south {
-			right: 0;
-		}
-		@media (max-width: 40rem) {
-			width: 5.4rem;
-		}
+	}
+	.israel .empty {
+		right: 0;
+		text-align: right;
 	}
 	.reading {
 		font-family: inherit;
