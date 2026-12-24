@@ -2091,6 +2091,11 @@ export interface CosmosPaint {
 	season?: Season;
 	/** The nomads' camps walk in 3D over the paint: paint only their grounds, faint. */
 	campsWalk?: boolean;
+	/**
+	 * The painted scroll's layer (`ScrollLand.svelte`): the nations' colours on white where there is land, and
+	 * nothing at all where there is water, rivers included, so its shader reads the coast from the alpha.
+	 */
+	scroll?: boolean;
 }
 
 /**
@@ -2127,7 +2132,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		split: splitOpt,
 		styleK,
 		season = 'summer',
-		campsWalk = false
+		campsWalk = false,
+		scroll = false
 	} = o;
 	const split = splitOpt ?? cosmosSplitOf();
 	const { living: liveDisc, dead: deadDisc } = discsAt(split);
@@ -2157,6 +2163,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		styleK ?? '',
 		season,
 		campsWalk,
+		scroll,
 		standing.map((r) => r[0]).join(',')
 	].join('|');
 	if (painted.get(sheet) === key) return false;
@@ -2186,9 +2193,11 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 	ctx.clearRect(0, 0, w, h);
 	/** Sea is a clear blue and land a warm sand, so the coast reads before any wash. */
 	const sea = light ? '#8eafd4' : '#0a4e72';
-	const ground = light ? '#f6f0e2' : '#e4d3b4';
-	ctx.fillStyle = sea;
-	ctx.fillRect(0, 0, w, h);
+	const ground = scroll ? '#ffffff' : light ? '#f6f0e2' : '#e4d3b4';
+	if (!scroll) {
+		ctx.fillStyle = sea;
+		ctx.fillRect(0, 0, w, h);
+	}
 
 	const sp = sphereRasters(d);
 	const sphereBlur = Math.max(2, Math.round(paintStyle * SPHERE_RES * 1.6));
@@ -2543,7 +2552,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		 * land punched back out: the glow lies on the sea and never tints a kingdom's surface,
 		 * its own or a neighbour's (Heewon, 2026-12-10).
 		 */
-		if (senior) {
+		if (senior && !scroll) {
 			const glow = mapColor(senior, colorMode);
 			const nation = scratch('hegemon', w, h);
 			const nc = nation.getContext('2d')!;
@@ -2698,10 +2707,11 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		 * it takes the colour the last sheet found. The ground under it is carved (worldRelief's carveRiver).
 		 */
 		const course = RIVERS.map((r) => r.points.map(([x, y]) => fishEye(x, y)));
-		const body = seaAtMouths(ctx, mask, course, k, w, h, light) ?? riverSea[light ? 1 : 0];
-		riverSea[light ? 1 : 0] = body;
+		const body = scroll ? '#000' : (seaAtMouths(ctx, mask, course, k, w, h, light) ?? riverSea[light ? 1 : 0]);
+		if (scroll) ctx.globalCompositeOperation = 'destination-out';
+		else riverSea[light ? 1 : 0] = body;
 		/* the deep water down the channel's middle, as the sea darkens off its shore */
-		const deep = shadeColor(body, -0.28);
+		const deep = scroll ? body : shadeColor(body, -0.28);
 		for (const pts of course) {
 			const along: number[] = [0];
 			for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
@@ -2726,7 +2736,7 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 		}
 		ctx.restore();
 	}
-	grain(ctx, w, h, light);
+	if (!scroll) grain(ctx, w, h, light);
 	if (myth) discMask(ctx, w, h, viewDiscs(layout, split), k);
 	else if (worldDisc) discMask(ctx, w, h, [liveDisc], k);
 	releaseScratch();

@@ -85,7 +85,8 @@
 		insetPaint = 2048,
 		insetFeather = 0,
 		beamTops = $bindable(null),
-		beamTo = null
+		beamTo = null,
+		bare = false
 	}: {
 		year: number;
 		ko?: boolean;
@@ -151,6 +152,8 @@
 		beamTops?: { living: Vec3; dead: Vec3 | null } | null;
 		/** A world height the beams reach up to, when the star palaces stand in the sky; null keeps their own height. */
 		beamTo?: number | null;
+		/** The painted scroll draws the ground (ScrollLand): keep the names, paint and build nothing here. */
+		bare?: boolean;
 	} = $props();
 
 	const kit = getKit();
@@ -248,7 +251,7 @@
 	$effect(() => {
 		setFishEye(fish);
 		setCosmosSplit(1);
-		if (!data || !field) return;
+		if (!data || !field || bare) return;
 		/*
 		 * While the timeline is scrubbed or played the wide sheet waits (the close relief carries the
 		 * borders in view), and nothing cross-fades: each fade re-uploads two big canvases a frame. It paints
@@ -418,7 +421,7 @@
 	});
 
 	$effect(() => {
-		if (!pangaea) return;
+		if (!pangaea || bare) return;
 		const light = kit.palette.light;
 		if (!paintPangaea(pangaeaSheet, pangaea.box, pangaea, light, paintWidth(pangaea.box, LONG))) return;
 		const old = untrack(() => pangaeaTex);
@@ -529,7 +532,7 @@
 	$effect(() => {
 		const f = field;
 		const lens = fish;
-		if (!f?.vert || !pangaea) return;
+		if (!f?.vert || !pangaea || bare) return;
 		let gone = false;
 		void bakedGround(lens, f.vert, f.key).then((geo) => {
 			if (!gone && geo) baked = { key: `${lens}|${f.key}`, geo };
@@ -540,16 +543,16 @@
 	});
 	const bakedHere = $derived(baked && field && baked.key === `${fish}|${field.key}` ? baked.geo : null);
 	const live = $derived.by(() => {
-		if (bakedHere) return null;
+		if (bakedHere || bare) return null;
 		setFishEye(fish);
 		setCosmosSplit(1);
 		return field && pangaea ? morphGeometry(field, pangaea) : null;
 	});
-	const relief = $derived(field && pangaea ? (bakedHere ?? live) : null);
+	const relief = $derived(!bare && field && pangaea ? (bakedHere ?? live) : null);
 	const walls = $derived.by(() => {
 		setFishEye(fish);
 		setCosmosSplit(1);
-		if (!field || !pangaea) return null;
+		if (!field || !pangaea || bare) return null;
 		void rimBuf;
 		void panRim;
 		const presentWall = wallGeometry(field, layout, -lift, (x, y) => colorOf(rimBuf, x, y));
@@ -563,7 +566,7 @@
 	const water = $derived.by(() => {
 		setFishEye(fish);
 		setCosmosSplit(1);
-		if (!field || !terrain) return null;
+		if (!field || !terrain || bare) return null;
 		/* The shore from the paint, a few pixels a screen pixel at the framed scope. */
 		return waterGeometry(field, layout, data ? shoreMask(data, field.box, SHORE_LONG[field.scope]) : null);
 	});
@@ -1029,7 +1032,7 @@
 	</T.Group>
 {/snippet}
 
-{#if texture && pangaeaTex && ground && fade.current > 0.001}
+{#if !bare && texture && pangaeaTex && ground && fade.current > 0.001}
 	<T.Group position.y={lift}>
 		<T.Mesh geometry={ground.mesh} material={groundMat.mat} renderOrder={-1} />
 		{#if split > 0.92 && field?.inside}

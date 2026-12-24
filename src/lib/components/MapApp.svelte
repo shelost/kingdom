@@ -115,6 +115,19 @@
 	let view3d = $state(true);
 	/** Today's borders and city names over the chronicle's map, on every view that has them. */
 	let modern = $state(false);
+	/**
+	 * The peninsula as a painted scroll (a look on trial: `?look=scroll`, or the Painted switch). Kept between visits.
+	 */
+	let scroll = $state(false);
+	const LOOK_KEY = 'map-look';
+	function setScroll(on: boolean) {
+		scroll = on;
+		try {
+			localStorage.setItem(LOOK_KEY, on ? 'scroll' : '');
+		} catch {
+			/* private mode */
+		}
+	}
 	/** Elevation: the relief's heights, tint, hillshade and sea surface, in both views. Natural (forests, fields, shores, names) is its own type. */
 	let terrain = $state(true);
 	/** Natural's season: the woods' colours, the fields, and how far the snow comes down. */
@@ -485,6 +498,8 @@
 		try {
 			folded = localStorage.getItem(FOLD_KEY) === '1';
 			motion = localStorage.getItem(MOTION_KEY) !== '0';
+			const look = new URLSearchParams(location.search).get('look');
+			scroll = look ? look === 'scroll' : localStorage.getItem(LOOK_KEY) === 'scroll';
 		} catch {
 			/* private mode */
 		}
@@ -519,7 +534,7 @@
 	}}
 />
 
-<main class="map-page">
+<main class={['map-page', { scroll: scroll && scope === 'samhan' && view3d && !modernOn && terrain }]}>
 	<h1 class="sr-only">{ko ? '지도' : 'Map'}</h1>
 	<div class="atlas" class:open={!folded}>
 			{#snippet flat()}
@@ -597,6 +612,7 @@
 						population: groundHere && !modernOn && people,
 						tombs: groundHere && !modernOn && layers.tombs,
 						modern,
+						scroll,
 						beginning,
 						onwiki: openWiki,
 						onscope: (s: CosmosScope) => (scope = s),
@@ -669,6 +685,10 @@
 								<button type="button" role="switch" class="switch" aria-checked={modern} disabled={!groundHere} onclick={() => (modern = !modern)} title={ko ? '오늘의 지도: 지금의 나라, 도시, 남아 있는 성소' : 'Today’s map: today’s countries and cities, and the holy places that still stand'}>
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
 									<span class="material-symbols-outlined" aria-hidden="true">public</span>{ko ? '현대' : 'Modern'}
+								</button>
+								<button type="button" role="switch" class="switch" aria-checked={scroll} disabled={scope !== 'samhan' || !view3d || modernOn} onclick={() => setScroll(!scroll)} title={ko ? '수묵 두루마리로 그린 한반도 (시험: 서라벌 일대)' : 'The peninsula painted as an ink scroll (on trial round Surabol)'}>
+									<span class="track" aria-hidden="true"><span class="knob"></span></span>
+									<span class="material-symbols-outlined" aria-hidden="true">brush</span>{ko ? '수묵' : 'Painted'}
 								</button>
 								<button type="button" role="switch" class="switch" aria-checked={labels} onclick={() => setNameMode(labels ? 'off' : 'labels')}>
 									<span class="track" aria-hidden="true"><span class="knob"></span></span>
@@ -904,6 +924,15 @@
 		padding: 0;
 		overflow: hidden;
 		background: var(--bg);
+
+		/* the painted scroll's bare paper (SCROLL_PAPER, mapScroll.ts): the sheet has no edge */
+		&.scroll {
+			background: #171b2a;
+
+			:global(html[data-theme='light']) & {
+				background: #f4eddc;
+			}
+		}
 	}
 
 	.sr-only {

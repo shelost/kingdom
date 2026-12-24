@@ -85,6 +85,8 @@
 	import BorderWalls from './BorderWalls.svelte';
 	import SkyRope from './SkyRope.svelte';
 	import CosmosLayer from './CosmosLayer.svelte';
+	import ScrollLand from './scroll/ScrollLand.svelte';
+	import { loadScrollLand, scrollField, scrollHeight, type ScrollLand as ScrollLandData } from '$lib/mapScroll';
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
 	import StageSites from './StageSites.svelte';
@@ -129,7 +131,8 @@
 		onzoomto: _onzoomto,
 		seek = null,
 		road,
-		minis
+		minis,
+		scroll = false
 	}: {
 		year: number;
 		/** the exact moment on the timeline (a fractional year: in the story view, the start of a lunar month) */
@@ -205,6 +208,8 @@
 		road?: { here: number; points: RoadPoint[] };
 		/** The Places home: the miniature cities stand even under `select`, `boost` times their usual size, and a click on one opens its 3D site. */
 		minis?: { boost: number; onsite: (id: string) => boolean };
+		/** The peninsula as a painted scroll (`mapScroll.ts`), in 3D on Samhan only. */
+		scroll?: boolean;
 	} = $props();
 
 	const kit = getKit();
@@ -244,6 +249,12 @@
 		};
 	});
 
+	/** The painted scroll stands in for the coloured relief: on Samhan, in 3D, with Elevation on. */
+	const scrollOn = $derived(scroll && scope === 'samhan' && view3d && terrain && !beginning && !select && !modern);
+	let scrollLand = $state.raw<ScrollLandData | null>(null);
+	$effect(() => {
+		if (scrollOn && !untrack(() => scrollLand)) void loadScrollLand().then((l) => (scrollLand = l));
+	});
 	/** Every scope stands on the cosmos model. The chips only move the camera. */
 	const field = $derived.by(() => {
 		setFishEye(fish);
@@ -251,6 +262,8 @@
 		if (!data || !dem) return null;
 		/** One vertical scale for the whole frame: the wide ground and the close patch stand at the same height. */
 		const f = reliefFor(data, dem, 'cosmos', layout, beginning ? 'cosmos' : scope);
+		/* under the scroll the wide ground lies flat, so nothing stands on a relief that is not drawn; the frame keeps its heights */
+		if (scrollOn) return { ...flatField(f), minH: f.minH, maxH: f.maxH };
 		return terrain ? f : flatField(f);
 	});
 	const pangaea = $derived.by(() => (field ? pangaeaField(field, terrain) : null));
@@ -1154,6 +1167,13 @@
 	 */
 	function groundAt(x: number, y: number): number {
 		const f = inset;
+		if (f && scrollOn) {
+			const on = scrollLand ? scrollHeight(scrollLand, ...unfishFast(x, y)) : null;
+			if (on !== null) return on;
+			const u = (x - f.box.x) / f.box.w;
+			const v = (y - f.box.y) / f.box.h;
+			return u > 0 && u < 1 && v > 0 && v < 1 ? heightAt(f, x, y) : 0;
+		}
 		if (f && closeAlpha > 0.5) {
 			const u = (x - f.box.x) / f.box.w;
 			const v = (y - f.box.y) / f.box.h;
@@ -2182,6 +2202,7 @@
 			 */
 			const parent = scope === 'world' || scope === 'cosmos' ? scope : 'sphere';
 			const f = reliefWindow(data, dem, parent, stablePatch.box, stablePatch.long, layout, scope, closeSquash(stablePatch.box.w));
+			if (scrollOn) return scrollField(f, scrollLand);
 			return terrain ? f : flatField(f);
 		}
 		if (scope !== 'samhan') return null;
@@ -2509,18 +2530,23 @@
 	{pangaea}
 	{beginning}
 	{onwiki}
-	{inset}
+	inset={scrollOn ? null : inset}
+	bare={scrollOn}
 	{shelf}
 	insetAlpha={closeAlpha}
 	{insetPaint}
 	insetFeather={stablePatch ? (patchCapped || !(scope === 'samhan' || scope === 'sphere') ? 0.22 : 0.06) : 0}
 />
 
+{#if scrollOn}
+	<ScrollLand {year} {data} {inset} land={scrollLand} {lift} {fish} paint={insetPaint} {rivers} {washes} {peoples} trees={nature} {season} campsWalk={nomadsOn} />
+{/if}
+
 {#if sky}
 	<CosmosSky sun={sky.sun} moon={sky.moon} radius={sky.radius} palaces={sky.palaces} arcs={sky.arcs} opacity={Math.max(0, (split - 0.6) / 0.4)} />
 {/if}
 
-{#if forestOn}
+{#if forestOn && !scrollOn}
 	<MapForest woods={WOODS} {fish} {season} ground={minisGround} metres={forestMetres} size={forestSize} light={kit.palette.light} />
 {/if}
 <MapMinis active={minisOn && !modernOn} year={slowYear} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
