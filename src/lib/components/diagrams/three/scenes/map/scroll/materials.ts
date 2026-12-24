@@ -1,12 +1,12 @@
 /**
- * The painted scroll's two materials: the ground (land and water, one opaque sheet) and the stands of
- * trees on it. Their colours are chosen as they show on screen, so textures are read raw and nothing is
+ * The painted scroll's materials: the ground (land and water, one opaque sheet, sharper on the tiles that have
+ * come in) and the stands of trees on it. Their colours are chosen as they show on screen, so textures are read raw and nothing is
  * converted on the way out.
  */
 import { Color, DataTexture, DoubleSide, LinearFilter, RedFormat, RepeatWrapping, ShaderMaterial, UnsignedByteType, Vector4, type Texture } from 'three';
 import { SCROLL_FIELDS, SCROLL_INK, SCROLL_NOISE, SCROLL_PAPER, SCROLL_SEA } from './glsl';
 import { SCROLL_GROUND, SCROLL_LAY, SCROLL_NIGHT, SCROLL_TREE_UV } from './ground.glsl';
-import { SCROLL_PAPER as PAPER, SCROLL_REGION as R } from '$lib/mapScroll';
+import { SCROLL_BOX as B, SCROLL_PAPER as PAPER } from '$lib/mapScroll';
 
 const raw = (hex: string) => {
 	const n = parseInt(hex.slice(1), 16);
@@ -29,14 +29,14 @@ function noiseTile(): DataTexture {
 	return t;
 }
 
-/** Shared by the ground's two meshes and the trees, so one write reaches them all. */
+/** Shared by every ground mesh and the trees, so one write reaches them all. */
 export function scrollUniforms() {
 	return {
 		uTime: { value: 0 },
 		uNight: { value: 0 },
 		uFade: { value: 1 },
 		uPaper: { value: raw(PAPER.light) },
-		uRegion: { value: new Vector4(R.x, R.y, R.w, R.h) },
+		uBox: { value: new Vector4(B.x, B.y, B.w, B.h) },
 		uInk: { value: null as Texture | null },
 		uMasks: { value: null as Texture | null },
 		uReady: { value: 0 },
@@ -55,26 +55,57 @@ export function scrollUniforms() {
 }
 export type ScrollUniforms = ReturnType<typeof scrollUniforms>;
 
-/** `region`: the sculpted mesh itself; without it the sheet round it, which leaves the region's ground open. */
-export function scrollGroundMaterial(uniforms: ScrollUniforms, region: boolean): ShaderMaterial {
+/** What one near tile brings of its own; `uIn` eases it in over the far view's coarser painting. */
+export function scrollTileUniforms(ink: Texture, masks: Texture, rect: Vector4) {
+	return { uTileInk: { value: ink }, uTileMasks: { value: masks }, uTile: { value: rect }, uIn: { value: 0 } };
+}
+export type ScrollTileUniforms = ReturnType<typeof scrollTileUniforms>;
+
+/**
+ * `painted`: the painted box's own ground, far or, with a tile, near; without it the sheet round the box, which
+ * leaves the box's ground open and is sketched from the map's relief.
+ */
+export function scrollGroundMaterial(uniforms: ScrollUniforms, painted: boolean, tile?: ScrollTileUniforms): ShaderMaterial {
 	return new ShaderMaterial({
-		uniforms: uniforms as unknown as ShaderMaterial['uniforms'],
+		uniforms: { ...uniforms, ...tile } as unknown as ShaderMaterial['uniforms'],
 		side: DoubleSide,
-		defines: region ? { REGION: 1 } : {},
+		defines: { ...(painted ? { PAINTED: 1 } : {}), ...(tile ? { TILE: 1 } : {}) },
 		vertexShader: /* glsl */ `
 attribute vec2 flat2;
 varying vec2 vS;
 varying vec2 vUv2;
+#ifdef PAINTED
+/* the point on the fish-eyed sheet: where it falls on the painted window moves with each window, the mesh does not */
+attribute vec2 bent;
+uniform vec4 uSheet;
+#endif
+#ifdef TILE
+attribute float far;
+uniform float uIn;
+#endif
 void main() {
 	vS = flat2;
+	vec3 p = position;
+#ifdef PAINTED
+	vUv2 = vec2((bent.x - uSheet.x) / uSheet.z, 1.0 - (bent.y - uSheet.y) / uSheet.w);
+#else
 	vUv2 = uv;
-	gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+#endif
+#ifdef TILE
+	p.y = mix(far, p.y, uIn);
+#endif
+	gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 }`,
 		fragmentShader: /* glsl */ `
 uniform float uTime, uNight, uFade, uReady, uWash;
 uniform vec3 uPaper;
-uniform vec4 uRegion;
+uniform vec4 uBox;
 uniform sampler2D uInk, uMasks, uPaint, uNear, uSketch;
+#ifdef TILE
+uniform sampler2D uTileInk, uTileMasks;
+uniform vec4 uTile;
+uniform float uIn;
+#endif
 varying vec2 vS;
 varying vec2 vUv2;
 ${SCROLL_NOISE}${SCROLL_PAPER}${SCROLL_FIELDS}${SCROLL_INK}${SCROLL_SEA}${SCROLL_NIGHT}${SCROLL_GROUND}${SCROLL_LAY}
@@ -82,19 +113,26 @@ void main() {
 	vec2 s = vS;
 	vec2 dx = dFdx(s), dy = dFdy(s);
 	float px = max(length(dx), length(dy));
-	vec2 at = (s - uRegion.xy) / uRegion.zw;
-	vec2 e = min(at, 1.0 - at) * uRegion.zw;
+	vec2 at = (s - uBox.xy) / uBox.zw;
+	vec2 e = min(at, 1.0 - at) * uBox.zw;
 	float in_ = min(e.x, e.y);
-#ifndef REGION
+#ifndef PAINTED
 	if (uReady > 0.5 && in_ > 0.25) discard;
 #endif
 	float ink = 0.0;
 	vec3 k = vec3(0.0);
-#ifdef REGION
+#ifdef PAINTED
 	/* the painting thins out toward its edge, where the sketch takes over */
 	float lay = scrollLay(s, in_);
-	ink = texture2D(uInk, vec2(at.x, 1.0 - at.y)).r * lay;
-	k = texture2D(uMasks, vec2(at.x, 1.0 - at.y)).rgb * lay;
+	ink = texture2D(uInk, at).r;
+	k = texture2D(uMasks, at).rgb;
+#ifdef TILE
+	vec2 near = (s - uTile.xy) / uTile.zw;
+	ink = mix(ink, texture2D(uTileInk, near).r, uIn);
+	k = mix(k, texture2D(uTileMasks, near).rgb, uIn);
+#endif
+	ink *= lay;
+	k *= lay;
 #else
 	float lay = 0.0;
 #endif
@@ -134,16 +172,19 @@ void main() {
 	});
 }
 
-export function scrollTreeMaterial(uniforms: ScrollUniforms): ShaderMaterial {
+/** `few`: the far view's scattered stands, each drawn large enough to be a clump; else a near tile's own trees. */
+export function scrollTreeMaterial(uniforms: ScrollUniforms, few: boolean, grown: { value: number }): ShaderMaterial {
 	return new ShaderMaterial({
-		uniforms: uniforms as unknown as ShaderMaterial['uniforms'],
+		uniforms: { ...uniforms, uIn: grown } as unknown as ShaderMaterial['uniforms'],
+		defines: few ? { FEW: 1 } : {},
 		side: DoubleSide,
 		vertexShader: /* glsl */ `
 attribute vec3 at;
 attribute vec2 stand;
 attribute vec2 ground;
 uniform float uTall;
-uniform vec4 uRegion;
+uniform vec4 uBox;
+uniform float uIn;
 varying vec2 vUv2;
 varying float vPale;
 ${SCROLL_NOISE}${SCROLL_LAY}${SCROLL_TREE_UV}
@@ -158,9 +199,17 @@ void main() {
 	float tall = stand.y * projectionMatrix[1][1] * length(modelViewMatrix[1].xyz) * uTall * 0.5;
 	float close = smoothstep(5.0, 24.0, tall);
 	float die = sHash(ground * 7.3);
-	vec2 in2 = min(ground - uRegion.xy, uRegion.xy + uRegion.zw - ground);
-	float stay = step(die, mix(0.10, 1.0, close)) * step(fract(die * 91.7), scrollLay(ground, min(in2.x, in2.y)));
-	float size = stand.y * mix(2.1, 1.0, close) * stay;
+	vec2 in2 = min(ground - uBox.xy, uBox.xy + uBox.zw - ground);
+#ifdef FEW
+	/* one stand for fifteen: never under a clump's size, gone when the whole land is a hand wide */
+	float grow = clamp(11.0 / max(tall, 0.01), 1.0, 3.6);
+	float share = smoothstep(2.8, 5.5, tall);
+#else
+	float grow = mix(2.1, 1.0, close);
+	float share = mix(0.10, 1.0, close);
+#endif
+	float stay = step(die, share) * step(fract(die * 91.7), scrollLay(ground, min(in2.x, in2.y)));
+	float size = stand.y * grow * stay * uIn;
 	vPale = (1.0 - close) * 0.45;
 	/* a card facing the reader; its foot a little below the point it stands on */
 	p.xy += vec2((position.x - 0.5) * size, (position.y - 0.10) * size);

@@ -1,24 +1,19 @@
 """
-The painted-scroll map's trees: a sheet of painted clumps, and where they stand in the test region.
+The painted-scroll map's trees: a sheet of painted clumps.
 
-    python3 scripts/map-scroll/trees.py <work dir> <out dir>
+    python3 scripts/map-scroll/trees.py <out dir>
 
   trees.webp  4 × 4 clumps: pines (the flat-topped red pines of Jeong Seon's landscapes), broadleaf
               stands in dabs of green, and stands turned red and gold
-  trees.bin   Uint16 x, y (share of the region × 65535) and Uint8 clump, size for each stand
-The stands follow the woods mask (layers.py): the low hills and the mountains' feet, never on fields,
-water or bare crests.
+Where they stand is pack.py's business.
 """
-import json
 import os
 import sys
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-R = json.load(open(os.path.join(HERE, "region.json")))
-W, OUT = sys.argv[1:3]
+OUT = sys.argv[1]
 rng = np.random.default_rng(1751)  # the year of Inwangjesaekdo
 CELL, SS = 128, 4
 C = CELL * SS
@@ -105,36 +100,3 @@ for i, c in enumerate(cells):
     sheet.paste(Image.fromarray(out, "RGBA"), ((i % 4) * CELL, (i // 4) * CELL))
 os.makedirs(OUT, exist_ok=True)
 sheet.save(f"{OUT}/trees.webp", quality=88, exact=True, method=6)
-sheet.save(f"{W}/trees.png")
-
-# —— where they stand ——
-m = np.load(f"{W}/masks.npz")
-wood, field, mass, bank = [m[k].astype(np.float32) for k in ("wood", "field", "mass", "bank")]
-h = np.load(f"{W}/h.npy")
-ny, nx = h.shape
-N = 170000
-i = rng.uniform(0, nx - 1, N)
-j = rng.uniform(0, ny - 1, N)
-a, b = j.astype(int), i.astype(int)
-clump = np.asarray(Image.fromarray(rng.uniform(0, 1, (ny // 14, nx // 14)).astype(np.float32)).resize((nx, ny), Image.BICUBIC))
-foot = np.exp(-(((mass - 0.32) / 0.22) ** 2))
-want = (wood**1.6 * 0.42 + foot * 0.30) * np.clip((clump - 0.34) * 2.6, 0, 1)
-want *= (field < 0.12) & (h > 3) & (bank > 0.55) & (mass < 0.72)
-edge = np.minimum(np.minimum(i, nx - 1 - i), np.minimum(j, ny - 1 - j)) * R["step"]
-keep = rng.uniform(0, 1, N) < want[a, b] * np.clip((edge - 2) / 5, 0, 1)
-i, j, a, b = i[keep], j[keep], a[keep], b[keep]
-n = len(i)
-high = np.clip((h[a, b] - 250) / 500, 0, 1)
-r = rng.uniform(0, 1, n)
-kind = np.where(rng.uniform(0, 1, n) < 0.28 + 0.5 * high, np.where(r < 0.67, rng.integers(0, 4, n), rng.integers(10, 12, n)), np.where(r < 0.67, rng.integers(4, 8, n), rng.integers(8, 10, n)))
-# red and gold in small families, not salt and pepper
-fam = np.asarray(Image.fromarray(rng.uniform(0, 1, (ny // 40, nx // 40)).astype(np.float32)).resize((nx, ny), Image.BICUBIC))[a, b]
-turn = (fam > 0.80) & (rng.uniform(0, 1, n) < 0.6)
-kind = np.where(turn, rng.integers(12, 16, n), kind)
-size = (120 + 100 * rng.uniform(0, 1, n)).astype(np.uint8)
-o = np.argsort(j)
-rec = np.zeros(n, dtype=[("x", "<u2"), ("y", "<u2"), ("k", "u1"), ("s", "u1")])
-rec["x"], rec["y"] = (i / (nx - 1) * 65535)[o], (j / (ny - 1) * 65535)[o]
-rec["k"], rec["s"] = kind[o], size[o]
-rec.tofile(f"{OUT}/trees.bin")
-print(n, "stands", os.path.getsize(f"{OUT}/trees.webp"), "B sheet", rec.nbytes, "B places")

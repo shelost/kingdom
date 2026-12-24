@@ -927,10 +927,11 @@
 
 		/* the painted scroll's bare paper (SCROLL_PAPER, mapScroll.ts): the sheet has no edge */
 		&.scroll {
-			background: #171b2a;
+			--scroll-paper: #171b2a;
+			background: var(--scroll-paper);
 
 			:global(html[data-theme='light']) & {
-				background: #f4eddc;
+				--scroll-paper: #f4eddc;
 			}
 		}
 	}

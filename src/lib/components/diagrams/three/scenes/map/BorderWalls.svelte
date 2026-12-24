@@ -17,18 +17,21 @@
 	let {
 		walls,
 		height,
-		opacity = 1
+		opacity = 1,
+		brush = false
 	}: {
 		/** Each wall's points on the ground, and the colours of its left and right sides walking first to last. */
 		walls: { pts: Vec3[]; left: string; right: string; strength?: number[] }[];
 		height: number;
 		opacity?: number;
+		/** On the painted scroll the frontier is a low wash of pigment with a dry, ragged top, not glass. */
+		brush?: boolean;
 	} = $props();
 
 	const { invalidate } = useThrelte();
 
 	const mat = new ShaderMaterial({
-		uniforms: { height: { value: 1 }, opacity: { value: 1 } },
+		uniforms: { height: { value: 1 }, opacity: { value: 1 }, brush: { value: 0 } },
 		vertexShader: /* glsl */ `
 			attribute float rise;
 			attribute float along;
@@ -58,6 +61,8 @@
 		`,
 		fragmentShader: /* glsl */ `
 			uniform float opacity;
+			uniform float height;
+			uniform float brush;
 			varying float vRise;
 			varying float vAlong;
 			varying vec3 vL;
@@ -77,6 +82,13 @@
 				float a = 0.34 + foot * 0.4 + rim * 0.6 + glance * 0.15 + s * 0.35;
 				vec3 deep = c * c * 1.15;
 				vec3 col = mix(mix(c, deep, s * 0.7), vec3(1.0), (rim * 0.45 + glance * 0.15) * (1.0 - s * 0.6));
+				if (brush > 0.5) {
+					float u = vAlong / max(height, 0.0001);
+					float n = sin(u * 2.1) * 0.5 + sin(u * 5.3 + 1.7) * 0.3 + sin(u * 12.7 + 0.4) * 0.2;
+					float top = 0.62 + 0.26 * n;
+					a = (1.0 - smoothstep(top - 0.45, top, vRise)) * (0.70 + 0.12 * n) + s * 0.1;
+					col = mix(c, vec3(0.12, 0.14, 0.16), 0.22 + 0.25 * foot);
+				}
 				gl_FragColor = vec4(col, clamp(a, 0.0, 0.9) * opacity);
 			}
 		`,
@@ -88,6 +100,7 @@
 	$effect(() => {
 		mat.uniforms.height.value = height;
 		mat.uniforms.opacity.value = opacity;
+		mat.uniforms.brush.value = brush ? 1 : 0;
 		invalidate();
 	});
 

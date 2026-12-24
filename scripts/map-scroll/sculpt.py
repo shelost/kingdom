@@ -1,36 +1,31 @@
 """
-The painted-scroll test region's land and ink, from its real heights.
+The painted-scroll map's land and ink, from its real heights, one block of tiles at a time.
 
-    python3 scripts/map-scroll/sculpt.py <heights.npy> <work dir>
+    python3 scripts/map-scroll/sculpt.py <work dir> <block i> <block j>
 
-Writes to <work dir>:
+Reads h.npy and writes to <work dir>/<i>-<j>/, each on the block and its margin:
   land.npy   the sculpted land, metres on the heights' own grid: the great ranges raised and their
              ridges drawn bold, the low hills let down to gentle swells, as a landscape painter
              keeps the mountains and leaves out the rest
-  ink.npy    strokes (0..1) at INK pixels a sheet unit: brush lines running down each slope
+  ink.npz    (without the margin) strokes (0..1) at INK pixels a sheet unit: brush lines running down each slope
              (수직준, Jeong Seon's hanging strokes), dark at the ridge and gone at the foot
   mass.npy   how much of a mountain each sample is (0 plain, 1 the heart of a range)
-  floor.npy  the ground a mountain stands on
 
 The ridges are the real ones (Sobaek, Taebaek, Palgongsan, the Gaji peaks, Tohamsan): nothing moves,
 the sculpting only changes how much each one is raised and drawn.
 """
-import json
 import os
 import sys
 
 import numpy as np
-from scipy.ndimage import gaussian_filter, map_coordinates, minimum_filter, zoom
+from numba import njit, prange
+from scipy.ndimage import gaussian_filter, minimum_filter
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-R = json.load(open(os.path.join(HERE, "region.json")))
-STEP = R["step"]
-INK = 32  # ink pixels per sheet unit
+from common import BH, BW, INK, PAD, PER, STEP, TH, TW, coarse, grow, lay, smooth, soft
 
 
-def smooth(t):
-    t = np.clip(t, 0, 1)
-    return t * t * (3 - 2 * t)
+# the spread of each smear, measured once, so every block's strokes weigh the same
+S1, S2 = 0.343, 0.41
 
 
 def g(a, units):
@@ -44,7 +39,7 @@ def sculpt(h):
     small = m[::4, ::4]
     fl = minimum_filter(gaussian_filter(small, 1), size=int(6.5 / STEP / 4) | 1)
     fl = gaussian_filter(fl, 3.0 / STEP / 4)
-    floor = zoom(fl, (m.shape[0] / fl.shape[0], m.shape[1] / fl.shape[1]), order=1)[: m.shape[0], : m.shape[1]]
+    floor = grow(fl, 4, *m.shape)
     prom = np.maximum(m - floor, 0)
     # a mountain is ground that stands well up over its surroundings, over some breadth
     mass = smooth((g(prom, 0.8) - 125) / 300)
@@ -60,49 +55,60 @@ def sculpt(h):
     return land, mass, floor, prom, sea
 
 
-def lic(vx, vy, noise, length, w, ht, warp=0.0):
+@njit(parallel=True, fastmath=True, cache=True)
+def lic(vx, vy, noise, length, y0, x0, ht, w):
     """Line-integral smear of `noise` along a flow (pixels): brush strokes that follow the slope."""
-    yy, xx = np.meshgrid(np.arange(ht, dtype=np.float32), np.arange(w, dtype=np.float32), indexing="ij")
-    acc = noise.copy()
-    tot = 1.0
-    for sgn in (1, -1):
-        x, y = xx.copy(), yy.copy()
-        for k in range(length):
-            u = map_coordinates(vx, [y, x], order=1, mode="nearest")
-            v = map_coordinates(vy, [y, x], order=1, mode="nearest")
-            x += sgn * u
-            y += sgn * v
-            # heavier where the brush lands (up the slope), lighter as it lifts
-            k_w = (1 - k / length) if sgn > 0 else (1 - k / length) ** 0.5
-            acc += k_w * map_coordinates(noise, [y, x], order=1, mode="wrap")
-            tot += k_w
-    return acc / tot
+    out = np.empty((ht, w), np.float32)
+    ny, nx = noise.shape
+
+    def at(a, y, x):
+        x = min(max(x, 0.0), nx - 1.001)
+        y = min(max(y, 0.0), ny - 1.001)
+        i, j = int(x), int(y)
+        fx, fy = x - i, y - j
+        return (a[j, i] * (1 - fx) + a[j, i + 1] * fx) * (1 - fy) + (a[j + 1, i] * (1 - fx) + a[j + 1, i + 1] * fx) * fy
+
+    for r in prange(ht):
+        for c in range(w):
+            acc = noise[r + y0, c + x0]
+            tot = 1.0
+            for sgn in (1, -1):
+                x, y = float(c + x0), float(r + y0)
+                for k in range(length):
+                    u, v = at(vx, y, x), at(vy, y, x)
+                    x += sgn * u
+                    y += sgn * v
+                    # heavier where the brush lands (up the slope), lighter as it lifts
+                    kw = 1 - k / length
+                    if sgn < 0:
+                        kw = kw**0.5
+                    acc += kw * at(noise, y, x)
+                    tot += kw
+            out[r, c] = acc / tot
+    return out
 
 
-def ink(land, mass, prom, sea):
-    ht, w = round(R["h"] * INK), round(R["w"] * INK)
-    k = STEP * INK
+def ink(land, mass, prom, bx, by):
+    """bx, by: the block's corner in sheet units from the box's own."""
+    E = 2  # sheet units of margin the strokes run in from
+    ht, w = TH * BH * INK, TW * BW * INK
+    e = E * INK
 
-    def up(a, order=1):
-        yy, xx = np.meshgrid((np.arange(ht) + 0.5) / k, (np.arange(w) + 0.5) / k, indexing="ij")
-        return map_coordinates(a, [yy, xx], order=order, mode="nearest").astype(np.float32)
+    def up(a, m=0):
+        return lay(a, PER, ht, w, m)
 
     S = g(land, 0.09)
     gy, gx = np.gradient(S, STEP)  # metres a sheet unit
-    gx, gy = up(gx), up(gy)
-    slope = np.hypot(gx, gy) + 1e-3
+    gx, gy = up(gx, e), up(gy, e)
     # strokes run downhill, never quite straight
-    rng = np.random.default_rng(632)
-    wob = gaussian_filter(rng.standard_normal((ht // 4 + 1, w // 4 + 1)), 6)
-    wob = zoom(wob / wob.std(), 4, order=1)[:ht, :w].astype(np.float32) * 0.28
-    a = np.arctan2(-gy, -gx) + wob
+    ox, oy = bx * INK - e, by * INK - e
+    shape = (w + 2 * e, ht + 2 * e)
+    a = np.arctan2(-gy, -gx) + coarse(632, 6, 4, ox, oy, *shape) * 0.28
     vx, vy = np.cos(a), np.sin(a)
-    n1 = gaussian_filter(rng.standard_normal((ht, w)).astype(np.float32), 0.9, mode="wrap")
-    n2 = gaussian_filter(rng.standard_normal((ht, w)).astype(np.float32), 2.1, mode="wrap")
-    s1 = lic(vx, vy, n1 / n1.std(), 15, w, ht)
-    s2 = lic(vx * 1.6, vy * 1.6, n2 / n2.std(), 18, w, ht)
-    s1 = (s1 - s1.mean()) / s1.std()
-    s2 = (s2 - s2.mean()) / s2.std()
+    s1 = lic(vx, vy, soft(633, 0.9, ox, oy, *shape), 15, e, e, ht, w) / S1
+    s2 = lic(vx * 1.6, vy * 1.6, soft(634, 2.1, ox, oy, *shape), 18, e, e, ht, w) / S2
+    gx, gy = gx[e:-e, e:-e], gy[e:-e, e:-e]
+    slope = np.hypot(gx, gy) + 1e-3
     M = up(mass)
     # how far up its own mountain: 0 at the foot, 1 at the crest
     P = g(prom, 0.2)
@@ -120,11 +126,19 @@ def ink(land, mass, prom, sea):
 
 
 if __name__ == "__main__":
-    h = np.load(sys.argv[1])
-    work = sys.argv[2]
+    work, i, j = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+    out = f"{work}/{i}-{j}"
+    os.makedirs(out, exist_ok=True)
+    y0, x0 = j * TH * PER, i * TW * PER
+    h = np.array(np.load(f"{work}/h.npy", mmap_mode="r")[y0 : y0 + TH * BH * PER + 2 * PAD + 1, x0 : x0 + TW * BW * PER + 2 * PAD + 1])
+    np.save(f"{out}/h.npy", h)
+    if (h[PAD:-PAD, PAD:-PAD] > 0.5).sum() < 40:
+        print(i, j, "all sea")
+        raise SystemExit
     land, mass, floor, prom, sea = sculpt(h)
-    np.save(f"{work}/land.npy", land.astype(np.float32))
-    np.save(f"{work}/mass.npy", mass.astype(np.float32))
-    p = ink(land, mass, prom, sea)
-    np.savez(f"{work}/ink.npz", **{k: v.astype(np.float16) for k, v in p.items()})
-    print("land", land.max(), "mountain share", float(mass[~sea].mean()))
+    np.save(f"{out}/land.npy", land.astype(np.float32))
+    np.save(f"{out}/mass.npy", mass.astype(np.float32))
+    p = ink(land, mass, prom, i * TW, j * TH)
+    np.savez(f"{out}/ink.npz", **{k: v.astype(np.float16) for k, v in p.items()})
+    on = p["M"] > 0.3
+    print(i, j, "land", int(land.max()), "strokes", float(p["s1"][on].std()), float(p["s2"][on].std()), "of land in mountains", float(mass[~sea].mean()))

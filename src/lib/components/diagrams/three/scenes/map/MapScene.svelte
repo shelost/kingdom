@@ -2552,7 +2552,7 @@
 <MapMinis active={minisOn && !modernOn} year={slowYear} {fish} ground={minisGround} {ko} {onwiki} boost={minis?.boost} onsite={minis?.onsite} bind:footprints={siteFoot} />
 
 {#if borderWalls.length}
-	<BorderWalls walls={borderWalls} height={scrollOn ? wallH * 0.4 : wallH} opacity={scrollOn ? 0.6 : 1} />
+	<BorderWalls walls={borderWalls} height={scrollOn ? wallH * 0.42 : wallH} brush={scrollOn} />
 {/if}
 {#if farms.length || hubAreas.length}
 	<MapAreas areas={[...farms, ...hubAreas]} ground={areaGround} up={fitWidth * 0.0005} land={landAt} />
@@ -2621,7 +2621,7 @@
 	<CapitalBeams beams={capitalBeams} walls={cityWalls} height={fitWidth * 0.26 * nearK ** 0.5} radius={fitWidth * 0.0048 * nearK} />
 {/if}
 {#if defenceWalls.length}
-	<BorderWalls walls={defenceWalls} height={wallH * 0.5} />
+	<BorderWalls walls={defenceWalls} height={wallH * 0.5} brush={scrollOn} />
 {/if}
 {#each defences as d (d.id)}
 	<!-- a line's rank alone, in its kingdom's colour (its name on hover): the lines carry no names -->
@@ -3903,5 +3903,16 @@
 		font-style: normal;
 		font-weight: 650;
 		letter-spacing: 0.01em;
+	}
+	/* on the painted scroll a name stands on trees and ink, so it keeps a clear rim of the paper round every letter */
+	:global(.map-page.scroll) :is(.place, .district, .landform, .river-name, .wood-name, .camp, .island, .route-name, .fort-name, .farm-name:not(.great)) {
+		--p: var(--scroll-paper);
+		text-shadow: 1px 0 1px var(--p), -1px 0 1px var(--p), 0 1px 1px var(--p), 0 -1px 1px var(--p), 0 0 3px var(--p), 0 0 6px var(--p), 0 0 9px var(--p);
+	}
+	:global(html[data-theme='light'] .map-page.scroll) :is(.landform, .district) {
+		color: #4a2d10;
+	}
+	:global(html[data-theme='light'] .map-page.scroll) .river-name {
+		color: #1d5f8e;
 	}
 </style>

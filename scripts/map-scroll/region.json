@@ -1,1 +1,1 @@
-{ "id": "silla", "x": 330, "y": 548, "w": 94, "h": 124, "step": 0.0625, "pack": 4 }
+{ "x": 45, "y": 150, "w": 460, "h": 620, "step": 0.0625, "margin": 14, "tile": [46, 62], "block": [2, 2], "ink": 32, "landStep": 0.25, "baseInk": 6, "baseMask": 2, "lift": 0.0036 }

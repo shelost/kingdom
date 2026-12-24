@@ -1,16 +1,21 @@
 <script lang="ts">
 	/**
-	 * The peninsula painted as a scroll: the sculpted region (`mapScroll.ts`) as a mesh of its own, the rest
-	 * of the close relief sketched round it, water and land one opaque sheet that ends in bare paper, and
-	 * the stands of trees. It stands in for the coloured relief (CosmosLayer keeps the names).
+	 * The map painted as a scroll: the sculpted land (`mapScroll.ts`) in cells, each coarse from afar and fine
+	 * once its tile has come in, what lies past it sketched from the close relief, water and land one opaque
+	 * sheet that ends in bare paper, and the stands of trees. It stands in for the coloured relief
+	 * (CosmosLayer keeps the names).
 	 */
 	import { T, useTask, useThrelte } from '@threlte/core';
 	import { onDestroy, untrack } from 'svelte';
 	import {
 		BufferGeometry,
 		CanvasTexture,
+		Color,
 		DataTexture,
 		Float32BufferAttribute,
+		type ShaderMaterial,
+		Texture,
+		Vector4,
 		InstancedBufferAttribute,
 		InstancedBufferGeometry,
 		LinearFilter,
@@ -19,20 +24,33 @@
 		RedFormat,
 		RGFormat,
 		RGBAFormat,
-		TextureLoader,
-		UnsignedByteType,
-		type Texture
+		Uint32BufferAttribute,
+		UnsignedByteType
 	} from 'three';
 	import { fishEye, fishScale, setFishEye, unfishFast, type FishEyeId } from '$lib/cosmos';
 	import { paintCosmos, paintWidth, shoreMask, type CosmosData } from '$lib/cosmosLayer';
 	import { mapPalette, toMapWorld } from '$lib/mapTerrain';
-	import { SCROLL_FILES, SCROLL_PAPER, SCROLL_REGION, scrollHeight, scrollSketch, type ScrollLand } from '$lib/mapScroll';
+	import {
+		hasScrollTile,
+		loadScrollTile,
+		SCROLL_BOX as B,
+		SCROLL_FILES,
+		SCROLL_PAPER,
+		SCROLL_TILE as C,
+		scrollCovers,
+		scrollHeight,
+		scrollPicture,
+		scrollSketch,
+		scrollTileHeight,
+		type ScrollLand,
+		type ScrollTile,
+		type ScrollTree
+	} from '$lib/mapScroll';
 	import type { ReliefField, Season } from '$lib/worldRelief';
 	import { getKit } from '../../../kit.svelte';
 	import { ambientBeat } from '../ambient';
 	import { fieldGeometry } from '../reliefMesh';
-	import { scrollGroundMaterial, scrollTreeMaterial, scrollUniforms } from './materials';
-	import { Color } from 'three';
+	import { scrollGroundMaterial, scrollTileUniforms, scrollTreeMaterial, scrollUniforms } from './materials';
 
 	let {
 		year,
@@ -69,8 +87,10 @@
 	const { invalidate, renderer, size } = useThrelte();
 	const uniforms = scrollUniforms();
 	const around = scrollGroundMaterial(uniforms, false);
-	const region = scrollGroundMaterial(uniforms, true);
-	const treeMat = scrollTreeMaterial(uniforms);
+	const box = scrollGroundMaterial(uniforms, true);
+	/** The far view's scattered stands: they step back once every tile in view has brought its own trees. */
+	const fewIn = { value: 1 };
+	const fewMat = scrollTreeMaterial(uniforms, true, fewIn);
 
 	$effect(() => {
 		uniforms.uTall.value = $size.height * renderer.getPixelRatio();
@@ -79,16 +99,25 @@
 
 	/* —— the painted files —— */
 	const own: Texture[] = [];
-	const loader = new TextureLoader();
+	const picture = (of: ImageBitmap, one: boolean) => {
+		const t = new Texture(of);
+		t.format = one ? RedFormat : RGBAFormat;
+		t.colorSpace = NoColorSpace;
+		t.flipY = false;
+		t.generateMipmaps = true;
+		t.minFilter = LinearMipmapLinearFilter;
+		t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+		t.needsUpdate = true;
+		/* once it is on the card the picture itself can go */
+		t.onUpdate = () => of.close();
+		return t;
+	};
+	let gone = false;
 	const load = (url: string, set: (t: Texture) => void, one = false) =>
-		loader.loadAsync(url).then((t) => {
-			t.colorSpace = NoColorSpace;
-			if (one) t.format = RedFormat;
-			t.generateMipmaps = true;
-			t.minFilter = LinearMipmapLinearFilter;
-			t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-			t.needsUpdate = true;
+		scrollPicture(url).then((p) => {
+			const t = picture(p, one);
 			own.push(t);
+			if (gone) t.dispose();
 			set(t);
 			invalidate();
 		});
@@ -96,10 +125,7 @@
 	void Promise.all([
 		load(SCROLL_FILES.ink, (t) => (uniforms.uInk.value = t), true),
 		load(SCROLL_FILES.masks, (t) => (uniforms.uMasks.value = t)),
-		load(SCROLL_FILES.trees, (t) => {
-			t.format = RGBAFormat;
-			uniforms.uTree.value = t;
-		})
+		load(SCROLL_FILES.trees, (t) => (uniforms.uTree.value = t))
 	]).then(
 		() => (painted = true),
 		() => {}
@@ -157,6 +183,11 @@
 		invalidate();
 	});
 
+	/** The painting fills this window: nothing past it to sketch or build. */
+	const covered = $derived.by(() => {
+		setFishEye(fish);
+		return ready && !!inset && scrollCovers(inset.box);
+	});
 	const bytes = (d: Uint8Array, w: number, h: number, two = false) => {
 		const t = new DataTexture(d, w, h, two ? RGFormat : RedFormat, UnsignedByteType);
 		t.magFilter = LinearFilter;
@@ -173,7 +204,7 @@
 		const long = Math.max(256, Math.min(2048, Math.round((f.box.w / 6) * 8)));
 		const { near } = shoreMask(data, f.box, long);
 		const n = bytes(near.data, near.w, near.h);
-		const s = bytes(scrollSketch(f), f.nx, f.ny, true);
+		const s = covered ? bytes(new Uint8Array(2), 1, 1, true) : bytes(scrollSketch(f), f.nx, f.ny, true);
 		uniforms.uNear.value = n;
 		uniforms.uSketch.value = s;
 		invalidate();
@@ -186,7 +217,7 @@
 	/* —— the ground —— */
 	const outer = $derived.by(() => {
 		setFishEye(fish);
-		if (!inset) return null;
+		if (!inset || covered) return null;
 		const f = inset;
 		const geo = fieldGeometry(f, 'circles', f.nx > 900 ? 2 : 1);
 		geo.deleteAttribute('normal');
@@ -207,82 +238,109 @@
 		return () => g?.dispose();
 	});
 
-	/** The sculpted region: built once for a fish-eye, whatever the zoom; only its place on the painted sheet moves. */
-	const inner = $derived.by(() => {
-		setFishEye(fish);
-		if (!land) return null;
-		const R = SCROLL_REGION;
-		const n = R.nx * R.ny;
-		const pos = new Float32Array(n * 3);
-		const flat = new Float32Array(n * 2);
-		for (let j = 0; j < R.ny; j++)
-			for (let i = 0; i < R.nx; i++) {
-				const p = j * R.nx + i;
-				const x = R.x + (i / (R.nx - 1)) * R.w;
-				const y = R.y + (j / (R.ny - 1)) * R.h;
-				const [wx, wz] = toMapWorld(...fishEye(x, y));
-				pos[p * 3] = wx;
-				pos[p * 3 + 1] = scrollHeight(land, x, y) ?? 0;
-				pos[p * 3 + 2] = wz;
-				flat[p * 2] = x;
-				flat[p * 2 + 1] = y;
+	/* —— the painted box, cell by cell —— */
+	type Cell = { i: number; j: number; x: number; y: number; far: BufferGeometry };
+	/** How deep a cell's hem hangs, so no light shows where a fine cell meets a coarse one. */
+	const HEM = 0.03;
+	const grids = new Map<string, Uint32Array>();
+	/** Triangles of an nx × ny grid and of the hem under its four sides, whose points follow the grid's. */
+	function triangles(nx: number, ny: number): Uint32Array {
+		const key = `${nx}x${ny}`;
+		const have = grids.get(key);
+		if (have) return have;
+		const out: number[] = [];
+		for (let j = 0; j < ny - 1; j++)
+			for (let i = 0; i < nx - 1; i++) {
+				const a = j * nx + i;
+				out.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1);
 			}
-		const idx = new Uint32Array((R.nx - 1) * (R.ny - 1) * 6);
-		let o = 0;
-		for (let j = 0; j < R.ny - 1; j++)
-			for (let i = 0; i < R.nx - 1; i++) {
-				const a = j * R.nx + i;
-				idx.set([a, a + R.nx, a + 1, a + 1, a + R.nx, a + R.nx + 1], o);
-				o += 6;
-			}
+		const rim = hem(nx, ny);
+		for (let k = 0; k < rim.length; k++) {
+			const n = (k + 1) % rim.length;
+			out.push(rim[k], nx * ny + k, rim[n], rim[n], nx * ny + k, nx * ny + n);
+		}
+		const idx = new Uint32Array(out);
+		grids.set(key, idx);
+		return idx;
+	}
+	/** A grid's outer points, once round. */
+	function hem(nx: number, ny: number): number[] {
+		const out: number[] = [];
+		for (let i = 0; i < nx - 1; i++) out.push(i);
+		for (let j = 0; j < ny - 1; j++) out.push(j * nx + nx - 1);
+		for (let i = nx - 1; i > 0; i--) out.push((ny - 1) * nx + i);
+		for (let j = ny - 1; j > 0; j--) out.push(j * nx);
+		return out;
+	}
+	/** One cell's ground on an nx × ny grid; with a tile its own heights, and the far ones it eases in from. */
+	function cellGeometry(l: ScrollLand, i0: number, j0: number, nx: number, ny: number, tile?: ScrollTile): BufferGeometry {
+		const n = nx * ny;
+		const rim = hem(nx, ny);
+		const all = n + rim.length;
+		const pos = new Float32Array(all * 3);
+		const flat = new Float32Array(all * 2);
+		const bent = new Float32Array(all * 2);
+		const far = tile ? new Float32Array(all) : null;
+		for (let p = 0; p < all; p++) {
+			const q = p < n ? p : rim[p - n];
+			const x = B.x + (i0 + (q % nx) / (nx - 1)) * C.w;
+			const y = B.y + (j0 + Math.floor(q / nx) / (ny - 1)) * C.h;
+			const f = fishEye(x, y);
+			const [wx, wz] = toMapWorld(f[0], f[1]);
+			const down = p < n ? 0 : HEM;
+			const low = (scrollHeight(l, x, y) ?? 0) - down;
+			pos[p * 3] = wx;
+			pos[p * 3 + 1] = tile ? scrollTileHeight(tile, x, y) - down : low;
+			pos[p * 3 + 2] = wz;
+			flat[p * 2] = x;
+			flat[p * 2 + 1] = y;
+			bent[p * 2] = f[0];
+			bent[p * 2 + 1] = f[1];
+			if (far) far[p] = low;
+		}
 		const geo = new BufferGeometry();
 		geo.setAttribute('position', new Float32BufferAttribute(pos, 3));
-		geo.setAttribute('uv', new Float32BufferAttribute(new Float32Array(n * 2), 2));
 		geo.setAttribute('flat2', new Float32BufferAttribute(flat, 2));
-		geo.setIndex(Array.from(idx));
+		geo.setAttribute('bent', new Float32BufferAttribute(bent, 2));
+		if (far) geo.setAttribute('far', new Float32BufferAttribute(far, 1));
+		geo.setIndex(new Uint32BufferAttribute(triangles(nx, ny), 1));
 		return geo;
-	});
-	$effect(() => {
-		const g = inner;
-		const box = inset?.box;
-		if (!g || !box) return;
+	}
+	const cells = $derived.by(() => {
 		setFishEye(fish);
-		const flat = g.getAttribute('flat2');
-		const uv = g.getAttribute('uv');
-		for (let i = 0; i < uv.count; i++) {
-			const [x, y] = fishEye(flat.getX(i), flat.getY(i));
-			uv.setXY(i, (x - box.x) / box.w, 1 - (y - box.y) / box.h);
-		}
-		uv.needsUpdate = true;
-		invalidate();
+		if (!land) return [];
+		const out: Cell[] = [];
+		for (let j = 0; j < C.rows; j++)
+			for (let i = 0; i < C.cols; i++) out.push({ i, j, x: B.x + i * C.w, y: B.y + j * C.h, far: cellGeometry(land, i, j, C.w + 1, C.h + 1) });
+		return out;
 	});
 	$effect(() => {
-		const g = inner;
-		return () => g?.dispose();
+		const list = cells;
+		invalidate();
+		return () => {
+			for (const c of list) c.far.dispose();
+		};
 	});
 
 	/* —— the trees —— */
 	/** The seasons' clumps on the painted sheet: pines keep their green, the broadleaf stands turn. */
-	const turned = (kind: number, k: number): number => {
+	const turned = (kind: number, k: number, when: Season): number => {
 		const broad = (kind >= 4 && kind < 10) || kind >= 12;
 		if (!broad) return kind;
 		const green = 4 + (k % 6);
-		if (season === 'spring' || season === 'summer') return k % 17 === 0 ? kind : green;
-		if (season === 'autumn') return k % 4 === 0 ? green : 12 + (k % 4);
+		if (when === 'spring' || when === 'summer') return k % 17 === 0 ? kind : green;
+		if (when === 'autumn') return k % 4 === 0 ? green : 12 + (k % 4);
 		return kind;
 	};
-	const wood = $derived.by(() => {
-		setFishEye(fish);
-		if (!land?.trees.length) return null;
-		const list = land.trees;
+	function treeGeometry(list: ScrollTree[], when: Season, height: (x: number, y: number) => number): InstancedBufferGeometry {
 		const at = new Float32Array(list.length * 3);
 		const stand = new Float32Array(list.length * 2);
 		const ground = new Float32Array(list.length * 2);
 		const unit = (fishScale() * 0.92) / 50;
 		list.forEach((t, k) => {
 			const [wx, wz] = toMapWorld(...fishEye(t.x, t.y));
-			at.set([wx, scrollHeight(land, t.x, t.y) ?? 0, wz], k * 3);
-			stand.set([turned(t.kind, k), t.size * unit], k * 2);
+			at.set([wx, height(t.x, t.y), wz], k * 3);
+			stand.set([turned(t.kind, k, when), t.size * unit], k * 2);
 			ground.set([t.x, t.y], k * 2);
 		});
 		const geo = new InstancedBufferGeometry();
@@ -293,12 +351,173 @@
 		geo.setAttribute('ground', new InstancedBufferAttribute(ground, 2));
 		geo.instanceCount = list.length;
 		return geo;
+	}
+	const few = $derived.by(() => {
+		setFishEye(fish);
+		const l = land;
+		return l?.trees.length ? treeGeometry(l.trees, season, (x, y) => scrollHeight(l, x, y) ?? 0) : null;
 	});
 	$effect(() => {
-		const g = wood;
+		const g = few;
 		invalidate();
 		return () => g?.dispose();
 	});
+
+	/* —— the near tiles: fetched as the reader comes close, kept while there is room —— */
+	type Near = {
+		key: string;
+		tile: ScrollTile;
+		grown: { value: number };
+		mat: ShaderMaterial;
+		treeMat: ShaderMaterial;
+		textures: Texture[];
+		seen: number;
+	};
+	/** Device pixels a sheet unit covers before a tile is worth its bytes: the far sheet holds six. */
+	const CLOSE = 9;
+	const AT_ONCE = 4;
+	let near = $state.raw<Near[]>([]);
+	const asked = new Map<string, number>();
+	let round = 0;
+	const drop = (t: Near) => {
+		for (const x of t.textures) x.dispose();
+		t.mat.dispose();
+		t.treeMat.dispose();
+	};
+	function look() {
+		if (!ready || document.hidden) return;
+		const { width, height } = kit.size;
+		if (!width || !height) return;
+		setFishEye(fish);
+		round++;
+		const want: { key: string; i: number; j: number; d: number }[] = [];
+		const at = (x: number, y: number) => {
+			const [wx, wz] = toMapWorld(...fishEye(x, y));
+			return kit.project([wx, lift, wz]);
+		};
+		const pr = renderer.getPixelRatio();
+		for (const c of cells) {
+			if (!hasScrollTile(c.i, c.j)) continue;
+			const p = [at(c.x, c.y), at(c.x + C.w, c.y), at(c.x, c.y + C.h), at(c.x + C.w, c.y + C.h)];
+			if ((Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) / C.w) * pr < CLOSE) continue;
+			const xs = p.map((q) => q.x);
+			const ys = p.map((q) => q.y);
+			/* mountains stand up out of their cell, so the row below the screen counts too */
+			if (Math.max(...xs) < 0 || Math.min(...xs) > width || Math.max(...ys) < 0 || Math.min(...ys) > height * 1.12) continue;
+			const mx = (Math.max(...xs) + Math.min(...xs)) / 2 - width / 2;
+			const my = (Math.max(...ys) + Math.min(...ys)) / 2 - height / 2;
+			want.push({ key: `${c.i}-${c.j}`, i: c.i, j: c.j, d: Math.hypot(mx, my) });
+		}
+		const room = width < 700 ? 14 : 30;
+		want.sort((a, b) => a.d - b.d).splice(room);
+		let missing = 0;
+		for (const w of want) {
+			const have = near.find((t) => t.key === w.key);
+			if (have) {
+				have.seen = round;
+				continue;
+			}
+			missing++;
+			const tries = asked.get(w.key) ?? 0;
+			/* -1: on its way; three failures and it stays coarse */
+			if (tries < 0 || tries > 2 || [...asked.values()].filter((v) => v < 0).length >= AT_ONCE) continue;
+			asked.set(w.key, -1);
+			loadScrollTile(w.i, w.j).then(
+				(tile) => {
+					asked.delete(w.key);
+					if (gone) {
+						tile.ink.close();
+						tile.masks.close();
+						return;
+					}
+					const textures = [picture(tile.ink, true), picture(tile.masks, false)];
+					const u = scrollTileUniforms(textures[0], textures[1], new Vector4(B.x + tile.i * C.w, B.y + tile.j * C.h, C.w, C.h));
+					const next: Near = {
+						key: w.key,
+						tile,
+						grown: u.uIn,
+						mat: scrollGroundMaterial(uniforms, true, u),
+						treeMat: scrollTreeMaterial(uniforms, false, u.uIn),
+						textures,
+						seen: round
+					};
+					let list = [...near, next];
+					if (list.length > room) {
+						const old = [...list].sort((a, b) => a.seen - b.seen).slice(0, list.length - room);
+						for (const t of old) if (t.seen < round) drop(t);
+						list = list.filter((t) => !old.includes(t) || t.seen >= round);
+					}
+					near = list;
+					look();
+				},
+				() => asked.set(w.key, tries + 1)
+			);
+		}
+		wantFew = want.length === 0 || missing > 0 ? 1 : 0;
+		if (fewIn.value !== wantFew) invalidate();
+	}
+	let wantFew = 1;
+	$effect(() => {
+		void ready;
+		void cells;
+		untrack(look);
+		const t = setInterval(look, 300);
+		return () => clearInterval(t);
+	});
+
+	/** A near tile's meshes, rebuilt only when it comes or the lens or the season turns. */
+	const built = new Map<string, { lens: FishEyeId; when: Season; land: ScrollLand; ground: BufferGeometry; wood: InstancedBufferGeometry | null }>();
+	const shown = $derived.by(() => {
+		setFishEye(fish);
+		const l = land;
+		if (!l) return [];
+		return near.map((t) => {
+			let g = built.get(t.key);
+			if (!g || g.lens !== fish || g.when !== season || g.land !== t.tile) {
+				g?.ground.dispose();
+				g?.wood?.dispose();
+				g = {
+					lens: fish,
+					when: season,
+					land: t.tile,
+					ground: cellGeometry(l, t.tile.i, t.tile.j, C.nx, C.ny, t.tile),
+					wood: t.tile.trees.length ? treeGeometry(t.tile.trees, season, (x, y) => scrollTileHeight(t.tile, x, y)) : null
+				};
+				built.set(t.key, g);
+			}
+			return { ...t, ...g };
+		});
+	});
+	$effect(() => {
+		const keep = new Set(near.map((t) => t.key));
+		for (const [key, g] of built)
+			if (!keep.has(key)) {
+				g.ground.dispose();
+				g.wood?.dispose();
+				built.delete(key);
+			}
+		invalidate();
+	});
+	const nearKeys = $derived(new Set(near.map((t) => t.key)));
+
+	/* —— what has come in eases in —— */
+	useTask(
+		(delta) => {
+			let moving = false;
+			const step = Math.min(delta, 0.05) / 0.45;
+			for (const t of near)
+				if (t.grown.value < 1) {
+					t.grown.value = Math.min(1, t.grown.value + step);
+					moving = true;
+				}
+			if (fewIn.value !== wantFew) {
+				fewIn.value = wantFew > fewIn.value ? Math.min(1, fewIn.value + step) : Math.max(0, fewIn.value - step);
+				moving = true;
+			}
+			if (moving) invalidate();
+		},
+		{ autoInvalidate: false }
+	);
 
 	/* —— the water moves on the map's shared beat —— */
 	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -316,12 +535,18 @@
 	);
 
 	onDestroy(() => {
+		gone = true;
 		for (const t of own) t.dispose();
+		for (const t of untrack(() => near)) drop(t);
+		for (const g of built.values()) {
+			g.ground.dispose();
+			g.wood?.dispose();
+		}
 		untrack(() => paintTex)?.dispose();
 		uniforms.uNoise.value.dispose();
 		around.dispose();
-		region.dispose();
-		treeMat.dispose();
+		box.dispose();
+		fewMat.dispose();
 		sheet.width = sheet.height = 0;
 	});
 </script>
@@ -330,10 +555,20 @@
 	{#if outer}
 		<T.Mesh geometry={outer} material={around} renderOrder={-1} frustumCulled={false} />
 	{/if}
-	{#if ready && inner}
-		<T.Mesh geometry={inner} material={region} renderOrder={-1} frustumCulled={false} />
-	{/if}
-	{#if ready && wood && trees}
-		<T.Mesh geometry={wood} material={treeMat} renderOrder={0} frustumCulled={false} />
+	{#if ready}
+		{#each cells as c (`${c.i}-${c.j}`)}
+			{#if !nearKeys.has(`${c.i}-${c.j}`)}
+				<T.Mesh geometry={c.far} material={box} renderOrder={-1} />
+			{/if}
+		{/each}
+		{#each shown as t (t.key)}
+			<T.Mesh geometry={t.ground} material={t.mat} renderOrder={-1} />
+			{#if trees && t.wood}
+				<T.Mesh geometry={t.wood} material={t.treeMat} renderOrder={0} frustumCulled={false} />
+			{/if}
+		{/each}
+		{#if trees && few}
+			<T.Mesh geometry={few} material={fewMat} renderOrder={0} frustumCulled={false} />
+		{/if}
 	{/if}
 </T.Group>

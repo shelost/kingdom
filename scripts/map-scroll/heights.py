@@ -1,34 +1,27 @@
 """
-Real heights for the painted-scroll map's test region (Silla), on the flat sheet's own grid.
+Real heights for the painted-scroll map, on the flat sheet's own grid.
 
     python3 scripts/map-scroll/heights.py <out.npy>
 
-Metres from AWS Terrain Tiles (terrarium PNG, zoom 11, ~60 m a pixel), sampled on REGION: the box of
-sheet units (src/lib/mapTerrain.ts) the test paints, STEP units a sample (~135 m). The lon/lat → sheet
+Metres from AWS Terrain Tiles (terrarium PNG, zoom 11, ~60 m a pixel), sampled over the
+painted box and its margin (region.json, sheet units of src/lib/mapTerrain.ts), ~135 m a sample. The lon/lat → sheet
 fit is `project` in src/lib/borders.ts, inverted by Newton, so the ground lies under the map's own coasts.
 """
 import concurrent.futures as cf
 import io
-import json
 import os
 import sys
 import urllib.request
 
 import numpy as np
 from PIL import Image
+from scipy.ndimage import gaussian_filter, map_coordinates
+
+from common import MARGIN, PER, R, STEP, project
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(HERE, "../.cache/dem")
-REGION = json.load(open(os.path.join(HERE, "region.json")))
 Z = 11
-PX = [308.0639, 41.7308, 0.6657, -0.1233, -0.1548, 0.1738]
-PY = [507.4412, -0.6506, -51.5349, -0.1756, -0.0447, 0.1223]
-
-
-def project(lon, lat):
-    u, v = lon - 127, lat - 38
-    f = [1, u, v, u * u, u * v, v * v]
-    return sum(a * b for a, b in zip(PX, f)), sum(a * b for a, b in zip(PY, f))
 
 
 def unproject(x, y):
@@ -59,26 +52,28 @@ def tile(tx, ty):
 
 
 def main(out):
-    r = REGION
-    nx, ny = round(r["w"] / r["step"]) + 1, round(r["h"] / r["step"]) + 1
-    x, y = np.meshgrid(r["x"] + np.arange(nx) * r["step"], r["y"] + np.arange(ny) * r["step"])
-    lon, lat = unproject(x, y)
+    nx, ny = (R["w"] + 2 * MARGIN) * PER + 1, (R["h"] + 2 * MARGIN) * PER + 1
+    # the fit bends slowly: worked every 16th sample and laid straight between
+    gx8, gy8 = np.meshgrid(R["x"] - MARGIN + np.arange(0, nx + 15, 16) * STEP, R["y"] - MARGIN + np.arange(0, ny + 15, 16) * STEP)
+    lon, lat = unproject(gx8, gy8)
     n = 2**Z * 256
     rad = np.radians(lat)
     gx = (lon + 180) / 360 * n - 0.5
     gy = (1 - np.log(np.tan(rad) + 1 / np.cos(rad)) / np.pi) / 2 * n - 0.5
     x0, x1 = int(gx.min()) // 256, (int(gx.max()) + 1) // 256
     y0, y1 = int(gy.min()) // 256, (int(gy.max()) + 1) // 256
+    print("tiles", (x1 - x0 + 1) * (y1 - y0 + 1), "lon", lon.min(), lon.max(), "lat", lat.min(), lat.max(), flush=True)
     big = np.zeros(((y1 - y0 + 1) * 256, (x1 - x0 + 1) * 256), np.float32)
-    with cf.ThreadPoolExecutor(12) as ex:
+    with cf.ThreadPoolExecutor(40) as ex:
         for tx, ty, a in ex.map(lambda t: tile(*t), [(i, j) for j in range(y0, y1 + 1) for i in range(x0, x1 + 1)]):
             big[(ty - y0) * 256 : (ty - y0 + 1) * 256, (tx - x0) * 256 : (tx - x0 + 1) * 256] = a
-    from scipy.ndimage import gaussian_filter, map_coordinates
-
     big = gaussian_filter(big, 0.9)
-    m = map_coordinates(big, [gy - y0 * 256, gx - x0 * 256], order=1).astype(np.float32)
-    np.save(out, m)
-    print(nx, ny, "samples; lon", lon.min(), lon.max(), "lat", lat.min(), lat.max(), "metres", m.min(), m.max())
+    m = np.lib.format.open_memmap(out, "w+", np.float32, (ny, nx))
+    for j in range(0, ny, 512):
+        rows, cols = np.meshgrid(np.arange(j, min(ny, j + 512)) / 16, np.arange(nx) / 16, indexing="ij")
+        at = [map_coordinates(g, [rows, cols], order=1) - o * 256 for g, o in ((gy, y0), (gx, x0))]
+        m[j : j + 512] = map_coordinates(big, at, order=1)
+    print(nx, ny, "samples; metres", m.min(), m.max())
 
 
 main(sys.argv[1])

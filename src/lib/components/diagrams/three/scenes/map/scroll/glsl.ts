@@ -140,13 +140,13 @@ vec3 scrollSea(vec2 s, float px, float t, float coast, vec3 paper, float night) 
 	vec3 deep = mix(vec3(0.470, 0.620, 0.655), vec3(0.060, 0.110, 0.180), night);
 	float pool = sFbm(s * 0.07 + 21.0);
 	vec3 c = mix(blue, deep, smoothstep(0.25, 0.95, coast) * 0.75);
-	c = mix(c, scrollPaper(s, px, paper), (1.0 - smoothstep(0.0, 0.5, coast)) * (0.12 + 0.30 * smoothstep(0.35, 0.75, pool)));
+	c = mix(c, scrollPaper(s, px, paper), (1.0 - smoothstep(0.0, 0.5, coast)) * (0.12 + mix(0.30, 0.07, smoothstep(0.10, 0.34, px)) * smoothstep(0.35, 0.75, pool)));
 	c *= 0.965 + 0.07 * sFbm(s * vec2(0.25, 1.1));
 	/* wave lines at two sizes, each drawn only while it is wide enough on screen to be a stroke */
 	float big = smoothstep(0.022, 0.05, px) * (1.0 - smoothstep(0.11, 0.26, px));
 	if (big > 0.0) big *= scrollWaves(s, t, 3.2, px);
 	float small = 1.0 - smoothstep(0.03, 0.07, px);
-	if (small > 0.0) small *= scrollWaves(s + 50.0, t, 0.9, px);
+	if (small > 0.0) small *= 0.75 * scrollWaves(s + 50.0, t, 0.9, px);
 	c = mix(c, mix(vec3(0.200, 0.320, 0.375), vec3(0.560, 0.520, 0.400), night), max(big, small) * 0.62);
 	return c;
 }

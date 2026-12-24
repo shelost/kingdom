@@ -1,10 +1,11 @@
 """
 Draws the painted-scroll look off the site, with the site's own GLSL and the map's own camera.
 
-    python3 scripts/map-scroll/preview.py <work dir> <out.png> <sheet x> <sheet y> <sheet units across> [el]
+    python3 scripts/map-scroll/preview.py <work dir with h.npy> <out.png> <sheet x> <sheet y> <sheet units across> [el]
 
 An offscreen OpenGL picture (moderngl, EGL), so a look can be judged without a browser or a dev server.
 """
+import gzip
 import json
 import os
 import re
@@ -15,13 +16,13 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, "../..")
+from common import NTX, NTY, PAD, PER, R, ROOT, STEP, TH, TW
+
 GL = os.path.join(ROOT, "src/lib/components/diagrams/three/scenes/map/scroll")
-R = json.load(open(os.path.join(HERE, "region.json")))
+DATA = os.path.join(ROOT, "static/map-scroll")
 W, OUT, CX, CY, SPAN = sys.argv[1], sys.argv[2], *map(float, sys.argv[3:6])
 EL = float(sys.argv[6]) if len(sys.argv) > 6 else 0.64
-LIFT = 0.0036
+LIFT = R["lift"]
 SW, SH, SS = 1440, 900, 2
 
 
@@ -35,13 +36,53 @@ def glsl():
 
 G = glsl()
 ctx = moderngl.create_standalone_context(backend="egl")
-land = np.load(f"{W}/land.npy")
-h = np.load(f"{W}/h.npy")
-S = 2
-z = land[::S, ::S]
+
+
+def binary(path, nx, ny):
+    """pack.py's heights and trees back."""
+    b = open(path, "rb").read()
+    n = int.from_bytes(b[:4], "little")
+    d = np.frombuffer(gzip.decompress(b[4 : 4 + n]), "u1").reshape(2, -1)
+    z = np.cumsum((d[0].astype("i4") | (d[1].astype("i4") << 8)).astype("u2").astype("i2").reshape(ny, nx).astype("i4"), axis=1) * 2
+    return z.astype("f4"), np.frombuffer(b[4 + n :], dtype=[("x", "<u2"), ("y", "<u2"), ("k", "u1"), ("s", "u1")])
+
+
+# the window's cells: the near tiles close in, the far sheet from afar, as the site chooses
+NEAR = SW / SPAN > 9 / 1.25
+hh = SPAN * SH / SW / 2 / np.sin(EL)
+i0, i1 = max(0, int((CX - SPAN / 2 - R["x"]) // TW)), min(NTX, int((CX + SPAN / 2 - R["x"]) // TW) + 1)
+j0, j1 = max(0, int((CY - hh - R["y"]) // TH)), min(NTY, int((CY + hh - R["y"]) // TH) + 2)
+BX, BY, BW_, BH_ = R["x"] + i0 * TW, R["y"] + j0 * TH, (i1 - i0) * TW, (j1 - j0) * TH
+stands = []
+if NEAR:
+    K, KM, L = R["ink"], 8, round(1 / R["landStep"])
+    ink = np.zeros((BH_ * K, BW_ * K), "u1")
+    masks = np.zeros((BH_ * KM, BW_ * KM, 3), "u1")
+    z = np.zeros((BH_ * L + 1, BW_ * L + 1), "f4")
+    for j in range(j0, j1):
+        for i in range(i0, i1):
+            f = f"{DATA}/t/{i}-{j}"
+            if not os.path.exists(f + ".bin"):
+                continue
+            y, x = (j - j0) * TH, (i - i0) * TW
+            ink[y * K : (y + TH) * K, x * K : (x + TW) * K] = np.asarray(Image.open(f + ".webp"))[..., 0]
+            masks[y * KM : (y + TH) * KM, x * KM : (x + TW) * KM] = np.asarray(Image.open(f + "m.webp"))[..., :3]
+            zz, t = binary(f + ".bin", TW * L + 1, TH * L + 1)
+            z[y * L : (y + TH) * L + 1, x * L : (x + TW) * L + 1] = zz
+            stands.append(np.stack([BX + x + t["x"] / 65535 * TW, BY + y + t["y"] / 65535 * TH, t["k"], t["s"] / 255], -1))
+else:
+    K, KM, L = R["baseInk"], R["baseMask"], 1
+    c = lambda a, k: a[(BY - R["y"]) * k : (BY - R["y"] + BH_) * k, (BX - R["x"]) * k : (BX - R["x"] + BW_) * k]
+    ink = c(np.asarray(Image.open(f"{DATA}/ink.webp"))[..., 0], K)
+    masks = c(np.asarray(Image.open(f"{DATA}/masks.webp"))[..., :3], KM)
+    zz, t = binary(f"{DATA}/base.bin", R["w"] + 1, R["h"] + 1)
+    z = zz[BY - R["y"] : BY - R["y"] + BH_ + 1, BX - R["x"] : BX - R["x"] + BW_ + 1]
+    stands.append(np.stack([R["x"] + t["x"] / 65535 * R["w"], R["y"] + t["y"] / 65535 * R["h"], t["k"], t["s"] / 255], -1))
+stands = np.concatenate(stands)
+every = 1 if NEAR else 4
+h = np.load(f"{W}/h.npy", mmap_mode="r")[PAD + (BY - R["y"]) * PER : PAD + (BY - R["y"] + BH_) * PER : every, PAD + (BX - R["x"]) * PER : PAD + (BX - R["x"] + BW_) * PER : every]
 ny, nx = z.shape
-st = R["step"] * S
-x, y = np.meshgrid(R["x"] + np.arange(nx) * st, R["y"] + np.arange(ny) * st)
+x, y = np.meshgrid(BX + np.arange(nx) / L, BY + np.arange(ny) / L)
 v = np.stack([x, y, z * LIFT], -1).astype("f4").reshape(-1, 3)
 a = (np.arange(ny - 1)[:, None] * nx + np.arange(nx - 1)[None]).ravel()
 idx = np.stack([a, a + nx, a + 1, a + 1, a + nx, a + nx + 1], -1).astype("i4").ravel()
@@ -67,19 +108,16 @@ noise = ctx.texture((256, 256), 1, tile.tobytes())
 noise.filter = (moderngl.LINEAR, moderngl.LINEAR)
 
 
-ink = np.load(f"{W}/ink_final.npy")
-m = np.load(f"{W}/masks.npz")
-masks = (np.stack([m["field"], m["wood"], m["mass"]], -1).astype("f4").clip(0, 1) * 255).astype("u1")
 sea = (h <= 0.5).astype("f4")
-near = gaussian_filter(1 - sea, 2.2 / R["step"])
-K = 16
-riv = Image.new("L", (R["w"] * K, R["h"] * K), 0)
+near = gaussian_filter(1 - sea, 2.2 / STEP / every)
+K = 16 if NEAR else 6
+riv = Image.new("L", (BW_ * K, BH_ * K), 0)
 d = ImageDraw.Draw(riv)
 for name, pts in json.load(open(os.path.join(ROOT, "src/lib/data/rivers-traced.json"))).items():
     n = len(pts)
     for i in range(n - 1):
-        w = 2 * (0.1 + 0.42 * (i / n) ** 2) * K
-        p = [((q[0] - R["x"]) * K, (q[1] - R["y"]) * K) for q in pts[i : i + 2]]
+        w = max(0.75 * 2 * (0.1 + 0.42 * (i / n) ** 2) * K, 1.4 * SPAN / SW * K)
+        p = [((q[0] - BX) * K, (q[1] - BY) * K) for q in pts[i : i + 2]]
         d.line(p, fill=255, width=max(2, round(w)))
         d.ellipse([p[1][0] - w / 2, p[1][1] - w / 2, p[1][0] + w / 2, p[1][1] + w / 2], fill=255)
 rivers = gaussian_filter(np.asarray(riv, dtype="f4"), 1.0).astype("u1")
@@ -116,10 +154,6 @@ void main() {
 	/* the shore, one dark brushed line */
 	float shore = (1.0 - smoothstep(0.0, 0.32, abs(co.r - 0.5))) * (0.45 + 0.55 * sNoise(s * 1.7));
 	c = mix(c, vec3(0.16, 0.21, 0.24), shore * 0.75);
-	/* the scroll's edge */
-	vec2 e = min(uv, 1.0 - uv) * box.zw;
-	float rim = min(e.x, e.y) + (sFbm(s * 0.35) - 0.5) * 9.0;
-	c = mix(scrollPaper(s, px, paper), c, smoothstep(0.5, 6.0, rim));
 	o = vec4(c, 1.0);
 }
 """
@@ -144,7 +178,7 @@ proj = np.diag([1 / hw, 1 / hh, -2 / 599.9, 1.0])
 proj[2, 3] = -600.1 / 599.9
 vp = (proj @ view).T.astype("f4")
 prog["vp"].write(vp.tobytes())
-prog["box"] = (R["x"], R["y"], R["w"], R["h"])
+prog["box"] = (BX, BY, BW_, BH_)
 prog["paper"] = paper
 for i, (n, t) in enumerate([("uInk", tex(ink, 1)), ("uMasks", tex(masks, 3)), ("uCoast", tex((coast.clip(0, 1) * 255).astype("u1"), 2)), ("uRiver", tex(rivers, 1))]):
     t.use(i)
@@ -154,7 +188,7 @@ noise.use(5)
 prog["uNoise"] = 5
 vao = ctx.vertex_array(prog, [(ctx.buffer(v.tobytes()), "3f", "at")], ctx.buffer(idx.tobytes()))
 vao.render()
-extra = os.path.join(HERE, "preview_trees.py")
+extra = os.path.join(ROOT, "scripts/map-scroll/preview_trees.py")
 if os.path.exists(extra):
     exec(open(extra).read())
 im = Image.frombytes("RGB", (SW * SS, SH * SS), fbo.read(components=3)).transpose(Image.FLIP_TOP_BOTTOM).resize((SW, SH), Image.LANCZOS)

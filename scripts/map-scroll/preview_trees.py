@@ -1,10 +1,13 @@
 # run inside preview.py: the painted stands, as cards facing the camera
 from scipy.ndimage import map_coordinates as _mc
 
-rec = np.fromfile(os.path.join(ROOT, "static/map-scroll/silla/trees.bin"), dtype=[("x", "<u2"), ("y", "<u2"), ("k", "u1"), ("s", "u1")])
-tx, ty = rec["x"] / 65535 * R["w"] + R["x"], rec["y"] / 65535 * R["h"] + R["y"]
-tz = _mc(land, [(ty - R["y"]) / R["step"], (tx - R["x"]) / R["step"]], order=1) * LIFT
-inst = np.stack([tx, ty, tz, rec["k"], rec["s"] / 255], -1).astype("f4")
+tx, ty = stands[:, 0], stands[:, 1]
+tz = _mc(z, [(ty - BY) * L, (tx - BX) * L], order=1, mode="nearest") * LIFT
+few = 1.0 if NEAR else float(np.clip(11 / (0.62 * 1.25 * SW / SPAN), 1, 3.6))
+if not NEAR:  # the site's own thinning
+    share = np.clip((0.62 * 1.25 * SW / SPAN - 2.8) / 2.7, 0, 1)
+    few *= np.random.default_rng(1).uniform(0, 1, len(tx)) < share
+inst = np.stack([tx, ty, tz, stands[:, 2], stands[:, 3] * few], -1).astype("f4")
 tp = ctx.program(
     vertex_shader="#version 330\nin vec2 corner; in vec3 at; in vec2 ks; uniform mat4 vp; uniform vec2 per; out vec2 uv;\n" + G["SCROLL_TREE_UV"] + """
 void main() {
@@ -19,7 +22,7 @@ void main() {
 )
 tp["vp"].write(vp.tobytes())
 tp["per"] = (1 / hw, 1 / hh)
-timg = np.asarray(Image.open(os.path.join(ROOT, "static/map-scroll/silla/trees.webp")).convert("RGBA"))[::-1]
+timg = np.asarray(Image.open(os.path.join(ROOT, "static/map-scroll/trees.webp")).convert("RGBA"))[::-1]
 tt = tex(timg, 4)
 tt.use(0)
 tp["uTree"] = 0
