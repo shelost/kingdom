@@ -31,6 +31,7 @@
 	/** The plot keeps a margin on every side, so an emblem and its name never leave it. */
 	const left = (x: number) => 12 + x * 0.76;
 	const top = (y: number) => 90 - y * 0.81;
+	const years = (f: Faction) => (ko ? f.years.replace('c. ', '약 ') : f.years);
 	const at = (s: Stop) => `${left(s.x)},${top(s.y)}`;
 
 	function pick(id: FactionId) {
@@ -109,7 +110,7 @@
 	<div class="split">
 		<section class="graph" aria-label={plateTab('Where each faction stood', '세력의 자리')}>
 			<p class="end top">{plateTab('Lean on a foreign power', '외세에 기댄다')}</p>
-			<p class="end left">{plateTab('Keep the old order', '옛 질서를 지킨다')}</p>
+			<p class={['end', 'left', { turned: reading.lang === 'en' }]}>{plateTab('Keep the old order', '옛 질서를 지킨다')}</p>
 			<div class="plot">
 				<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 					<path class="cross" d="M50 0V100M0 {top(50)}H100" />
@@ -147,7 +148,7 @@
 						<span class="mark"><FactionMark id={f.id} hex={f.hex} /></span>
 						<span class="name">{ko ? f.ko : f.en}</span>
 						{#if year === null}
-							<span class="sub">{f.years}</span>
+							<span class="sub">{years(f)}</span>
 						{:else if s.with}
 							<span class="sub">{ko ? `${s.with.ko}에 기댄다` : `with ${s.with.en}`}</span>
 						{/if}
@@ -167,7 +168,7 @@
 					<span class="mark big"><FactionMark id={chosen.id} hex={chosen.hex} /></span>
 					<div>
 						<h2>{@render t(chosen.en, chosen.ko)}</h2>
-						<p class="dim">{chosen.years}</p>
+						<p class="dim">{years(chosen)}</p>
 					</div>
 				</div>
 				<p>{@render t(chosen.wantEn, chosen.wantKo)}</p>
@@ -214,7 +215,7 @@
 				{/each}
 			{:else}
 				{#each list as f (f.id)}
-					{@render row(f, f.shortEn, f.shortKo, f.years)}
+					{@render row(f, f.shortEn, f.shortKo, years(f))}
 				{/each}
 			{/if}
 		</section>
@@ -246,7 +247,7 @@
 		margin: 0.5rem 0 0;
 		font-size: 1.08rem;
 		line-height: 1.45;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 	.alt {
 		display: block;
@@ -320,6 +321,9 @@
 	}
 	.end.left {
 		grid-area: left;
+	}
+	/* Latin reads up the left edge; Hangul stands upright on both. */
+	.end.turned {
 		transform: rotate(180deg);
 	}
 	.end.right {
@@ -540,7 +544,7 @@
 			height: clamp(33rem, 62vh, 42rem);
 		}
 		.token {
-			--size: 3.6rem;
+			--size: 4rem;
 			font-size: 0.86rem;
 		}
 		.token .sub {

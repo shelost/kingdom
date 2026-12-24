@@ -94,7 +94,7 @@ export const FACTIONS: Faction[] = [
 			{ year: 1876, x: 40, y: 44 },
 			{ year: 1882, x: 44, y: 70, with: { en: 'Qing', ko: '청' } },
 			{ year: 1896, x: 50, y: 86, with: { en: 'Russia', ko: '러시아' } },
-			{ year: 1897, x: 58, y: 46 }
+			{ year: 1897, x: 57, y: 42 }
 		],
 		home: 3,
 		whyEn: 'The throne moves most. Qing troops after 1882, the Russian legation in 1896, then an empire of its own, with new schools and factories under an absolute emperor.',
@@ -123,7 +123,7 @@ export const FACTIONS: Faction[] = [
 		shortKo: '당장 청과 끊는다',
 		stops: [
 			{ year: 1876, x: 82, y: 44 },
-			{ year: 1884, x: 92, y: 74, with: { en: 'Japan', ko: '일본' } }
+			{ year: 1884, x: 94, y: 73, with: { en: 'Japan', ko: '일본' } }
 		],
 		home: 1,
 		whyEn: 'The widest change of the early groups: every institution remade, on the Meiji model. They want no overlord, but in 1884 they take the palace with Japanese legation guards.',
@@ -157,7 +157,7 @@ export const FACTIONS: Faction[] = [
 		shortEn: 'Reform by ordinance',
 		shortKo: '법령으로 고친다',
 		stops: [
-			{ year: 1882, x: 66, y: 64, with: { en: 'Qing', ko: '청' } },
+			{ year: 1882, x: 66, y: 68, with: { en: 'Qing', ko: '청' } },
 			{ year: 1894, x: 76, y: 78, with: { en: 'Japan', ko: '일본' } }
 		],
 		home: 0,
@@ -267,7 +267,7 @@ export const FACTIONS: Faction[] = [
 		wantKo: '수령과 곡식, 그리고 죽은 스승의 이름. 십사조가 아니다. 당은 대열에 없다.',
 		people: [
 			{ en: 'Jeon Bong-jun', ko: '전봉준' },
-			{ en: 'Choe Je-u, executed 1864', ko: '최제우, 1864년 처형' }
+			{ en: 'Choe Je-u (executed 1864)', ko: '최제우(1864년 처형)' }
 		]
 	},
 	{
@@ -347,7 +347,7 @@ export const FACTIONS: Faction[] = [
 		shortEn: 'Merge with Japan',
 		shortKo: '일본과 합친다',
 		stops: [
-			{ year: 1904, x: 80, y: 95, with: { en: 'Japan', ko: '일본' } }
+			{ year: 1904, x: 79, y: 96, with: { en: 'Japan', ko: '일본' } }
 		],
 		home: 0,
 		whyEn: 'It speaks of civilization and people’s rights, and works for the Japanese army from the start. In 1909 it asks for the merger.',
@@ -457,18 +457,18 @@ export const MARKS: Mark[] = [
 	{ id: 'jeon', year: 1895, faction: 'donghak', en: 'In the spring, Jeon Bong-jun is executed.', ko: '봄에 전봉준이 처형된다.' },
 	{ id: 'eulmi', year: 1895, faction: 'sadae', en: 'October 8. Queen Min is killed in the palace.', ko: '10월 8일. 민비가 궁에서 죽는다.' },
 	{ id: 'eulmi-army', year: 1895, faction: 'uibyeong', en: 'Yu In-seok raises the Eulmi army. The teaching has gone to the hills.', ko: '유인석이 을미의병을 일으킨다. 가르침이 산으로 갔다.' },
+	{ id: 'russian', year: 1896, faction: 'throne', en: 'February. He runs to the Russian legation.', ko: '2월. 그는 러시아 공사관으로 간다.' },
 	{ id: 'mob', year: 1896, faction: 'gradual', en: 'The same February. A mob kills Kim Hong-jip, the moderate who stayed.', ko: '같은 2월. 군중이 남은 온건파 김홍집을 죽인다.' },
 	{ id: 'paper', year: 1896, faction: 'club', en: 'April, The Independent, in hangul. July, the Club. Yun Chi-ho chairs it after Seo is pushed out.', ko: '4월, 독립신문, 한글로. 7월, 협회. 서재필이 밀려난 뒤 윤치호가 맡는다.' },
 	{ id: 'empire', year: 1897, faction: 'throne', en: 'October. Out of the legation, he calls it an empire. A crown on the word independence.', ko: '10월. 공사관을 나와 제국이라 부른다. 독립이라는 말 위의 왕관.' },
-	{ id: 'russian', year: 1896, faction: 'throne', en: 'February. He runs to the Russian legation.', ko: '2월. 그는 러시아 공사관으로 간다.' },
 	{ id: 'gate', year: 1897, faction: 'club', en: 'Independence Gate goes up. The Club is still meeting.', ko: '독립문이 선다. 협회는 아직 모인다.' },
 	{ id: 'dissolved', year: 1898, faction: 'club', en: 'The end of the year. The Club is dissolved.', ko: '그해 끝. 협회가 해산된다.' },
 	{ id: 'iljin-found', year: 1904, faction: 'iljin', en: 'Iljinhoe. The Donghak remnant that sides with Japan.', ko: '일진회. 일본 쪽으로 간 동학의 나머지.' },
 	{ id: 'cheondogyo', year: 1905, faction: 'donghak', en: 'The other half takes the name Cheondogyo. March First is not this book.', ko: '다른 절반은 천도교가 된다. 삼일은 이 책이 아니다.' },
 	{ id: 'eulsa', year: 1905, faction: 'uibyeong', en: 'November. The protectorate. The hills fill again. Choe Ik-hyeon rises, and dies a prisoner at Tsushima.', ko: '11월. 보호조약. 산이 다시 찬다. 최익현이 일어났다 대마도에서 죽는다.' },
+	{ id: 'abdicate', year: 1907, faction: 'throne', en: 'July. After The Hague, he is taken off the throne.', ko: '7월. 헤이그 뒤, 그가 자리에서 내려온다.' },
 	{ id: 'hague', year: 1907, faction: 'uibyeong', en: 'August. The army is disbanded, and the soldiers come up to the hills.', ko: '8월. 군대가 해산되고, 군인이 산으로 올라온다.' },
 	{ id: 'ask', year: 1909, faction: 'iljin', en: 'They ask for the annexation.', ko: '그들이 병합을 청한다.' },
-	{ id: 'abdicate', year: 1907, faction: 'throne', en: 'July. After The Hague, he is taken off the throne.', ko: '7월. 헤이그 뒤, 그가 자리에서 내려온다.' },
 	{ id: 'seal', year: 1910, faction: 'throne', en: 'August. The seal goes on the annexation. Every lane on this page stops.', ko: '8월. 옥새가 병합에 찍힌다. 이 페이지의 모든 줄이 멈춘다.' }
 ];
 
