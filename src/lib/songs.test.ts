@@ -25,6 +25,8 @@ describe('songs', () => {
 				const sung = [...svg.matchAll(/class="syl">[\s\S]*?>([가-힣])</g)].map((m) => m[1]).join('');
 				/* Kangrim's third chorus adds the bearers' answer; Chunchu's second repeats its last line. */
 				expect(sung.replaceAll('어허', '').startsWith(words), `${chorus.file} ${cut}`).toBe(true);
+				/* A run with no size of its own inherits Verovio's 0px, which once hid every flat. */
+				expect(svg, `${chorus.file} ${cut}`).not.toMatch(/<tspan>[^<]/);
 				expect(svg.match(/class="note"/g)?.length, `${chorus.file} ${cut}`).toBe(chorus.score.notes.length);
 			}
 			const { passes, notes } = chorus.score;

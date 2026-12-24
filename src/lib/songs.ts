@@ -206,7 +206,7 @@ const DRAFTS: Draft[] = [
 		},
 		choruses: [
 			{ id: 'a', ko: '한 곡조', en: 'One hymn', lead: DAEGEUM_CELLO, idea: { en: 'A slow hymn. He answers in her tune, lower down.', ko: '느린 찬가. 유신이 덕만의 가락을 낮게 받는다.' } },
-			{ id: 'b', ko: '자장가', en: 'Lullaby', lead: DAEGEUM_CELLO, idea: { en: 'A cradle song in three, almost cheerful, which makes it worse.', ko: '세 박 자장가. 밝은 듯해서 더 아프다.' } },
+			{ id: 'b', ko: '자장가', en: 'Lullaby', lead: DAEGEUM_CELLO, idea: { en: 'A cradle song in three, almost cheerful, which makes it sadder.', ko: '세 박 자장가. 밝은 듯해서 더 아프다.' } },
 			{ id: 'c', ko: '꺼지지 않는 등불', en: 'The lamp stays lit', lead: { en: 'gayageum for her, cello for him', ko: '덕만은 가야금, 유신은 첼로' }, idea: { en: 'The big modern ballad, opening up on “once in a lifetime”.', ko: '‘평생에 한 번’에서 활짝 열리는 요즘 발라드.' } }
 		]
 	},
@@ -245,8 +245,8 @@ const DRAFTS: Draft[] = [
 		when: { en: 'The underworld, any night', ko: '저승, 어느 밤이든' },
 		scene: 'grim-reapers-killmonger',
 		why: {
-			en: 'A reaper calls a name three times and the soul gets up. It’s the villain-song slot, sung by someone who is only doing his job.',
-			ko: '저승사자가 이름을 세 번 부르면 넋이 일어선다. 악당의 노래가 들어갈 자리에, 제 할 일을 할 뿐인 사자가 선다.'
+			en: 'A reaper calls a name three times and the soul gets up. It works like a villain’s song, sung by someone who is only doing his job.',
+			ko: '저승사자가 이름을 세 번 부르면 넋이 일어선다. 악당의 노래처럼 들리지만, 강림은 제 할 일을 할 뿐이다.'
 		},
 		words: [
 			{ ko: '한 번 부르면 돌아보고', en: 'Call once, and you’ll turn around.' },
@@ -260,7 +260,7 @@ const DRAFTS: Draft[] = [
 			why: { en: 'The crowd that answers him is the dead, and it’s the most Korean sound in the set.', ko: '강림에게 대답하는 무리가 죽은 이들이다. 이 가운데 가장 우리 소리다.' }
 		},
 		choruses: [
-			{ id: 'a', ko: '검은 도포', en: 'The black coat', lead: HORN, idea: { en: 'His theme’s low swagger, with finger snaps where the footsteps go.', ko: '강림 주제의 낮은 거들먹거림. 발소리 자리에 손뼉이 있다.' } },
+			{ id: 'a', ko: '검은 도포', en: 'The black coat', lead: HORN, idea: { en: 'His theme’s low swagger, with hand claps where the footsteps go.', ko: '강림 주제의 낮은 거들먹거림. 발소리 자리에 손뼉이 있다.' } },
 			{ id: 'b', ko: '저승 왈츠', en: 'The underworld waltz', lead: { en: 'bassoon', ko: '바순' }, idea: { en: 'A quick, crooked waltz with an accordion under it.', ko: '아코디언을 깔고 도는 빠르고 비뚜름한 왈츠.' } },
 			{ id: 'c', ko: '상엿소리', en: 'The bier song', lead: { en: 'haegeum, answered by horn', ko: '해금, 호른이 받는다' }, idea: { en: 'Shaped like the call at a Korean funeral, with the bearers answering “eo-heo”.', ko: '상여꾼이 ‘어허’로 받는 상엿소리의 꼴을 빌렸다.' } }
 		]
@@ -288,7 +288,7 @@ export const NEXT_SONGS: { scene: Scene; form: Text; why: Text }[] = (
 		['bupmin-resolve', { en: 'A prayer, alone', ko: '홀로 드리는 기도' }, { en: 'One question put to fifteen generations. It’s the title of the whole story, and nobody sings it yet.', ko: '열다섯 대에 던지는 물음 하나. 이 이야기의 제목인데 아직 아무도 노래하지 않는다.' }],
 		['the-five-thousand', { en: 'A chorus for an army', ko: '군사들의 합창' }, { en: 'Gyebek’s drum version comes back with five thousand voices, and loses them one part at a time.', ko: '계백의 북 가락이 오천의 목소리로 돌아와 한 성부씩 사라진다.' }],
 		['suro-heo-goodbye', { en: 'A duet across water', ko: '물을 사이에 둔 이중창' }, { en: 'A goodbye that turns into staying is a whole song’s worth of turn.', ko: '작별로 시작해 머무름으로 끝난다. 한 곡이 돌아설 만한 반전이다.' }],
-		['euija-ambition', { en: 'A villain’s number', ko: '야심가의 노래' }, { en: 'He wants the crown finished. Let him charm the room into wanting it too.', ko: '왕관을 끝까지 이루려는 의자. 듣는 이까지 홀려 같이 바라게 만든다.' }],
+		['euija-ambition', { en: 'A villain’s number', ko: '야심가의 노래' }, { en: 'He wants all of it. The song should charm the room into wanting it for him.', ko: '왕관을 끝까지 이루려는 의자. 듣는 이까지 홀려 같이 바라게 만든다.' }],
 		['tamla-birds', { en: 'Call and response', ko: '메기고 받는 소리' }, { en: 'The one bright folk number, with every bird on the island taking a line.', ko: '섬의 새가 한 줄씩 받는, 이 가운데 하나뿐인 밝은 민요.' }],
 		['gesomun-promise', { en: 'A vow', ko: '맹세' }, { en: 'Goguryeo has no song in the first set. This is its biggest voice.', ko: '첫 묶음에 고구려 노래가 없다. 그 가장 큰 목소리가 여기 있다.' }],
 		['bidam-rebellion', { en: 'A farewell', ko: '작별' }, { en: 'He leaves her a second time. It can turn the hymn she and Yushin share inside out.', ko: '두 번째로 떠난다. 덕만과 유신이 나눈 찬가를 뒤집어 쓸 수 있다.' }],

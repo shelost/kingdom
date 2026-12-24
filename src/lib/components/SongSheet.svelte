@@ -84,6 +84,7 @@
 			width: 100%;
 			height: auto;
 			overflow: visible;
+			fill: currentColor;
 		}
 
 		& :global(svg.definition-scale) {

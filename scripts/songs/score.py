@@ -149,8 +149,8 @@ def engrave(xml, width, seed, lines=None):
     assert next(it, None) is None
     for ko, en in LABEL.values():
         svg = svg.replace(f'>{en}<', f'><tspan class="ko">{ko}</tspan><tspan class="en">{en}</tspan><')
-    svg = re.sub(r'<tspan font-family="Leipzig"[^>]*>\s*[\uE260\uED60\uEA64]\s*</tspan>', '<tspan>♭</tspan>', svg)
-    svg = re.sub(r'<tspan font-family="Leipzig"[^>]*>\s*[\uE262\uED62\uEA66]\s*</tspan>', '<tspan>♯</tspan>', svg).replace('Maj7', 'maj7')
+    svg = re.sub(r'<tspan font-family="Leipzig"[^>]*>\s*[\uE260\uED60\uEA64]\s*</tspan>', '<tspan font-size="486px">♭</tspan>', svg)
+    svg = re.sub(r'<tspan font-family="Leipzig"[^>]*>\s*[\uE262\uED62\uEA66]\s*</tspan>', '<tspan font-size="486px">♯</tspan>', svg).replace('Maj7', 'maj7')
     svg = re.sub(r'(color|stroke|fill)="(black|#000000|#000)"', r'\1="currentColor"', svg)
     svg = re.sub(r'(-?\d+\.\d)\d+', r'\1', svg)
     svg = re.sub(r'<g[^>]*class="[^"]*(placeholder|pageMilestone)[^"]*"\s*(/>|>\s*(<ellipse[^>]*/>)?\s*</g>)', '', svg)
