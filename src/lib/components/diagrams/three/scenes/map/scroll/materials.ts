@@ -265,7 +265,7 @@ void main() {
 	float line = (1.0 - smoothstep(0.35, 1.35, g)) * step(0.004, slope) * mix(0.10, 0.62, far) * (1.0 - stream * 0.6);
 	/* a frontier: where the dye turns from one pixel to the next */
 	float turn = smoothstep(0.03, 0.12, length(fwidth(nation))) * smoothstep(0.9, 1.0, land) * smoothstep(0.14, 0.34, other);
-	c = mix(c, atlasLine(far, uNight), max(line, turn * mix(0.55, 0.85, far)));
+	c = mix(c, atlasLine(far, uNight), max(line, turn * 0.85 * far));
 #endif
 #endif
 	/* the sheet's edge: the paint lets go and the bare page goes on */
