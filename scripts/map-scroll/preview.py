@@ -58,6 +58,15 @@ def tex(arr, comps, mip=True):
     return t
 
 
+# the brush's noise tile, as materials.ts makes it
+tile, seed = np.zeros(65536, dtype="u1"), 1751
+for i in range(65536):
+    seed = (seed * 1664525 + 1013904223) & 0xFFFFFFFF
+    tile[i] = seed >> 24
+noise = ctx.texture((256, 256), 1, tile.tobytes())
+noise.filter = (moderngl.LINEAR, moderngl.LINEAR)
+
+
 ink = np.load(f"{W}/ink_final.npy")
 m = np.load(f"{W}/masks.npz")
 masks = (np.stack([m["field"], m["wood"], m["mass"]], -1).astype("f4").clip(0, 1) * 255).astype("u1")
@@ -82,7 +91,7 @@ in vec3 at; uniform mat4 vp; out vec2 s; out float hgt;
 void main() { s = at.xy; hgt = at.z; gl_Position = vp * vec4(at.x, at.z, at.y, 1.0); }
 """
 fs = (
-    "#version 330\n#define NIGHT " + os.environ.get("NIGHT", "0.0") + "\nin vec2 s; in float hgt; out vec4 o;\nuniform sampler2D uInk, uMasks, uCoast, uRiver; uniform vec4 box; uniform vec3 paper;\n"
+    "#version 330\n#define texture2D texture\n#define NIGHT " + os.environ.get("NIGHT", "0.0") + "\nin vec2 s; in float hgt; out vec4 o;\nuniform sampler2D uInk, uMasks, uCoast, uRiver; uniform vec4 box; uniform vec3 paper;\n"
     + G["SCROLL_NOISE"] + G["SCROLL_PAPER"] + G["SCROLL_FIELDS"] + G["SCROLL_INK"] + G["SCROLL_SEA"] + G["SCROLL_NIGHT"] + G["SCROLL_GROUND"]
     + """
 void main() {
@@ -141,6 +150,8 @@ for i, (n, t) in enumerate([("uInk", tex(ink, 1)), ("uMasks", tex(masks, 3)), ("
     t.use(i)
     if n in prog:
         prog[n] = i
+noise.use(5)
+prog["uNoise"] = 5
 vao = ctx.vertex_array(prog, [(ctx.buffer(v.tobytes()), "3f", "at")], ctx.buffer(idx.tobytes()))
 vao.render()
 extra = os.path.join(HERE, "preview_trees.py")

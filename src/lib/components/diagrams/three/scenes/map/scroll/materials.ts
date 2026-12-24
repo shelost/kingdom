@@ -3,7 +3,7 @@
  * trees on it. Their colours are chosen as they show on screen, so textures are read raw and nothing is
  * converted on the way out.
  */
-import { Color, DoubleSide, ShaderMaterial, Vector4, type Texture } from 'three';
+import { Color, DataTexture, DoubleSide, LinearFilter, RedFormat, RepeatWrapping, ShaderMaterial, UnsignedByteType, Vector4, type Texture } from 'three';
 import { SCROLL_FIELDS, SCROLL_INK, SCROLL_NOISE, SCROLL_PAPER, SCROLL_SEA } from './glsl';
 import { SCROLL_GROUND, SCROLL_LAY, SCROLL_NIGHT, SCROLL_TREE_UV } from './ground.glsl';
 import { SCROLL_PAPER as PAPER, SCROLL_REGION as R } from '$lib/mapScroll';
@@ -12,6 +12,22 @@ const raw = (hex: string) => {
 	const n = parseInt(hex.slice(1), 16);
 	return new Color().setRGB(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, 'srgb-linear');
 };
+
+/** The brush's noise (`sNoise`): a tile of random greys, the same on every visit. */
+function noiseTile(): DataTexture {
+	const d = new Uint8Array(256 * 256);
+	let v = 1751;
+	for (let i = 0; i < d.length; i++) {
+		v = (Math.imul(v, 1664525) + 1013904223) >>> 0;
+		d[i] = v >>> 24;
+	}
+	const t = new DataTexture(d, 256, 256, RedFormat, UnsignedByteType);
+	t.wrapS = t.wrapT = RepeatWrapping;
+	t.magFilter = t.minFilter = LinearFilter;
+	t.unpackAlignment = 1;
+	t.needsUpdate = true;
+	return t;
+}
 
 /** Shared by the ground's two meshes and the trees, so one write reaches them all. */
 export function scrollUniforms() {
@@ -25,6 +41,7 @@ export function scrollUniforms() {
 		uMasks: { value: null as Texture | null },
 		uReady: { value: 0 },
 		uTree: { value: null as Texture | null },
+		uNoise: { value: noiseTile() },
 		uPaint: { value: null as Texture | null },
 		uNear: { value: null as Texture | null },
 		uSketch: { value: null as Texture | null },

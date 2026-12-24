@@ -8,6 +8,7 @@
  */
 
 export const SCROLL_NOISE = /* glsl */ `
+uniform sampler2D uNoise;
 float sHash(vec2 p) {
 	p = fract(p * vec2(127.1, 311.7));
 	p += dot(p, p + 34.5);
@@ -17,8 +18,8 @@ vec2 sHash2(vec2 p) { return vec2(sHash(p), sHash(p + 17.3)); }
 float sNoise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
-	vec2 u = f * f * (3.0 - 2.0 * f);
-	return mix(mix(sHash(i), sHash(i + vec2(1.0, 0.0)), u.x), mix(sHash(i + vec2(0.0, 1.0)), sHash(i + vec2(1.0, 1.0)), u.x), u.y);
+	/* the four corners come from one read of a small tile of random greys: the brush asks for a lot of noise */
+	return texture2D(uNoise, (i + f * f * (3.0 - 2.0 * f) + 0.5) / 256.0).r;
 }
 float sFbm(vec2 p) {
 	return sNoise(p) * 0.52 + sNoise(p * 2.03 + 7.1) * 0.29 + sNoise(p * 4.1 + 3.7) * 0.19;
@@ -71,6 +72,7 @@ vec4 scrollFields(vec2 s, float px, float mask) {
 	c *= 0.96 + 0.08 * id2;
 	/* the wash pools at one end */
 	c = mix(c, c * 0.93, smoothstep(0.35, 1.0, fx) * 0.7);
+	if (here < 0.5) return vec4(0.0);
 	float near = 1.0 - smoothstep(0.012, 0.05, px);
 	float furrow = id2 < 0.5 ? sin((fy + fx * 0.12) * 6.2831 * 4.0) : sin((fx * wide / rowH) * 6.2831 * 4.0 + fy);
 	c *= 1.0 - near * 0.13 * smoothstep(0.25, 1.0, furrow) * (id < 0.5 || id > 0.7 ? 1.0 : 0.35);
@@ -87,6 +89,7 @@ vec4 scrollFields(vec2 s, float px, float mask) {
 /** Ink laid over a colour: it darkens and cools, and thin ink lets the colour through. */
 export const SCROLL_INK = /* glsl */ `
 vec3 scrollInk(vec3 under, float ink, vec2 s, float px) {
+	if (ink < 0.004) return under;
 	/* wet washes laid one over another: each has a crisp, ragged edge where it dried */
 	float rag = (sNoise(s * 9.0) - 0.5) * 0.10 + (sNoise(s * 27.0) - 0.5) * 0.09;
 	float v = ink + rag * smoothstep(0.0, 0.12, ink);
@@ -140,8 +143,10 @@ vec3 scrollSea(vec2 s, float px, float t, float coast, vec3 paper, float night) 
 	c = mix(c, scrollPaper(s, px, paper), (1.0 - smoothstep(0.0, 0.5, coast)) * (0.12 + 0.30 * smoothstep(0.35, 0.75, pool)));
 	c *= 0.965 + 0.07 * sFbm(s * vec2(0.25, 1.1));
 	/* wave lines at two sizes, each drawn only while it is wide enough on screen to be a stroke */
-	float big = scrollWaves(s, t, 3.2, px) * smoothstep(0.022, 0.05, px) * (1.0 - smoothstep(0.11, 0.26, px));
-	float small = scrollWaves(s + 50.0, t, 0.9, px) * (1.0 - smoothstep(0.03, 0.07, px));
+	float big = smoothstep(0.022, 0.05, px) * (1.0 - smoothstep(0.11, 0.26, px));
+	if (big > 0.0) big *= scrollWaves(s, t, 3.2, px);
+	float small = 1.0 - smoothstep(0.03, 0.07, px);
+	if (small > 0.0) small *= scrollWaves(s + 50.0, t, 0.9, px);
 	c = mix(c, mix(vec3(0.200, 0.320, 0.375), vec3(0.560, 0.520, 0.400), night), max(big, small) * 0.62);
 	return c;
 }

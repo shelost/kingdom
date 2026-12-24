@@ -29,7 +29,7 @@ vec3 scrollGround(vec2 s, float px, float ink, float field, float wood, float ma
 	float afar = smoothstep(0.08, 0.30, px);
 	float leaf = sFbm(s * 1.3 + 11.0);
 	c = mix(c, c * mix(vec3(0.800, 0.890, 0.785), vec3(0.690, 0.800, 0.660), afar), wood * smoothstep(0.2, 0.8, leaf + wood * 0.3) * 0.85);
-	vec4 f = scrollFields(s, px, field);
+	vec4 f = field > 0.29 ? scrollFields(s, px, field) : vec4(0.0);
 	f.rgb = mix(f.rgb, f.rgb * vec3(0.30, 0.33, 0.42), night);
 	c = mix(c, f.rgb, f.a * 0.86);
 	/* the nation's colour is a wash: it stains the paper and lets the land show */
@@ -46,7 +46,7 @@ vec3 scrollGround(vec2 s, float px, float ink, float field, float wood, float ma
 	c = mix(c, mix(paper * 1.02, c, 0.45), mist * 0.8);
 	/* the mountain's own body, a pale blue-green under the ink */
 	c = mix(c, c * vec3(0.845, 0.905, 0.875), smoothstep(0.35, 0.9, mass) * 0.8);
-	return mix(scrollInk(c, ink, s, px), scrollGold(c, ink, s, px), night);
+	return night > 0.5 ? scrollGold(c, ink, s, px) : scrollInk(c, ink, s, px);
 }
 `;
 

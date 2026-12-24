@@ -318,6 +318,7 @@
 	onDestroy(() => {
 		for (const t of own) t.dispose();
 		untrack(() => paintTex)?.dispose();
+		uniforms.uNoise.value.dispose();
 		around.dispose();
 		region.dispose();
 		treeMat.dispose();
