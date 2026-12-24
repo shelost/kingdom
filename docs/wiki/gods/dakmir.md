@@ -4,7 +4,7 @@ kind: god
 name: "Dakmir"
 korean: "닭미르"
 kingdom: silla
-aliases: ["닭미르", "Chicken Dragon", "the chicken dragon", "계룡"]
+aliases: ["닭미르", "Chicken Dragon", "the chicken dragon"]
 wiki: /wiki?id=dakmir
 ---
 
