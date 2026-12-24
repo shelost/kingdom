@@ -7,6 +7,7 @@
 	import { REIGNMAKER_ROWS, REIGNMAKER_VOLUMES } from '$lib/reignmakerBooks';
 	import { OURLAND_ROWS, OURLAND_VOLUMES } from '$lib/ourLandBooks';
 	import { SEED_ROWS, SEED_VOLUMES } from '$lib/seedBooks';
+	import { KINGS_ROWS, KINGS_VOLUMES } from '$lib/kingsBooks';
 	import { ALL_ROWS, ALL_SECTIONS, ALL_VOLUMES } from '$lib/allBooks';
 	import { spineColor, spineInkOf } from '$lib/spine.svelte';
 	import { bookView } from '$lib/bookView.svelte';
@@ -58,6 +59,7 @@
 		reignmaker: REIGNMAKER_ROWS,
 		ourland: OURLAND_ROWS,
 		seed: SEED_ROWS,
+		kings: KINGS_ROWS,
 		all: ALL_ROWS
 	};
 	const VOLS = {
@@ -66,6 +68,7 @@
 		reignmaker: REIGNMAKER_VOLUMES,
 		ourland: OURLAND_VOLUMES,
 		seed: SEED_VOLUMES,
+		kings: KINGS_VOLUMES,
 		all: ALL_VOLUMES
 	};
 	let shelfRows = $derived(ROWS[series]);

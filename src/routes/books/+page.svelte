@@ -26,11 +26,12 @@
 		{ id: 'reignmaker', en: 'Kingmaker', ko: '태종대왕', titleEn: 'Kingmaker', titleKo: '태종대왕', sub: 'Yi Bang-Won' },
 		{ id: 'ourland', en: 'Breaking', ko: '대한사람', titleEn: 'Breaking', titleKo: '대한사람', sub: '1876–1910' },
 		{ id: 'seed', en: 'Seed', ko: '씨알소리', titleEn: 'Seed', titleKo: '씨알소리', sub: 'Ham Seok-heon' },
+		{ id: 'kings', en: 'Kingdom of the Lord', ko: '여호와의 나라', titleEn: 'Kingdom of the Lord', titleKo: '여호와의 나라', sub: '970–561 BC' },
 		{ id: 'all', en: 'All', ko: '모두', titleEn: 'All', titleKo: '모두', sub: 'Every book' }
 	];
 
 	function seriesFrom(param: string | null): BookSeries {
-		if (param === 'godking' || param === 'reignmaker' || param === 'ourland' || param === 'seed' || param === 'all') return param;
+		if (param === 'godking' || param === 'reignmaker' || param === 'ourland' || param === 'seed' || param === 'kings' || param === 'all') return param;
 		return 'chronicle';
 	}
 

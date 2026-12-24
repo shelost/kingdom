@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { CROSSED_SWORDS, STAR_GLYPH } from '$lib/mapPaths';
+	import Named from '$lib/components/Named.svelte';
 	import type { RenderedMap, RenderedPoint } from '$lib/outlines/types';
 
-	let { map }: { map: RenderedMap } = $props();
+	/** `named`: the caption uses original names, so it carries the small English under them. */
+	let { map, named = false }: { map: RenderedMap; named?: boolean } = $props();
 
 	const GAP = 18;
 
@@ -54,7 +56,7 @@
 	</svg>
 	<figcaption>
 		<b>{map.title}</b>{#if map.years}<span class="years"> · {map.years}</span>{/if}
-		<span class="caption">{map.caption}</span>
+		<span class="caption">{#if named}<Named text={map.caption} />{:else}{map.caption}{/if}</span>
 	</figcaption>
 </figure>
 
@@ -174,6 +176,10 @@
 
 	.years {
 		color: var(--fg-faint);
+	}
+
+	.caption:has(:global(ruby)) {
+		line-height: 1.95;
 	}
 
 	.caption {

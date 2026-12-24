@@ -4,7 +4,7 @@
 import { PARTS, type DirectoryChapter, type DirectoryEpisode } from '$lib/episodeDirectory';
 
 /** Which shelf the library is standing in. */
-export type BookSeries = 'chronicle' | 'godking' | 'reignmaker' | 'ourland' | 'seed' | 'all';
+export type BookSeries = 'chronicle' | 'godking' | 'reignmaker' | 'ourland' | 'seed' | 'kings' | 'all';
 
 export type BookEpisode = {
 	id: string;

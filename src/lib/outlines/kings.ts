@@ -5,6 +5,7 @@ export const kings: Outline = {
 	title: 'Kingdom of the Lord',
 	ko: '여호와의 나라',
 	shelf: 'Israel',
+	originalNames: true,
 	tagline: 'Shelomo to the fall of Jerusalem · two kingdoms, forty kings, the prophets who hated them, and the memory of everything before them, back to the first light',
 	era: 'Iron Age Israel and Judah',
 	years: 'c. 970–561 BC',
@@ -99,7 +100,7 @@ export const kings: Outline = {
 		{
 			text: 'Himself, like a caged bird, I shut up in Jerusalem, his royal city.',
 			who: 'Sin-ahhe-eriba, on Hizkiyahu',
-			source: 'Sennacherib’s annals (Taylor Prism), c. 690 BC'
+			source: 'Sin-ahhe-eriba’s annals (Taylor Prism), c. 690 BC'
 		},
 		{
 			text: 'By the rivers of Babylon, there we sat down, yea, we wept, when we remembered Zion.',
@@ -1731,12 +1732,12 @@ export const kings: Outline = {
 		{ year: '539 BC', text: 'Kurush takes Babylon (Shahanshah).' }
 	],
 	sources: [
-		{ title: 'Genesis to 2 Samuel', body: ['The flashbacks: Genesis (creation to Joseph), Exodus, Deuteronomy, Joshua, Judges, Ruth and 2 Samuel, kept to the text. Quotations are from the King James Version.'] },
+		{ title: 'Genesis to 2 Samuel', body: ['The flashbacks: Genesis (creation to Yosef), Exodus, Deuteronomy, Joshua, Judges, Ruth and 2 Samuel, kept to the text. Quotations are from the King James Version.'] },
 		{ title: '1 and 2 Kings', body: ['The main narrative, written from Judah with a theological verdict on every king.'] },
-		{ title: '1 and 2 Chronicles', body: ['A later retelling focused on Judah; adds Manasseh’s repentance and more on Hezekiah.'] },
+		{ title: '1 and 2 Chronicles', body: ['A later retelling focused on Judah; adds Menashe’s repentance and more on Hizkiyahu.'] },
 		{ title: 'Isaiah, Amos, Jeremiah, Lamentations, Ezekiel', body: ['The prophets’ side of the two sieges and the fall: Isaiah 7 and 36–39, Amos 5–7, Jeremiah 1, 27–29 and 36–43, Ezekiel 33.'] },
-		{ title: 'Names', body: ['Hebrew names follow the pointed text of the Leningrad Codex, each checked at the verse listed in src/lib/kings/names.ts. Names from elsewhere follow the inscriptions as scholars transcribe them, without the accent marks. King James quotations keep their wording, and only the names in them are put back.'] },
-		{ title: 'Assyrian and Babylonian records', body: ['The Kurkh monolith (Ahab at Qarqar), the Black Obelisk (Jehu), Sennacherib’s prism and the Lachish reliefs, the Babylonian Chronicle (597 BC), the Jehoiachin ration tablets.'] }
+		{ title: 'Names', body: ['Hebrew names follow the pointed text of the Leningrad Codex, each checked at the verse beside it in the list of names on this page. Names from elsewhere follow the inscriptions as scholars transcribe them, without the accent marks. King James quotations keep their wording, and only the names in them are put back.'] },
+		{ title: 'Assyrian and Babylonian records', body: ['The Kurkh monolith (Ahav at Qarqar), the Black Obelisk (Yehu), Sin-ahhe-eriba’s prism and the Lachish reliefs, the Babylonian Chronicle (597 BC), the Yehoyakhin ration tablets.'] }
 	],
 	research: [
 		{

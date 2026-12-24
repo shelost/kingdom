@@ -247,3 +247,19 @@ export function splitNames(text: string): NamePart[] {
 	if (at < text.length) parts.push({ text: text.slice(at) });
 	return parts;
 }
+
+export type NameMark = { text: string; who?: OriginalName; small?: boolean };
+
+/** The same cut, with the small English marked: at the first mention after `before`, or as SHOW_ENGLISH says. */
+export function markNames(text: string, before: string[] = []): NameMark[] {
+	const seen = new Set<string>();
+	if (SHOW_ENGLISH === 'first') {
+		for (const line of before) for (const p of splitNames(line)) if (p.who) seen.add(p.who.name);
+	}
+	return splitNames(text).map((p) => {
+		if (!p.who) return p;
+		const small = SHOW_ENGLISH === 'every' || (SHOW_ENGLISH === 'first' && !seen.has(p.who.name));
+		seen.add(p.who.name);
+		return { ...p, small };
+	});
+}

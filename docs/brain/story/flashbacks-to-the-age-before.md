@@ -14,8 +14,8 @@ eyebrow: Flashbacks for parallels, one era back
 | **Breaking** (대한사람, outline `our-land`) | Joseon: Yi Sun-sin, Danjong, Sejong the Great, the Imjin War, the Byeongja war and more |
 | **Kingdom of the Lord** (여호와의 나라, outline `kings`; first called Kings) | Back through Creation, Genesis, Exodus, the Judges, Ruth and David |
 
-**Why.** A flashback set beside the episode it echoes lets the reader see a pattern no single age shows: a calf at Sinai beside Jeroboam's calves, Munmu's sea tomb beside the God King's coronation.
+**Why.** A flashback set beside the episode it echoes lets the reader see a pattern no single age shows: a calf at Sinai beside Yarovam's calves, Munmu's sea tomb beside the God King's coronation.
 
 **How it shows in the code.** An outline episode with `flashback: true` (`src/lib/outlines/types.ts`) is told as memory from inside the surrounding episode. It is placed right after the episode it parallels, and its last beat names the parallel. The timeline puts flashback events under the group `Before`.
 
-**Kingdom of the Lord** is framed by an exile. Jehoiachin, carried to Babylon in 597 BC at eighteen, tells a guard the story from the first light. Its last flashback is the promise of a house for David forever (2 Samuel 7): every king fails, and the promise stands. The frame is INVENTION. The flashbacks keep to the biblical text, quoted from the King James Version.
+**Kingdom of the Lord** is framed by an exile. Yehoyakhin, carried to Babylon in 597 BC at eighteen, tells a guard the story from the first light. Its last flashback is the promise of a house for David forever (2 Samuel 7): every king fails, and the promise stands. The frame is INVENTION. The flashbacks keep to the biblical text, quoted from the King James Version.

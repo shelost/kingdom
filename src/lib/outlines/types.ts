@@ -151,6 +151,8 @@ export type Outline = {
 	hanja?: string;
 	/** Shelf on the index page. */
 	shelf: string;
+	/** People go by the names of their own language, from `$lib/kings/names`, with the English small underneath. */
+	originalNames?: boolean;
 	/** Short era chip, separate from the book title. */
 	badge?: string;
 	/** Genre line under the title. */

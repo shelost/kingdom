@@ -1,17 +1,22 @@
 <script lang="ts">
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import NsfwToggle from '$lib/components/NsfwToggle.svelte';
+	import KingsNames from '$lib/components/KingsNames.svelte';
+	import Named from '$lib/components/Named.svelte';
 	import StoryWorldMap from '$lib/components/StoryWorldMap.svelte';
 	import { staticAsset } from '$lib/staticAsset.svelte';
 	import { filterNsfw } from '$lib/nsfwUi.svelte';
 	import { resolve } from '$app/paths';
 	import { episodeCount, heroStill } from '$lib/outlines';
+	import { originalName } from '$lib/kings/names';
 	import { EPISODE_KIND_META } from '$lib/episodeKindMeta';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 	import type { Lore, Note, Outline, Person, RenderedMap, Still, Verdict } from '$lib/outlines/types';
 
 	let { outline, maps = [] }: { outline: Outline; maps?: RenderedMap[] } = $props();
 
+	/** Kingdom of the Lord: people keep the names of their own language, with the English small underneath. */
+	const named = $derived(outline.originalNames === true);
 	const hero = $derived(heroStill(outline));
 	const stills = $derived(filterNsfw(outline.images));
 	const hasIntimate = $derived(outline.images.some((s) => s.nsfw));
@@ -43,6 +48,7 @@
 			{ id: 'stills', label: plateTab('Stills', '장면'), show: outline.images.length > 1 },
 			{ id: 'leads', label: plateTab('Leads', '주역'), show: leads.length > 0 },
 			{ id: 'cast', label: plateTab('Characters', '인물'), show: supporting.length > 0 },
+			{ id: 'names', label: plateTab('Names', '이름'), show: named },
 			{ id: 'creeds', label: plateTab('Where they stand', '입장'), show: creeds.length > 0 },
 			{ id: 'bonds', label: plateTab('Bonds', '인연'), show: outline.bonds.length > 0 },
 			{ id: 'quotes', label: plateTab('Quotes', '인용'), show: outline.quotes.length > 0 },
@@ -61,11 +67,13 @@
 	);
 </script>
 
+{#snippet say(text: string, before?: string[])}{#if named}<Named {text} {before} />{:else}{text}{/if}{/snippet}
+
 {#snippet bi(en: string, ko?: string, extra?: string)}
 	{#if reading.lang === 'ko' && ko}
 		{ko}{extra ? ` ${extra}` : ''}
 	{:else}
-		{en}
+		{@render say(en)}
 		{#if reading.lang === 'both' && ko}
 			<span class="ko">{ko}{extra ? ` ${extra}` : ''}</span>
 		{/if}
@@ -82,17 +90,28 @@
 			{/if}
 		</div>
 		<div class="person-text">
-			<h3>
-				{@render bi(c.name, c.ko, c.hanja)}
-			</h3>
-			<p class="epithet">{c.epithet}</p>
+			{#if named && originalName(c.name)}
+				{@const own = originalName(c.name)}
+				<h3>
+					{reading.lang === 'ko' ? c.ko : c.name}
+					{#if own?.script}<span class="script" lang={own.lang} dir="auto">{own.script}</span>{/if}
+				</h3>
+				<p class="english">
+					{reading.lang === 'ko' ? c.name : own?.en}{#if reading.lang === 'both'}{' · '}{c.ko}{/if}
+				</p>
+			{:else}
+				<h3>
+					{@render bi(c.name, c.ko, c.hanja)}
+				</h3>
+			{/if}
+			<p class="epithet">{@render say(c.epithet, [c.name])}</p>
 			{#if c.sobriquets?.length}
 				<ul class="sobriquets">
 					{#each c.sobriquets as s (s)}<li>{s}</li>{/each}
 				</ul>
 			{/if}
-			<p class="person-meta"><span class="swatch"></span>{c.side} · {c.life}</p>
-			<blockquote class="line">{c.line}</blockquote>
+			<p class="person-meta"><span class="swatch"></span><span>{@render say(c.side, [c.name])} · {c.life}</span></p>
+			<blockquote class="line">{@render say(c.line, [c.name])}</blockquote>
 			<dl>
 				{#if c.creed}
 					<dt>Creed</dt>
@@ -100,14 +119,14 @@
 				{/if}
 				{#if c.look}
 					<dt>Look</dt>
-					<dd>{c.look}</dd>
+					<dd>{@render say(c.look, [c.name, c.line])}</dd>
 				{/if}
 				<dt>Wants</dt>
-				<dd>{c.want}</dd>
+				<dd>{@render say(c.want, [c.name, c.line, c.look ?? ''])}</dd>
 				<dt>Voice</dt>
-				<dd>{c.voice}</dd>
+				<dd>{@render say(c.voice, [c.name, c.line, c.look ?? '', c.want])}</dd>
 				<dt>Arc</dt>
-				<dd>{c.arc}</dd>
+				<dd>{@render say(c.arc, [c.name, c.line, c.look ?? '', c.want, c.voice])}</dd>
 			</dl>
 		</div>
 	</li>
@@ -129,15 +148,15 @@
 {#snippet notes(list: Note[])}
 	<dl class="notes">
 		{#each list as n (n.title)}
-			<dt>{n.title}</dt>
+			<dt>{@render say(n.title)}</dt>
 			{#each n.body as para, i (i)}
-				<dd>{para}</dd>
+				<dd>{@render say(para, [n.title, ...n.body.slice(0, i)])}</dd>
 			{/each}
 		{/each}
 	</dl>
 {/snippet}
 
-<main class="outline" style:--accent={outline.accent}>
+<main class={['outline', { named }]} style:--accent={outline.accent}>
 	<SiteNavSpace />
 
 	{#if hero}
@@ -165,21 +184,27 @@
 				<h1>
 					{@render bi(outline.title, outline.ko, outline.hanja)}
 				</h1>
-				<p class="tagline">{outline.tagline}</p>
+				<p class="tagline">{@render say(outline.tagline)}</p>
 				<p class="meta">{outline.years} · {outline.parts.length} parts · {episodes} episodes</p>
+				{#if outline.slug === 'kings'}
+					<p class="factions-link">
+						<a href={resolve('/kingdom-of-the-lord')}>{plateTab('Kings and sides', '왕들과 세력')}</a>
+						· <a href={`${resolve('/books')}?shelf=kings`}>{plateTab('On the shelf', '서가')}</a>
+					</p>
+				{/if}
 				{#if outline.slug === 'our-land'}
 					<p class="factions-link">
 						<a href={resolve('/breaking')}>{plateTab('Factions and the years', '세력과 연표')}</a>
 					</p>
 				{/if}
-				<p class="logline">{outline.logline}</p>
-				<p class="opening">{outline.opening}</p>
+				<p class="logline">{@render say(outline.logline)}</p>
+				<p class="opening">{@render say(outline.opening, [outline.logline])}</p>
 			</header>
 
 			<section id="synopsis">
 				<h2>{plateTab('Synopsis', '줄거리')}</h2>
 				{#each outline.synopsis as para, i (i)}
-					<p>{para}</p>
+					<p>{@render say(para)}</p>
 				{/each}
 			</section>
 
@@ -188,7 +213,7 @@
 					<h2>{plateTab('Maps', '지도')}</h2>
 					<div class="maps">
 						{#each maps as m (m.id)}
-							<StoryWorldMap map={m} />
+							<StoryWorldMap map={m} {named} />
 						{/each}
 					</div>
 				</section>
@@ -209,7 +234,7 @@
 										{#if still.kind}<span class="tag">{still.kind}</span>{/if}
 										{#if still.nsfw}<span class="tag">intimate</span>{/if}
 										{#if still.year}<span class="years">{still.year}</span>{/if}
-										{still.caption}
+										{@render say(still.caption)}
 									</figcaption>
 								</figure>
 							</li>
@@ -245,6 +270,13 @@
 				</section>
 			{/if}
 
+			{#if named}
+				<section id="names">
+					<h2>{plateTab('Names', '이름')}</h2>
+					<KingsNames />
+				</section>
+			{/if}
+
 			{#if creeds.length}
 				<section id="creeds">
 					<h2>{plateTab('Where they stand', '입장')}</h2>
@@ -276,9 +308,9 @@
 					<ul class="bonds">
 						{#each outline.bonds as b (b.a + b.b)}
 							<li>
-								<h3>{b.a} <span class="amp">&amp;</span> {b.b}</h3>
-								<p class="kind">{b.kind}</p>
-								<p>{b.body}</p>
+								<h3>{@render say(b.a)} <span class="amp">&amp;</span> {@render say(b.b)}</h3>
+								<p class="kind">{@render say(b.kind, [b.a, b.b])}</p>
+								<p>{@render say(b.body, [b.a, b.b, b.kind])}</p>
 							</li>
 						{/each}
 					</ul>
@@ -293,9 +325,9 @@
 							<li>
 								<blockquote>
 									{#if q.original}<p class="original">{q.original}</p>{/if}
-									<p>“{q.text}”</p>
+									<p>“{@render say(q.text)}”</p>
 								</blockquote>
-								<p class="cite">{q.who}{q.source ? ` · ${q.source}` : ''}</p>
+								<p class="cite">{@render say(q.who, [q.text])}{#if q.source}{' · '}{@render say(q.source, [q.text, q.who])}{/if}</p>
 							</li>
 						{/each}
 					</ul>
@@ -316,7 +348,7 @@
 							<h3>{@render bi(part.title, part.ko)}</h3>
 							<span class="years">{part.years}</span>
 						</header>
-						<p class="part-summary">{part.summary}</p>
+						<p class="part-summary">{@render say(part.summary)}</p>
 						<ol class="episodes">
 							{#each part.episodes as ep (ep.n)}
 								<li
@@ -352,17 +384,17 @@
 													<img src={staticAsset(still.src)} alt={still.alt} loading="lazy" />
 													<figcaption>
 														{#if still.nsfw}<span class="tag">intimate</span>{/if}
-														{still.caption}
+														{@render say(still.caption)}
 													</figcaption>
 												</figure>
 											{/each}
-											<p class="hook">{ep.hook}</p>
+											<p class="hook">{@render say(ep.hook)}</p>
 											<ul class="beats">
 												{#each ep.beats as beat, i (i)}
-													<li>{beat}</li>
+													<li>{@render say(beat, [ep.hook, ...ep.beats.slice(0, i)])}</li>
 												{/each}
 											</ul>
-											<p class="next"><b>{ep.next}</b></p>
+											<p class="next"><b>{@render say(ep.next, [ep.hook, ...ep.beats])}</b></p>
 										</div>
 									</details>
 								</li>
@@ -378,13 +410,13 @@
 					<ul class="arcs">
 						{#each outline.arcs as a (a.who)}
 							<li>
-								<h3>{a.who}</h3>
+								<h3>{@render say(a.who)}</h3>
 								<ol class="steps">
 									{#each a.steps as step, i (i)}
-										<li>{step}</li>
+										<li>{@render say(step, [a.who, ...a.steps.slice(0, i)])}</li>
 									{/each}
 								</ol>
-								<p class="mirror">Mirror: {a.mirror}</p>
+								<p class="mirror">Mirror: {@render say(a.mirror, [a.who, ...a.steps])}</p>
 							</li>
 						{/each}
 					</ul>
@@ -423,7 +455,7 @@
 						</thead>
 						<tbody>
 							{#each outline.plants as p (p.plant)}
-								<tr><td>{p.plant}</td><td>{p.payoff}</td></tr>
+								<tr><td>{@render say(p.plant)}</td><td>{@render say(p.payoff, [p.plant])}</td></tr>
 							{/each}
 						</tbody>
 					</table>
@@ -438,7 +470,7 @@
 							{#if e.group && e.group !== outline.timeline[i - 1]?.group}
 								<li class="tl-group">{e.group}</li>
 							{/if}
-							<li><span class="years">{e.year}</span><span>{e.text}</span></li>
+							<li><span class="years">{e.year}</span><span>{@render say(e.text)}</span></li>
 						{/each}
 					</ol>
 				</section>
@@ -458,7 +490,7 @@
 					<h3 class="sub">Contested or legendary</h3>
 					<ul class="plain">
 						{#each outline.contested as c (c)}
-							<li>{c}</li>
+							<li>{@render say(c)}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -466,7 +498,7 @@
 					<h3 class="sub">Invented for the book</h3>
 					<ul class="plain">
 						{#each outline.invented as c (c)}
-							<li>{c}</li>
+							<li>{@render say(c)}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -484,7 +516,7 @@
 								<tr>
 									<td><b>{@render bi(p.name, p.ko)}</b></td>
 									<td>{p.now}</td>
-									<td>{p.note}</td>
+									<td>{@render say(p.note)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -505,7 +537,7 @@
 					<dl class="notes">
 						{#each outline.altTitles as t (t.title)}
 							<dt>{@render bi(t.title, t.ko)}</dt>
-							<dd>{t.note}</dd>
+							<dd>{@render say(t.note)}</dd>
 						{/each}
 					</dl>
 				</section>
@@ -1088,6 +1120,32 @@
 			font-family: var(--serif);
 			font-size: 1.6rem;
 			color: var(--fg-strong);
+		}
+	}
+
+	.script {
+		margin-left: 0.45rem;
+		font-family: 'David', 'Times New Roman', serif;
+		font-size: 1.1em;
+		font-weight: 400;
+		letter-spacing: 0;
+		color: var(--fg-dim);
+	}
+
+	.english {
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.8rem;
+		color: var(--fg-faint);
+	}
+
+	/* The small English sits under its name, so these lines need the room. */
+	.named {
+		& :is(p, dd, li, td) {
+			line-height: 1.95;
+		}
+		& :is(.english, .person-meta, .meta, .factions-link) {
+			line-height: 1.5;
 		}
 	}
 
