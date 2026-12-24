@@ -2486,6 +2486,8 @@ export function paintCosmos(sheet: HTMLCanvasElement, d: CosmosData, o: CosmosPa
 			ec.globalAlpha = light ? 0.92 : 0.97;
 			for (const b of samhanLines.borders) {
 				if (!b.heavy && !b.thick && !everySite && !samhanColors.has(b.color)) continue;
+				/* the scroll's shader draws the frontiers itself; the strays where three cells meet would read as marks on the land */
+				if (scroll && !b.heavy) continue;
 				ec.strokeStyle = b.color;
 				ec.lineWidth = b.heavy ? 5.2 * hair : b.thick ? 12 * u : 6.5 * u;
 				ec.stroke(path2d(b.d));
