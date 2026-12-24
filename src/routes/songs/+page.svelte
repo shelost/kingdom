@@ -77,7 +77,7 @@
 
 	/** `F major` → `F장조` for Korean readers. */
 	function keyName(key: string): string {
-		if (!ko) return key.replace(' flat', '♭');
+		if (!ko) return key;
 		return key
 			.replace(/([A-G])( flat)? (major|minor)/g, (_, n, f, m) => `${n}${f ? '♭' : ''}${m === 'major' ? '장조' : '단조'}`)
 			.replace(' to ', '에서 ');
