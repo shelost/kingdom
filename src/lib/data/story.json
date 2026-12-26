@@ -14532,6 +14532,68 @@
 						"ko": "의자는 이미 아는 대답이다. 한밤중 뻘밭에서 들었다. 섬돌이 듣게 하려는 것이다."
 					},
 					{
+						"kind": "p",
+						"html": "The last question he asks low, so the steps won’t hear.",
+						"ko": "마지막 물음은 낮게 한다. 섬돌에는 들리지 않게."
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"What did your mother call you?"
+						],
+						"lines": [
+							"어머니는 널 뭐라고 부르셨느냐?"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He said it once into his sleeve, the night of the torches, and never again. He says it now, to the sand.",
+						"ko": "횃불의 밤에 소매 안에다 한 번 말하고, 그 뒤로는 말한 적이 없다. 지금 모래에다 대고 말한다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"…Seung."
+						],
+						"lines": [
+							"…승."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"You told me you had no name."
+						],
+						"lines": [
+							"이름이 없다더니."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "gyebek",
+						"en": [
+							"I was told to forget it."
+						],
+						"lines": [
+							"잊으라고 하셨습니다."
+						]
+					},
+					{
+						"kind": "dialogue",
+						"person": "euija",
+						"en": [
+							"Then we’ll say you forgot it.",
+							"I’ll give you one you can say out loud."
+						],
+						"lines": [
+							"그럼 잊은 걸로 해 두자.",
+							"소리 내어 말할 이름은 내가 주마."
+						]
+					},
+					{
 						"kind": "dialogue",
 						"person": "euija",
 						"en": [
@@ -14657,8 +14719,8 @@
 						"kind": "card",
 						"person": "gyebek",
 						"look": "boy",
-						"caption": "A boy with no name until a prince lent him one. He means to pay it back.",
-						"ko": "왕자가 이름을 빌려주기 전까지 이름이 없던 아이. 그는 그 빚을 갚을 작정이다."
+						"caption": "A boy who was told to forget his name, until a prince lent him another. He means to pay it back.",
+						"ko": "제 이름을 잊으라는 말을 들은 아이. 왕자가 새 이름을 빌려주었다. 그는 그 빚을 갚을 작정이다."
 					},
 					{
 						"kind": "hanja",
