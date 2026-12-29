@@ -291,7 +291,7 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			title: 'The road to Babel, and back',
 			years: '605–538 BC',
 			caption:
-				'Nobody crosses the desert, so the road goes north round it. Daniyel walks it at fifteen from Yerushalayim, past Karkemish. Yehezqel’s village is on a canal near Nippur. Nearly seventy years later the caravan goes home the same way.',
+				'Nobody crosses the desert, so the road goes north round it. Daniyel walks it at fifteen from Yerushalayim, past Karkemish. Yehezqel’s village is on a canal near Nippur. Nearly seventy years later the caravan goes home the same way. The dashed line is King Nabu-na’id, leaving Babel for an oasis.',
 			frame: [[37.6, 31.2], [27, 50]],
 			points: [
 				{ id: 'jerusalem', name: 'Yerushalayim', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'left' },
@@ -303,8 +303,8 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 				{ id: 'tema', name: 'Tema', ko: '데마', at: [27.63, 38.54], kind: 'site' }
 			],
 			routes: [
-				{ via: ['jerusalem', [33.51, 36.29], [35.13, 36.75], 'carchemish', [35.3, 40.1], [33.6, 42.8], 'babylon'], kind: 'march', label: '605 BC' },
-				{ via: ['babylon', 'tema'], kind: 'journey', label: 'Nabu-na’id' }
+				{ via: ['jerusalem', [33.51, 36.29], [35.13, 36.75], 'carchemish', [35.3, 40.1], [33.6, 42.8], 'babylon'], kind: 'march' },
+				{ via: ['babylon', 'tema'], kind: 'journey' }
 			]
 		}
 	],
