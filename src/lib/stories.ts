@@ -39,7 +39,7 @@ export type StoryBook = {
 /** Books whose poster is a tall cover, and the ones with no poster of their own. */
 const COVERS: Record<string, { src?: string; alt?: string; at: number }> = {
 	reignmaker: { src: '/cover_bangwon.png', alt: 'Young Yi Bang-won in a blue coat, arms folded, under the title 태종대왕', at: 36 },
-	'small-seed': { at: 78 }
+	'small-seed': { at: 55 }
 };
 
 /** Where the figure stands in each poster. */
