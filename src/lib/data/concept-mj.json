@@ -3590,8 +3590,9 @@
 		"made": "2026-12-29"
 	},
 	"bari-looks-back-from-the-boat-01": {
-		"job": "b17d9a22-6439-46c7-8992-f04fe4dd82c6/3",
-		"made": "2026-12-29"
+		"job": "5468980f-74e1-46a5-b630-724d210b3bd3/3",
+		"made": "2026-12-29",
+		"kind": "edit"
 	},
 	"mishil-and-the-mirror-01": {
 		"job": "1c5d9591-0773-480c-93e7-56ba5b67db20/0",
@@ -3606,8 +3607,9 @@
 		"made": "2026-12-29"
 	},
 	"gumil-in-the-granary-01": {
-		"job": "769c4ab2-e890-43c9-9277-30b26547a59b/2",
-		"made": "2026-12-29"
+		"job": "709b0c34-3d74-46fb-b1b2-b93f373e3aa5/2",
+		"made": "2026-12-29",
+		"kind": "edit"
 	},
 	"boksin-and-the-hidden-knife-01": {
 		"job": "4d0a3163-fbbc-4c5c-b161-695c418bf887/2",
@@ -3624,5 +3626,108 @@
 	"jumong-turns-in-the-river-01": {
 		"job": "b2042b0f-85ee-4433-98d3-cb84f52eefaf/0",
 		"made": "2026-12-29"
+	},
+	"hwanung-steps-down-01": {
+		"job": "a46830db-9553-4a13-8951-d1099f674d73/2",
+		"made": "2026-12-29"
+	},
+	"ungnyeo-sees-her-hands-01": {
+		"job": "b674a3f5-1d2b-41da-b63c-d8faa9942b4b/3",
+		"made": "2026-12-29"
+	},
+	"dangun-raises-the-stone-01": {
+		"job": "9c579de1-383b-43e6-8540-c8f66c6b8a74/3",
+		"made": "2026-12-29"
+	},
+	"daebyul-aims-at-the-second-sun-01": {
+		"job": "43480b68-c244-4c42-ab55-94d7c51c3e84/2",
+		"made": "2026-12-29"
+	},
+	"ure-lifts-the-bolt-01": {
+		"job": "21af2c31-c3ff-4e6b-9303-dc51f5d127cb/0",
+		"made": "2026-12-29"
+	},
+	"bul-draws-the-burning-sword-01": {
+		"job": "2f3d2331-6e8e-4e24-9b50-3055c27cebf9/3",
+		"made": "2026-12-29"
+	},
+	"ibiga-drags-the-cloud-01": {
+		"job": "51d127dc-1c18-44a7-8e1e-cc4ce399f05f/3",
+		"made": "2026-12-29"
+	},
+	"samsin-lifts-the-newborn-01": {
+		"job": "886c358d-29c7-4e86-b190-bcff439e9c2c/2",
+		"made": "2026-12-29"
+	},
+	"hallakgungi-in-the-flower-field-01": {
+		"job": "19bf0e28-5c04-42dd-863a-6da9a358bdd1/1",
+		"made": "2026-12-29"
+	},
+	"yuhwa-and-the-sunbeam-01": {
+		"job": "3c7bcb86-7ec2-4238-9a71-0bcd41174b19/0",
+		"made": "2026-12-29"
+	},
+	"sosuno-looks-back-01": {
+		"job": "485c88ea-3c05-4603-b13e-3740a05aadc1/1",
+		"made": "2026-12-29"
+	},
+	"suro-reaches-for-the-ship-01": {
+		"job": "c0e5210a-b7ab-48c1-b788-3a3758b7b85e/2",
+		"made": "2026-12-29"
+	},
+	"hu-sees-the-shore-01": {
+		"job": "547febe8-699b-4c84-aaf4-4cd5d83e53e9/2",
+		"made": "2026-12-29"
+	},
+	"alchun-catches-the-tiger-by-the-tail-01": {
+		"job": "063868a8-fdaa-4547-bbc6-327906e58477/0",
+		"made": "2026-12-29"
+	},
+	"namseng-lays-down-the-sword-01": {
+		"job": "ca495096-c94f-4bf5-9b62-a5d0f9c0cb20/1",
+		"made": "2026-12-29"
+	},
+	"wu-zetian-behind-the-curtain-01": {
+		"job": "7be19658-0c9d-490e-9e3c-4e9e7237b698/2",
+		"made": "2026-12-29"
+	},
+	"gung-ye-points-01": {
+		"job": "008599cc-d861-4a49-8700-3867e63b7283/3",
+		"made": "2026-12-29"
+	},
+	"wang-geon-feels-the-wind-turn-01": {
+		"job": "eeeeca00-9145-42fc-a022-f6fe37009816/1",
+		"made": "2026-12-29"
+	},
+	"yushin-and-gyebek-blade-to-blade-01": {
+		"job": "5bc6aa01-4504-4e63-b393-014930f17468/0",
+		"made": "2026-12-29"
+	},
+	"talhae-runs-the-harbour-wall-01": {
+		"job": "fdfac608-4e32-4510-8d23-654d40149194/0",
+		"made": "2026-12-29",
+		"kind": "edit"
+	},
+	"munhee-looks-for-the-needle-01": {
+		"job": "32f4b272-d702-4318-9ad2-11891672f086/0",
+		"made": "2026-12-29"
+	},
+	"jukjuk-in-the-broken-gate-01": {
+		"job": "a3dfa583-a240-4943-8de6-cb0752788a1d/0",
+		"made": "2026-12-29"
+	},
+	"chunchu-smiles-through-the-bars-01": {
+		"job": "cd7d2b0b-76d2-46e4-8bd5-31d9e5e7fa22/3",
+		"made": "2026-12-29",
+		"kind": "edit"
+	},
+	"xue-rengui-rides-down-alone-01": {
+		"job": "478fcc33-ca76-4fd3-a846-e6707e5ffbca/1",
+		"made": "2026-12-29"
+	},
+	"sunduk-and-yushin-the-last-night-01": {
+		"job": "505a1505-a007-489a-b70a-a48bf8e0ddfc/1",
+		"made": "2026-12-29",
+		"kind": "edit"
 	}
 }

@@ -18188,8 +18188,8 @@
 		"styles": [
 			"alex-ross"
 		],
-		"url": "https://cdn.midjourney.com/b17d9a22-6439-46c7-8992-f04fe4dd82c6/0_3.png",
-		"local": "/concept/alex-ross/bari-looks-back-from-the-boat-01.jpg",
+		"url": "https://cdn.midjourney.com/5468980f-74e1-46a5-b630-724d210b3bd3/0_3.png",
+		"local": "/concept/alex-ross/bari-looks-back-from-the-boat-01-fixed.jpg",
 		"ratio": 1.5,
 		"model": "Midjourney V9"
 	},
@@ -18273,7 +18273,7 @@
 		"id": "gumil-in-the-granary-01",
 		"title": "Gumil in the granary",
 		"kind": "character",
-		"subject": "In the dark storehouse of Daeya, Gumil stands with his back to the straw, the torch still held away from it",
+		"subject": "In the dark storehouse of Daeya, Gumil stands with his back to the rice, the torch still held away from it",
 		"person": "gumil",
 		"year": 642,
 		"episode": "Gumil",
@@ -18289,8 +18289,8 @@
 		"styles": [
 			"alex-ross"
 		],
-		"url": "https://cdn.midjourney.com/769c4ab2-e890-43c9-9277-30b26547a59b/0_2.png",
-		"local": "/concept/alex-ross/gumil-in-the-granary-01.jpg",
+		"url": "https://cdn.midjourney.com/709b0c34-3d74-46fb-b1b2-b93f373e3aa5/0_2.png",
+		"local": "/concept/alex-ross/gumil-in-the-granary-01-fixed.jpg",
 		"ratio": 1.5,
 		"model": "Midjourney V9"
 	},
@@ -18396,6 +18396,657 @@
 		],
 		"url": "https://cdn.midjourney.com/b2042b0f-85ee-4433-98d3-cb84f52eefaf/0_0.png",
 		"local": "/concept/alex-ross/jumong-turns-in-the-river-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hwanung-steps-down-01",
+		"title": "Hwanung steps down",
+		"kind": "character",
+		"subject": "Hwanung comes down out of a broken sky onto the snow of Mount Taebek, one hand held out over the dark forest",
+		"person": "hwanung",
+		"era": "primordial",
+		"sub": "hwanung",
+		"episode": "Dangun",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwanung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/a46830db-9553-4a13-8951-d1099f674d73/0_2.png",
+		"local": "/concept/alex-ross/hwanung-steps-down-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "ungnyeo-sees-her-hands-01",
+		"title": "Ungnyeo sees her hands",
+		"kind": "character",
+		"subject": "On the hundredth morning in the cave, the woman who was a bear holds her new hands up to the first daylight",
+		"person": "ungnyeo",
+		"era": "primordial",
+		"sub": "hwanung",
+		"episode": "Dangun",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"ungnyeo"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/b674a3f5-1d2b-41da-b63c-d8faa9942b4b/0_3.png",
+		"local": "/concept/alex-ross/ungnyeo-sees-her-hands-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "dangun-raises-the-stone-01",
+		"title": "Dangun raises the stone",
+		"kind": "character",
+		"subject": "At sunrise Dangun heaves a great altar stone upright above the first thatched village of Joseon",
+		"person": "dangun",
+		"year": -2333,
+		"episode": "Dangun",
+		"themes": [
+			"founding",
+			"rite"
+		],
+		"nations": [
+			"joseon"
+		],
+		"people": [
+			"dangun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/9c579de1-383b-43e6-8540-c8f66c6b8a74/0_3.png",
+		"local": "/concept/alex-ross/dangun-raises-the-stone-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "daebyul-aims-at-the-second-sun-01",
+		"title": "Daebyul aims at the second sun",
+		"kind": "character",
+		"subject": "On a burnt peak, young Daebyul draws his horn bow straight up at one of the two suns",
+		"person": "daebyul",
+		"era": "primordial",
+		"sub": "opening",
+		"episode": "Heaven–Earth King",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"people": [
+			"daebyul"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/43480b68-c244-4c42-ab55-94d7c51c3e84/0_2.png",
+		"local": "/concept/alex-ross/daebyul-aims-at-the-second-sun-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "ure-lifts-the-bolt-01",
+		"title": "Uré lifts the bolt",
+		"kind": "character",
+		"subject": "Uré stands on a black thunderhead over the sea with a bolt of lightning in both fists",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/21af2c31-c3ff-4e6b-9303-dc51f5d127cb/0_0.png",
+		"local": "/concept/alex-ross/ure-lifts-the-bolt-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bul-draws-the-burning-sword-01",
+		"title": "Bul draws the burning sword",
+		"kind": "character",
+		"subject": "Bul, Lord of Fire, draws his short sword in the dark and the fire runs up off the steel",
+		"person": "hwadeok",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwadeok"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/2f3d2331-6e8e-4e24-9b50-3055c27cebf9/0_3.png",
+		"local": "/concept/alex-ross/bul-draws-the-burning-sword-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "ibiga-drags-the-cloud-01",
+		"title": "Ibiga drags the cloud",
+		"kind": "character",
+		"subject": "Ibiga walks barefoot along a ridge, laughing, pulling a bank of cloud behind him like a cloak",
+		"person": "ibiga",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"ibiga"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/51d127dc-1c18-44a7-8e1e-cc4ce399f05f/0_3.png",
+		"local": "/concept/alex-ross/ibiga-drags-the-cloud-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "samsin-lifts-the-newborn-01",
+		"title": "Samsin lifts the newborn",
+		"kind": "character",
+		"subject": "In a dark farmhouse Samsin lifts a crying newborn up into the lamplight",
+		"person": "samsin",
+		"era": "folk",
+		"sub": "garden",
+		"episode": "Goddess Supreme",
+		"themes": [
+			"gods",
+			"family"
+		],
+		"people": [
+			"samsin"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/886c358d-29c7-4e86-b190-bcff439e9c2c/0_2.png",
+		"local": "/concept/alex-ross/samsin-lifts-the-newborn-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hallakgungi-in-the-flower-field-01",
+		"title": "Hallakgungi in the flower field",
+		"kind": "character",
+		"subject": "The keeper of the Western Flower Field looks up from the red and white flowers at someone who has just stepped in",
+		"person": "hallakgungi",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"people": [
+			"hallakgungi"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/19bf0e28-5c04-42dd-863a-6da9a358bdd1/0_1.png",
+		"local": "/concept/alex-ross/hallakgungi-in-the-flower-field-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yuhwa-and-the-sunbeam-01",
+		"title": "Yuhwa and the sunbeam",
+		"kind": "character",
+		"subject": "Shut in a dark room, Yuhwa raises her hand as a single beam of sun finds her",
+		"person": "yuhwa",
+		"year": -59,
+		"era": "descent",
+		"sub": "north",
+		"episode": "Haemosu",
+		"themes": [
+			"gods",
+			"omen"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"yuhwa"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/3c7bcb86-7ec2-4238-9a71-0bcd41174b19/0_0.png",
+		"local": "/concept/alex-ross/yuhwa-and-the-sunbeam-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sosuno-looks-back-01",
+		"title": "Sosuno looks back",
+		"kind": "character",
+		"subject": "On a snowy ridge Sosuno turns in the saddle for one last look at the kingdom she built, her people already moving south",
+		"person": "sosuno",
+		"year": -18,
+		"episode": "Onjo",
+		"themes": [
+			"founding",
+			"family"
+		],
+		"nations": [
+			"goguryeo",
+			"baekje"
+		],
+		"people": [
+			"sosuno"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/485c88ea-3c05-4603-b13e-3740a05aadc1/0_1.png",
+		"local": "/concept/alex-ross/sosuno-looks-back-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "suro-reaches-for-the-ship-01",
+		"title": "Suro reaches for the ship",
+		"kind": "character",
+		"subject": "Suro wades laughing into the surf at sunrise, his arm stretched out to the ship with the red sail",
+		"person": "suro",
+		"year": 48,
+		"era": "descent",
+		"sub": "gaya",
+		"episode": "Suro",
+		"themes": [
+			"love",
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"suro"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c0e5210a-b7ab-48c1-b788-3a3758b7b85e/0_2.png",
+		"local": "/concept/alex-ross/suro-reaches-for-the-ship-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hu-sees-the-shore-01",
+		"title": "Hu sees the shore",
+		"kind": "character",
+		"subject": "At the bow of her ship, under the red sail, Heo Hwangok sees Gaya for the first time",
+		"person": "heohwangok",
+		"year": 48,
+		"era": "descent",
+		"sub": "gaya",
+		"episode": "Suro",
+		"themes": [
+			"founding",
+			"sea",
+			"foreign"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"heohwangok"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/547febe8-699b-4c84-aaf4-4cd5d83e53e9/0_2.png",
+		"local": "/concept/alex-ross/hu-sees-the-shore-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "alchun-catches-the-tiger-by-the-tail-01",
+		"title": "Alchun has the tiger by the tail",
+		"kind": "character",
+		"subject": "In the autumn forest young Alchun holds a leaping tiger by the tail with both hands",
+		"person": "alchun",
+		"year": 612,
+		"themes": [
+			"training"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"alchun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/063868a8-fdaa-4547-bbc6-327906e58477/0_0.png",
+		"local": "/concept/alex-ross/alchun-catches-the-tiger-by-the-tail-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "namseng-lays-down-the-sword-01",
+		"title": "Namseng lays down the sword",
+		"kind": "character",
+		"subject": "In a dark hall in the West, Yeon Namseng kneels and lays his ring-pommel sword on the polished floor",
+		"person": "namseng",
+		"year": 666,
+		"episode": "Yeon Namseng",
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"namseng"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/ca495096-c94f-4bf5-9b62-a5d0f9c0cb20/0_1.png",
+		"local": "/concept/alex-ross/namseng-lays-down-the-sword-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "wu-zetian-behind-the-curtain-01",
+		"title": "Wu Zetian behind the curtain",
+		"kind": "character",
+		"subject": "Wu Zetian parts a dark curtain and watches, half her face in the lamplight",
+		"person": "wuzetian",
+		"era": "kingfall",
+		"sub": "west",
+		"themes": [
+			"court",
+			"foreign"
+		],
+		"nations": [
+			"tang"
+		],
+		"people": [
+			"wuzetian"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/7be19658-0c9d-490e-9e3c-4e9e7237b698/0_2.png",
+		"local": "/concept/alex-ross/wu-zetian-behind-the-curtain-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gung-ye-points-01",
+		"title": "Gung Ye points",
+		"kind": "character",
+		"subject": "At midnight the one-eyed king leans down from his throne and points at the next guilty man",
+		"person": "gungye",
+		"year": 915,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/008599cc-d861-4a49-8700-3867e63b7283/0_3.png",
+		"local": "/concept/alex-ross/gung-ye-points-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "wang-geon-feels-the-wind-turn-01",
+		"title": "Wang Geon feels the wind turn",
+		"kind": "character",
+		"subject": "Wang Geon holds up his hand at the rail of his warship while the enemy fleet burns across the water",
+		"person": "wanggun",
+		"year": 909,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"taebong",
+			"laterbaekje"
+		],
+		"people": [
+			"wanggun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/eeeeca00-9145-42fc-a022-f6fe37009816/0_1.png",
+		"local": "/concept/alex-ross/wang-geon-feels-the-wind-turn-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yushin-and-gyebek-blade-to-blade-01",
+		"title": "Yushin and Gyebek, blade to blade",
+		"kind": "scene",
+		"subject": "At Hwangsan old Yushin and Gyebek lean into crossed swords under a dusty sun",
+		"person": "yushin",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"yushin",
+			"gyebek"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/5bc6aa01-4504-4e63-b393-014930f17468/0_0.png",
+		"local": "/concept/alex-ross/yushin-and-gyebek-blade-to-blade-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "talhae-runs-the-harbour-wall-01",
+		"title": "Talhae runs the harbour wall",
+		"kind": "character",
+		"subject": "At sunrise one-eyed Talhae runs along the harbour wall with a stolen basket of charcoal, grinning back at whoever is after him",
+		"person": "talhae",
+		"era": "tribes",
+		"episode": "Talhae",
+		"themes": [
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"talhae"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/fdfac608-4e32-4510-8d23-654d40149194/0_0.png",
+		"local": "/concept/alex-ross/talhae-runs-the-harbour-wall-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "munhee-looks-for-the-needle-01",
+		"title": "Munhee and the needle",
+		"kind": "scene",
+		"subject": "By one small candle Munhee mends Chunchu’s coat, and he watches her face and not the sewing",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee",
+			"chunchu"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/32f4b272-d702-4318-9ad2-11891672f086/0_0.png",
+		"local": "/concept/alex-ross/munhee-looks-for-the-needle-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jukjuk-in-the-broken-gate-01",
+		"title": "Jukjuk in the broken gate",
+		"kind": "character",
+		"subject": "Jukjuk stands in the smashed gate of Daeya with the granary burning behind him and the bamboo at his side",
+		"person": "jukjuk",
+		"year": 642,
+		"episode": "Jukjuk",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"jukjuk"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/a3dfa583-a240-4943-8de6-cb0752788a1d/0_0.png",
+		"local": "/concept/alex-ross/jukjuk-in-the-broken-gate-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "chunchu-smiles-through-the-bars-01",
+		"title": "Chunchu smiles through the bars",
+		"kind": "scene",
+		"subject": "In a cell in Pyongyang, Chunchu leans on the wooden bars and smiles, and Yeon Gesomun holds up a lamp to see his face",
+		"person": "chunchu",
+		"year": 642,
+		"episode": "The Cut",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla",
+			"goguryeo"
+		],
+		"people": [
+			"chunchu",
+			"gesomun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/cd7d2b0b-76d2-46e4-8bd5-31d9e5e7fa22/0_3.png",
+		"local": "/concept/alex-ross/chunchu-smiles-through-the-bars-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "xue-rengui-rides-down-alone-01",
+		"title": "Xue Rengui rides down alone",
+		"kind": "character",
+		"subject": "In his white coat, on a white horse, Xue Rengui comes down the dark mountain far ahead of his own army",
+		"person": "xuerengui",
+		"year": 645,
+		"episode": "Stallion Mountain",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"xuerengui"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/478fcc33-ca76-4fd3-a846-e6707e5ffbca/0_1.png",
+		"local": "/concept/alex-ross/xue-rengui-rides-down-alone-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sunduk-and-yushin-the-last-night-01",
+		"title": "Sunduk and Yushin, the last night",
+		"kind": "scene",
+		"subject": "Queen Sunduk is dying, her crown set down beside the bed, and Yushin holds her hand to his forehead",
+		"person": "sunduk",
+		"year": 647,
+		"episode": "Queen Sunduk",
+		"themes": [
+			"love",
+			"death"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk",
+			"yushin"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/505a1505-a007-489a-b70a-a48bf8e0ddfc/0_1.png",
+		"local": "/concept/alex-ross/sunduk-and-yushin-the-last-night-01.jpg",
 		"ratio": 1.5,
 		"model": "Midjourney V9"
 	}
