@@ -1,14 +1,18 @@
 /**
- * Kingdom of the Lord: everyone goes by the name they had in their own language,
- * with the familiar English name small beside it (Heewon, 2026-12-24: “Petros instead of peter”).
- * This is the one list. The story page, the shelf and the kings board all read it.
+ * YHWH, the Bible saga: everyone goes by the name they had in their own language,
+ * with the familiar English name small beside it (Heewon, 2026-12-24: “Petros instead of peter”),
+ * and so do the places, the peoples and the books of the Bible (Heewon, 2026-12-29: “convert all
+ * names to the original pronunciations”). This is the one list. The story pages, the shelf and the
+ * kings board all read it.
  *
  * Hebrew names follow the sounds of the time of the kings, not modern Hebrew (Heewon, 2026-12-24:
  * “isnt david prnounced dawid?”). w for ו. b, k and p stay hard, because the soft v, kh and f
  * came in after the exile. q for ק and k for כ, h for ח and ה, ts for צ, sh for שׁ.
  * א and ע are silent here, with ’ only where two vowels would run together. The vowels come from
- * the pointed text at `ref`; a doubled y or sh is written once.
- * People from elsewhere go by the form in their own records, when there is one.
+ * the pointed text at `ref`; a doubled y, sh or ts is written once.
+ * People from elsewhere go by the form in their own records, when there is one. Places go by the
+ * Hebrew, foreign ones too, because these are the names the people telling the story used.
+ * Modern words for the ancient world (Phoenician, Akkadian, the Babylonian Chronicle) stay English.
  * `scripts/check-kings-names.mjs` checks every Hebrew form against the verse named here,
  * and every spelling against the rule above.
  */
@@ -21,6 +25,8 @@ export type NameLang = 'he' | 'akk' | 'egy' | 'arc' | 'phn' | 'moa' | 'peo' | 'g
  */
 export type NameSource = 'text' | 'record' | 'reading' | 'ours';
 
+export type NameKind = 'person' | 'place' | 'people' | 'book';
+
 export type OriginalName = {
 	/** What the story calls them. */
 	name: string;
@@ -30,6 +36,7 @@ export type OriginalName = {
 	en: string;
 	/** Korean Bible form (개역개정). */
 	ko: string;
+	kind: NameKind;
 	lang: NameLang;
 	source: NameSource;
 	/** OSIS verse where the Hebrew text has the person. */
@@ -44,7 +51,7 @@ export const SHOW_ENGLISH: 'first' | 'every' | 'off' = 'first';
 
 type Row = [name: string, script: string, en: string, ko: string, ref: string, note?: string];
 
-const HEBREW: Row[] = [
+const PEOPLE: Row[] = [
 	// The first people
 	['Adam', 'אָדָם', 'Adam', '아담', 'Gen.4.25'],
 	['Hawwa', 'חַוָּה', 'Eve', '하와', 'Gen.3.20'],
@@ -173,10 +180,221 @@ const HEBREW: Row[] = [
 	// Other people’s gods
 	['Kemosh', 'כְּמוֹשׁ', 'Chemosh', '그모스', '1Kgs.11.7'],
 	['Molek', 'מֹלֶךְ', 'Molech', '몰록', '1Kgs.11.7'],
-	['Dagon', 'דָּגוֹן', 'Dagon', '다곤', 'Judg.16.23']
+	['Dagon', 'דָּגוֹן', 'Dagon', '다곤', 'Judg.16.23'],
+	// Judges, Lord and Shepherd, Daniyel and the prophets
+	['Kaleb', 'כָּלֵב', 'Caleb', '갈렙', 'Josh.14.6'],
+	['Akan', 'עָכָן', 'Achan', '아간', 'Josh.7.1'],
+	['Ehud', 'אֵהוּד', 'Ehud', '에훗', 'Judg.3.15'],
+	['Eglon', 'עֶגְלוֹן', 'Eglon', '에글론', 'Judg.3.12'],
+	['Gidon', 'גִּדְעוֹן', 'Gideon', '기드온', 'Judg.6.13'],
+	['Yerubbaal', 'יְרֻבַּעַל', 'Jerubbaal', '여룹바알', 'Judg.6.32'],
+	['Abimelek', 'אֲבִימֶלֶךְ', 'Abimelech', '아비멜렉', 'Judg.9.1'],
+	['Yiptah', 'יִפְתָּח', 'Jephthah', '입다', 'Judg.11.1'],
+	['Mika', 'מִיכָה', 'Micah', '미가', 'Mic.1.1'],
+	['Nun', 'נוּן', 'Nun', '눈', 'Josh.1.1'],
+	['Shemuel', 'שְׁמוּאֵל', 'Samuel', '사무엘', '1Sam.1.20'],
+	['Sha’ul', 'שָׁאוּל', 'Saul', '사울', '1Sam.9.2'],
+	['Yehonatan', 'יְהוֹנָתָן', 'Jonathan', '요나단', '1Sam.18.1'],
+	['Mikal', 'מִיכַל', 'Michal', '미갈', '1Sam.14.49'],
+	['Abshalom', 'אַבְשָׁלוֹם', 'Absalom', '압살롬', '2Sam.3.3'],
+	['Tamar', 'תָּמָר', 'Tamar', '다말', '2Sam.13.1'],
+	['Amnon', 'אַמְנוֹן', 'Amnon', '암논', '2Sam.3.2'],
+	['Ahitopel', 'אֲחִיתֹפֶל', 'Ahithophel', '아히도벨', '2Sam.15.12'],
+	['Abigayil', 'אֲבִיגַיִל', 'Abigail', '아비가일', '1Sam.25.14'],
+	['Nabal', 'נָבָל', 'Nabal', '나발', '1Sam.25.3'],
+	['Mepiboshet', 'מְפִיבֹשֶׁת', 'Mephibosheth', '므비보셋', '2Sam.4.4'],
+	['Golyat', 'גָּלְיָת', 'Goliath', '골리앗', '1Sam.17.4'],
+	['Eliab', 'אֱלִיאָב', 'Eliab', '엘리압', '1Sam.16.6'],
+	['Akish', 'אָכִישׁ', 'Achish', '아기스', '1Sam.21.11'],
+	['Doeg', 'דֹּאֵג', 'Doeg', '도엑', '1Sam.21.8'],
+	['Abner', 'אַבְנֵר', 'Abner', '아브넬', '1Sam.17.55'],
+	['Ish-Boshet', 'אִישׁ־בֹּשֶׁת', 'Ish-bosheth', '이스보셋', '2Sam.2.8'],
+	['Asahel', 'עֲשָׂהאֵל', 'Asahel', '아사헬', '2Sam.2.18'],
+	['Uzza', 'עֻזָּה', 'Uzzah', '웃사', '2Sam.6.7'],
+	['Hushai', 'חוּשַׁי', 'Hushai', '후새', '2Sam.15.32'],
+	['Barzillai', 'בַּרְזִלַּי', 'Barzillai', '바르실래', '2Sam.19.35'],
+	['Elhanan', 'אֶלְחָנָן', 'Elhanan', '엘하난', '2Sam.21.19'],
+	['Nimshi', 'נִמְשִׁי', 'Nimshi', '님시', '1Kgs.19.16'],
+	['Shemer', 'שֶׁמֶר', 'Shemer', '세멜', '1Kgs.16.24'],
+	['Mara', 'מָרָא', 'Mara', '마라', 'Ruth.1.20'],
+	['Daniyel', 'דָּנִיֵּאל', 'Daniel', '다니엘', 'Dan.1.6'],
+	['Misha’el', 'מִישָׁאֵל', 'Mishael', '미사엘', 'Dan.1.6'],
+	['Azarya', 'עֲזַרְיָה', 'Azariah', '아사랴', 'Dan.1.6'],
+	['Belteshatsar', 'בֵּלְטְשַׁאצַּר', 'Belteshazzar', '벨드사살', 'Dan.1.7', 'The name Babylon gave Daniyel. In Akkadian it was probably Balatsu-usur, “guard his life”.'],
+	['Shadrak', 'שַׁדְרַךְ', 'Shadrach', '사드락', 'Dan.1.7', 'The name Babylon gave Hananya. Nobody is sure what it was in Akkadian, so this is the Hebrew spelling.'],
+	['Meshak', 'מֵישַׁךְ', 'Meshach', '메삭', 'Dan.1.7', 'The name Babylon gave Misha’el, and just as unsure. It may be a joke on his own.'],
+	['Abed-Nego', 'עֲבֵד־נְגוֹ', 'Abed-nego', '아벳느고', 'Dan.1.7', 'The name Babylon gave Azarya. Probably “servant of Nabu”, with the god’s name spoiled on purpose.'],
+	['Ashpenaz', 'אַשְׁפְּנַז', 'Ashpenaz', '아스부나스', 'Dan.1.3'],
+	['Aryok', 'אַרְיוֹךְ', 'Arioch', '아리옥', 'Dan.2.14'],
+	['Daryawesh', 'דָּרְיָוֶשׁ', 'Darius', '다리오', 'Dan.6.2', 'The Mede of the lions’ den. No record outside Daniel knows him. The Persian king of Haggai and Zechariah’s time has the same name in Hebrew, and goes here by his own, Darayawaush.'],
+	['Gabriel', 'גַּבְרִיאֵל', 'Gabriel', '가브리엘', 'Dan.8.16'],
+	['Mika’el', 'מִיכָאֵל', 'Michael', '미가엘', 'Dan.10.13'],
+	['Gomer', 'גֹּמֶר', 'Gomer', '고멜', 'Hos.1.3'],
+	['Lo-Ruhama', 'לֹא־רֻחָמָה', 'Lo-ruhamah', '로루하마', 'Hos.1.6'],
+	['Lo-Ammi', 'לֹא־עַמִּי', 'Lo-ammi', '로암미', 'Hos.1.9'],
+	['Yo’el', 'יוֹאֵל', 'Joel', '요엘', 'Joel.1.1'],
+	['Obadya', 'עֹבַדְיָה', 'Obadiah', '오바댜', 'Obad.1.1', 'The prophet. Ahab’s steward has the longer form, Obadyahu.'],
+	['Nahum', 'נַחוּם', 'Nahum', '나훔', 'Nah.1.1'],
+	['Habaqquq', 'חֲבַקּוּק', 'Habakkuk', '하박국', 'Hab.1.1'],
+	['Tsepanya', 'צְפַנְיָה', 'Zephaniah', '스바냐', 'Zeph.1.1'],
+	['Haggai', 'חַגַּי', 'Haggai', '학개', 'Hag.1.1'],
+	['Malaki', 'מַלְאָכִי', 'Malachi', '말라기', 'Mal.1.1'],
+	['Zerubbabel', 'זְרֻבָּבֶל', 'Zerubbabel', '스룹바벨', 'Hag.1.1'],
+	['Hanamel', 'חֲנַמְאֵל', 'Hanamel', '하나멜', 'Jer.32.7'],
+	['Iyob', 'אִיּוֹב', 'Job', '욥', 'Ezek.14.14', 'Yehezqel puts him beside Noah and a Daniel as three good men.'],
+	['Ezra', 'עֶזְרָא', 'Ezra', '에스라', 'Ezra.7.1'],
+	['Nehemya', 'נְחֶמְיָה', 'Nehemiah', '느헤미야', 'Ezra.2.2']
 ];
 
-const ELSEWHERE: OriginalName[] = [
+const PLACES: Row[] = [
+	['Yisrael', 'יִשְׂרָאֵל', 'Israel', '이스라엘', '1Kgs.12.20'],
+	['Yehuda', 'יְהוּדָה', 'Judah', '유다', '1Kgs.12.20'],
+	['Yerushalayim', 'יְרוּשָׁלַיִם', 'Jerusalem', '예루살렘', 'Jer.26.18', 'The text usually spells it a letter short, and older ears may have heard Yerushalem. This is the way it’s read out.'],
+	['Tsiyon', 'צִיּוֹן', 'Zion', '시온', '2Sam.5.7'],
+	['Shomeron', 'שֹׁמְרוֹן', 'Samaria', '사마리아', '1Kgs.13.32', 'Assyria wrote Samerina, so the second vowel was heard.'],
+	['Babel', 'בָּבֶל', 'Babylon', '바벨론', '2Kgs.24.1', 'Hebrew has one word for the tower and the empire. The people who lived there said Babilu.'],
+	['Ashur', 'אַשּׁוּר', 'Assyria', '앗수르', '2Kgs.17.6'],
+	['Ninwe', 'נִינְוֵה', 'Nineveh', '니느웨', 'Jonah.1.2'],
+	['Mitsrayim', 'מִצְרַיִם', 'Egypt', '애굽', 'Exod.1.5', 'The Hebrew name. Egyptians called it Kemet.'],
+	['Paras', 'פָּרַס', 'Persia', '바사', 'Ezra.1.1'],
+	['Madai', 'מָדַי', 'Media', '메대', 'Isa.21.2'],
+	['Yawan', 'יָוָן', 'Greece', '헬라', 'Zech.9.13', 'From the Ionians, the Greeks who lived nearest.'],
+	['Aram', 'אֲרָם', 'Aram', '아람', '2Kgs.5.1'],
+	['Edom', 'אֱדוֹם', 'Edom', '에돔', 'Obad.1.1'],
+	['Moab', 'מוֹאָב', 'Moab', '모압', 'Ruth.1.1'],
+	['Ammon', 'עַמּוֹן', 'Ammon', '암몬', 'Judg.10.6'],
+	['Midyan', 'מִדְיָן', 'Midian', '미디안', 'Judg.6.1'],
+	['Kenaan', 'כְּנַעַן', 'Canaan', '가나안', 'Judg.4.2'],
+	['Shinar', 'שִׁנְעָר', 'Shinar', '시날', 'Gen.10.10'],
+	['Elam', 'עֵילָם', 'Elam', '엘람', 'Dan.8.2'],
+	['Kush', 'כּוּשׁ', 'Kush', '구스', 'Isa.18.1'],
+	['Sheba', 'שְׁבָא', 'Sheba', '스바', '1Kgs.10.1'],
+	['Lebanon', 'לְבָנוֹן', 'Lebanon', '레바논', '2Kgs.19.23'],
+	['Sinai', 'סִינַי', 'Sinai', '시내', 'Exod.19.2'],
+	['Horeb', 'חֹרֵב', 'Horeb', '호렙', '1Kgs.19.8'],
+	['Nebo', 'נְבוֹ', 'Nebo', '느보', 'Deut.34.1'],
+	['Yarden', 'יַרְדֵּן', 'Jordan', '요단', 'Num.22.1'],
+	['Yeriho', 'יְרִיחוֹ', 'Jericho', '여리고', 'Josh.2.1'],
+	['Gilgal', 'גִּלְגָּל', 'Gilgal', '길갈', 'Josh.4.19'],
+	['Ai', 'עַי', 'Ai', '아이', 'Josh.7.2'],
+	['Akor', 'עָכוֹר', 'Achor', '아골', 'Josh.7.24'],
+	['Gibon', 'גִּבְעוֹן', 'Gibeon', '기브온', 'Josh.9.17'],
+	['Ayalon', 'אַיָּלוֹן', 'Ajalon', '아얄론', 'Josh.10.12'],
+	['Maqqeda', 'מַקֵּדָה', 'Makkedah', '막게다', 'Josh.10.10'],
+	['Shekem', 'שְׁכֶם', 'Shechem', '세겜', 'Gen.37.12'],
+	['Gerizim', 'גְּרִזִים', 'Gerizim', '그리심', 'Deut.11.29'],
+	['Tebets', 'תֵּבֵץ', 'Thebez', '데베스', 'Judg.9.50'],
+	['Tabor', 'תָּבוֹר', 'Tabor', '다볼', 'Josh.19.34'],
+	['Qishon', 'קִישׁוֹן', 'Kishon', '기손', 'Judg.4.7'],
+	['Ta’nak', 'תַּעְנַךְ', 'Taanach', '다아낙', 'Josh.12.21'],
+	['Harod', 'חֲרֹד', 'Harod', '하롯', 'Judg.7.1'],
+	['Hatsor', 'חָצוֹר', 'Hazor', '하솔', 'Josh.11.1'],
+	['Yizre’el', 'יִזְרְעֶאל', 'Jezreel', '이스르엘', '1Kgs.18.45'],
+	['Tsora', 'צָרְעָה', 'Zorah', '소라', 'Josh.15.33'],
+	['Tob', 'טוֹב', 'Tob', '돕', 'Judg.11.3'],
+	['Layish', 'לַיִשׁ', 'Laish', '라이스', 'Judg.18.14'],
+	['Dan', 'דָּן', 'Dan', '단', 'Judg.18.29'],
+	['Soreq', 'שֹׂרֵק', 'Sorek', '소렉', 'Judg.16.4'],
+	['Azza', 'עַזָּה', 'Gaza', '가사', 'Amos.1.6'],
+	['Ashqelon', 'אַשְׁקְלוֹן', 'Ashkelon', '아스글론', 'Judg.1.18'],
+	['Gat', 'גַּת', 'Gath', '가드', '1Sam.17.4'],
+	['Gilad', 'גִּלְעָד', 'Gilead', '길르앗', 'Judg.11.1'],
+	['Yabesh', 'יָבֵישׁ', 'Jabesh', '야베스', '1Sam.11.1'],
+	['Shilo', 'שִׁלוֹ', 'Shiloh', '실로', 'Judg.21.19'],
+	['Giba', 'גִּבְעָה', 'Gibeah', '기브아', 'Judg.19.14'],
+	['Rama', 'רָמָה', 'Ramah', '라마', '1Sam.25.1'],
+	['Mikmas', 'מִכְמָשׂ', 'Michmash', '믹마스', '1Sam.13.2'],
+	['Bet-Lehem', 'בֵּית־לֶחֶם', 'Bethlehem', '베들레헴', 'Ruth.1.1'],
+	['Nob', 'נֹב', 'Nob', '놉', '1Sam.21.2'],
+	['Adullam', 'עֲדֻלָּם', 'Adullam', '아둘람', '1Sam.22.1'],
+	['En-Gedi', 'עֵין־גֶּדִי', 'En Gedi', '엔게디', '1Sam.24.1'],
+	['Tsiqlag', 'צִקְלַג', 'Ziklag', '시글락', '1Sam.30.1'],
+	['En-Dor', 'עֵין־דּוֹר', 'Endor', '엔돌', '1Sam.28.7'],
+	['Gilboa', 'גִּלְבֹּעַ', 'Gilboa', '길보아', '1Sam.28.4'],
+	['Bet-Shan', 'בֵּית־שָׁן', 'Beth Shan', '벧산', '1Sam.31.10'],
+	['Hebron', 'חֶבְרוֹן', 'Hebron', '헤브론', '2Sam.2.11'],
+	['Yebus', 'יְבוּס', 'Jebus', '여부스', 'Judg.19.10'],
+	['Gihon', 'גִּחוֹן', 'Gihon', '기혼', '1Kgs.1.33'],
+	['Qidron', 'קִדְרוֹן', 'Kidron', '기드론', '1Kgs.2.37'],
+	['En-Rogel', 'עֵין־רֹגֵל', 'En-rogel', '에느로겔', '1Kgs.1.9'],
+	['Mahanayim', 'מַחֲנַיִם', 'Mahanaim', '마하나임', '2Sam.19.33'],
+	['Rabba', 'רַבָּה', 'Rabbah', '랍바', '2Sam.11.1'],
+	['Teqoa', 'תְּקוֹעַ', 'Tekoa', '드고아', 'Amos.1.1'],
+	['Binyamin', 'בִּנְיָמִן', 'Benjamin', '베냐민', 'Judg.20.12'],
+	['Eprayim', 'אֶפְרַיִם', 'Ephraim', '에브라임', 'Judg.8.1'],
+	['Naptali', 'נַפְתָּלִי', 'Naphtali', '납달리', 'Judg.4.6'],
+	['Bet-El', 'בֵּית־אֵל', 'Bethel', '벧엘', '1Kgs.12.29'],
+	['Tsor', 'צֹר', 'Tyre', '두로', '1Kgs.7.13'],
+	['Tsidon', 'צִידוֹן', 'Sidon', '시돈', '1Kgs.17.9'],
+	['Tsarepat', 'צָרְפַת', 'Zarephath', '사르밧', '1Kgs.17.9'],
+	['Kerit', 'כְּרִית', 'Cherith', '그릿', '1Kgs.17.3'],
+	['Karmel', 'כַּרְמֶל', 'Carmel', '갈멜', '1Kgs.18.19'],
+	['Ramot-Gilad', 'רָמֹת־גִּלְעָד', 'Ramoth-gilead', '길르앗 라못', '1Kgs.4.13'],
+	['Shunem', 'שׁוּנֵם', 'Shunem', '수넴', '2Kgs.4.8'],
+	['Dotan', 'דֹּתָן', 'Dothan', '도단', '2Kgs.6.13'],
+	['Dammeseq', 'דַּמֶּשֶׂק', 'Damascus', '다메섹', '2Kgs.5.12'],
+	['Parpar', 'פַרְפַּר', 'Pharpar', '바르발', '2Kgs.5.12'],
+	['Megiddo', 'מְגִדּוֹ', 'Megiddo', '므깃도', '2Kgs.23.29'],
+	['Lakish', 'לָכִישׁ', 'Lachish', '라기스', '2Kgs.19.8'],
+	['Anatot', 'עֲנָתוֹת', 'Anathoth', '아나돗', 'Jer.1.1'],
+	['Mitspa', 'מִצְפָּה', 'Mizpah', '미스바', '2Kgs.25.23'],
+	['Ribla', 'רִבְלָה', 'Riblah', '리블라', '2Kgs.25.21'],
+	['Karkemish', 'כַּרְכְּמִישׁ', 'Carchemish', '갈그미스', '2Chr.35.20'],
+	['Tarshish', 'תַּרְשִׁישׁ', 'Tarshish', '다시스', 'Jonah.1.3'],
+	['Eden', 'עֵדֶן', 'Eden', '에덴', 'Gen.2.8'],
+	['Ur', 'אוּר', 'Ur', '우르', 'Gen.11.28'],
+	['Galil', 'גָּלִיל', 'Galilee', '갈릴리', 'Josh.20.7'],
+	['Perat', 'פְּרָת', 'Euphrates', '유브라데', 'Gen.2.14'],
+	['Hiddeqel', 'חִדֶּקֶל', 'Tigris', '힛데겔', 'Gen.2.14'],
+	['Shushan', 'שׁוּשַׁן', 'Susa', '수산', 'Dan.8.2'],
+	['Dura', 'דּוּרָא', 'Dura', '두라', 'Dan.3.1'],
+	['Ulai', 'אוּלַי', 'Ulai', '을래', 'Dan.8.2'],
+	['Tel-Abib', 'תֵּל־אָבִיב', 'Tel-abib', '델아빕', 'Ezek.3.15'],
+	['Kebar', 'כְּבָר', 'Chebar', '그발', 'Ezek.1.1'],
+	['Moreshet', 'מוֹרֶשֶׁת', 'Moresheth', '모레셋', 'Mic.1.14']
+];
+
+/** Peoples, and the titles, gods and pillars that come with them. */
+const PEOPLES: Row[] = [
+	['Pelishtim', 'פְּלִשְׁתִּים', 'Philistines', '블레셋 사람들', 'Judg.13.1'],
+	['Pelishti', 'פְּלִשְׁתִּי', 'Philistine', '블레셋 사람', '1Sam.17.8'],
+	['Kasdim', 'כַּשְׂדִּים', 'Chaldeans', '갈대아', 'Gen.11.28', 'The people of southern Babylonia, and the usual Hebrew word for Babylon’s soldiers and wise men.'],
+	['Arammim', 'אֲרַמִּים', 'Arameans', '아람 사람들', '2Kgs.8.28'],
+	['Moabi', 'מוֹאָבִי', 'Moabite', '모압 사람', 'Deut.23.4'],
+	['Moabiya', 'מוֹאֲבִיָּה', 'Moabite', '모압 여인', 'Ruth.2.6'],
+	['Moabim', 'מֹאָבִים', 'Moabites', '모압 사람들', 'Deut.2.11'],
+	['Hitti', 'חִתִּי', 'Hittite', '헷 사람', '2Sam.11.3'],
+	['Amaleqi', 'עֲמָלֵקִי', 'Amalekite', '아말렉 사람', '2Sam.1.8'],
+	['Yebusi', 'יְבוּסִי', 'Jebusites', '여부스 사람', 'Judg.19.11'],
+	['Gibonim', 'גִּבְעֹנִים', 'Gibeonites', '기브온 사람들', '2Sam.21.1'],
+	['Qeni', 'קֵינִי', 'Kenites', '겐 사람', 'Judg.1.16'],
+	['Lewi', 'לֵוִי', 'Levite', '레위 사람', 'Judg.17.7'],
+	['Lewiyim', 'לְוִיִּם', 'Levites', '레위 사람들', 'Deut.31.25'],
+	['Tsidonim', 'צִידֹנִים', 'Sidonians', '시돈 사람들', '1Kgs.16.31'],
+	['Kushi', 'כּוּשִׁי', 'Ethiopian', '구스 사람', 'Jer.38.7'],
+	['Tishbi', 'תִּשְׁבִּי', 'Tishbite', '디셉 사람', '1Kgs.17.1'],
+	['Anaqim', 'עֲנָקִים', 'Anakim', '아낙 자손', 'Deut.1.28'],
+	['Paro', 'פַּרְעֹה', 'Pharaoh', '바로', 'Gen.41.1', 'Not a name. It’s Egyptian for “great house”, the way people say “the Palace”.'],
+	['Baal', 'בַּעַל', 'Baal', '바알', '1Kgs.18.21'],
+	['Ashera', 'אֲשֵׁרָה', 'Asherah', '아세라', 'Judg.6.25'],
+	['Yakin', 'יָכִין', 'Jachin', '야긴', '1Kgs.7.21']
+];
+
+/** Books of the Bible that aren’t named after anyone. The rest are under the person: Yehoshua, Shemuel, Daniyel. */
+const BOOKS: Row[] = [
+	['Bereshit', 'בְּרֵאשִׁית', 'Genesis', '창세기', 'Gen.1.1', '“In the beginning”, its first word.'],
+	['Shemot', 'שְׁמוֹת', 'Exodus', '출애굽기', 'Exod.1.1', '“Names”, from its first line.'],
+	['Debarim', 'דְּבָרִים', 'Deuteronomy', '신명기', 'Deut.1.1', '“Words”, from its first line.'],
+	['Shopetim', 'שֹׁפְטִים', 'Judges', '사사기', 'Judg.2.16'],
+	['Melakim', 'מְלָכִים', 'Kings', '열왕기', '1Kgs.3.13'],
+	['Dibre-Hayamim', 'דִּבְרֵי־הַיָּמִים', 'Chronicles', '역대기', '1Kgs.14.19', '“The matters of the days”.'],
+	['Qohelet', 'קֹהֶלֶת', 'Ecclesiastes', '전도서', 'Eccl.1.1'],
+	['Eka', 'אֵיכָה', 'Lamentations', '예레미야애가', 'Lam.1.1', '“How”, its first word.']
+];
+
+const ELSEWHERE: OriginalName[] = ([
+	{ name: 'YHWH', script: 'יהוה', en: 'the LORD', ko: '여호와', lang: 'he', source: 'text', ref: 'Exod.3.15', hebrew: 'יְהוָה', note: 'The four letters of God’s own name. Readers stopped saying it aloud long ago, so its vowels were lost, and English Bibles print “the LORD” where it stands. Most scholars think it was said Yahweh. In people’s names it’s short: Yeho-, -yahu, -ya.' },
+	{ name: 'Tehillim', script: 'תְּהִלִּים', en: 'Psalms', ko: '시편', kind: 'book', lang: 'he', source: 'text', note: '“Praises”. The title isn’t in the text itself. It’s what its readers came to call it.' },
 	{ name: 'Hirom', script: '𐤇𐤓𐤌', en: 'Hiram', ko: '히람', lang: 'phn', source: 'record', ref: '1Kgs.5.24', hebrew: 'חִירוֹם' },
 	{ name: 'Shoshenq', script: '', en: 'Shishak', ko: '시삭', lang: 'egy', source: 'reading', ref: '1Kgs.14.25', hebrew: 'שִׁישַׁק', note: 'Usually taken to be Shoshenq I. His own list of conquered towns at Karnak doesn’t have Jerusalem on it.' },
 	{ name: 'Itobaal', script: '', en: 'Ethbaal', ko: '엣바알', lang: 'phn', source: 'record', ref: '1Kgs.16.31', hebrew: 'אֶתְבַּעַל', note: 'Greek writers kept the Phoenician sound: Ithobalos.' },
@@ -196,11 +414,25 @@ const ELSEWHERE: OriginalName[] = [
 	{ name: 'Amel-Marduk', script: '', en: 'Evil-merodach', ko: '에윌므로닥', lang: 'akk', source: 'record', ref: '2Kgs.25.27', hebrew: 'אֱוִיל מְרֹדַךְ' },
 	{ name: 'Bel-shar-usur', script: '', en: 'Belshazzar', ko: '벨사살', lang: 'akk', source: 'record', ref: 'Dan.5.1', hebrew: 'בֵּלְשַׁאצַּר' },
 	{ name: 'Kurush', script: '𐎤𐎢𐎽𐎢𐏁', en: 'Cyrus', ko: '고레스', lang: 'peo', source: 'record', ref: 'Ezra.1.1', hebrew: 'כּוֹרֶשׁ' },
+	{ name: 'Nabu-na’id', script: '', en: 'Nabonidus', ko: '나보니두스', lang: 'akk', source: 'record', note: 'Bel-shar-usur’s father, and the last king of Babylon by its own lists. The Bible doesn’t mention him.' },
+	{ name: 'Darayawaush', script: '𐎭𐎠𐎼𐎹𐎺𐎢𐏁', en: 'Darius', ko: '다리오', lang: 'peo', source: 'record', ref: 'Hag.1.1', hebrew: 'דָּרְיָוֶשׁ', note: 'Darius I of Persia, who let the Temple be finished. Not the Mede of the lions’ den, whom Daniel calls Daryawesh.' },
+	{ name: 'Antiochos', script: 'Ἀντίοχος', en: 'Antiochus', ko: '안티오코스', lang: 'grc', source: 'record' },
+	{ name: 'Matthaios', script: 'Μαθθαῖος', en: 'Matthew', ko: '마태', lang: 'grc', source: 'record' },
+	{ name: 'Yeshua', script: 'יֵשׁוּעַ', en: 'Jesus', ko: '예수', lang: 'he', source: 'reading', ref: 'Ezra.3.2', note: 'The everyday form of Yehoshua in later Hebrew and Aramaic. The Greek of the New Testament has Iesous.' },
 	{ name: 'Ahushunu', script: '', en: 'the guard', ko: '아후슈누', lang: 'akk', source: 'ours', note: 'A real Babylonian name, “their brother”, given to an invented man.' }
-];
+] as (Omit<OriginalName, 'kind'> & { kind?: NameKind })[]).map((n) => ({ ...n, kind: n.kind ?? 'person' }));
 
 export const KINGS_NAMES: OriginalName[] = [
-	...HEBREW.map(([name, script, en, ko, ref, note]): OriginalName => ({ name, script, en, ko, lang: 'he', source: 'text', ref, note })),
+	...(
+		[
+			[PEOPLE, 'person'],
+			[PLACES, 'place'],
+			[PEOPLES, 'people'],
+			[BOOKS, 'book']
+		] as [Row[], NameKind][]
+	).flatMap(([rows, kind]) =>
+		rows.map(([name, script, en, ko, ref, note]): OriginalName => ({ name, script, en, ko, kind, lang: 'he', source: 'text', ref, note }))
+	),
 	...ELSEWHERE
 ];
 

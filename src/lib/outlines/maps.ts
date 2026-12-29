@@ -190,24 +190,24 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 	judges: [
 		{
 			id: 'canaan',
-			title: 'Across the Jordan',
+			title: 'Across the Yarden',
 			years: 'c. 1250–1100 BC',
 			caption:
-				'Moses dies on Nebo, the tribes cross at Gilgal, and the first towns fall. Later judges fight in the north valleys and on the Philistine coast.',
+				'Moshe dies on Nebo, the tribes cross at Gilgal, and the first towns fall. Later judges fight in the north valleys and on the Pelishti coast.',
 			frame: [[33.1, 34.3], [31.0, 36.0]],
 			points: [
 				{ id: 'nebo', name: 'Mount Nebo', ko: '느보 산', at: [31.77, 35.72], kind: 'site' },
 				{ id: 'gilgal', name: 'Gilgal', at: [31.85, 35.5], kind: 'site', side: 'above' },
-				{ id: 'jericho', name: 'Jericho', ko: '여리고', at: [31.87, 35.44], kind: 'battle', side: 'left' },
+				{ id: 'jericho', name: 'Yeriho', ko: '여리고', at: [31.87, 35.44], kind: 'battle', side: 'left' },
 				{ id: 'ai', name: 'Ai', ko: '아이', at: [31.92, 35.26], kind: 'battle', side: 'above' },
-				{ id: 'gibeon', name: 'Gibeon', ko: '기브온', at: [31.85, 35.18], kind: 'battle', side: 'left' },
-				{ id: 'shechem', name: 'Shechem', ko: '세겜', at: [32.21, 35.28], kind: 'site', side: 'left' },
+				{ id: 'gibeon', name: 'Gibon', ko: '기브온', at: [31.85, 35.18], kind: 'battle', side: 'left' },
+				{ id: 'shechem', name: 'Shekem', ko: '세겜', at: [32.21, 35.28], kind: 'site', side: 'left' },
 				{ id: 'tabor', name: 'Mount Tabor', ko: '다볼 산', at: [32.69, 35.39], kind: 'battle', side: 'left' },
-				{ id: 'harod', name: 'Harod (Gideon)', ko: '하롯', at: [32.55, 35.36], kind: 'battle', side: 'left' },
-				{ id: 'hazor', name: 'Hazor', ko: '하솔', at: [33.02, 35.57], kind: 'battle' },
-				{ id: 'zorah', name: 'Zorah', ko: '소라', at: [31.77, 34.98], kind: 'site', side: 'left' },
-				{ id: 'gaza', name: 'Gaza', ko: '가사', at: [31.5, 34.47], kind: 'site' },
-				{ id: 'bethlehem', name: 'Bethlehem', ko: '베들레헴', at: [31.7, 35.2], kind: 'site', side: 'below' }
+				{ id: 'harod', name: 'Harod (Gidon)', ko: '하롯', at: [32.55, 35.36], kind: 'battle', side: 'left' },
+				{ id: 'hazor', name: 'Hatsor', ko: '하솔', at: [33.02, 35.57], kind: 'battle' },
+				{ id: 'zorah', name: 'Tsora', ko: '소라', at: [31.77, 34.98], kind: 'site', side: 'left' },
+				{ id: 'gaza', name: 'Azza', ko: '가사', at: [31.5, 34.47], kind: 'site' },
+				{ id: 'bethlehem', name: 'Bet-Lehem', ko: '베들레헴', at: [31.7, 35.2], kind: 'site', side: 'below' }
 			],
 			routes: [
 				...JORDAN,
@@ -222,25 +222,25 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			title: 'Shepherd to king',
 			years: 'c. 1025–980 BC',
 			caption:
-				'Bethlehem to Elah, the outlaw years in the southern wilderness, Saul’s death on Gilboa, Hebron, then Jerusalem. When Absalom takes the city, David flees east across the Jordan.',
+				'Bet-Lehem to Ela, the outlaw years in the southern wilderness, Sha’ul’s death on Gilboa, Hebron, then Yerushalayim. When Abshalom takes the city, Dawid flees east across the Yarden.',
 			frame: [[32.8, 34.4], [31.2, 36.0]],
 			points: [
-				{ id: 'bethlehem', name: 'Bethlehem', ko: '베들레헴', at: [31.7, 35.2], kind: 'site', side: 'below' },
-				{ id: 'elah', name: 'Elah', ko: '엘라', at: [31.69, 34.96], kind: 'battle', side: 'left' },
-				{ id: 'gath', name: 'Gath', ko: '가드', at: [31.7, 34.85], kind: 'site', side: 'below' },
-				{ id: 'jerusalem', name: 'Jerusalem', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'above' },
-				{ id: 'engedi', name: 'En Gedi', ko: '엔게디', at: [31.46, 35.39], kind: 'site' },
-				{ id: 'ziklag', name: 'Ziklag', ko: '시글락', at: [31.37, 34.68], kind: 'site', side: 'left' },
+				{ id: 'bethlehem', name: 'Bet-Lehem', ko: '베들레헴', at: [31.7, 35.2], kind: 'site', side: 'below' },
+				{ id: 'elah', name: 'Ela', ko: '엘라', at: [31.69, 34.96], kind: 'battle', side: 'left' },
+				{ id: 'gath', name: 'Gat', ko: '가드', at: [31.7, 34.85], kind: 'site', side: 'below' },
+				{ id: 'jerusalem', name: 'Yerushalayim', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'above' },
+				{ id: 'engedi', name: 'En-Gedi', ko: '엔게디', at: [31.46, 35.39], kind: 'site' },
+				{ id: 'ziklag', name: 'Tsiqlag', ko: '시글락', at: [31.37, 34.68], kind: 'site', side: 'left' },
 				{ id: 'hebron', name: 'Hebron', ko: '헤브론', at: [31.53, 35.1], kind: 'capital', side: 'left' },
 				{ id: 'gilboa', name: 'Mount Gilboa', ko: '길보아 산', at: [32.47, 35.4], kind: 'battle', side: 'left' },
-				{ id: 'endor', name: 'Endor', ko: '엔돌', at: [32.63, 35.36], kind: 'site', side: 'left' },
-				{ id: 'mahanaim', name: 'Mahanaim', ko: '마하나임', at: [32.18, 35.65], kind: 'site' },
-				{ id: 'rabbah', name: 'Rabbah', ko: '랍바', at: [31.95, 35.93], kind: 'battle' }
+				{ id: 'endor', name: 'En-Dor', ko: '엔돌', at: [32.63, 35.36], kind: 'site', side: 'left' },
+				{ id: 'mahanaim', name: 'Mahanayim', ko: '마하나임', at: [32.18, 35.65], kind: 'site' },
+				{ id: 'rabbah', name: 'Rabba', ko: '랍바', at: [31.95, 35.93], kind: 'battle' }
 			],
 			routes: [
 				...JORDAN,
 				{ via: ['jerusalem', 'engedi', 'ziklag'], kind: 'flight', label: 'Outlaw years' },
-				{ via: ['jerusalem', 'mahanaim'], kind: 'flight', label: 'From Absalom' }
+				{ via: ['jerusalem', 'mahanaim'], kind: 'flight', label: 'From Abshalom' }
 			]
 		}
 	],
@@ -250,34 +250,34 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			title: 'Two kingdoms',
 			years: '931–586 BC',
 			caption:
-				'Israel in the north with its calves at Dan and Bethel, Judah in the south with the Temple. Eliyahu’s fire falls on Carmel, Izebel dies at Jezreel and Yoshiyahu at Megiddo.',
+				'Yisrael in the north with its calves at Dan and Bet-El, Yehuda in the south with the Temple. Eliyahu’s fire falls on Karmel, Izebel dies at Yizre’el and Yoshiyahu at Megiddo.',
 			frame: [[33.4, 34.6], [31.3, 36.0]],
 			points: [
-				{ id: 'jerusalem', name: 'Jerusalem', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'below' },
-				{ id: 'samaria', name: 'Samaria', ko: '사마리아', at: [32.28, 35.2], kind: 'capital', side: 'left' },
-				{ id: 'bethel', name: 'Bethel', ko: '벧엘', at: [31.93, 35.22], kind: 'site', side: 'left' },
+				{ id: 'jerusalem', name: 'Yerushalayim', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'below' },
+				{ id: 'samaria', name: 'Shomeron', ko: '사마리아', at: [32.28, 35.2], kind: 'capital', side: 'left' },
+				{ id: 'bethel', name: 'Bet-El', ko: '벧엘', at: [31.93, 35.22], kind: 'site', side: 'left' },
 				{ id: 'dan', name: 'Dan', ko: '단', at: [33.25, 35.65], kind: 'site' },
-				{ id: 'jezreel', name: 'Jezreel', ko: '이스르엘', at: [32.56, 35.33], kind: 'site' },
-				{ id: 'carmel', name: 'Carmel', ko: '갈멜', at: [32.67, 35.07], kind: 'site', side: 'left' },
+				{ id: 'jezreel', name: 'Yizre’el', ko: '이스르엘', at: [32.56, 35.33], kind: 'site' },
+				{ id: 'carmel', name: 'Karmel', ko: '갈멜', at: [32.67, 35.07], kind: 'site', side: 'left' },
 				{ id: 'megiddo', name: 'Megiddo', ko: '므깃도', at: [32.58, 35.18], kind: 'battle', side: 'below' },
-				{ id: 'lachish', name: 'Lachish', ko: '라기스', at: [31.56, 34.85], kind: 'battle', side: 'left' },
-				{ id: 'sidon', name: 'Sidon', ko: '시돈', at: [33.56, 35.37], kind: 'capital', side: 'left' }
+				{ id: 'lachish', name: 'Lakish', ko: '라기스', at: [31.56, 34.85], kind: 'battle', side: 'left' },
+				{ id: 'sidon', name: 'Tsidon', ko: '시돈', at: [33.56, 35.37], kind: 'capital', side: 'left' }
 			],
 			routes: [...JORDAN]
 		},
 		{
 			id: 'exile',
-			title: 'To Babylon',
+			title: 'To Babel',
 			years: '722–538 BC',
 			caption:
-				'Assyria takes the north from Nineveh. Eliyahu runs to Horeb. Tsidqiyahu is taken to Riblah, then everyone goes to Babylon, and Kurush sends them home.',
+				'Ashur takes the north from Ninwe. Eliyahu runs to Horeb. Tsidqiyahu is taken to Ribla, then everyone goes to Babel, and Kurush sends them home.',
 			points: [
-				{ id: 'jerusalem', name: 'Jerusalem', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'left' },
-				{ id: 'samaria', name: 'Samaria', ko: '사마리아', at: [32.28, 35.2], kind: 'capital', side: 'left' },
+				{ id: 'jerusalem', name: 'Yerushalayim', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'left' },
+				{ id: 'samaria', name: 'Shomeron', ko: '사마리아', at: [32.28, 35.2], kind: 'capital', side: 'left' },
 				{ id: 'horeb', name: 'Horeb', ko: '호렙', at: [28.54, 33.97], kind: 'site' },
-				{ id: 'riblah', name: 'Riblah', ko: '리블라', at: [34.6, 36.5], kind: 'site', side: 'above' },
-				{ id: 'nineveh', name: 'Nineveh', ko: '니느웨', at: [36.36, 43.15], kind: 'capital' },
-				{ id: 'babylon', name: 'Babylon', ko: '바벨론', at: [32.54, 44.42], kind: 'capital' }
+				{ id: 'riblah', name: 'Ribla', ko: '리블라', at: [34.6, 36.5], kind: 'site', side: 'above' },
+				{ id: 'nineveh', name: 'Ninwe', ko: '니느웨', at: [36.36, 43.15], kind: 'capital' },
+				{ id: 'babylon', name: 'Babel', ko: '바벨론', at: [32.54, 44.42], kind: 'capital' }
 			],
 			routes: [
 				{ via: [[32.56, 35.33], [31.25, 34.79], 'horeb'], kind: 'flight', label: 'Eliyahu' },
