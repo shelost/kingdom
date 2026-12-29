@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Traces every river on the Samhan map down the real ground: src/lib/data/rivers-traced.json holds,
- * for each river in RIVERS (src/lib/places.ts), its course in sheet units, source → mouth, as the
+ * for each river in the world's map/rivers.json, its course in sheet units, source → mouth, as the
  * cheapest path through the close relief bake (static/map-terrain-fine.bin, ~700 m a sample).
  * Low ground is cheap and climbing is dear, so the line keeps to the valley floor; it may not stray
  * far from the guide (the Natural Earth centreline where we have it, the drawn course otherwise),
@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { MAP_TERRAIN_FINE as F } from '../src/lib/mapTerrain.ts';
+import { world } from './world.mjs';
 
 /** The border map's lon/lat → sheet fit (`project` in src/lib/borders.ts), copied: that module needs the bundler. */
 const PX = [308.0639, 41.7308, 0.6657, -0.1233, -0.1548, 0.1738];
@@ -26,14 +27,10 @@ function project(lon, lat) {
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const dem = new Int16Array(fs.readFileSync(path.join(ROOT, 'static/map-terrain-fine.bin')).buffer.slice(0));
 const ne = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/lib/data/rivers-ne.json'), 'utf8')).book;
-const src = fs.readFileSync(path.join(ROOT, 'src/lib/places.ts'), 'utf8');
 const cell = F.w / (F.nx - 1);
 
-/* the drawn courses, from places.ts */
-const drawn = {};
-for (const m of src.matchAll(/river\('(\w+)', '[^']*', '[^']*', '\w+', \[([\s\S]*?)\], \[[^\]]*\]\)/g)) {
-	drawn[m[1]] = [...m[2].matchAll(/\[(-?[\d.]+), (-?[\d.]+)\]/g)].map((p) => [+p[1], +p[2]]);
-}
+/* the drawn courses, source to mouth */
+const drawn = Object.fromEntries((world.get('map/rivers') ?? []).map((r) => [r.id, r.course]));
 
 const H = (i, j) => dem[j * F.nx + i];
 const toCell = ([x, y]) => [Math.round((x - F.x) / cell), Math.round((y - F.y) / cell)];

@@ -10,8 +10,5 @@
 	"kind": "city",
 	"side": "gaya",
 	"blurb": "The last Gaya kingdom, taken by Jinhung and the young Hwarang Sadaham in 562.",
-	"capitalYears": [
-		400,
-		562
-	]
+	"capitalYears": [400, 562]
 }

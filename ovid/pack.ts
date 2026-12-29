@@ -21,7 +21,9 @@ const okPath = (rel: string) => {
 };
 export const okId = (id: unknown): id is string => typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,62}$/.test(id);
 
-const write = (value: Json) => JSON.stringify(value, null, '\t') + '\n';
+/** How a world's JSON is written: tabs, with a point or a range (up to four numbers) on one line. */
+export const write = (value: Json) =>
+	JSON.stringify(value, null, '\t').replace(/\[\s*(-?[\d.e+-]+(?:,\s+-?[\d.e+-]+){0,3})\s*\]/g, (_, list: string) => `[${list.split(/,\s+/).join(', ')}]`) + '\n';
 
 /** Every file of a world folder, by path from its root. */
 export function listFiles(dir: string): string[] {

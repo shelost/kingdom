@@ -37,12 +37,6 @@
 		"Ji’an",
 		"Guonei"
 	],
-	"capitalYears": [
-		3,
-		426
-	],
-	"secondCapitalYears": [
-		427,
-		668
-	]
+	"capitalYears": [3, 426],
+	"secondCapitalYears": [427, 668]
 }

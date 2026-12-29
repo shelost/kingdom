@@ -5,6 +5,7 @@
  *   node ovid/cli.ts list
  *   node ovid/cli.ts new <id> "<Name>"          an empty world to fill in
  *   node ovid/cli.ts check [id]                 is it sound?
+ *   node ovid/cli.ts tidy <id>                 rewrite its files in the one house format
  *   node ovid/cli.ts export <id> [file]         the whole world in one file
  *   node ovid/cli.ts import <file> [new-id]     that file back into worlds/
  *
@@ -13,7 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_WORLD, WORLDS_DIR, readJson, worldDir } from './world.ts';
-import { FORMAT, okId, pack, unpack } from './pack.ts';
+import { FORMAT, listFiles, okId, pack, unpack, write } from './pack.ts';
 import { check } from './check.ts';
 
 const [command, a, b] = process.argv.slice(2);
@@ -36,6 +37,14 @@ switch (command) {
 		break;
 	case 'check':
 		report(a && !a.startsWith('--') ? a : DEFAULT_WORLD);
+		break;
+	case 'tidy':
+		for (const rel of listFiles(worldDir(a))) {
+			const file = path.join(worldDir(a), rel);
+			const now = fs.readFileSync(file, 'utf8');
+			const next = rel.endsWith('.json') ? write(JSON.parse(now)) : now;
+			if (next !== now) fs.writeFileSync(file, next);
+		}
 		break;
 	case 'new':
 		if (!okId(a)) stop('An id is lower-case letters, digits and dashes.');

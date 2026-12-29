@@ -1,0 +1,666 @@
+{
+	"districts": [
+		{
+			"id": "bj-sa",
+			"polity": "baekje",
+			"ko": "사택",
+			"en": "Satek",
+			"hanja": "沙宅",
+			"lon": 126.9,
+			"lat": 36.27,
+			"km": 22,
+			"until": 660,
+			"sure": "record",
+			"note": "House Satek held the ground round the capital itself after the move to Sabi in 538. A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-satek",
+			"_notes": {
+				"": "Goguryeo: five commanderies, one for each of the five bu (五部) and the old lineage that held it. Late Goguryeo:\nPyongyang is the capital from 427, and Gungnae and Hanseong are its second capitals (the Three Capitals, Book of Sui).\nBaekje: the great clans’ home seats (small), and the king’s governors over the south (wide)"
+			}
+		},
+		{
+			"id": "bj-baek",
+			"polity": "baekje",
+			"ko": "백",
+			"en": "Bek",
+			"hanja": "苩",
+			"lon": 127.12,
+			"lat": 36.46,
+			"km": 22,
+			"until": 660,
+			"sure": "record",
+			"note": "House Bek rose at Ungjin (Gongju) after the move south in 475; Baek Ga held Garim Fortress and rose there in 501 (record). A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-baek"
+		},
+		{
+			"id": "bj-jin",
+			"polity": "baekje",
+			"ko": "진모",
+			"en": "Jinmo",
+			"hanja": "眞牟",
+			"lon": 127.29,
+			"lat": 36.6,
+			"km": 20,
+			"until": 660,
+			"sure": "record",
+			"note": "The 673 stele of Yeongi (계유명 불비상) carries the Jin name; their seat is placed here (Sejong today). A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-jinmo"
+		},
+		{
+			"id": "bj-mok",
+			"polity": "baekje",
+			"ko": "목리",
+			"en": "Mokli",
+			"hanja": "木刕",
+			"lon": 127.16,
+			"lat": 36.88,
+			"km": 22,
+			"until": 660,
+			"sure": "approx",
+			"note": "Of old Mokji-guk, the Mahan headship; placed at Jiksan (Cheonan). A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-mokli"
+		},
+		{
+			"id": "bj-yeon",
+			"polity": "baekje",
+			"ko": "연비",
+			"en": "Yunbi",
+			"hanja": "燕比",
+			"lon": 126.93,
+			"lat": 36.77,
+			"km": 20,
+			"until": 660,
+			"sure": "approx",
+			"note": "Placed at Daedu fortress (Tangjeong, Asan), where the Yeon once commanded. A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-yunbi"
+		},
+		{
+			"id": "bj-ahn",
+			"polity": "baekje",
+			"ko": "안",
+			"en": "Ahn",
+			"hanja": "安",
+			"lon": 127.43,
+			"lat": 36.35,
+			"km": 22,
+			"until": 660,
+			"sure": "invention",
+			"note": "The chronicle’s Ahn seat at Usul, the big field of Hanbat (Daejeon). Invention. A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-ahn"
+		},
+		{
+			"id": "bj-hae",
+			"polity": "baekje",
+			"ko": "해",
+			"en": "Hae",
+			"hanja": "解",
+			"lon": 126.84,
+			"lat": 36.68,
+			"km": 20,
+			"until": 660,
+			"sure": "invention",
+			"note": "One of the eight great clans (record), the queens’ house of the Hanseong years; Hae Gu rose against the throne in 478. Their seat after the move south is not recorded: placed at Yesan. A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-hae"
+		},
+		{
+			"id": "bj-guk",
+			"polity": "baekje",
+			"ko": "국",
+			"en": "Guk",
+			"hanja": "國",
+			"lon": 126.66,
+			"lat": 36.6,
+			"km": 18,
+			"until": 660,
+			"sure": "invention",
+			"note": "One of the eight great clans (record; Guk Jimo went to Wa in 642). Their seat is not recorded: placed at Hongseong. A great house of the court: its men lived and held office in the capital, and commanded forts as the king’s appointees; this is its old ground, not a fief (Tongdian names the eight).",
+			"clan": "clan-guk"
+		},
+		{
+			"id": "bj-bannam",
+			"polity": "baekje",
+			"ko": "반남",
+			"en": "Bannam",
+			"hanja": "潘南",
+			"lon": 126.63,
+			"lat": 34.91,
+			"km": 20,
+			"until": 660,
+			"sure": "approx",
+			"note": "The great jar-coffin mounds of Bannam (Naju): the Yeongsan River lords, the last Mahan power, folded into Baekje in the 6th century (archaeology).",
+			"clan": "clan-bannam",
+			"_notes": {
+				"": "Baekje's south: the old Mahan lords on the Yeongsan and the coast, under the king but their own"
+			}
+		},
+		{
+			"id": "bj-sinmi",
+			"polity": "baekje",
+			"ko": "신미",
+			"en": "Sinmi",
+			"hanja": "新彌",
+			"lon": 126.6,
+			"lat": 34.57,
+			"km": 18,
+			"until": 660,
+			"sure": "approx",
+			"note": "The Jin Shu names Sinmi and twenty Mahan states sending envoys in 282 (record); placed at Haenam, at the peninsula’s tip.",
+			"clan": "clan-sinmi"
+		},
+		{
+			"id": "bj-gil",
+			"polity": "baekje",
+			"ko": "길두리",
+			"en": "Gilduri",
+			"hanja": "吉",
+			"lon": 127.27,
+			"lat": 34.6,
+			"km": 16,
+			"until": 600,
+			"sure": "approx",
+			"note": "The Andong tomb at Gilduri, Goheung: a coast lord buried in iron armour and a gilt-bronze cap, with goods from Wa and Baekje both (archaeology). Their name is ours.",
+			"clan": "clan-gilduri"
+		},
+		{
+			"id": "bj-jung",
+			"polity": "baekje",
+			"ko": "중방 · 고사성",
+			"en": "Middle Province",
+			"hanja": "中方",
+			"lon": 126.85,
+			"lat": 35.7,
+			"km": 70,
+			"until": 660,
+			"sure": "record",
+			"note": "One of the five provinces (方) under a royal governor (방령), at Gosa fortress (Gobu, Jeongeup). The south was the king’s, not the clans’."
+		},
+		{
+			"id": "bj-nam",
+			"polity": "baekje",
+			"ko": "남방 · 구지하성",
+			"en": "Southern Province",
+			"hanja": "南方",
+			"lon": 126.85,
+			"lat": 34.95,
+			"km": 75,
+			"until": 660,
+			"sure": "approx",
+			"note": "The southern province (方); the seat of Gujiha fortress is disputed, placed toward Naju and the Yeongsan."
+		},
+		{
+			"id": "sl-geumgwan",
+			"polity": "silla",
+			"ko": "금관 김씨",
+			"en": "Geumgwan Kim",
+			"hanja": "金官",
+			"lon": 128.88,
+			"lat": 35.23,
+			"km": 18,
+			"until": 676,
+			"sure": "record",
+			"note": "Gaya’s royal house, made true-bone when Geumgwan gave itself to Silla in 532 (record): Kim Yushin’s family, its old seat at Gimhae.",
+			"clan": "clan-geumgwan",
+			"_notes": {
+				"": "Silla and Goguryeo: the great houses away from the capitals"
+			}
+		},
+		{
+			"id": "gg-yeon",
+			"polity": "goguryeo",
+			"ko": "연",
+			"en": "Yeon",
+			"hanja": "淵",
+			"lon": 125.86,
+			"lat": 39.07,
+			"km": 16,
+			"until": 668,
+			"sure": "approx",
+			"note": "Yeon Gesomun’s house, great men of the Eastern Bu (Old Book of Tang); placed in Pyongyang’s eastern quarter.",
+			"clan": "clan-yeon"
+		},
+		{
+			"id": "sl-wang",
+			"polity": "silla",
+			"ko": "왕경",
+			"en": "The Royal City",
+			"hanja": "王京",
+			"lon": 129.21,
+			"lat": 35.84,
+			"km": 45,
+			"until": 676,
+			"sure": "record",
+			"note": "Surabol and its six districts, the true-bone houses’ home.",
+			"_notes": {
+				"": "Silla: the provinces (州) under their military governors (군주)"
+			}
+		},
+		{
+			"id": "sl-sang",
+			"polity": "silla",
+			"ko": "상주",
+			"en": "Sang-ju",
+			"hanja": "上州",
+			"lon": 128.16,
+			"lat": 36.41,
+			"km": 80,
+			"until": 676,
+			"sure": "record",
+			"note": "The upper province, on the road to the Sobaek passes."
+		},
+		{
+			"id": "sl-ha",
+			"polity": "silla",
+			"ko": "압량주",
+			"en": "Aryang-ju",
+			"hanja": "押梁州",
+			"lon": 128.6,
+			"lat": 35.55,
+			"km": 70,
+			"until": 676,
+			"sure": "record",
+			"note": "The lower province moved to Aryang (Gyeongsan) in 642, with Kim Yushin as its governor."
+		},
+		{
+			"id": "sl-han",
+			"polity": "silla",
+			"ko": "한산주",
+			"en": "Hansan-ju",
+			"hanja": "漢山州",
+			"lon": 127.2,
+			"lat": 37.4,
+			"km": 75,
+			"until": 676,
+			"sure": "record",
+			"note": "The Han basin, taken in 553: Silla’s window on the Yellow Sea and the road to Tang."
+		},
+		{
+			"id": "sl-usu",
+			"polity": "silla",
+			"ko": "우수주",
+			"en": "Usu-ju",
+			"hanja": "牛首州",
+			"lon": 127.85,
+			"lat": 37.85,
+			"km": 65,
+			"until": 676,
+			"sure": "record",
+			"note": "Set up at Chuncheon in 637."
+		},
+		{
+			"id": "sl-haseo",
+			"polity": "silla",
+			"ko": "하서주",
+			"en": "Haseo-ju",
+			"hanja": "河西州",
+			"lon": 128.85,
+			"lat": 37.6,
+			"km": 65,
+			"until": 676,
+			"sure": "record",
+			"note": "The east coast at Gangneung, set up in 639."
+		}
+	],
+	"zones": [
+		{
+			"id": "gaya",
+			"from": 532,
+			"color": "#6656d8",
+			"ring": [
+				[128, 35],
+				[128.55, 34.9],
+				[129.1, 35.1],
+				[129.1, 35.5],
+				[128.85, 35.8],
+				[128.4, 36.05],
+				[127.95, 36],
+				[127.7, 35.6]
+			]
+		},
+		{
+			"id": "han",
+			"from": 551,
+			"color": "#22a59a",
+			"ring": [
+				[126.5, 37],
+				[127.4, 36.85],
+				[128, 36.85],
+				[128.6, 37.05],
+				[128.55, 37.55],
+				[128.1, 38],
+				[127.3, 38.1],
+				[126.6, 37.85]
+			]
+		}
+	],
+	"bu": [
+		{
+			"id": "gg-nae",
+			"color": "#8a1218",
+			"tribe": {
+				"en": "Gyeru Bu",
+				"ko": "계루부",
+				"hanja": "桂婁部"
+			},
+			"dir": {
+				"en": "Inner Commandery",
+				"ko": "내부",
+				"hanja": "內部"
+			},
+			"note": "The royal Gyeru lineage’s bu, the Yellow or Central bu (Sanguo zhi: the kingship passed from the Sono to the Gyeru). Its ground is the court’s own: the Yalu’s middle basin round Gungnae while the court sat there, reaching west over the Hun river to take in Onyeosan (오녀산, Five Maidens Mountain), where Jumong built the first fortress, Holbon (record: Samguk Sagi; INVENTION: where the line runs); then a rough pentagon round Pyongyang after Jangsu moved south in 427 (record): the Taedong basin, the Yalu’s middle land and the Western commandery’s east, reaching north-west over the Hun to Onyeosan, the royal house’s first seat (INVENTION: the pentagon’s lines).",
+			"phases": [
+				{
+					"from": 53,
+					"to": 426,
+					"seat": {
+						"en": "Gungnae",
+						"ko": "국내성",
+						"lon": 126.18,
+						"lat": 41.12,
+						"sure": "record"
+					},
+					"label": [126.1, 41.5],
+					"ring": [
+						[125.15, 41.9],
+						[126.6, 41.9],
+						[126.6, 40.95],
+						[125.15, 40.95]
+					]
+				},
+				{
+					"from": 427,
+					"to": 668,
+					"seat": {
+						"en": "Pyongyang",
+						"ko": "평양성",
+						"lon": 125.75,
+						"lat": 39.02,
+						"sure": "record"
+					},
+					"label": [125.95, 39.55],
+					"ring": [
+						[123.8, 38.7],
+						[124.6, 40.9],
+						[125.2, 41.7],
+						[126, 41],
+						[127.2, 41.45],
+						[127.25, 40.6],
+						[127.15, 39.7],
+						[127.4, 39.15]
+					]
+				}
+			]
+		},
+		{
+			"id": "gg-seo",
+			"color": "#e0717c",
+			"tribe": {
+				"en": "Sono Bu",
+				"ko": "소노부",
+				"hanja": "消奴部"
+			},
+			"dir": {
+				"en": "Western Commandery",
+				"ko": "서부",
+				"hanja": "西部"
+			},
+			"note": "The old royal line before the Gyeru (Sanguo zhi), placed on the upper Hun river, west of Holbon (the first capital on Onyeosan, which the Inner bu holds), and from 404, when Gwanggaeto took Liaodong, out to the Liao: Yodong and Ansi, the fortresses that face China.",
+			"phases": [
+				{
+					"from": 53,
+					"to": 403,
+					"seat": {
+						"en": "Upper Hun river",
+						"ko": "혼강 상류",
+						"lon": 124.85,
+						"lat": 41.5,
+						"sure": "invention"
+					},
+					"label": [124.9, 41.6],
+					"ring": [
+						[116, 47],
+						[125, 47],
+						[125, 42.4],
+						[125.15, 41.9],
+						[125.15, 40.95],
+						[124.6, 40.3],
+						[124.3, 39.6],
+						[116, 37]
+					]
+				},
+				{
+					"from": 404,
+					"to": 668,
+					"seat": {
+						"en": "Yodong",
+						"ko": "요동성",
+						"lon": 123.17,
+						"lat": 41.27,
+						"sure": "record"
+					},
+					"label": [123, 40.85],
+					"ring": [
+						[116, 37],
+						[116, 47],
+						[124, 47],
+						[124, 43.5],
+						[124.4, 42.5],
+						[124.9, 41.7],
+						[124.6, 40.9],
+						[124.5, 40.15],
+						[124.3, 39.6]
+					]
+				}
+			]
+		},
+		{
+			"id": "gg-buk",
+			"color": "#4e0c18",
+			"tribe": {
+				"en": "Jeollo Bu",
+				"ko": "절노부",
+				"hanja": "絶奴部"
+			},
+			"dir": {
+				"en": "Northern Commandery",
+				"ko": "북부",
+				"hanja": "北部"
+			},
+			"note": "The queens’ lineage (Sanguo zhi: the kings took their wives from the Jeollo). Placed north of the Yalu: Sinseong guarding the Hun valley while the court sat at Gungnae, then Gungnae itself, the old capital and a second capital, with the Buyeo plain behind it after 494.",
+			"phases": [
+				{
+					"from": 53,
+					"to": 426,
+					"seat": {
+						"en": "Sinseong",
+						"ko": "신성",
+						"lon": 123.9,
+						"lat": 41.9,
+						"sure": "approx"
+					},
+					"label": [126.2, 42.7],
+					"ring": [
+						[125, 47],
+						[128.8, 47],
+						[127.6, 43.5],
+						[126.6, 41.9],
+						[125.15, 41.9],
+						[125, 42.4]
+					]
+				},
+				{
+					"from": 427,
+					"to": 668,
+					"seat": {
+						"en": "Gungnae",
+						"ko": "국내성",
+						"lon": 126.18,
+						"lat": 41.12,
+						"sure": "record"
+					},
+					"label": [126, 42.55],
+					"ring": [
+						[124.6, 40.9],
+						[124.9, 41.7],
+						[124.4, 42.5],
+						[124, 43.5],
+						[124, 47],
+						[129.2, 47],
+						[128.8, 45.5],
+						[128.4, 44],
+						[128.6, 42.8],
+						[128.1, 41.95],
+						[127.2, 41.45],
+						[126, 41],
+						[125.2, 41.7]
+					]
+				}
+			]
+		},
+		{
+			"id": "gg-dong",
+			"color": "#d4472a",
+			"tribe": {
+				"en": "Sunno Bu",
+				"ko": "순노부",
+				"hanja": "順奴部"
+			},
+			"dir": {
+				"en": "Eastern Commandery",
+				"ko": "동부",
+				"hanja": "東部"
+			},
+			"note": "The Old Book of Tang makes Yeon Gesomun’s house great men of the Eastern Bu. Placed east of the Nangnim range and Taebek: the old Okjeo coast and the Tumen, seated on Chaekseong (柵城, by Hunchun), which Taejo visited in 98 (record).",
+			"phases": [
+				{
+					"from": 53,
+					"to": 426,
+					"seat": {
+						"en": "Chaekseong",
+						"ko": "책성",
+						"lon": 130.37,
+						"lat": 42.87,
+						"sure": "approx"
+					},
+					"label": [129.3, 42],
+					"ring": [
+						[126.6, 41.9],
+						[127.6, 43.5],
+						[128.8, 47],
+						[135, 47],
+						[135, 38.5],
+						[128, 38.6],
+						[127.4, 40.4],
+						[126.6, 40.95]
+					]
+				},
+				{
+					"from": 427,
+					"to": 668,
+					"seat": {
+						"en": "Chaekseong",
+						"ko": "책성",
+						"lon": 130.37,
+						"lat": 42.87,
+						"sure": "approx"
+					},
+					"label": [129.5, 42.1],
+					"ring": [
+						[128.1, 41.95],
+						[128.6, 42.8],
+						[128.4, 44],
+						[128.8, 45.5],
+						[129.2, 47],
+						[135, 47],
+						[135, 38.5],
+						[128, 38.6],
+						[127.4, 39.15],
+						[127.15, 39.7],
+						[127.25, 40.6],
+						[127.2, 41.45]
+					]
+				}
+			]
+		},
+		{
+			"id": "gg-nam",
+			"color": "#b81e30",
+			"tribe": {
+				"en": "Gwanno Bu",
+				"ko": "관노부",
+				"hanja": "灌奴部"
+			},
+			"dir": {
+				"en": "Southern Commandery",
+				"ko": "남부",
+				"hanja": "南部"
+			},
+			"note": "Placed south of the Yalu: the Jagang hills while the court sat at Gungnae, the old Lelang ground round Pyongyang once Micheon took it in 313, and after 427 Hwanghae, seated on Goguryeo’s own Hanseong (漢城, Jaeryeong, not Baekje’s at Seoul), the third of the Three Capitals. It held the Han basin from 475 until 551–553.",
+			"phases": [
+				{
+					"from": 53,
+					"to": 312,
+					"seat": {
+						"en": "Ganggye (reading)",
+						"ko": "강계",
+						"lon": 126.6,
+						"lat": 40.97,
+						"sure": "invention"
+					},
+					"label": [126.2, 40.5],
+					"ring": [
+						[124.3, 39.6],
+						[124.6, 40.3],
+						[125.15, 40.95],
+						[126.6, 40.95],
+						[127.4, 40.4],
+						[128, 38.6],
+						[131, 35],
+						[124, 35],
+						[123.5, 38.5]
+					]
+				},
+				{
+					"from": 313,
+					"to": 426,
+					"seat": {
+						"en": "Pyongyang",
+						"ko": "평양",
+						"lon": 125.75,
+						"lat": 39.02,
+						"sure": "approx"
+					},
+					"label": [125.9, 39.5],
+					"ring": [
+						[124.3, 39.6],
+						[124.6, 40.3],
+						[125.15, 40.95],
+						[126.6, 40.95],
+						[127.4, 40.4],
+						[128, 38.6],
+						[131, 35],
+						[124, 35],
+						[123.5, 38.5]
+					]
+				},
+				{
+					"from": 427,
+					"to": 668,
+					"seat": {
+						"en": "Hanseong",
+						"ko": "한성",
+						"lon": 125.55,
+						"lat": 38.4,
+						"sure": "approx"
+					},
+					"label": [126.4, 38.25],
+					"ring": [
+						[123.8, 38.7],
+						[127.4, 39.15],
+						[128, 38.6],
+						[131, 35],
+						[124, 35]
+					]
+				}
+			]
+		}
+	]
+}
