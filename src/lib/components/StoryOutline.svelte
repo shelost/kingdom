@@ -6,12 +6,12 @@
 	import { filterNsfw } from '$lib/nsfwUi.svelte';
 	import { resolve } from '$app/paths';
 	import { episodeCount, heroStill } from '$lib/outlines';
-	import { CYCLE_SHELF, SAMHAN_CYCLE } from '$lib/stories';
 	import { EPISODE_KIND_META } from '$lib/episodeKindMeta';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 	import type { Lore, Note, Outline, Person, RenderedMap, Still, Verdict } from '$lib/outlines/types';
 
-	let { outline, maps = [] }: { outline: Outline; maps?: RenderedMap[] } = $props();
+	/** `of` is the story this is a book of, when it is one of several. */
+	let { outline, of, maps = [] }: { outline: Outline; of?: { slug: string; title: string; ko: string }; maps?: RenderedMap[] } = $props();
 
 	const hero = $derived(heroStill(outline));
 	const stills = $derived(filterNsfw(outline.images));
@@ -149,8 +149,8 @@
 
 	<div class="layout">
 		<nav class="toc" aria-label="Outline sections">
-			{#if outline.shelf === CYCLE_SHELF}
-				<a class="back" href={resolve('/stories/samhan-cycle')}>{plateTab(`← ${SAMHAN_CYCLE.title}`, `← ${SAMHAN_CYCLE.ko}`)}</a>
+			{#if of}
+				<a class="back" href={resolve('/stories/[slug]', { slug: of.slug })}>{plateTab(`← ${of.title}`, `← ${of.ko}`)}</a>
 			{:else}
 				<a class="back" href={resolve('/stories')}>{plateTab('← All stories', '← 모든 이야기')}</a>
 			{/if}

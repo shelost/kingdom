@@ -19,6 +19,7 @@ import { ART } from '$lib/games/art';
 import { GAMES, gameById, gameHref } from '$lib/games/catalog';
 import { NSFW_QUERY } from '$lib/nsfwUi.svelte';
 import { OUTLINES, outlineBySlug } from '$lib/outlines';
+import { SAGAS, sagaBySlug } from '$lib/stories';
 import { byId, KINGDOMS, PROFILES, type Person } from '$lib/people';
 import { entryPlace } from '$lib/places';
 import { EP_QUERY, episodeQueryId, episodes, resolveEpisodeIndex, type EpisodeRef } from '$lib/reading.svelte';
@@ -387,6 +388,16 @@ function profileShare(p: Person): Share {
 /* ————— stories and games ————— */
 
 function storyPlan(slug: string): CardPlan | null {
+	const saga = sagaBySlug(slug);
+	if (saga)
+		return {
+			kicker: `${saga.books.length} books`,
+			title: saga.title,
+			korean: saga.ko,
+			line: sentence(saga.line, 150),
+			color: saga.books[0].accent,
+			art: saga.face && withoutCacheKey(saga.face.src)
+		};
 	const o = outlineBySlug(slug);
 	if (!o) return null;
 	const still = o.images.find((s) => !s.nsfw && s.kind === 'poster') ?? o.images.find((s) => !s.nsfw);
@@ -474,11 +485,11 @@ export function shareFor(url: URL, head: PageHead = {}): Share {
 	const story = path.match(/^\/stories\/([^/]+)$/);
 	if (story) {
 		const plan = storyPlan(story[1]);
-		const o = outlineBySlug(story[1]);
+		const o = sagaBySlug(story[1]) ?? outlineBySlug(story[1]);
 		if (plan && o) {
 			return {
 				title: `${both(o.title, o.ko)} · Stories`,
-				description: sentence(o.logline) || SITE_DESCRIPTION,
+				description: sentence('line' in o ? o.line : o.logline) || SITE_DESCRIPTION,
 				path,
 				card: cardPath('story', o.slug, plan),
 				cardAlt: `${both(o.title, o.ko)}: a story from ${SITE_NAME}`,
@@ -607,7 +618,7 @@ export function sitemapPaths(): string[] {
 	const pages = SITE_LINKS.filter((l) => l.group !== 'studio' && l.href !== '/inspo' && l.href !== READ_PATH && indexable(l.href)).map((l) => l.href);
 	const read = episodes.filter((ep) => ep.kind === 'entry').map((ep) => `${READ_PATH}?${EP_QUERY}=${encodeURIComponent(episodeQueryId(ep))}`);
 	const wiki = PROFILES.filter((p) => !p.retired).map((p) => `/wiki?id=${encodeURIComponent(p.id)}`);
-	const stories = ['/stories/samhan-cycle', ...OUTLINES.map((o) => `/stories/${o.slug}`)];
+	const stories = [...SAGAS, ...OUTLINES].map((o) => `/stories/${o.slug}`);
 	const games = GAMES.filter((g) => g.status === 'ready').map((g) => gameHref(g));
 	return [...new Set([...pages, READ_PATH, ...read, ...stories, ...games, '/about', '/privacy', '/support', ...wiki])];
 }

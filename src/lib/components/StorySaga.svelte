@@ -1,39 +1,36 @@
+<!-- A story told over several books: its books, and the rooms of its world where it has them. -->
 <script lang="ts">
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import StoryFace from '$lib/components/StoryFace.svelte';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 	import { staticAsset } from '$lib/staticAsset.svelte';
-	import { SAMHAN_CYCLE as cycle, STORIES } from '$lib/stories';
+	import type { Saga } from '$lib/stories';
 
-	const face = STORIES[0].face;
-	const episodes = cycle.books.reduce((n, b) => n + b.episodes, 0);
+	let { saga }: { saga: Saga } = $props();
+
+	const episodes = $derived(saga.books.reduce((n, b) => n + b.episodes, 0));
 </script>
 
-<svelte:head>
-	<title>{plateTab(cycle.title, cycle.ko)} · {plateTab('Stories', '이야기')} · {plateTab('King for All', '삼한왕검')}</title>
-	<meta name="description" content={plateTab(cycle.line, cycle.lineKo)} />
-</svelte:head>
-
-<main class="cycle">
+<main class="saga">
 	<SiteNavSpace />
 	<a class="back" href="/stories">{plateTab('← All stories', '← 모든 이야기')}</a>
 
 	<header>
-		<StoryFace {face} size={104} />
+		<StoryFace face={saga.face} size={104} />
 		<div>
 			<h1>
-				{reading.lang === 'ko' ? cycle.ko : cycle.title}
-				{#if reading.lang === 'both'}<span class="ko" lang="ko">{cycle.ko}</span>{/if}
+				{reading.lang === 'ko' ? saga.ko : saga.title}
+				{#if reading.lang === 'both'}<span class="ko" lang="ko">{saga.ko}</span>{/if}
 			</h1>
-			<p>{plateTab(cycle.line, cycle.lineKo)}</p>
-			<p class="count">{plateTab(`${cycle.books.length} books · ${episodes} episodes`, `책 ${cycle.books.length}권 · ${episodes}편`)}</p>
+			<p>{plateTab(saga.line, saga.lineKo)}</p>
+			<p class="count">{plateTab(`${saga.books.length} books · ${episodes} episodes`, `책 ${saga.books.length}권 · ${episodes}편`)}</p>
 		</div>
 	</header>
 
 	<section aria-labelledby="books">
 		<h2 id="books">{plateTab('Books', '책')}</h2>
 		<ul class="books">
-			{#each cycle.books as b (b.id)}
+			{#each saga.books as b (b.id)}
 				<li style:--accent={b.accent}>
 					<a href={b.href}>
 						{#if b.cover}<img src={staticAsset(b.cover.src)} alt={b.cover.alt} loading="lazy" style:object-position="50% {b.cover.at ?? 28}%" />{/if}
@@ -49,23 +46,25 @@
 		</ul>
 	</section>
 
-	<section aria-labelledby="world">
-		<h2 id="world">{plateTab('Its world', '이 세계')}</h2>
-		<ul class="rooms">
-			{#each cycle.rooms as r (r.href)}
-				<li>
-					<a href={r.href}>
-						<span class="material-symbols-outlined" aria-hidden="true">{r.icon}</span>
-						{plateTab(r.en, r.ko)}
-					</a>
-				</li>
-			{/each}
-		</ul>
-	</section>
+	{#if saga.rooms}
+		<section aria-labelledby="world">
+			<h2 id="world">{plateTab('Its world', '이 세계')}</h2>
+			<ul class="rooms">
+				{#each saga.rooms as r (r.href)}
+					<li>
+						<a href={r.href}>
+							<span class="material-symbols-outlined" aria-hidden="true">{r.icon}</span>
+							{plateTab(r.en, r.ko)}
+						</a>
+					</li>
+				{/each}
+			</ul>
+		</section>
+	{/if}
 </main>
 
 <style lang="scss">
-	.cycle {
+	.saga {
 		min-height: 100dvh;
 		max-width: 68rem;
 		margin-inline: auto;

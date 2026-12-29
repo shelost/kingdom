@@ -10,8 +10,8 @@
 	<meta
 		name="description"
 		content={plateTab(
-			'Every story as a card: the Samhan Cycle, which is all of Korea’s history, then China, Persia, the steppe, Israel and Silicon Valley.',
-			'모든 이야기를 한눈에. 한국의 역사 전체인 삼한록, 그리고 중국, 페르시아, 초원, 이스라엘, 실리콘밸리.'
+			'Every story as a card: Samhan, all of Korea’s history; Huaxia, China’s; YHWH, the Bible’s; then Persia, the steppe and Silicon Valley.',
+			'모든 이야기를 한눈에. 한국의 역사 전체인 삼한, 중국의 화하, 성경의 야훼, 그리고 페르시아, 초원, 실리콘밸리.'
 		)}
 	/>
 </svelte:head>

@@ -4,7 +4,7 @@ export const kings: Outline = {
 	slug: 'kings',
 	title: 'Kingdom of the Lord',
 	ko: '여호와의 나라',
-	shelf: 'Israel',
+	shelf: 'YHWH',
 	tagline: 'Solomon to the fall of Jerusalem · two kingdoms, forty kings, the prophets who hated them, and the memory of everything before them, back to the first light',
 	era: 'Iron Age Israel and Judah',
 	years: 'c. 970–561 BC',

@@ -1,5 +1,5 @@
 ---
-title: The Samhan Cycle: the seven eras, beside Tolkien's legendarium
+title: Samhan: the seven eras, beside Tolkien's legendarium
 korean: 일곱 시대
 eyebrow: Our whole mythos in one table, with name candidates
 order: 14
@@ -51,7 +51,7 @@ Tolkien's own work has a name for the whole (*the legendarium*) and for its book
 | Candidate | Korean | Why |
 |---|---|---|
 | **The Bonpuri of the Gap** | 틈의 본풀이 | A *bonpuri* is the shaman telling of a god's origin; this is the book of origins in our own form. The Gap is its first act. **Recommended for the book of eras 1 to 5.** |
-| **The Samhan Cycle** | 삼한록 | Plain, scholarly, like "the Matter of Britain". Safe name for the whole. |
+| **Samhan** (first as The Samhan Cycle) | 삼한 | Plain, scholarly, like "the Matter of Britain". Safe name for the whole. |
 | **The Great Bonpuri** | 대본풀이 | Same root, grander; sets all seven eras as one telling. |
 | **The Wanggeom Cycle** | 왕검록 | Ties to the title and to the prologue song (see [The Song of the Wanggeom](../story/wanggeom-song.md)). |
 | **Samhanji** | 삼한지 | Echoes 三國志 (*Romance of the Three Kingdoms*), a stated inspiration. Honest about the genre, less about myth. |
@@ -59,7 +59,7 @@ Tolkien's own work has a name for the whole (*the legendarium*) and for its book
 | **Gaebyeok** | 개벽 | The Korean word for the world's opening. Good for eras 1 and 2 only. |
 | **King for All** | 삼한왕검 | Already the project's title. **Recommended for the whole**, with era 7 as its last book. |
 
-**Chosen (CANON, Heewon, 2026-12-29):** the whole is **The Samhan Cycle**, renamed from the Bonpuri Cycle (the name since 2026-12-09), and it is one story: "the entire korean history saga is one story". Its books run past era 7: King for All, King for All Shores, Kingmaker, Breaking and Seed (`src/lib/stories.ts`, page `/stories/samhan-cycle`). The site uses 삼한록 in Korean, from the table above; Heewon has not confirmed it. 삼한왕검 / King for All stays the title of the story proper, era 6 onward. The other candidates stay below as the record of the options.
+**Chosen (CANON, Heewon, 2026-12-29):** the whole is **Samhan**: "rename the stories to Samhan and Huaxia (for all the chinese ones) and YHWH for the bible ones". It was the Bonpuri Cycle from 2026-12-09 and, for part of 2026-12-29, the Samhan Cycle; it is one story: "the entire korean history saga is one story". Its books run past era 7: King for All, King for All Shores, Kingmaker, Breaking and Seed. **Huaxia** holds Spring & Autumn, Overlord and Founders; **YHWH** holds Judges, Lord and Shepherd and Kingdom of the Lord (`src/lib/stories.ts`, pages `/stories/samhan`, `/stories/huaxia`, `/stories/yhwh`). The Korean names on the site, 삼한, 화하 and 야훼, are not yet confirmed by Heewon. 삼한왕검 / King for All stays the title of the story proper, era 6 onward. The other candidates stay above as the record of the options.
 
 ## Where it lives
 

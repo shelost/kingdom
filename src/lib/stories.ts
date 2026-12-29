@@ -1,14 +1,11 @@
 /**
- * Every story, one card each (`/stories`). All of Korea's history is a single story, the Samhan
- * Cycle (Heewon, 2026-12-29): its books, from King for All to Seed, stand on its own page
- * (`/stories/samhan-cycle`). Every other story opens straight into its outline.
+ * Every story, one card each (`/stories`). Three stories are told over several books (Heewon,
+ * 2026-12-29): Samhan, all of Korea's history; Huaxia, the Chinese ones; YHWH, the Bible. Each has a
+ * page of its own (`/stories/samhan`). The rest open straight into their outline.
  */
 import { EPISODE_TOTAL } from '$lib/episodeDirectory';
 import { episodeCount, heroStill, OUTLINES } from '$lib/outlines';
 import type { Outline } from '$lib/outlines/types';
-
-/** The outlines' shelf whose books together make the Samhan Cycle. */
-export const CYCLE_SHELF = 'Samhan';
 
 export type StoryCard = {
 	slug: string;
@@ -69,58 +66,102 @@ const bookOf = (o: Outline): StoryBook => {
 	};
 };
 
-export const SAMHAN_CYCLE = {
-	slug: 'samhan-cycle',
-	title: 'The Samhan Cycle',
-	ko: '삼한록',
-	line: 'Korea’s whole history as one story, from the first gods to a teacher who died in 1989.',
-	lineKo: '태초의 신들부터 1989년에 떠난 한 스승까지, 한국의 역사 전체를 하나의 이야기로.',
-	books: [
-		{
-			id: 'king-for-all',
-			title: 'King for All',
-			ko: '삼한왕검',
-			tagline: 'The chronicle, from the myths through the unification wars.',
-			taglineKo: '신화에서 통일 전쟁까지의 연대기.',
-			years: 'The myths – 698',
-			episodes: EPISODE_TOTAL,
-			href: '/books',
-			accent: '#9a2b3a',
-			cover: { src: '/album_sunduk.png', alt: 'Queen Sunduk under the title 삼한왕검', at: 4 }
-		},
-		...OUTLINES.filter((o) => o.shelf === CYCLE_SHELF).map(bookOf)
-	] as StoryBook[],
-	/** The rooms of its world. */
-	rooms: [
-		{ href: '/wiki', en: 'Wiki', ko: '위키', icon: 'menu_book' },
-		{ href: '/map', en: 'Map', ko: '지도', icon: 'map' },
-		{ href: '/stage', en: '3D halls', ko: '3D 전시관', icon: 'view_in_ar' },
-		{ href: '/timeline', en: 'Timeline', ko: '연표', icon: 'view_timeline' },
-		{ href: '/characters', en: 'Characters', ko: '인물 관계도', icon: 'hub' },
-		{ href: '/images', en: 'Images', ko: '그림', icon: 'photo_library' }
-	]
-} as const;
+/** A story told over several books. Its books are the outlines filed on the shelf of the same name. */
+export type Saga = {
+	slug: string;
+	title: string;
+	ko: string;
+	line: string;
+	lineKo: string;
+	face: StoryCard['face'];
+	books: StoryBook[];
+	/** The rooms of its world, where it has them. */
+	rooms?: { href: string; en: string; ko: string; icon: string }[];
+};
+
+const booksOf = (shelf: string) => OUTLINES.filter((o) => o.shelf === shelf).map(bookOf);
+const faceOf = (slug: string): StoryCard['face'] => {
+	const still = heroStill(OUTLINES.find((o) => o.slug === slug)!);
+	return still && { src: still.src, ...(FACES[slug] ?? { at: [50, 40], zoom: 1.5 }) };
+};
+
+export const SAGAS: Saga[] = [
+	{
+		slug: 'samhan',
+		title: 'Samhan',
+		ko: '삼한',
+		line: 'Korea’s whole history as one story, from the first gods to a teacher who died in 1989.',
+		lineKo: '태초의 신들부터 1989년에 떠난 한 스승까지, 한국의 역사 전체를 하나의 이야기로.',
+		face: { src: '/album_sunduk.png', at: [44, 32], zoom: 2.6 },
+		books: [
+			{
+				id: 'king-for-all',
+				title: 'King for All',
+				ko: '삼한왕검',
+				tagline: 'The chronicle, from the myths through the unification wars.',
+				taglineKo: '신화에서 통일 전쟁까지의 연대기.',
+				years: 'The myths – 698',
+				episodes: EPISODE_TOTAL,
+				href: '/books',
+				accent: '#9a2b3a',
+				cover: { src: '/album_sunduk.png', alt: 'Queen Sunduk under the title 삼한왕검', at: 4 }
+			},
+			...booksOf('Samhan')
+		],
+		rooms: [
+			{ href: '/wiki', en: 'Wiki', ko: '위키', icon: 'menu_book' },
+			{ href: '/map', en: 'Map', ko: '지도', icon: 'map' },
+			{ href: '/stage', en: '3D halls', ko: '3D 전시관', icon: 'view_in_ar' },
+			{ href: '/timeline', en: 'Timeline', ko: '연표', icon: 'view_timeline' },
+			{ href: '/characters', en: 'Characters', ko: '인물 관계도', icon: 'hub' },
+			{ href: '/images', en: 'Images', ko: '그림', icon: 'photo_library' }
+		]
+	},
+	{
+		slug: 'huaxia',
+		title: 'Huaxia',
+		ko: '화하',
+		line: 'China as one story, from the first hegemon of the Spring and Autumn to the founding of the Qing.',
+		lineKo: '춘추의 첫 패자부터 청나라의 건국까지, 중국의 역사를 하나의 이야기로.',
+		face: faceOf('chunchu'),
+		books: booksOf('Huaxia')
+	},
+	{
+		slug: 'yhwh',
+		title: 'YHWH',
+		ko: '야훼',
+		line: 'The Bible’s history as one story, from the death of Moses to the exile in Babylon.',
+		lineKo: '모세의 죽음부터 바빌론 유수까지, 성경의 역사를 하나의 이야기로.',
+		face: faceOf('kings'),
+		books: booksOf('YHWH')
+	}
+];
+
+export const sagaBySlug = (slug: string) => SAGAS.find((s) => s.slug === slug);
+/** The story an outline is a book of, when it is one of several. */
+export const sagaOf = (o: Outline) => SAGAS.find((s) => s.title === o.shelf);
 
 export const STORIES: StoryCard[] = [
-	{
-		slug: SAMHAN_CYCLE.slug,
-		title: SAMHAN_CYCLE.title,
-		ko: SAMHAN_CYCLE.ko,
-		when: `${SAMHAN_CYCLE.books.length} books`,
-		whenKo: `책 ${SAMHAN_CYCLE.books.length}권`,
-		href: `/stories/${SAMHAN_CYCLE.slug}`,
-		face: { src: '/album_sunduk.png', at: [44, 32], zoom: 2.6 }
-	},
-	...OUTLINES.filter((o) => o.shelf !== CYCLE_SHELF).map((o): StoryCard => {
-		const still = heroStill(o);
-		return {
+	...SAGAS.map(
+		(s): StoryCard => ({
+			slug: s.slug,
+			title: s.title,
+			ko: s.ko,
+			when: `${s.books.length} books`,
+			whenKo: `책 ${s.books.length}권`,
+			href: `/stories/${s.slug}`,
+			face: s.face
+		})
+	),
+	...OUTLINES.filter((o) => !sagaOf(o)).map(
+		(o): StoryCard => ({
 			slug: o.slug,
 			title: o.title,
 			ko: o.ko,
 			when: o.years,
 			whenKo: o.years,
 			href: `/stories/${o.slug}`,
-			face: still && { src: still.src, ...(FACES[o.slug] ?? { at: [50, 40], zoom: 1.5 }) }
-		};
-	})
+			face: faceOf(o.slug)
+		})
+	)
 ];
