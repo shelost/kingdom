@@ -57,7 +57,7 @@ export default defineConfig({
 	},
 	test: {
 		// Only the app's own tests (not agent worktrees under .claude/).
-		include: ['src/**/*.test.ts'],
+		include: ['{src,ovid}/**/*.test.ts'],
 		// Tests see a stylesheet as an empty string, even one read with `?raw`. The share cards
 		// read these two for the characters each face holds, so the tests get their real text.
 		css: { include: [/stele-font\.css/, /noto-serif-kr\/700\.css/] }
