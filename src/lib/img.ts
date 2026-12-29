@@ -178,13 +178,13 @@ function bucketPath(src: string): string | null {
 }
 
 /**
- * A bucket picture sized for a wall of tiles: on the live site a `srcset` of small AVIF/WebP copies
+ * A bucket picture (or a concept picture the site holds itself) sized for a wall of tiles: on the live site a `srcset` of small AVIF/WebP copies
  * made by Vercel's optimizer from the Cloudflare original (some 20–60 KB, not 300 KB–2 MB), so a
  * wall of 120 tiles is a few MB, not 70. In dev, and for anything not in a bucket, the original.
  * The lightbox keeps the whole original.
  */
 export function wallImg(src: string, sizes: string, widths: readonly number[] = [256, 384, 640, 828]): { src: string; srcset?: string; sizes?: string } {
-	const path = vercelImageCdn() ? bucketPath(src) : null;
+	const path = vercelImageCdn() ? (bucketPath(src) ?? (src.startsWith('/concept/') ? src : null)) : null;
 	if (!path) return { src };
 	const ws = [...new Set(widths.map(snapLocalWidth))].sort((x, y) => x - y);
 	const at = (w: number) => `/_vercel/image?url=${encodeURIComponent(path)}&w=${w}&q=70`;
