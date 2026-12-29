@@ -99,7 +99,9 @@
 			requestAnimationFrame(() => {
 				if (!logEl || !lastTurnEl) return;
 				measure();
-				logEl.scrollTo({ top: Math.max(0, lastTurnEl.offsetTop - 16), behavior: first ? 'instant' : 'smooth' });
+				/* It stops below the page's header, where the first question stands. */
+				const head = parseFloat(getComputedStyle(logEl).paddingTop);
+				logEl.scrollTo({ top: Math.max(0, lastTurnEl.offsetTop - head), behavior: first ? 'instant' : 'smooth' });
 			})
 		);
 	});
