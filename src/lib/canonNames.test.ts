@@ -13,7 +13,7 @@ const BANNED = [
 	{ say: '태백', rx: /백두(?!대간)|白頭|장백|長白/g }
 ];
 
-const ROOTS = ['src', 'docs'];
+const ROOTS = ['src', 'docs', 'worlds'];
 const KINDS = /\.(?:ts|svelte|json|md)$/;
 const SELF = join('src', 'lib', 'canonNames.test.ts');
 // the note that states the rule has to name what it bans
