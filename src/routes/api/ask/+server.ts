@@ -159,7 +159,10 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	while (messages.length > 1 && total > MAX_HISTORY_CHARS) total -= messages.shift()!.content.length;
 
 	const list = providers();
-	if (!list.length) error(503, 'Set OPENAI_API_KEY or OPENROUTER_API_KEY');
+	if (!list.length) {
+		console.error('The guide has no key: set OPENAI_API_KEY or OPENROUTER_API_KEY');
+		error(503, body.lang === 'ko' ? `${GUIDE.name.ko}는 아직 대답할 수 없어요.` : `${GUIDE.name.en} can't answer yet.`);
+	}
 
 	const where = typeof body.page === 'string' ? body.page.slice(0, MAX_PAGE_CHARS) : '';
 	const lang = body.lang === 'ko' ? 'Korean' : 'English';
@@ -180,11 +183,11 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 				}
 			};
 			try {
-				let trace = buildTrace(found, [], Date.now() - t0);
+				let trace = buildTrace(found, [], Date.now() - t0, lang === 'Korean');
 				controller.enqueue(frame({ trace }));
 				const live = await Promise.race([askLive(found), new Promise<[]>((r) => setTimeout(() => r([]), LIVE_WAIT_MS))]);
 				if (signal.aborted) return close();
-				if (live.length) controller.enqueue(frame({ trace: (trace = buildTrace(found, live, Date.now() - t0)) }));
+				if (live.length) controller.enqueue(frame({ trace: (trace = buildTrace(found, live, Date.now() - t0, lang === 'Korean')) }));
 
 				const talk: ChatMessage[] = [{ role: 'system', content: askSystem(found, live, lang) }, ...messages];
 				const seen = new Set([...found.entries, ...found.notes, ...found.scenes, ...found.records].map((p) => p.id));
@@ -214,7 +217,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 						const queries = queriesOf(call);
 						const more = askAgain(queries, seen, lang);
 						talk.push({ role: 'tool', tool_call_id: call.id, content: more.text });
-						trace = lookedFurther(trace, queries, more.passages);
+						trace = lookedFurther(trace, queries, more.passages, lang === 'Korean');
 					}
 					controller.enqueue(frame({ trace }));
 				}

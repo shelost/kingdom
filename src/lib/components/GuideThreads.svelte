@@ -184,7 +184,7 @@
 			font-size: 1rem;
 		}
 		&:focus-within {
-			background: rgba(255, 255, 255, 0.11);
+			box-shadow: 0 0 0 1px var(--guide-lamp);
 		}
 	}
 

@@ -14,7 +14,12 @@
 	color-scheme: dark;
 }
 
-.guide :focus-visible {
+/* The box round a field lights up itself (GuideComposer, GuideThreads). */
+.guide :focus-visible:not(textarea, input) {
 	outline: 2px solid var(--guide-lamp);
 	outline-offset: 2px;
+}
+
+.guide :is(textarea, input):focus-visible {
+	outline: none;
 }

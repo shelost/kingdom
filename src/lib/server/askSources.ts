@@ -136,7 +136,8 @@ function wikiPassages(): Passage[] {
 			entry: p.id
 		};
 		const main: string[] = [`wiki id: ${p.id} · kind: ${kindOf(p)}${p.spoiler ? ' · SPOILER: this entry gives away a later turn' : ''}`];
-		if (names.length > 1) main.push(`Also called: ${names.slice(1).join(', ')}`);
+		const others = [...new Set(names)].filter((n) => n !== p.name);
+		if (others.length) main.push(`Also called: ${others.join(', ')}`);
 		const tail: string[] = [];
 		for (const { heading, text } of cutMarkdown(body)) {
 			const [head, sub] = heading.split(' › ');
@@ -419,7 +420,7 @@ function storyShelves(): { episodes: Episode[]; scenes: Passage[]; records: Pass
 				year: entry.year,
 				logline,
 				cast,
-				arc: `${ch.title}${ch.korean ? ` / ${ch.korean}` : ''}, ${ch.range}`,
+				arc: `${ch.title}${ch.korean ? ` / ${ch.korean}` : ''}${ch.range ? `, ${ch.range}` : ''}`,
 				card: [
 					`Episode: ${entry.title}${entry.subtitle ? ` / ${entry.subtitle}` : ''} · ?ep=${queryId} · year ${entry.year} · in ${ch.title}${ch.korean ? ` / ${ch.korean}` : ''}`,
 					logline && `Logline: ${logline}`,

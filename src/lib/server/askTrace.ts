@@ -139,31 +139,43 @@ export function refsFor(people: string[], episodes: string[]): GuideRefs {
 	return refs;
 }
 
+/** What a page is called in a list: an entry's own name, an episode's title, a note's heading. */
+function labelOf(p: Passage, ko: boolean): string {
+	const entry = p.entry ? byId.get(p.entry) : undefined;
+	const page = entry
+		? { en: entry.name, ko: entry.korean }
+		: p.episode && p.shelf === 'script'
+			? { en: findEpisode(p.episode)?.title, ko: findEpisode(p.episode)?.subtitle }
+			: {};
+	return (ko && page.ko) || page.en || p.title.split(' › ')[0];
+}
+
 /** One line for each page, however many of its passages were read. */
-function sourcesOf(passages: Passage[]): GuideSource[] {
+function sourcesOf(passages: Passage[], ko: boolean): GuideSource[] {
 	const seen = new Set<string>();
 	const out: GuideSource[] = [];
 	for (const p of passages) {
-		const key = p.href ?? p.parent ?? p.title;
+		const label = labelOf(p, ko);
+		const key = `${p.shelf === 'record' ? '' : (p.href ?? '')}|${label}`;
 		if (seen.has(key)) continue;
 		seen.add(key);
-		out.push({ label: p.parent ?? p.title, url: p.href, layer: p.shelf === 'record' ? 'record' : 'chronicle' });
+		out.push({ label, url: p.href, layer: p.shelf === 'record' ? 'record' : 'chronicle' });
 	}
 	return out;
 }
 
 function addSources(have: GuideSource[], more: GuideSource[]): GuideSource[] {
-	const known = new Set(have.map((s) => s.url ?? s.label));
-	return [...have, ...more.filter((s) => !known.has(s.url ?? s.label))];
+	const known = new Set(have.map((s) => `${s.url}|${s.label}`));
+	return [...have, ...more.filter((s) => !known.has(`${s.url}|${s.label}`))];
 }
 
 /** What was read for this question, as the reader sees it while the guide thinks and after. */
-export function buildTrace(found: AskFound, live: LiveRecord[], ms: number): GuideTrace {
+export function buildTrace(found: AskFound, live: LiveRecord[], ms: number, ko: boolean): GuideTrace {
 	const episodes = found.episodes.map((e) => e.queryId);
 	const here = found.focus.episode?.queryId;
 	if (here && !episodes.includes(here)) episodes.unshift(here);
 	const refs = refsFor(found.ids, episodes);
-	const sources = addSources(sourcesOf([...found.entries, ...found.notes, ...found.scenes, ...found.records]), [
+	const sources = addSources(sourcesOf([...found.entries, ...found.notes, ...found.scenes, ...found.records], ko), [
 		...live.map((r): GuideSource => ({ label: r.source, url: r.url, layer: 'record' }))
 	]);
 	const first = sources.slice(0, 3).map((s) => s.label);
@@ -176,7 +188,7 @@ export function buildTrace(found: AskFound, live: LiveRecord[], ms: number): Gui
 }
 
 /** The same trace after the guide has searched again in the middle of an answer. */
-export function lookedFurther(trace: GuideTrace, queries: string[], passages: Passage[]): GuideTrace {
+export function lookedFurther(trace: GuideTrace, queries: string[], passages: Passage[], ko: boolean): GuideTrace {
 	const more = refsFor([...new Set(passages.flatMap((p) => (p.entry ? [p.entry] : [])))].slice(0, 6), []);
 	const said = queries.join(', ');
 	return {
@@ -186,6 +198,6 @@ export function lookedFurther(trace: GuideTrace, queries: string[], passages: Pa
 		kin: { ...more.kin, ...trace.kin },
 		family: { ...more.family, ...trace.family },
 		steps: said ? [...trace.steps, { en: `Looking further: ${said}`, ko: `더 찾아보는 중: ${said}` }] : trace.steps,
-		sources: addSources(trace.sources, sourcesOf(passages))
+		sources: addSources(trace.sources, sourcesOf(passages, ko))
 	};
 }

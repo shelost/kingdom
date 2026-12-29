@@ -19,8 +19,9 @@ type Library = {
 
 const fold = (s: string) => foldText(s).replace(/\s+/g, ' ').trim();
 
-/** Entries whose name is also a plain word (Eat, Seed, Order): they count only when the words agree. */
+/** Entries whose name is also a plain word (Eat, Seed, Order): they count only alone, or written as a name. */
 const PLAIN = /^[a-z]{1,4}$/;
+const asName = (name: string, text: string) => new RegExp(`\\S\\s+["“‘']?${name[0].toUpperCase()}${name.slice(1)}\\b`).test(text);
 
 function build(workshop?: boolean): Library {
 	const { passages, episodes } = readSources(workshop);
@@ -122,7 +123,9 @@ export function readQuestion(latest: string, earlier = ''): AskQuery {
 	]);
 	const nameWords = new Set(words(`${spread} ${found.map((f) => f.name).join(' ')}`, true));
 	const rest = new Map([...query].filter(([w]) => !nameWords.has(w)));
-	return { words: query, rest, named: [...found, ...before].filter((f) => !PLAIN.test(f.name) || found.length === 1).map((f) => f.id) };
+	const all = [...found, ...before];
+	const named = all.filter((f) => !PLAIN.test(f.name) || all.length === 1 || asName(f.name, `${latest} ${earlier}`)).map((f) => f.id);
+	return { words: query, rest, named };
 }
 
 export type AskFindings = {

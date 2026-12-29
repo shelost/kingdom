@@ -221,6 +221,10 @@
 
 	.err {
 		margin: 0;
+		.large & {
+			margin-top: -2.7rem;
+			font-size: 1rem;
+		}
 		font-size: 0.88rem;
 		line-height: 1.5;
 		color: var(--guide-soft);
