@@ -1,0 +1,21 @@
+{
+	"id": "sword-lishiji-staff",
+	"name": "Staff of the Blue Dragon",
+	"korean": "청룡곤",
+	"hanja": "靑龍棍",
+	"title": "Four Great Weapons · 棍",
+	"entity": "sword",
+	"model": "dragon-staff",
+	"kingdom": "tang",
+	"tagline": "The staff, forefather of the hundred weapons — blue lacquer, a gold dragon the whole length, no edge and no point.",
+	"arc": "The fourth of the Four Great Weapons. The oldest general carries the oldest weapon. Under the Third Emperor he trades it for the Green Dragon crescent blade. INVENTION.",
+	"aliases": [
+		"Staff of the Blue Dragon",
+		"청룡곤",
+		"靑龍棍",
+		"Blue Dragon staff"
+	],
+	"owners": [
+		"lishiji"
+	]
+}

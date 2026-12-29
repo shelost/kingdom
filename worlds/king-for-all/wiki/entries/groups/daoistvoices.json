@@ -1,0 +1,20 @@
+{
+	"id": "daoistvoices",
+	"name": "Daoist Voices",
+	"korean": "도교의 입",
+	"title": "The mouth that imported the shelf",
+	"entity": "group",
+	"kingdom": "goguryeo",
+	"tagline": "Gesomun — Tang Daoism against the monk houses.",
+	"arc": "One Samhan name owns the import. Yeon Gesomun brings the Tang shelf into Pyongyang to starve the temples of prestige. The Gukmu stays. The Way does not hold.",
+	"aliases": [
+		"Daoist Voices",
+		"도교의 입",
+		"Daoist proponents"
+	],
+	"meta": {
+		"roster": [
+			"gesomun"
+		]
+	}
+}

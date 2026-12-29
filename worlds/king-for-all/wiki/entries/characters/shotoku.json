@@ -1,0 +1,30 @@
+{
+	"id": "shotoku",
+	"name": "Prince Shōtoku",
+	"korean": "쇼토쿠 태자",
+	"hanja": "聖德太子",
+	"title": "Prince of Wa",
+	"tags": [
+		"legends"
+	],
+	"kingdom": "yamato",
+	"born": 574,
+	"died": 622,
+	"gender": "m",
+	"avatar": "/ch_shotoku.png",
+	"tagline": "The East’s learned prince — a face the chronicle keeps for later.",
+	"quote": "The sea is a sutra. Read it from this side.",
+	"arc": "A Wa prince the chronicle has a face for. He does not walk into Jesang’s year.",
+	"voice": "Measured, courtly, a little amused at continent weather. Korean: slow 하오체.",
+	"aliases": [
+		"Prince Shōtoku",
+		"Shōtoku",
+		"Shotoku",
+		"쇼토쿠",
+		"쇼토쿠 태자",
+		"聖德太子"
+	],
+	"meta": {
+		"hue": "#e07a3a"
+	}
+}

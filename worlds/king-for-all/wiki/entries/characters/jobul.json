@@ -1,0 +1,28 @@
+{
+	"id": "jobul",
+	"name": "Jobul",
+	"korean": "조불",
+	"title": "Man of the northern tribe",
+	"kingdom": "goguryeo",
+	"gender": "m",
+	"avatar": "/ch_jobal.png",
+	"tagline": "Court shoes in the river mud. He had come to find a king.",
+	"quote": "Look again, he said. We already had.",
+	"arc": "Sent north-to-south by Changjori to find Dolgo’s son. He finds a burned man on a salt boat and will not take no.",
+	"voice": "Careful, a little too formal for a riverbank, and stubborn once he has bowed. Korean: 하옵니다 to the grandson, 하게체 to Sou.",
+	"events": [
+		{
+			"year": 300,
+			"label": "Finds Eulbul on the Biryu."
+		}
+	],
+	"aliases": [
+		"Jobul",
+		"Jobal",
+		"조불"
+	],
+	"tribe": "north",
+	"meta": {
+		"hue": "#7a7068"
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"id": "defectors",
+	"name": "The Defectors",
+	"korean": "귀순자들",
+	"title": "The ones who crossed over and stayed",
+	"entity": "group",
+	"kingdom": "other",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/grp_defectors.jpg?v=1794205157759",
+	"tagline": "They laid down their arms, took the other country’s rank, and lived out their lives inside it.",
+	"quote": "A man can change his country once. After that it is only weather.",
+	"arc": "Not every man who changes sides opens a gate. These surrendered, or simply went, and then lived the rest of their lives as subjects of the country they had crossed into. None of them led its army back against home. A Gaya prince handed over his kingdom and his grandson became Silla’s greatest general. A Silla prince spent most of his life in Chang’an and died there. Two Goguryeo commanders walked into the Western camp at Stallion Mountain and were given ministries far from any border. A Baekje prince climbed down his city wall on a rope, and a Goguryeo prince surrendered Pyongyang when the gate was already open. The empire collected them the way it collected horses.",
+	"events": [
+		{
+			"year": 532,
+			"label": "Muryuk surrenders Golden Gaya and enters Silla’s True Bone."
+		},
+		{
+			"year": 645,
+			"label": "Go Yunsu and Go Hyejin surrender at Stallion Mountain."
+		},
+		{
+			"year": 660,
+			"label": "Buyeo Munsa climbs down the wall of Sabi to the Western camp."
+		},
+		{
+			"year": 668,
+			"label": "Yeon Namsan surrenders Pyongyang and is taken to Chang’an."
+		},
+		{
+			"year": 694,
+			"label": "Kim Inmun dies in Chang’an."
+		}
+	],
+	"aliases": [
+		"The Defectors",
+		"Defectors",
+		"귀순자들"
+	],
+	"historical": true,
+	"rosterBy": "kingdom",
+	"meta": {
+		"roster": [
+			"muryuk",
+			"inmun",
+			"munsa",
+			"goyeonsu",
+			"gohyejin",
+			"namsan"
+		]
+	}
+}

@@ -1,0 +1,99 @@
+{
+	"id": "gildal",
+	"name": "Gildal",
+	"korean": "길달",
+	"hanja": "吉達",
+	"orgs": [
+		"ghostchildren"
+	],
+	"groups": [
+		"threeloyalists"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"avatar": "/ch_gildal.png",
+	"stills": [
+		"/temp/worm-gildal-cry.jpg",
+		"/temp/worm-fb-gildal-cry.jpg",
+		"/temp/worm-fb-gildal.jpg",
+		"/temp/worm-gildal-aerial.jpg"
+	],
+	"tagline": "The goblin who took human shape and ran off as a fox; in truth the Ghost Children’s bridge builder, who set the knife himself.",
+	"quote": "I have never once been late.",
+	"lastLine": {
+		"en": "We'll meet again, up there. I won't be late.",
+		"ko": "위에서 다시 만나리다. 안 늦겠소."
+	},
+	"arc": "I have never once been late.",
+	"arcKo": "한 번도 늦은 적이 없다.",
+	"lifeArc": [
+		{
+			"title": "Orphan in a Mask",
+			"titleKo": "가면을 쓴 고아",
+			"summary": "He calls Yongsu Majesty.",
+			"summaryKo": "용수를 폐하라고 부른다.",
+			"year": 596,
+			"turn": "Calls Yongsu Majesty",
+			"turnKo": "용수를 폐하라 부르다",
+			"episode": "Kim Yongsu"
+		},
+		{
+			"title": "Bridge Builder",
+			"titleKo": "다리를 놓는 사람",
+			"summary": "He will not take coin.",
+			"summaryKo": "돈을 받지 않는다.",
+			"year": 602,
+			"turn": "Comes to Court as a Man",
+			"turnKo": "사람으로 조정에 오다",
+			"episode": "Bihyung"
+		},
+		{
+			"title": "Clerk on His Gate",
+			"titleKo": "제 문에서 자는 서기",
+			"summary": "He sleeps on his own gate.",
+			"summaryKo": "제 문에서 잔다.",
+			"turn": "He Sets the Knife",
+			"turnKo": "칼을 놓다",
+			"episode": "Kim Yongsu"
+		},
+		{
+			"title": "The Fox the Song Keeps",
+			"titleKo": "노래가 남긴 여우",
+			"summary": "The song is allowed to keep him.",
+			"summaryKo": "노래가 그를 가져도 된다."
+		}
+	],
+	"nature": "Punctual, upright, faintly too good at paperwork. Sleeps on top of the gate he built. Nobody ever sees him eat.",
+	"voice": "Precise and courteous, like a clerk reading a ledger aloud. Korean: crisp 하오체.",
+	"events": [
+		{
+			"year": 596,
+			"label": "Finds Yongsu on the river bank and calls him Majesty."
+		},
+		{
+			"year": 602,
+			"label": "Builds the Ghost Bridge with the masks; comes to court; builds the Gildal Gate."
+		},
+		{
+			"year": 602,
+			"label": "Carries the red-mask boy out of the Council’s cellar; dies in Bihyung’s arms on the south road."
+		}
+	],
+	"stages": [
+		{
+			"id": "song",
+			"lookOnly": true,
+			"label": "As the song tells it",
+			"avatar": "/ch_gildal_dokebi.png"
+		}
+	],
+	"aliases": [
+		"Gildal",
+		"길달",
+		"吉達"
+	],
+	"meta": {
+		"hue": "#c45a28",
+		"beautyEstimate": 78
+	}
+}

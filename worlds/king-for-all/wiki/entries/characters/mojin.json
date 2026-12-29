@@ -1,0 +1,32 @@
+{
+	"id": "mojin",
+	"name": "Mojin",
+	"korean": "모진",
+	"hanja": "毛津",
+	"title": "Guildmistress of the Silk Guild (주부 공장)",
+	"orgs": [
+		"royalguilds",
+		"guild-silk"
+	],
+	"kingdom": "baekje",
+	"born": 612,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "f",
+	"tagline": "She decides what colour power is, and charges for it.",
+	"arc": "Invention: the mistresses of the Silk Guild take the name Mojin after the seamstress Jinmojin, sent to Yamato in 403 (record). This Mojin dresses Euija’s forty-one new princes in purple for the Assembly of 655, in one season.",
+	"nature": "Invention. Elegant, merciless about a seam, the only guildmaster who dines with clan ladies, and the one who knows every family’s debts from what they order.",
+	"events": [
+		{
+			"year": 655,
+			"where": "Sabi",
+			"label": "Dresses forty-one princes in purple in one season."
+		}
+	],
+	"aliases": [
+		"Mojin",
+		"모진",
+		"毛津",
+		"the silk mistress"
+	]
+}

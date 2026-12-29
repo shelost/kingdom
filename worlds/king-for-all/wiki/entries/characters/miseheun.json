@@ -1,0 +1,46 @@
+{
+	"id": "miseheun",
+	"name": "Mihae",
+	"korean": "미해",
+	"hanja": "美海",
+	"title": "Prince of Silla",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"avatar": "/ch_misahun.png",
+	"tagline": "The Wa hostage. Took the small boat. Did not want to.",
+	"quote": "I can’t. Not without you.",
+	"arc": "Given to Wa as a boy — a consolation prize after the Great King beat them too. Momal fishes with him, puts him on a boat, stays. Mihae goes home. Nulji holds him in the yard before he can speak, then marries him to Momal’s daughter.",
+	"nature": "Younger, loyal the wrong way — wants to stay with the man who came for him. Has to be told to live.",
+	"voice": "Unfinished, a little too loud. Korean: 해요체 to Jesang, 반말 when scared.",
+	"aliases": [
+		"Mihae",
+		"미해",
+		"美海",
+		"Miseheun",
+		"미사흔",
+		"未斯欣",
+		"Misahun",
+		"Misaheun"
+	],
+	"clan": "clan-gyeongju-kim",
+	"family": [
+		{
+			"id": "nulji",
+			"role": "Brother"
+		},
+		{
+			"id": "bokho",
+			"role": "Brother"
+		},
+		{
+			"id": "jesang",
+			"role": "The man who stayed"
+		}
+	],
+	"meta": {
+		"hue": "#c07090"
+	}
+}

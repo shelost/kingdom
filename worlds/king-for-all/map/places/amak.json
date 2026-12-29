@@ -1,0 +1,20 @@
+{
+	"id": "amak",
+	"name": "Amak Fortress",
+	"korean": "아막성",
+	"hanja": "阿莫城",
+	"aliases": [
+		"Amak",
+		"Amak Fortress",
+		"아막성",
+		"모산성",
+		"Mother Mountain",
+		"Unbong"
+	],
+	"x": 328,
+	"y": 628,
+	"kind": "city",
+	"side": "silla",
+	"avatar": "/pl_mugun_fortress.png",
+	"blurb": "The pass-fort on the Unbong saddle. In 602 Silla thought it had won here, then the pines at Cheonsan pond shot back."
+}

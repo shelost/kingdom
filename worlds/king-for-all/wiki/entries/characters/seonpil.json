@@ -1,0 +1,22 @@
+{
+	"id": "seonpil",
+	"name": "Seon-pil",
+	"korean": "선필",
+	"color": "#7a8a70",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Haepyeong. The surname is not written down. Father of Lady Haeryang.",
+	"aliases": [
+		"Seonpil",
+		"선필"
+	],
+	"seal": "선",
+	"hojokOrder": 29,
+	"clan": "Haepyeong",
+	"meta": {
+		"role": "hojok"
+	}
+}

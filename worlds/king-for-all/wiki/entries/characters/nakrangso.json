@@ -1,0 +1,54 @@
+{
+	"id": "nakrangso",
+	"name": "The Princess",
+	"korean": "낙랑공주",
+	"title": "Princess of Nakrang",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "goguryeo",
+	"gender": "f",
+	"avatar": "/ch_nakrangso.png",
+	"tagline": "Cut the drum that kept her father alive, because a boy asked.",
+	"quote": "If I do this, you take me. You said.",
+	"arc": "Unnamed in the annal. After Goguryeo’s secret approach fails to the self-sounding drum, she meets Hodong in the Wet Fields. He will marry her only if the drum dies. She goes home wrecked. Both houses rage. Daemusin writes the lure. She cuts Jamyeonggo. Her father kills her. Goguryeo rides the silence.",
+	"nature": "Forward, then wrecked. Goes home when he makes love a knife. Does the letter anyway. Dies asking her father to put the sword down.",
+	"voice": "해요체 that slips to 반말 once she has decided — soft, unfinished, overlapping when scared. Cries out loud; does not plead twice about the same thing. Calls Hodong by name like a charm. Narration never invents a given name: she is the Princess.",
+	"binyeo": "Gold floral court ornaments and hanging earrings — commandery princess.",
+	"binyeoImage": "/bn_nakrangso.png",
+	"events": [
+		{
+			"year": 32,
+			"label": "Goguryeo’s secret approach fails to Jamyeonggo."
+		},
+		{
+			"year": 32,
+			"label": "Cuts the drum. Dies for it."
+		}
+	],
+	"aliases": [
+		"The Princess",
+		"Princess of Nakrang",
+		"낙랑공주",
+		"the princess of Nakrang",
+		"Nakso",
+		"낙소"
+	],
+	"family": [
+		{
+			"id": "choiri",
+			"role": "Father"
+		},
+		{
+			"id": "hodong",
+			"role": "Husband"
+		}
+	],
+	"meta": {
+		"hue": "#c9a06a",
+		"beautyEstimate": 92
+	},
+	"_notes": {
+		"meta.beautyEstimate": "the Princess"
+	}
+}

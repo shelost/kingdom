@@ -1,0 +1,20 @@
+{
+	"id": "mugun",
+	"name": "Mugun",
+	"korean": "무근 (탐라)",
+	"hanja": "耽羅",
+	"x": 288.2,
+	"y": 741.3,
+	"kind": "city",
+	"side": "tamla",
+	"capital": true,
+	"avatar": "/pl_mugun_fortress.png",
+	"blurb": "The seat of Tamla, the island of oranges. Gyebek spent five years exiled here learning its stories, and in 662 the island changed sides.",
+	"capitalYears": [
+		-100,
+		1000
+	],
+	"_notes": {
+		"x": "Jeju City's old town (33.51 N, 126.52 E)"
+	}
+}

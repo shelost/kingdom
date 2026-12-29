@@ -1,0 +1,44 @@
+{
+	"id": "sateksondung",
+	"name": "Satek Sondung",
+	"korean": "사택손등",
+	"hanja": "沙宅孫登",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"gender": "m",
+	"tagline": "The wall-climbing cousin — street volume for a house that pretends it only votes.",
+	"quote": "Tonight we go over their wall. Tomorrow they call it politics.",
+	"arc": "Third named Satek of the Euija years: not the sleeve (Minister Satek), not the house-head (Elder Satek), but the cousin who turns carts and climbs walls so the house can look shocked at Deer Rock. Lady Yunbi knows his footsteps by the roof-tiles. After 655 he has nowhere to climb that is not already occupied by a prince.",
+	"nature": "Young enough to enjoy lantern-festival scores; old enough to know Elder Satek will deny him in the Assembly and thank him in the counting-room.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Street feud with Yunbi boys at the west bridge."
+		},
+		{
+			"year": 655,
+			"label": "Watches Chunbok take the chair his elders lost."
+		}
+	],
+	"career": [
+		{
+			"title": "Junior Minister",
+			"korean": "달솔",
+			"hanja": "達率",
+			"org": "ministersassembly",
+			"from": 632,
+			"to": 655
+		}
+	],
+	"aliases": [
+		"Satek Sondeung",
+		"Sondeung",
+		"사택손등"
+	],
+	"clan": "clan-satek",
+	"meta": {
+		"hue": "#a8842f"
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"id": "honggi",
+	"name": "Hoong-Gi",
+	"korean": "홍기",
+	"hanja": "弘",
+	"color": "#c46a4a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "The bear ferry. Not Houng Yu, and not Hong Gyu.",
+	"aliases": [
+		"Hong-Gi",
+		"Honggi",
+		"홍기"
+	],
+	"epithet": "bear ferry",
+	"seal": "弘",
+	"meta": {
+		"role": "hojok"
+	}
+}

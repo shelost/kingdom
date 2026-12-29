@@ -1,0 +1,38 @@
+{
+	"id": "animal-sunfox",
+	"name": "Sun-Fox",
+	"korean": "해여우",
+	"title": "A fox the houses invented later",
+	"entity": "animal",
+	"color": "#F0B429",
+	"kingdom": "goguryeo",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/yuhwa-exile-fox-pine.jpg?v=1794204526236",
+	"tagline": "The houses later put a pale fox on Yuhwa’s road. The crow was already walking.",
+	"arc": "When Habek casts Yuhwa out and the sun-chariot cannot stop twice, Haemosu sends Samjogo. The houses told it afterwards as a pale fox, because a fox is easier to remember than a crow with a leg too many. The chronicle keeps the crow.",
+	"objectImage": "/obj_haemosu_fox.png",
+	"object": "The road was never a fox. It was Samjogo: a black crow, three legs, a red sun on the wing.",
+	"events": [
+		{
+			"label": "Does not lead Yuhwa. Samjogo does."
+		}
+	],
+	"aliases": [
+		"Sun-Fox",
+		"해여우"
+	],
+	"owners": [
+		"haemosu"
+	],
+	"ownersLabel": "Bound to",
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/obj_haemosu_fox.png"
+			],
+			"names": [
+				"Sun-Fox",
+				"해여우"
+			]
+		}
+	}
+}

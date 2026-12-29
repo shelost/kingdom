@@ -1,0 +1,33 @@
+{
+	"id": "rel-hwanin-hwanung",
+	"name": "Hannim & Hwanung",
+	"korean": "한님 · 환웅",
+	"title": "Heaven sends a son",
+	"entity": "relationship",
+	"kingdom": "joseon",
+	"tagline": "Lord of Heaven commissions; Son of Heaven descends.",
+	"arc": "Hannim does not plough — he sends. Three seals, three thousand, a sandalwood tree: the mandate becomes a farm and a marriage, and Dangun becomes the court that stays.",
+	"events": [
+		{
+			"label": "Hwanung sent down under the sacred tree."
+		}
+	],
+	"aliases": [
+		"Hannim & Hwanung",
+		"Hwanung & Hannim"
+	],
+	"between": [
+		"hwanin",
+		"hwanung"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"summary": {
+		"en": "Sent from Heaven",
+		"ko": "하늘이 보낸 아들"
+	},
+	"placeId": "heaven",
+	"meta": {
+		"hue": "#a89060"
+	}
+}

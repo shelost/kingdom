@@ -1,0 +1,99 @@
+{
+	"id": "bongsang",
+	"name": "King Bongsang",
+	"korean": "봉상왕",
+	"hanja": "烽上王",
+	"title": "King of Goguryeo",
+	"kingdom": "goguryeo",
+	"died": 300,
+	"gender": "m",
+	"avatar": "/ch_bongsang.png",
+	"tagline": "He watched his uncles die, and spent the crown killing anyone the country liked.",
+	"quote": "A people who can see their king are less hungry.",
+	"arc": "Son of King Suchun. As a boy he watches the hot-spring feast, the fake promotions, and his father walk two heads back out to the party. Crowned, he kills every popular relative — uncle Dalga, then brother Dolgo and Dolgo’s house — then hides in wine and women and a second, taller roof while the country starves. In the autumn of 300 Changjori and the officials of one mind put a green branch in their caps on the Husan hunt, ambush him on the slope, and leave him in the lodge. His sons stay with him. Eulbul is crowned the next morning.",
+	"voice": "Offended and precise, then loose when the wine has been in the room too long. He thinks fear is manners. Short royal orders, never a confession. Korean: royal 반말 and 하라체; slurs when he has been drinking.",
+	"events": [
+		{
+			"year": 286,
+			"label": "Watches the hot-spring feast and the heads come back out."
+		},
+		{
+			"year": 292,
+			"label": "Becomes king. Kills uncle Dalga."
+		},
+		{
+			"year": 293,
+			"label": "Forces brother Dolgo and his house to drink."
+		},
+		{
+			"year": 300,
+			"label": "Ambushed on the Husan hunt. Dies in the lodge with his sons."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Goguryeo",
+			"korean": "왕",
+			"hanja": "王",
+			"org": "nation-goguryeo",
+			"from": 292,
+			"to": 300
+		}
+	],
+	"stages": [
+		{
+			"id": "prince",
+			"until": 292,
+			"name": "Prince Saburu",
+			"korean": "삽부루",
+			"hanja": "歃夫婁",
+			"title": "Crown prince",
+			"label": "The boy behind the pillar",
+			"avatar": "/ch_bongsang.png"
+		},
+		{
+			"id": "king",
+			"from": 292,
+			"name": "King Bongsang",
+			"korean": "봉상왕",
+			"hanja": "烽上王",
+			"title": "King of Goguryeo",
+			"label": "Crowned",
+			"avatar": "/ch_bongsang.png"
+		}
+	],
+	"aliases": [
+		"King Bongsang",
+		"Bongsang",
+		"Prince Saburu",
+		"Saburu",
+		"삽부루",
+		"歃夫婁",
+		"상부",
+		"相夫",
+		"삽시루",
+		"봉상왕",
+		"烽上王",
+		"치갈"
+	],
+	"epithet": "The Tyrant",
+	"clan": "clan-go",
+	"family": [
+		{
+			"id": "suchun",
+			"role": "Father"
+		},
+		{
+			"id": "dolgo",
+			"role": "Brother"
+		},
+		{
+			"id": "dalga",
+			"role": "Uncle"
+		}
+	],
+	"meta": {
+		"hue": "#6e2a2a",
+		"seat": 14
+	}
+}

@@ -1,0 +1,55 @@
+{
+	"id": "dongchun",
+	"name": "King Dongchun",
+	"korean": "동천왕",
+	"hanja": "東川王",
+	"tags": [
+		"legends"
+	],
+	"kingdom": "goguryeo",
+	"born": 209,
+	"died": 248,
+	"bornApprox": true,
+	"gender": "m",
+	"tagline": "Took five thousand horse onto ground he never looked at — eighteen thousand lost by dusk.",
+	"quote": "…I did not look at the ground.",
+	"arc": "Eleventh king of Goguryeo. When the Wei regent Guanqiu Jian marched in 244, Dongchun answered with cavalry pride instead of scouts — the Yangmek plain swallowed his host. Hwando burned; he fled east in borrowed robes while an officer walked out wearing the crown and died in his place.",
+	"voice": "Young, quick and delighted with himself: a cavalry king who laughs first and thinks on the gallop. Teases, interrupts, wants things loudly, and is generous the moment he likes you. Short lines, royal impatience, never a speech. Korean: royal 반말/하라체 to his own people; 하오체 to a foreign equal, slipping to 반말 when he is having fun.",
+	"events": [
+		{
+			"year": 209,
+			"label": "Succeeds his father Sangno as king."
+		},
+		{
+			"year": 244,
+			"label": "Loses the Yangmek campaign to Wei; Hwando falls."
+		},
+		{
+			"year": 248,
+			"label": "Dies; buried at Wanhang."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Goguryeo",
+			"korean": "왕",
+			"hanja": "王",
+			"org": "nation-goguryeo",
+			"from": 209,
+			"to": 248
+		}
+	],
+	"aliases": [
+		"King Dongcheon",
+		"Dongcheon",
+		"Dongchun",
+		"동천왕",
+		"東川王"
+	],
+	"epithet": "The Reckless",
+	"clan": "clan-go",
+	"meta": {
+		"hue": "#8b4040",
+		"seat": 11
+	}
+}

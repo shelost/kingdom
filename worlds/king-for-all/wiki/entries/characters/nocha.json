@@ -1,0 +1,59 @@
+{
+	"id": "nocha",
+	"name": "Kim Nocha",
+	"korean": "김노차",
+	"hanja": "金老且",
+	"orgs": [
+		"bonerank"
+	],
+	"color": "#4E8B62",
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "silla",
+	"born": 633,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_nocha.png",
+	"tagline": "Fourth son — a rank, a campaign, and not much else written down.",
+	"quote": "I was there. That is the whole record.",
+	"arc": "Munhee’s fourth. Raised to Haechan in his father’s second year. The page barely keeps him. He still comes to the door.",
+	"voice": "Short. Korean: plain 하오체.",
+	"events": [
+		{
+			"year": 655,
+			"label": "Made Haechan. Rides north."
+		},
+		{
+			"year": 661,
+			"label": "Comes in with the rest of the house."
+		}
+	],
+	"aliases": [
+		"Kim Nocha",
+		"Nocha",
+		"김노차",
+		"老旦"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "chunchu",
+			"role": "Father"
+		},
+		{
+			"id": "munhee",
+			"role": "Mother"
+		},
+		{
+			"id": "munmu",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#4E8B62",
+		"beautyEstimate": 72
+	}
+}

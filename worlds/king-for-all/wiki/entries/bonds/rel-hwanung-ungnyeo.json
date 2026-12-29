@@ -1,0 +1,33 @@
+{
+	"id": "rel-hwanung-ungnyeo",
+	"name": "Hwanung & Ungnyeo",
+	"korean": "환웅 · 웅녀",
+	"title": "Garlic, mugwort, and the sacred tree",
+	"entity": "relationship",
+	"kingdom": "joseon",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_hwanung_ungnyeo.jpg?v=1794205168232",
+	"tagline": "She stood on his path. He lost the seal under her head.",
+	"arc": "She moves first: The bear lasts twenty-one days and then stands under the birch on the way to the hall. He means to walk past. She tells him not to come closer and pulls him down anyway. In the morning the seal is under her hair, and their son is Dangun.",
+	"events": [
+		{
+			"label": "Marriage under the tree; Dangun is born."
+		}
+	],
+	"aliases": [
+		"Hwanung & Ungnyeo",
+		"Ungnyeo & Hwanung"
+	],
+	"between": [
+		"hwanung",
+		"ungnyeo"
+	],
+	"bond": "love",
+	"summary": {
+		"en": "Bear Bride",
+		"ko": "곰 신부"
+	},
+	"placeId": "asadal",
+	"meta": {
+		"hue": "#c9b18f"
+	}
+}

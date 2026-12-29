@@ -1,0 +1,28 @@
+{
+	"id": "eastern_harbor",
+	"name": "Eastern Harbour",
+	"korean": "동항",
+	"x": 418,
+	"y": 622,
+	"kind": "harbor",
+	"side": "silla",
+	"cityId": "surabol",
+	"offMap": true,
+	"avatar": "/pl_eastern_harbor.png",
+	"title": "Where the grass turns to sand",
+	"blurb": "The east-sea quay beyond Surabol — Chunchu rides here with Bupmin; the ledgers later marry Bupmin to Jahee.",
+	"arc": "An open field, then sand, then a flat silver sea. The boy on the lawyer’s horse recites pirate victories. Years on, ocean-trade sums are kept on this same quay.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Coronation morning: father and son ride until the grass gives out."
+		}
+	],
+	"aliases": [
+		"Eastern Harbour",
+		"Eastern Harbor",
+		"동항",
+		"east harbour",
+		"Gampo"
+	]
+}

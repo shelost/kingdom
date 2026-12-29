@@ -1,0 +1,41 @@
+{
+	"id": "euljae",
+	"name": "Euljé",
+	"korean": "을제",
+	"title": "High Councillor (상대등) of the Harmony Council",
+	"orgs": [
+		"harmonycouncil"
+	],
+	"tags": [
+		"gen-i"
+	],
+	"kingdom": "silla",
+	"born": 572,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_eulje.png",
+	"tagline": "Elderly statesman — High Councillor the night six sleeves named a queen.",
+	"quote": "Tonight the better option is a confession.",
+	"arc": "In 632 he is High Councillor: he names the hung 3:3, waits through Bidam’s speech, and watches Alchun — not himself — move the last piece. In 636 he yields the first chair to Supum.",
+	"nature": "He chairs the Harmony Council like a man who has kept the same roof through three kings: tea, wooden pieces, the flame that must turn blue. Not a Hwarang classmate — an old hall, patient, slightly tired of the word woman being said forty times.",
+	"career": [
+		{
+			"title": "High Councillor",
+			"korean": "상대등",
+			"hanja": "上大等",
+			"org": "harmonycouncil",
+			"from": 632,
+			"to": 636
+		}
+	],
+	"aliases": [
+		"Euljé",
+		"Eulje",
+		"을제",
+		"High Councillor Euljé"
+	],
+	"meta": {
+		"hue": "#7f9fd0"
+	}
+}

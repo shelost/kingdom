@@ -1,0 +1,36 @@
+{
+	"id": "geunrang",
+	"name": "Gunrang",
+	"korean": "근랑",
+	"hanja": "近郎",
+	"title": "Hwarang",
+	"kingdom": "silla",
+	"gender": "m",
+	"avatar": "/ch_gunrang.png",
+	"tagline": "Told him to tell the king. Or run. Stood in the gate and watched him walk back.",
+	"quote": "Then tell the hall.",
+	"arc": "Hwarang in Jinpyeong’s years, son of Ichan Daeil. Gumgun put his name on this yard. The night of the granary Gumgun comes to the gate to say he will not be back. Gunrang asks three times, then tells him to tell the king, or run. Gumgun does neither. Gunrang is still standing in the gate when the wine is poured.",
+	"voice": "Practical, a little loud when the door is closing. Korean: 하게체 to his nangdo, 반말 when he is scared for him.",
+	"events": [
+		{
+			"year": 628,
+			"label": "Asks Gumgun three times. Tells him to report, or run."
+		}
+	],
+	"aliases": [
+		"Gunrang",
+		"Geunrang",
+		"근랑",
+		"近郎"
+	],
+	"family": [
+		{
+			"id": "geomgun",
+			"role": "Nangdo"
+		}
+	],
+	"meta": {
+		"hue": "#8a7a52",
+		"beautyEstimate": 76
+	}
+}

@@ -1,0 +1,34 @@
+{
+	"id": "soundking",
+	"name": "Tachu Kan",
+	"korean": "타추간",
+	"hanja": "陁鄒干",
+	"title": "Kan of the Sound Kingdom",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Hid Tamhari. Would not send him. Lost the roof for it.",
+	"quote": "He ate at my table. I don’t send that out.",
+	"arc": "Kan of Sound Kingdom. Wins Suro’s count, then hides Tamhari when the banquet goes wrong. Pasa asks for the slave. Tachu Kan will not send a man who ate at his table. The army comes. He bows with his people.",
+	"nature": "A small kan who still thinks a guest is a guest. Learns what a bigger kan does with that.",
+	"voice": "Blunt 간. Korean: 하오체 to Pasa, 반말 to Tamhari.",
+	"events": [
+		{
+			"year": 102,
+			"label": "Hides Tamhari; surrenders Sound Kingdom to Pasa."
+		}
+	],
+	"aliases": [
+		"Tachu Kan",
+		"타추간",
+		"陁鄒干",
+		"Sound King",
+		"음즙벌왕",
+		"King of the Sound Kingdom"
+	],
+	"meta": {
+		"hue": "#7a8a9a"
+	}
+}

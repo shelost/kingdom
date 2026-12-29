@@ -1,0 +1,40 @@
+{
+	"id": "amitabha",
+	"name": "Amitabha",
+	"korean": "아미타불",
+	"hanja": "阿彌陀佛",
+	"title": "The Buddha of Infinite Light",
+	"entity": "god",
+	"groups": [
+		"buddhistgods"
+	],
+	"color": "#d4b86a",
+	"realm": {
+		"en": "Western Pure Land",
+		"ko": "서방정토"
+	},
+	"godTier": "I",
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Class I — the Pure Land name Samhan mouths call in the dark.",
+	"arc": "While Miruk waits and Śākyamuni has already taught, Amitabha keeps the western Pure Land. Silla and Baekje chant him. The peninsula learns to say his name the way it learns any Tang gift — borrowed, then kept.",
+	"nature": "Amitābha, the Buddha of Infinite Light and Life. Not the historical Śākyamuni and not the future Miruk. The one you call when you want a western paradise instead of the road Bari walks. Pure Land practice carries his name into Samhan halls long before Ilsim has a street word for it.",
+	"events": [
+		{
+			"label": "Pure Land devotion reaches Samhan through Tang and the sea lanes."
+		}
+	],
+	"aliases": [
+		"Amitabha",
+		"Amithaba",
+		"Amitābha",
+		"아미타불",
+		"阿彌陀佛",
+		"Amita",
+		"아미타",
+		"the Buddha of Infinite Light"
+	],
+	"meta": {
+		"hue": "#d4b86a"
+	}
+}

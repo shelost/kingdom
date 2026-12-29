@@ -1,0 +1,33 @@
+{
+	"id": "sanbangdeok",
+	"name": "Sanbangduk",
+	"korean": "산방덕",
+	"title": "The rock-goddess of Sanbang",
+	"entity": "god",
+	"realm": {
+		"en": "Sanbang cliff",
+		"ko": "산방"
+	},
+	"godTier": "IV",
+	"kingdom": "tamla",
+	"gender": "f",
+	"avatar": "/ch_sanbangdeok.png",
+	"tagline": "Loved a poor man, was wanted by an official, and went back into the cliff.",
+	"quote": "Better the cliff than the wrong official.",
+	"aliases": [
+		"Sanbangduk",
+		"Sanbangdeok"
+	],
+	"meta": {
+		"hue": "#8fb3a8",
+		"domain": "mountain",
+		"post": {
+			"dept": "isung",
+			"grade": 7,
+			"role": {
+				"en": "Goddess of Sanbang Cliff",
+				"ko": "산방산의 여신"
+			}
+		}
+	}
+}

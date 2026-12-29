@@ -1,0 +1,69 @@
+{
+	"id": "namgun",
+	"name": "Yeon Namgun",
+	"korean": "연남건",
+	"hanja": "淵男建",
+	"orgs": [
+		"highsummit"
+	],
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "goguryeo",
+	"born": 637,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_yeon_namgun.png",
+	"poster": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_namgun.jpg?v=1794202851114",
+	"tagline": "“Goguryeo… never dies….!”",
+	"quote": "Goguryeo… never dies….!",
+	"firstLine": {
+		"en": "Brother.",
+		"ko": "형."
+	},
+	"lastLine": {
+		"en": "Goguryeo… never dies….!",
+		"ko": "고구려는… 죽지 않는다….!"
+	},
+	"arc": "Raised by Jungto and Sooyoung while Namseng ate Gesomun’s rules for supper. Takes his brother’s title after the whisper war; makes the last stand at Pyongyang; dies cursing Silla’s sacred blood and vowing Goguryeo’s final victory — heat that later men will hear in Gung Ye and Wang Geon.",
+	"nature": "Heat without the eldest’s patience. Desire: to prove Gesomun’s shadow can be worn by a second son. Wound: believing a messenger over a brother.",
+	"voice": "Loud, loyal, easily aimed: big declarations, and quick to repeat what he was told (“Traitor…?”). Says “brother” like a rank he means to outgrow. Korean: 반말 to his brothers, 합쇼체 to his father.",
+	"blade": "Ring-pommel crow sword — younger brother of the Yeon hall’s crow stamp.",
+	"events": [
+		{
+			"label": "Raised by Jungto and Sooyoung."
+		},
+		{
+			"year": 666,
+			"label": "Seizes Namseng’s title after the poisoned messages."
+		},
+		{
+			"year": 668,
+			"label": "Defends Pyongyang; curses Silla’s royal line at the last stand."
+		}
+	],
+	"career": [
+		{
+			"title": "Grand Supreme Commander",
+			"korean": "태대막리지",
+			"hanja": "太大莫離支",
+			"org": "highsummit",
+			"from": 666,
+			"to": 668
+		}
+	],
+	"aliases": [
+		"Yeon Namgun",
+		"Namgun",
+		"연남건"
+	],
+	"clan": "clan-yeon",
+	"ideology": "Hardline nationalist heir",
+	"ideologyNote": "Inherits Yeon’s heat without Yeon’s control; purity without an institution.",
+	"meta": {
+		"hue": "#9e3b32",
+		"power": 76,
+		"beautyEstimate": 70
+	}
+}

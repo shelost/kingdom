@@ -1,0 +1,21 @@
+{
+	"id": "daeya_a",
+	"name": "Daeya Garrison Man",
+	"korean": "대야 병사",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Yellow robe, trash posting — the wall under True Bone toys.",
+	"quote": "Bone rank is a joke told with our ribs.",
+	"arc": "Lowest head ranks posted to Daeya because purple does not post itself to die. Speaks the caste system the capital prefers to leave in dye manuals.",
+	"aliases": [
+		"Daeya Garrison Man",
+		"Daeya soldier"
+	],
+	"boneRank": "4-dupum (yellow sleeve)",
+	"meta": {
+		"hue": "#a16207"
+	}
+}

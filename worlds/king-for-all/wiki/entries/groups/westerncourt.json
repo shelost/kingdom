@@ -1,0 +1,44 @@
+{
+	"id": "westerncourt",
+	"name": "The Western Court",
+	"korean": "서국 조정",
+	"hanja": "西國朝廷",
+	"title": "Three seats at Chang’an when Chunchu visits",
+	"entity": "group",
+	"kingdom": "tang",
+	"avatar": "/grp_westerncourt.jpg",
+	"stills": [
+		"/grp_westerncourt.jpg"
+	],
+	"tagline": "Taizong at the centre. Li Zhi on his left. Wu Zetian on his right.",
+	"quote": "Sit where the silk is.",
+	"arc": "The room Chunchu walks into in Chang’an. The Second Emperor holds the centre. Crown Prince Li Zhi sits on his left, still learning the height of the dais. Wu Zetian sits on his right, already finishing sentences the room has not heard. Three faces, one visit — the West as Silla first learns to read it.",
+	"events": [
+		{
+			"year": 648,
+			"label": "Chunchu is received at the Western Court."
+		}
+	],
+	"aliases": [
+		"Western Court",
+		"The Western Court",
+		"서국 조정",
+		"西國朝廷",
+		"Tang court",
+		"the Tang court"
+	],
+	"meta": {
+		"looks": {
+			"gaozong": "prince"
+		},
+		"roster": [
+			"gaozong",
+			"taizong",
+			"wuzetian"
+		],
+		"hue": "#c9a227"
+	},
+	"_notes": {
+		"meta.roster": "Left → centre → right, as Chunchu sees the dais"
+	}
+}

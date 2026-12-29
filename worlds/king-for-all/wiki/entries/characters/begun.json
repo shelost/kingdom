@@ -1,0 +1,69 @@
+{
+	"id": "begun",
+	"name": "Begun",
+	"korean": "백운",
+	"hanja": "白雲",
+	"title": "Gukseon",
+	"orgs": [
+		"hwarang"
+	],
+	"color": "#9aa3b0",
+	"tags": [
+		"legends"
+	],
+	"kingdom": "silla",
+	"born": 551,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_begun.png",
+	"tagline": "Gukseon at fourteen. Blind at fifteen. The bow still listens.",
+	"quote": "Don’t shoot. Talk.",
+	"firstLine": {
+		"en": "Then I won’t lose it.",
+		"ko": "그럼 안 잃어."
+	},
+	"lastLine": {
+		"en": "Don’t. Talk.",
+		"ko": "쏘지 마. 말해."
+	},
+	"arc": "Two houses promise their children in a courtyard. He keeps the pebble. The raid takes his eyes, not the yard. Jehu’s parents break the promise for a prefect with both eyes; bandits who do not talk like a valley take her in the pines. He and Kim Cheon go get her. The king raises all three.",
+	"nature": "A Hwarang the later court histories barely kept: gukseon young, then the hall burned. The chronicle’s point is not the cloth. It is that he did not put the bow down.",
+	"voice": "Short, dry, no pity asked. After the fire he does not narrate what he cannot see (“I heard.” “Don’t.” “Now.”). Cuts Cheon off mid-picture. 반말 with Jehu and Cheon; never a speech.",
+	"blade": "Hwarang bow — loosed by count, never by sight after fifteen.",
+	"events": [
+		{
+			"year": 560,
+			"label": "A pebble in a cup. The parents are still talking harvest."
+		},
+		{
+			"year": 565,
+			"label": "Named gukseon. The hall burns. He keeps the boy and loses the year he could see."
+		},
+		{
+			"year": 566,
+			"label": "Mujin. The valley. The inside-count. Three ranks."
+		}
+	],
+	"career": [
+		{
+			"title": "Gukseon",
+			"korean": "국선",
+			"hanja": "國仙",
+			"org": "hwarang",
+			"from": 565
+		}
+	],
+	"aliases": [
+		"Begun",
+		"Baekun",
+		"백운",
+		"白雲",
+		"百雲"
+	],
+	"boneRank": "True Bone (진골)",
+	"meta": {
+		"hue": "#9aa3b0",
+		"beautyEstimate": 80
+	}
+}

@@ -1,0 +1,46 @@
+{
+	"id": "seolchong",
+	"name": "Seol Chong",
+	"korean": "설총",
+	"hanja": "薛聰",
+	"title": "Scholar — systematizer of Idu",
+	"color": "#8a7a3a",
+	"kingdom": "silla",
+	"born": 655,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"tagline": "Wonhyo’s son — the Confucian who wrote Korean in Chinese clothes.",
+	"quote": "Father sang. I write the song down so clerks can keep it.",
+	"arc": "Son of Wonhyo and Princess Yoseok. Grows into one of Silla’s great Confucian scholars and the man who systematizes Idu — Korean through Chinese characters — so the One Mind his father sang can be filed.",
+	"voice": "Dry, precise, a little embarrassed by the drum. Korean: 하오체.",
+	"events": [
+		{
+			"year": 661,
+			"label": "Born of the Yoseok Palace night."
+		},
+		{
+			"label": "Systematizes Idu; keeps his father’s street in the ledgers."
+		}
+	],
+	"aliases": [
+		"Seol Chong",
+		"Seolchong",
+		"설총",
+		"薛聰"
+	],
+	"family": [
+		{
+			"id": "wonhyo",
+			"role": "Father"
+		},
+		{
+			"id": "yoseok",
+			"role": "Mother"
+		},
+		{
+			"id": "chunchu",
+			"role": "Grandfather"
+		}
+	]
+}

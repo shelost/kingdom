@@ -1,0 +1,20 @@
+{
+	"id": "ansi",
+	"founded": 404,
+	"name": "Ansi",
+	"korean": "안시성",
+	"hanja": "安市城",
+	"x": 135,
+	"y": 364,
+	"kind": "city",
+	"side": "goguryeo",
+	"avatar": "/pl_ansi.png",
+	"blurb": "The wall that stopped an emperor. Its commander — unnamed in the histories — held out through the summer of 645 and handed Taizong the first defeat of his life.",
+	"sobriquets": [
+		"Wall that Stopped an Emperor"
+	],
+	"aliases": [
+		"Ansi",
+		"안시성"
+	]
+}

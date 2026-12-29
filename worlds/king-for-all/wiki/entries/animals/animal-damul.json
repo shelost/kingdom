@@ -1,0 +1,44 @@
+{
+	"id": "animal-damul",
+	"name": "Damul",
+	"korean": "다물",
+	"hanja": "多勿",
+	"title": "Yeon Gesomun’s war stallion",
+	"entity": "animal",
+	"color": "#7A2418",
+	"kingdom": "goguryeo",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/sasu-damul-knot.jpg?v=1794202832327",
+	"tagline": "Gesomun’s war stallion — named for winning back the lost land.",
+	"arc": "Damul takes its name from the old Goguryeo word 다물 (多勿): to win back what was lost. Browner and darker than Hadong, redder and larger than Bisamun, it charges into water and spears without being asked and bites other horses. At the Sasu River it carries Gesomun, a crow sword in each hand, through the Western riders in the winter shallows.",
+	"objectImage": "/obj_damul.png",
+	"object": "The biggest horse on any field: deep brown-red stallion with a thick black mane and tail; in battle, Goguryeo gaema barding with a steel chamfron and red plume.",
+	"events": [
+		{
+			"year": 662,
+			"label": "Carries Gesomun into the Sasu shallows against the West."
+		}
+	],
+	"aliases": [
+		"Damul",
+		"다물",
+		"多勿"
+	],
+	"owners": [
+		"gesomun"
+	],
+	"ownersLabel": "Rider",
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/obj_damul.png",
+				"/obj_damul_gaema.png",
+				"/obj_bulgae.png"
+			],
+			"names": [
+				"Damul",
+				"다물",
+				"Bulgae"
+			]
+		}
+	}
+}

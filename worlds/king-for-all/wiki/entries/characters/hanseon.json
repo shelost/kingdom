@@ -1,0 +1,16 @@
+{
+	"id": "hanseon",
+	"name": "Hanseon",
+	"korean": "한선",
+	"hanja": "漢宣",
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Governor of Adal. He ordered the fort out to plant hemp.",
+	"quote": "The field is the order.",
+	"arc": "County governor at Adal in 675. His hemp order emptied the fort on the day the Malgal came.",
+	"voice": "A governor in a hurry. 하오체, short orders, no interest in heroics.",
+	"aliases": [
+		"Hanseon",
+		"한선"
+	]
+}

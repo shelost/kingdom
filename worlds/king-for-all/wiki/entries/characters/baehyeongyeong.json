@@ -1,0 +1,23 @@
+{
+	"id": "baehyeongyeong",
+	"name": "Bae Hyeon-gyeong",
+	"korean": "배현경",
+	"hanja": "裵玄慶",
+	"title": "General",
+	"color": "#8a7048",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "One of the four who open the gate at Cheorwon.",
+	"aliases": [
+		"Bae Hyeongyeong",
+		"배현경",
+		"裵玄慶"
+	],
+	"seal": "裵",
+	"meta": {
+		"power": 72
+	}
+}

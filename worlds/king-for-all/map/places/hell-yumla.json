@@ -1,0 +1,22 @@
+{
+	"id": "hell-yumla",
+	"avatar": "/pl_hell-yumla.jpg",
+	"name": "Tongue Plowing",
+	"korean": "발설지옥",
+	"hanja": "拔舌地獄",
+	"x": 280,
+	"y": 900,
+	"kind": "realm",
+	"side": "underworld",
+	"cityId": "underworld",
+	"offMap": true,
+	"weight": -500,
+	"title": "Fifth hell · King Yumla",
+	"blurb": "Yumla’s own pit — tongue plowing. The fifth court, brightest of the ten.",
+	"arc": "Mapped onto Han. Yumla the judge is a real voice in the chronicle; this pit under him is map furniture the story never enters.",
+	"aliases": [
+		"Tongue Plowing",
+		"발설지옥",
+		"Yumla’s pit"
+	]
+}

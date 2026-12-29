@@ -1,0 +1,32 @@
+{
+	"id": "rel-jacheongbi-mundoryeong",
+	"name": "Jachungbi & Mun Doryung",
+	"korean": "자청비 · 문도령",
+	"title": "Three years at the same desk",
+	"entity": "relationship",
+	"kingdom": "tamla",
+	"tagline": "She cut her hair to study beside him — then made him look.",
+	"arc": "Rivals to lovers: Disguised as a boy for three years, she beats him at everything and lets him think it was close. At the parting stream she washes upstream and tells him to see. Heaven kills him for loving her; she walks to the underworld and puts him back together.",
+	"events": [
+		{
+			"label": "The haircut; the stream; the resurrection flower."
+		}
+	],
+	"aliases": [
+		"Jacheongbi & Mun Doryeong",
+		"Jacheongbi & Mundoryeong"
+	],
+	"between": [
+		"jacheongbi",
+		"mundoryeong"
+	],
+	"bond": "love",
+	"summary": {
+		"en": "Rivals to Lovers",
+		"ko": "라이벌에서 연인으로"
+	},
+	"placeId": "western_flower_field",
+	"meta": {
+		"hue": "#e879a6"
+	}
+}

@@ -1,0 +1,75 @@
+{
+	"id": "byeorak",
+	"name": "Byurak",
+	"korean": "벼락",
+	"title": "Elemental Warrior",
+	"entity": "god",
+	"groups": [
+		"divinewarriors"
+	],
+	"color": "#c4a04a",
+	"realm": {
+		"en": "Hanul · the Heaven–Earth King’s warriors",
+		"ko": "하늘 · 천지왕의 신장"
+	},
+	"godTier": "III",
+	"kingdom": "tamla",
+	"gender": "f",
+	"avatar": "/ch_thunder_marshal.png",
+	"poster": "/temp/worm-byeorak.jpg",
+	"stills": [
+		"/temp/worm-byeorak.jpg",
+		"/temp/worm-byeorak-late.jpg",
+		"/temp/worm-byeorak-aerial.jpg",
+		"/temp/worm-byeorak-profile.jpg",
+		"/temp/worm-fb-byeorak.jpg",
+		"/temp/worm-fb-byeorak-staff.jpg",
+		"/temp/worm-fb-byeorak-worm.jpg",
+		"/temp/worm-fb-byeorak-dutch.jpg"
+	],
+	"tagline": "Married to the thunder, and already on her side of the field when he arrives.",
+	"quote": "You are late. Again.",
+	"arc": "「천지왕본풀이」: with her husband, breaks Sumyung Jangja’s hired men. She is in place first.",
+	"nature": "Byurak, General of Lightning: one of the Elemental Warriors who stand at the Heaven–Earth King’s left hand in Hanul. Gold robe, black hair loose in the storm, a pale bolt held across the body. Wife of Uré the Thunder. Lightning comes before thunder, so she is on the right before he has finished saying so. With her husband and Bul she made Haemosu, the sun: the flash was hers. (That the three warriors made the sun is the chronicle’s.) Fun fact: the rites call her 벼락장군 (Byeorak Janggun), the lightning general; 벼락 is the Korean word, the title after it is Chinese-made, and she goes by Byurak alone.",
+	"voice": "Dry, fond, louder than her husband. Korean: 반말 to him, no patience for a late start.",
+	"events": [
+		{
+			"label": "With Uré and Bul, makes Haemosu, the sun, of lightning, thunder and fire."
+		},
+		{
+			"label": "With Uré the Thunder, breaks the scoundrel’s men."
+		}
+	],
+	"aliases": [
+		"Byurak",
+		"Byurak the Lightning",
+		"the Lightning",
+		"Lightning General",
+		"Thunder Marshal",
+		"Thunder General",
+		"Byeorak",
+		"벼락장군"
+	],
+	"epithet": "General of Lightning",
+	"family": [
+		{
+			"id": "beongae",
+			"role": "Husband"
+		},
+		{
+			"id": "haemosu",
+			"role": "Creation"
+		}
+	],
+	"meta": {
+		"domain": "sky",
+		"post": {
+			"dept": "hanul",
+			"grade": 4,
+			"role": {
+				"en": "Elemental Warrior · Thunderbolt",
+				"ko": "신장 · 벼락"
+			}
+		}
+	}
+}

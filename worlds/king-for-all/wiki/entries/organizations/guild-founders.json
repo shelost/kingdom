@@ -1,0 +1,45 @@
+{
+	"id": "guild-founders",
+	"name": "The Founders’ Guild",
+	"korean": "노반",
+	"hanja": "鑪盤",
+	"title": "Royal Guild of bronze and gold",
+	"entity": "organization",
+	"orgChart": [
+		{
+			"id": "euija",
+			"role": "King",
+			"reportsTo": null
+		},
+		{
+			"id": "baekyeonsu",
+			"role": "공장 · Guildmaster",
+			"reportsTo": "euija"
+		}
+	],
+	"color": "#b08d3a",
+	"kingdom": "baekje",
+	"tagline": "They cast the mountain of the immortals in one pour.",
+	"arc": "Record: the Nihon Shoki names a 노반박사 (鑪盤博士), master of pagoda finials, among the Baekje craftsmen sent to Yamato in 588: the jangdeok Baek Maesun (白昧淳). The gilt-bronze incense burner of Baekje was found in 1993 in a workshop pit at the Neungsan-ri temple site, beside the royal tombs at Buyeo. Invention: the guild under one name, its master Baek Yeonsu as Baek Maesun’s grandson, and that the burner is its work.",
+	"nature": "Casters of bronze and workers of gold: temple bells, the finials of pagodas (노반, the dish at a pagoda’s top, gives the guild its name), gilt-bronze Buddhas, crown ornaments, and the incense burner. Their secret is the lost wax and the gilding: mercury and gold painted on and burnt off, so the bronze comes out of the fire as gold.",
+	"events": [
+		{
+			"year": 588,
+			"label": "Baek Maesun sails to Yamato to crown the pagoda of Asuka-dera."
+		},
+		{
+			"year": 660,
+			"label": "With Sabi burning, the founders sink the incense burner in the mud of their own tank."
+		}
+	],
+	"aliases": [
+		"Founders’ Guild",
+		"Founders Guild",
+		"the Founders",
+		"노반",
+		"노반박사",
+		"鑪盤博士",
+		"bronze casters",
+		"Baekje founders"
+	]
+}

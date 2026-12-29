@@ -1,0 +1,19 @@
+{
+	"id": "ara",
+	"founded": 42,
+	"fell": 560,
+	"name": "Water Gaya",
+	"korean": "아라가야 (함안)",
+	"hanja": "阿羅加耶",
+	"x": 366,
+	"y": 647,
+	"kind": "city",
+	"side": "gaya",
+	"blurb": "Ara (아라) is the old word for water. The horse Gaya on the bend of the Nam River, whose riders armoured their horses before most of Samhan armoured its men.",
+	"aliases": [
+		"Ara Gaya",
+		"Ara",
+		"Bright Gaya",
+		"아라가야"
+	]
+}

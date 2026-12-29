@@ -1,0 +1,50 @@
+{
+	"id": "wangryung",
+	"name": "Wang Ryung",
+	"korean": "왕륭",
+	"hanja": "王隆",
+	"color": "#e07a5f",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "goguryeo",
+	"died": 897,
+	"gender": "m",
+	"tagline": "A sea trader with a city and a son. He gives the monk all three.",
+	"quote": "We go in before they come for the ships.",
+	"arc": "Hojok of Songak, and Wang Geon’s father. The Wangs trade by sea. He submits to Gung Ye before the army has to take the port, and he dies while his son is still the monk’s officer.",
+	"voice": "A merchant who has already done the sum. Calm, specific, no heroics. Korean: 반말 to his son, 하십시오체 to a king.",
+	"events": [
+		{
+			"year": 896,
+			"label": "Brings Songak in to Gung Ye."
+		},
+		{
+			"year": 897,
+			"label": "Dies. The son keeps the port."
+		}
+	],
+	"aliases": [
+		"Wang Ryung",
+		"Wang Ryong",
+		"왕륭",
+		"王隆",
+		"Ships First"
+	],
+	"sobriquets": [
+		"Ships First",
+		"배 먼저",
+		"Pine Peak",
+		"송악"
+	],
+	"seal": "王",
+	"family": [
+		{
+			"id": "wanggun",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"role": "hojok"
+	}
+}

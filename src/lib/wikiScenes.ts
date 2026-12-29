@@ -7,10 +7,7 @@
  */
 
 import { byId, nameOf, type Person } from '$lib/people';
-import { ANIMAL_INDEX } from '$lib/animals';
-import { FLOWER_INDEX } from '$lib/flowers';
-import { INSTRUMENT_INDEX } from '$lib/instruments';
-import { CLOTHING_INDEX } from '$lib/clothing';
+import SCENES_OF from '$world/wiki/by/scenes';
 import { peopleOfSlot } from '$lib/imagePeople';
 import { entryId } from '$lib/story';
 import {
@@ -177,11 +174,17 @@ function buildBoardSceneIndex(
 	return buckets;
 }
 
+/** The boards and names that place a thing in a still (`meta.scenes` on its page). */
+const boardsOf = (entity: Person['entity']) =>
+	Object.entries(SCENES_OF as Record<string, { boards: string[]; names: string[] }>)
+		.filter(([id]) => byId.get(id)?.entity === entity)
+		.map(([profileId, s]) => ({ profileId, ...s }));
+
 const SCENES_BY_OBJECT = new Map([
-	...buildBoardSceneIndex(ANIMAL_INDEX),
-	...buildBoardSceneIndex(FLOWER_INDEX, true),
-	...buildBoardSceneIndex(INSTRUMENT_INDEX, true),
-	...buildBoardSceneIndex(CLOTHING_INDEX)
+	...buildBoardSceneIndex(boardsOf('animal')),
+	...buildBoardSceneIndex(boardsOf('flower'), true),
+	...buildBoardSceneIndex(boardsOf('instrument'), true),
+	...buildBoardSceneIndex(boardsOf('clothing'))
 ]);
 
 /** Stills tagged with both people of a relationship; the bond's `still` slot pins first. */

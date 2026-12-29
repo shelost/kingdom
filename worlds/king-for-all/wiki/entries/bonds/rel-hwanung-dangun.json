@@ -1,0 +1,32 @@
+{
+	"id": "rel-hwanung-dangun",
+	"name": "Hwanung & Dangun",
+	"korean": "환웅 · 단군",
+	"title": "Son of Heaven and Grandson of Heaven",
+	"entity": "relationship",
+	"kingdom": "joseon",
+	"tagline": "The mandate descends one generation, then stays to found a capital.",
+	"arc": "Hwanung brings heaven’s seals to earth; Dangun keeps the court at Asadal. Lord of Heaven, Son of Heaven, Grandson of Heaven — one line, three offices.",
+	"events": [
+		{
+			"label": "Asadal founded; fifteen hundred years."
+		}
+	],
+	"aliases": [
+		"Hwanung & Dangun"
+	],
+	"between": [
+		"hwanung",
+		"dangun"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"summary": {
+		"en": "Heaven’s Heir",
+		"ko": "하늘의 후계"
+	},
+	"placeId": "paektu",
+	"meta": {
+		"hue": "#c9b18f"
+	}
+}

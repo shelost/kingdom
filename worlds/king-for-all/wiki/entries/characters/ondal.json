@@ -1,0 +1,28 @@
+{
+	"id": "ondal",
+	"name": "Ondal",
+	"korean": "온달",
+	"hanja": "溫達",
+	"kingdom": "goguryeo",
+	"died": 590,
+	"gender": "m",
+	"tagline": "The fool who married the princess, and whose coffin would not move.",
+	"quote": "I was the fool. She would not allow it.",
+	"arc": "A beggar in Goguryeo whom a king offered as a joke to his crying daughter. Princess Pyeonggang went and collected him, armed him, and made a general of him. He died under the walls of Acha. The coffin would not move until she told him he could go.",
+	"voice": "Slow, embarrassed, few words. He agrees that he is a fool and is surprised when the day disagrees. 반말 with his mother and his wife.",
+	"aliases": [
+		"Ondal",
+		"온달",
+		"溫達"
+	],
+	"family": [
+		{
+			"id": "pyeonggang",
+			"role": "Wife"
+		},
+		{
+			"id": "ondal-mother",
+			"role": "Mother"
+		}
+	]
+}

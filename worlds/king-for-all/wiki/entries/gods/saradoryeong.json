@@ -1,0 +1,72 @@
+{
+	"id": "saradoryeong",
+	"name": "Sara",
+	"korean": "사라",
+	"title": "Retired Class I — former master of the Western Flower Field",
+	"entity": "god",
+	"realm": {
+		"en": "Western Flower Field",
+		"ko": "서천꽃밭"
+	},
+	"godTier": "I",
+	"retired": true,
+	"kingdom": "other",
+	"gender": "m",
+	"avatar": "/ch_sara.png",
+	"tagline": "Class I · retired — left the flower rows to his son Hallakgungi.",
+	"quote": "I counted every bloom. Counting is a younger man’s work now.",
+	"arc": "Prince of rich Gimjin, up the hill. He married Wongang, princess of poor Imjin, in the ditch between them, and the two villages became one kingdom. Then the dreams started, and the Heaven–Earth King called him, in person and already annoyed, to keep the western flower field. He goes. Once Class I among the Three Realms under Hannim. He retires the way Heaven–Earth King retires — chair emptied on purpose — and Hallakgungi keeps resurrection and ruin in the same western rows.",
+	"nature": "Prior flower-warden of 서천꽃밭 — 사라 / Sara. Island mouths also say 사라도령, 사라장자, 사라수대왕. Retired Class I; the active gate and the Jachungbi chain belong to his son Hallakgungi. Exact, unhurried, finished with the ledger. He is the father, not an older look of the boy.",
+	"voice": "Exact, unhurried, a little guilty. He answers heaven in fragments and his wife in unfinished promises. Korean: island 반말 with her and the boy (이디, 느, 기다리라); never the son’s cheeky joke-register.",
+	"events": [
+		{
+			"label": "Prince of Gimjin. Marries Wongang of Imjin. The two villages become one kingdom."
+		},
+		{
+			"label": "Keeps 서천꽃밭 as Class I among the Three Realms."
+		},
+		{
+			"label": "Retires; leaves the field to Hallakgungi."
+		}
+	],
+	"aliases": [
+		"Saradoryung",
+		"Sara Doryung",
+		"사라도령",
+		"사라장자",
+		"사라수대왕",
+		"Lord Sara",
+		"Sara"
+	],
+	"sobriquets": [
+		"사라장자",
+		"사라수대왕",
+		"Sara Doryung",
+		"Retired Gardener"
+	],
+	"family": [
+		{
+			"id": "sara",
+			"role": "Son"
+		},
+		{
+			"id": "wongang",
+			"role": "Wife"
+		}
+	],
+	"meta": {
+		"domain": "flower",
+		"realmPlace": "western_flower_field",
+		"court": "flower",
+		"mark": "서천",
+		"post": {
+			"dept": "seochun",
+			"grade": 1,
+			"role": {
+				"en": "Former Master of the Flower Field",
+				"ko": "전 꽃밭 주인"
+			},
+			"retired": true
+		}
+	}
+}

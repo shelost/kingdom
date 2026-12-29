@@ -1,0 +1,32 @@
+{
+	"id": "ladyye",
+	"name": "Lady Ye",
+	"korean": "예씨부인",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "buyeo",
+	"gender": "f",
+	"avatar": "/ch_lady_ye.png",
+	"tagline": "Jumong’s first wife, who raised his heir alone in Buyeo.",
+	"quote": "A broken sword can still raise a king.",
+	"nature": "Quiet on purpose. Stays when staying is the harder job. Talks in objects: a half-sword, a lamp, a door left open.",
+	"voice": "Quiet, plain and practical; she talks in objects (a lamp, a door left open, a half-sword) and stops there. Korean: 반말 to her son.",
+	"binyeo": "Plain horn binyeo — Buyeo winter-cut; she raised a king on half a sword and less gold.",
+	"aliases": [
+		"Lady Ye"
+	],
+	"family": [
+		{
+			"id": "jumong",
+			"role": "Husband"
+		},
+		{
+			"id": "yuri",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#d98fa8"
+	}
+}

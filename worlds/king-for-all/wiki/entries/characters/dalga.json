@@ -1,0 +1,49 @@
+{
+	"id": "dalga",
+	"name": "Dalga",
+	"korean": "달가",
+	"hanja": "達賈",
+	"title": "Lord of the Peace of the Realm",
+	"kingdom": "goguryeo",
+	"died": 292,
+	"gender": "m",
+	"avatar": "/ch_dalga.png",
+	"tagline": "The uncle the country said first. That was enough.",
+	"quote": "A name stays on a wall. That is all it does.",
+	"arc": "Younger brother of King Suchun. He beats the Suksin, takes their fort, and the people say his name before the new king’s. Bongsang has him killed in a corridor in the first year.",
+	"voice": "A popular general who still talks like a soldier: plain, a little tired of praise, fond of the boy on the throne. Korean: 하옵니다 to the king, 반말 to men in a yard.",
+	"events": [
+		{
+			"year": 280,
+			"label": "Beats the Suksin and is given the armies."
+		},
+		{
+			"year": 292,
+			"label": "Killed on King Bongsang’s order."
+		}
+	],
+	"aliases": [
+		"Dalga",
+		"달가",
+		"達賈",
+		"안국군"
+	],
+	"clan": "clan-go",
+	"family": [
+		{
+			"id": "suchun",
+			"role": "Brother"
+		},
+		{
+			"id": "bongsang",
+			"role": "Nephew"
+		},
+		{
+			"id": "dolgo",
+			"role": "Nephew"
+		}
+	],
+	"meta": {
+		"hue": "#7a2e2e"
+	}
+}

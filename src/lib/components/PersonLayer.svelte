@@ -19,7 +19,8 @@
 		binyeoArtOf,
 		swordArtOf,
 		kingdomFlag,
-		hwarangClassColor,
+		cohortColor,
+		COHORT_ORG,
 		type Person
 	} from '$lib/people';
 	import { BOND_LABEL } from '$lib/relations';
@@ -403,18 +404,18 @@
 				{#if hasHumanAge(peeked) && peeked.born != null && peeked.died != null}
 					<div><dt>{ui('Age at death')}</dt><dd>{peeked.died - peeked.born}</dd></div>
 				{/if}
-				{#if peeked.hwarangClass}
-					{@const hwColor = hwarangClassColor(peeked)}
+				{#if peeked.cohort}
+					{@const hwColor = cohortColor(peeked)}
 					<div>
 						<dt>{ui('Hwarang class')}</dt>
 						<dd>
 							<span
-								class="hwarang-class-chip"
+								class="cohort-chip"
 								style:--hw={hwColor}
-								title="Hwarang {peeked.hwarangClass.label}"
-								>{peeked.hwarangClass.label}</span
-							>{#if peeked.hwarangClass.korean}
-								<span class="clan-ko"> ({peeked.hwarangClass.korean})</span>{/if}
+								title="{byId.get(COHORT_ORG ?? '')?.name ?? ''} {peeked.cohort.label}"
+								>{peeked.cohort.label}</span
+							>{#if peeked.cohort.korean}
+								<span class="clan-ko"> ({peeked.cohort.korean})</span>{/if}
 						</dd>
 					</div>
 				{/if}
@@ -860,7 +861,7 @@
 		color: var(--fg-dim);
 	}
 
-	.hwarang-class-chip {
+	.cohort-chip {
 		display: inline-block;
 		margin-right: 0.2rem;
 		padding: 0.08rem 0.38rem;

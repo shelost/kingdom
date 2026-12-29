@@ -1,0 +1,22 @@
+{
+	"id": "seondohae",
+	"name": "Sun Dohae",
+	"korean": "선도해",
+	"hanja": "先道解",
+	"title": "Favourite of King Bojang",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "goguryeo",
+	"gender": "m",
+	"tagline": "Takes the blue cloth, drinks both cups, tells a story about a rabbit.",
+	"quote": "Who lives without a liver?",
+	"arc": "A Goguryeo courtier close to King Bojang. When Chunchu is held in Pyongyang, three hundred measures of blue cloth reach Sun Dohae in secret, and Sun Dohae visits the cell with wine and the old tale of the turtle and the rabbit. Chunchu takes the hint, writes the king a promise he never means to keep, and goes home.",
+	"aliases": [
+		"Seon Dohae",
+		"Seondohae"
+	],
+	"meta": {
+		"hue": "#5f7fa6"
+	}
+}

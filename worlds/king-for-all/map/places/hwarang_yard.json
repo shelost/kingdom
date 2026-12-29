@@ -1,0 +1,40 @@
+{
+	"id": "hwarang_yard",
+	"name": "Hwarang Yard",
+	"korean": "화랑 연무장",
+	"x": 390,
+	"y": 630,
+	"kind": "cave",
+	"side": "silla",
+	"cityId": "surabol",
+	"offMap": true,
+	"avatar": "/pl_silla_mansion.png",
+	"gallery": [
+		"/pl_moon_palace.png",
+		"/pl_eastern_palace.png"
+	],
+	"title": "The bands’ training ground at the foot of Namsan",
+	"blurb": "Packed earth, a painted wall, a gate nobody’s father should walk them to. Yushin and Bidam meet here. The count ends here.",
+	"arc": "Class 51’s first morning starts at the gate. The yard keeps the score at 108–108 until Radiance makes it blood. Bidam’s head comes back to this dirt.",
+	"events": [
+		{
+			"year": 610,
+			"label": "Class 51’s first morning. The count starts."
+		},
+		{
+			"year": 618,
+			"label": "Class 59: a pear core, a millstone rope."
+		},
+		{
+			"year": 647,
+			"label": "The score breaks."
+		}
+	],
+	"aliases": [
+		"Hwarang Yard",
+		"Hwarang yard",
+		"화랑 연무장",
+		"연무장",
+		"dueling grounds"
+	]
+}

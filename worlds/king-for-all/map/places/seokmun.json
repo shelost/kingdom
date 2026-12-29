@@ -1,0 +1,13 @@
+{
+	"id": "seokmun",
+	"name": "Stone Gate",
+	"korean": "석문",
+	"hanja": "石門",
+	"x": 275,
+	"y": 487,
+	"kind": "river",
+	"side": "goguryeo",
+	"cityId": "pyongyang",
+	"avatar": "/pl_stone_gate.png",
+	"blurb": "Sukmun. Silla’s costly defeat in the eighth month of 672, early in the war to expel the West."
+}

@@ -1,0 +1,44 @@
+{
+	"id": "rel-chunchu-munmu",
+	"name": "Chunchu & Bupmin",
+	"korean": "춘추 · 법민",
+	"title": "Father and the stolen sentence",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_chunchu_munmu.jpg?v=1794205165324",
+	"tagline": "“A king for all” — the boy took the words; the father cleared the road.",
+	"arc": "The eastern harbour is their ride: grass turns to sand, the sea lies flat and silver, and the boy on the lawyer’s horse recites pirate victories while his father invents a new kind of slow. Bupmin grows in Chunchu’s shadow and Munhee’s packing lists. He inherits a half-won war and finishes the peninsula his father opened as far as Baekje — then turns on the ally the father invited in.",
+	"events": [
+		{
+			"label": "Childhood: steals the sentence “a king for all.”"
+		},
+		{
+			"year": 661,
+			"label": "Muyeol dies; Munmu takes the unfinished map."
+		}
+	],
+	"aliases": [
+		"Chunchu & Bupmin",
+		"Chunchu & Munmu",
+		"Muyeol & Munmu"
+	],
+	"between": [
+		"chunchu",
+		"munmu"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"dynamic": {
+		"en": "Loving father · optimistic, heroic son",
+		"ko": "다정한 아버지 · 낙천적이고 영웅적인 아들"
+	},
+	"summary": {
+		"en": "Father to Son",
+		"ko": "부전자전"
+	},
+	"still": "rel-chunchu-bupmin",
+	"placeId": "eastern_harbor",
+	"meta": {
+		"hue": "#D8258C"
+	}
+}

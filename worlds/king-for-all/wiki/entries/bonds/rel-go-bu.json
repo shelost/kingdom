@@ -1,0 +1,31 @@
+{
+	"id": "rel-go-bu",
+	"name": "Go & Bu",
+	"korean": "고 · 부",
+	"title": "Princes of the hollow",
+	"entity": "relationship",
+	"kingdom": "tamla",
+	"tagline": "Third and first of the surname lines — same breath from the well.",
+	"arc": "Samsunghyul’s triad: no eggs, three arrows, three princesses, one island taught to farm.",
+	"events": [
+		{
+			"label": "Founding of the Go and Bu lines on Tamla."
+		}
+	],
+	"aliases": [
+		"Go & Bu",
+		"Bu & Go",
+		"고 · 부"
+	],
+	"between": [
+		"go_tamla",
+		"bu_tamla"
+	],
+	"bond": "kin",
+	"tie": "sibling",
+	"summary": {
+		"en": "Arrow Brothers",
+		"ko": "화살 형제"
+	},
+	"placeId": "samseonghyeol"
+}

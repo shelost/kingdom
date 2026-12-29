@@ -1,0 +1,67 @@
+{
+	"id": "eldersatek",
+	"name": "Elder Satek",
+	"korean": "사택적덕",
+	"hanja": "沙宅積德",
+	"title": "Senior Minister (좌평) — the house elder",
+	"orgs": [
+		"eightclans",
+		"ministersassembly"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"died": 660,
+	"gender": "m",
+	"avatar": "/ch_satek_elder.png",
+	"tagline": "The Satek house-head — berths, four generations, and a veto that sounds like weather.",
+	"quote": "Blood cools. A winter anchorage does not.",
+	"arc": "“Elder Satek” in the street mouth; Satek Jukduk in the minutes. He is the house-head who sits across from Elder Yunbi at the monastery truce — four generations of harbour arithmetic, not the Prime Minister’s chair. That chair belongs to his kinsman Minister Satek (Jijuk). He surprises his own side with a levy veto, counts Yunbi footsteps behind monastery screens, and discovers too late that a king who sits forty-one sons in clan chairs does not need a house elder anymore.",
+	"nature": "Not a cardboard clan elder: a patient accountant of berths who smiles like ceremony and vetoes like weather. Treats Elder Yunbi as weather too — inevitable, inconvenient, useful. Personal name Satek Jukduk — never “Jukduk.”",
+	"voice": "The smiling accountant of berths: short practical sentences about tides and anchorages, vetoes delivered like weather reports. Korean: plain 하오체 or 반말 by rank. Baekje’s sideways talk at its driest and warmest: he never says no, he asks about the salt, the tide, someone’s mother.",
+	"events": [
+		{
+			"year": 632,
+			"label": "House-head of Satek; Queen Satek keeps Gyogi’s claim warm from this sleeve."
+		},
+		{
+			"year": 642,
+			"label": "Queen Satek dies; Gyogi and Kimi are exiled — the sleeve loses its prince."
+		},
+		{
+			"year": 655,
+			"label": "Night truce with Elder Yunbi while Minister Satek holds the seal."
+		},
+		{
+			"year": 655,
+			"label": "Euija finishes mourning furious; the house is already ash."
+		},
+		{
+			"year": 660,
+			"label": "Still running the feud from a monastery table; Gyebek kills him and Elder Yunbi."
+		}
+	],
+	"career": [
+		{
+			"title": "Senior Minister",
+			"korean": "좌평",
+			"hanja": "佐平",
+			"org": "ministersassembly",
+			"from": 632,
+			"to": 660
+		}
+	],
+	"aliases": [
+		"Elder Satek",
+		"Satek Jukduk",
+		"Jukduk",
+		"Lord Satek",
+		"사택적덕",
+		"사택 원로"
+	],
+	"clan": "clan-satek",
+	"meta": {
+		"hue": "#b8933f"
+	}
+}

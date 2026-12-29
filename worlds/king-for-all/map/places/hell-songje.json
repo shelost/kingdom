@@ -1,0 +1,23 @@
+{
+	"id": "hell-songje",
+	"avatar": "/pl_hell-songje.jpg",
+	"name": "Freezing Ice",
+	"korean": "한빙지옥",
+	"hanja": "寒冰地獄",
+	"x": 240,
+	"y": 880,
+	"kind": "realm",
+	"side": "underworld",
+	"cityId": "underworld",
+	"offMap": true,
+	"weight": -1000,
+	"title": "Third hell · King Songje",
+	"blurb": "Freezing ice. Third of the ten — never walked in the chronicle.",
+	"arc": "Mapped onto Tibet’s living land. The chronicle does not go there.",
+	"aliases": [
+		"Freezing Ice",
+		"한빙지옥",
+		"King Songje",
+		"송제대왕"
+	]
+}

@@ -1,0 +1,42 @@
+{
+	"id": "yunchung",
+	"name": "Yunchung",
+	"korean": "윤충",
+	"hanja": "允忠",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"gender": "m",
+	"avatar": "/ch_yunchung.png",
+	"tagline": "The general Euija trusted with ten thousand men and Daeya.",
+	"quote": "Plain speech is also a weapon.",
+	"arc": "A frontier general from a house too small to keep a clan tutor, and younger brother of the councillor Sunchung. He tells Euija a king wins his country back with a war abroad, takes Daeya by autumn, and sends the governor’s head and his wife’s to Sabi. The wife was Chunchu’s daughter. The night the king jails Sunchung he is already in the yard, and he will not go in. Eighteen years after Daeya the fishwives of Sabi name the army coming up the river after her father.",
+	"voice": "A frontier general who talks like a berth, not a hall: short boasts, then a hedge when the boast lands wrong. He wants his elder brother to say well done like a person, not like a tide-table. Korean: 하오체 to his hyung, plain 반말 to men under him, 합쇼체 in the king’s hall.",
+	"events": [
+		{
+			"year": 642,
+			"label": "Takes Daeya Fortress with 10,000 troops."
+		},
+		{
+			"year": 656,
+			"label": "Stands in the yard the night his brother is jailed; does not go in."
+		}
+	],
+	"aliases": [
+		"Yunchung",
+		"윤충",
+		"允忠"
+	],
+	"family": [
+		{
+			"id": "seongchung",
+			"role": "Elder brother"
+		}
+	],
+	"meta": {
+		"hue": "#c9932a",
+		"power": 82,
+		"beautyEstimate": 50
+	}
+}

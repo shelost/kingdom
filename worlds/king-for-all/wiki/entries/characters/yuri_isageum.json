@@ -1,0 +1,40 @@
+{
+	"id": "yuri_isageum",
+	"name": "Nuri Isageum",
+	"korean": "누리 이사금",
+	"hanja": "儒理尼師今",
+	"title": "3rd sovereign of Silla",
+	"kingdom": "silla",
+	"died": 57,
+	"gender": "m",
+	"avatar": "/ch_nuri.png",
+	"tagline": "Won the throne with his teeth, and handed it to the man who let him.",
+	"quote": "You bit soft. Didn’t you.",
+	"arc": "Son of Namhae. When his father dies he and his brother-in-law Talhae bite a rice cake and the elders count the marks; Nuri has more teeth, so the kings of Silla are called Isageum, tooth-marks, ever after. He gives the six old villages surnames and invents the eighth-month weaving wager the country still keeps. Dying, he passes over his own sons and names Talhae, and the six houses gather to decide whether a dead king’s word is enough.",
+	"voice": "Gentle, honest and a little shy; yields first, laughs at himself, sees more than he lets on. Korean: 하오체 with his brother-in-law, slipping into 반말 when he teases.",
+	"events": [
+		{
+			"year": 24,
+			"label": "Wins the tooth-count against Talhae; becomes the first Isageum."
+		},
+		{
+			"year": 32,
+			"label": "Gives the six villages their surnames."
+		},
+		{
+			"year": 57,
+			"label": "Dies naming Talhae; the elders’ first vote."
+		}
+	],
+	"aliases": [
+		"Nuri",
+		"Nuri Isageum",
+		"Yuri Isageum",
+		"King Nuri of Silla",
+		"누리 이사금",
+		"유리 이사금"
+	],
+	"meta": {
+		"hue": "#7aa6d6"
+	}
+}

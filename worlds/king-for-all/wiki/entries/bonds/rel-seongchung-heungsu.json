@@ -1,0 +1,33 @@
+{
+	"id": "rel-seongchung-heungsu",
+	"name": "Sunchung & Hungsu",
+	"korean": "성충 · 흥수",
+	"title": "The same ground twice",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"tagline": "One wrote Tanhyun and Final Ford. The other said: same as Sunchung.",
+	"arc": "Two jwapyeong, one map. Sunchung starves with the passes on paper. Hungsu, posted to Gomamiji, will not invent a second plan when the courier asks. The court hears bitterness. The rivers hear nothing.",
+	"events": [
+		{
+			"year": 656,
+			"label": "Sunchung dies in the cell; Hungsu is already on the posting road."
+		},
+		{
+			"year": 660,
+			"label": "Hungsu answers with Sunchung’s words; both passes are already lost."
+		}
+	],
+	"aliases": [
+		"Seongchung & Heungsu"
+	],
+	"between": [
+		"seongchung",
+		"heungsu"
+	],
+	"bond": "ally",
+	"summary": {
+		"en": "Unheard Counsel",
+		"ko": "들리지 않은 간언"
+	},
+	"placeId": "tanhyeon"
+}

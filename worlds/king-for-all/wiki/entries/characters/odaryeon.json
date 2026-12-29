@@ -1,0 +1,27 @@
+{
+	"id": "odaryeon",
+	"name": "Oh Daryeon",
+	"korean": "오다련",
+	"hanja": "吳多憐",
+	"color": "#3a8a6a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Naju. Father of Queen Janghwa, and through her of the second king.",
+	"aliases": [
+		"O Daryeon",
+		"Daryeon",
+		"다련군",
+		"오다련",
+		"吳多憐"
+	],
+	"epithet": "gold castle",
+	"seal": "吳",
+	"hojokOrder": 2,
+	"clan": "Naju Oh",
+	"meta": {
+		"role": "hojok"
+	}
+}

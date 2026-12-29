@@ -1,0 +1,32 @@
+{
+	"id": "flower-kind",
+	"name": "Kind-Mind",
+	"korean": "선심꽃",
+	"title": "It grew itself, opposite the worst one",
+	"entity": "flower",
+	"flowerKind": "curse",
+	"color": "#ff7a1a",
+	"kingdom": "tamla",
+	"avatar": "/flower_good.png",
+	"tagline": "An orange heart on a black stem. It bites less.",
+	"nature": "선심꽃. Nobody planted the first one. It came up facing Ruin-Human, and it has stayed there. The gentler of the two, which is not the same as safe. Sara still names it among the blooms he hands his son.",
+	"objectImage": "/flower_good.png",
+	"aliases": [
+		"Kind-Mind",
+		"선심꽃"
+	],
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/flower_good.png"
+			],
+			"names": [
+				"Kind-Mind",
+				"선심꽃",
+				"kind",
+				"Kind-Mind",
+				"선심꽃"
+			]
+		}
+	}
+}

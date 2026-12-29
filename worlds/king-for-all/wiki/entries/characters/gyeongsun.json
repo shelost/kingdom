@@ -1,0 +1,35 @@
+{
+	"id": "gyeongsun",
+	"name": "King Gyeongsun",
+	"korean": "경순왕",
+	"hanja": "敬順王",
+	"title": "Last king of Silla",
+	"color": "#9aa4b2",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "silla",
+	"born": 897,
+	"died": 978,
+	"gender": "m",
+	"tagline": "The last king. He walks out with the seals while a minister is still saying no.",
+	"quote": "If I stay, they burn the rest of it.",
+	"arc": "Set on the throne by Kyun Hwon after Gyeongae is killed. Eight years later he takes the seals to Wang Geon. Ichan Majije tells him not to. He does. Nobody storms the old capital for them. Wang Geon meets the last king of Silla with a daughter and the old city as an estate, and the surrender is given.",
+	"voice": "Quiet, decided. He does not argue with the minister. He repeats the fact. Korean: 하오체.",
+	"events": [
+		{
+			"year": 927,
+			"label": "Set on the throne by the man who killed his cousin."
+		},
+		{
+			"year": 935,
+			"label": "Walks to Songak with the seals. Wang Geon receives him."
+		}
+	],
+	"aliases": [
+		"King Gyeongsun",
+		"Gyeongsun",
+		"경순왕",
+		"敬順王"
+	]
+}

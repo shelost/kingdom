@@ -1,0 +1,24 @@
+{
+	"id": "parksulhui",
+	"name": "Park Sul-hui",
+	"korean": "박술희",
+	"hanja": "朴述希",
+	"title": "General",
+	"color": "#a08060",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Janghwa shows him the yellow robe. He has the second king named heir.",
+	"aliases": [
+		"Park Sulhui",
+		"박술희",
+		"朴述熙",
+		"朴述希"
+	],
+	"seal": "朴",
+	"meta": {
+		"power": 73
+	}
+}

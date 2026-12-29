@@ -1,0 +1,15 @@
+{
+	"id": "geonan",
+	"founded": 404,
+	"name": "Gunan",
+	"korean": "건안성",
+	"x": 118,
+	"y": 387,
+	"kind": "city",
+	"side": "goguryeo",
+	"blurb": "South of Ansi on the coast road. In 645 the emperor’s generals tell him to take it first. He goes to look at Ansi instead.",
+	"aliases": [
+		"Geonan",
+		"건안성"
+	]
+}

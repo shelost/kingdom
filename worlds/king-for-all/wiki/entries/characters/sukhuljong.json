@@ -1,0 +1,108 @@
+{
+	"id": "sukhuljong",
+	"name": "Prince Suul",
+	"korean": "수을",
+	"hanja": "首乙",
+	"orgs": [
+		"harmonycouncil"
+	],
+	"groups": [
+		"highcouncillors"
+	],
+	"color": "#7a3b2e",
+	"kingdom": "silla",
+	"born": 535,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_sulkhuljong.png",
+	"stills": [
+		"/temp/worm-suulbu-stern.jpg",
+		"/temp/worm-fb-suulbu-stern.jpg",
+		"/temp/worm-fb-suulbu.jpg"
+	],
+	"tagline": "The Cloud King’s brother and High Councillor, who would not have a Gaya son-in-law — or an edict telling him to.",
+	"quote": "Then you can look at the gate from the inside.",
+	"arc": "Son of Galmunwang Ipjong and brother of King Jinhung. To him Muryuk’s house is a surrender with a surname. He scorns his uncle Buphung’s Royal Edict as a free seat for a beaten people (“a True Bone son earns his seat; yours lost a war and got handed one”). He shuts his daughter away rather than see her marry Seohyun, loses the argument to the weather, and calls the father of her child “unknown” at his own table. He runs the purge after Jinji’s fall, years before he takes the High Councillor’s chair: first the king’s guards, then the men who voted against, then anyone he dislikes, with “Jinji’s man” written beside the name. Their orphans become the Ghost Children. When the red-mask boy is caught he makes King Jinpyung send the madman Bihyung after Gildal, and calls refusal a confession; the madman’s ride through Surabol costs him the room. Earlier that year he objected to Chunmyung’s match with “Jinji’s leftover” and was silenced by the king’s question about his own daughter and “that Gaya boy.” At nineteen he watched King Sung die at Gwansan and decided he did not like the general in the ditch. At ninety, carried into his granddaughter Munhee’s wedding, he stopped his chair at the door to ask the groom’s father whether he had ever been mad.",
+	"voice": "Short, contemptuous, an old royal who talks about people as if they were furniture. Korean: 반말 and 해라체.",
+	"events": [
+		{
+			"year": 554,
+			"label": "Nineteen, on the ridge above the ditch at Gwansan."
+		},
+		{
+			"year": 579,
+			"label": "Begins the list of “Jinji’s men.”"
+		},
+		{
+			"year": 602,
+			"label": "Objects to Chunmyung’s marriage; the king asks after “that Gaya boy,” and he goes silent."
+		},
+		{
+			"year": 625,
+			"label": "Carried to Munhee’s wedding; sends Seohyun a cup; asks the madman if he was ever mad."
+		},
+		{
+			"year": 602,
+			"label": "Makes the king send Bihyung to bring Gildal back dead."
+		},
+		{
+			"label": "Forbids Manmyung’s marriage and locks her in a separate house."
+		},
+		{
+			"label": "“Pregnant with an unknown man’s child… what a disgrace!”"
+		}
+	],
+	"career": [
+		{
+			"title": "High Councillor",
+			"korean": "상대등",
+			"hanja": "上大等",
+			"org": "harmonycouncil",
+			"from": 588,
+			"to": 632
+		}
+	],
+	"aliases": [
+		"Suul",
+		"Prince Suul",
+		"수을",
+		"首乙",
+		"Suulbu",
+		"Prince Suulbu",
+		"수을부",
+		"首乙夫",
+		"Sukhuljong",
+		"Prince Sukhuljong",
+		"숙흘종",
+		"肅訖宗"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "ipjong",
+			"role": "Father"
+		},
+		{
+			"id": "jiso",
+			"role": "Mother"
+		},
+		{
+			"id": "jinheung",
+			"role": "Brother"
+		},
+		{
+			"id": "manho",
+			"role": "Sister"
+		},
+		{
+			"id": "manmyung",
+			"role": "Daughter"
+		}
+	],
+	"meta": {
+		"hue": "#6b5b4b",
+		"beautyEstimate": 70
+	}
+}

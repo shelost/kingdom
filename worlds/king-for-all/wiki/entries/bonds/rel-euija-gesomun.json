@@ -1,0 +1,42 @@
+{
+	"id": "rel-euija-gesomun",
+	"name": "Euija & Yeon",
+	"korean": "의자 · 연개소문",
+	"title": "Two king-breakers at one table",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_euija_gesomun.jpg?v=1794205165804",
+	"tagline": "One killed his king. The other envied him for it — and rode north to say so.",
+	"arc": "In the year Yeon empties the High Summit, Euija comes north with three men to meet the one with real power. Yeon lays his sword on the table; Euija laughs at it, and laughs harder at the sun god. They agree on nothing but Silla and Danghang Fortress. It is enough: Euija rides home with two extra men and forty fortresses in his head, and for years afterward the two trade the old joke over wine — Goguryeo and Baekje, one father’s sons, one got the hall and one got the road.",
+	"events": [
+		{
+			"year": 642,
+			"label": "The night meeting in Pyongyang; the sword on the table."
+		},
+		{
+			"year": 642,
+			"label": "Forty Silla fortresses fly Baekje yellow by first frost."
+		}
+	],
+	"aliases": [
+		"Euija & Yeon",
+		"Yeon & Euija",
+		"Euija & Gesomun",
+		"Gesomun & Euija"
+	],
+	"between": [
+		"euija",
+		"gesomun"
+	],
+	"bond": "ally",
+	"dynamic": {
+		"en": "Laughing cynic king · believer general who does not laugh",
+		"ko": "웃는 냉소가 왕 · 웃지 않는 신앙의 장군"
+	},
+	"summary": {
+		"en": "Drinking Buddies",
+		"ko": "술친구"
+	},
+	"still": "euija-gesomun-emmaus",
+	"placeId": "sabi"
+}

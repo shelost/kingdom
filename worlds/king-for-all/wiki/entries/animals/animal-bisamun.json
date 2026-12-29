@@ -1,0 +1,41 @@
+{
+	"id": "animal-bisamun",
+	"name": "Bisamun",
+	"korean": "비사문",
+	"hanja": "毘沙門",
+	"title": "Bidam’s war horse",
+	"entity": "animal",
+	"color": "#6B2A1E",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/bisamun-riderless.jpg?v=1794202556121",
+	"tagline": "Named for the guardian king of the north; will not be led by anyone else.",
+	"arc": "Bisamun is named for Vaiśravaṇa, the guardian king who stands at the north of every temple with a pagoda in his hand. Through the Radiance siege Bidam goes down to the lines to stand beside him, saying nothing. Before the last gate opens he saddles the horse himself — which a Sangdedung does not do — and knots nine beads from his string to the bridle. When it is over, the horse stands riderless over him and lets no groom near, then walks north.",
+	"objectImage": "/obj_bisamun.png",
+	"object": "Dark mahogany blood-bay, heavy black mane and long forelock, black legs; nine prayer beads knotted under the jaw.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Carries Bidam out of Radiance Fortress; walks north riderless."
+		}
+	],
+	"aliases": [
+		"Bisamun",
+		"비사문",
+		"毘沙門"
+	],
+	"owners": [
+		"bidam"
+	],
+	"ownersLabel": "Rider",
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/obj_bisamun.png"
+			],
+			"names": [
+				"Bisamun",
+				"비사문"
+			]
+		}
+	}
+}

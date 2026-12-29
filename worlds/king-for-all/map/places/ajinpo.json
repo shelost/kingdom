@@ -1,0 +1,20 @@
+{
+	"id": "ajinpo",
+	"name": "Ajinpo",
+	"korean": "아진포",
+	"hanja": "阿珍浦",
+	"x": 418,
+	"y": 638,
+	"kind": "harbor",
+	"side": "silla",
+	"cityId": "surabol",
+	"offMap": true,
+	"avatar": "/pl_ulsan_harbor.png",
+	"blurb": "The fishing cove east of Surabol. Grandma Ajin rows out here and hauls in a chest with a boy inside.",
+	"aliases": [
+		"Ajinpo",
+		"아진포",
+		"Ajin harbour",
+		"Ulsan harbour"
+	]
+}

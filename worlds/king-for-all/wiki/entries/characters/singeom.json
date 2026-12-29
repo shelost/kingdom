@@ -1,0 +1,79 @@
+{
+	"id": "singeom",
+	"name": "Kyun Singum",
+	"korean": "견신검",
+	"hanja": "甄神劍",
+	"title": "1st Prince",
+	"groups": [
+		"kyunprinces"
+	],
+	"color": "#a6842a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "baekje",
+	"born": 889,
+	"died": 936,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_singum.png",
+	"poster": "/cover_kyun_sin_gum.png",
+	"tagline": "The son who was not in the story. He bars the gate anyway.",
+	"quote": "Not as a king.",
+	"arc": "Born at Sangju in 889, the morning his father packs for the queen’s army. Kyun Hwon’s eldest son. He hears the father’s old gods and decides they are still too soft. New Baekje is not a memory of Sabi. He sets three tablets — Mu, Euija, Gyebek — and puts the god-king Onjo back above them, and he stops asking the men who liked the jokes. The father understands late. The last battle was supposed to be Kyun Hwon against Wang Geon. Singum bars the gate, kills the favorite, and keeps Later Baekje. His father borrows a horse and comes back on the other bank. They meet at a river, and the son is the one wearing the yellow. He is the last to yield. Wang Geon earns that surrender too, on the same plain, and pardons him. After that, Goryeo puts father and son in one room. They die holding on.",
+	"nature": "Short black hair, a little wild, no beard, no ponytail. A yellow scarf over dark lamellar, yellow sleeves, a long red sash. The mouth stays closed. He does not look like the man he locks out.",
+	"voice": "Stoic. One sentence, then the bar. No speech, no joke. The gods he keeps are a drill. Korean: 합쇼체 to his father, and it is not respect.",
+	"events": [
+		{
+			"year": 889,
+			"label": "Born at Sangju. His father leaves for the Silla army."
+		},
+		{
+			"year": 935,
+			"label": "Bars the gate against his father."
+		},
+		{
+			"year": 936,
+			"label": "Yields to Wang Geon, last of the three. Dies in Goryeo in his father’s arms."
+		}
+	],
+	"aliases": [
+		"Kyun Singum",
+		"Singum",
+		"Singeom",
+		"신검",
+		"견신검",
+		"神劍",
+		"甄神劍",
+		"Divine Sword"
+	],
+	"epithet": "Divine Sword",
+	"ideology": "Militarist purist",
+	"ideologyNote": "More radical than the father. New Baekje has to be a new thing. Mu, Euija, and Gyebek are his Three Great Gods, and Onjo is the god-king above them. Softliners go.",
+	"family": [
+		{
+			"id": "kyunhwon",
+			"role": "Father"
+		},
+		{
+			"id": "yanggeom",
+			"role": "Brother"
+		},
+		{
+			"id": "yonggeom",
+			"role": "Brother"
+		},
+		{
+			"id": "geumgang",
+			"role": "Brother"
+		},
+		{
+			"id": "neungye",
+			"role": "Brother"
+		},
+		{
+			"id": "aebok",
+			"role": "Sister"
+		}
+	]
+}

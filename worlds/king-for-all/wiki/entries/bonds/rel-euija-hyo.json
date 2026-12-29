@@ -1,0 +1,34 @@
+{
+	"id": "rel-euija-hyo",
+	"name": "Euija & Hyo",
+	"korean": "의자 · 효",
+	"title": "Father and the replacement crown",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"tagline": "Ungo’s son — chosen because he was not Satek’s.",
+	"arc": "Hyo is third of the five. Euija moves the crown-prince mark to him in 655 to keep Queen Satek’s house from ruling through the eldest. The gift is also a target.",
+	"events": [
+		{
+			"year": 655,
+			"label": "Named crown prince in Yung’s place."
+		}
+	],
+	"aliases": [
+		"Euija & Hyo",
+		"Hyo & Euija"
+	],
+	"between": [
+		"euija",
+		"hyo"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"summary": {
+		"en": "Chosen Son",
+		"ko": "선택받은 아들"
+	},
+	"placeId": "sabi",
+	"meta": {
+		"hue": "#e08a2e"
+	}
+}

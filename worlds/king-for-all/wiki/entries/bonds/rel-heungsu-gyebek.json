@@ -1,0 +1,30 @@
+{
+	"id": "rel-heungsu-gyebek",
+	"name": "Hungsu & Gyebek",
+	"korean": "흥수 · 계백",
+	"title": "The posting and the name",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_heungsu_gyebek.jpg?v=1794205168114",
+	"tagline": "Hold the river, or there will be no Sabi left to be loyal to.",
+	"arc": "Last talk at the berth before Gomamiji. Gyebek will take Yellow Mountain anyway. Hungsu’s 660 answer never reaches him as a change of road.",
+	"events": [
+		{
+			"year": 656,
+			"label": "The berth. Then the posting."
+		}
+	],
+	"aliases": [
+		"Heungsu & Gyebek"
+	],
+	"between": [
+		"heungsu",
+		"gyebek"
+	],
+	"bond": "ally",
+	"summary": {
+		"en": "Last Advice",
+		"ko": "마지막 조언"
+	},
+	"placeId": "gibeolpo"
+}

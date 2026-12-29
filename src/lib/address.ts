@@ -81,8 +81,8 @@ function onCouncil(p: Person, year?: number | null): boolean {
 }
 
 function isHwarang(p: Person, year?: number | null): boolean {
-	if (p.hwarangClass) {
-		const y0 = p.hwarangClass.initiated;
+	if (p.cohort) {
+		const y0 = p.cohort.initiated;
 		if (year == null || y0 == null) return true;
 		return year >= y0 && year < y0 + 20;
 	}

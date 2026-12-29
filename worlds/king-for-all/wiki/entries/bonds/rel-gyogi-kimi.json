@@ -1,0 +1,31 @@
+{
+	"id": "rel-gyogi-kimi",
+	"name": "Gyogi & Kimi",
+	"korean": "교기 · 기미",
+	"title": "Favourite and his Naejwapyŏng",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"tagline": "White hair at the favourite’s ear — until both boats leave.",
+	"arc": "Kimi keeps Gyogi’s votes warm in the Assembly. The Nihon Shoki pairs them in the same island exile when Euija sits.",
+	"events": [
+		{
+			"year": 642,
+			"label": "Exiled together with forty Satek men; reach Japan."
+		}
+	],
+	"aliases": [
+		"Gyogi & Kimi",
+		"Kimi & Gyogi",
+		"Prince Gyogi & Kimi"
+	],
+	"between": [
+		"gyogi",
+		"kimi"
+	],
+	"bond": "ally",
+	"summary": {
+		"en": "Prince and Confidant",
+		"ko": "왕자와 심복"
+	},
+	"placeId": "sabi"
+}

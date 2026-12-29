@@ -1,0 +1,71 @@
+{
+	"id": "intae",
+	"name": "Kim Intae",
+	"korean": "김인태",
+	"hanja": "金仁泰",
+	"orgs": [
+		"bonerank"
+	],
+	"color": "#C45A32",
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "silla",
+	"born": 635,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_intae.png",
+	"tagline": "Fifth son — seven thousand men at Sabi, and no reward from the West.",
+	"quote": "I held the city. They counted someone else.",
+	"arc": "Fifth son. Holds Sabi in 660 so Tang cannot have it alone. Walks to the West with the merit generals and comes home empty-handed.",
+	"voice": "Blunt, a little sore. Korean: 하오체.",
+	"events": [
+		{
+			"year": 660,
+			"label": "Holds Sabi with seven thousand."
+		},
+		{
+			"year": 661,
+			"label": "Comes in from the yard."
+		},
+		{
+			"year": 668,
+			"label": "Rides the Biyeol-do column into Goguryeo."
+		}
+	],
+	"career": [
+		{
+			"title": "Gakchan",
+			"korean": "각찬",
+			"hanja": "角飡",
+			"from": 655
+		}
+	],
+	"aliases": [
+		"Kim Intae",
+		"Intae",
+		"김인태",
+		"金泰"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "chunchu",
+			"role": "Father"
+		},
+		{
+			"id": "munhee",
+			"role": "Mother"
+		},
+		{
+			"id": "munmu",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#C45A32",
+		"beautyEstimate": 78
+	}
+}

@@ -1,0 +1,76 @@
+{
+	"id": "dongnyun",
+	"name": "Crown Prince Dongnyun",
+	"korean": "동륜태자",
+	"hanja": "銅輪太子",
+	"title": "Crown Prince of Silla",
+	"kingdom": "silla",
+	"born": 550,
+	"died": 572,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"tagline": "The eldest. The chair was his. Then it wasn’t.",
+	"quote": "Tell the boy I tied his sleeve.",
+	"arc": "Eldest son of Sumek. Married Lady Manho, his father’s sister, the way Sacred Bone counts. He dies while the four stones are still new, leaving a four-year-old Baekjung and a brother who will sit the chair instead. The robe comes after him.",
+	"voice": "Quiet, household, a little shy of his father. Korean: 해요체 to Sumek, 반말 to Saryun.",
+	"events": [
+		{
+			"year": 572,
+			"label": "Dies. Baekjung is four. Saryun is next."
+		}
+	],
+	"career": [
+		{
+			"title": "Crown Prince",
+			"korean": "태자",
+			"hanja": "太子",
+			"org": "clan-gyeongju-kim",
+			"to": 572
+		}
+	],
+	"aliases": [
+		"Dongnyun",
+		"Dongryun",
+		"동륜",
+		"동륜태자",
+		"銅輪",
+		"Crown Prince Dongnyun"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "jinheung",
+			"role": "Father"
+		},
+		{
+			"id": "sado",
+			"role": "Mother"
+		},
+		{
+			"id": "manho",
+			"role": "Wife"
+		},
+		{
+			"id": "jinji",
+			"role": "Brother"
+		},
+		{
+			"id": "sukwon",
+			"role": "Brother"
+		},
+		{
+			"id": "jinpyung",
+			"role": "Son"
+		},
+		{
+			"id": "baekban",
+			"role": "Son"
+		},
+		{
+			"id": "gukban",
+			"role": "Son"
+		}
+	]
+}

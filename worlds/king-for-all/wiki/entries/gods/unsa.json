@@ -1,0 +1,65 @@
+{
+	"id": "unsa",
+	"name": "Gurum",
+	"korean": "구름",
+	"title": "Elemental Sage",
+	"entity": "god",
+	"groups": [
+		"divineministers"
+	],
+	"color": "#d6d9e0",
+	"realm": {
+		"en": "Hanul · Hwanung’s sages",
+		"ko": "하늘 · 환웅의 현자"
+	},
+	"godTier": "III",
+	"kingdom": "joseon",
+	"gender": "m",
+	"avatar": "/ch_cloud_sage.png",
+	"tagline": "The third of Hwanung’s three sages. He carries the others.",
+	"quote": "Sit. We are already moving.",
+	"arc": "Samguk Yusa 1: comes down with Hwanung to Mount Taebek, the cloud the descent rides on. In the chronicle the clouds of Hanul are his, and the arc of light from Hanul to Taebek is the road he keeps open for any god who goes down to the earth. Hwanung made him, the third of his sages; and the sky those three made, Ibiga, was first of all a cloud. (That Hwanung made him, and Ibiga’s making, are the chronicle’s.)",
+	"nature": "Gurum, Sage of Clouds: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A broad, slow old man in white with a cloud-grey cape and a long white beard, a staff of white wood. Hanul itself is cloud, so in a sense he is the floor the gods stand on; he never says so. (Record: the Samguk Yusa names the Master of Clouds among those who came down with Hwanung. His look and his temper are the chronicle’s.) Fun fact: the old books call him 운사 (雲師, Unsa), the Master of Clouds; Samguk Yusa names him so. That name is Chinese-made, and he does not go by it.",
+	"voice": "Slow, warm, unhurried. Korean: grandfatherly 하게체.",
+	"events": [
+		{
+			"label": "Made by Hwanung in Hanul, the third of his three sages."
+		},
+		{
+			"label": "With Baram and Bí, makes Ibiga, the sky, of wind, rain and cloud."
+		},
+		{
+			"label": "Comes down with Hwanung to Mount Taebek. (Samguk Yusa)"
+		}
+	],
+	"aliases": [
+		"Unsa",
+		"Un-sa",
+		"Master of Clouds",
+		"Cloud Master",
+		"운사",
+		"雲師"
+	],
+	"epithet": "Sage of Clouds",
+	"family": [
+		{
+			"id": "hwanung",
+			"role": "Maker"
+		},
+		{
+			"id": "ibiga",
+			"role": "Creation"
+		}
+	],
+	"meta": {
+		"domain": "sky",
+		"post": {
+			"dept": "hanul",
+			"grade": 4,
+			"role": {
+				"en": "Elemental Sage · Clouds",
+				"ko": "현자 · 구름"
+			}
+		}
+	}
+}

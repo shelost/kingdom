@@ -1,0 +1,47 @@
+{
+	"id": "samjogo",
+	"name": "The Three-Legged Crow",
+	"korean": "삼족오",
+	"hanja": "三足烏",
+	"title": "The bird that lives in the sun",
+	"entity": "culture",
+	"cultureKind": "myth",
+	"origin": "korea",
+	"region": "goguryeo",
+	"model": "sun-crow",
+	"examples": [
+		{
+			"name": "Sun-crow openwork plaque",
+			"ko": "진파리 해뚫음무늬 금동장식",
+			"note": "Gilt-bronze, the crow in a ring of flame. Excavated.",
+			"model": "sun-crow"
+		},
+		{
+			"name": "The Five Crow Blades",
+			"ko": "연개소문의 오도",
+			"note": "The crow on every pommel. Invention.",
+			"model": "gesomun-swords",
+			"id": "sword-gesomun"
+		},
+		{
+			"name": "Crow Cap of Haemosu",
+			"ko": "해모수의 오우관",
+			"note": "The crow in feathers. Recorded as myth.",
+			"model": "crow-cap",
+			"id": "relic-haemosu-crow-cap"
+		}
+	],
+	"color": "#1a1a1a",
+	"kingdom": "goguryeo",
+	"tagline": "A black crow with three legs inside a gold disc: Goguryeo’s sun.",
+	"arc": "In the chronicle the crow is Goguryeo’s sun and its pride: on the crown, on the Five Crow Blades, on Haemosu’s cap in feathers. When Goguryeo falls, the crow is the last thing taken down.",
+	"nature": "FINDS: the three-legged crow inside the sun is painted in the Goguryeo tombs (Ohoe tomb 4 and others), opposite the toad in the moon, and cut in gilt-bronze openwork from Jinpa-ri. NOT CLEAN: China has the crow in the sun too, from the Han; Goguryeo made it its own sign. INVENTION: its place on the chronicle’s banners and blades.",
+	"aliases": [
+		"Samjogo",
+		"Samjok-o",
+		"삼족오",
+		"三足烏",
+		"three-legged crow",
+		"sun crow"
+	]
+}

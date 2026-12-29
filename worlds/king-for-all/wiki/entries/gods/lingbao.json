@@ -1,0 +1,42 @@
+{
+	"id": "lingbao",
+	"name": "Treasure Lord",
+	"korean": "영보천존",
+	"hanja": "靈寶天尊",
+	"chinese": {
+		"latin": "Língbǎo Tiānzūn",
+		"hangul": "링바오톈쭌"
+	},
+	"title": "Second of the Three Pure Ones",
+	"entity": "god",
+	"groups": [
+		"daoistgods"
+	],
+	"color": "#7a7a84",
+	"realm": {
+		"en": "Highest Pure Heaven",
+		"ko": "상청"
+	},
+	"godTier": "S",
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Class S — Lingbao Tianzun. The middle of the Three Pure Ones.",
+	"arc": "Between Yuanshi and Daode he keeps the middle seat of 삼청. The peninsula does not build him a hut. It borrows his name when a Goguryeo dictator wants a Tang answer to Buddhist prestige.",
+	"nature": "靈寶天尊, the Numinous Treasure Celestial Lord. Second of the Three Pure Ones. Script and liturgy travel under his name on the Tang shelf. Samhan hears him as furniture Yeon is moving against the monks.",
+	"events": [
+		{
+			"label": "Named with the Three Pure Ones on the Tang Daoist shelf."
+		}
+	],
+	"aliases": [
+		"Treasure Lord",
+		"Lingbao",
+		"Lingbao Tianzun",
+		"영보천존",
+		"靈寶天尊",
+		"Numinous Treasure Lord"
+	],
+	"meta": {
+		"hue": "#7a7a84"
+	}
+}

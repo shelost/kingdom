@@ -1,0 +1,39 @@
+{
+	"id": "ogan",
+	"name": "Ogan",
+	"korean": "오간",
+	"hanja": "烏干",
+	"title": "Attendant of Onjo",
+	"groups": [
+		"tenattendants"
+	],
+	"kingdom": "baekje",
+	"gender": "m",
+	"tagline": "One of two names the record kept from the ten who walked south.",
+	"quote": "South is the work. The rest is weather.",
+	"arc": "Samguk Sagi names two of Onjo’s ten attendants: Ogan and Maryeo. The other eight walk south and vanish into the houses they become. Ogan is the one the record still bothers to write.",
+	"nature": "Named, and that is almost all the annal gives him. Walks first among the ten. Counts sacks the way Onjo does. Does not make a speech of the founding.",
+	"events": [
+		{
+			"year": -18,
+			"label": "Walks south with Onjo; one of the Ten Attendants at Wirye."
+		}
+	],
+	"career": [
+		{
+			"title": "Attendant",
+			"korean": "신하",
+			"hanja": "臣",
+			"org": "tenattendants",
+			"from": -18
+		}
+	],
+	"aliases": [
+		"Ogan",
+		"오간",
+		"烏干"
+	],
+	"meta": {
+		"hue": "#c9a24d"
+	}
+}

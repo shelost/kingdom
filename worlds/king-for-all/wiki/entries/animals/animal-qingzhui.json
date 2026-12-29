@@ -1,0 +1,38 @@
+{
+	"id": "animal-qingzhui",
+	"name": "Qingzhui",
+	"korean": "청추",
+	"hanja": "青騅",
+	"title": "The Second Emperor’s horse at Hulao",
+	"entity": "animal",
+	"color": "#8C98A0",
+	"kingdom": "tang",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/steed-qingzhui-hulao.jpg?v=1794202567256",
+	"tagline": "Five arrows at Hulao — every one from behind.",
+	"arc": "At Hulao a rival who called himself king came with a hundred thousand men to relieve Luoyang. The prince had perhaps three thousand five hundred riders and chose to be rude about the arithmetic. Five arrows struck Qingzhui, every one of them from behind: by the time the archers drew, the grey was already past them.",
+	"object": "Grey-dappled, and fast as a rumour.",
+	"events": [
+		{
+			"year": 621,
+			"label": "Hulao: three thousand five hundred riders against a hundred thousand."
+		}
+	],
+	"aliases": [
+		"Qingzhui",
+		"청추",
+		"青騅"
+	],
+	"owners": [
+		"taizong"
+	],
+	"ownersLabel": "Rider",
+	"meta": {
+		"scenes": {
+			"boards": [],
+			"names": [
+				"Qingzhui",
+				"청추"
+			]
+		}
+	}
+}

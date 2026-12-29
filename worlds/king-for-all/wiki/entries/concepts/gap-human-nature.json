@@ -1,0 +1,34 @@
+{
+	"id": "gap-human-nature",
+	"name": "Human–Nature Gȧap",
+	"korean": "인자연ᄀᆞᆸ",
+	"title": "People from speaking nature — raised by Daebyul",
+	"entity": "concept",
+	"conceptKind": "idea",
+	"ideaFaith": "musok",
+	"ideaBook": "kfa",
+	"groups": [
+		"gaps"
+	],
+	"color": "#4a6b4a",
+	"kingdom": "other",
+	"weight": 49,
+	"avatar": "/cpt_gap_human_nature.jpg",
+	"tagline": "Trees, stones, and beasts fall quiet. Spell it Gȧap.",
+	"arc": "Sobyul begs help with the talking wilderness he cannot govern. Daebyul sets the Human–Nature Gȧap. The beasts go mute to human ears. The chronicle’s remaining speaking animals are the ones that crossed before the seal, or the ones a gut forces through it.",
+	"nature": "The Human–Nature Gȧap is the barrier Daebyul raises so the living world stops answering in human words. Spell it Gȧap. Before it, trees argued and stones warned. After it, nature keeps its own counsel, and people keep theirs.",
+	"events": [
+		{
+			"label": "Daebyul raises the Human–Nature Gȧap; the talking trees fall quiet."
+		}
+	],
+	"aliases": [
+		"Human–Nature Gȧap",
+		"Human-Nature Gap",
+		"인자연ᄀᆞᆸ",
+		"People–Nature Gȧap"
+	],
+	"meta": {
+		"hue": "#4a6b4a"
+	}
+}

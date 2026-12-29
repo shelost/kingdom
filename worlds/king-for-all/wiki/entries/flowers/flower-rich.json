@@ -1,0 +1,40 @@
+{
+	"id": "flower-rich",
+	"name": "Wealthy-Healthy",
+	"korean": "부자될꽃",
+	"title": "A flower that fattens a house",
+	"entity": "flower",
+	"flowerKind": "curse",
+	"color": "#d4a017",
+	"kingdom": "tamla",
+	"avatar": "/flower_wealthy.png",
+	"tagline": "Gold comes. So does the envy that follows it.",
+	"nature": "부자될꽃. Sara’s gift of affluence. A house that smells it grows fat — barns full, coffers loud — and the next flower in the row is usually the one that ends a line. Prosperity and ruin grow in the same western ditch.",
+	"objectImage": "/flower_wealthy.png",
+	"aliases": [
+		"Wealthy-Healthy",
+		"Rich-Enrich",
+		"부자될꽃",
+		"부자 될 꽃",
+		"Bujadoelkkot",
+		"번성꽃"
+	],
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/flower_wealthy.png"
+			],
+			"names": [
+				"Wealthy-Healthy",
+				"부자될꽃",
+				"rich",
+				"Wealthy-Healthy",
+				"Rich-Enrich",
+				"부자될꽃",
+				"부자 될 꽃",
+				"Bujadoelkkot",
+				"번성꽃"
+			]
+		}
+	}
+}

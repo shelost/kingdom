@@ -1,0 +1,47 @@
+{
+	"id": "rel-begun-jehu",
+	"name": "Begun & Jehu",
+	"korean": "백운 · 제후",
+	"title": "If you lose it I don’t have to",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"tagline": "A pebble in a cup. Wedding silk she had not agreed to wear.",
+	"arc": "Promised as children while the parents were still talking grain. After the hall takes his eyes her house writes to a prefect with both eyes. She stalls the lucky day. Bandits with new knives take her in the pines. He and Kim Cheon go get her. The king raises all three. The pebble is still in the cup.",
+	"events": [
+		{
+			"year": 560,
+			"label": "A river pebble. A cup. The parents have not noticed."
+		},
+		{
+			"year": 566,
+			"label": "Mujin. The valley. Three ranks."
+		}
+	],
+	"aliases": [
+		"Begun & Jehu",
+		"Jehu & Begun",
+		"백운과 제후"
+	],
+	"between": [
+		"begun",
+		"jehu"
+	],
+	"bond": "love",
+	"ties": [
+		[
+			"friend"
+		],
+		[
+			"romance"
+		]
+	],
+	"dynamic": {
+		"en": "The boy who kept the cup · the girl who named the bind",
+		"ko": "잔을 지킨 아이 · 묶인 걸 먼저 말한 아이"
+	},
+	"summary": {
+		"en": "The Pebble",
+		"ko": "조약돌"
+	},
+	"placeId": "hwarang_yard"
+}

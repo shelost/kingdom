@@ -1,0 +1,110 @@
+{
+	"id": "jukji",
+	"name": "Kim Jukji",
+	"korean": "김죽지",
+	"hanja": "金竹旨",
+	"title": "First Premier (중시) of the Royal Secretariat",
+	"orgs": [
+		"hwarang",
+		"royalsecretariat"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"born": 620,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_jukji.png",
+	"tagline": "True Bone Hwarang of Class 74 — Pumsuk’s cohort; later the first 중시.",
+	"quote": "The Council still meets. The seals no longer wait for it.",
+	"firstLine": {
+		"en": "Since when did Silla care about its people.",
+		"ko": "신라가 언제부터 백성을 아꼈습니까."
+	},
+	"nature": "Jukjuk’s younger brother, in the Hwarang yard at Surabol when Daeya fell. Cynical because the wall that killed his brother was a post for the lowest ranks, and a True Bone chose it anyway and never said so. Blames Chunchu for sitting Pumsuk on that gate. Bupmin’s friend from the yard, a few years older, the one who beat him at archery and then wrote down why. Writes the false count at Dosal that makes Unsang leave seven forts. Chunchu courts him for months before the robe; he takes the job without ever saying yes. Loyal the way a Hwarang is loyal to a form — precisely, and only after he has decided the form is worth it. Yes-Minister fluency: preserves the High Councillor’s chair while emptying it of consequences.",
+	"voice": "Quiet and exact. He answers with a number or the right paper, and says the useful thing nobody asked for in one sentence, usually to the wrong person. Dry when amused; bitter when the country is the subject — one question that is not a question. A little stiff when praised, and he goes back to writing. Never speeches. Korean: careful 합쇼체 to Chunchu and his elders that turns plain when he knows he is right; easy yard 반말 and teasing with Bupmin.",
+	"blade": "Ring-pommel bamboo sword — light, fast, named for the virtue of bending without breaking.",
+	"events": [
+		{
+			"year": 642,
+			"label": "Waits at the Surabol gate beside Bupmin; his mother arrives with the bamboo joint from Daeya."
+		},
+		{
+			"year": 648,
+			"label": "Sails to Chang’an with Chunchu; the tenth head in the ward count."
+		},
+		{
+			"year": 649,
+			"label": "Writes the false count at Dosalseong under Yushin; Chunchu courts him as first Premier."
+		},
+		{
+			"year": 651,
+			"label": "Named first Premier (중시) of the Royal Secretariat (집사부). Puts on the Western robe."
+		},
+		{
+			"year": 654,
+			"label": "Keeps the seals moving under King Muyeol."
+		}
+	],
+	"career": [
+		{
+			"title": "Hwarang",
+			"korean": "화랑",
+			"hanja": "花郎",
+			"org": "hwarang",
+			"from": 635,
+			"to": 651
+		},
+		{
+			"title": "Premier",
+			"korean": "중시",
+			"hanja": "中侍",
+			"org": "royalsecretariat",
+			"from": 651
+		}
+	],
+	"stages": [
+		{
+			"id": "hwarang",
+			"until": 651,
+			"label": "As Hwarang",
+			"avatar": "/ch_jukji.png"
+		},
+		{
+			"id": "premier",
+			"from": 651,
+			"title": "Premier of the Royal Secretariat",
+			"titleKo": "중시",
+			"label": "As Premier",
+			"avatar": "/ch_jukji_premier.png"
+		}
+	],
+	"aliases": [
+		"Kim Jukji",
+		"Jukji",
+		"Jukjirang",
+		"죽지",
+		"죽지랑",
+		"竹旨",
+		"竹旨郞",
+		"Premier Jukji",
+		"중시",
+		"侍中"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"ideology": "Technocratic reformer",
+	"ideologyNote": "Secretariat craft — implements westernizing speed as office work, not sermon.",
+	"family": [
+		{
+			"id": "jukjuk",
+			"role": "Elder brother"
+		}
+	],
+	"meta": {
+		"hue": "#6a9e7a",
+		"beautyEstimate": 82
+	}
+}

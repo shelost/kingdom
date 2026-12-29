@@ -1,0 +1,35 @@
+{
+	"id": "rel-ansung-mojam",
+	"name": "Ansung & Mojam",
+	"korean": "안승 · 검모잠",
+	"title": "Revival royal and the general who crowned him",
+	"entity": "relationship",
+	"kingdom": "goguryeo",
+	"tagline": "Graves or households — the tent decides.",
+	"arc": "Mojam finds Ansung on Saya Island, crowns him at Hanseong, asks Silla for aid. When Tang pressure makes the choice real, Ansung kills Mojam in his tent and takes four thousand households south into Bodeokguk.",
+	"events": [
+		{
+			"year": 670,
+			"label": "Crowned at Hanseong; Silla asked."
+		},
+		{
+			"year": 670,
+			"label": "Mojam killed in tent; households go south."
+		}
+	],
+	"aliases": [
+		"Ansung & Mojam",
+		"Mojam & Ansung",
+		"Go Ansung & Gum Mojam"
+	],
+	"between": [
+		"ansung",
+		"mojam"
+	],
+	"bond": "rival",
+	"summary": {
+		"en": "Flag and Royal",
+		"ko": "깃발과 왕족"
+	},
+	"placeId": "pyongyang"
+}

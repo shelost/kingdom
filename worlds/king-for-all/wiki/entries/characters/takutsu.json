@@ -1,0 +1,43 @@
+{
+	"id": "takutsu",
+	"name": "Echi no Takutsu",
+	"korean": "에치노 다쿠쓰",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "yamato",
+	"died": 663,
+	"gender": "m",
+	"avatar": "/ch_echi.png",
+	"poster": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_takutsu.jpg?v=1794202836079",
+	"tagline": "Died at the White River shouting Kudara’s name.",
+	"quote": "Loyalty does not ask whose map you die on.",
+	"voice": "Plain-spoken and unbending; says exactly what he means in few calm words, never jokes, reads tide and ground before men, and his sincerity embarrasses the cynics around him. Korean: steady 하오체; Eastern subtitle layer.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Cuts a Silla prince loose on the south coast."
+		},
+		{
+			"year": 663,
+			"label": "Falls at Bekgang crying “Long live Kudara!”"
+		}
+	],
+	"stages": [
+		{
+			"id": "portrait",
+			"lookOnly": true,
+			"label": "Unarmoured",
+			"avatar": "/ch_takutsu.png"
+		}
+	],
+	"aliases": [
+		"Echi no Takutsu",
+		"Takutsu"
+	],
+	"meta": {
+		"hue": "#b05575",
+		"power": 96,
+		"beautyEstimate": 84
+	}
+}

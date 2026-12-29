@@ -1,0 +1,48 @@
+{
+	"id": "wheelcup",
+	"name": "Gaya’s Cups on Wheels",
+	"korean": "가야 수레바퀴 토기",
+	"hanja": "車輪附角杯",
+	"title": "Grey stoneware made for the dead",
+	"entity": "culture",
+	"cultureKind": "home",
+	"origin": "korea",
+	"region": "gaya",
+	"model": "gaya-wheel-cup",
+	"examples": [
+		{
+			"name": "Gaya wheel cup",
+			"ko": "가야 수레바퀴 뿔잔",
+			"note": "Two horn cups on two wheels. Excavated.",
+			"model": "gaya-wheel-cup"
+		},
+		{
+			"name": "Ara Gaya flame-window pedestal dish",
+			"ko": "아라가야 불꽃무늬 굽다리접시",
+			"note": "Flame-shaped windows cut in the foot. Excavated.",
+			"model": "gaya-flame-cup"
+		},
+		{
+			"name": "Horse-rider horn cup",
+			"ko": "기마인물형 뿔잔",
+			"note": "An armoured rider on an armoured horse. Excavated.",
+			"model": "rider-horn-cup"
+		}
+	],
+	"color": "#6a5a4a",
+	"kingdom": "gaya",
+	"tagline": "A drinking horn set on two wheels, fired hard and grey.",
+	"arc": "Gaya is gone before the chronicle’s wars, but its potters are not. The chronicle lets a Gaya-born general keep a wheeled cup from his grandfather’s tomb country, and drink from it once, the night before a battle.",
+	"nature": "FINDS: Gaya’s potters made hard grey stoneware fired in tunnel kilns, and some of it in strange shapes for the grave: horn cups set on wheels, vessels in the shape of a horse and rider, a boat, a house. The same stoneware went to Yamato, where it became Sue ware. INVENTION: their use in the chronicle.",
+	"aliases": [
+		"Gaya wheel cup",
+		"수레바퀴 토기",
+		"horn cup on wheels",
+		"Gaya stoneware",
+		"Sue ware",
+		"스에키"
+	],
+	"meta": {
+		"cultureShelf": "relic"
+	}
+}

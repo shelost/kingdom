@@ -1,0 +1,42 @@
+{
+	"id": "suljong",
+	"name": "Kim Suljong",
+	"korean": "김술종",
+	"hanja": "金述宗",
+	"orgs": [
+		"harmonycouncil"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Harmony Councillor — his sleeve rose with the others until one hand stayed down.",
+	"quote": "I vote with the weather once it starts.",
+	"events": [
+		{
+			"year": 645,
+			"label": "Among the five daedeung who raised for Sungman."
+		}
+	],
+	"career": [
+		{
+			"title": "Councillor",
+			"korean": "대등",
+			"hanja": "大等",
+			"org": "harmonycouncil",
+			"from": 632
+		}
+	],
+	"aliases": [
+		"Suljong",
+		"Kim Suljong",
+		"술종",
+		"述宗"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"meta": {
+		"hue": "#8a6a7a"
+	}
+}

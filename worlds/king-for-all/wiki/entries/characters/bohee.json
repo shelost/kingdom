@@ -1,0 +1,52 @@
+{
+	"id": "bohee",
+	"name": "Bohee",
+	"korean": "보희",
+	"title": "Elder sister of Munhee",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "f",
+	"tagline": "Dreamed she drowned the capital, and sold the dream for a silk skirt.",
+	"quote": "Silence is also a stitch.",
+	"binyeo": "Silk-wrapped wooden binyeo — plain timber under the wrap; the dream went with the skirt.",
+	"events": [
+		{
+			"year": 625,
+			"label": "Sells the dream. Declines to sew a nobleman’s coat."
+		}
+	],
+	"aliases": [
+		"Bohee"
+	],
+	"family": [
+		{
+			"id": "munhee",
+			"role": "Sister"
+		},
+		{
+			"id": "yushin",
+			"role": "Brother"
+		},
+		{
+			"id": "yoseok",
+			"role": "Daughter"
+		},
+		{
+			"id": "gaejimun",
+			"role": "Son"
+		},
+		{
+			"id": "geodeuk",
+			"role": "Son"
+		},
+		{
+			"id": "madeuk",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#c98fc0"
+	}
+}

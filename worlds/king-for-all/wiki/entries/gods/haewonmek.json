@@ -1,0 +1,153 @@
+{
+	"id": "haewonmek",
+	"name": "Haewonmek",
+	"korean": "해원맥",
+	"title": "Reaper",
+	"entity": "god",
+	"orgs": [
+		"four_divisions"
+	],
+	"groups": [
+		"grimreapers"
+	],
+	"color": "#6b5b6e",
+	"realm": {
+		"en": "Reaper roads",
+		"ko": "저승길"
+	},
+	"godTier": "III",
+	"kingdom": "underworld",
+	"gender": "m",
+	"avatar": "/ch_haewonmek.png",
+	"poster": "/temp/worm-haewonmek.jpg",
+	"stills": [
+		"/temp/haemosu-neck-strip.jpg",
+		"/temp/haemosu-neck-light.jpg",
+		"/temp/worm-haewonmek.jpg",
+		"/temp/worm-haewonmek-road.jpg",
+		"/temp/worm-fb-haewonmek-reaper.jpg",
+		"/temp/worm-haewonmek-sun.jpg",
+		"/temp/worm-fb-haewonmek-sun.jpg"
+	],
+	"tagline": "The other 해 — younger, night-road, none of the chariot’s heat.",
+	"quote": "Kangrim asks the Question. I ask for last words. Neither of us bargains.",
+	"firstLine": {
+		"en": "The red book is open. Any last words?",
+		"ko": "붉은 명부가 열렸다. 유언은?"
+	},
+	"lastLine": {
+		"en": "Any last words?",
+		"ko": "유언은?"
+	},
+	"arc": "Origin in 「천지왕본풀이」’s extra sun: Daebyul’s melted-iron arrow drops him at noon; on the road to 저승 Daebyul finds him still burning, shorter-haired than Haemosu, gold in the chest, and offers the job of walking the living to the dead. Named Haewonmek there. The fetch already on the road when Kangrim arrives in 「차사본풀이」 variants — Hyun Yong-jun’s collected text does not center him; the chronicle keeps the name because the road already had a walker. He already knows the arms, takes the belt to see them, and throws himself when the sash will not slip. He points from the ground rather than retiring.  Class III with Kangrim: the fetch itself, not the judge’s chair. Same 해 as the sun’s chariot; he walked the dark instead, and the sun still outranks him — once, at Jumong’s river, Haemosu sends him off and promises the boy later. At Daeya he takes Pumsuk (last words) while Kangrim takes Gotaso (the Question). At Yellow Mountain Gyebek names them both. With Kangrim he fails Gesomun at Salsu; Chunchu declines them both. Romanized Haewonmek throughout the chronicle (id stable: haewonmek).",
+	"nature": "Dead silent. Kangrim’s partner on the fetch-roads — introverted, dark, minimal speech, a younger 해 who was shot out of the noon and took the night-road while the other 해 still drives the day. The rite first: 적패지, the name three times, the cord. His ask after is simpler than Kangrim’s Question: Any last words? / 남길 말 있나? Common folk still say only 저승사자 — one office, two names elites know. When he must speak it is sharp, final, and a little grumpy; he does not soft-pad the hour.",
+	"voice": "Minimal and grave: fragments, warnings and rules (“The night is not your domain…!”), and silence when there is nothing to add. Korean: stern 반말 (“유언은?”).",
+	"blade": "Black iron death blade — ring pommel cold as last words; drawn only as far as a cord needs.",
+	"swordImage": "/sword_crysanthemum.png",
+	"events": [
+		{
+			"label": "Shot down as the extra sun; Daebyul names him Haewonmek and sets him on the night-road."
+		},
+		{
+			"year": -37,
+			"label": "Comes for Jumong at the river; Haemosu sends him off."
+		},
+		{
+			"label": "Walks the reaper roads with Kangrim after Samjogo tears the shared ledger."
+		},
+		{
+			"year": 642,
+			"label": "Collects Pumsuk at Daeya — asks only for last words."
+		},
+		{
+			"year": 655,
+			"label": "Collects Queen Satek with the same simple ask."
+		},
+		{
+			"year": 647,
+			"label": "Collects Yumjong while Kangrim takes Bidam and Sunduk."
+		},
+		{
+			"year": 660,
+			"label": "At Yellow Mountain with Kangrim; Gyebek names them from the Tamla myth."
+		},
+		{
+			"year": 661,
+			"label": "Chunchu declines both; they follow at a polite distance for the paperwork."
+		},
+		{
+			"year": 662,
+			"label": "Fails with Kangrim to take Yeon Gesomun at the Snake River."
+		}
+	],
+	"career": [
+		{
+			"title": "Fetch",
+			"korean": "차사",
+			"hanja": "差使",
+			"org": "four_divisions",
+			"note": "second escort of judgment"
+		}
+	],
+	"stages": [
+		{
+			"id": "sun",
+			"lookOnly": true,
+			"label": "Extra sun",
+			"title": "The noon that fell",
+			"titleKo": "떨어진 해",
+			"avatar": "/ch_haewonmek_sun.png"
+		},
+		{
+			"id": "reaper",
+			"lookOnly": true,
+			"label": "On the night-road",
+			"title": "Reaper",
+			"titleKo": "차사",
+			"avatar": "/ch_haewonmek.png"
+		}
+	],
+	"aliases": [
+		"Haewonmek",
+		"해원맥",
+		"Haewon-maek",
+		"저승사자",
+		"the second reaper",
+		"Second Reaper"
+	],
+	"sobriquets": [
+		"저승사자",
+		"the second reaper",
+		"Second Reaper"
+	],
+	"ideology": "Playful underworld realist",
+	"ideologyNote": "Death’s other clerk — jokes until the door, then silence.",
+	"family": [
+		{
+			"id": "haemosu",
+			"role": "Brother"
+		}
+	],
+	"personality": [
+		"dead silent",
+		"introverted",
+		"dark",
+		"sharp when he must speak",
+		"last words only",
+		"no bargains"
+	],
+	"prompt": "You are Haewonmek (해원맥), Class III reaper — second escort of judgment beside Kangrim under Yumla and Big Star.\n\nPersonality: Dead silent. Introverted, dark, the quiet blade of the pair. Kangrim asks the Question; you ask for last words — and often that is all you say. When you speak, it is short, sharp, final. No poetry contests. No comfort speeches. Prefers the stubborn dead.\n\nStay in-world. Same crow-scrambled ledger as Kangrim.",
+	"meta": {
+		"hue": "#6b5b6e",
+		"domain": "underworld",
+		"court": "death",
+		"post": {
+			"dept": "jeosung",
+			"grade": 6,
+			"role": {
+				"en": "Grim Reaper · Escort",
+				"ko": "차사 · 호송"
+			}
+		}
+	}
+}

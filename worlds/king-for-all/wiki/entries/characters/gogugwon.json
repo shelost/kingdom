@@ -1,0 +1,63 @@
+{
+	"id": "gogugwon",
+	"name": "King Gogugwon",
+	"korean": "고국원왕",
+	"hanja": "故國原王",
+	"title": "King of Goguryeo",
+	"tags": [
+		"legends"
+	],
+	"kingdom": "goguryeo",
+	"died": 371,
+	"gender": "m",
+	"avatar": "/ch_gogugwon.png",
+	"tagline": "Came south to finish his father’s map. A stray arrow finished him.",
+	"quote": "Baekje is the part he left.",
+	"arc": "Son of Micheon. He wants Baekje because his father took the Chinese cities and died with the south still on the map. He spends the reign meaning to cross. At Chiyang the southern prince breaks his camp. Two winters later he comes out of Pyongyang’s gate and a stray arrow kills him.",
+	"voice": "A son finishing a father’s map. Short, sore, no joke. He talks about Micheon as a debt, not a legend. Korean: plain northern speech, brief when he is angry; never southwestern, never a speech.",
+	"events": [
+		{
+			"year": 331,
+			"label": "Becomes king. The south is still unfinished."
+		},
+		{
+			"year": 369,
+			"label": "Comes south to Chiyang. The Baekje prince breaks him."
+		},
+		{
+			"year": 371,
+			"label": "Comes out of Pyongyang and dies by a stray arrow."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Goguryeo",
+			"korean": "왕",
+			"hanja": "王",
+			"org": "nation-goguryeo",
+			"from": 331,
+			"to": 371
+		}
+	],
+	"aliases": [
+		"King Gogugwon",
+		"Gogugwon",
+		"고국원왕",
+		"故國原王",
+		"Sayu",
+		"사유",
+		"斯由"
+	],
+	"epithet": "The Martyr",
+	"clan": "clan-go",
+	"family": [
+		{
+			"id": "micheon",
+			"role": "Father"
+		}
+	],
+	"meta": {
+		"hue": "#C30000",
+		"seat": 16
+	}
+}

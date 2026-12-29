@@ -1,0 +1,45 @@
+{
+	"id": "saja",
+	"name": "The Death Messengers",
+	"korean": "저승사자",
+	"hanja": "差使",
+	"title": "The ones sent to fetch the dead",
+	"entity": "culture",
+	"cultureKind": "role",
+	"origin": "korea",
+	"model": "reaper-gat",
+	"examples": [
+		{
+			"name": "Hat of the death-messengers",
+			"ko": "저승사자의 갓",
+			"note": "Invention.",
+			"model": "reaper-gat"
+		},
+		{
+			"name": "Crimson Warrant of Kangrim",
+			"ko": "강림의 적패지",
+			"note": "Legend, in the bonpuri.",
+			"model": "crimson-warrant",
+			"id": "relic-kangrim-crimson-warrant"
+		},
+		{
+			"name": "Red String of Kangrim",
+			"ko": "강림의 적실타래",
+			"note": "Invention.",
+			"model": "red-skein",
+			"id": "relic-kangrim-red-string"
+		}
+	],
+	"color": "#1b1b22",
+	"kingdom": "underworld",
+	"tagline": "A black hat, a red warrant with a name on it, and no arguing.",
+	"arc": "In the chronicle they are the Land of the Dead’s officers: Kangrim at their head, his warrant in his sleeve. The living call them 저승사자; the court calls him 강림.",
+	"nature": "LEGEND (the bonpuri of Jeju, Chasa bonpuri): the death-messenger Kangrim is sent from the Land of the Dead with a red warrant (적패지) to fetch a soul, and the messengers go in threes. The tall black gat they wear on the stage and screen is later. INVENTION: the chronicle’s messengers, their hat and Kangrim’s red skein.",
+	"aliases": [
+		"Jeoseung saja",
+		"저승사자",
+		"death messenger",
+		"reaper",
+		"차사"
+	]
+}

@@ -1,0 +1,49 @@
+{
+	"id": "rel-seohyeon-manmyung",
+	"name": "Seohyun & Manmyung",
+	"korean": "서현 · 만명",
+	"title": "The gate the lightning opened",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_seohyeon_manmyung.jpg?v=1794205170252",
+	"tagline": "A king’s niece picked the Gaya boy off the road. Her father picked a lock.",
+	"arc": "Two rooms: the locked house-apart in Surabol, and Manno after. Manmyung sees Kim Seohyun on the road and decides on the spot. Her father locks her in. On the last night lightning takes the door itself — white, then the smell of burned timber — and she crawls out through the drain in good silk. He has been waiting in the lane four nights. They ride north to Manno, a wooden wall and a granary, and keep the one door that shuts. Their son is Kim Yushin.",
+	"events": [
+		{
+			"label": "They meet on the road; she decides first."
+		},
+		{
+			"label": "Suul locks her in; lightning takes the gatehouse."
+		},
+		{
+			"year": 595,
+			"label": "Yushin born at Mannogun."
+		},
+		{
+			"year": 625,
+			"label": "Their daughter’s wedding. She watches him pour half a cup on the step."
+		}
+	],
+	"aliases": [
+		"Seohyun & Manmyung",
+		"Manmyung & Seohyun",
+		"Seohyeon & Manmyung"
+	],
+	"between": [
+		"seohyeon",
+		"manmyung"
+	],
+	"bond": "love",
+	"dynamic": {
+		"en": "Flustered Gaya boy · royal girl who decided first",
+		"ko": "어쩔 줄 모르는 가야 청년 · 먼저 마음을 정한 왕실 아가씨"
+	},
+	"summary": {
+		"en": "Scandal",
+		"ko": "스캔들"
+	},
+	"placeId": [
+		"locked_room",
+		"mannogun"
+	]
+}

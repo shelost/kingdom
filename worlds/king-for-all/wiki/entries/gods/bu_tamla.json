@@ -1,0 +1,54 @@
+{
+	"id": "bu_tamla",
+	"name": "Prince Bu",
+	"korean": "부을나",
+	"hanja": "夫乙那",
+	"title": "Divine prince of Samsunghyul · Bu line",
+	"entity": "god",
+	"godTier": "demigod",
+	"kingdom": "tamla",
+	"gender": "m",
+	"avatar": "/ch_bu_eulna.png",
+	"tagline": "Demigod — third from the well; calves, foals, and a third of the orange island.",
+	"quote": "What arrives by sea in a box is still yours to keep.",
+	"arc": "Youngest of the Samsunghyul triad. Shoots for his share, marries the third princess, and helps open Tamla’s farming age when the sea-box yields livestock and the five grains.",
+	"events": [
+		{
+			"label": "Emerges from Samsunghyul with Yang and Go."
+		},
+		{
+			"label": "Receives livestock and grain from the East Sea box."
+		}
+	],
+	"aliases": [
+		"Prince Bu",
+		"부을나",
+		"夫乙那",
+		"Bu Eulna"
+	],
+	"family": [
+		{
+			"id": "sulmun",
+			"role": "Mother"
+		},
+		{
+			"id": "go_tamla",
+			"role": "Brother"
+		},
+		{
+			"id": "yang_tamla",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#d4894a",
+		"post": {
+			"dept": "isung",
+			"grade": 9,
+			"role": {
+				"en": "Prince of Samsunghyul",
+				"ko": "삼성혈 부씨"
+			}
+		}
+	}
+}

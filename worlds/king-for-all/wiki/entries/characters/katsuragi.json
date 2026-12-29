@@ -1,0 +1,43 @@
+{
+	"id": "katsuragi",
+	"name": "Katsuragi no Sotsuhiko",
+	"korean": "가쓰라기노 소쓰히코",
+	"hanja": "葛城襲津彦",
+	"title": "Wa captain",
+	"tags": [
+		"legends"
+	],
+	"kingdom": "yamato",
+	"gender": "m",
+	"avatar": "/ch_katsuragi.png",
+	"tagline": "Sent with the traitor’s fleet. Caught the man who had already finished the job.",
+	"quote": "The lee was never empty.",
+	"arc": "Nintoku sends him with Jesang’s borrowed fleet to take Surabol. At Mountain Island he finds a Silla hull in the lee and a prince already gone. He takes Jesang instead of a capital. He is the one who cuts the reeds. He does not look at the feet.",
+	"voice": "A soldier who talks in distances and counts. Short. Does not enjoy being used. Korean: clipped 하오체.",
+	"events": [
+		{
+			"year": 418,
+			"label": "Takes Park Jesang on Mountain Island."
+		}
+	],
+	"career": [
+		{
+			"title": "Captain",
+			"korean": "장수",
+			"org": "nation-yamato"
+		}
+	],
+	"aliases": [
+		"Katsuragi no Sotsuhiko",
+		"Sotsuhiko",
+		"Katsuragi",
+		"가쓰라기노 소쓰히코",
+		"카츠라기노 소츠히코",
+		"소쓰히코",
+		"葛城襲津彦",
+		"沙至比跪"
+	],
+	"meta": {
+		"hue": "#c8463c"
+	}
+}

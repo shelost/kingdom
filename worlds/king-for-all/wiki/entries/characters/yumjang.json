@@ -1,0 +1,42 @@
+{
+	"id": "yumjang",
+	"name": "Kim Yumjang",
+	"korean": "김염장",
+	"hanja": "金染璋",
+	"orgs": [
+		"harmonycouncil"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Harmony Councillor — not to be confused with Radiance’s Yumjong; the minutes never are.",
+	"quote": "Same surname, different banner.",
+	"events": [
+		{
+			"year": 632,
+			"label": "One of the six sleeves the night Dukman is named — not the rebel Yumjong of 647."
+		}
+	],
+	"career": [
+		{
+			"title": "Councillor",
+			"korean": "대등",
+			"hanja": "大等",
+			"org": "harmonycouncil",
+			"from": 632
+		}
+	],
+	"aliases": [
+		"Yumjang",
+		"Kim Yumjang",
+		"염장",
+		"染璋"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"meta": {
+		"hue": "#7a7a9a"
+	}
+}

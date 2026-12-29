@@ -1,0 +1,10 @@
+{
+	"sword": {
+		"bladeRef": "/sw_bidam.png",
+		"anatomy": "Copy attached sw_bidam.png. The ONLY circle on the sword is the small hollow RING at the pommel. When the blade hangs down: RING is UP (heel of the fist, little-finger side) → short gold band → palm-length diamond GRIP (one fist, not two-handed) → thin gold BAND (a collar, never a round tsuba, never a second ring) → long steel BLADE down toward the ankle → point. Handle:blade = 1:3 locked (handle = one quarter of the whole; blade = three quarters). Hip scale: hilt at hip, tip near ankle — never taller than the person, never a polearm. NEVER put the ring between the hand and the steel. NEVER point a giant blade at the camera as a graphic. sword_*.png is a pommel ECU only.",
+		"_notes": {
+			"bladeRef": "Full-blade DNA for GenerateImage: length, edge, grip, collar. `swordImage` is the small pommel motif only.",
+			"anatomy": "Measured off sw_bidam.png. Bake into every still that shows steel. Handle (ring + grip + collars) ≈ 1/4 of total; blade ≈ 3/4. Always 1:3."
+		}
+	}
+}

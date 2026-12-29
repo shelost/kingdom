@@ -1,0 +1,20 @@
+{
+	"id": "realms_pavilion",
+	"name": "Three Realms Pavilion",
+	"korean": "삼계정자",
+	"hanja": "三界亭子",
+	"x": 298,
+	"y": 398,
+	"kind": "cave",
+	"side": "other",
+	"offMap": true,
+	"avatar": "/pl_three_realms_pavillion.png",
+	"title": "The yearly 정자",
+	"blurb": "A small 정자 between 이승, 저승, and 서천꽃밭 — no larger than a fishing shelter, claimed by none of the three courts, where the Class I gods meet once a year.",
+	"arc": "Not a palace and not a battlefield. Floorboards enough for gossip, tea, and the principals’ later seats. Servants arrive first. The Big Man Upstairs does not need to attend for the meeting to count.",
+	"aliases": [
+		"Three Realms Pavilion",
+		"삼계정자",
+		"Annual Meeting pavilion"
+	]
+}

@@ -1,0 +1,51 @@
+{
+	"id": "hodong",
+	"name": "Hodong",
+	"korean": "호동",
+	"hanja": "好童",
+	"title": "Prince of Goryeo",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "goguryeo",
+	"died": 32,
+	"gender": "m",
+	"avatar": "/ch_hodong.png",
+	"tagline": "Wrote one letter. It opened a country and closed his life.",
+	"quote": "I marry you when the drum is gone.",
+	"arc": "Daemusin’s son by a secondary hall. After gaemamusa fail a secret approach to Nakrang’s self-sounding drum, he meets the Princess in the Wet Fields. He will marry her only when the drum is destroyed. She goes home wrecked. Daemusin turns love into a plan. The drum dies. She dies. That winter Queen Won slanders him. He falls on his sword rather than put his mother on the floor.",
+	"nature": "Easy until he isn’t — Jumong’s grin under blue lamellar and a red sash. Falls in love like a hunt. Makes love a condition. Will not clear his name if clearing it shames his mother.",
+	"voice": "Young, easy, a little too pleased with himself, then suddenly quiet and wrecked. Flirts in short clauses; grief comes in fragments and repeats. Korean: 반말 to the Princess (slips to soft 해요체 when scared), 해요체 in Choi Ri’s hall, 반말 to his father.",
+	"events": [
+		{
+			"year": 32,
+			"label": "Secret approach fails to Jamyeonggo. Meets the Princess."
+		},
+		{
+			"year": 32,
+			"label": "Nakrang falls. He dies rather than shame his mother."
+		}
+	],
+	"aliases": [
+		"Hodong",
+		"Prince Hodong",
+		"호동",
+		"好童",
+		"호동왕자"
+	],
+	"clan": "clan-go",
+	"family": [
+		{
+			"id": "daemusin",
+			"role": "Father"
+		},
+		{
+			"id": "nakrangso",
+			"role": "Wife"
+		}
+	],
+	"meta": {
+		"hue": "#d4563a",
+		"beautyEstimate": 91
+	}
+}

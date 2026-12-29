@@ -1,0 +1,17 @@
+{
+	"ovid": 1,
+	"id": "king-for-all",
+	"name": "King for All",
+	"nameKo": "삼한왕검",
+	"story": "The Samhan Cycle",
+	"site": "https://www.kingforall.com",
+	"languages": [
+		"en",
+		"ko"
+	],
+	"parts": {
+		"wiki": "Every page of the encyclopedia, its shelves, chart and battles",
+		"map": "Every place, with its pin",
+		"look": "What pictures of this world must keep"
+	}
+}

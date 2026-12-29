@@ -1,0 +1,41 @@
+{
+	"id": "animal-kinshi",
+	"name": "Kinshi",
+	"korean": "금치",
+	"hanja": "金鵄",
+	"title": "Golden kite of the East",
+	"entity": "animal",
+	"color": "#D4A12A",
+	"kingdom": "yamato",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/takutsu-kinshi-prow.jpg?v=1794202835616",
+	"tagline": "The kite that landed on the first emperor’s bow, and flew ahead of the ships to the White River.",
+	"arc": "When Jimmu fought his way into the East and the battle would not turn, a golden kite came down out of the sky and landed on the tip of his bow, and its flash blinded the enemy. The East kept the bird. Centuries later it rides the wind ahead of the eight hundred ships that sail to restore Baekje, and Echi no Takutsu, who believes in omens the way some men believe in rope, takes it for a promise.",
+	"objectImage": "/obj_golden_kite.png",
+	"object": "Large golden kite with long fingered wings and a forked tail.",
+	"events": [
+		{
+			"year": 663,
+			"label": "Flies ahead of the Eastern fleet to the White River."
+		}
+	],
+	"aliases": [
+		"Kinshi",
+		"금치",
+		"金鵄"
+	],
+	"owners": [
+		"takutsu"
+	],
+	"ownersLabel": "Bound to",
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/obj_golden_kite.png"
+			],
+			"names": [
+				"Kinshi",
+				"금치"
+			]
+		}
+	}
+}

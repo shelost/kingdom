@@ -1,0 +1,40 @@
+{
+	"id": "rel-chunmyung-chunchu",
+	"name": "Chunmyung & Chunchu",
+	"korean": "천명 · 춘추",
+	"title": "Still bigger than you in this hall",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"tagline": "She gave up a crown for his father and never mentioned it. She mentions very little.",
+	"arc": "Princess Chunmyung stepped out of the Sacred Bone succession to marry a True Bone, and raised the son who would found the Gyungju Kim throne anyway. She let his father teach him to count and let him grow cleverer than her without once being impressed. The night Daeya falls she finds him on the floor below the dais and tells him to stop counting.",
+	"events": [
+		{
+			"year": 603,
+			"label": "Chunchu is born."
+		},
+		{
+			"year": 642,
+			"label": "The night Daeya falls: “Put your head down.”"
+		}
+	],
+	"aliases": [
+		"Chunmyung & Chunchu",
+		"Chunchu & Chunmyung"
+	],
+	"between": [
+		"chunmyung",
+		"chunchu"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"dynamic": {
+		"en": "Intelligent son · ageing mother",
+		"ko": "총명한 아들 · 늙어 가는 어머니"
+	},
+	"summary": {
+		"en": "Unimpressed Mother",
+		"ko": "무심한 어머니"
+	},
+	"still": "rel-chunmyung-chunchu",
+	"placeId": "moon_palace"
+}

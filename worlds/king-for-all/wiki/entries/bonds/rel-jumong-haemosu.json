@@ -1,0 +1,31 @@
+{
+	"id": "rel-jumong-haemosu",
+	"name": "Jumong & Haemosu",
+	"korean": "주몽 · 해모수",
+	"title": "The bow and the cavern",
+	"entity": "relationship",
+	"kingdom": "goguryeo",
+	"tagline": "A son who never saw the chariot stop — and the cave where he asks for a country anyway.",
+	"arc": "Haemosu leaves an egg and a claim. Jumong inherits the bow, not the face-to-face. The sacred cavern at Jolbon is where the son kneels and asks heaven for a kingdom that will outlast his brothers’ hatred. Later kings come back to the same hollow.",
+	"events": [
+		{
+			"year": -37,
+			"label": "He prays in the cavern. Goguryeo begins."
+		}
+	],
+	"aliases": [
+		"Jumong & Haemosu",
+		"Haemosu & Jumong"
+	],
+	"between": [
+		"jumong",
+		"haemosu"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"summary": {
+		"en": "Sun Father",
+		"ko": "해의 아버지"
+	},
+	"placeId": "jolbon"
+}

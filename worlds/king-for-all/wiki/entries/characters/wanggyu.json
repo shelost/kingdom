@@ -1,0 +1,24 @@
+{
+	"id": "wanggyu",
+	"name": "Wang Gyu",
+	"korean": "왕규",
+	"hanja": "王規",
+	"color": "#b85a6a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Gwangju. Two daughters for Taejo, and later one for the second king.",
+	"aliases": [
+		"Wang Gyu",
+		"왕규",
+		"王規"
+	],
+	"seal": "王",
+	"hojokOrder": 15,
+	"clan": "Gwangju Wang",
+	"meta": {
+		"role": "hojok"
+	}
+}

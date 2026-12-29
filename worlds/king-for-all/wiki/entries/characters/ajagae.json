@@ -1,0 +1,55 @@
+{
+	"id": "ajagae",
+	"name": "Yi Ajagé",
+	"korean": "이아자개",
+	"hanja": "李",
+	"color": "#6b5344",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "A gate at Sangju. The jars are afraid of him. His son is not.",
+	"quote": "They’ll send you at someone.",
+	"arc": "Strongman of Sangju and father of Kyun Hwon. He watches his son walk out to the queen’s army. Years later he comes in to Wang Geon, and Wang Geon goes out to meet him.",
+	"nature": "Older. Grey topknot, heavy hands, a brown robe over white. A farmer who owns the gate.",
+	"voice": "Heavy, a father who has already lost the argument and says the rest of it anyway. Korean: 반말 to his son.",
+	"events": [
+		{
+			"year": 889,
+			"label": "Watches his son leave Sangju."
+		},
+		{
+			"year": 918,
+			"label": "Comes in to Wang Geon."
+		}
+	],
+	"aliases": [
+		"Yi Ajagé",
+		"Ajagae",
+		"이아자개",
+		"아자개",
+		"阿慈介",
+		"Wonseon",
+		"원선",
+		"His Own Gate"
+	],
+	"sobriquets": [
+		"His Own Gate",
+		"제 문",
+		"Bird Pass",
+		"조령",
+		"Wonseon",
+		"원선"
+	],
+	"seal": "李",
+	"family": [
+		{
+			"id": "kyunhwon",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"role": "hojok"
+	}
+}

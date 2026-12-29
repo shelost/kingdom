@@ -1,0 +1,60 @@
+{
+	"id": "southcmd",
+	"name": "Yu Deha",
+	"korean": "유대하",
+	"hanja": "劉",
+	"title": "Southern Commander",
+	"orgs": [
+		"highsummit"
+	],
+	"groups": [
+		"fivecommanders"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "goguryeo",
+	"died": 642,
+	"gender": "m",
+	"avatar": "/ch_commander_3.png",
+	"tagline": "Fights Baekje with one hand and Silla with the other; the king’s favourite, because the king wants both.",
+	"quote": "Send the levy — or stop naming Samhan.",
+	"nature": "Competitive, sharp-tongued, sure of his own front. Treats Eastern tribal fighting as easy work and never forgives a room that starves his border for a slogan.",
+	"voice": "Sharp, competitive and quick: needles the other fronts, flatters the king in one line and asks for men in the next. Korean: 하오체 to the commanders, 하옵니다 to the king.",
+	"blade": "Southern Crow Blade (남방 오도) — grip worn smooth against Yushin’s passes.",
+	"swordImage": "/sword_crow.png",
+	"events": [
+		{
+			"year": 642,
+			"label": "Killed at Yeon’s banquet; Southern Crow Blade taken."
+		}
+	],
+	"career": [
+		{
+			"title": "Southern Commander",
+			"korean": "대가",
+			"hanja": "大加",
+			"org": "highsummit",
+			"to": 642,
+			"note": "Pig ka’s southern 부"
+		}
+	],
+	"aliases": [
+		"Yu Deha",
+		"Son Deha",
+		"Son Daeha",
+		"Southern Commander",
+		"the Southern Commander",
+		"유대하",
+		"손대하",
+		"劉"
+	],
+	"seal": "劉",
+	"tribe": "south",
+	"ideology": "Regional military pragmatist",
+	"ideologyNote": "Southern command calculus — hold, trade, survive.",
+	"meta": {
+		"hue": "#c46b3a",
+		"power": 74
+	}
+}

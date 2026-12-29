@@ -1,0 +1,53 @@
+{
+	"id": "yeontabal",
+	"name": "Yeon Tabal",
+	"korean": "연타발",
+	"hanja": "延陀勃",
+	"title": "Chieftain of Jolbon",
+	"orgs": [
+		"fivetribes"
+	],
+	"groups": [
+		"fivechieftains"
+	],
+	"tags": [
+		"founders"
+	],
+	"kingdom": "jolbon",
+	"gender": "m",
+	"avatar": "/ch_yeon_tabal.png",
+	"tagline": "Suspicious of an exile — until that exile split his arrow.",
+	"quote": "The millet likes you. I don't. Stay anyway.",
+	"nature": "Speaks the way later Yeons will speak — short, hot, no patience, but he still talks in sentences. Scouts drag a wet stranger; Tabal smells spy first (Mohe, Khitan, Han commandery) because the clothes are wrong. He will kill the man for not talking, then fail to bend the bow, then call him a delusional madman and put him to work anyway. He learns “Buyeo” from the exile’s mouth and answers with his own name for the pine: Buyeo. Crow-clan chieftain, largest of five animal roofs that forgot they were Joseon. Use first (boar, ditch, shed); then a worker under Sosuno’s count. Catches them in the granary and does not speechify — son-in-law takes tests, the pine is one.",
+	"voice": "The chieftain: short, hot, interrogating. Blunt questions, a list of suspects, approval granted in three grudging clauses (“The millet likes you. I don’t. Stay anyway.”). Korean: rough 반말 to everyone in his yard.",
+	"blade": "Ring-pommel hunting sword — tiger-tooth guard, no court polish.",
+	"events": [
+		{
+			"label": "Backs an exiled prince with salt, iron and his daughter."
+		},
+		{
+			"label": "The Yeon hall’s register — blunt, loyal, hard to buy — passes down the blood."
+		}
+	],
+	"career": [
+		{
+			"title": "Crow-clan chieftain",
+			"korean": "족장",
+			"org": "fivetribes"
+		},
+		{
+			"title": "Chieftain of Jolbon",
+			"korean": "족장",
+			"org": "nation-jolbon",
+			"from": -37
+		}
+	],
+	"aliases": [
+		"Yeon Tabal",
+		"Tabal"
+	],
+	"clan": "clan-yeon",
+	"meta": {
+		"hue": "#a97c4a"
+	}
+}

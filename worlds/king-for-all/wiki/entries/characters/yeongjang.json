@@ -1,0 +1,21 @@
+{
+	"id": "yeongjang",
+	"name": "Yeong-jang",
+	"korean": "영장",
+	"color": "#8a8870",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "The surname is not written down. Father of Lady Wolhwa.",
+	"aliases": [
+		"Yeongjang",
+		"영장"
+	],
+	"seal": "영",
+	"hojokOrder": 23,
+	"meta": {
+		"role": "hojok"
+	}
+}

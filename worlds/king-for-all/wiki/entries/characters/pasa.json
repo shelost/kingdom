@@ -1,0 +1,51 @@
+{
+	"id": "pasa",
+	"name": "Pasa Isagum",
+	"korean": "파사 이사금",
+	"hanja": "婆娑尼師今",
+	"title": "Pasa Isagum, 5th of Silla",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "silla",
+	"died": 112,
+	"gender": "m",
+	"tagline": "Let Suro count a border, then took both roofs anyway.",
+	"quote": "Judges are for neighbours. I live next door.",
+	"arc": "Sound Kingdom and Straight Vale ask King Suro to judge a strip. Pasa attacks Sound Kingdom anyway. Straight Vale and Held Watch surrender rather than be next. He rides out later to feed Held Watch’s poor. The country gets larger. The deal does not survive.",
+	"nature": "Practical, a little shameless. Does not enjoy being cruel. Does it.",
+	"voice": "Dry Silla king. Short. Korean: 하게체 to lords, 하오체 to a Gaya guest.",
+	"events": [
+		{
+			"year": 102,
+			"label": "Takes Sound Kingdom after Suro’s judgement."
+		},
+		{
+			"year": 106,
+			"label": "Straight Vale and Held Watch bow."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Silla",
+			"korean": "이사금",
+			"hanja": "尼師今",
+			"org": "nation-silla",
+			"from": 80,
+			"to": 112
+		}
+	],
+	"aliases": [
+		"Pasa",
+		"Pasa Isagum",
+		"Pasa Isageum",
+		"파사",
+		"파사 이사금",
+		"婆娑尼師今"
+	],
+	"clan": "clan-park",
+	"meta": {
+		"hue": "#c4a35a",
+		"seat": 5
+	}
+}

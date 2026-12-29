@@ -1,0 +1,41 @@
+{
+	"id": "animal-gwahama",
+	"name": "Gwahama",
+	"korean": "과하마",
+	"hanja": "果下馬",
+	"title": "Jeju pony of Tamla",
+	"entity": "animal",
+	"color": "#F4F0E6",
+	"kingdom": "tamla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/yuridora-gwahama-oranges.jpg?v=1794204528723",
+	"tagline": "The horse small enough to ride under the fruit trees, and rude enough to eat the fruit.",
+	"arc": "The mainland books call it the fruit-tree horse, because a man can ride it under the branches of an orange grove without ducking. On Tamla it needs no book. It follows Yuri Dora from grove to shore, eats the oranges he stacks, ignores him when he tells it to hurry, and waits on the black rocks for every boat that has ever left.",
+	"objectImage": "/obj_jeju_horse.png",
+	"object": "Small sturdy white Jeju pony, short-legged, with a thick white mane.",
+	"events": [
+		{
+			"year": 656,
+			"label": "Follows Yuri Dora through the orange groves while he tells Gyebek the island’s stories."
+		}
+	],
+	"aliases": [
+		"Gwahama",
+		"과하마",
+		"果下馬"
+	],
+	"owners": [
+		"yuridora"
+	],
+	"ownersLabel": "Bound to",
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/obj_jeju_horse.png"
+			],
+			"names": [
+				"Gwahama",
+				"과하마"
+			]
+		}
+	}
+}

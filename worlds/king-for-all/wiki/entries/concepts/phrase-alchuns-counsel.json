@@ -1,0 +1,27 @@
+{
+	"id": "phrase-alchuns-counsel",
+	"name": "Alchun's Counsel",
+	"korean": "알천의 간언",
+	"title": "Idiom — the hard sentence spoken to both walls",
+	"entity": "concept",
+	"conceptKind": "idiom",
+	"kingdom": "silla",
+	"tagline": "Admonish the loyalist and the rebel with the same mouth — and stand in neither camp.",
+	"quote": "Judge what is best for the divine nation.",
+	"arc": "In 647 Alchun is summoned by Yushin and by Bidam before noon. To the Sword he says: stop being blinded by the princess you loved as a boy. To the High Councillor he says: raising arms against the crown is highest treason. Then he raises neither blade nor banner. Alchun’s Counsel is any rebuke that costs you both friendships — the nation named out loud when loyalty has become a private fever.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Spoken to both camps on Day 1 of Radiance."
+		},
+		{
+			"label": "Named for admonishing opposite walls and belonging to neither."
+		}
+	],
+	"aliases": [
+		"Alchun's Counsel",
+		"Alchun’s Counsel",
+		"Alchun's counsel",
+		"the Alchun counsel"
+	]
+}

@@ -1,0 +1,48 @@
+{
+	"id": "gungnae",
+	"founded": 3,
+	"name": "Gungnae Fortress",
+	"korean": "국내성 (집안)",
+	"hanja": "國內城",
+	"x": 279,
+	"y": 348,
+	"kind": "city",
+	"side": "goguryeo",
+	"title": "One of the Three Capitals",
+	"blurb": "Goguryeo’s capital from the year 3 until 427, then its northern second capital. The old kings’ tombs and the Gwanggaeto Stele stand round it, so the ancestral rites are kept here; with Hwando above it, it commands the Yalu. Wei sacked it in 244.",
+	"arc": "When Jangsu took the court to Pyongyang in 427, Gungnae was not abandoned. Goguryeo kept three capitals, Pyongyang, Gungnae and Hanseong, and called them the Three Capitals (Book of Sui, record). Gungnae kept what could not move: the tombs of centuries of kings round the plain, Gwanggaeto’s among them, and the rites at them. With Hwando’s mountain fort it stayed the great command on the Yalu, guarding the heartland and the road from Liaodong. Reading, not record: the chronicle seats the Northern bu here, and holds the harvest rites of the Dongmaeng here as well as at the capital.",
+	"events": [
+		{
+			"year": 3,
+			"label": "Yuri moves the capital to Gungnae."
+		},
+		{
+			"year": 244,
+			"label": "Wei troops sack Gungnae and Hwando."
+		},
+		{
+			"year": 414,
+			"label": "Jangsu raises the Gwanggaeto Stele."
+		},
+		{
+			"year": 427,
+			"label": "The court moves to Pyongyang; Gungnae stays a second capital."
+		}
+	],
+	"aliases": [
+		"Gungnae",
+		"Gungnae Fortress",
+		"국내성",
+		"國內城",
+		"Ji’an",
+		"Guonei"
+	],
+	"capitalYears": [
+		3,
+		426
+	],
+	"secondCapitalYears": [
+		427,
+		668
+	]
+}

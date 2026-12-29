@@ -1,0 +1,37 @@
+{
+	"id": "rel-chunchu-munhee",
+	"name": "Chunchu & Munhee",
+	"korean": "춘추 · 문희",
+	"title": "The dream, the skirt, the torn coat",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_chunchu_munhee.jpg?v=1794205165010",
+	"tagline": "She bought a drowned capital and sewed her way into a dynasty.",
+	"arc": "Partners in scheming: Munhee buys Bohee’s dream for a silk skirt, then sews Chunchu’s coat so slowly he cannot leave. The wedding hall in 625 is a family map: Suul sends Seohyun a cup, Manmyung watches it poured, Yongsu is the only guest who is not surprised, Sunduk sits with Chunmyung and does not try the chair, Yushin stands not quite at the table. Their marriage produces Bupmin and Gotaso — and the private heat of that sewing room sits under every political move Chunchu makes afterward.",
+	"events": [
+		{
+			"year": 625,
+			"label": "The coat; the green wood; the wedding hall."
+		},
+		{
+			"label": "Parents of Bupmin and Gotaso."
+		}
+	],
+	"aliases": [
+		"Chunchu & Munhee",
+		"Munhee & Chunchu"
+	],
+	"between": [
+		"chunchu",
+		"munhee"
+	],
+	"bond": "love",
+	"summary": {
+		"en": "Yearning",
+		"ko": "그리움"
+	},
+	"placeId": "moon_palace",
+	"meta": {
+		"hue": "#e07fa8"
+	}
+}

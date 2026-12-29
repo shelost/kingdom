@@ -1,0 +1,40 @@
+{
+	"id": "gihwon",
+	"name": "Gihwon",
+	"korean": "기훤",
+	"hanja": "箕萱",
+	"color": "#8d6b4a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "A castle lord at Wonju. He lends a monk a start, and loses him.",
+	"quote": "Take the road.",
+	"arc": "Hojok of the north. Gung Ye serves him before he serves Yang Gil. The monk leaves with the men. The gate stays.",
+	"nature": "A northern castle lord at Jukju, the bamboo province. No crown. A brown robe and a bamboo gate he thinks is enough. The annals give him one trait: he sneers, and will not stand up for the monk.",
+	"voice": "A boss who thinks the monk is still his. Korean: 반말.",
+	"events": [
+		{
+			"year": 891,
+			"label": "Gung Ye passes through his yard and does not stay."
+		}
+	],
+	"aliases": [
+		"Gihwon",
+		"Gi Hwon",
+		"기훤",
+		"箕萱",
+		"Bamboo Gate",
+		"the Sneer"
+	],
+	"sobriquets": [
+		"Bamboo Gate",
+		"죽주",
+		"the Sneer"
+	],
+	"seal": "箕",
+	"meta": {
+		"role": "hojok"
+	}
+}

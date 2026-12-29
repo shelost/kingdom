@@ -1,0 +1,24 @@
+{
+	"id": "nungchang",
+	"name": "Nungchang",
+	"korean": "능창",
+	"hanja": "能",
+	"color": "#4a8a8c",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "The sea otter. Wang Geon takes him. Gung Ye does not spare him.",
+	"aliases": [
+		"Nungchang",
+		"능창",
+		"Sea Otter",
+		"수달"
+	],
+	"epithet": "sea otter",
+	"seal": "能",
+	"meta": {
+		"role": "hojok"
+	}
+}

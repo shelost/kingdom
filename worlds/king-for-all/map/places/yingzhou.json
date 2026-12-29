@@ -1,0 +1,19 @@
+{
+	"id": "yingzhou",
+	"name": "Yingzhou",
+	"korean": "영주 (유성)",
+	"hanja": "營州",
+	"x": 38,
+	"y": 323,
+	"kind": "city",
+	"side": "tang",
+	"offMap": true,
+	"blurb": "The empire’s last walled town before the Liao — old Liucheng. Every army out of the West musters here, and every army that comes back limps through it.",
+	"aliases": [
+		"Yingzhou",
+		"Liucheng",
+		"영주",
+		"유성",
+		"營州"
+	]
+}

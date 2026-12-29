@@ -1,0 +1,55 @@
+{
+	"id": "queenwon",
+	"name": "Queen Won",
+	"korean": "원왕후",
+	"title": "Queen of Goryeo",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "goguryeo",
+	"gender": "f",
+	"avatar": "/ch_queen_won.png",
+	"tagline": "First hall. The story that puts Hodong on the floor.",
+	"quote": "That boy came to my door. That is not all you should ask.",
+	"arc": "Daemusin’s queen of the first hall. The winter after Nakrang she says Hodong came to her door and that the secondary hall put him up to it. He will not answer. He falls on his sword rather than put his mother on the floor.",
+	"nature": "Primary queen. Soft voice, hard rooms. Hates the second hall enough to invent a visit.",
+	"voice": "Court-soft and cutting. Short sentences that land like verdicts. Korean: 하오체 to the king, never softens for the boy.",
+	"events": [
+		{
+			"year": 32,
+			"label": "Slanders Hodong. He dies rather than answer."
+		}
+	],
+	"career": [
+		{
+			"title": "Queen of Goryeo",
+			"korean": "왕후",
+			"hanja": "王后",
+			"org": "nation-goguryeo",
+			"from": 18,
+			"to": 32
+		}
+	],
+	"aliases": [
+		"Queen Won",
+		"원왕후",
+		"Won",
+		"원비",
+		"the queen"
+	],
+	"clan": "clan-go",
+	"family": [
+		{
+			"id": "daemusin",
+			"role": "Spouse"
+		},
+		{
+			"id": "hodong",
+			"role": "Stepson"
+		}
+	],
+	"meta": {
+		"hue": "#b86b3c",
+		"beautyEstimate": 90
+	}
+}

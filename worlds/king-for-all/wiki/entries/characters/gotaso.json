@@ -1,0 +1,121 @@
+{
+	"id": "gotaso",
+	"name": "Gotaso",
+	"korean": "김고타소",
+	"hanja": "金古陀炤",
+	"orgs": [
+		"bonerank"
+	],
+	"groups": [
+		"newrealmgods"
+	],
+	"color": "#F0A3C0",
+	"tags": [
+		"gen-ii"
+	],
+	"spoiler": true,
+	"kingdom": "silla",
+	"born": 627,
+	"died": 642,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "f",
+	"avatar": "/ch_gotaso.png",
+	"poster": "/temp/poster_gotaso.jpg",
+	"tagline": "Fourteen, and asks everyone the same question until they answer it. Her father would burn kingdoms to bring her home.",
+	"quote": "Forever is a promise you keep in one season.",
+	"arc": "She asks until somebody answers.",
+	"arcKo": "누가 대답할 때까지 묻는다.",
+	"lifeArc": [
+		{
+			"title": "Girl with the Butterfly",
+			"titleKo": "나비 소녀",
+			"summary": "She thinks four days by cart is not far. They post her to the edge.",
+			"summaryKo": "수레로 나흘이면 안 멀다고 생각한다. 제일 위험한 변방에 보낸다.",
+			"turn": "Posted to the Border",
+			"turnKo": "변방에 부임하다",
+			"episode": "Gotaso"
+		},
+		{
+			"title": "Princess at Daeya",
+			"titleKo": "대야의 공주",
+			"summary": "The fortress falls.",
+			"summaryKo": "성이 떨어진다.",
+			"year": 642,
+			"turn": "The Fortress Falls",
+			"turnKo": "성이 떨어지다",
+			"episode": "Siege of Daeya"
+		},
+		{
+			"title": "Paper Bird",
+			"titleKo": "종이새",
+			"summary": "She does not come home.",
+			"summaryKo": "집에 오지 않는다."
+		}
+	],
+	"voice": "Bold, impatient, fourteen, the younger sister. Short demands (“Faster. Father. Faster.”), the same question until it is answered. Korean: 해요체 to her elders and to Pumsuk, never coy.",
+	"binyeo": "Gilt butterfly binyeo — pink bead in the wings, amber at the bud-tip; a girl’s first grown-up pin, packed for a border fort.",
+	"binyeoImage": "/bn_gotaso.png",
+	"events": [
+		{
+			"year": 641,
+			"label": "Hammers a gold butterfly as her guard’s badge; married on paper for Daeya’s sake; moves there with her maid."
+		},
+		{
+			"year": 642,
+			"label": "Dies when Daeya falls."
+		},
+		{
+			"year": 642,
+			"label": "At the Western Flower Field, Hallakgungi offers her the basket. She takes 서천꽃밭 — and tells him to say faster when Father comes."
+		}
+	],
+	"career": [
+		{
+			"title": "The Gardener",
+			"korean": "꽃감관",
+			"org": "four_divisions",
+			"from": 642,
+			"note": "서천꽃밭 — took the rows from Hallakgungi"
+		}
+	],
+	"stages": [
+		{
+			"id": "gardener",
+			"lookOnly": true,
+			"title": "The Gardener",
+			"titleKo": "꽃감관",
+			"label": "As Gardener",
+			"avatar": "/ch_gotaso_gardener.png"
+		}
+	],
+	"aliases": [
+		"Princess Gotaso",
+		"Gotaso"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"ideology": "Frontier optimist",
+	"ideologyNote": "A border fort is only four days by cart; no doctrine survives Daeya.",
+	"family": [
+		{
+			"id": "chunchu",
+			"role": "Father"
+		},
+		{
+			"id": "munhee",
+			"role": "Mother"
+		},
+		{
+			"id": "pumsuk",
+			"role": "Husband"
+		},
+		{
+			"id": "munmu",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#F0A3C0"
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"id": "sooyoung",
+	"name": "Yeon Sooyoung",
+	"korean": "연수영",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "goguryeo",
+	"gender": "f",
+	"avatar": "/ch_yeon_sooyoung.png",
+	"tagline": "Gesomun and Jungto’s sister — the aunt who fed Yeon Namgun and Yeon Namsan when Gesomun only fed the heir rules.",
+	"quote": "A boy can learn a blade after supper. He cannot unlearn hunger.",
+	"arc": "Sister to Gesomun and Jungto — a Yeon by blood, third of the three siblings. With her brother Jungto she raises the two younger Yeon sons — Yeon Namgun and Yeon Namsan — while Namseng stays under Gesomun’s strict roof. The split households look like logistics until messengers arrive with opposite death-wishes — then it looks like destiny with a return address nobody writes down.",
+	"nature": "Practical tenderness. Corrects posture less than Gesomun; corrects cruelty more.",
+	"binyeo": "Warm copper pin — aunt-metal, not banner gold.",
+	"events": [
+		{
+			"label": "Raises Yeon Namgun and Yeon Namsan beside Jungto’s southern hall."
+		}
+	],
+	"aliases": [
+		"Yeon Sooyoung",
+		"Lady Sooyoung",
+		"Sooyoung",
+		"Suyoung",
+		"수영",
+		"연수영"
+	],
+	"clan": "clan-yeon",
+	"family": [
+		{
+			"id": "gesomun",
+			"role": "Brother"
+		},
+		{
+			"id": "jungto",
+			"role": "Brother"
+		},
+		{
+			"id": "namgun",
+			"role": "Ward"
+		},
+		{
+			"id": "namsan",
+			"role": "Ward"
+		}
+	],
+	"meta": {
+		"hue": "#b8787a"
+	}
+}

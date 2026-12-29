@@ -1,0 +1,46 @@
+{
+	"id": "daode",
+	"name": "Way Lord",
+	"korean": "도덕천존",
+	"hanja": "道德天尊",
+	"chinese": {
+		"latin": "Dàodé Tiānzūn",
+		"hangul": "다오더톈쭌"
+	},
+	"title": "Third of the Three Pure Ones",
+	"entity": "god",
+	"groups": [
+		"daoistgods"
+	],
+	"color": "#6a6a74",
+	"realm": {
+		"en": "Great Pure Heaven",
+		"ko": "태청"
+	},
+	"godTier": "S",
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Class S — Daode Tianzun. Laozi raised to the Pure Ones.",
+	"arc": "The book becomes a person; the person becomes a Pure One. Samhan already has a Way of its own in musok. This one arrives as Tang furniture and leaves as Tang furniture.",
+	"nature": "道德天尊, the Celestial Lord of the Way and its Virtue — Laozi on the altar. Third of the Three Pure Ones. The Daodejing’s author as a god. Yeon’s import leans on this name when he wants the Way to outrank the sutra.",
+	"events": [
+		{
+			"label": "Named with the Three Pure Ones; the Daodejing’s author raised to the altar."
+		}
+	],
+	"aliases": [
+		"Way Lord",
+		"Daode",
+		"Daode Tianzun",
+		"도덕천존",
+		"道德天尊",
+		"Laozi",
+		"노자",
+		"老子",
+		"Taishang Laojun",
+		"태상노군"
+	],
+	"meta": {
+		"hue": "#6a6a74"
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"id": "daejoyoung",
+	"name": "Dae Joyoung",
+	"korean": "대조영",
+	"hanja": "大祚榮",
+	"title": "Founder of Balhae",
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"avatar": "/ch_dae_joyoung.png",
+	"tagline": "The boy who repeated what the fields would not forget.",
+	"quote": "A crown in shards is still a crown.",
+	"arc": "Son of Dae Gulgul. Runs through Manchurian millet with a crown-shard against his ribs and a sentence in his mouth that outlives every wall.",
+	"voice": "A boy who talks more than his father ever has: complaints, questions stacked on questions, sentences that break off when he gets excited. Korean: 해요체 to his father, slipping into a half-swallowed 반말 when he forgets himself.",
+	"events": [
+		{
+			"year": 668,
+			"label": "Flees the fall with his father and a piece of the crown."
+		},
+		{
+			"year": 698,
+			"label": "Founds Balhae — Goryeo’s afterlife under another name."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Balhae",
+			"korean": "왕",
+			"hanja": "王",
+			"from": 698
+		}
+	],
+	"aliases": [
+		"Dae Joyoung",
+		"Dae Jo-yeong",
+		"Joyoung",
+		"대조영"
+	],
+	"meta": {
+		"hue": "#c45a4a",
+		"role": "other"
+	}
+}

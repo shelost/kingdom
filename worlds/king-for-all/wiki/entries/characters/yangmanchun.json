@@ -1,0 +1,77 @@
+{
+	"id": "yangmanchun",
+	"name": "The Guardian",
+	"korean": "안시성주",
+	"title": "Guardian of Ansi Fortress",
+	"orgs": [
+		"highsummit"
+	],
+	"groups": [
+		"greatheroes"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "goguryeo",
+	"born": 610,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_guardian.png",
+	"poster": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_yangmanchun.jpg?v=1794202338139",
+	"tagline": "Wall that stopped an emperor — refused Yeon, refused the West, held anyway.",
+	"quote": "You will never be crazier than we are.",
+	"arc": "The chronicles never recorded his name; the people of Ansi called him Lazy-eye for the eye that wanders. A mason’s son from the hill farms under Chek Fortress, he walked beside Yeon’s cart to Pyongyang as a junior soldier of the Eastern Command: he crossed the singing ice against orders, shaved a leaning pine into an axle, and asked Yeon whose man he was. At the High Summit he held the horses, told Yeon his crooked stone was leaning, watched Yeon kick it without moving it, and was given away to the West the same afternoon. That evening he heard his new commander say a ruthless man is good or bad depending on the age he is born into. When Yeon butchers the court, that commander among it, the chief beheads Yeon’s messenger, beats Yeon’s small army with his garrison and his townspeople, keeps the old colours on his wall — and then defends Yeon’s kingdom against the greatest army on earth, handing Taizong the first defeat of his life. His town carves him in stone that winter. Nobody wrote down what became of him after. Later writers tried to give him a name. The wall kept its silence better.",
+	"voice": "Plain and defiant: soldier’s banter with his men, rage in short bursts at the emperor, wry about the siege. His town teases him about his wandering eye (Lazy-eye, 짝눈이) and he jokes back. Korean: 반말 to his men and to the enemy alike; 해요체 to the old women of Ansi, 존댓말 to his old commander, and formal 존댓말 when he sends an answer to Yeon.",
+	"blade": "Nameless wall sword — ring pommel worn smooth, no crest at all; the fortress was the signature.",
+	"events": [
+		{
+			"year": 634,
+			"label": "Walks Yeon’s cart from Chek Fortress to Pyongyang; given to the Western Commander at the High Summit."
+		},
+		{
+			"year": 642,
+			"label": "Beheads Yeon’s messenger rather than kneel to the seal."
+		},
+		{
+			"year": 643,
+			"label": "Ansi’s garrison and townspeople beat the small army Yeon sends."
+		},
+		{
+			"year": 645,
+			"label": "Holds Ansi against Taizong through a summer-long siege."
+		}
+	],
+	"career": [
+		{
+			"title": "Soldier of the Eastern Command",
+			"korean": "동부 군사",
+			"to": 634
+		},
+		{
+			"title": "Warrior of the Western Command",
+			"korean": "서부 무사",
+			"from": 634,
+			"to": 642
+		},
+		{
+			"title": "Guardian of Ansi",
+			"korean": "안시성주",
+			"from": 642
+		}
+	],
+	"aliases": [
+		"Guardian of Ansi",
+		"Wall that Stopped an Emperor",
+		"Lazy-eye"
+	],
+	"sobriquets": [
+		"Lazy-eye",
+		"Guardian of Ansi",
+		"Wall that Stopped an Emperor"
+	],
+	"meta": {
+		"hue": "#e05a3c",
+		"power": 88
+	}
+}

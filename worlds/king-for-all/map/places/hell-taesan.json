@@ -1,0 +1,23 @@
+{
+	"id": "hell-taesan",
+	"avatar": "/pl_hell-taesan.jpg",
+	"name": "Large Saws",
+	"korean": "거해지옥",
+	"hanja": "鋸解地獄",
+	"x": 320,
+	"y": 880,
+	"kind": "realm",
+	"side": "underworld",
+	"cityId": "underworld",
+	"offMap": true,
+	"weight": -1000,
+	"title": "Seventh hell · King Taesan",
+	"blurb": "Large saws. Seventh of the ten — never walked in the chronicle.",
+	"arc": "Mapped onto Hua. The chronicle does not go there.",
+	"aliases": [
+		"Large Saws",
+		"거해지옥",
+		"King Taesan",
+		"태산대왕"
+	]
+}

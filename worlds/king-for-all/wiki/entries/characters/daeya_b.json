@@ -1,0 +1,19 @@
+{
+	"id": "daeya_b",
+	"name": "Daeya Wall Guard",
+	"korean": "대야 수비",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Counts graves the Harmony Council never minutes.",
+	"quote": "Out here bone rank decides which arrow finds you first.",
+	"aliases": [
+		"Daeya Wall Guard"
+	],
+	"boneRank": "4-dupum (yellow sleeve)",
+	"meta": {
+		"hue": "#92744a"
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"id": "namhae",
+	"name": "King Namhae",
+	"korean": "남해 차차웅",
+	"hanja": "南解次次雄",
+	"title": "2nd sovereign of Silla",
+	"kingdom": "silla",
+	"died": 24,
+	"gender": "m",
+	"avatar": "/ch_namhae.png",
+	"tagline": "The egg-king’s son, a shaman who read omens and married his daughter to a con man.",
+	"quote": "Better inside the family than outside the gate.",
+	"arc": "Son of Hyukgosé and Alyoung, styled Chachaung, the shaman. He hears of the clever young man in the crescent house, marries him to his daughter Ahyo, and on his deathbed tells his son Nuri and his son-in-law Talhae that the elder of them should rule, which leaves the six houses to count teeth.",
+	"voice": "A shaman-king: mild, superstitious, worried aloud, reading an omen in every bird; shrewd once he stops fretting. Korean: 하오체 at court, 반말 to his children.",
+	"events": [
+		{
+			"year": 24,
+			"label": "Dies; tells Nuri and Talhae that the elder should succeed."
+		}
+	],
+	"aliases": [
+		"Namhae",
+		"King Namhae",
+		"남해왕",
+		"남해 차차웅",
+		"Namhé"
+	],
+	"meta": {
+		"hue": "#7f9c8a",
+		"seat": 2
+	}
+}

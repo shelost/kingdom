@@ -1,0 +1,12 @@
+{
+	"id": "paektu",
+	"name": "Mt. Taebek",
+	"korean": "태백산",
+	"x": 358,
+	"y": 302,
+	"kind": "mountain",
+	"side": "goguryeo",
+	"cityId": "jolbon",
+	"avatar": "/pl_baekdu.png",
+	"blurb": "The snow-crowned mountain at the roof of the peninsula — the sacred boundary of the northern world."
+}

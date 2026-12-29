@@ -1,0 +1,61 @@
+{
+	"id": "mujangsung",
+	"name": "Mujangsung",
+	"korean": "무장승",
+	"hanja": "武裝僧",
+	"title": "Gate Guardian",
+	"entity": "god",
+	"color": "#9bb4d0",
+	"realm": {
+		"en": "Western Heavens · Gate",
+		"ko": "서천 · 문"
+	},
+	"godTier": "III",
+	"kingdom": "other",
+	"gender": "m",
+	"avatar": "/ch_mujangsung.png",
+	"poster": "/temp/worm-mujangsung.jpg",
+	"stills": [
+		"/pantheon-mujang-gate.jpg",
+		"/pl_mujangsung.jpg"
+	],
+	"tagline": "Armed monk at the gate of the western heavens. Drink, then walk.",
+	"quote": "Drink. Then walk.",
+	"arc": "He was Bul, fire commander, until he burned a field he was not given. The rank was taken. The next rank was never said aloud. What remained was this gate. A living soul that takes the middle fork meets him at the gate of the western heavens, where the spring is. In the midland Bari songs he asks three years of water, three of wood, three of fire — then marriage, then sons — before he yields the medicinal water and the life-flowers. East Coast singers call the same keeper Dongsuja. With Kangrim the price is not years. They are the two strongest on the road. They fight for days, drop into the same bruised sleep, and wake to do it again. Kangrim crawls to the spring, takes the order literally — drink, then walk — and goes under the glaive the monk laid across the posts. The monk cannot lift it without opening the gate he is. Past him, across three thousand li of the Ocean of Life, the flower field begins.",
+	"nature": "Gate guardian of the western heavens, and keeper of the medicinal spring on that threshold. Black headband and a long black ribbon, eyes solid white, black robe, white sash, a tiger tattooed down the bare arm, prayer beads on that wrist, a glaive with a blue tassel. He has been waiting longer than any harvest calendar. He does not explain the water. The gate is his body and his glaive. Three words, and then the fight.",
+	"voice": "Short orders. He does not bargain and he does not bless. Korean: 하라체 (마셔라, 걸어라).",
+	"events": [
+		{
+			"label": "Keeps the gate of the western heavens, and the spring on that threshold."
+		},
+		{
+			"label": "Fights Kangrim for days. Loses the gate when Kangrim drinks, then crawls under the glaive."
+		}
+	],
+	"aliases": [
+		"Mujangsung",
+		"무장승",
+		"武裝僧",
+		"the armed monk",
+		"Dongsuja",
+		"동수자"
+	],
+	"sobriquets": [
+		"무장승",
+		"the armed monk",
+		"Dongsuja",
+		"동수자"
+	],
+	"meta": {
+		"domain": "flower",
+		"court": "flower",
+		"post": {
+			"dept": "seochun",
+			"grade": 5,
+			"role": {
+				"en": "Divine Warrior · Gate of the Western Heavens",
+				"ko": "신장 · 서천 문지기"
+			}
+		}
+	}
+}

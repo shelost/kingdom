@@ -1,0 +1,41 @@
+{
+	"id": "rel-euija-maids",
+	"name": "Euija & the Court Maids",
+	"korean": "의자 · 궁녀",
+	"title": "Two, then hundreds, then the cliffs",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"tagline": "They never stop suggesting. By the end he stops refusing.",
+	"arc": "The king’s appetite: He begins with two. They keep arriving. By his descent they number in the hundreds, and they talk while he tries to rule — until he stops trying. At the Flower Cliffs they jump rather than be taken.",
+	"events": [
+		{
+			"year": 641,
+			"label": "Two."
+		},
+		{
+			"year": 656,
+			"label": "Hundreds; the country is no longer the point."
+		},
+		{
+			"year": 660,
+			"label": "Falling Flowers."
+		}
+	],
+	"aliases": [
+		"Euija & the Court Maids",
+		"Court Maids & Euija"
+	],
+	"between": [
+		"euija",
+		"courtmaid"
+	],
+	"bond": "love",
+	"summary": {
+		"en": "Royal Appetite",
+		"ko": "왕의 탐닉"
+	},
+	"placeId": "flower_cliff",
+	"meta": {
+		"hue": "#c9a0a8"
+	}
+}

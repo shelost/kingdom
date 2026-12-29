@@ -1,0 +1,23 @@
+{
+	"id": "yegun",
+	"name": "Ye Gun",
+	"korean": "예군",
+	"hanja": "禰軍",
+	"kingdom": "baekje",
+	"born": 613,
+	"died": 678,
+	"gender": "m",
+	"tagline": "Ye Sikjin’s elder brother, who went out to look at the weather and came back dry.",
+	"quote": "Depends on the room.",
+	"arc": "The elder Ye brother. He carries the West question into Bear Fortress and his brother answers it. Afterwards the West send him back east as their envoy, to the East and to Silla, wearing their silk. His epitaph says he saw the moment.",
+	"voice": "The family’s smooth talker. Reports what powerful men said as if it were weather, asks short questions, never says what he wants. Korean: easy 반말 to his younger brother, polished 하십시오체 to rank.",
+	"events": [
+		{
+			"year": 660,
+			"label": "Walks into the king’s room at Bear Fortress with his brother."
+		}
+	],
+	"aliases": [
+		"Ye Gun"
+	]
+}

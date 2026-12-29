@@ -1,0 +1,26 @@
+{
+	"id": "yuchungung",
+	"name": "Yoo Chun-Gung",
+	"korean": "유천궁",
+	"hanja": "柳天弓",
+	"color": "#c9844a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Puts the armour on him at Cheorwon. Father of Queen Sinhye.",
+	"aliases": [
+		"Yu Chun-Gung",
+		"Yu Chungung",
+		"유천궁",
+		"柳天弓"
+	],
+	"epithet": "river mouth",
+	"seal": "柳",
+	"hojokOrder": 1,
+	"clan": "Jeongju Yoo",
+	"meta": {
+		"role": "hojok"
+	}
+}

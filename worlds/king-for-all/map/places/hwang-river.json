@@ -1,0 +1,23 @@
+{
+	"id": "hwang-river",
+	"avatar": "/pl_hwang-river.jpg",
+	"name": "Yellow River",
+	"korean": "황강",
+	"hanja": "黃江",
+	"x": 60,
+	"y": 400,
+	"kind": "river",
+	"side": "other",
+	"cityId": "western_flower_field",
+	"offMap": true,
+	"weight": -800,
+	"title": "The middle of the three",
+	"blurb": "Yellow water between the White and the Red on the road west.",
+	"arc": "Middle of the Three Colored Rivers. Not China’s Huanghe, and not 황천 — the Yellow Springs stay deep in 저승. A myth map-name on the walk to the flower fields.",
+	"aliases": [
+		"Yellow River",
+		"황강",
+		"黃江",
+		"Hwang River"
+	]
+}

@@ -1,0 +1,23 @@
+{
+	"id": "hell-pyeongdeung",
+	"avatar": "/pl_hell-pyeongdeung.jpg",
+	"name": "Scorching Iron Beds",
+	"korean": "철상지옥",
+	"hanja": "鐵床地獄",
+	"x": 340,
+	"y": 870,
+	"kind": "realm",
+	"side": "underworld",
+	"cityId": "underworld",
+	"offMap": true,
+	"weight": -1000,
+	"title": "Eighth hell · King Pyeongdeung",
+	"blurb": "Scorching iron beds. Eighth of the ten — never walked in the chronicle.",
+	"arc": "Mapped onto Rome. The chronicle does not go there.",
+	"aliases": [
+		"Scorching Iron Beds",
+		"철상지옥",
+		"King Pyeongdeung",
+		"평등대왕"
+	]
+}

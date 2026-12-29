@@ -1,0 +1,133 @@
+{
+	"id": "micheon",
+	"name": "King Micheon",
+	"korean": "미천왕",
+	"hanja": "美川王",
+	"title": "King of Goguryeo",
+	"kingdom": "goguryeo",
+	"born": 274,
+	"died": 331,
+	"bornApprox": true,
+	"gender": "m",
+	"avatar": "/ch_king_michun.png",
+	"tagline": "……Just a salt merchant. Took the last Chinese city on the river.",
+	"quote": "……Just a salt merchant.",
+	"arc": "Grandson of King Suchun, son of Prince Dolgo. He runs the night his father drinks, in prince-silk, and spends a year under Ummo of Susilchon — tiles at frogs, wood until his hands stop, no rest. He leaves. With Jaemo of the east village he sells salt down the river. An old woman hides a shoe in his sack; the river magistrate takes the salt and the afternoon out of his back. Changjori kneels in the mud; Ulbul refuses and keeps selling. Village after village is empty. He finds the same magistrate hoarding grain for friends. He goes for him. Jaemo holds him. That is what walks him to the cave. Jumong meets him there. The second kneel is the yes. He opens granaries because he has been the house with no smoke. He cuts the last Chinese commanderies. He still answers to salt merchant.",
+	"voice": "Quiet, dry, a little funny, and careful of space. He talks like a man still waiting to be told to carry the wood: short, no throne-voice, warmth only with Jaemo. After the crown he still slips. Korean: 반말 with Jaemo, 하오체 when he is unsure, royal 하라체 only when he remembers he is allowed.",
+	"events": [
+		{
+			"year": 293,
+			"label": "Runs the night his father is killed. Still in prince-silk."
+		},
+		{
+			"year": 294,
+			"label": "Leaves Ummo after a year of frogs and wood."
+		},
+		{
+			"year": 296,
+			"label": "Beaten in a village yard for a shoe he did not steal."
+		},
+		{
+			"year": 300,
+			"label": "Refuses Changjori. Finds the magistrate hoarding grain. Says yes at the cavern."
+		},
+		{
+			"year": 313,
+			"label": "Takes Lelang, the last great Chinese commandery."
+		},
+		{
+			"year": 314,
+			"label": "Takes Daifang. The commanderies are gone."
+		},
+		{
+			"year": 331,
+			"label": "Dies."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Goguryeo",
+			"korean": "왕",
+			"hanja": "王",
+			"org": "nation-goguryeo",
+			"from": 300,
+			"to": 331
+		}
+	],
+	"stages": [
+		{
+			"id": "prince",
+			"until": 294,
+			"name": "Prince Ulbul",
+			"korean": "을불",
+			"hanja": "乙弗",
+			"title": "Prince of Goguryeo",
+			"label": "Before the back door",
+			"avatar": "/ch_ulbul_prince.png"
+		},
+		{
+			"id": "exile",
+			"from": 294,
+			"until": 300,
+			"name": "Ulbul",
+			"korean": "을불",
+			"hanja": "乙弗",
+			"title": "A salt seller",
+			"label": "Before the crown",
+			"avatar": "/ch_ulbul.png"
+		},
+		{
+			"id": "king",
+			"from": 300,
+			"name": "King Micheon",
+			"korean": "미천왕",
+			"hanja": "美川王",
+			"title": "King of Goguryeo",
+			"label": "Crowned",
+			"avatar": "/ch_king_michun.png"
+		}
+	],
+	"aliases": [
+		"King Micheon",
+		"Micheon",
+		"미천왕",
+		"美川王",
+		"Ulbul",
+		"Eulbul",
+		"을불",
+		"乙弗",
+		"호양왕"
+	],
+	"epithet": "The Salt Merchant",
+	"clan": "clan-go",
+	"family": [
+		{
+			"id": "dolgo",
+			"role": "Father"
+		},
+		{
+			"id": "bongsang",
+			"role": "Uncle"
+		},
+		{
+			"id": "suchun",
+			"role": "Grandfather"
+		},
+		{
+			"id": "jumong",
+			"role": "Ancestor"
+		},
+		{
+			"id": "gogugwon",
+			"role": "Son"
+		},
+		{
+			"id": "jaemo",
+			"role": "Friend"
+		}
+	],
+	"meta": {
+		"hue": "#C30000",
+		"seat": 15
+	}
+}

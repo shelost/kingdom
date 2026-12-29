@@ -1,0 +1,14 @@
+{
+	"id": "red-tree-gate",
+	"name": "The Gatekeeper",
+	"korean": "문지기",
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Wanted the gate open. Talgi would not allow it.",
+	"arc": "The man at Red Tree’s bar the day the town became the garrison.",
+	"voice": "Frightened and practical. Unfinished sentences. 반말.",
+	"aliases": [
+		"The Gatekeeper",
+		"문지기"
+	]
+}

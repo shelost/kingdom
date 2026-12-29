@@ -1,0 +1,59 @@
+{
+	"id": "pangxiaotai",
+	"name": "White Tiger",
+	"korean": "방효태",
+	"hanja": "龐孝泰",
+	"chinese": {
+		"latin": "Páng Xiàotài",
+		"hangul": "팡샤오타이",
+		"title": {
+			"script": "白虎",
+			"latin": "Bái Hǔ",
+			"hangul": "바이후"
+		}
+	},
+	"title": "The White Tiger",
+	"orgs": [
+		"tangexpedition",
+		"imperialarmy"
+	],
+	"groups": [
+		"fourbeasts"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "tang",
+	"died": 662,
+	"gender": "m",
+	"avatar": "/ch_white_dragon.png",
+	"tagline": "The White Tiger, drowned at the Snake River with his thirteen sons.",
+	"quote": "The first tiger dies loud. The second learns.",
+	"arc": "Gaozong’s White Tiger for the Eighth Invasion. In the second month of 662 he drives a Lingnan host into the Snake River — Salsu in the mouths of old men — and Yeon Gesomun kills him there with all thirteen sons. The seat does not stay empty: Xue Rengui, the man in white from Stallion Mountain, takes it as White Tiger II. Real-world figure: 龐孝泰 / 방효태 (d. 662).",
+	"blade": "The iron mace (철편 · 鐵鞭) — eleven joints like a bamboo cane, no edge at all, a grip in white with tiger stripes. It goes into the Snake River with him.",
+	"events": [
+		{
+			"year": 662,
+			"label": "Yeon counts his thirteen sons down at the Snake River, then kills the tiger; Xue Rengui inherits the title."
+		}
+	],
+	"career": [
+		{
+			"title": "White Tiger",
+			"korean": "백호",
+			"hanja": "白虎",
+			"org": "fourbeasts",
+			"from": 661,
+			"to": 662
+		}
+	],
+	"aliases": [
+		"Pang Xiaotai",
+		"White Tiger",
+		"the White Tiger",
+		"백호"
+	],
+	"meta": {
+		"hue": "#c9c9c9"
+	}
+}

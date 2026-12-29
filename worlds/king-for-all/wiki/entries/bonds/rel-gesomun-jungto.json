@@ -1,0 +1,38 @@
+{
+	"id": "rel-gesomun-jungto",
+	"name": "Gesomun & Jungto",
+	"korean": "개소문 · 정토",
+	"title": "The strict brother and the soft",
+	"entity": "relationship",
+	"kingdom": "goguryeo",
+	"tagline": "One house, two roofs — the drill hall and the supper hall.",
+	"arc": "Brothers of the Yeon house. Gesomun keeps the heir Yeon Namseng under his own rules; Jungto raises Yeon Namgun and Yeon Namsan where supper is allowed to be supper. After Gesomun’s death the split he called logistics becomes the crack the messengers poison — and in 666 the softer brother takes his southern territory to Silla.",
+	"events": [
+		{
+			"label": "Splits the three heirs between his roof and Jungto’s."
+		},
+		{
+			"year": 666,
+			"label": "Jungto surrenders his southern territory to Silla."
+		}
+	],
+	"aliases": [
+		"Gesomun & Jungto",
+		"Jungto & Gesomun",
+		"Yeon Gesomun & Yeon Jungto"
+	],
+	"between": [
+		"gesomun",
+		"jungto"
+	],
+	"bond": "kin",
+	"tie": "sibling",
+	"summary": {
+		"en": "Iron & Silk",
+		"ko": "쇠와 비단"
+	},
+	"placeId": "pyongyang",
+	"meta": {
+		"hue": "#b0524a"
+	}
+}

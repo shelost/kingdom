@@ -1,0 +1,22 @@
+{
+	"id": "ryugumsun",
+	"name": "Ryu Gumsun",
+	"korean": "류금순",
+	"hanja": "柳",
+	"color": "#8fb86a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "The salt coast. Same character as Yoo Chun-Gung, another house.",
+	"aliases": [
+		"Ryu Geumsun",
+		"류금순"
+	],
+	"epithet": "the salt coast",
+	"seal": "柳",
+	"meta": {
+		"role": "hojok"
+	}
+}

@@ -1,0 +1,23 @@
+{
+	"id": "hell-jingwang",
+	"avatar": "/pl_hell-jingwang.jpg",
+	"name": "Mountain Knives",
+	"korean": "도산지옥",
+	"hanja": "刀山地獄",
+	"x": 200,
+	"y": 860,
+	"kind": "realm",
+	"side": "underworld",
+	"cityId": "underworld",
+	"offMap": true,
+	"weight": -1000,
+	"title": "First hell · King Jingwang",
+	"blurb": "A mountain of knives. First of the ten courts under Yumla — never walked in the chronicle.",
+	"arc": "Mapped onto Wa’s living land in the underworld mirror. The chronicle does not go there.",
+	"aliases": [
+		"Mountain Knives",
+		"도산지옥",
+		"King Jingwang",
+		"진광대왕"
+	]
+}

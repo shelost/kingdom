@@ -1,0 +1,22 @@
+{
+	"id": "jeok",
+	"avatar": "/pl_jeok.jpg",
+	"name": "Red River",
+	"korean": "적천",
+	"hanja": "赤川",
+	"x": 40,
+	"y": 420,
+	"kind": "river",
+	"side": "other",
+	"cityId": "western_flower_field",
+	"offMap": true,
+	"weight": -800,
+	"title": "The last of the three",
+	"blurb": "Red water just before the flower fields — the last river a living soul crosses west.",
+	"arc": "Innermost of the Three Colored Rivers. Past it the Ocean of Life and the Gardener’s gate. Almost never spoken in the chronicle; the map alone remembers.",
+	"aliases": [
+		"Red River",
+		"적천",
+		"赤川"
+	]
+}

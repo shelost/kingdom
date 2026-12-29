@@ -1,0 +1,103 @@
+{
+	"id": "kyunhwon",
+	"name": "Kyun Hwon",
+	"korean": "견훤",
+	"hanja": "甄萱",
+	"color": "#d9b13a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "baekje",
+	"born": 867,
+	"died": 936,
+	"gender": "m",
+	"avatar": "/ch_kyun_hwon.png",
+	"poster": "/cover_kyun_hwon.png",
+	"tagline": "Ajagae’s son. He leaves Sangju a soldier and comes back a king.",
+	"quote": "The queen has a horse that turns around. I have a gate.",
+	"arc": "Ajagae’s son. In 889 his first child is born at the gate, and that cry is the reason he packs for the queen’s army. A soldier who stays on the coast, then kneels in the ruined palace at Sabi and picks the gold out of the floor like a letter. The awakening starts there, with an old mudang of Baekje blood who has not forgiven the century. She is the one who says the Three Great Sins out loud: the folk left outside the house, Tang and Wa brought onto the soil, and a unification done by the sword. She gives him the old names too. Daebyeol. Sobyeol. He spends the rest of his reign trying to wear that century, and cursing the three men Unified Silla burns incense for. He loves the wrong son. The eldest takes the old names and cuts the jokes out of them. When the gate is barred on him, he sails to Wang Geon and gives himself over. Nobody drags him. After the pardon they share a room in Goryeo, and they die holding on.",
+	"nature": "High black ponytail, thin goatee, grey lamellar, a torn blue cloak over a yellow robe, a red sash. The annals say the body was grand and strange, and that he slept with his head on a spear. The west calls him a dragon’s son. The later page makes the night visitor an earthworm.",
+	"voice": "Loud, short, a soldier who kept the joke when he took the chair. He says the dead king’s name the way a lover says a living one. In a market he spits when the three incense names are spoken. One laugh, then the order. Korean: 반말.",
+	"events": [
+		{
+			"year": 889,
+			"label": "Leaves Ajagae for the queen’s army the morning Singum is born."
+		},
+		{
+			"year": 900,
+			"label": "At ruined Sabi the Baekje Shaman tells him the Three Great Sins. He founds Later Baekje at Wansanju."
+		},
+		{
+			"year": 935,
+			"label": "Sails to Wang Geon and gives himself over."
+		},
+		{
+			"year": 936,
+			"label": "Dies in Goryeo, in Singum’s arms."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Later Baekje",
+			"korean": "왕",
+			"hanja": "王",
+			"from": 900
+		}
+	],
+	"aliases": [
+		"Kyun Hwon",
+		"Gyeon Hwon",
+		"견훤",
+		"甄萱",
+		"Yi Hwon",
+		"이훤",
+		"Dragon of the West",
+		"Dragon Son"
+	],
+	"sobriquets": [
+		"Dragon of the West",
+		"서룡",
+		"Dragon Son",
+		"용자",
+		"Tiger’s Milk",
+		"Spear Pillow",
+		"Complete Mountain",
+		"완산"
+	],
+	"ideology": "Nativist restoration",
+	"ideologyNote": "The old gods, consulted through a mudang he had to go and find. He wants the Three Kingdoms century back, and he calls Yushin, Chunchu, and Bupmin traitors out loud.",
+	"family": [
+		{
+			"id": "ajagae",
+			"role": "Father"
+		},
+		{
+			"id": "singeom",
+			"role": "Son"
+		},
+		{
+			"id": "yanggeom",
+			"role": "Son"
+		},
+		{
+			"id": "yonggeom",
+			"role": "Son"
+		},
+		{
+			"id": "geumgang",
+			"role": "Son"
+		},
+		{
+			"id": "neungye",
+			"role": "Son"
+		},
+		{
+			"id": "aebok",
+			"role": "Daughter"
+		}
+	],
+	"meta": {
+		"hue": "#caa53d",
+		"role": "other"
+	}
+}

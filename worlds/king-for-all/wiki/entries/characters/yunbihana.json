@@ -1,0 +1,47 @@
+{
+	"id": "yunbihana",
+	"name": "Lady Yunbi",
+	"korean": "연비한아",
+	"hanja": "燕比翰娥",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"gender": "f",
+	"avatar": "/ch_yunbi_lady.png",
+	"tagline": "House-proud, sharp-tongued — the feud’s best memory and worst manners.",
+	"quote": "Your sleeve is wet. Ours is salt. Guess which lasts.",
+	"arc": "Fictional daughter-niece of Elder Yunbi’s hall — featured opposite Elder Satek’s cousins in the Euija-era street and wharf wars. Keeps score of overturned carts, stolen clerks, and which Satek boy climbed which wall. When Euija seats his sons, she is the first Yunbi voice to say the feud was never the real enemy — and the last to stop glaring at Sondung across a emptied Assembly aisle.",
+	"nature": "Not Eight-Clans cardboard: invents insults the way Satek invents majorities. Loves her house louder than she loves peace; respects competence even in a Satek if it arrives without poetry. Personal name Yunbi Hana.",
+	"binyeo": "Coast-iron binyeo — salt-dark metal, no court pearl.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Trades barbs with Satek Sondung over a west-bridge cart."
+		},
+		{
+			"year": 655,
+			"label": "Watches the chairs empty; keeps the feud’s ledger anyway."
+		}
+	],
+	"career": [
+		{
+			"title": "Junior Minister",
+			"korean": "달솔",
+			"hanja": "達率",
+			"org": "ministersassembly",
+			"from": 632,
+			"to": 655
+		}
+	],
+	"aliases": [
+		"Lady Yunbi",
+		"Yunbi Hana",
+		"Hana",
+		"연비한아"
+	],
+	"clan": "clan-yunbi",
+	"meta": {
+		"hue": "#6f8f5c"
+	}
+}

@@ -1,0 +1,45 @@
+{
+	"id": "simayi",
+	"name": "Sima Yi",
+	"korean": "사마의",
+	"hanja": "司馬懿",
+	"chinese": {
+		"latin": "Sīmǎ Yì",
+		"hangul": "쓰마이"
+	},
+	"title": "Grand Commandant of Wei",
+	"kingdom": "other",
+	"born": 179,
+	"died": 251,
+	"gender": "m",
+	"tagline": "The most patient man of his century. He let the rain do the siege.",
+	"quote": "A man who sits in a city has already been caught.",
+	"arc": "Wei’s Grand Commandant. In 238 he marches on Gongsun Yuan of Liaodong with forty thousand men, leaves his banners in the south, crosses the Liao in the north, and sits out a month of floods before Xiangping, beheading the one officer who asks to move camp. When the rain stops he takes the city, kills Gongsun Yuan at the Liang River where a falling star came down, and heaps the heads of seven thousand men by the gate. Goguryeo sends riders to help him (a thousand by its own record, several thousand by Wei’s). His grandson founds the Jin; four centuries later the Western Second Emperor writes his verdict in the Jin Shu with his own brush. Real-world figure: 司馬懿 / 사마의 (179–251), posthumously Emperor Xuan of Jin.",
+	"voice": "Unhurried and dry. Talks in conditions and counts (days, men, grain), answers a question with a question about hunting or farming, and never raises his voice. His jokes are cold and arrive late (“So does the cold, this year”). Fewer words than anyone in the tent. Korean: even 하게체 (자네) to a young officer or an ally, 하라체 to soldiers.",
+	"events": [
+		{
+			"year": 238,
+			"label": "Takes Xiangping from Gongsun Yuan, with Goguryeo riders beside him."
+		}
+	],
+	"stages": [
+		{
+			"id": "chancellor",
+			"lookOnly": true,
+			"name": "The Western Chancellor",
+			"korean": "서쪽 승상",
+			"title": "A legend in the West",
+			"label": "Before his name"
+		}
+	],
+	"aliases": [
+		"Sima Yi",
+		"사마의",
+		"司馬懿",
+		"Sima Xuanwang",
+		"司馬宣王"
+	],
+	"meta": {
+		"hue": "#4a4f63"
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"id": "nintoku",
+	"name": "Nintoku",
+	"korean": "닌토쿠 천황",
+	"hanja": "仁德天皇",
+	"title": "King of Wa",
+	"kingdom": "yamato",
+	"gender": "m",
+	"avatar": "/ch_nintoku.png",
+	"tagline": "Lent a traitor a fleet. Got a burned man back instead of a capital.",
+	"quote": "Sit. As a minister. We will even give you a chair.",
+	"arc": "The Wa king Jesang walks onto, wearing a traitor’s name. Jesang asks for a fleet to take Surabol and free his family. Nintoku likes the story and sends Katsuragi no Sotsuhiko with the ships. At Mountain Island the story turns. He offers a minister’s seat. Jesang would rather be a dog of Silla. They take the soles, the reeds, the iron. On Wood Island the fire goes blue. The island hears it.",
+	"voice": "Dry, transactional, a little amused at the catch. Offers a chair the way other men offer a knife. Korean: 하오체, unhurried, never raises his voice.",
+	"events": [
+		{
+			"year": 418,
+			"label": "Lends Jesang a fleet. Burns him when the island turns."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Wa",
+			"korean": "천황",
+			"hanja": "天皇",
+			"org": "nation-yamato"
+		}
+	],
+	"aliases": [
+		"Nintoku",
+		"Emperor Nintoku",
+		"King Nintoku",
+		"The Wa king",
+		"The Wa King",
+		"닌토쿠",
+		"닌토쿠 천황",
+		"仁德",
+		"仁德天皇"
+	],
+	"meta": {
+		"hue": "#c4b08a",
+		"seat": 16
+	}
+}

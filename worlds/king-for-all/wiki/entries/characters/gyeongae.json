@@ -1,0 +1,30 @@
+{
+	"id": "gyeongae",
+	"name": "King Gyeongae",
+	"korean": "경애왕",
+	"hanja": "景哀王",
+	"title": "King of Silla",
+	"color": "#6fa8ff",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "silla",
+	"died": 927,
+	"gender": "m",
+	"tagline": "The king who rode out because a king is told to.",
+	"quote": "We go out.",
+	"arc": "King of Silla for three years. When Kyun Hwon comes to the capital he rides out to meet him and dies in his own yard. The next king is chosen by the man who killed this one.",
+	"voice": "Young, formal, already afraid. He gives the order he was raised to give. Korean: 하라체, thin.",
+	"events": [
+		{
+			"year": 927,
+			"label": "Rides out at the capital and dies."
+		}
+	],
+	"aliases": [
+		"King Gyeongae",
+		"Gyeongae",
+		"경애왕",
+		"景哀王"
+	]
+}

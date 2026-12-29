@@ -1,0 +1,48 @@
+{
+	"id": "dogchief",
+	"name": "Dog Ka",
+	"korean": "구가",
+	"hanja": "狗加",
+	"title": "Dog-ka chieftain of Jolbon",
+	"orgs": [
+		"fivetribes"
+	],
+	"groups": [
+		"fivechieftains"
+	],
+	"tags": [
+		"founders"
+	],
+	"kingdom": "jolbon",
+	"gender": "m",
+	"avatar": "/ch_dog_chief.png",
+	"tagline": "White-fur eldest — counts winters, not miracles.",
+	"quote": "I have held this yard longer than that boy has been dry.",
+	"nature": "Oldest of the four. White beard, white fur mantle, grey headband; his dogs reach the gate before he does. Seniority first. Yields in full sentences when he yields. Not Tabal.",
+	"events": [
+		{
+			"label": "Oldest roof at the first summit; votes with the ring."
+		}
+	],
+	"career": [
+		{
+			"title": "Dog ka",
+			"korean": "구가",
+			"hanja": "狗加",
+			"org": "fivetribes",
+			"from": -37,
+			"note": "Later the northern commandery"
+		}
+	],
+	"aliases": [
+		"Dog Ka",
+		"구가",
+		"狗加",
+		"dog ka",
+		"dog chief"
+	],
+	"tribe": "north",
+	"meta": {
+		"hue": "#c8d0d4"
+	}
+}

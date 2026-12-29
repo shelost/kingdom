@@ -1,0 +1,75 @@
+{
+	"id": "gumilwife",
+	"name": "Maehwa",
+	"korean": "매화",
+	"color": "#8AAFA0",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "f",
+	"avatar": "/ch_gumil_wife.png",
+	"tagline": "A commoner woman at a border feast — and the spark that burns down three kingdoms.",
+	"quote": "A half is still more than mine would ever be.",
+	"arc": "A woman the system did not consider a person.",
+	"arcKo": "제도가 사람으로 치지 않은 여자.",
+	"lifeArc": [
+		{
+			"title": "Poorest Woman",
+			"titleKo": "가장 가난한 여자",
+			"summary": "She pours Pumsuk’s wine.",
+			"summaryKo": "품석의 술을 따른다.",
+			"year": 642,
+			"turn": "Pours Pumsuk’s Wine",
+			"turnKo": "품석의 술을 따르다",
+			"episode": "Maehwa"
+		},
+		{
+			"title": "The Spark",
+			"titleKo": "불씨",
+			"summary": "She burns three kingdoms and leaves with the gold butterfly.",
+			"summaryKo": "삼국을 태우고 금나비와 떠난다.",
+			"year": 642,
+			"turn": "Leaves with the Gold Butterfly",
+			"turnKo": "금나비와 떠나다",
+			"episode": "Siege of Daeya"
+		},
+		{
+			"title": "Unnamed in the Histories",
+			"titleKo": "사서에 이름 없는 여자",
+			"summary": "The histories do not keep her name.",
+			"summaryKo": "사서가 이름을 남기지 않는다."
+		}
+	],
+	"voice": "Frank, low-voiced, amused. She says what she noticed (“They all smell the same”) and what she wants, in short sentences that end in a dare, and she never learned to look down. She is a master of the tease: she makes a man wait, makes him watch, and always knows what her body is doing to the room; a peach in her mouth means she has already decided. Korean: tired 반말 to her husband, teasing 해요체 to officers that slips into 반말 when she means it.",
+	"binyeo": "Wood-sprig binyeo — gnarled branch, leaf and gold bud; cheap timber, clever seduction without court gold.",
+	"binyeoImage": "/bn_gumil_wife.png",
+	"events": [
+		{
+			"year": 642,
+			"label": "Meets Pumsuk at his banquet; leaves Daeya with his gold butterfly before the siege."
+		}
+	],
+	"aliases": [
+		"Maehwa",
+		"매화",
+		"Yehwa",
+		"예화",
+		"Gumil’s wife",
+		"Geomil’s wife",
+		"Gumil’s Wife"
+	],
+	"family": [
+		{
+			"id": "gumil",
+			"role": "Husband"
+		}
+	],
+	"meta": {
+		"hue": "#8AAFA0",
+		"beauty": 96
+	},
+	"_notes": {
+		"meta.beauty": "Maehwa"
+	}
+}

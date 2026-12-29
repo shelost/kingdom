@@ -1,0 +1,45 @@
+{
+	"id": "sobuldori",
+	"name": "Sobuldori",
+	"korean": "소벌도리",
+	"hanja": "蘇伐都利",
+	"title": "Chief of Dolsan Goheo-chon · Saryang-bu",
+	"groups": [
+		"foundingsix"
+	],
+	"tags": [
+		"founders"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "The Choi of Dolsan — elder whose line still speaks in Surabol’s councils.",
+	"quote": "A chief serves the boy he raised, not the myth he prefers.",
+	"arc": "Founding elder of the Choi line that would become one of the six great houses of Surabol. When the six installed Hyukgosé, Sobuldori held the Saryang seat — horse, tribute, and the kind of practical loyalty that outlasts thrones.",
+	"nature": "Village chief of Dolsan Goheo-chon (돌산 고허촌), head of Saryang-bu (사량부). Surabol Choi (서라벌 최씨) — modern Gyungju Choi (경주 최씨). Alchun of the Hwarang counts him among his ancestors without ever making a speech of it; the chronicle only notes that the tiger-catcher’s courtesy is older than his liberalism.",
+	"events": [
+		{
+			"year": -57,
+			"label": "Raises Hyukgosé with the five other chiefs."
+		}
+	],
+	"career": [
+		{
+			"title": "Village chief",
+			"korean": "촌장",
+			"hanja": "村長",
+			"org": "foundingsix",
+			"from": -57,
+			"note": "Dolsan Goheo-chon · Saryang-bu"
+		}
+	],
+	"aliases": [
+		"Choi Sobuldori",
+		"Sobuldori",
+		"소벌도리",
+		"蘇伐都利"
+	],
+	"clan": "clan-surabol-choi",
+	"meta": {
+		"hue": "#5a8fc4"
+	}
+}

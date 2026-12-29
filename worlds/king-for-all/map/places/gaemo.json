@@ -1,0 +1,15 @@
+{
+	"id": "gaemo",
+	"founded": 404,
+	"name": "Gemo",
+	"korean": "개모성",
+	"x": 164,
+	"y": 319,
+	"kind": "city",
+	"side": "goguryeo",
+	"blurb": "The next fort down the line. It lasts a little over ten days in 645, and the seven hundred men Yeon sent to hold it ask to serve the emperor instead.",
+	"aliases": [
+		"Gaemo",
+		"개모성"
+	]
+}

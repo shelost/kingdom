@@ -1,0 +1,22 @@
+{
+	"id": "hayato-spear",
+	"name": "The Falcon",
+	"korean": "하야토 전사",
+	"kingdom": "yamato",
+	"gender": "m",
+	"avatar": "/ch_hayato_2.png",
+	"tagline": "Falcons on his chest, and a word for fire.",
+	"quote": "Tau.",
+	"arc": "A falcon warrior of the south coast. He is the one who answers Chunchu, in a language the court does not use and the prince does not know.",
+	"voice": "The south tongue only. Short, amused, not cruel. He repeats a word until the foreigner almost has it, then takes him by the elbow.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Answers a Silla prince with a word the prince cannot spend."
+		}
+	],
+	"aliases": [
+		"The Falcon",
+		"하야토 전사"
+	]
+}

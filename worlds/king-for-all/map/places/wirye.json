@@ -1,0 +1,16 @@
+{
+	"id": "wirye",
+	"founded": -18,
+	"name": "Wirye",
+	"korean": "위례성 (서울)",
+	"x": 313,
+	"y": 532,
+	"kind": "city",
+	"side": "silla",
+	"avatar": "/pl_wirye.png",
+	"blurb": "Baekje’s first capital, founded by Onjo — and by the 640s the contested Han valley that all three kingdoms had held in turn.",
+	"capitalYears": [
+		-18,
+		474
+	]
+}

@@ -1,0 +1,18 @@
+{
+	"id": "goryeonggaya",
+	"founded": 42,
+	"fell": 562,
+	"name": "Old Peace Gaya",
+	"korean": "고령가야 (함창)",
+	"hanja": "古寧加耶",
+	"x": 356,
+	"y": 582,
+	"kind": "city",
+	"side": "gaya",
+	"blurb": "Old Peace Gaya (古寧, Goryeong), the quiet Gaya far up the Nakdong. Not the town called Goryeong today; that one was Great Gaya’s.",
+	"aliases": [
+		"Goryeong Gaya",
+		"Goryung Gaya",
+		"고령가야"
+	]
+}

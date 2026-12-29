@@ -1,0 +1,27 @@
+{
+	"id": "dodo",
+	"name": "Dodo",
+	"korean": "도도",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"avatar": "/ch_dodo.png",
+	"tagline": "The slave who beheaded a king, as the rank system watched.",
+	"quote": "Be the name the record almost forgot — and remain.",
+	"voice": "Quiet, asking, not proud. He asks twice. He does the work. Korean: unfinished 해요체, then nothing.",
+	"events": [
+		{
+			"year": 554,
+			"label": "Kills King Sung at Gwansan Fortress."
+		}
+	],
+	"aliases": [
+		"Dodo"
+	],
+	"meta": {
+		"hue": "#7f96b5",
+		"beauty": 30
+	}
+}

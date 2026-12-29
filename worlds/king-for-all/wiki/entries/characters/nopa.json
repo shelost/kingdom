@@ -1,0 +1,21 @@
+{
+	"id": "nopa",
+	"name": "Nopa",
+	"korean": "노파",
+	"kingdom": "goguryeo",
+	"gender": "f",
+	"avatar": "/ch_nopa.png",
+	"tagline": "One shoe. One winter. She used both.",
+	"quote": "Don’t look at me like that. I have a winter too.",
+	"arc": "A woman of Sasuchon on the east bank. She takes a mal of salt, asks for a sack, and when she is refused she hides a dry shoe in the load and walks it to the river magistrate. She watches the beating with her arms folded. She has a winter too.",
+	"voice": "A village woman who smiles with her mouth only. She asks twice. The second no is an insult. Korean: 반말 to the boys, 해요체 when a magistrate is in the yard.",
+	"aliases": [
+		"Nopa",
+		"노파",
+		"할멈"
+	],
+	"meta": {
+		"hue": "#a08070",
+		"beautyEstimate": 40
+	}
+}

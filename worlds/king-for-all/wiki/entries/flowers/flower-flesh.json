@@ -1,0 +1,41 @@
+{
+	"id": "flower-flesh",
+	"name": "Flesh-Refresh",
+	"korean": "살살이꽃",
+	"title": "Second of the six",
+	"entity": "flower",
+	"flowerKind": "revive",
+	"color": "#f2a99c",
+	"kingdom": "tamla",
+	"avatar": "/flower_flesh.png",
+	"tagline": "The flesh climbs back onto the bone.",
+	"nature": "살살이꽃, also 살오를꽃 / 살오를 꽃. Comes after Bone-Hone and before the blood. The body remembers its shape. The stake between the white bloom and the red one is this flower, and it is often late.",
+	"objectImage": "/flower_flesh.png",
+	"aliases": [
+		"Flesh-Refresh",
+		"살살이꽃",
+		"살오를꽃",
+		"살오를 꽃",
+		"살 오를 꽃",
+		"육생화"
+	],
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/flower_flesh.png"
+			],
+			"names": [
+				"Flesh-Refresh",
+				"살살이꽃",
+				"flesh",
+				"Flesh-Refresh",
+				"살살이꽃",
+				"살오를꽃",
+				"살오를 꽃",
+				"살 오를 꽃",
+				"육생화"
+			]
+		},
+		"order": 2
+	}
+}

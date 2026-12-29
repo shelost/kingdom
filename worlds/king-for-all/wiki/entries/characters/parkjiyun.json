@@ -1,0 +1,28 @@
+{
+	"id": "parkjiyun",
+	"name": "Pak Ji-Yun",
+	"korean": "박지윤",
+	"hanja": "朴智胤",
+	"color": "#5aa0c8",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Pyeongju. Father of Lady Seongmu.",
+	"aliases": [
+		"Park Ji-Yun",
+		"Park Jiyun",
+		"박지윤",
+		"朴智胤",
+		"Park Jeok-Yun",
+		"박적윤"
+	],
+	"epithet": "Pyeongju",
+	"seal": "朴",
+	"hojokOrder": 25,
+	"clan": "Pyeongju Pak",
+	"meta": {
+		"role": "hojok"
+	}
+}

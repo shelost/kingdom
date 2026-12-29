@@ -1,0 +1,72 @@
+{
+	"id": "wanggun",
+	"name": "Wang Geon",
+	"korean": "왕건",
+	"hanja": "王建",
+	"color": "#8f2d2d",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "goguryeo",
+	"born": 877,
+	"died": 943,
+	"gender": "m",
+	"avatar": "/ch_wang_gun.png",
+	"poster": "/cover_wang_gun.png",
+	"stills": [
+		"/temp/wanggeon-bow-draw.jpg"
+	],
+	"tagline": "A merchant’s son at Songak. The gate at Cheorwon opens, and he counts who is already through it.",
+	"quote": "Shut it behind us.",
+	"arc": "A merchant’s son at Songak. He serves the one-eyed king until the gate at Cheorwon opens from the inside, and he counts who is already through. He does not preach One Mind and he does not call the old gods back. In the Holy King’s shrine at Songak he strings Jumong’s bow, the limb Tabal could not bend, and the room stops arguing whose grandson he is. The Three Great Sins were a vacancy. He is the God King, 제왕, who fills it. Tamla comes into Goryeo as a country, not a courtesy. The border moves north, onto ground the first crown had already lost. The Balhae people come inside the house. No Tang fleet. No Wa ships. He does the joining alone. And the last kings walk to him. Gyeongsun, last king of Silla, brings the seals. Kyun Hwon comes of his own will. Singeom holds the yellow a little longer, and then he yields too.",
+	"nature": "Topknot with a red headband, a short beard, a red robe, wide white sleeves, dark shoulder armor with a gold dragon plate. Calm. Already done with the arithmetic.",
+	"voice": "Plain and steady. He counts before he speaks, and the count is the speech. He does not ask which god won. He does not raise his voice to take a country. Korean: 하십시오체 upward, 반말 to his own men.",
+	"events": [
+		{
+			"year": 918,
+			"label": "Founds Goryeo. Strings the Mulberry Bow of Jumong in the Songak shrine."
+		},
+		{
+			"year": 926,
+			"label": "Takes the Balhae people in after the north falls, and pushes the border onto lost ground."
+		},
+		{
+			"year": 935,
+			"label": "Gyeongsun brings Silla’s seals. Kyun Hwon comes over of his own will."
+		},
+		{
+			"year": 936,
+			"label": "Singeom yields. The field is his alone."
+		},
+		{
+			"year": 938,
+			"label": "Tamla comes into Goryeo."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Goryeo",
+			"korean": "왕",
+			"hanja": "王",
+			"from": 918
+		}
+	],
+	"aliases": [
+		"Wang Gun",
+		"Wang Geon",
+		"왕건",
+		"王建"
+	],
+	"sobriquets": [
+		"The God King",
+		"제왕"
+	],
+	"epithet": "The God King",
+	"ideology": "The completing crown",
+	"ideologyNote": "Neutral on the faith. The three charges are the job. The folk outside come in. No foreign army does the joining. The last kings give themselves.",
+	"meta": {
+		"hue": "#d16a5a",
+		"seat": 1,
+		"role": "other"
+	}
+}

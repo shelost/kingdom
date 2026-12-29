@@ -1,0 +1,19 @@
+{
+	"id": "salsu",
+	"name": "Salsu",
+	"korean": "살수 (청천강)",
+	"hanja": "薩水",
+	"aliases": [
+		"Colossal River",
+		"Salsu",
+		"살수",
+		"살수대첩",
+		"淸川江"
+	],
+	"x": 251,
+	"y": 426,
+	"kind": "river",
+	"side": "goguryeo",
+	"cityId": "pyongyang",
+	"blurb": "The Salsu. Ulchi Munduk drowned an entire Western host here in 612 — and sent its general a poem about it afterwards."
+}

@@ -1,0 +1,44 @@
+{
+	"id": "rel-jinheung-sukhuljong",
+	"name": "Jinhung & Suul",
+	"korean": "진흥 · 수을",
+	"title": "One crown, one list",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"tagline": "He won. You were in a room.",
+	"arc": "Brothers of the Sukhuljong house. Jinhung takes the Han and Great Gaya; Suul keeps the ledger and later the purge. At Gwansan the younger is nineteen on the ridge and decides he does not like the general in the ditch. After Jinji falls he writes the list. The Cloud King dies a monk; the brother dies still counting seats.",
+	"events": [
+		{
+			"year": 540,
+			"label": "Jinhung crowned at seven. The brother is already in the room."
+		},
+		{
+			"year": 554,
+			"label": "Gwansan. Suul on the ridge; the cone-helm in the ditch."
+		},
+		{
+			"year": 562,
+			"label": "Great Gaya. One brother takes it; the other files it."
+		}
+	],
+	"aliases": [
+		"Jinhung & Suul",
+		"Suul & Jinhung",
+		"Jinhung & Sukhuljong"
+	],
+	"between": [
+		"jinheung",
+		"sukhuljong"
+	],
+	"bond": "kin",
+	"tie": "sibling",
+	"dynamic": {
+		"en": "The king who takes the river · the brother who keeps the house",
+		"ko": "강을 가져간 임금 · 집을 지킨 아우"
+	},
+	"summary": {
+		"en": "The Room and the Ridge",
+		"ko": "방과 능선"
+	},
+	"placeId": "gwansan"
+}

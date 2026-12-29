@@ -1,0 +1,28 @@
+{
+	"id": "hongyu",
+	"name": "Hong Yu",
+	"korean": "홍유",
+	"hanja": "洪儒",
+	"color": "#c04040",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"avatar": "/ch_hong_yu.png",
+	"poster": "/cover_hong_yu.png",
+	"tagline": "Opens the Cheorwon gate with the other three. Father of Lady Uiseong.",
+	"aliases": [
+		"Hong Yu",
+		"Houng Yu",
+		"홍유",
+		"洪儒"
+	],
+	"seal": "洪",
+	"hojokOrder": 26,
+	"clan": "Uiseong Houng",
+	"meta": {
+		"role": "hojok",
+		"power": 74
+	}
+}

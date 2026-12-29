@@ -1,0 +1,31 @@
+{
+	"id": "muduk",
+	"name": "Kim Muduk",
+	"korean": "김무덕",
+	"kingdom": "gaya",
+	"gender": "m",
+	"tagline": "Second son of the last Gaya king — learned the Surabol accent first.",
+	"arc": "Second of King Guhae’s three sons. Follows Nori in everything, learns the Silla accent before anyone, and corrects Muryuk’s vowels during his own wedding speech.",
+	"voice": "The middle brother: wants what the eldest wants, teases the youngest, corrects everyone’s vowels. Korean: Gaya dialect 반말, sliding into Surabol speech.",
+	"aliases": [
+		"Kim Muduk",
+		"Muduk",
+		"무덕"
+	],
+	"clan": "clan-geumgwan-kim",
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "guhae",
+			"role": "Father"
+		},
+		{
+			"id": "noribu",
+			"role": "Brother"
+		},
+		{
+			"id": "muryuk",
+			"role": "Brother"
+		}
+	]
+}

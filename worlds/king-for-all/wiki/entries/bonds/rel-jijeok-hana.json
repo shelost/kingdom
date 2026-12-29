@@ -1,0 +1,35 @@
+{
+	"id": "rel-jijeok-hana",
+	"name": "Lady Yunbi & the Sateks",
+	"korean": "한아 · 사택",
+	"title": "Wharf feud, personal volume",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"tagline": "She keeps score; he climbs walls; both call it house honour.",
+	"arc": "Lady Yunbi’s sharp house-pride meets Satek Sondung’s street volume — the feud’s younger register under Elder Satek and Elder Yunbi’s Assembly theatre.",
+	"events": [
+		{
+			"year": 632,
+			"label": "West-bridge cart; roof-tiles; unfinished insults."
+		}
+	],
+	"aliases": [
+		"Hana & Sondeung",
+		"Sondeung & Hana",
+		"Lady Yunbi & Satek",
+		"Yunbi Hana & Satek"
+	],
+	"between": [
+		"yunbihana",
+		"sateksondung"
+	],
+	"bond": "rival",
+	"summary": {
+		"en": "Street Feud",
+		"ko": "골목 원수"
+	},
+	"placeId": "deer_rock",
+	"meta": {
+		"hue": "#6f8f5c"
+	}
+}

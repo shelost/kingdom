@@ -1,0 +1,83 @@
+{
+	"id": "dohwa",
+	"name": "Dohwa",
+	"korean": "도화",
+	"kingdom": "silla",
+	"born": 558,
+	"died": 594,
+	"bornApprox": true,
+	"bornInvented": true,
+	"diedInvented": true,
+	"gender": "f",
+	"avatar": "/ch_dohwa.png",
+	"tagline": "The peach-blossom woman who told a king no, and kept her word to him after he died.",
+	"quote": "A woman has one husband. Kill me if you like.",
+	"arc": "A woman has one husband.",
+	"arcKo": "여인에게 남편은 하나다.",
+	"lifeArc": [
+		{
+			"title": "Woman in an Apron",
+			"titleKo": "앞치마의 여인",
+			"summary": "A commoner who says no.",
+			"summaryKo": "아니라고 하는 평민.",
+			"year": 578,
+			"turn": "Jinji Does Not Let Her Go",
+			"turnKo": "진지왕이 놓아주지 않다",
+			"episode": "Bihyung"
+		},
+		{
+			"title": "Charcoal Mother",
+			"titleKo": "숯을 파는 어머니",
+			"summary": "She sells charcoal. She tells the boy to be strange.",
+			"summaryKo": "숯을 판다. 아들에게 별나라고 한다.",
+			"year": 594,
+			"turn": "Be Strange",
+			"turnKo": "별나거라",
+			"episode": "Kim Yongsu"
+		},
+		{
+			"title": "Dying Mother",
+			"titleKo": "죽어가는 어머니",
+			"summary": "She saves the boy by making him strange.",
+			"summaryKo": "별나게 만들어 아들을 살린다."
+		}
+	],
+	"nature": "A commoner of Saryang ward, famously beautiful, more famously stubborn. Not afraid of a king, not afraid of a ghost; afraid only of breaking her word.",
+	"voice": "Plain, steady, never raises her voice; every answer is shorter than the question. Korean: polite 해요체 that does not bend.",
+	"events": [
+		{
+			"year": 578,
+			"label": "Refuses King Jinji’s summons. The record says he lets her go home."
+		},
+		{
+			"year": 579,
+			"label": "Bears Yongsu alone in her hut; her husband has gone. The record calls it a ghost’s child."
+		},
+		{
+			"year": 594,
+			"label": "Dying, makes King Jinpyung and her son promise: “Be strange.”"
+		}
+	],
+	"aliases": [
+		"Dohwa",
+		"도화",
+		"Dohwa-nyeo",
+		"도화녀",
+		"桃花女",
+		"the peach blossom"
+	],
+	"boneRank": "Commoner",
+	"family": [
+		{
+			"id": "jinji",
+			"role": "Lover"
+		},
+		{
+			"id": "yongsu",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"beauty": 95
+	}
+}

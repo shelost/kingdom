@@ -1,0 +1,20 @@
+{
+	"id": "hwarang_gate",
+	"name": "Hwarang Gate",
+	"korean": "화랑 연무장 문",
+	"x": 389,
+	"y": 631,
+	"kind": "cave",
+	"side": "silla",
+	"cityId": "surabol",
+	"offMap": true,
+	"avatar": "/pl_hwarang_gate.png",
+	"title": "The yard’s timber gate",
+	"blurb": "Biryun walks Bidam this far and no further. Chunchu asks three times not to be walked. The gate lets them in.",
+	"aliases": [
+		"Hwarang Gate",
+		"Hwarang yard gate",
+		"화랑 연무장 문",
+		"연무장 문"
+	]
+}

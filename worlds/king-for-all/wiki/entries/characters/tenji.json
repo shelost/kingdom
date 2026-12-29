@@ -1,0 +1,99 @@
+{
+	"id": "tenji",
+	"name": "The Eastern Prince",
+	"korean": "덴지 천황",
+	"groups": [
+		"easterncourt"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "yamato",
+	"born": 626,
+	"died": 672,
+	"gender": "m",
+	"avatar": "/ch_tenji_prince.png",
+	"tagline": "Sent forty thousand men to the White River and lost them.",
+	"quote": "Watch western fires. Steal only the heat you need.",
+	"voice": "Cool and exact; asks the price before anyone has finished the request, and keeps the answer on a separate sheet. Polite to his mother, dry with everyone else. Korean: clipped 존댓말 to the empress, level 하오체 to envoys.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Sits the Eastern Court as prince while Chunchu is received."
+		},
+		{
+			"year": 661,
+			"label": "Takes up his mother’s war for Baekje."
+		},
+		{
+			"year": 663,
+			"label": "The fleet burns at Bekgang; the East turns inward."
+		}
+	],
+	"career": [
+		{
+			"title": "Crown Prince",
+			"korean": "태자",
+			"hanja": "太子",
+			"org": "nation-yamato",
+			"to": 668
+		},
+		{
+			"title": "Emperor",
+			"korean": "천황",
+			"hanja": "天皇",
+			"org": "nation-yamato",
+			"from": 668
+		}
+	],
+	"stages": [
+		{
+			"id": "prince",
+			"until": 668,
+			"name": "Kazuraki",
+			"korean": "카즈라키",
+			"hanja": "葛城",
+			"title": "Crown Prince of the East",
+			"titleKo": "태자",
+			"label": "As prince",
+			"avatar": "/ch_tenji_prince.png"
+		},
+		{
+			"id": "emperor",
+			"from": 668,
+			"name": "Emperor Tenji",
+			"korean": "덴지 천황",
+			"title": "Emperor of the East",
+			"titleKo": "천황",
+			"label": "As emperor",
+			"avatar": "/ch_tenji.png"
+		}
+	],
+	"aliases": [
+		"Kazuraki",
+		"카즈라키",
+		"葛城",
+		"Emperor Tenji",
+		"Naka-no-Ōe",
+		"Tenji",
+		"the eastern prince",
+		"The Eastern Prince"
+	],
+	"epithet": "The Eastern Prince",
+	"family": [
+		{
+			"id": "saimei",
+			"role": "Mother"
+		},
+		{
+			"id": "kotoku",
+			"role": "Uncle"
+		}
+	],
+	"meta": {
+		"hue": "#e06a95",
+		"seat": 38,
+		"power": 93,
+		"beautyEstimate": 80
+	}
+}

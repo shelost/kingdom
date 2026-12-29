@@ -1,0 +1,22 @@
+{
+	"id": "baek",
+	"avatar": "/pl_baek.jpg",
+	"name": "White River",
+	"korean": "백천",
+	"hanja": "白川",
+	"x": 80,
+	"y": 380,
+	"kind": "river",
+	"side": "other",
+	"cityId": "western_flower_field",
+	"offMap": true,
+	"weight": -800,
+	"title": "The first of the three",
+	"blurb": "White water on the road west — the first river a living soul meets walking to the flower fields.",
+	"arc": "Outermost of the Three Colored Rivers. White water on the living lip of the Western Heavens. Living books barely name it; the map keeps it so the road west is not empty.",
+	"aliases": [
+		"White River",
+		"백천",
+		"白川"
+	]
+}

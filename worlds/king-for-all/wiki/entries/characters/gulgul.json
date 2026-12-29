@@ -1,0 +1,70 @@
+{
+	"id": "gulgul",
+	"name": "Gulgul",
+	"korean": "걸걸",
+	"hanja": "乞乞",
+	"title": "Warden of the northern border",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "goguryeo",
+	"gender": "m",
+	"avatar": "/ch_dae_gulgul.png",
+	"tagline": "A Mohe boy Yeon pulled from the snow — and later, Dae Joyoung’s father.",
+	"quote": "Loyalty needs no invitation.",
+	"arc": "Yeon finds him young on a northern raid and brings him to Pyongyang under the name Gulgul — not Goguryeo, not Mohe, just his. He is raised one step behind Yeon’s sons until the commander posts him to the northern marches and writes the surname Dae on him. When Pyongyang falls he carries a broken piece of the crown into the Manchurian fields — and teaches his son the words Yeon would not let die.",
+	"voice": "Grim and spare; he speaks for the dead country. A language arc: in 634 he speaks only Mohe (dialogue carries `mnc`, Manchu in Möllendorff: “Ume jidere!”, “Ere mini boo”), Yeon answers him anyway without understanding a word, and his first Goguryeo word is Yeon’s own question parroted back (“…춥네.” / “…Cold.”). By 641 he understands everything and spends it like a miser: broken nouns and orders (“예. 안장.”), Mohe muttered to horses and to himself. From the 660s fluent, with light 평안 picked up in Yeon’s house (‑습네다, ‑디요) and a flat northern accent. With his son in 698 fluent 반말 with a 함경 edge (‑지비); at the most private moment he slips back into Mohe the boy cannot follow. Korean: 반말 to boys and equals, 평안 존대 to Yeon.",
+	"blade": "Border sabre — plain ring pommel, notch from a Liao winter.",
+	"events": [
+		{
+			"year": 634,
+			"label": "Taken in by Yeon as a boy; named Gulgul."
+		},
+		{
+			"year": 642,
+			"label": "Given the surname Dae and posted to the northern border."
+		},
+		{
+			"year": 668,
+			"label": "Flees north through the winter mountains with a gold branch of the Goguryeo crown."
+		},
+		{
+			"year": 698,
+			"label": "His son founds Balhae on that shard’s memory."
+		}
+	],
+	"career": [
+		{
+			"title": "Warden of the northern border",
+			"korean": "변장",
+			"from": 642
+		}
+	],
+	"stages": [
+		{
+			"id": "young",
+			"until": 642,
+			"label": "As Gulgul",
+			"avatar": "/ch_dae_gulgul_young.png"
+		},
+		{
+			"id": "dae",
+			"from": 642,
+			"name": "Dae Gulgul",
+			"korean": "대걸걸",
+			"hanja": "大乞乞",
+			"label": "As Dae Gulgul",
+			"avatar": "/ch_dae_gulgul.png"
+		}
+	],
+	"aliases": [
+		"Gulgul",
+		"Dae Gulgul",
+		"Geolgeol",
+		"걸걸",
+		"대굴굴"
+	],
+	"meta": {
+		"hue": "#8b3a3a"
+	}
+}

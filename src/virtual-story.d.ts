@@ -17,10 +17,11 @@ declare module 'virtual:story/facts' {
 	export default facts;
 }
 
-/** Profile prose the browser loads apart (vite-plugin-people-detail.ts). */
-declare module 'virtual:people/detail' {
-	const detail: Record<string, Record<string, unknown>>;
-	export default detail;
+/** The open world's facts by path (vite-plugin-world.ts); `undefined` where it has none. */
+declare module '$world/*' {
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const value: any;
+	export default value;
 }
 
 declare module 'virtual:story/specimens' {

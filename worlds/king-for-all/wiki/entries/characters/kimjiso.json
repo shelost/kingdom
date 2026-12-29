@@ -1,0 +1,79 @@
+{
+	"id": "kimjiso",
+	"name": "Lady Jiso",
+	"korean": "지소부인",
+	"hanja": "智炤夫人",
+	"orgs": [
+		"bonerank"
+	],
+	"color": "#6A3D6E",
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "silla",
+	"born": 640,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "f",
+	"avatar": "/ch_kimjiso.png",
+	"tagline": "Munhee’s youngest daughter — married to the marshal, still coming home.",
+	"quote": "I can stand a door. I was taught by this one.",
+	"arc": "Third daughter. Married to Yushin in 655, when he was sixty and she was fifteen. She keeps his house and still comes back to this one. Years later she will shut a son out of it.",
+	"voice": "Steady, a little formal already. Korean: 해요체 to her father, 반말 to Bupmin.",
+	"binyeo": "Dark plum-jade pin — small, plain, a married girl’s second ornament.",
+	"events": [
+		{
+			"year": 655,
+			"label": "Marries Kim Yushin."
+		},
+		{
+			"year": 661,
+			"label": "Comes home for the sickroom."
+		}
+	],
+	"aliases": [
+		"Lady Jiso",
+		"Jiso",
+		"지소부인",
+		"智炤",
+		"智照",
+		"Kim Jiso"
+	],
+	"clan": "clan-gyeongju-kim",
+	"clans": [
+		"clan-geumgwan-kim"
+	],
+	"clanBy": {
+		"clan-geumgwan-kim": "marriage"
+	},
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "chunchu",
+			"role": "Father"
+		},
+		{
+			"id": "munhee",
+			"role": "Mother"
+		},
+		{
+			"id": "yushin",
+			"role": "Husband"
+		},
+		{
+			"id": "munmu",
+			"role": "Brother"
+		},
+		{
+			"id": "wonsul",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#6A3D6E",
+		"beautyEstimate": 85
+	},
+	"_notes": {
+		"meta.beautyEstimate": "Munhee's daughter"
+	}
+}

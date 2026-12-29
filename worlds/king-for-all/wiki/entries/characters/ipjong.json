@@ -1,0 +1,57 @@
+{
+	"id": "ipjong",
+	"name": "Galmunwang Ipjong",
+	"korean": "입종갈문왕",
+	"hanja": "立宗葛文王",
+	"kingdom": "silla",
+	"died": 537,
+	"gender": "m",
+	"tagline": "Beopheung’s brother — the father who never wore the crown his sons would.",
+	"arc": "Second son of King Jijeung, brother of King Beopheung. The records also call him Sabuji. He dies three years before Beopheung, so the crown skips him and sits on his seven-year-old, Sumek. The house still counts from him: Sukhuljong, the Galmunwang title, the sister who marries the next generation.",
+	"voice": "Quiet, household. Korean: 하오체.",
+	"career": [
+		{
+			"title": "Galmunwang",
+			"korean": "갈문왕",
+			"hanja": "葛文王",
+			"org": "clan-gyeongju-kim"
+		}
+	],
+	"aliases": [
+		"Ipjong",
+		"입종",
+		"立宗",
+		"Sabuji",
+		"사부지",
+		"徙夫智",
+		"Galmunwang Ipjong"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "jijeung",
+			"role": "Father"
+		},
+		{
+			"id": "beopheung",
+			"role": "Brother"
+		},
+		{
+			"id": "jiso",
+			"role": "Wife"
+		},
+		{
+			"id": "jinheung",
+			"role": "Son"
+		},
+		{
+			"id": "sukhuljong",
+			"role": "Son"
+		},
+		{
+			"id": "manho",
+			"role": "Daughter"
+		}
+	]
+}

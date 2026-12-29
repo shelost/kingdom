@@ -1,0 +1,24 @@
+{
+	"id": "choi",
+	"name": "Choi",
+	"korean": "최",
+	"hanja": "最",
+	"title": "Son of Noin",
+	"groups": [
+		"traitors"
+	],
+	"kingdom": "joseon",
+	"gender": "m",
+	"tagline": "Noin’s son, who went into the starving lanes and asked who they were starving for.",
+	"quote": "The king is dead. So who are you starving for now?",
+	"arc": "After the king is murdered, the loyal minister Sung Gi goes back up the wall and holds Wanggum anyway. Choi and Prince Jang Hang go down into the lanes, where people have been eating bark since spring, and talk them out of it. Before morning Sung Gi is dead and someone lifts the bar. The Han reward Choi with a marquisate.",
+	"events": [
+		{
+			"year": -108,
+			"label": "Turns the starving city against Sung Gi; Wanggum opens."
+		}
+	],
+	"aliases": [
+		"Noin’s son Choi"
+	]
+}

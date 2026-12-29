@@ -1,0 +1,50 @@
+{
+	"id": "geumwa",
+	"name": "King Gumwa",
+	"korean": "금와왕",
+	"hanja": "金蛙王",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "buyeo",
+	"gender": "m",
+	"avatar": "/ch_geumwa.png",
+	"poster": "/temp/poster_geumwa.jpg",
+	"tagline": "Took in the exiled Yuhwa, and raised the boy who would outgrow his kingdom.",
+	"quote": "Shelter what heaven abandons.",
+	"nature": "Warm laconic host-king. Short lines that still sound spoken — dry humor, no court lecture. Offers a room before he offers a category. Korean: gentle 하게체.",
+	"career": [
+		{
+			"title": "King of Buyeo",
+			"korean": "왕",
+			"hanja": "王",
+			"org": "nation-buyeo"
+		}
+	],
+	"aliases": [
+		"King Geumwa",
+		"Geumwa"
+	],
+	"family": [
+		{
+			"id": "haeburu",
+			"role": "Father"
+		},
+		{
+			"id": "daeso",
+			"role": "Son"
+		},
+		{
+			"id": "galsa",
+			"role": "Son"
+		},
+		{
+			"id": "jumong",
+			"role": "Foster son"
+		}
+	],
+	"meta": {
+		"hue": "#a89a72",
+		"seat": 3
+	}
+}

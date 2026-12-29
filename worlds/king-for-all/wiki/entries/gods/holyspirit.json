@@ -1,0 +1,38 @@
+{
+	"id": "holyspirit",
+	"name": "Holy Spirit",
+	"korean": "성령",
+	"hanja": "聖靈",
+	"title": "The Spirit — third person of the Trinity",
+	"entity": "god",
+	"groups": [
+		"christiangods"
+	],
+	"color": "#c4a868",
+	"realm": {
+		"en": "Sky",
+		"ko": "하늘"
+	},
+	"godTier": "S",
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Class S — the Spirit. The breath the Quaker waits on.",
+	"arc": "Named with the Father and the Son when Christianity enters Breaking. Ham Seok-heon will treat the Spirit as something that does not need a building.",
+	"nature": "The Holy Spirit of the Christian Trinity. Equal with the Father and the Son. Seed’s man will wait on this voice at a desk with no pulpit — the Friends’ reading of the same Name.",
+	"events": [
+		{
+			"label": "Named in the Trinity as Christianity enters the cracking Confucian century."
+		}
+	],
+	"aliases": [
+		"Holy Spirit",
+		"the Holy Spirit",
+		"the Spirit",
+		"성령",
+		"聖靈",
+		"Holy Ghost"
+	],
+	"meta": {
+		"hue": "#c4a868"
+	}
+}

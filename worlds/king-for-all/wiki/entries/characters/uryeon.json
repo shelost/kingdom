@@ -1,0 +1,24 @@
+{
+	"id": "uryeon",
+	"name": "Uryeon",
+	"korean": "우련",
+	"color": "#d7d2c8",
+	"kingdom": "silla",
+	"died": 889,
+	"gender": "m",
+	"tagline": "The village head who went in when the general would not.",
+	"quote": "If the general won’t, I will.",
+	"arc": "Village head at Sabeolju. He charges the rebels with the men he can call by name and dies in the street. The queen rewards his son. The general is already on the road.",
+	"nature": "White topknot, white hemp, a lined face, a short spear. No gat.",
+	"voice": "Old, short, no speech. Korean: 반말.",
+	"events": [
+		{
+			"year": 889,
+			"label": "Dies fighting at Sabeolju."
+		}
+	],
+	"aliases": [
+		"Uryeon",
+		"우련"
+	]
+}

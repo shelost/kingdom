@@ -1,0 +1,67 @@
+{
+	"id": "ongunhae",
+	"name": "On Gunhae",
+	"korean": "온군해",
+	"hanja": "溫君解",
+	"title": "Vice admiral and attendant of Kim Chunchu — posthumous Deachan",
+	"groups": [
+		"threeloyalists"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"died": 649,
+	"gender": "m",
+	"avatar": "/ch_on_gunhae.png",
+	"tagline": "He sat in the high cap so the small boat could leave.",
+	"quote": "Then I will wear it.",
+	"firstLine": {
+		"en": "My lord. The small boat.",
+		"ko": "공께서는 작은 배로."
+	},
+	"lastLine": {
+		"en": "Then I will wear it.",
+		"ko": "그래서 제가 씁니다."
+	},
+	"arc": "He follows Kim Chunchu into the West and, on the Yellow Sea road home, puts on the high cap and great coat so Goguryeo’s patrol will take the wrong man. They kill him. Chunchu reaches Silla in a small boat. Queen Jinduk posthumously names him Deachan. One of Silla’s Three Loyalists (신라 삼충신) with Park Jesang and Gildal — the three who stayed so someone else could go.",
+	"nature": "A retainer who does not require a second instruction. Speaks in objects — cap, coat, the smaller boat — and stops there. The annal keeps almost nothing else.",
+	"events": [
+		{
+			"year": 648,
+			"label": "Attends Chunchu’s the West embassy."
+		},
+		{
+			"year": 649,
+			"label": "Dies as Chunchu’s decoy on a Goguryeo patrol ship; named Deachan posthumously."
+		}
+	],
+	"career": [
+		{
+			"title": "Attendant",
+			"korean": "수행",
+			"hanja": "隨行",
+			"note": "the West embassy",
+			"from": 648,
+			"to": 649
+		},
+		{
+			"title": "Deachan (posthumous)",
+			"korean": "대아찬",
+			"hanja": "大阿飡",
+			"from": 649
+		}
+	],
+	"aliases": [
+		"On Gunhae",
+		"Gunhae",
+		"온군해",
+		"溫君解",
+		"Ongunhae"
+	],
+	"boneRank": "True Bone (진골)",
+	"meta": {
+		"hue": "#8a6240",
+		"notWarrior": true
+	}
+}

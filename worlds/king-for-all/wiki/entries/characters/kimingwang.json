@@ -1,0 +1,22 @@
+{
+	"id": "kimingwang",
+	"name": "Kim In-Gwang",
+	"korean": "김인광",
+	"hanja": "金",
+	"color": "#d06060",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "The gold crown at Gimhae. A Gaya Kim, not the Silla house.",
+	"aliases": [
+		"Kim Ingwang",
+		"김인광"
+	],
+	"epithet": "gold crown",
+	"seal": "金",
+	"meta": {
+		"role": "hojok"
+	}
+}

@@ -1,8 +1,8 @@
 /**
  * Whether the profile prose has arrived in this page.
  *
- * The browser's copy of `people.ts` leaves out what only an open profile shows
- * (vite-plugin-people-detail.ts). Components that show it read `peopleDetail.ready`
+ * The browser's copy of the wiki pages leaves out what only an open profile shows
+ * (vite-plugin-world.ts). Components that show it read `peopleDetail.ready`
  * and call `loadPeopleDetail()`; the root layout loads it before hydrating a page
  * whose URL names a profile, so a server-rendered profile never flickers. On the
  * server the data is whole, so it is always ready.

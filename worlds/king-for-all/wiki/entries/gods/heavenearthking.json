@@ -1,0 +1,102 @@
+{
+	"id": "heavenearthking",
+	"name": "Heaven–Earth King",
+	"korean": "천지왕",
+	"title": "Retired Class I — once held all three realms under Hannim",
+	"entity": "god",
+	"groups": [
+		"pantheon"
+	],
+	"color": "#C30000",
+	"colorSecondary": "#3E79E4",
+	"realm": {
+		"en": "Heaven–Earth",
+		"ko": "천지"
+	},
+	"godTier": "I",
+	"retired": true,
+	"kingdom": "tamla",
+	"gender": "m",
+	"avatar": "/ch_heaven_earth_king.png",
+	"poster": "/temp/worm-fb-hek-front.jpg",
+	"stills": [
+		"/temp/worm-hek.jpg",
+		"/temp/worm-hek-front.jpg",
+		"/temp/worm-hek-bow.jpg",
+		"/temp/worm-hek-b.jpg",
+		"/temp/worm-fb-hek-draw.jpg",
+		"/temp/worm-fb-hek-side.jpg",
+		"/temp/worm-fb-hek-front.jpg"
+	],
+	"tagline": "Class I · retired — living, dead, and the western flowers were one desk, until he left it.",
+	"quote": "I kept both sides of the ledger. You two can fight over which half.",
+	"arc": "「천지왕본풀이」: Class I under Hannim. While he sits the desk, all three realms are his — living, dead, and the western flowers — and the border between the first two has not been drawn. Spirits and people share the road. Two suns and two moons kill people by day and night. He dreams of swallowing one sun and one moon — a son who will bring them down — and comes to earth for the Lady of Wisdom. Her borrowed rice is half sand from Sumyung Jangja. The scoundrel’s beasts haul him back out of the storehouse floor, and the king waits until the extra sun and moon are down. Then he comes with four: wind and rain, lightning and thunder, and a fire that will not stop at the gate. He takes that rank back and does not say another. He sets his own helmet on the man’s head until the iron bites. He does not take the head. His younger son does, and gives the body to the wind. He names the twins before they are born, leaves two gourd seeds and half a comb, and at fifteen they climb the vine to him. He has iron of a thousand geun melted into arrows; Daebyul shoots a sun, Sobyul a moon. Then he hands over the living and the dead and refuses to choose who takes which. The western flowers stay off that table. Riddles, then flowers; the younger cheats. He does not reclaim the desk. After him, his younger son cannot tell a man from a ghost.",
+	"nature": "Tamla cosmology’s Heaven–Earth King (천지왕): husband of the Lady of Wisdom, father of Daebyul and Sobyul. In his time the border between life and death was not drawn, so spirits and people lived on the same road, under two suns and two moons. He held all three realms from one desk — the living, the dead, and the western flower field — and could still tell a neighbour from a ghost. Dual-coded red and blue — living heat and orderly dark in one throne before he retires and the flower wager splits the first two between his sons. The flowers he does not put on the table. Heroic, loud, allergic to paperwork he already finished. Always under Hannim’s heaven — steward of the three realms, never the Creator’s peer.",
+	"voice": "Bossy, exasperated and funny: exclamations and short complaints, and then he retires mid-scene. Korean: 반말.",
+	"events": [
+		{
+			"label": "Class I under Hannim: holds living, dead, and the western flowers while spirits and people share one road, under two suns and two moons."
+		},
+		{
+			"label": "Dreams of swallowing one sun and one moon; comes to earth for the Lady of Wisdom."
+		},
+		{
+			"label": "Drops Sumyung Jangja into hell for the sand in the rice."
+		},
+		{
+			"label": "Leaves two gourd seeds and half a comb; the twins climb up at fifteen."
+		},
+		{
+			"label": "Has the twins shoot down the extra sun and moon; hands them the world."
+		}
+	],
+	"aliases": [
+		"Heaven–Earth King",
+		"Heaven Earth King",
+		"Heaven's King",
+		"천지왕",
+		"Chunjiwang",
+		"Retired Heaven–Earth King"
+	],
+	"sobriquets": [
+		"천지왕",
+		"Retired Class I",
+		"prior of mortals"
+	],
+	"family": [
+		{
+			"id": "chongmyeong",
+			"role": "Wife"
+		},
+		{
+			"id": "daebyeol",
+			"role": "Son"
+		},
+		{
+			"id": "sobyeol",
+			"role": "Son"
+		},
+		{
+			"id": "hwanin",
+			"role": "Maker"
+		}
+	],
+	"meta": {
+		"hue": "#C30000",
+		"domain": "living",
+		"court": "all",
+		"mark": "천지",
+		"post": {
+			"dept": "hanul",
+			"grade": 1,
+			"role": {
+				"en": "Former Steward of the Three Realms",
+				"ko": "전 삼계 총괄"
+			},
+			"retired": true
+		}
+	},
+	"_notes": {
+		"sobriquets": "Dual accent: red + blue — see CHARACTER_COLORS / colorSecondary."
+	}
+}

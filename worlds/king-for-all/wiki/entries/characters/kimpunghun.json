@@ -1,0 +1,31 @@
+{
+	"id": "kimpunghun",
+	"name": "Kim Punghun",
+	"korean": "김풍훈",
+	"hanja": "金風訓",
+	"groups": [
+		"traitors"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "The executed noble’s son who piloted the Western fleet onto his own coast.",
+	"quote": "I know these waters. My father taught me.",
+	"arc": "His father Kim Jinju is put to death with his household for pleading sickness in wartime. Punghun, away in Chang’an, survives as the only one left. In 675 he comes home at the bow of Xue Rengui’s fleet, showing the West the way into the coast his father once defended.",
+	"events": [
+		{
+			"year": 670,
+			"label": "His father Kim Jinju is executed by Munmu."
+		},
+		{
+			"year": 675,
+			"label": "Pilots Xue Rengui’s fleet to Chun Fortress."
+		}
+	],
+	"aliases": [
+		"Kim Punghun",
+		"Punghun"
+	],
+	"meta": {
+		"hue": "#7a8fb0"
+	}
+}

@@ -1,0 +1,68 @@
+{
+	"id": "liurengui",
+	"name": "Black Tortoise",
+	"korean": "유인궤",
+	"hanja": "劉仁軌",
+	"chinese": {
+		"latin": "Liú Rénguǐ",
+		"hangul": "리우런구이",
+		"title": {
+			"script": "玄武",
+			"latin": "Xuán Wǔ",
+			"hangul": "쉬안우"
+		}
+	},
+	"title": "The Black Tortoise",
+	"orgs": [
+		"tangcourt",
+		"tangexpedition",
+		"imperialarmada"
+	],
+	"groups": [
+		"fourbeasts"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "tang",
+	"born": 601,
+	"died": 685,
+	"gender": "m",
+	"avatar": "/ch_black_dragon.png",
+	"tagline": "The Black Tortoise: burned four hundred eastern ships at the White River.",
+	"quote": "Hold what the others break.",
+	"arc": "Gaozong’s Black Tortoise — not the Second Emperor’s Black Dragon, which was Zhangsun Wuji. Liu Rengui holds Baekje when the restoration tries to stand up, then anchors a hundred and seventy ships across the White River mouth in 663 and waits for the tide to turn against the East. He is the general who keeps what the Red Fowl breaks, and he is at Pyongyang when it falls. Real-world figure: 劉仁軌 / 유인궤 (601–685).",
+	"voice": "Dry, patient magistrate in armour. He governs by calendar, register and census, and enjoys the paperwork more than the battle. Mild jokes at his own expense (“Heaven means to make an old man rich”), never raises his voice, and writes everything down twice. Korean: measured 하오체.",
+	"blade": "The serpent spear (장팔사모 · 丈八蛇矛) — Zhang Fei’s waved blade with a forked tip, on a black shaft wound with a gold serpent, for the tortoise that wears a snake.",
+	"events": [
+		{
+			"year": 663,
+			"label": "Wins the naval battle of Bekgang as Black Tortoise."
+		},
+		{
+			"year": 668,
+			"label": "At the fall of Pyongyang."
+		}
+	],
+	"career": [
+		{
+			"title": "Black Tortoise",
+			"korean": "현무",
+			"hanja": "玄武",
+			"org": "fourbeasts",
+			"from": 661
+		}
+	],
+	"aliases": [
+		"Liu Rengui",
+		"Black Tortoise",
+		"the Black Tortoise",
+		"Xuanwu",
+		"현무"
+	],
+	"meta": {
+		"hue": "#3d4a48",
+		"power": 90,
+		"beautyEstimate": 58
+	}
+}

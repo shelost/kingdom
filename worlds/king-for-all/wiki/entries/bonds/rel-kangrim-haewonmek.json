@@ -1,0 +1,42 @@
+{
+	"id": "rel-kangrim-haewonmek",
+	"name": "Kangrim & Haewonmek",
+	"korean": "강림 · 해원맥",
+	"title": "The two reapers",
+	"entity": "relationship",
+	"kingdom": "underworld",
+	"tagline": "One office in the street — two names who argue at every door.",
+	"arc": "They share the crow’s scrambled ledger and split the threshold: Kangrim asks Kangrim’s Question; Haewonmek asks only for last words. At Daeya Kangrim takes Gotaso, Haewonmek takes Pumsuk. At Yellow Mountain both come for Gyebek and the five thousand. At Salsu both fail Gesomun. Elites know both names; wet nurses still say only 저승사자.",
+	"events": [
+		{
+			"year": 642,
+			"label": "Daeya — two collections, one banter."
+		},
+		{
+			"year": 660,
+			"label": "Yellow Mountain — both named correctly by Gyebek."
+		},
+		{
+			"year": 662,
+			"label": "Snake River — both refused by Yeon Gesomun."
+		}
+	],
+	"aliases": [
+		"Kangrim & Haewonmek",
+		"Haewonmek & Kangrim",
+		"the two reapers"
+	],
+	"between": [
+		"kangrim",
+		"haewonmek"
+	],
+	"bond": "sworn",
+	"summary": {
+		"en": "Bickering Partners",
+		"ko": "티격태격 콤비"
+	},
+	"placeId": "underworld",
+	"meta": {
+		"hue": "#4a4a58"
+	}
+}

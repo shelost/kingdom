@@ -1,0 +1,90 @@
+{
+	"id": "harmonycouncil",
+	"name": "The Harmony Council",
+	"korean": "화백회의",
+	"hanja": "和白會議",
+	"title": "Silla’s unanimous council of Councillors",
+	"entity": "organization",
+	"orgChart": [
+		{
+			"id": "euljae",
+			"role": "상대등 · High Councillor (632–636)",
+			"reportsTo": null
+		},
+		{
+			"id": "supum",
+			"role": "상대등 · High Councillor (636–645)",
+			"reportsTo": null
+		},
+		{
+			"id": "bidam",
+			"role": "상대등 · High Councillor (645–647) · the 645 veto",
+			"reportsTo": null
+		},
+		{
+			"id": "alchun",
+			"role": "상대등 · High Councillor (647–654) · the 651 Secretariat vote",
+			"reportsTo": null
+		},
+		{
+			"id": "yumjang",
+			"role": "대등",
+			"reportsTo": "supum"
+		},
+		{
+			"id": "murim",
+			"role": "대등",
+			"reportsTo": "supum"
+		},
+		{
+			"id": "imjong",
+			"role": "대등",
+			"reportsTo": "supum"
+		},
+		{
+			"id": "suljong",
+			"role": "대등",
+			"reportsTo": "supum"
+		}
+	],
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/org_harmonycouncil.jpg?v=1794205162935",
+	"crest": "/crest_council.png",
+	"tagline": "Six Councillors (대등) under a High Councillor (상대등) — initial vote, deliberation, final vote.",
+	"arc": "Members are Councillors (대등); the first chair is High Councillor (상대등). In 579 they depose King Jinji on the three counts — misconduct, not treason — and a Sacred Bone house drops to True Bone. In 632 six sleeves begin three-to-three on Dukman; Bidam wins deliberation until the final vote is six-to-none. In 645 Bidam alone breaks the initial vote for Sungman and the final vote cannot pass. In 654 Chunchu is enthroned when the holdout is laughed down. After the Chunchu Reforms the Council still meets; the Royal Secretariat ensures nothing of consequence waits for it.",
+	"nature": "Each session: initial vote → deliberation → final vote. Unanimity or nothing; one withheld hand is a Harmony Veto. Yes-Minister courtesy wrapped around Iliad stakes — thrones, pride, and the turning of hands.",
+	"events": [
+		{
+			"year": 579,
+			"label": "Deposes King Jinji for misconduct — initial vote, deliberation, final vote."
+		},
+		{
+			"year": 632,
+			"label": "Initial 3:3 → final 6:0 — Queen Sunduk named."
+		},
+		{
+			"year": 636,
+			"label": "Supum succeeds Euljé as High Councillor."
+		},
+		{
+			"year": 645,
+			"label": "Bidam alone blocks Sungman; the queen makes him High Councillor."
+		},
+		{
+			"year": 651,
+			"label": "Outflanked by the Royal Secretariat (집사부)."
+		},
+		{
+			"year": 654,
+			"label": "Enthrones Kim Chunchu as King Muyeol."
+		}
+	],
+	"aliases": [
+		"Harmony Council",
+		"화백회의",
+		"Councillors",
+		"대등",
+		"High Councillor",
+		"상대등"
+	]
+}

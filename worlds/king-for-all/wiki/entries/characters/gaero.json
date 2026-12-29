@@ -1,0 +1,52 @@
+{
+	"id": "gaero",
+	"name": "King Gaero",
+	"korean": "개로왕",
+	"hanja": "蓋鹵王",
+	"title": "King of Baekje",
+	"tags": [
+		"legends"
+	],
+	"kingdom": "baekje",
+	"died": 475,
+	"gender": "m",
+	"avatar": "/ch_gaero.png",
+	"tagline": "The king who ran from Hansung, and died at the foot of his own mountain.",
+	"quote": "I am the king of—",
+	"arc": "Twenty-first king of Baekje. Holds Hansung until Jangsu comes south for a head Goguryeo has been owed since Pyongyang. Sends his brother for Silla. Silla is late. He runs. They catch him below the mountain. The court moves south because it has to call somewhere home.",
+	"nature": "A king who still thinks the old capital will hold because it always has. It doesn’t.",
+	"voice": "Royal 하오체 that frays when the gate goes. Short, unfinished, then nothing. Korean: 하오체 to officers, breaking into fragments on the mountain.",
+	"events": [
+		{
+			"year": 455,
+			"label": "Takes the Baekje throne at Hansung."
+		},
+		{
+			"year": 475,
+			"label": "Hansung falls. Killed at the foot of the mountain."
+		}
+	],
+	"career": [
+		{
+			"title": "King",
+			"korean": "개로왕",
+			"hanja": "蓋鹵王",
+			"org": "nation-baekje",
+			"from": 455,
+			"to": 475
+		}
+	],
+	"aliases": [
+		"Gaero",
+		"King Gaero",
+		"개로왕",
+		"蓋鹵王",
+		"근개루왕"
+	],
+	"epithet": "The 21st",
+	"clan": "clan-buyeo",
+	"meta": {
+		"hue": "#d9b13a",
+		"seat": 21
+	}
+}

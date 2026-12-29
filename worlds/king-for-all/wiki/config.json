@@ -1,0 +1,1615 @@
+{
+	"nations": {
+		"silla": {
+			"label": "Silla",
+			"korean": "신라",
+			"color": "#3E79E4",
+			"flag": "/flag_silla.svg",
+			"icons": "crown · heavenly horse · blue · moon · love",
+			"page": "nation-silla",
+			"origin": "korea",
+			"region": "silla"
+		},
+		"baekje": {
+			"label": "Baekje",
+			"korean": "백제",
+			"color": "#E09A2E",
+			"flag": "/flag_baekje.svg",
+			"icons": "crown · heavenly deer · yellow · stars · loyalty",
+			"page": "nation-baekje",
+			"origin": "korea",
+			"region": "baekje"
+		},
+		"laterbaekje": {
+			"label": "Later Baekje",
+			"korean": "후백제",
+			"color": "#e6b325",
+			"flag": "/flag_baekje_later.png",
+			"icons": "dragon ring · yellow · Wansan",
+			"page": "nation-later-baekje",
+			"series": "tgk"
+		},
+		"goguryeo": {
+			"label": "Goguryeo",
+			"korean": "고구려",
+			"color": "#C30000",
+			"flag": "/flag_goguryeo.svg",
+			"icons": "crown · three-legged crow · red · sun · will",
+			"page": "nation-goguryeo",
+			"origin": "korea",
+			"region": "goguryeo"
+		},
+		"taebong": {
+			"label": "Taebong",
+			"korean": "태봉",
+			"color": "#e08a14",
+			"flag": "/flag_taebong.png",
+			"icons": "dharma wheel · lotus · bundled swords",
+			"page": "nation-taebong",
+			"series": "tgk"
+		},
+		"goryeo": {
+			"label": "Goryeo",
+			"korean": "고려",
+			"color": "#9b2c2c",
+			"flag": "/flag_goryeo.png",
+			"icons": "pale gold · roundel · Songak",
+			"page": "nation-goryeo",
+			"series": "tgk"
+		},
+		"gaya": {
+			"label": "Gaya",
+			"korean": "가야",
+			"color": "#8b5cf6",
+			"flag": "/flag_gaya.svg",
+			"icons": "six eggs · iron · purple",
+			"page": "nation-gaya",
+			"origin": "korea",
+			"region": "gaya"
+		},
+		"buyeo": {
+			"label": "Buyeo",
+			"korean": "부여",
+			"color": "#7a2430",
+			"icons": "egg · burgundy silk · river-capital · foster roof",
+			"page": "nation-buyeo",
+			"origin": "korea",
+			"region": "buyeo"
+		},
+		"jolbon": {
+			"label": "Buyeo",
+			"korean": "졸본",
+			"color": "#4a6741",
+			"icons": "five animal roofs · pine · packed earth · crow first",
+			"shelfLabel": "Jolbon",
+			"page": "nation-jolbon"
+		},
+		"joseon": {
+			"label": "Joseon",
+			"korean": "조선",
+			"color": "#1a4d6d",
+			"icons": "sandalwood · mandate · afterlife of the name",
+			"page": "nation-joseon",
+			"origin": "korea"
+		},
+		"tamla": {
+			"label": "Tamla",
+			"korean": "탐라",
+			"color": "#f97316",
+			"flag": "/flag_tamla.svg",
+			"icons": "oranges · island · three princes",
+			"page": "nation-tamla",
+			"origin": "korea",
+			"region": "tamla"
+		},
+		"tang": {
+			"label": "Tang",
+			"korean": "당",
+			"color": "#b45309",
+			"flag": "/flag_tang.svg",
+			"icons": "dragon · gold · empire",
+			"page": "nation-tang",
+			"speech": "zh",
+			"origin": "china",
+			"foreign": true
+		},
+		"yamato": {
+			"label": "Yamato",
+			"korean": "왜",
+			"color": "#ec4899",
+			"flag": "/flag_wa.svg",
+			"icons": "rising sun · cherry · sea lanes",
+			"page": "nation-yamato",
+			"speech": "ja",
+			"origin": "japan",
+			"foreign": true
+		},
+		"underworld": {
+			"label": "Land of the Dead",
+			"korean": "저승",
+			"color": "#5f5f6b",
+			"icons": "ledger · crow · borders of the dead",
+			"realmPlace": "underworld",
+			"realm": true,
+			"court": "death"
+		},
+		"other": {
+			"label": "Other",
+			"korean": "그 밖",
+			"color": "#8a8a94",
+			"realm": true
+		},
+		"_notes": {
+			"": "In shelf order. `page` is the nation’s own wiki page, `realm` marks a color that is not a country (no filter chip), `foreign` sinks its organizations below the home ones, `series` files its people under another book."
+		}
+	},
+	"nationChips": [
+		"silla",
+		"baekje",
+		"goguryeo",
+		"buyeo",
+		"jolbon",
+		"tang",
+		"gaya",
+		"yamato",
+		"tamla",
+		"laterbaekje",
+		"taebong",
+		"goryeo",
+		"joseon"
+	],
+	"wideBoards": [
+		"/pl_momal_fire.png",
+		"/obj_jumong_bow.png"
+	],
+	"eras": {
+		"gen-i": {
+			"label": "Generation I",
+			"hint": "Sunduk circle — elder present chronicle",
+			"when": "present"
+		},
+		"gen-ii": {
+			"label": "Generation II",
+			"hint": "Chunchu / Euija / Yeon — the war generation",
+			"when": "present"
+		},
+		"gen-iii": {
+			"label": "Generation III",
+			"hint": "Bupmin / Pung / Yeon’s sons — heirs of the war",
+			"when": "present"
+		},
+		"joseon": {
+			"label": "Joseon",
+			"hint": "Old Joseon / Dangun myth cycle",
+			"when": "past"
+		},
+		"founders": {
+			"label": "Founders",
+			"hint": "Egg-and-mandate founders of the kingdoms",
+			"when": "past"
+		},
+		"legends": {
+			"label": "Legends",
+			"hint": "Famous earlier kings and heroes",
+			"when": "past"
+		},
+		"l3k": {
+			"label": "The God King",
+			"hint": "The God King — the later three kingdoms. Goryeo is the unification that keeps a new name",
+			"when": "past"
+		}
+	},
+	"series": {
+		"home": "kfa",
+		"tag": {
+			"l3k": "tgk"
+		}
+	},
+	"subs": {
+		"character": [
+			{
+				"id": "monarch",
+				"en": "Monarchs",
+				"ko": "군주",
+				"icon": "crown"
+			},
+			{
+				"id": "general",
+				"en": "Warriors",
+				"ko": "무사",
+				"icon": "swords"
+			},
+			{
+				"id": "hojok",
+				"en": "Hojok",
+				"ko": "호족",
+				"icon": "fort"
+			},
+			{
+				"id": "noble",
+				"en": "Nobles",
+				"ko": "귀족",
+				"icon": "diamond"
+			},
+			{
+				"id": "monk",
+				"en": "Monks",
+				"ko": "승려",
+				"icon": "self_improvement"
+			},
+			{
+				"id": "other",
+				"en": "Others",
+				"ko": "그 밖",
+				"icon": "person"
+			}
+		],
+		"god": [
+			{
+				"id": "S",
+				"en": "Tier S",
+				"ko": "S",
+				"icon": "star"
+			},
+			{
+				"id": "I",
+				"en": "Tier I",
+				"ko": "I",
+				"icon": "star"
+			},
+			{
+				"id": "II",
+				"en": "Tier II",
+				"ko": "II",
+				"icon": "star"
+			},
+			{
+				"id": "III",
+				"en": "Tier III",
+				"ko": "III",
+				"icon": "star"
+			},
+			{
+				"id": "IV",
+				"en": "Tier IV",
+				"ko": "IV",
+				"icon": "star"
+			},
+			{
+				"id": "demigod",
+				"en": "Demigods",
+				"ko": "반신",
+				"icon": "brightness_alert"
+			},
+			{
+				"id": "other",
+				"en": "Other",
+				"ko": "그 밖",
+				"icon": "public"
+			}
+		],
+		"people": [
+			{
+				"id": "peoples",
+				"en": "Ten Peoples",
+				"ko": "열국",
+				"icon": "public"
+			},
+			{
+				"id": "north",
+				"en": "Northern band",
+				"ko": "북쪽",
+				"icon": "forest"
+			},
+			{
+				"id": "wa",
+				"en": "Yamato fringe",
+				"ko": "왜의 변방",
+				"icon": "cruelty_free"
+			},
+			{
+				"id": "other",
+				"en": "Other tribes",
+				"ko": "그 밖",
+				"icon": "groups"
+			}
+		],
+		"concept": [
+			{
+				"id": "belief",
+				"en": "Beliefs",
+				"ko": "신앙",
+				"icon": "candle"
+			},
+			{
+				"id": "era",
+				"en": "Eras",
+				"ko": "시대",
+				"icon": "history"
+			},
+			{
+				"id": "figure",
+				"en": "Figures",
+				"ko": "인물",
+				"icon": "person_pin"
+			},
+			{
+				"id": "game",
+				"en": "Games",
+				"ko": "놀이",
+				"icon": "casino"
+			},
+			{
+				"id": "slogan",
+				"en": "Slogans",
+				"ko": "구호",
+				"icon": "campaign"
+			},
+			{
+				"id": "idea",
+				"en": "Ideas",
+				"ko": "제도·사상",
+				"icon": "lightbulb"
+			},
+			{
+				"id": "idea-kfa",
+				"en": "KFA Ideas",
+				"ko": "KFA 사상",
+				"icon": "auto_stories"
+			}
+		],
+		"place": [
+			{
+				"id": "city",
+				"en": "Cities",
+				"ko": "도시",
+				"icon": "location_city"
+			},
+			{
+				"id": "building",
+				"en": "Buildings",
+				"ko": "건물",
+				"icon": "temple_buddhist"
+			},
+			{
+				"id": "nature",
+				"en": "Nature",
+				"ko": "자연",
+				"icon": "landscape"
+			},
+			{
+				"id": "room",
+				"en": "Rooms",
+				"ko": "방",
+				"icon": "meeting_room"
+			},
+			{
+				"id": "other",
+				"en": "Other",
+				"ko": "그 밖",
+				"icon": "place"
+			}
+		],
+		"nation": [
+			{
+				"id": "near",
+				"en": "Near Lands",
+				"ko": "옆나라",
+				"icon": "near_me"
+			},
+			{
+				"id": "far",
+				"en": "Far Lands",
+				"ko": "먼나라",
+				"icon": "travel_explore"
+			},
+			{
+				"id": "other",
+				"en": "Other",
+				"ko": "그 밖",
+				"icon": "flag"
+			}
+		],
+		"tribe": [
+			{
+				"id": "north",
+				"en": "Northern band",
+				"ko": "북쪽",
+				"icon": "forest"
+			},
+			{
+				"id": "wa",
+				"en": "Yamato fringe",
+				"ko": "왜의 변방",
+				"icon": "cruelty_free"
+			}
+		],
+		"object": [
+			{
+				"id": "sword",
+				"en": "Swords",
+				"ko": "칼",
+				"icon": "swords"
+			},
+			{
+				"id": "instrument",
+				"en": "Instruments",
+				"ko": "악기",
+				"icon": "music_note"
+			},
+			{
+				"id": "clothing",
+				"en": "Clothing",
+				"ko": "옷과 관",
+				"icon": "checkroom"
+			},
+			{
+				"id": "relic",
+				"en": "Relics",
+				"ko": "유물",
+				"icon": "diamond"
+			}
+		],
+		"culture": [
+			{
+				"id": "hair",
+				"en": "Hair & body",
+				"ko": "머리와 몸",
+				"icon": "face"
+			},
+			{
+				"id": "dress",
+				"en": "Dress",
+				"ko": "옷차림",
+				"icon": "checkroom"
+			},
+			{
+				"id": "arms",
+				"en": "Arms",
+				"ko": "무기",
+				"icon": "swords"
+			},
+			{
+				"id": "role",
+				"en": "Callings",
+				"ko": "직분",
+				"icon": "military_tech"
+			},
+			{
+				"id": "rite",
+				"en": "Rites",
+				"ko": "제의",
+				"icon": "candle"
+			},
+			{
+				"id": "myth",
+				"en": "Myths",
+				"ko": "신화",
+				"icon": "egg"
+			},
+			{
+				"id": "site",
+				"en": "Sacred ground",
+				"ko": "성소",
+				"icon": "landscape"
+			},
+			{
+				"id": "custom",
+				"en": "Customs",
+				"ko": "풍속",
+				"icon": "diversity_1"
+			},
+			{
+				"id": "home",
+				"en": "House & table",
+				"ko": "살림",
+				"icon": "cottage"
+			},
+			{
+				"id": "music",
+				"en": "Music",
+				"ko": "악기",
+				"icon": "music_note"
+			},
+			{
+				"id": "relic",
+				"en": "Relics",
+				"ko": "유물",
+				"icon": "diamond"
+			},
+			{
+				"id": "belief",
+				"en": "Beliefs",
+				"ko": "신앙",
+				"icon": "temple_buddhist"
+			},
+			{
+				"id": "game",
+				"en": "Games",
+				"ko": "놀이",
+				"icon": "casino"
+			},
+			{
+				"id": "idea",
+				"en": "Ideas",
+				"ko": "제도·사상",
+				"icon": "lightbulb"
+			},
+			{
+				"id": "era",
+				"en": "Eras",
+				"ko": "시대",
+				"icon": "history"
+			},
+			{
+				"id": "figure",
+				"en": "Figures",
+				"ko": "인물",
+				"icon": "person_pin"
+			},
+			{
+				"id": "slogan",
+				"en": "Slogans",
+				"ko": "구호",
+				"icon": "campaign"
+			},
+			{
+				"id": "origin-korea",
+				"en": "Korean",
+				"ko": "한국",
+				"img": "/crest_musok.svg"
+			},
+			{
+				"id": "origin-china",
+				"en": "Chinese",
+				"ko": "중국",
+				"img": "/flag_tang.svg"
+			},
+			{
+				"id": "origin-japan",
+				"en": "Japanese",
+				"ko": "일본",
+				"img": "/flag_wa.svg"
+			}
+		],
+		"flower": [
+			{
+				"id": "revive",
+				"en": "Resurrection",
+				"ko": "환생",
+				"icon": "spa"
+			},
+			{
+				"id": "curse",
+				"en": "Curse blooms",
+				"ko": "주화",
+				"icon": "local_fire_department"
+			},
+			{
+				"id": "life",
+				"en": "Life",
+				"ko": "생명",
+				"icon": "favorite"
+			}
+		],
+		"group": [
+			{
+				"id": "historical",
+				"en": "Historical",
+				"ko": "역사",
+				"icon": "history"
+			},
+			{
+				"id": "myth",
+				"en": "Myth",
+				"ko": "신화",
+				"icon": "temple_buddhist"
+			},
+			{
+				"id": "position",
+				"en": "Positions",
+				"ko": "직위",
+				"icon": "military_tech"
+			}
+		],
+		"relationship": [
+			{
+				"id": "romance",
+				"en": "Romance",
+				"ko": "연인",
+				"icon": "favorite"
+			},
+			{
+				"id": "spouse",
+				"en": "Married",
+				"ko": "부부",
+				"icon": "join_inner"
+			},
+			{
+				"id": "friend",
+				"en": "Friends",
+				"ko": "벗",
+				"icon": "handshake"
+			},
+			{
+				"id": "ally",
+				"en": "Allies",
+				"ko": "동지",
+				"icon": "shield"
+			},
+			{
+				"id": "mentor",
+				"en": "Mentor",
+				"ko": "스승과 제자",
+				"icon": "menu_book"
+			},
+			{
+				"id": "rival",
+				"en": "Rivals",
+				"ko": "라이벌",
+				"icon": "swords"
+			},
+			{
+				"id": "enemy",
+				"en": "Enemies",
+				"ko": "원수",
+				"icon": "skull"
+			},
+			{
+				"id": "liege",
+				"en": "Lord & Servant",
+				"ko": "주군과 신하",
+				"icon": "crown"
+			},
+			{
+				"id": "parent",
+				"en": "Parent & Child",
+				"ko": "부모와 자식",
+				"icon": "family_restroom"
+			},
+			{
+				"id": "sibling",
+				"en": "Siblings",
+				"ko": "형제자매",
+				"icon": "group"
+			},
+			{
+				"id": "family",
+				"en": "Family",
+				"ko": "가족",
+				"icon": "home"
+			}
+		],
+		"event": [
+			{
+				"id": "three-kingdoms",
+				"en": "Three Kingdoms Wars",
+				"ko": "삼국 전쟁",
+				"icon": "swords"
+			},
+			{
+				"id": "goguryeo-tang",
+				"en": "Goguryeo–Tang War",
+				"ko": "고구려·당 전쟁",
+				"icon": "fort"
+			},
+			{
+				"id": "go-baek",
+				"en": "Go–Baek Alliance War",
+				"ko": "고·백 동맹",
+				"icon": "handshake"
+			},
+			{
+				"id": "alliance",
+				"en": "Silla–Tang Alliance War",
+				"ko": "나당 동맹 전쟁",
+				"icon": "groups"
+			},
+			{
+				"id": "silla-tang",
+				"en": "Silla–Tang War",
+				"ko": "나당전쟁",
+				"icon": "sailing"
+			}
+		]
+	},
+	"languageShelves": [
+		{
+			"id": "koreanic",
+			"en": "Koreanic",
+			"ko": "한국어 계통",
+			"sub": "The Samhan’s own speech, and the island’s",
+			"subKo": "삼한의 말과 섬의 말",
+			"icon": "forum"
+		},
+		{
+			"id": "written",
+			"en": "Written",
+			"ko": "글",
+			"sub": "How the tongues were set down",
+			"subKo": "말을 적는 법",
+			"icon": "ink_pen"
+		},
+		{
+			"id": "sinitic",
+			"en": "Sinitic",
+			"ko": "중국어 계통",
+			"sub": "The Tang",
+			"subKo": "당",
+			"icon": "temple_buddhist"
+		},
+		{
+			"id": "steppe",
+			"en": "North & steppe",
+			"ko": "북방",
+			"sub": "Turkic, Mongolic and Tungusic",
+			"subKo": "튀르크·몽골·퉁구스",
+			"icon": "cruelty_free"
+		},
+		{
+			"id": "japonic",
+			"en": "Japonic",
+			"ko": "일본어 계통",
+			"sub": "Yamato and the peoples it pressed",
+			"subKo": "야마토와 그 변방",
+			"icon": "sailing"
+		},
+		{
+			"id": "far",
+			"en": "Far lands",
+			"ko": "먼나라",
+			"sub": "Tibet, India, Persia, the Arabs, Rome and the southern seas",
+			"subKo": "티베트·인도·페르시아·아랍·로마·남해",
+			"icon": "public"
+		}
+	],
+	"conceptShelves": [
+		{
+			"id": "belief",
+			"en": "Beliefs",
+			"ko": "신앙",
+			"sub": "Musok, the sutras, the Way, the classics, Chundo, a Quaker"
+		},
+		{
+			"id": "era",
+			"en": "Eras",
+			"ko": "시대",
+			"sub": "Hegemonies and the centuries"
+		},
+		{
+			"id": "figure",
+			"en": "Figures",
+			"ko": "인물",
+			"sub": "The ones the prophecy is waiting on"
+		},
+		{
+			"id": "game",
+			"en": "Games",
+			"ko": "놀이",
+			"sub": "Gyuku, Baduk, Janggi"
+		},
+		{
+			"id": "slogan",
+			"en": "Slogans",
+			"ko": "구호",
+			"sub": "The watchwords of our own age, in seventh-century dress"
+		}
+	],
+	"faiths": [
+		{
+			"id": "musok",
+			"en": "Musok",
+			"ko": "무속",
+			"sub": "Gȧaps, Gŭt, and the seals of the peninsula"
+		},
+		{
+			"id": "buddhism",
+			"en": "Buddhism",
+			"ko": "불교",
+			"sub": "Ilsim, the Precepts, the sutra road"
+		},
+		{
+			"id": "daoism",
+			"en": "Daoism",
+			"ko": "도교",
+			"sub": ""
+		},
+		{
+			"id": "confucianism",
+			"en": "Confucianism",
+			"ko": "유교",
+			"sub": ""
+		},
+		{
+			"id": "christianity",
+			"en": "Christianity",
+			"ko": "기독교",
+			"sub": ""
+		},
+		{
+			"id": "chundo",
+			"en": "Chundo",
+			"ko": "천도",
+			"sub": ""
+		},
+		{
+			"id": "other",
+			"en": "Ideas",
+			"ko": "생각",
+			"sub": "Unshelved concepts"
+		}
+	],
+	"peopleShelves": [
+		{
+			"key": "peoples",
+			"en": "Ten Peoples",
+			"ko": "열국"
+		},
+		{
+			"key": "north",
+			"en": "Northern band",
+			"ko": "북쪽"
+		},
+		{
+			"key": "wa",
+			"en": "Yamato fringe",
+			"ko": "왜의 변방"
+		},
+		{
+			"key": "other",
+			"en": "Other tribes",
+			"ko": "그 밖"
+		}
+	],
+	"cultureShelves": [
+		{
+			"id": "hair",
+			"en": "Hair & body",
+			"ko": "머리와 몸",
+			"sub": "How a head of hair or a face says where a man is from"
+		},
+		{
+			"id": "dress",
+			"en": "Dress",
+			"ko": "옷차림",
+			"sub": "White for the people, dye for rank, the crowns and caps, and what the neighbours wore"
+		},
+		{
+			"id": "arms",
+			"en": "Arms",
+			"ko": "무기",
+			"sub": "The blades and bows of the four shores. Named swords live inside their kind"
+		},
+		{
+			"id": "role",
+			"en": "Callings",
+			"ko": "직분",
+			"sub": "Who a man could be: the armoured rider, the priest of Heaven, the shaman"
+		},
+		{
+			"id": "rite",
+			"en": "Rites",
+			"ko": "제의",
+			"sub": "Heaven, the dead, and the offerings"
+		},
+		{
+			"id": "myth",
+			"en": "Myths",
+			"ko": "신화",
+			"sub": "How the first kings came"
+		},
+		{
+			"id": "site",
+			"en": "Sacred ground",
+			"ko": "성소",
+			"sub": "Where the spirits are kept: the asylum, the bird pole, the great stones"
+		},
+		{
+			"id": "custom",
+			"en": "Customs",
+			"ko": "풍속",
+			"sub": "Marriage, kin, play and the ancestral home"
+		},
+		{
+			"id": "home",
+			"en": "House & table",
+			"ko": "살림",
+			"sub": "The warm floor, the storehouse and the crock"
+		},
+		{
+			"id": "music",
+			"en": "Music",
+			"ko": "악기",
+			"sub": "The zithers, lutes and flutes of the courts"
+		},
+		{
+			"id": "relic",
+			"en": "Relics",
+			"ko": "유물",
+			"sub": "The one-of-a-kind things, most of them in the relic hall"
+		},
+		{
+			"id": "belief",
+			"en": "Beliefs",
+			"ko": "신앙",
+			"sub": "Musok, the sutras, the Way, the classics, Chundo, a Quaker"
+		},
+		{
+			"id": "game",
+			"en": "Games",
+			"ko": "놀이",
+			"sub": "Gyuku, Baduk, Janggi"
+		},
+		{
+			"id": "idea",
+			"en": "Ideas",
+			"ko": "제도·사상",
+			"sub": "The institutions and thoughts the chronicle turns on"
+		},
+		{
+			"id": "era",
+			"en": "Eras",
+			"ko": "시대",
+			"sub": "Hegemonies and the centuries"
+		},
+		{
+			"id": "figure",
+			"en": "Figures",
+			"ko": "인물",
+			"sub": "The ones the prophecy is waiting on"
+		},
+		{
+			"id": "slogan",
+			"en": "Slogans",
+			"ko": "구호",
+			"sub": "The watchwords of our own age, in seventh-century dress"
+		}
+	],
+	"objectKinds": {
+		"sword": {
+			"en": "Swords",
+			"ko": "칼"
+		},
+		"instrument": {
+			"en": "Instruments",
+			"ko": "악기"
+		},
+		"clothing": {
+			"en": "Clothing",
+			"ko": "옷과 관"
+		},
+		"relic": {
+			"en": "Relics",
+			"ko": "장승·유물"
+		}
+	},
+	"origins": {
+		"korea": {
+			"en": "Korean",
+			"ko": "한국",
+			"color": "#2f5fb3",
+			"flag": "/crest_musok.svg"
+		},
+		"china": {
+			"en": "Chinese",
+			"ko": "중국",
+			"color": "#b8322a",
+			"flag": "/flag_tang.svg"
+		},
+		"japan": {
+			"en": "Japanese",
+			"ko": "일본",
+			"color": "#8a3f8f",
+			"flag": "/flag_wa.svg"
+		}
+	},
+	"regions": {
+		"north": {
+			"en": "Northern",
+			"ko": "북방"
+		},
+		"south": {
+			"en": "Southern",
+			"ko": "남방"
+		},
+		"silla": {
+			"en": "Silla",
+			"ko": "신라"
+		},
+		"baekje": {
+			"en": "Baekje",
+			"ko": "백제"
+		},
+		"goguryeo": {
+			"en": "Goguryeo",
+			"ko": "고구려"
+		},
+		"gaya": {
+			"en": "Gaya",
+			"ko": "가야"
+		},
+		"buyeo": {
+			"en": "Buyeo",
+			"ko": "부여"
+		},
+		"tamla": {
+			"en": "Tamla",
+			"ko": "탐라"
+		}
+	},
+	"civilizations": [
+		"samhan",
+		"wa",
+		"hwa",
+		"northern-nomads",
+		"tubo",
+		"cheonchuk",
+		"persia",
+		"daesik",
+		"bullim",
+		"southern-seas"
+	],
+	"rings": {
+		"near": {
+			"en": "Near Lands",
+			"ko": "옆나라"
+		},
+		"far": {
+			"en": "Far Lands",
+			"ko": "먼나라"
+		}
+	},
+	"gods": {
+		"tiers": [
+			{
+				"id": "S",
+				"title": "Tier S · Sovereigns",
+				"subtitle": "Hannim · Hwanung · Dangun",
+				"label": {
+					"short": "S",
+					"en": "Class S",
+					"hint": "Creator — Hannim, above the Three Realms"
+				}
+			},
+			{
+				"id": "I",
+				"title": "Tier I · Lords",
+				"subtitle": "1급 · Daebyul · Sobyul · Hallakgungi",
+				"label": {
+					"short": "I",
+					"en": "Class I · Lords",
+					"hint": "Sovereign of one of the Three Realms (삼계)"
+				}
+			},
+			{
+				"id": "II",
+				"title": "Tier II · Domains",
+				"subtitle": "2–3급 · Judge · Birth · Death · Sun · Sky",
+				"label": {
+					"short": "II",
+					"en": "Class II · Domains",
+					"hint": "Broad domain under a realm lord"
+				}
+			},
+			{
+				"id": "III",
+				"title": "Tier III · Offices",
+				"subtitle": "4–6급 · Warriors · Kings of East and West · Reapers",
+				"label": {
+					"short": "III",
+					"en": "Class III · Roles",
+					"hint": "Office or function — reaper, gate, moon…"
+				}
+			},
+			{
+				"id": "IV",
+				"title": "Tier IV · Particulars",
+				"subtitle": "7–8급 · Mountain and river gods, and the rest",
+				"label": {
+					"short": "IV",
+					"en": "Class IV · Particulars",
+					"hint": "God of a specific place or shrine"
+				}
+			},
+			{
+				"id": "demigod",
+				"title": "Demigods",
+				"subtitle": "9급 · Founders",
+				"label": {
+					"short": "½",
+					"en": "Demigod",
+					"hint": "Semi-divine founder or heaven-touched"
+				}
+			}
+		],
+		"ensembles": [
+			{
+				"id": "realmgods",
+				"title": "Three Realm Gods",
+				"subtitle": "Sobyul · Daebyul · Hallakgungi"
+			},
+			{
+				"id": "lifegods",
+				"title": "The Life Gods",
+				"subtitle": "Haemosu · Ibiga · Samsin"
+			},
+			{
+				"id": "deathgods",
+				"title": "The Death Gods",
+				"subtitle": "Yumla · Bari · Gusamsin"
+			},
+			{
+				"id": "divinewarriors",
+				"title": "The Elemental Warriors",
+				"subtitle": "Byurak · Uré · Bul"
+			},
+			{
+				"id": "divineministers",
+				"title": "The Elemental Sages",
+				"subtitle": "Baram · Bí · Gurum"
+			},
+			{
+				"id": "caverngoddesses",
+				"title": "Three Mountain Goddesses",
+				"subtitle": "Narim · Golhwa · Hyullé"
+			},
+			{
+				"id": "grimreapers",
+				"title": "Grim Reapers",
+				"subtitle": "Kangrim · Haewonmek"
+			}
+		],
+		"foreign": {
+			"section": {
+				"id": "other",
+				"title": "Other",
+				"subtitle": "Buddhist · Daoist · Christian"
+			},
+			"ensembles": [
+				{
+					"id": "buddhistgods",
+					"title": "Buddhist Gods",
+					"subtitle": "Buddha · Amitabha · Miruk"
+				},
+				{
+					"id": "daoistgods",
+					"title": "Daoist Gods",
+					"subtitle": "Three Pure Ones · Jade Emperor"
+				},
+				{
+					"id": "christiangods",
+					"title": "The Trinity",
+					"subtitle": "Father · Spirit · Son"
+				}
+			]
+		},
+		"rings": {
+			"underworld": "#3B6FBF",
+			"flower": "#8FBF8A",
+			"living": "#C94040",
+			"sky": "#C94040",
+			"river": "#C94040",
+			"mountain": "#C94040"
+		},
+		"courts": {
+			"life": "#C94040",
+			"death": "#3B6FBF",
+			"flower": "#2F9B6A",
+			"heaven": "#E8C873"
+		},
+		"courtWords": [
+			[
+				"flower",
+				"서천|flower|western heaven|west field|gate guardian"
+			],
+			[
+				"death",
+				"저승|dead|death|underworld|reaper|judge|hell|시왕"
+			],
+			[
+				"life",
+				"이승|living|life|sun|sky|birth|moon|태양|하늘|생명"
+			],
+			[
+				"heaven",
+				"하늘나라|heaven|creator|mandate"
+			]
+		],
+		"icons": [
+			{
+				"match": "steam|cavern|증기|cave",
+				"icon": "water_drop"
+			},
+			{
+				"match": "river|강|amnok|압록",
+				"icon": "water"
+			},
+			{
+				"match": "sea|동해|harbour",
+				"icon": "waves"
+			},
+			{
+				"match": "mountain|산|ridge",
+				"icon": "terrain"
+			},
+			{
+				"match": "hunt|사냥",
+				"icon": "pets"
+			},
+			{
+				"match": "grain|오곡|farm|songdang|송당",
+				"icon": "grass"
+			},
+			{
+				"match": "fortune|운",
+				"icon": "auto_awesome"
+			},
+			{
+				"match": "island|탐라|tamla",
+				"icon": "landscape"
+			},
+			{
+				"match": "sandalwood|신단|bear|joseon|jolbon",
+				"icon": "forest"
+			},
+			{
+				"match": "match|도령|sky-born",
+				"icon": "favorite"
+			},
+			{
+				"match": "reaper|저승길",
+				"icon": "dark_mode"
+			},
+			{
+				"match": "moon|달",
+				"icon": "dark_mode"
+			},
+			{
+				"match": "founding|졸본|jolbon",
+				"icon": "fort"
+			}
+		],
+		"hanja": [
+			[
+				"sun|태양",
+				"日"
+			],
+			[
+				"sky|하늘",
+				"天"
+			],
+			[
+				"life|birth|생명|출산",
+				"生"
+			],
+			[
+				"moon|달",
+				"月"
+			],
+			[
+				"dead|저승|judgment|시왕|hell",
+				"冥"
+			],
+			[
+				"",
+				"神"
+			]
+		],
+		"departments": {
+			"hanul": {
+				"en": "Sky",
+				"ko": "하늘",
+				"hanja": "天",
+				"color": "#f6e7a6",
+				"ink": "#3a3216"
+			},
+			"seochun": {
+				"en": "Garden",
+				"ko": "서천",
+				"hanja": "苑",
+				"color": "#2f7d5b",
+				"ink": "#ffffff"
+			},
+			"isung": {
+				"en": "Life Realm",
+				"ko": "이승",
+				"hanja": "生",
+				"color": "#b8372f",
+				"ink": "#ffffff"
+			},
+			"jeosung": {
+				"en": "Death Realm",
+				"ko": "저승",
+				"hanja": "死",
+				"color": "#2c4f8f",
+				"ink": "#ffffff"
+			}
+		},
+		"departmentOrder": [
+			"hanul",
+			"seochun",
+			"isung",
+			"jeosung"
+		],
+		"grades": {
+			"1": {
+				"ko": "관리관",
+				"en": "Director-General",
+				"label": "Grade 1",
+				"labelKo": "1급"
+			},
+			"2": {
+				"ko": "이사관",
+				"en": "Senior Director",
+				"label": "Grade 2",
+				"labelKo": "2급"
+			},
+			"3": {
+				"ko": "부이사관",
+				"en": "Director",
+				"label": "Grade 3",
+				"labelKo": "3급"
+			},
+			"4": {
+				"ko": "서기관",
+				"en": "Deputy Director",
+				"label": "Grade 4",
+				"labelKo": "4급"
+			},
+			"5": {
+				"ko": "사무관",
+				"en": "Assistant Director",
+				"label": "Grade 5",
+				"labelKo": "5급"
+			},
+			"6": {
+				"ko": "주사",
+				"en": "Senior Officer",
+				"label": "Grade 6",
+				"labelKo": "6급"
+			},
+			"7": {
+				"ko": "주사보",
+				"en": "Officer",
+				"label": "Grade 7",
+				"labelKo": "7급"
+			},
+			"8": {
+				"ko": "서기",
+				"en": "Clerk",
+				"label": "Grade 8",
+				"labelKo": "8급"
+			},
+			"9": {
+				"ko": "서기보",
+				"en": "Junior Clerk",
+				"label": "Grade 9",
+				"labelKo": "9급"
+			},
+			"S": {
+				"ko": "최고위",
+				"en": "Sovereign",
+				"label": "Grade S",
+				"labelKo": "S"
+			}
+		},
+		"joined": [
+			"hwanin",
+			"hwanung",
+			"heavenearthking",
+			"haemosu",
+			"haewonmek",
+			"saradoryeong",
+			"byeorak",
+			"beongae",
+			"hwadeok",
+			"pungbaek",
+			"usa",
+			"unsa",
+			"mujangsung",
+			"daebyeol",
+			"sobyeol",
+			"sulmun",
+			"yumla",
+			"taripa",
+			"hyuniong",
+			"sara",
+			"bari",
+			"rabbitking",
+			"dragonking",
+			"samsin",
+			"yongnyeo",
+			"narim",
+			"hyulle",
+			"golhwa",
+			"kangrim",
+			"ungnyeo",
+			"dangun",
+			"go_tamla",
+			"yang_tamla",
+			"bu_tamla",
+			"jacheongbi",
+			"mundoryeong",
+			"gameunjang",
+			"baekjuto",
+			"socheonguk",
+			"habek",
+			"hwahye",
+			"wihye",
+			"yuhwa",
+			"jumong",
+			"yuri",
+			"hyukgose",
+			"dakmir",
+			"alyoung",
+			"suro",
+			"ijinasi",
+			"ibiga",
+			"jeonggyeon",
+			"sanbangdeok",
+			"suhoryong",
+			"cheoyong"
+		],
+		"_notes": {
+			"departments": "The gods as a civil service. Each god holds a grade, S above the nine grades of\nthe modern Korean civil service (1급 … 9급), a post in one of four departments,\nand a staff card. The class tier a grade belongs to:\n\n  S      → Hannim, Hwanung, Dangun\n  1급    → the four realm lords and Sara, the retired master of the garden\n  2–3급  → the great domains: judge, birth, death, sun, sky, the guide\n  4–6급  → warriors and sages (4), the Rabbit and Dragon Kings and Mujangsung (5),\n           the reapers and the two elders (6)\n  7–8급  → mountain and river gods (7), everyone else (8)\n  9급    → the founders and demigods\n\nForeign gods (Buddhist, Daoist, Christian) are not in this service. The grading\nis the chronicle's invention, not a musok source.",
+			"joined": "The order the gods joined the pantheon, earliest first, read from the tales.\nHannim is 0001, Hwanung 0002, the Heaven–Earth King 0003. The two suns come\nwith him (Haemosu, then the extra sun who becomes Haewonmek, long before\nYumla), then Sara, the Furies and the gate-keeper who was Bul, the twins\nand their realms, Sulmun's island, Yumla and his court, Samsin's cluster with\nher three daughters, the Joseon line, the Tamla tales, the Amnok and the\nfounders, Gaya, and last Cheoyong (Heongang's reign). The staff number is the\nplace in this list; a new god goes in where they arrive in the story."
+		}
+	},
+	"cohorts": {
+		"org": "hwarang",
+		"epoch": 559,
+		"first": {
+			"label": "First Class",
+			"korean": "제일기"
+		},
+		"label": "Class {n}",
+		"korean": "{n}기",
+		"colors": {
+			"1": "#e4c57a",
+			"51": "#c9a05c",
+			"59": "#7e9a72",
+			"74": "#6d8aa8",
+			"82": "#5e9a8c",
+			"99": "#b56e5a"
+		},
+		"fallbackColors": [
+			"#8a7355",
+			"#6d7a6a",
+			"#7a6d82",
+			"#8a6a5e",
+			"#5e7a7a",
+			"#8a7a5a"
+		],
+		"named": [
+			{
+				"id": "first",
+				"year": 560,
+				"members": [
+					"sadaham",
+					"mugwan"
+				]
+			},
+			{
+				"id": "begun",
+				"year": 565,
+				"members": [
+					"begun",
+					"cheon"
+				]
+			},
+			{
+				"id": "yushin",
+				"year": 610,
+				"members": [
+					"bidam",
+					"yushin",
+					"alchun"
+				]
+			},
+			{
+				"id": "chunchu",
+				"year": 618,
+				"members": [
+					"chunchu"
+				]
+			},
+			{
+				"id": "pumsuk",
+				"year": 633,
+				"members": [
+					"pumsuk",
+					"jukji"
+				]
+			},
+			{
+				"id": "bupmin",
+				"year": 641,
+				"members": [
+					"munmu"
+				]
+			},
+			{
+				"id": "gwanchang",
+				"year": 658,
+				"members": [
+					"gwanchang",
+					"bangul"
+				]
+			}
+		],
+		"_notes": {
+			"": "One class per entry year. Class n = year − 559; Class 1 entered in 560\n(Sadaham / Mugwan). Named `members` pin a person into a famous room\n(Jukji with Pumsuk at 74, not the 635 / Class 76 his CV year would give).",
+			"colors.1": "First Class / 제일기 — pale gold",
+			"colors.51": "Class 51 — amber bronze (Bidam, Yushin, Alchun)",
+			"colors.59": "Class 59 — celadon (Chunchu)",
+			"colors.74": "Class 74 — muted lapis (Pumsuk, Jukji)",
+			"colors.82": "Class 82 — malachite (Bupmin / Munmu)",
+			"colors.99": "Class 99 — garnet (Gwanchang, Bangul)"
+		}
+	},
+	"reignWords": [
+		"isageum",
+		"isagum",
+		"maripgan",
+		"chachaung",
+		"geoseogan"
+	],
+	"surnames": [
+		{
+			"match": "\\bSatek\\b|사택",
+			"label": "Satek (사택)"
+		},
+		{
+			"match": "\\bGwishil\\b|귀실",
+			"label": "Gwishil (귀실)"
+		},
+		{
+			"match": "\\bBuyeo\\b|부여|扶餘",
+			"label": "Buyeo royal house (부여)"
+		},
+		{
+			"match": "\\bYeon\\b|연개|淵蓋|淵男",
+			"label": "Yeon (연 / 淵)"
+		},
+		{
+			"match": "\\bKim\\b|김[가-힣]",
+			"label": "Kim (김)",
+			"nation": "silla"
+		}
+	],
+	"power": {
+		"elite": {
+			"en": "One from each kingdom, and Li Shimin",
+			"ko": "나라마다 하나, 그리고 이세민"
+		}
+	},
+	"chartEras": {
+		"present": {
+			"label": "Present",
+			"hint": "The 7th-century war"
+		},
+		"past": {
+			"label": "Past",
+			"hint": "Founders & flashbacks"
+		},
+		"myth": {
+			"label": "Myth",
+			"hint": "Gods, eggs, and heaven"
+		}
+	},
+	"historicalTag": {
+		"label": "Historical group — they never met",
+		"ko": "역사가 묶은 무리 — 서로 만난 적 없음",
+		"color": "#8a7650"
+	},
+	"_notes": {
+		"surnames": "A clan guessed from the name when no clan is set, first match wins. Buyeo before Yeon: Prince Yun / 부여연 must not infer Goguryeo’s Yeon (淵) clan.",
+		"wideBoards": "Relic boards painted as a wide scene (a place, a bow), so their cards are 2:1.",
+		"power": "Field rank out of 100. Unlisted names are not ranked.\nLi Shimin is the ceiling. The 95–99 band is one fighter per kingdom, plus him.\nTang commanders sit at 90, except Xue. Abe is 92; Kazuraki, the prince who sent the fleet, is 93.\nHwarang who have seen a field are ranked with them. Sadaham is 80 because he was still a boy.\nRestoration captains sit in the 60s and 80s.",
+		"beauty": "Beauty out of 100, by Heewon's word (2026-12-22). Unlisted names are not scored.\nChunchu is the ceiling: the Nihon Shoki (647) records him as handsome. His father Yongsu\nlooks like him and has his looks from his mother Dohwa; Bupmin has some of both. Gumil is\nthe best-looking man in Daeya. Dodo is the low end.",
+		"beautyEstimate": "Claude's estimates for the people Heewon did not name (\"use your best judgment\", 2026-12-22).\nGrown-up mortal characters only: no gods, no one who is only a child in the story.\nRead from each character's face rules and family likeness, inside Heewon's two limits:\nno man reaches Chunchu's 99, and no one at Daeya passes Gumil's 70.\nHeewon's scores above always win; move a name up there to make it his.",
+		"civilizations": "The ten human nations: civilizations, not dynastic borders.\n\nDisplay English is the Korean period reading (RR). Modern / other readings\nlive in `aliases` and `sobriquets`. Wiki ids stay stable.\n\n| Wiki id          | Name (EN)  | Korean     | Modern / alt                         | Map label (`cosmos.ts`)      |\n| samhan           | Samhan     | 삼한 三韓  | Han, Joseon, Korea                   | `samhan`                     |\n| wa               | Yamato     | 왜국 倭國  | Wa, Waeguk, Japan, Ilbon             | `japan-wa`                   |\n| hwa              | Huaxia     | 화하 華夏  | Hua, China, Zhonghua, Western Lands  | `hwa`                        |\n| northern-nomads  | Bukjuk    | 북적 北狄  | Northern Nomads, Turks               | `northern-nomads`            |\n| tubo             | Tobun      | 토번 吐蕃  | Tibet, Tubo, Tufan                   | `tubo`                       |\n| cheonchuk        | Chunchuk   | 천축 天竺  | Cheonchuk, India, Five Indias        | `cheonchuk`                  |\n| persia           | Pasa       | 파사 波斯  | Persia, Ērān                         | `persia`                     |\n| daesik           | Daesik     | 대식 大食  | Arabia, the Arabs, Dashi             | `daesik`                     |\n| bullim           | Bulim      | 불림 拂菻  | Rome, Fulin, Daqin                   | `bullim`                     |\n| southern-seas    | Namyang    | 남양 南洋  | Southern Seas, Kunlun, Nanhai        | `southern-seas`              |\n\nTurks stay inside `northern-nomads` (map label `turks` is a people line, `people: true`,\nhosted on `northern-nomads`). Do not mint a Turk nation.\nPolity pages (Silla, Tang, Wa’s court) keep their own ids and list a\ncivilization in `groups`.\n\nTwo rings, named from the peninsula. Softness grows with distance.\nNear Lands · 옆나라 — Samhan, Yamato, Huaxia, Bukjuk\nFar Lands · 먼나라 — Tobun, Chunchuk, Pasa, Daesik, Bulim, Namyang",
+		"roster": "Canonical member order for named ensembles (wiki Members grid + card montage).\nMembership still comes from GROUPS_BY_ID; omitted groups keep importance sort.",
+		"chartEras": "People on the relationship chart.\n`rank` 3 = leads (largest), 2 = major, 1 = supporting (smallest).\nBands: Present (top) → Past → Myth (bottom). Clusters by kingdom within each band."
+	}
+}

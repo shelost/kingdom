@@ -1,0 +1,22 @@
+{
+	"id": "kimsunsik",
+	"name": "Kim Sun-Sik",
+	"korean": "김순식",
+	"hanja": "金",
+	"color": "#7a8fd4",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Holds the east of the ridge after the rest have come in.",
+	"aliases": [
+		"Kim Sunsik",
+		"김순식"
+	],
+	"epithet": "east of the ridge",
+	"seal": "金",
+	"meta": {
+		"role": "hojok"
+	}
+}

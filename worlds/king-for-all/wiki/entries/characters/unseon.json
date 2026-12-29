@@ -1,0 +1,20 @@
+{
+	"id": "unseon",
+	"name": "Unseon",
+	"korean": "운선",
+	"color": "#7eb8c9",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "A name at Anbyeon. The annals do not give him a surname.",
+	"aliases": [
+		"Unseon",
+		"운선"
+	],
+	"seal": "운",
+	"meta": {
+		"role": "hojok"
+	}
+}

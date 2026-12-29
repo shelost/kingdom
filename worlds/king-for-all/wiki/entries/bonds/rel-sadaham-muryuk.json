@@ -1,0 +1,36 @@
+{
+	"id": "rel-sadaham-muryuk",
+	"name": "Sadaham & Muryuk",
+	"korean": "사다함 · 무력",
+	"title": "Mothers’ wombs",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/meet-sadaham-rope.jpg?v=1794202235693",
+	"tagline": "He asks what a country is for. The general does not say his name.",
+	"arc": "Great Gaya, 562. Sadaham takes the vanguard and cuts the prisoner ropes. The unnamed general in the cone helm watches and does not stop him. “Those are the king’s, boy.” The argument is mothers’ wombs. The name waits for Muryuk.",
+	"events": [
+		{
+			"year": 562,
+			"label": "He cuts the ropes. Those are the king’s, boy."
+		}
+	],
+	"aliases": [
+		"Sadaham & Muryuk",
+		"Muryuk & Sadaham"
+	],
+	"between": [
+		"sadaham",
+		"muryuk"
+	],
+	"bond": "rival",
+	"dynamic": {
+		"en": "A fifteen-year-old who cuts ropes · a general who will not name himself",
+		"ko": "밧줄을 끊는 열다섯 · 이름을 대지 않는 장군"
+	},
+	"summary": {
+		"en": "Ropes",
+		"ko": "밧줄"
+	},
+	"still": "meet-sadaham-rope",
+	"placeId": "daegaya"
+}

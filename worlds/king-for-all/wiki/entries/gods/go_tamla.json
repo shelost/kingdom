@@ -1,0 +1,58 @@
+{
+	"id": "go_tamla",
+	"name": "Go Ulna",
+	"korean": "고을나",
+	"hanja": "高乙那",
+	"title": "First king of Tamla",
+	"entity": "god",
+	"godTier": "demigod",
+	"kingdom": "tamla",
+	"gender": "m",
+	"avatar": "/ch_go_eulna.png",
+	"tagline": "First king of Tamla. He climbed out of the hollow. He did not hatch.",
+	"quote": "The island remembers who came up, not who hatched.",
+	"arc": "Go Ulna (고을나) is the first king of Tamla. One of the three divine princes (삼신인) who emerge from Samsunghyul, he comes up with Yang and Bu, shoots for a share of the island, and marries a princess from the East Sea box. The Go line the island still counts begins with that king, not with an egg.",
+	"events": [
+		{
+			"label": "Emerges from Samsunghyul with Yang and Bu."
+		},
+		{
+			"label": "Becomes the first king of Tamla."
+		},
+		{
+			"label": "Shoots for his third of the island; marries a princess from the sea-box."
+		}
+	],
+	"aliases": [
+		"Go Ulna",
+		"Go Eulna",
+		"Prince Go",
+		"고을나",
+		"高乙那"
+	],
+	"family": [
+		{
+			"id": "sulmun",
+			"role": "Mother"
+		},
+		{
+			"id": "yang_tamla",
+			"role": "Brother"
+		},
+		{
+			"id": "bu_tamla",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#e8a060",
+		"post": {
+			"dept": "isung",
+			"grade": 9,
+			"role": {
+				"en": "First King of Tamla",
+				"ko": "탐라 개국"
+			}
+		}
+	}
+}

@@ -1,0 +1,50 @@
+{
+	"id": "dragonking",
+	"name": "Mirhan",
+	"korean": "미르한",
+	"title": "Dragon King of the East Sea",
+	"entity": "god",
+	"color": "#1a6a8a",
+	"colorSecondary": "#e08a2e",
+	"realm": {
+		"en": "East end of the living world",
+		"ko": "이승의 동쪽 끝"
+	},
+	"godTier": "III",
+	"kingdom": "other",
+	"gender": "m",
+	"avatar": "/ch_dragon_king.png",
+	"tagline": "He keeps the sea, and tells her to eat.",
+	"quote": "Eat.",
+	"arc": "Keeps the East Sea palace at the east end of the living world. Father of the Dragon Lady, who becomes Gusamsin. The births fail in her hands. He feeds her and will not say so.",
+	"nature": "Mirhan is the Dragon King of the East Sea, and father of the Dragon Lady. His name is mir, the old word for a dragon, and han, an old word for great. Stocky, black-bearded, a black headband with one gold bead, a blue robe over silver scale and an orange sash. His hall is under the sea, at the opposite end of the living world from the rabbit’s clouds. Lanterns burn orange in the blue. Goldfish nose the table. He loves his daughter and will not say a birth is failing. He tells her to sit, and to eat.",
+	"voice": "Loud, wet, proud, and short. Korean: 반말 that sounds like a tide. He does not write letters west.",
+	"aliases": [
+		"Mirhan",
+		"미르한",
+		"Dragon King",
+		"동해용왕",
+		"東海龍王",
+		"the dragon king",
+		"East Sea Dragon King"
+	],
+	"family": [
+		{
+			"id": "yongnyeo",
+			"role": "Daughter"
+		}
+	],
+	"meta": {
+		"hue": "#1a6a8a",
+		"domain": "river",
+		"court": "life",
+		"post": {
+			"dept": "isung",
+			"grade": 5,
+			"role": {
+				"en": "Warden of the East Sea",
+				"ko": "동해 관리"
+			}
+		}
+	}
+}

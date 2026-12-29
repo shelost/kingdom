@@ -1,0 +1,38 @@
+{
+	"id": "animal-shifachi",
+	"name": "Shifachi",
+	"korean": "십벌적",
+	"hanja": "什伐赤",
+	"title": "The Second Emperor’s horse of two pretenders",
+	"entity": "animal",
+	"color": "#B8322A",
+	"kingdom": "tang",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/steed-shifachi-hedgehog.jpg?v=1794202567337",
+	"tagline": "Finished the charge with five arrows in the hindquarters, bristling like a hedgehog.",
+	"arc": "In one spring he carried the prince against both pretenders — the one shut up in Luoyang and the one who came to save him. Five arrows in the hindquarters and he finished the charge regardless, bristling like a hedgehog that had lost its temper. Two pretenders taken in one season on that horse, and the historians still insist on crediting the rider.",
+	"object": "Red as a seal — the name is a Turkic title, worn like one.",
+	"events": [
+		{
+			"year": 621,
+			"label": "Carries the prince against Luoyang and its relief army."
+		}
+	],
+	"aliases": [
+		"Shifachi",
+		"십벌적",
+		"什伐赤"
+	],
+	"owners": [
+		"taizong"
+	],
+	"ownersLabel": "Rider",
+	"meta": {
+		"scenes": {
+			"boards": [],
+			"names": [
+				"Shifachi",
+				"십벌적"
+			]
+		}
+	}
+}

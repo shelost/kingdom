@@ -1,0 +1,32 @@
+{
+	"id": "goyeonsu",
+	"name": "Go Yunsu",
+	"korean": "고연수",
+	"hanja": "高延壽",
+	"title": "Commander of the relief army",
+	"groups": [
+		"defectors"
+	],
+	"kingdom": "goguryeo",
+	"died": 645,
+	"gender": "m",
+	"tagline": "Marched to save Ansi with tens of thousands, and walked into the Western camp instead.",
+	"quote": "Numbers are an argument.",
+	"arc": "One of the two commanders Goguryeo sends to relieve Ansi in 645, under banners that think numbers are an argument. At Stallion Mountain the Second Emperor surrounds them, and Go Yunsu and Go Hyejin walk into the Western camp with thirty-six thousand men behind them. The West give him a court title far from any border. He does not live out the year; the records say he died of grief, the only cause of death the West ever let a surrendered general keep.",
+	"events": [
+		{
+			"year": 645,
+			"label": "Surrenders at Stallion Mountain."
+		},
+		{
+			"year": 645,
+			"label": "Dies of grief in the West service."
+		}
+	],
+	"aliases": [
+		"Go Yeonsu"
+	],
+	"meta": {
+		"power": 71
+	}
+}

@@ -31,9 +31,10 @@
 		stillsArtOf,
 		kingdomFlag,
 		resolveStage,
-		sortHwarangMembers,
-		groupByHwarangClass,
-		hwarangClassColor,
+		sortByCohort,
+		groupByCohort,
+		cohortColor,
+		COHORT_ORG,
 		groupLookOf,
 		type Person,
 		type CareerOffice,
@@ -494,20 +495,22 @@
 	/** A piece's makers (guild first), and what a guild or a maker made. */
 	let makers = $derived(makersOf(entry));
 	let works = $derived(worksOf(entry.id));
-	let isHwarang = $derived(entry.id === 'hwarang');
-	let orgRoster = $derived(isHwarang ? sortHwarangMembers(orgMembers) : orgMembers);
+	let hasCohorts = $derived(!!COHORT_ORG && entry.id === COHORT_ORG);
+	/** The order whose members come in yearly classes, by name. */
+	const cohortOrg = byId.get(COHORT_ORG ?? '')?.name ?? '';
+	let orgRoster = $derived(hasCohorts ? sortByCohort(orgMembers) : orgMembers);
 	/** A group whose whole roster sits a throne: birth name, reign title, numbered seat. */
 	let monarchRoster = $derived(
 		isGroup && orgRoster.length > 0 && orgRoster.every((m) => isMonarch(m))
 	);
 	let memberBands = $derived<MemberBand[]>(
-		isHwarang
-			? groupByHwarangClass(orgMembers)
+		hasCohorts
+			? groupByCohort(orgMembers)
 			: entry.rosterBy === 'kingdom'
 				? membersByKingdom(orgMembers)
 				: []
 	);
-	/** Flat grid vs banded roster (Hwarang classes, kingdom bands, …). */
+	/** Flat grid vs banded roster (yearly classes, kingdom bands, …). */
 	let memberLayout = $state<'grid' | 'segmented'>('segmented');
 	let canSegmentMembers = $derived(memberBands.length > 0);
 	let showMemberBands = $derived(canSegmentMembers && memberLayout === 'segmented');
@@ -1373,18 +1376,18 @@
 					</dd>
 				</div>
 			{/if}
-			{#if entry.hwarangClass}
-				{@const hwColor = hwarangClassColor(entry)}
+			{#if entry.cohort}
+				{@const hwColor = cohortColor(entry)}
 				<div>
-					<dt>Hwarang class</dt>
+					<dt>{cohortOrg} class</dt>
 					<dd>
 						<span
 							class="member-clan-aff"
 							style:--hw={hwColor}
-							title="Hwarang {entry.hwarangClass.label}"
-							>{entry.hwarangClass.label}</span
-						>{#if entry.hwarangClass.korean}<span class="clan-ko">
-								({entry.hwarangClass.korean})</span
+							title="{cohortOrg} {entry.cohort.label}"
+							>{entry.cohort.label}</span
+						>{#if entry.cohort.korean}<span class="clan-ko">
+								({entry.cohort.korean})</span
 							>{/if}
 					</dd>
 				</div>
@@ -1726,12 +1729,12 @@
 									{#if clanAff === 'marriage'}
 										<span class="member-clan-aff" title="Joined this clan by marriage">Marriage</span>
 									{/if}
-									{#if isHwarang && m.hwarangClass}
+									{#if hasCohorts && m.cohort}
 										<span
 											class="member-clan-aff"
-											style:--hw={hwarangClassColor(m)}
-											title="Hwarang {m.hwarangClass.label}"
-											>{m.hwarangClass.label}</span
+											style:--hw={cohortColor(m)}
+											title="{cohortOrg} {m.cohort.label}"
+											>{m.cohort.label}</span
 										>
 									{/if}
 									{#if titleOf(m)}
@@ -1752,7 +1755,7 @@
 									<span
 										class="member-clan-aff"
 										style:--hw={g.color}
-										title={isHwarang ? `Hwarang ${g.label}` : g.label}>{g.label}</span
+										title={hasCohorts ? `${cohortOrg} ${g.label}` : g.label}>{g.label}</span
 									>
 									{#if g.korean}<span class="clan-ko"> ({g.korean})</span>{/if}
 								</h3>

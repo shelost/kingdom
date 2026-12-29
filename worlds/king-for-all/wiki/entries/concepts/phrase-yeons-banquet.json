@@ -1,0 +1,27 @@
+{
+	"id": "phrase-yeons-banquet",
+	"name": "Yeon's Banquet",
+	"korean": "연개소문의 연회",
+	"title": "Idiom — the coup that clears the room",
+	"entity": "concept",
+	"conceptKind": "idiom",
+	"kingdom": "goguryeo",
+	"tagline": "Invite the court. End the court. Keep the swords.",
+	"quote": "Kill me? Yeon Gesomun?",
+	"arc": "In 642 Yeon answers a plot on his life by butchering king, commanders, and officials at a feast — then wears the four taken blades with the Eastern Crow Blade he brought. Yeon’s Banquet is any purge staged as hospitality: the meeting that was always a trap, the toast that ends a government. Pair with the Gesomun Method; one is the dinner, the other is the years after.",
+	"events": [
+		{
+			"year": 642,
+			"label": "The massacre at Pyongyang."
+		},
+		{
+			"label": "Becomes the name for a purge disguised as a feast."
+		}
+	],
+	"aliases": [
+		"Yeon's Banquet",
+		"Yeon’s Banquet",
+		"Yeon's banquet",
+		"Yeon’s Massacre"
+	]
+}

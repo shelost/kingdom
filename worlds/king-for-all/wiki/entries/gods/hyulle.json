@@ -1,0 +1,63 @@
+{
+	"id": "hyulle",
+	"name": "Hyullé",
+	"korean": "혈레",
+	"hanja": "穴禮",
+	"title": "Goddess of Mt. Hyullé · The quiet sister",
+	"entity": "god",
+	"groups": [
+		"caverngoddesses"
+	],
+	"realm": {
+		"en": "Mt. Hyullé",
+		"ko": "혈레산"
+	},
+	"godTier": "IV",
+	"kingdom": "silla",
+	"gender": "f",
+	"avatar": "/ch_hyullé.png",
+	"poster": "/temp/poster_hyulle.jpg",
+	"tagline": "Quiet at the water’s edge — and secretly the one who loves him most.",
+	"quote": "Love quietly. Stay longest.",
+	"arc": "Middle daughter of Samsin and goddess of Mount Hyullé, the hill of the hollow, whose springs run cold. Born after the office of birth was already her mother’s. She speaks least. When she does, it is almost apology — market gossip about Yushin’s shoulders included. Of the three she is the shy one, which is why he misses that she watches him longest after the others look away, and why catching Narim with him hurts more than Golhwa’s loud jealousy: steam was supposed to be shared among Kims, not monopolised. The cavern’s cool cyan edge is hers.",
+	"voice": "Water: shy, quiet, apologetic. She says less than she wants and trails off (“…Unnie.”), then says one precise thing that cuts. Korean: soft 해요체 to men, soft 반말 to her sisters.",
+	"binyeo": "Teal wave binyeo — crested head, azure collar, silver shaft; water-cool, easy to miss in the steam.",
+	"binyeoImage": "/bn_hyulle.png",
+	"aliases": [
+		"Hyullé",
+		"Hyulle",
+		"Hyeolrye",
+		"혈레",
+		"혈례",
+		"Mountain Goddess",
+		"Cavern Goddess"
+	],
+	"ideology": "Quiet devotee",
+	"ideologyNote": "Loyalty without a platform — love as the only politics she admits.",
+	"family": [
+		{
+			"id": "samsin",
+			"role": "Mother"
+		},
+		{
+			"id": "narim",
+			"role": "Sister"
+		},
+		{
+			"id": "golhwa",
+			"role": "Sister"
+		}
+	],
+	"meta": {
+		"hue": "#2eb8c4",
+		"domain": "mountain",
+		"post": {
+			"dept": "isung",
+			"grade": 7,
+			"role": {
+				"en": "Goddess of Mt. Hyullé · Samsin’s Middle",
+				"ko": "혈레산신 · 삼신의 둘째"
+			}
+		}
+	}
+}

@@ -1,0 +1,61 @@
+{
+	"id": "ijinasi",
+	"name": "King Ijinasi",
+	"korean": "이진아시왕",
+	"hanja": "伊珍阿豉王",
+	"title": "Founder of Great Gaya",
+	"entity": "god",
+	"tags": [
+		"founders"
+	],
+	"godTier": "demigod",
+	"kingdom": "gaya",
+	"gender": "m",
+	"avatar": "/ch_ijinasi.png",
+	"tagline": "The other egg — Suro’s brother, who walked a different valley.",
+	"quote": "Six eggs. Six thrones. Take the larger hill.",
+	"nature": "Twin-born of the mountain night with Suro; less charming, more territorial. Where Suro waits on a beach for a red sail, Ijinasi builds a court that will one day outlast Golden Gaya’s fame and still lose the war that matters.",
+	"voice": "Blunt, quick and territorial: counts, measures and claims, answers a feeling with a number and a joke with a bet. Teases Suro like a twin who got there half a breath late. Korean: easy 반말 with his brothers, 과인 only in court.",
+	"events": [
+		{
+			"year": 42,
+			"label": "Hatches among the six; founds Great Gaya."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Great Gaya",
+			"korean": "왕",
+			"hanja": "王",
+			"org": "nation-gaya",
+			"from": 42
+		}
+	],
+	"aliases": [
+		"King Ijinasi",
+		"Ijinasi",
+		"이진아시"
+	],
+	"clan": "clan-geumgwan-kim",
+	"family": [
+		{
+			"id": "jeonggyeon",
+			"role": "Mother"
+		},
+		{
+			"id": "suro",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#c084fc",
+		"post": {
+			"dept": "isung",
+			"grade": 9,
+			"role": {
+				"en": "Founder of Great Gaya",
+				"ko": "대가야 개국"
+			}
+		}
+	}
+}

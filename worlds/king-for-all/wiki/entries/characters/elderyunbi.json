@@ -1,0 +1,61 @@
+{
+	"id": "elderyunbi",
+	"name": "Elder Yunbi",
+	"korean": "연비문진",
+	"hanja": "燕比文進",
+	"title": "Senior Minister — coast road and salt quiet",
+	"orgs": [
+		"eightclans",
+		"ministersassembly"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"died": 660,
+	"gender": "m",
+	"avatar": "/ch_yunbi_elder.png",
+	"tagline": "Four hundred years in — still called a guest; still holding the arm, not the sleeve.",
+	"quote": "We do not hold the sleeve. We hold the arm.",
+	"arc": "The political Yunbi of the Euija era — “Elder Yunbi” when Satek needs an insult, Munjin when the Assembly needs a majority. Holds the coast road from Sabi to the salt; answers Elder Satek’s sleeve-talk with arm-talk; buries nephews after lantern festivals and still sits down for a night truce when forty-one royal sons threaten every chair.",
+	"nature": "Dry, northern-proud, allergic to Satek theatre. Counts nephews the way other men count berths.",
+	"voice": "Northern-proud and dry: insults by way of sleeves, arms and roads, in short sentences with the sting at the end. Korean: 하오체 to rivals, 하게체 to juniors. Baekje’s sideways talk, aimed: the compliment that is a bill.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Four-generation feud with Satek already in full voice."
+		},
+		{
+			"year": 655,
+			"label": "Truces with Elder Satek to remove Gyebek — too late to save the chairs."
+		},
+		{
+			"year": 660,
+			"label": "Still holding the coast road against Satek; Gyebek kills him and Elder Satek."
+		}
+	],
+	"career": [
+		{
+			"title": "Senior Minister",
+			"korean": "좌평",
+			"hanja": "佐平",
+			"org": "ministersassembly",
+			"from": 632,
+			"to": 660
+		}
+	],
+	"aliases": [
+		"Yunbi Munjin",
+		"Munjin",
+		"Elder Yunbi",
+		"Lord Yunbi",
+		"Yunbi",
+		"the Yunbi",
+		"연비문진",
+		"연비 원로"
+	],
+	"clan": "clan-yunbi",
+	"meta": {
+		"hue": "#7f9b6b"
+	}
+}

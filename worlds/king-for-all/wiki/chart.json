@@ -1,0 +1,730 @@
+[
+	{
+		"id": "jinpyung",
+		"x": 40,
+		"y": 80,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "sunduk",
+		"x": 220,
+		"y": 80,
+		"rank": 3,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "jinduk",
+		"x": 400,
+		"y": 80,
+		"rank": 2,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "chunmyung",
+		"x": 40,
+		"y": 250,
+		"rank": 2,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "yushin",
+		"x": 220,
+		"y": 250,
+		"rank": 3,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "bidam",
+		"x": 400,
+		"y": 250,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "chunchu",
+		"x": 140,
+		"y": 440,
+		"rank": 3,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "munhee",
+		"x": 340,
+		"y": 440,
+		"rank": 2,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "bohee",
+		"x": 500,
+		"y": 380,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "gotaso",
+		"x": 140,
+		"y": 620,
+		"rank": 2,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "pumsuk",
+		"x": 340,
+		"y": 620,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "gumilwife",
+		"x": 520,
+		"y": 620,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "gumil",
+		"x": 520,
+		"y": 760,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "munmu",
+		"x": 40,
+		"y": 620,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "jayi",
+		"x": -40,
+		"y": 700,
+		"rank": 2,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "seonpum",
+		"x": -120,
+		"y": 620,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "inmun",
+		"x": 40,
+		"y": 760,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "alchun",
+		"x": 220,
+		"y": 780,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "gwanchang",
+		"x": 380,
+		"y": 780,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "euija",
+		"x": 820,
+		"y": 250,
+		"rank": 3,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "courtmaid",
+		"x": 1020,
+		"y": 250,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "ungo",
+		"x": 920,
+		"y": 160,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "gyebek",
+		"x": 720,
+		"y": 440,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "seongchung",
+		"x": 900,
+		"y": 440,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "yunchung",
+		"x": 820,
+		"y": 440,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "heungsu",
+		"x": 980,
+		"y": 360,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "chunbok",
+		"x": 1060,
+		"y": 440,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "queensatek",
+		"x": 720,
+		"y": 600,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "eldersatek",
+		"x": 620,
+		"y": 520,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "ministersatek",
+		"x": 620,
+		"y": 640,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "sateksondung",
+		"x": 540,
+		"y": 580,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "elderyunbi",
+		"x": 1140,
+		"y": 520,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "yunbihana",
+		"x": 1140,
+		"y": 640,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "yung",
+		"x": 820,
+		"y": 600,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "tae",
+		"x": 900,
+		"y": 600,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "hyo",
+		"x": 820,
+		"y": 700,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "yun",
+		"x": 900,
+		"y": 700,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "pung",
+		"x": 980,
+		"y": 700,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "yesikjin",
+		"x": 1060,
+		"y": 600,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "boksin",
+		"x": 980,
+		"y": 800,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "yeongnyu",
+		"x": 1380,
+		"y": 120,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "gesomun",
+		"x": 1380,
+		"y": 300,
+		"rank": 3,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "gulgul",
+		"x": 1560,
+		"y": 220,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "bojang",
+		"x": 1200,
+		"y": 300,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "yangmanchun",
+		"x": 1560,
+		"y": 300,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "jungto",
+		"x": 1200,
+		"y": 420,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "sooyoung",
+		"x": 1200,
+		"y": 520,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "namseng",
+		"x": 1380,
+		"y": 480,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "namgun",
+		"x": 1520,
+		"y": 520,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "namsan",
+		"x": 1460,
+		"y": 600,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "taizong",
+		"x": 1780,
+		"y": 200,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "gaozong",
+		"x": 1780,
+		"y": 380,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "xuerengui",
+		"x": 1960,
+		"y": 300,
+		"rank": 2,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "xueliu",
+		"x": 2120,
+		"y": 300,
+		"rank": 1,
+		"era": "present",
+		"gender": "f"
+	},
+	{
+		"id": "sudingfang",
+		"x": 1780,
+		"y": 540,
+		"rank": 1,
+		"era": "present",
+		"gender": "m"
+	},
+	{
+		"id": "sosuno",
+		"x": 120,
+		"y": 1100,
+		"rank": 2,
+		"era": "past",
+		"gender": "f"
+	},
+	{
+		"id": "onjo",
+		"x": 300,
+		"y": 1100,
+		"rank": 2,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "biryu",
+		"x": 460,
+		"y": 1100,
+		"rank": 1,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "haemosu",
+		"x": 720,
+		"y": 1100,
+		"rank": 2,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "habek",
+		"x": 560,
+		"y": 1100,
+		"rank": 1,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "yuhwa",
+		"x": 900,
+		"y": 1100,
+		"rank": 2,
+		"era": "past",
+		"gender": "f"
+	},
+	{
+		"id": "jumong",
+		"x": 810,
+		"y": 1280,
+		"rank": 3,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "ladyye",
+		"x": 640,
+		"y": 1280,
+		"rank": 1,
+		"era": "past",
+		"gender": "f"
+	},
+	{
+		"id": "geumwa",
+		"x": 1040,
+		"y": 1180,
+		"rank": 1,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "daeso",
+		"x": 1040,
+		"y": 1320,
+		"rank": 1,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "yuri",
+		"x": 810,
+		"y": 1440,
+		"rank": 1,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "suro",
+		"x": 1380,
+		"y": 1100,
+		"rank": 2,
+		"era": "past",
+		"gender": "m"
+	},
+	{
+		"id": "heohwangok",
+		"x": 1580,
+		"y": 1100,
+		"rank": 2,
+		"era": "past",
+		"gender": "f"
+	},
+	{
+		"id": "hwanin",
+		"x": 100,
+		"y": 1580,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "hwanung",
+		"x": 200,
+		"y": 1720,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "ungnyeo",
+		"x": 400,
+		"y": 1720,
+		"rank": 2,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "dangun",
+		"x": 300,
+		"y": 1900,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "ibiga",
+		"x": 760,
+		"y": 1720,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "jeonggyeon",
+		"x": 960,
+		"y": 1720,
+		"rank": 2,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "daebyeol",
+		"x": 1080,
+		"y": 1580,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "sobyeol",
+		"x": 1280,
+		"y": 1580,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "yumla",
+		"x": 1180,
+		"y": 1720,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "kangrim",
+		"x": 1080,
+		"y": 1900,
+		"rank": 1,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "haewonmek",
+		"x": 1280,
+		"y": 1900,
+		"rank": 1,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "sara",
+		"x": 1480,
+		"y": 1580,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "jacheongbi",
+		"x": 1380,
+		"y": 1720,
+		"rank": 2,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "mundoryeong",
+		"x": 1580,
+		"y": 1720,
+		"rank": 1,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "sanbangdeok",
+		"x": 1580,
+		"y": 1900,
+		"rank": 1,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "sulmun",
+		"x": 560,
+		"y": 1720,
+		"rank": 2,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "mago",
+		"x": 40,
+		"y": 1720,
+		"rank": 1,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "bari",
+		"x": 980,
+		"y": 1900,
+		"rank": 1,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "heavenearthking",
+		"x": 1180,
+		"y": 1460,
+		"rank": 2,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "chongmyeong",
+		"x": 1320,
+		"y": 1460,
+		"rank": 1,
+		"era": "myth",
+		"gender": "f"
+	},
+	{
+		"id": "yang_tamla",
+		"x": 680,
+		"y": 1900,
+		"rank": 1,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "go_tamla",
+		"x": 800,
+		"y": 1900,
+		"rank": 1,
+		"era": "myth",
+		"gender": "m"
+	},
+	{
+		"id": "bu_tamla",
+		"x": 920,
+		"y": 1900,
+		"rank": 1,
+		"era": "myth",
+		"gender": "m"
+	}
+]

@@ -1,0 +1,50 @@
+{
+	"id": "seonpum",
+	"name": "Kim Sunpum",
+	"korean": "김선품",
+	"hanja": "金善品",
+	"title": "Pajinchan — Councillor of Ocean Trade (파진찬)",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"born": 590,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_kim_sunpum.png",
+	"tagline": "Fourth of seventeen — purple sleeve, harbour dirt, Jahee’s father.",
+	"quote": "Do not swagger. The sailors can smell swagger over salt.",
+	"arc": "Sitting Councillor of Ocean Trade (파진찬, 波珍飡) when Marshal Yushin attaches Prince Bupmin as junior under him. Watches a prince learn tide tables and a daughter learn a wrong number worth reading.",
+	"nature": "True Bone who actually works the quay. Hosts Bupmin’s voluntary countryside season without mistaking it for picnic. Loves his daughter enough to chaperone weather.",
+	"blade": "Ring-pommel harbour knife — more ledger-weight than parade.",
+	"events": [
+		{
+			"year": 644,
+			"label": "Hosts Bupmin as junior Pajinchan; Jahee keeps the inkstones."
+		}
+	],
+	"career": [
+		{
+			"title": "Councillor of Ocean Trade",
+			"korean": "파진찬",
+			"hanja": "波珍飡",
+			"org": "royalsecretariat",
+			"from": 644
+		}
+	],
+	"aliases": [
+		"Kim Sunpum",
+		"Sunpum",
+		"선품",
+		"Councillor of Ocean Trade"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"ideology": "Maritime True Bone",
+	"ideologyNote": "Holds Pajinchan as craft: ocean trade under a caste that pretends commerce is beneath purple.",
+	"meta": {
+		"hue": "#7c6bb5",
+		"beautyEstimate": 72
+	}
+}

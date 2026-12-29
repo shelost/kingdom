@@ -1,0 +1,42 @@
+{
+	"id": "ugeo",
+	"name": "King Ugeo",
+	"korean": "우거왕",
+	"hanja": "右渠王",
+	"tags": [
+		"joseon"
+	],
+	"kingdom": "joseon",
+	"died": -108,
+	"gender": "m",
+	"avatar": "/ch_ugeo.png",
+	"tagline": "The last king of Old Joseon, betrayed from inside his own walls.",
+	"quote": "A gate kept by traitors is already open.",
+	"events": [
+		{
+			"year": -108,
+			"label": "Wanggum falls to the Han; the Four Commanderies begin."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Old Joseon",
+			"korean": "왕",
+			"hanja": "王",
+			"org": "nation-joseon",
+			"to": -108
+		}
+	],
+	"aliases": [
+		"King Ugeo",
+		"Ugeo",
+		"King Ugu",
+		"Ugu",
+		"우거",
+		"右渠"
+	],
+	"meta": {
+		"hue": "#918878",
+		"seat": 3
+	}
+}

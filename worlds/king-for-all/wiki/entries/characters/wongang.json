@@ -1,0 +1,49 @@
+{
+	"id": "wongang",
+	"name": "Wonganghami",
+	"korean": "원강함이",
+	"title": "Hallakgungi’s mother",
+	"color": "#e85a32",
+	"realm": {
+		"en": "The living world",
+		"ko": "이승"
+	},
+	"kingdom": "other",
+	"gender": "f",
+	"avatar": "/ch_wongang.png",
+	"poster": "/temp/poster_wongang.jpg",
+	"tagline": "Left at the magistrate’s house. Said no from loyalty for fifteen years. Sent her son west anyway.",
+	"quote": "Go tonight. Don’t come back for me.",
+	"arc": "The Heaven–Earth King called her husband west and left her carrying. Sold to the magistrate on the third daughter’s word. She says no for fifteen years — not because he is ugly, but because Sara asked her to wait. Sends the boy past where the roads stop, and does not ask him to come back for her. Tortured three times for the road; cut apart; fed to crows. Her tears became the three waters her son had to cross.",
+	"nature": "Pregnant wife of Sara, sold into the magistrate’s thousand-year house when the Heaven–Earth King called her husband west to keep the flowers. She refuses him for fifteen years — not because he is ugly (he is not) but because Sara asked her to wait — raises Hallakgungi as a servant there, and tells him to go west knowing she will die for it.",
+	"voice": "Jeju island mother: short, practical, no self-pity. Korean: 제주 방언 — 마씸, 디, 나가, 느. Unfinished when it hurts.",
+	"events": [
+		{
+			"label": "Sold to the magistrate’s house, carrying Hallakgungi."
+		},
+		{
+			"label": "Says no from loyalty for fifteen years. Sends the boy west. Is killed for it."
+		}
+	],
+	"aliases": [
+		"Wonganghami",
+		"원강함이",
+		"원강아미",
+		"Hallakgungi’s Mother"
+	],
+	"family": [
+		{
+			"id": "saradoryeong",
+			"role": "Husband"
+		},
+		{
+			"id": "sara",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#e85a32",
+		"beautyEstimate": 82,
+		"realmPlace": "living_world"
+	}
+}

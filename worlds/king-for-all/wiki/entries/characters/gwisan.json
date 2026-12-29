@@ -1,0 +1,58 @@
+{
+	"id": "gwisan",
+	"name": "Gwisan",
+	"korean": "귀산",
+	"hanja": "貴山",
+	"title": "Hwarang of the western hills",
+	"orgs": [
+		"hwarang"
+	],
+	"kingdom": "silla",
+	"born": 590,
+	"died": 602,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_gwisan.png",
+	"tagline": "Asked for a rule a layman could keep. Kept the fourth one.",
+	"quote": "How could I dare run.",
+	"arc": "He and Chuhang go to the monk and ask for rules a layman can keep. Wongwang gives them five. The next year, at Amak, Silla thinks it has won. An arrow takes him in the side. The pines at Cheonsan shoot. He puts his father on his own horse and does not take the gap. The wall only keeps the arrows.",
+	"voice": "Plain, a little stiff in a monk’s room, then very short when the arrows start. Korean: 합쇼체 to Wongwang, 반말 to Chuhang and to his father on the horse.",
+	"events": [
+		{
+			"year": 601,
+			"label": "Asks Wongwang for a rule a layman can keep."
+		},
+		{
+			"year": 602,
+			"label": "Amak Fortress. Keeps the fourth precept. Dies under the horse."
+		}
+	],
+	"career": [
+		{
+			"title": "Hwarang",
+			"korean": "화랑",
+			"hanja": "花郎",
+			"org": "hwarang",
+			"to": 612
+		}
+	],
+	"aliases": [
+		"Gwisan",
+		"귀산",
+		"貴山",
+		"Kim Gwisan"
+	],
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "chuhang",
+			"role": "Sworn friend"
+		}
+	],
+	"meta": {
+		"hue": "#3d8c4a",
+		"power": 72,
+		"beautyEstimate": 80
+	}
+}

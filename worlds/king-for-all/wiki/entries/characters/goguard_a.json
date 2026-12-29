@@ -1,0 +1,19 @@
+{
+	"id": "goguard_a",
+	"name": "Gate Guard",
+	"korean": "문지기",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "goguryeo",
+	"gender": "m",
+	"tagline": "One of the two men outside Yeon’s door — comedy until the blood.",
+	"quote": "Funny until it isn’t — then stand.",
+	"aliases": [
+		"Gate Guard",
+		"Goguryeo guard"
+	],
+	"meta": {
+		"hue": "#b07068"
+	}
+}

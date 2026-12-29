@@ -1,0 +1,25 @@
+{
+	"id": "insa",
+	"name": "Insa",
+	"korean": "인사",
+	"hanja": "因斯",
+	"title": "Guildmaster of the Painters (화부 공장)",
+	"orgs": [
+		"royalguilds",
+		"guild-painters"
+	],
+	"kingdom": "baekje",
+	"born": 615,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"tagline": "The gods of Yamato have his family’s faces.",
+	"arc": "Invention: descended from the painter Insaraa, sent to Yamato in 463 (record), and master of the Painters under Euija.",
+	"nature": "Invention. Dreamy and exact. Paints gods from the dancers of Sabi and will not say which.",
+	"aliases": [
+		"Insa",
+		"인사",
+		"因斯",
+		"the painter"
+	]
+}

@@ -1,0 +1,61 @@
+{
+	"id": "boksin",
+	"name": "Gwishil Boksin",
+	"korean": "귀실복신",
+	"hanja": "鬼室福信",
+	"orgs": [
+		"restorationarmy"
+	],
+	"groups": [
+		"brafounders"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"died": 663,
+	"gender": "m",
+	"avatar": "/ch_gwisil_boksin.png",
+	"poster": "/temp/poster_boksin.jpg",
+	"tagline": "BRA’s best general — raised the country twice, could not share the crown once.",
+	"quote": "Raise the country twice if once was not enough.",
+	"arc": "Not Eight-Clan furniture — Gwishil muscle who builds the Baekje Restoration Army with Dochim out of people Sabi ignored. Crowns Pung, resents Pung, kills Dochim, plots sickness, and dies on the king’s order — leaving the BRA one chance and no second brain.",
+	"nature": "Competence jealous of theatre. Desire: credit equal to labour. Wound: crowning the East guest who then wanted to move camp.",
+	"voice": "Blunt and managerial, lethal when polite.",
+	"events": [
+		{
+			"year": 660,
+			"label": "Raises the BRA with Dochim after Sabi."
+		},
+		{
+			"year": 661,
+			"label": "Kills Dochim; crowns Pungjang."
+		},
+		{
+			"year": 663,
+			"label": "Executed by Pung after a failed sickbed plot."
+		}
+	],
+	"career": [
+		{
+			"title": "General",
+			"korean": "장군",
+			"hanja": "將軍",
+			"org": "restorationarmy",
+			"from": 660,
+			"to": 663
+		}
+	],
+	"aliases": [
+		"Gwishil Bokshin",
+		"Boksin",
+		"Bokshin",
+		"Gwishil Boksin"
+	],
+	"clan": "clan-gwishil",
+	"meta": {
+		"hue": "#a8781f",
+		"power": 80,
+		"beautyEstimate": 50
+	}
+}

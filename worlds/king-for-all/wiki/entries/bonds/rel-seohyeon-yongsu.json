@@ -1,0 +1,36 @@
+{
+	"id": "rel-seohyeon-yongsu",
+	"name": "Seohyun & Yongsu",
+	"korean": "서현 · 용수",
+	"title": "The cup and the door",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"tagline": "One hall. Two houses. One old man sending wine.",
+	"arc": "First on the page together at Munhee’s wedding, 625. Suul sends Seohyun a cup from across the hall; Seohyun drinks half and pours the rest on the step. By the door, Yongsu is the only guest who does not look surprised. Seohyun’s father-in-law asked him a question about a Gaya boy once. Yongsu is what that question was protecting.",
+	"events": [
+		{
+			"year": 625,
+			"label": "Munhee’s wedding. A cup, a step, a door."
+		}
+	],
+	"aliases": [
+		"Seohyun & Yongsu",
+		"Yongsu & Seohyun",
+		"Seohyeon & Yongsu"
+	],
+	"between": [
+		"seohyeon",
+		"yongsu"
+	],
+	"bond": "kin",
+	"tie": "family",
+	"dynamic": {
+		"en": "Bride’s father who pours half a cup · groom’s father who is not surprised",
+		"ko": "잔의 반을 붓는 신부 아버지 · 놀라지 않는 신랑 아버지"
+	},
+	"summary": {
+		"en": "Two Fathers",
+		"ko": "두 아버지"
+	},
+	"placeId": "moon_palace"
+}

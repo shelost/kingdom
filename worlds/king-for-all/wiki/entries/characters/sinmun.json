@@ -1,0 +1,61 @@
+{
+	"id": "sinmun",
+	"name": "Kim Jeongmyeong",
+	"korean": "김정명",
+	"hanja": "金政明",
+	"title": "31st sovereign of Silla",
+	"kingdom": "silla",
+	"born": 655,
+	"died": 692,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"tagline": "Munmu’s son — the first king born after the three kingdoms had already started ending.",
+	"quote": "My father asked to be a dragon. I have to be a clerk.",
+	"arc": "Son of Munmu and Jahee. Crowned after the dragon-king of the strait. The unification is his father’s sentence; his work is to keep it from coming apart in the ledgers.",
+	"voice": "Quiet, dutiful, a little tired of being compared. Korean: 하오체.",
+	"career": [
+		{
+			"title": "King",
+			"korean": "신문왕",
+			"hanja": "神文王",
+			"org": "clan-gyeongju-kim",
+			"from": 681
+		}
+	],
+	"stages": [
+		{
+			"id": "king",
+			"from": 681,
+			"name": "King Sinmun",
+			"korean": "신문왕",
+			"hanja": "神文王",
+			"title": "31st sovereign of Silla",
+			"label": "As King Sinmun"
+		}
+	],
+	"aliases": [
+		"King Sinmun",
+		"Sinmun",
+		"Jeongmyeong",
+		"신문왕",
+		"정명",
+		"神文王"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "munmu",
+			"role": "Father"
+		},
+		{
+			"id": "jayi",
+			"role": "Mother"
+		}
+	],
+	"meta": {
+		"hue": "#C41E3A",
+		"seat": 31
+	}
+}

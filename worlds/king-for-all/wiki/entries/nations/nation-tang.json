@@ -1,0 +1,47 @@
+{
+	"id": "nation-tang",
+	"name": "the West",
+	"korean": "서국",
+	"hanja": "唐",
+	"title": "The empire of the west",
+	"entity": "nation",
+	"groups": [
+		"hwa"
+	],
+	"kingdom": "tang",
+	"born": 618,
+	"died": 907,
+	"photo": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/nations/tang.jpg?v=1794205435163",
+	"photoCredit": "Giant Wild Goose Pagoda, Chang’an — built 652 for Xuanzang’s scriptures (Wikimedia Commons)",
+	"tagline": "The emperor’s armada and army — tower-ships with plain deep-red sails, and the host they carry.",
+	"arc": "The dynasty that made Chang’an the largest city on earth. Under Taizong it subdues the steppe and calls its emperor Khan of Heaven; the one campaign it cannot finish is Goguryeo. Under Gaozong it succeeds at last — and then discovers its ally Silla will not hand over the peninsula it came for.",
+	"nature": "An empire that renames ministries around a taboo personal name and ships titled beasts instead of introductions. Investiture, hostages, and protectorates are how it turns allies into furniture.",
+	"events": [
+		{
+			"year": 618,
+			"label": "Founded from the wreck of the West."
+		},
+		{
+			"year": 630,
+			"label": "Taizong breaks the Eastern Turks."
+		},
+		{
+			"year": 668,
+			"label": "Takes Pyongyang — and claims the peninsula."
+		},
+		{
+			"year": 676,
+			"label": "Pushed back out of Samhan by Silla."
+		}
+	],
+	"aliases": [
+		"Tang",
+		"the Tang",
+		"Imperial Armada",
+		"Imperial Army",
+		"당 함대",
+		"당군"
+	],
+	"ideology": "Imperial civilizational universalism",
+	"ideologyNote": "The West as self-appointed classroom for every smaller calendar."
+}

@@ -1,0 +1,73 @@
+{
+	"id": "mojam",
+	"name": "Gum Mojam",
+	"korean": "검모잠",
+	"hanja": "劍牟岑",
+	"title": "Daehyeong of Surim",
+	"orgs": [
+		"goryeolegion"
+	],
+	"color": "#C30000",
+	"kingdom": "goguryeo",
+	"born": 620,
+	"died": 670,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_mojam.png",
+	"stills": [
+		"/temp/worm-mojam-ecu.jpg",
+		"/temp/worm-fb-mojam.jpg",
+		"/temp/emo-ansung-mojam-tent.jpg",
+		"/temp/emo-ansung-crown.jpg"
+	],
+	"tagline": "The flag of the Goryeo Revival — until the royal he crowned has him killed.",
+	"quote": "A kingdom that will not fight for its graves is already a district.",
+	"arc": "After Pyongyang falls he raises the Goryeo Revival Army south of the Taedong, finds Ansung mending nets on Saya Island, crowns him at Hanseong, asks Silla for aid — and is murdered in camp when Ansung decides the living must go south.",
+	"nature": "A Surim daehyeong who refuses the Protectorate. He kills Tang clerks, gathers refugees, finds a royal on an island, and dies in his own tent when that royal chooses four thousand living households over four hundred years of buried kings.",
+	"voice": "Loud, short, soldier. He names the river and the graves and does not wait for applause. Korean: 하오체 that sounds like an order, 반말 when he is tired of princes.",
+	"events": [
+		{
+			"year": 668,
+			"label": "Gathers survivors at Surim; kills Tang officials; moves south of the Pae."
+		},
+		{
+			"year": 670,
+			"label": "Crowns Ansung at Hanseong; asks Silla for aid."
+		},
+		{
+			"year": 670,
+			"label": "Killed in his tent on Ansung’s order."
+		}
+	],
+	"career": [
+		{
+			"title": "Daehyeong",
+			"korean": "대형",
+			"hanja": "大兄",
+			"org": "nation-goguryeo",
+			"from": 650,
+			"to": 668
+		},
+		{
+			"title": "General of the Revival",
+			"korean": "장군",
+			"org": "goryeolegion",
+			"from": 668,
+			"to": 670
+		}
+	],
+	"aliases": [
+		"Gum Mojam",
+		"Geomojam",
+		"Mojam",
+		"검모잠",
+		"劍牟岑"
+	],
+	"clan": "clan-go",
+	"family": [],
+	"meta": {
+		"power": 60,
+		"beautyEstimate": 62
+	}
+}

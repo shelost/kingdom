@@ -1,0 +1,25 @@
+{
+	"id": "word-maeum",
+	"name": "Maeum",
+	"korean": "마음",
+	"title": "Heart and mind in one word",
+	"entity": "concept",
+	"conceptKind": "idea",
+	"ideaBook": "kfa",
+	"color": "#7a5c2e",
+	"kingdom": "other",
+	"weight": 52,
+	"tagline": "English splits heart from mind. Korean never did.",
+	"quote": "The heart rents a room in the body.",
+	"arc": "The word a mother uses of her son and a soldier of his word. Gyebek’s “word” and Yushin’s “loyalty is soil” are both 마음 in the mouth of the Samhan.",
+	"nature": "RECORD: 마음 is native Korean and covers what English divides into heart, mind, feeling, intent and care. 마음먹다 is to make up one’s mind, 마음 쓰다 to take care of, 마음이 아프다 to be hurt. Middle Korean ᄆᆞᅀᆞᆷ. The Sinic pair is 心 (심) and 정신 (精神). INVENTION: in English lines the story renders it as heart or as mind by what the line needs, and the wiki says so. It is the word of the person you cannot see: what a man means, as against what he does.",
+	"events": [
+		{
+			"label": "The word for the inside of a person, before and after the war."
+		}
+	],
+	"aliases": [
+		"Maeum",
+		"maeum"
+	]
+}

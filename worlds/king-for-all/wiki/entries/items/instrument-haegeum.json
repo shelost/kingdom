@@ -1,0 +1,36 @@
+{
+	"id": "instrument-haegeum",
+	"name": "Haegeum",
+	"korean": "해금",
+	"hanja": "奚琴",
+	"title": "Two-string fiddle",
+	"entity": "instrument",
+	"model": "haegeum",
+	"color": "#8A5A3A",
+	"kingdom": "other",
+	"avatar": "/obj_haegeum.jpg",
+	"tagline": "The fiddle that has not reached the peninsula yet — in this chronicle, only the soundtrack plays it.",
+	"arc": "A small soundbox, a tall neck, two silk strings and a bow threaded between them so that it can never be taken away. It belongs to the Xi people of the northern steppe, whose name it carries, and it will not cross into Korea until Goryeo, four centuries after everyone in this chronicle is dead. Until then it lives only in the score, where it does the crying the characters are too proud to do.",
+	"objectImage": "/obj_haegeum.jpg",
+	"object": "Small bamboo-and-wood soundbox on a tall neck, two silk strings, a horsehair bow threaded between them.",
+	"aliases": [
+		"Haegeum",
+		"해금",
+		"奚琴"
+	],
+	"owners": [],
+	"ownersLabel": "Played by",
+	"meta": {
+		"origin": {
+			"origin": "china"
+		},
+		"scenes": {
+			"boards": [
+				"/obj_haegeum.jpg"
+			],
+			"names": [
+				"Haegeum"
+			]
+		}
+	}
+}

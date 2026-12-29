@@ -1,0 +1,116 @@
+{
+	"id": "yuhwa",
+	"name": "Lady Yuhwa",
+	"korean": "유화부인",
+	"hanja": "柳花夫人",
+	"title": "River nymph · Habek’s youngest daughter",
+	"entity": "god",
+	"orgs": [
+		"four_divisions"
+	],
+	"realm": {
+		"en": "Moon",
+		"ko": "달"
+	},
+	"godTier": "III",
+	"kingdom": "goguryeo",
+	"gender": "f",
+	"avatar": "/ch_yuhwa.png",
+	"poster": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/jumong-poster_yuhwa.jpg?v=1794202349176",
+	"tagline": "Habek’s daughter, cast out for the sun; after death she keeps the night.",
+	"quote": "Still… across from you is fine.",
+	"firstLine": {
+		"en": "Sister. Above us.",
+		"ko": "언니. 위에."
+	},
+	"lastLine": {
+		"en": "Build a world of your own…. my son…!",
+		"ko": "너만의 세상을 만들어라.... 아들아...!"
+	},
+	"arc": "The river girl who looks up.",
+	"arcKo": "올려다보는 강의 소녀.",
+	"lifeArc": [
+		{
+			"title": "Daughter of the Current",
+			"titleKo": "물살의 딸",
+			"summary": "Haemosu breaks the schedule.",
+			"summaryKo": "해모수가 시각을 깬다.",
+			"turn": "Haemosu Breaks the Schedule",
+			"turnKo": "해모수가 시각을 깨다",
+			"episode": "Haemosu"
+		},
+		{
+			"title": "Exile Mother",
+			"titleKo": "망명의 어머니",
+			"summary": "She bears a son. Jumong hatches.",
+			"summaryKo": "아들을 낳는다. 주몽이 태어난다.",
+			"turn": "Jumong Hatches",
+			"turnKo": "주몽이 태어나다",
+			"episode": "Jumong"
+		},
+		{
+			"title": "Moon",
+			"titleKo": "달",
+			"summary": "Moon when he comes himself.",
+			"summaryKo": "그가 직접 올 때, 달이 된다."
+		}
+	],
+	"nature": "Youngest river-daughter: stays when the others dive. Flirty, brave, unfinished. With sisters: 언니/동생 반말, shared water, no personality interviews. With Haemosu: teasing, hungry, half-dare — hedges, then dares. With her father: hesitating, quiet defiance that still uses 해요체. Never caption-speak.",
+	"voice": "The youngest river-daughter: flirty, brave, unfinished. She hedges in 해요체 and then dares (“Ask with your mouth…”); with her sisters, quick 반말 fragments.",
+	"binyeo": "Pearl-wave binyeo — mother-of-pearl shaft, blue crest and orb, gold cloud at the tail; cool, never quite dry.",
+	"binyeoImage": "/bn_yuhwa.png",
+	"events": [
+		{
+			"label": "Seen by Haemosu in the Ubal shallows; Habek casts her out."
+		},
+		{
+			"label": "Bears the egg that hatches Jumong."
+		},
+		{
+			"label": "Dies; Haemosu takes her soul; she becomes goddess of the moon."
+		}
+	],
+	"aliases": [
+		"Lady Yuhwa",
+		"Yuhwa",
+		"유화",
+		"유화부인",
+		"river nymph"
+	],
+	"family": [
+		{
+			"id": "habek",
+			"role": "Father"
+		},
+		{
+			"id": "hwahye",
+			"role": "Sister"
+		},
+		{
+			"id": "wihye",
+			"role": "Sister"
+		},
+		{
+			"id": "haemosu",
+			"role": "Consort"
+		},
+		{
+			"id": "jumong",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#8fc4e0",
+		"domain": "river",
+		"court": "life",
+		"mark": "月",
+		"post": {
+			"dept": "isung",
+			"grade": 8,
+			"role": {
+				"en": "Keeper of the Moon",
+				"ko": "달 담당"
+			}
+		}
+	}
+}

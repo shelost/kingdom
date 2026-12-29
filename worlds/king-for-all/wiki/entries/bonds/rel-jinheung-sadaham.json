@@ -1,0 +1,41 @@
+{
+	"id": "rel-jinheung-sadaham",
+	"name": "Jinhung & Sadaham",
+	"korean": "진흥 · 사다함",
+	"title": "Get up. Or don’t.",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/meet-jinhung-cup.jpg?v=1794202185740",
+	"tagline": "In the Cloud King’s episode he is only a hwarang. His name comes later.",
+	"arc": "Jinhung tries boys. A thirteen-year-old knocks a bigger boy flat and does not offer a hand. The king does not name him. Two years later the same boy asks for Great Gaya. The king throws a cup at him, gets it back in the chest, and sits down on his own step. “Take him. Before I throw the table.” The reader meets the boy as Sadaham only in his own episode.",
+	"events": [
+		{
+			"year": 560,
+			"label": "The first yard. Unnamed. “Get up. Or don’t.”"
+		},
+		{
+			"year": 562,
+			"label": "The cup comes back. Great Gaya anyway."
+		}
+	],
+	"aliases": [
+		"Jinhung & Sadaham",
+		"Sadaham & Jinhung"
+	],
+	"between": [
+		"jinheung",
+		"sadaham"
+	],
+	"bond": "mentor",
+	"tie": "liege",
+	"dynamic": {
+		"en": "A king who invented the yard · the boy who used it",
+		"ko": "마당을 만든 임금 · 그걸 쓴 아이"
+	},
+	"summary": {
+		"en": "First Class",
+		"ko": "제일기"
+	},
+	"still": "meet-jinhung-cup",
+	"placeId": "moon_palace"
+}

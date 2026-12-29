@@ -1,0 +1,33 @@
+{
+	"id": "rel-sara-jacheongbi",
+	"name": "Hallakgungi & Jachungbi",
+	"korean": "할락궁이 · 자청비",
+	"title": "Flower warden and the girl who walked west",
+	"entity": "relationship",
+	"kingdom": "tamla",
+	"tagline": "She borrowed resurrection — and later, ruin.",
+	"arc": "Jachungbi reaches 서천꽃밭 in man’s clothes; Hallakgungi (할락궁이 — active after Sara retired) yields the five life-flowers for Mun Doryung, and later the extinction bloom against heaven’s rebels. The fourth realm opens for her because she asks correctly.",
+	"events": [
+		{
+			"label": "Resurrection flowers; later the doom-flower."
+		}
+	],
+	"aliases": [
+		"Hallakgungi & Jachungbi",
+		"The Gardener & Jachungbi",
+		"할락궁이 · 자청비"
+	],
+	"between": [
+		"sara",
+		"jacheongbi"
+	],
+	"bond": "mentor",
+	"summary": {
+		"en": "The Gardener’s Gift",
+		"ko": "꽃감관의 선물"
+	},
+	"placeId": "western_flower_field",
+	"meta": {
+		"hue": "#d4a0c8"
+	}
+}

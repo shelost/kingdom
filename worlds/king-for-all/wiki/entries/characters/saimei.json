@@ -1,0 +1,114 @@
+{
+	"id": "saimei",
+	"name": "The Eastern Empress",
+	"korean": "사이메이 천황",
+	"groups": [
+		"easterncourt",
+		"womansovereigns"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "yamato",
+	"born": 594,
+	"died": 661,
+	"gender": "f",
+	"avatar": "/ch_saimei.png",
+	"tagline": "The empress who mobilised the East for Baekje — and died on the way.",
+	"quote": "The sea is also a border.",
+	"voice": "Old, unhurried, final: lets the men argue, then decides in one or two sentences and does not repeat them. Reaches for precedent and the sea. Eastern: imperial plain form; Korean: slow royal 하오체 / 해라 to her son.",
+	"binyeo": "Wave-lacquer island pin — an eastern kanzashi pointed west; she died wearing it toward the war.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Sits the Eastern Court as dowager while Chunchu is received."
+		},
+		{
+			"year": 660,
+			"label": "Orders the fleet raised to restore Baekje."
+		},
+		{
+			"year": 661,
+			"label": "Dies at Asakura palace, en route to the war."
+		}
+	],
+	"career": [
+		{
+			"title": "Empress",
+			"korean": "천황",
+			"hanja": "天皇",
+			"org": "nation-yamato",
+			"from": 642,
+			"to": 645
+		},
+		{
+			"title": "Dowager",
+			"korean": "태후",
+			"hanja": "太后",
+			"org": "nation-yamato",
+			"from": 645,
+			"to": 655
+		},
+		{
+			"title": "Empress",
+			"korean": "천황",
+			"hanja": "天皇",
+			"org": "nation-yamato",
+			"from": 655
+		}
+	],
+	"stages": [
+		{
+			"id": "kogyoku",
+			"until": 645,
+			"title": "Empress of the East",
+			"titleKo": "천황",
+			"label": "As Empress Kōgyoku",
+			"avatar": "/ch_saimei.png"
+		},
+		{
+			"id": "dowager",
+			"from": 645,
+			"until": 655,
+			"title": "Dowager of the East",
+			"titleKo": "태후",
+			"label": "As dowager",
+			"avatar": "/ch_saimei_dowager.png"
+		},
+		{
+			"id": "empress",
+			"from": 655,
+			"title": "Empress of the East",
+			"titleKo": "천황",
+			"label": "As Empress Saimei",
+			"avatar": "/ch_saimei.png"
+		}
+	],
+	"aliases": [
+		"Empress Saimei",
+		"Saimei",
+		"Empress Kōgyoku",
+		"Kogyoku",
+		"Takara",
+		"다카라",
+		"寶",
+		"the eastern empress",
+		"The Eastern Empress"
+	],
+	"epithet": "The Eastern Empress",
+	"family": [
+		{
+			"id": "tenji",
+			"role": "Son"
+		},
+		{
+			"id": "kotoku",
+			"role": "Younger brother"
+		}
+	],
+	"meta": {
+		"hue": "#f090b0",
+		"seat": 37,
+		"beautyEstimate": 86
+	}
+}

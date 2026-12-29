@@ -1,0 +1,41 @@
+{
+	"id": "yearning_stone",
+	"name": "Yearning Stone of Chisul",
+	"korean": "망부석",
+	"hanja": "望夫石",
+	"x": 405,
+	"y": 627,
+	"kind": "mountain",
+	"side": "silla",
+	"cityId": "chisullyeong",
+	"title": "The wife who would not come down",
+	"blurb": "A standing rock on Chisul ridge, east of Surabol, facing the water. Jesang’s wife looked toward Wa until she was the stone.",
+	"arc": "The ridge is Chisullyeong. The rock is this. She climbs with the daughters after Jesang stays on the island, and the chronicle cannot decide whether the bird came first or the stone did. Bupmin, still the junior at the quay, brings Jahee up here on the evenings the ledgers can spare them. He tells the story flirtatiously, as if a woman turned to stone were a reason to stay. She hears him out. Then she tells him which column is wrong.",
+	"events": [
+		{
+			"year": 418,
+			"label": "Lady Chisul becomes the stone."
+		},
+		{
+			"year": 644,
+			"label": "Bupmin and Jahee walk the ridge. He tells the story. She corrects the sums."
+		}
+	],
+	"avatar": "/pl_yearning_stone.png",
+	"gallery": [
+		"/temp/space-bupmin.jpg",
+		"/research/silla-chisullyeong-mangbuseok.jpg",
+		"/research/silla-chisul-lady-statue.jpg"
+	],
+	"aliases": [
+		"Yearning Stone",
+		"Mangbuseok",
+		"망부석",
+		"望夫石",
+		"Chisul stone",
+		"치술망부석"
+	],
+	"_notes": {
+		"x": "Chisullyeong, on the Gyeongju–Ulsan line (35.66 N, 129.33 E)"
+	}
+}

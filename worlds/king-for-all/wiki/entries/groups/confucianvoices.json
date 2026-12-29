@@ -1,0 +1,20 @@
+{
+	"id": "confucianvoices",
+	"name": "Confucian Voices",
+	"korean": "유교의 입",
+	"title": "Duty before the seal",
+	"entity": "group",
+	"kingdom": "silla",
+	"tagline": "Yushin — rites, rank, the queen’s arithmetic.",
+	"arc": "No pantheon. The classics live in how a man stands. Kim Yushin is the Samhan face: Confucian duty in a yard, not a lotus seat. Kingmaker will later put that shelf on the state seal.",
+	"aliases": [
+		"Confucian Voices",
+		"유교의 입",
+		"Confucian proponents"
+	],
+	"meta": {
+		"roster": [
+			"yushin"
+		]
+	}
+}

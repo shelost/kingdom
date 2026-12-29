@@ -1,0 +1,38 @@
+{
+	"id": "flower-laugh",
+	"name": "Laughing-Baffling",
+	"korean": "웃음웃을꽃",
+	"title": "A flower for the living",
+	"entity": "flower",
+	"flowerKind": "curse",
+	"color": "#f6c43c",
+	"kingdom": "tamla",
+	"avatar": "/flower_laughing.png",
+	"tagline": "They laugh until they cannot stand.",
+	"nature": "웃음웃을꽃, also 웃음꽃 / 웃웃을꽃. Gold, and the petal tips burn. Made to give joy to those in despair; shown hard, a house that smells it cannot stop laughing. Blood comes with some of the laughs. Hallakgungi’s first card against the magistrate.",
+	"objectImage": "/flower_laughing.png",
+	"aliases": [
+		"Laughing-Baffling",
+		"웃음웃을꽃",
+		"웃음꽃",
+		"웃웃을꽃",
+		"웃음 웃을 꽃"
+	],
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/flower_laughing.png"
+			],
+			"names": [
+				"Laughing-Baffling",
+				"웃음웃을꽃",
+				"laugh",
+				"Laughing-Baffling",
+				"웃음웃을꽃",
+				"웃음꽃",
+				"웃웃을꽃",
+				"웃음 웃을 꽃"
+			]
+		}
+	}
+}

@@ -1,0 +1,22 @@
+{
+	"id": "eummo",
+	"name": "Ummo",
+	"korean": "음모",
+	"hanja": "陰牟",
+	"kingdom": "goguryeo",
+	"gender": "m",
+	"avatar": "/ch_ummo.png",
+	"tagline": "The landlord who worked a prince and never asked the name.",
+	"quote": "Throw until they stop. Then throw more.",
+	"arc": "A man of Susilchon. He takes Ulbul as hired labour, does not know who, and works him: frogs silenced with tiles at night, wood all day, no pause. After a year the boy leaves. Years later a chest of dead frogs lands on Ummo’s step. He still does not know the name.",
+	"voice": "A landlord who thinks rest is theft and talk is theft. Short orders, no curiosity that costs him. Korean: rough 반말 to hired hands.",
+	"aliases": [
+		"Ummo",
+		"Eummo",
+		"음모",
+		"陰牟"
+	],
+	"meta": {
+		"hue": "#6b5a48"
+	}
+}

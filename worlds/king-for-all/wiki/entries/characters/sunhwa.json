@@ -1,0 +1,79 @@
+{
+	"id": "sunhwa",
+	"name": "Princess Sunhwa",
+	"korean": "선화공주",
+	"hanja": "善花公主",
+	"tags": [
+		"gen-i"
+	],
+	"kingdom": "silla",
+	"born": 580,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "f",
+	"avatar": "/ch_sunhwa.png",
+	"tagline": "Euija’s mother — the Silla princess the Baekje houses never forgave.",
+	"quote": "A princess can still be a rumor.",
+	"arc": "Daughter of Jinpyung; the Samguk yusa remembers her as the princess Sudong’s song fetched across the river. In this chronicle she is Euija’s mother — Silla blood on a Baekje prince — and that is why the eight houses prefer Queen Satek’s younger son Gyogi, and why Euija waits until thirty for a title that should have been his at twenty.",
+	"voice": "Eldest, already halfway out the door. Teases without raising her voice. Korean: 반말 to her sisters, 해요체 to her father that sounds like she has already left.",
+	"events": [
+		{
+			"year": 600,
+			"label": "Legend: Sudong’s song reaches her at the well."
+		},
+		{
+			"year": 601,
+			"label": "Marries King Mu of Baekje in the chronicle’s telling."
+		},
+		{
+			"year": 602,
+			"label": "Bears Euija — the Silla-blooded heir the Satek sleeve will not prefer."
+		}
+	],
+	"aliases": [
+		"Princess Sunhwa",
+		"Princess Seonhwa",
+		"Sunhwa",
+		"Seonhwa",
+		"善花公主",
+		"Euija’s mother"
+	],
+	"clan": "clan-gyeongju-kim",
+	"clans": [
+		"clan-buyeo"
+	],
+	"clanBy": {
+		"clan-buyeo": "marriage"
+	},
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "jinpyung",
+			"role": "Father"
+		},
+		{
+			"id": "maya",
+			"role": "Mother"
+		},
+		{
+			"id": "chunmyung",
+			"role": "Sister"
+		},
+		{
+			"id": "sunduk",
+			"role": "Sister"
+		},
+		{
+			"id": "kingmu",
+			"role": "Spouse"
+		},
+		{
+			"id": "euija",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#eeb8d2",
+		"beauty": 88
+	}
+}

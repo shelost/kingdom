@@ -1,0 +1,24 @@
+{
+	"id": "pyeongjun",
+	"name": "Pyeong Jun",
+	"korean": "평준",
+	"hanja": "平準",
+	"color": "#8a9a6a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Gyeongju. Father of Lady Heonmok.",
+	"aliases": [
+		"Pyeong Jun",
+		"평준",
+		"平準"
+	],
+	"seal": "平",
+	"hojokOrder": 7,
+	"clan": "Gyeongju Pyeong",
+	"meta": {
+		"role": "hojok"
+	}
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PEOPLE, CONCEPTS } from '$lib/people';
+import { byId } from '$lib/people';
 import { LEITMOTIFS } from '$lib/leitmotifs';
 import { GODS } from './gods';
 import { SAYINGS } from './sayings';
@@ -18,10 +18,9 @@ const run = (w: World, seconds: number, each?: () => void) => {
 };
 
 describe('the gods at the meeting', () => {
-	it('names and lines are the ones people.ts gives', () => {
-		const all = [...PEOPLE, ...CONCEPTS];
+	it('names and lines are the ones the wiki gives', () => {
 		for (const g of GODS) {
-			const p = all.find((x) => x.id === g.person);
+			const p = byId.get(g.person);
 			expect(p, g.person).toBeTruthy();
 			expect(g.name.en).toBe(p!.name);
 			expect(g.name.ko).toBe(p!.korean);

@@ -1,0 +1,29 @@
+{
+	"id": "nakrang",
+	"founded": -108,
+	"fell": 32,
+	"name": "Nakrang",
+	"korean": "낙랑",
+	"hanja": "樂浪",
+	"x": 257,
+	"y": 462,
+	"kind": "city",
+	"side": "goguryeo",
+	"title": "The commandery Hodong unseats",
+	"blurb": "樂浪 — music and waves. A Han commandery on the Daedong that still had a king when Prince Hodong married its princess. She smashed the self-sounding drum. Goguryeo rode in.",
+	"arc": "The name is two characters a reader can feel: 樂 joy/music, 浪 waves. The place is a roof between Han and Goguryeo. Hodong’s marriage opens it from inside. The princess dies for the drum. The country does not keep its name long after.",
+	"events": [
+		{
+			"year": 32,
+			"label": "Hodong’s princess smashes the drum; Goguryeo takes Nakrang."
+		}
+	],
+	"aliases": [
+		"Nakrang",
+		"낙랑",
+		"樂浪",
+		"Lelang",
+		"Nangnang",
+		"Naklang"
+	]
+}

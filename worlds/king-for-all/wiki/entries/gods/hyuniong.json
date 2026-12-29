@@ -1,0 +1,50 @@
+{
+	"id": "hyuniong",
+	"name": "Hyuniong",
+	"korean": "현의옹",
+	"hanja": "懸衣翁",
+	"title": "Clothes-Weighing Grandfather",
+	"entity": "god",
+	"realm": {
+		"en": "The weighing tree · before the bench",
+		"ko": "의령수 · 심판 전"
+	},
+	"godTier": "III",
+	"kingdom": "underworld",
+	"gender": "m",
+	"avatar": "/ch_hyuniong.png",
+	"tagline": "Hangs the torn clothes on a tree and weighs the life by the cloth.",
+	"quote": "The tree knows. I only read it.",
+	"arc": "He keeps the tree beside Taripa’s hands. A heavy coat is not a heavy life. He told Kangrim so on the near bank, before the river, while the man was still breathing, and the branch had nothing of his to hold yet.",
+	"nature": "현의옹. Grandfather at the weighing tree beside Taripa. He hangs what she has torn and reads the life off the branch. Quiet, exact, introverted. He does not sentence. He hands the weight to Yumla. A heavy coat is not a heavy life. He told Kangrim that the first time the man came through still wearing his own.",
+	"voice": "Few words, and those about weight. Korean: elder 반말, slower than his wife.",
+	"events": [
+		{
+			"label": "Weighs the clothes on the tree, before the judge."
+		}
+	],
+	"aliases": [
+		"Hyuniong",
+		"현의옹",
+		"懸衣翁",
+		"Clothes-Weighing Grandfather",
+		"the clothes grandfather"
+	],
+	"epithet": "The Clothes-Weighing Grandfather",
+	"family": [
+		{
+			"id": "taripa",
+			"role": "Wife"
+		}
+	],
+	"meta": {
+		"post": {
+			"dept": "jeosung",
+			"grade": 6,
+			"role": {
+				"en": "Elder · Clothes-Weighing",
+				"ko": "노옹 · 옷 달기"
+			}
+		}
+	}
+}

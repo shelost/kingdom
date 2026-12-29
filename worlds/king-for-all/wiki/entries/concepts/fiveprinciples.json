@@ -1,0 +1,19 @@
+{
+	"id": "fiveprinciples",
+	"name": "The Five Precepts",
+	"korean": "세속오계",
+	"hanja": "世俗五戒",
+	"title": "The Hwarang code",
+	"entity": "concept",
+	"conceptKind": "idea",
+	"ideaFaith": "buddhism",
+	"ideaBook": "kfa",
+	"kingdom": "silla",
+	"avatar": "/cpt_fiveprinciples.jpg",
+	"tagline": "Loyalty, filial duty, faith between friends, no retreat, and mercy in killing.",
+	"arc": "Five lines that read as virtues and function as a machine for producing dead teenagers. 임전무퇴 — never retreat — is the one the story keeps returning to: it is why Gwanchang rides back, why Gyebek kills his family, and why Baekje fights a war it has already lost.",
+	"aliases": [
+		"Five Precepts",
+		"Five Principles"
+	]
+}

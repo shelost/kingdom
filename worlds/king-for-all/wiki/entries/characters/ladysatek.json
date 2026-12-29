@@ -1,0 +1,51 @@
+{
+	"id": "ladysatek",
+	"name": "Lady Satek",
+	"korean": "사택한아",
+	"hanja": "沙宅翰娥",
+	"orgs": [
+		"eightclans",
+		"ministersassembly"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"gender": "f",
+	"avatar": "/ch_satek_lady.png",
+	"tagline": "Harbour pride in a red sleeve — the feud’s sharpest niece.",
+	"quote": "Our berth. Your apology. In that order.",
+	"arc": "Fictional counterpart to Lady Yunbi on the Satek side — featured in the Euija-era street wars opposite Yunbi Hana. Turns over carts with Sondung, trades insults across the west bridge, and still shows up when Elder Satek needs a face the Assembly cannot pretend is furniture.",
+	"nature": "Younger-house Satek: not the queen-consort sleeve, not the Prime Minister’s seal — the niece who keeps score on the wharf. Sharp tongue, faster memory.",
+	"binyeo": "Wharf-iron binyeo — berth-nail metal, no court pearl.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Feud with Lady Yunbi over a west-bridge cart."
+		},
+		{
+			"year": 655,
+			"label": "Watches the chairs empty; keeps the house ledger anyway."
+		}
+	],
+	"career": [
+		{
+			"title": "Junior Minister",
+			"korean": "달솔",
+			"hanja": "達率",
+			"org": "ministersassembly",
+			"from": 632,
+			"to": 655
+		}
+	],
+	"aliases": [
+		"Lady Satek",
+		"Satek Hana",
+		"사택한아",
+		"沙宅翰娥"
+	],
+	"clan": "clan-satek",
+	"meta": {
+		"hue": "#d9b45e"
+	}
+}

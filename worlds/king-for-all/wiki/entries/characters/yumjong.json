@@ -1,0 +1,35 @@
+{
+	"id": "yumjong",
+	"name": "Yumjong",
+	"korean": "염종",
+	"hanja": "染宗",
+	"orgs": [
+		"harmonycouncil"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"died": 647,
+	"gender": "m",
+	"avatar": "/ch_yumjong.png",
+	"tagline": "Bidam’s fellow conspirator at the Fortress of Radiance — the quieter name on the banner.",
+	"quote": "Rebellion needs two names. Be the quieter one.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Taken on the east road on Chunchu’s order, questioned in a cellar, and sent back to Radiance."
+		},
+		{
+			"year": 647,
+			"label": "On the eighth night disobeys Bidam, waylays Yushin at the outer ditch, and dies on his sword."
+		}
+	],
+	"aliases": [
+		"Yumjong",
+		"Yeomjong"
+	],
+	"meta": {
+		"hue": "#8a68c9"
+	}
+}

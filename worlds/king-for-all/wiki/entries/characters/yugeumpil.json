@@ -1,0 +1,31 @@
+{
+	"id": "yugeumpil",
+	"name": "Yu Gumpil",
+	"korean": "유금필",
+	"hanja": "庾黔弼",
+	"title": "General",
+	"color": "#6a7a4a",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"avatar": "/ch_yu_gumpil.png",
+	"poster": "/cover_yu_gum_pil.png",
+	"tagline": "One of the generals, and father of Lady Dongyangwon. The surname is 庾.",
+	"aliases": [
+		"Yu Gumpil",
+		"Yu Geum-pil",
+		"Yu Geumpil",
+		"Yu Gum-pil",
+		"유금필",
+		"庾黔弼"
+	],
+	"seal": "庾",
+	"hojokOrder": 9,
+	"clan": "Pyeongju Yu",
+	"meta": {
+		"role": "hojok",
+		"power": 78
+	}
+}

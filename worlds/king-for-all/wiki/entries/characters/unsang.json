@@ -1,0 +1,40 @@
+{
+	"id": "unsang",
+	"name": "Unsang",
+	"korean": "은상",
+	"hanja": "殷相",
+	"title": "General of Baekje",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"gender": "m",
+	"tagline": "Took seven forts. Lost them to a rumour.",
+	"quote": "Then we keep the seven we have.",
+	"nature": "A Baekje field general who can take a hill and cannot sit on a rumour. At Dosal he has seven forts and a dust-cloud that will not stop. He chooses the forts he already holds. Silla takes them back in a morning.",
+	"voice": "Frontier Baekje. Short questions. He does not argue with a count he cannot see. Korean: 하오체 to his scouts, 합쇼체 if a king is in the room.",
+	"events": [
+		{
+			"year": 649,
+			"label": "Takes seven Silla forts including Seokto; withdraws from Dosalseong when Yushin’s false reinforcements arrive; loses the seven the next morning."
+		}
+	],
+	"career": [
+		{
+			"title": "General",
+			"korean": "장군",
+			"hanja": "將軍",
+			"from": 649
+		}
+	],
+	"aliases": [
+		"Unsang",
+		"은상",
+		"殷相"
+	],
+	"meta": {
+		"hue": "#c4a35a",
+		"power": 74,
+		"beautyEstimate": 55
+	}
+}

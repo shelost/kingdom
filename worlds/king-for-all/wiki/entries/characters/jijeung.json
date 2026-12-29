@@ -1,0 +1,49 @@
+{
+	"id": "jijeung",
+	"name": "King Jijeung",
+	"korean": "지증왕",
+	"hanja": "智證王",
+	"title": "22nd sovereign of Silla",
+	"kingdom": "silla",
+	"died": 514,
+	"gender": "m",
+	"tagline": "The king who named the country Silla, and left the crown on a brother’s line.",
+	"voice": "Short, reforming. Korean: royal 하게체.",
+	"career": [
+		{
+			"title": "King",
+			"korean": "지증왕",
+			"hanja": "智證王",
+			"org": "clan-gyeongju-kim",
+			"from": 500
+		}
+	],
+	"aliases": [
+		"King Jijeung",
+		"Jijeung",
+		"Jijung",
+		"지증",
+		"지증왕",
+		"智證王",
+		"King Jijung"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "yeonje",
+			"role": "Wife"
+		},
+		{
+			"id": "beopheung",
+			"role": "Son"
+		},
+		{
+			"id": "ipjong",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"seat": 22
+	}
+}

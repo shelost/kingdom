@@ -1,0 +1,140 @@
+{
+	"id": "pung",
+	"name": "Prince Pung",
+	"korean": "부여풍",
+	"hanja": "扶餘豐",
+	"title": "King Pungjang of the Baekje Restoration Army",
+	"orgs": [
+		"eightclans",
+		"restorationarmy"
+	],
+	"groups": [
+		"fiveprinces",
+		"brafounders"
+	],
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "baekje",
+	"born": 624,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_pung.png",
+	"poster": "/temp/poster_pung.jpg",
+	"tagline": "“Blood remembers a country that forgot your face.”",
+	"quote": "Chunchu, you wretch… how dare you, to His Majesty…!",
+	"firstLine": {
+		"en": "Low ground it may be — but why should we not move?",
+		"ko": "낮은 땅일지언정 — 어찌 옮기지 않겠는가?"
+	},
+	"lastLine": {
+		"en": "Chunchu, you wretch… how dare you, to His Majesty…!",
+		"ko": "춘추 놈… 감히 폐하께…!"
+	},
+	"arc": "Fifth of Euija’s five important princes (of fifty-odd). Seated among the sons over the Eight Clans, Mokli-maternal enough to make an eastern berth feel like destiny, then parked in the East long enough to forget Sabi’s smell. Returns as the only usable prince for the Baekje Restoration Army — crowned Pungjang over a ragtag host that is mostly not Eight-Clan. Executes Boksin, trusts too many sails, and meets Yung as an enemy at the White River: brothers who chose opposite salvations.",
+	"nature": "Exile polish over Baekje panic. Mother’s house whispers Mokli — timber, eastern berths, a clan that already looks across the water — before the court parks him in the East. Desire: to be more than a souvenir. Wound: the country that shipped him out and only wanted him back as a flag.",
+	"voice": "Formal, slightly foreign-accented royal speech, brittle when contradicted.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Sent east as a child, with his handwriting and his mother’s warning."
+		},
+		{
+			"year": 647,
+			"label": "Hosts Chunchu at the eastern court, then puts him on a boat before dawn."
+		},
+		{
+			"year": 655,
+			"label": "Seated over emptied clan chairs with the other sons."
+		},
+		{
+			"year": 661,
+			"label": "Returns from the East; crowned by the BRA."
+		},
+		{
+			"year": 663,
+			"label": "Executes Boksin; loses everything at the White River opposite Yung."
+		}
+	],
+	"career": [
+		{
+			"title": "Prince of Baekje",
+			"korean": "왕자",
+			"org": "nation-baekje",
+			"from": 655,
+			"to": 661
+		},
+		{
+			"title": "King Pungjang",
+			"korean": "풍장왕",
+			"hanja": "豐章王",
+			"org": "restorationarmy",
+			"from": 661,
+			"to": 663
+		}
+	],
+	"stages": [
+		{
+			"id": "prince",
+			"until": 661,
+			"name": "Prince Pung",
+			"korean": "부여풍",
+			"hanja": "扶餘豐",
+			"title": "Prince of Baekje",
+			"label": "As Prince Pung",
+			"avatar": "/ch_pung.png"
+		},
+		{
+			"id": "king",
+			"from": 661,
+			"name": "King Pungjang",
+			"korean": "풍장왕",
+			"hanja": "豐章王",
+			"title": "King Pungjang of the Baekje Restoration Army",
+			"label": "As King Pungjang",
+			"avatar": "/ch_pungjang.png"
+		}
+	],
+	"aliases": [
+		"King Pungjang",
+		"Prince Pung",
+		"Pung",
+		"Pungjang"
+	],
+	"epithet": "The 32nd",
+	"clan": "clan-buyeo",
+	"clans": [
+		"clan-mokli"
+	],
+	"clanBy": {
+		"clan-mokli": "blood"
+	},
+	"family": [
+		{
+			"id": "euija",
+			"role": "Father"
+		},
+		{
+			"id": "yung",
+			"role": "Brother"
+		},
+		{
+			"id": "tae",
+			"role": "Brother"
+		},
+		{
+			"id": "hyo",
+			"role": "Brother"
+		},
+		{
+			"id": "yun",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#e6c76a",
+		"seat": 32,
+		"beautyEstimate": 80
+	}
+}

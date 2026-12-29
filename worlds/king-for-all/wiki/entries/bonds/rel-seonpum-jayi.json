@@ -1,0 +1,36 @@
+{
+	"id": "rel-seonpum-jayi",
+	"name": "Sunpum & Jahee",
+	"korean": "선품 · 자희",
+	"title": "Harbour father, tide daughter",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"tagline": "Ocean Trade raises the girl who corrects a prince’s sums.",
+	"arc": "Kim Sunpum’s ledgers are Jahee’s childhood. When Bupmin posts to the quay, he marries into the harbour before he marries into bone rank. The court later names her Queen Jayi.",
+	"events": [
+		{
+			"year": 644,
+			"label": "Bupmin meets Jahee under Sunpum’s roof of accounts."
+		}
+	],
+	"aliases": [
+		"Seonpum & Jahee",
+		"Jahee & Seonpum",
+		"Seonpum & Jayi",
+		"Jayi & Seonpum"
+	],
+	"between": [
+		"seonpum",
+		"jayi"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"summary": {
+		"en": "Harbour Father",
+		"ko": "항구의 아버지"
+	},
+	"placeId": "eastern_harbor",
+	"meta": {
+		"hue": "#e8a0bf"
+	}
+}

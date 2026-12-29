@@ -1,0 +1,30 @@
+{
+	"id": "siljik",
+	"founded": -50,
+	"fell": 104,
+	"name": "Straight Vale",
+	"korean": "실직",
+	"hanja": "悉直",
+	"x": 398,
+	"y": 534,
+	"kind": "city",
+	"side": "silla",
+	"title": "悉直 — all-straight gorge, Gaya and Silla both",
+	"blurb": "悉直谷. 直 is straight. An east-coast vale that asks Suro to judge, then bows to Silla so it will not be next. Later a Silla district on the Samcheok shore.",
+	"arc": "Straight Vale sits between Gaya’s judgement and Silla’s appetite. It fights Sound Kingdom over a border, takes Suro’s word, and surrenders to Pasa when the word does not hold. Both kingdoms can claim it. The book has claimed neither yet.",
+	"events": [
+		{
+			"year": 104,
+			"label": "Surrenders to Silla after Sound Kingdom falls."
+		}
+	],
+	"aliases": [
+		"Straight Vale",
+		"실직",
+		"悉直",
+		"실직곡",
+		"悉直谷",
+		"Siljik",
+		"Siljikgok"
+	]
+}

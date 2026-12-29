@@ -1,0 +1,16 @@
+{
+	"id": "baegam",
+	"founded": 404,
+	"name": "White Rock",
+	"korean": "백암성",
+	"x": 163,
+	"y": 336,
+	"kind": "city",
+	"side": "goguryeo",
+	"blurb": "A cliff fort east of Yodong. Yeon’s riders break out and put a spear in the Western general’s waist; the fort’s lord opens the gate anyway.",
+	"aliases": [
+		"White Rock",
+		"White Rock Fortress",
+		"백암성"
+	]
+}

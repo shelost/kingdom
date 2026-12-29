@@ -1,0 +1,24 @@
+{
+	"id": "ganggiju",
+	"name": "Gang Gi-ju",
+	"korean": "강기주",
+	"hanja": "康起珠",
+	"color": "#a89868",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Father of Lady Sinju.",
+	"aliases": [
+		"Gang Giju",
+		"강기주",
+		"康起珠"
+	],
+	"seal": "康",
+	"hojokOrder": 22,
+	"clan": "Seonju Gang",
+	"meta": {
+		"role": "hojok"
+	}
+}

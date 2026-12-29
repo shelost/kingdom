@@ -1,0 +1,92 @@
+{
+	"id": "hwanung",
+	"name": "Hwanung",
+	"korean": "환웅",
+	"hanja": "桓雄",
+	"title": "Son of Heaven",
+	"entity": "god",
+	"orgs": [
+		"four_divisions"
+	],
+	"groups": [
+		"musokgods"
+	],
+	"realm": {
+		"en": "Heaven’s descent",
+		"ko": "천강"
+	},
+	"godTier": "II",
+	"kingdom": "joseon",
+	"gender": "m",
+	"avatar": "/ch_hwanung.png",
+	"poster": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_hwanung.jpg?v=1794202870562",
+	"tagline": "Sent down to farm a kingdom, and stopped at the birch.",
+	"quote": "I don't know where I put the seal.",
+	"arc": "Son of Heaven — the Creator’s heir. He asks to go down as an ordinary man, not to rule a realm, and picks one hill, Taebek. Hannim is reluctant until the retired Heaven–Earth King speaks for him, then sends him. Three seals go with him, and the three Elemental Sages he made in Hanul — wind, rain and clouds. The gravity of the descent is the story: heaven’s word made flesh among garlic, mugwort, and a woman who used to be a bear. Their son Dangun inherits the mandate as earthly steward. Island banter still asks what mortals did with that son.",
+	"voice": "Heaven’s son, shy and formal with Ungnyeo: short 하오체 sentences that slip into 반말 when he is flustered.",
+	"events": [
+		{
+			"label": "Makes the three Elemental Sages in Hanul: Baram the wind, Bí the rain, Gurum the clouds."
+		},
+		{
+			"label": "Marries Ungnyeo under the sacred tree; fathers Dangun."
+		}
+	],
+	"career": [
+		{
+			"title": "Son of Heaven",
+			"korean": "환웅",
+			"hanja": "桓雄",
+			"org": "four_divisions"
+		}
+	],
+	"aliases": [
+		"Hwanung",
+		"Son of Heaven",
+		"천자"
+	],
+	"family": [
+		{
+			"id": "hwanin",
+			"role": "Father"
+		},
+		{
+			"id": "ungnyeo",
+			"role": "Wife"
+		},
+		{
+			"id": "dangun",
+			"role": "Son"
+		},
+		{
+			"id": "pungbaek",
+			"role": "Creation"
+		},
+		{
+			"id": "usa",
+			"role": "Creation"
+		},
+		{
+			"id": "unsa",
+			"role": "Creation"
+		}
+	],
+	"chart": {
+		"x": 40,
+		"y": 760
+	},
+	"meta": {
+		"hue": "#d4b86a",
+		"domain": "sky",
+		"court": "heaven",
+		"mark": "子",
+		"post": {
+			"dept": "hanul",
+			"grade": "S",
+			"role": {
+				"en": "Heir · Envoy to Taebek",
+				"ko": "태자 · 태백 파견"
+			}
+		}
+	}
+}

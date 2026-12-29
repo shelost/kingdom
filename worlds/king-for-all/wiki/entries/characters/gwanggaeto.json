@@ -1,0 +1,71 @@
+{
+	"id": "gwanggaeto",
+	"name": "King Gwanggeto",
+	"korean": "광개토왕",
+	"hanja": "廣開土王",
+	"groups": [
+		"greatheroes"
+	],
+	"tags": [
+		"legends"
+	],
+	"kingdom": "goguryeo",
+	"born": 374,
+	"died": 413,
+	"gender": "m",
+	"avatar": "/ch_gwanggaeto.png",
+	"poster": "/temp/poster_gwanggaeto.jpg",
+	"tagline": "Sixty-four fortresses, and a stele to list them.",
+	"quote": "Expand until the stele runs out of space.",
+	"voice": "Short orders. Counts rivers, not tents. Softens only when someone writes servant. Korean: royal 하게체, 반말 to riders.",
+	"events": [
+		{
+			"year": 391,
+			"label": "Takes the throne at eighteen."
+		},
+		{
+			"year": 395,
+			"label": "Takes the Khitan tents on a frozen river."
+		},
+		{
+			"year": 396,
+			"label": "Opens the western gates."
+		},
+		{
+			"year": 400,
+			"label": "Rescues Silla from the East with fifty thousand riders. Takes two princes as rent."
+		},
+		{
+			"year": 413,
+			"label": "Dies at thirty-nine."
+		}
+	],
+	"career": [
+		{
+			"title": "King",
+			"korean": "태왕",
+			"hanja": "太王",
+			"org": "nation-goguryeo",
+			"from": 391,
+			"to": 413
+		}
+	],
+	"aliases": [
+		"Gwanggaeto",
+		"Gwanggeto",
+		"Gwanggeto the Great",
+		"광개토대왕",
+		"廣開土大王"
+	],
+	"epithet": "The Conqueror",
+	"family": [
+		{
+			"id": "jumong",
+			"role": "Ancestor"
+		}
+	],
+	"meta": {
+		"hue": "#e0442e",
+		"seat": 19
+	}
+}

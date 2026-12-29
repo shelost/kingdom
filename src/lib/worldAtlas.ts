@@ -13,7 +13,7 @@ import { CHART_NODES } from '$lib/relations';
 import { IMAGES as RESEARCH_IMAGES } from '$lib/research';
 import { SCENES } from '$lib/scenes';
 import { chapters } from '$lib/storyWithImages';
-import { SWORD_DEFS } from '$lib/swords';
+import BLADES from '$world/wiki/by/blades';
 import { kindOf, WIKI_KINDS, WIKI_TOTAL } from '$lib/wiki';
 import { wikiBookCount, type WikiBookId } from '$lib/wikiBooks';
 
@@ -82,7 +82,10 @@ export const WORLD_STILLS = stillsWithArt();
 export const WORLD_PLACES = Object.values(PLACES).filter((p) => p.kind !== 'room').length;
 export const WORLD_ROOMS = Object.values(PLACES).filter((p) => p.kind === 'room').length;
 export const WORLD_BATTLES = Object.keys(BATTLES).length;
-export const WORLD_SWORDS = SWORD_DEFS.length;
+/** Named swords; blades that share one page count one by one. */
+export const WORLD_SWORDS =
+	PROFILES.filter((p) => p.entity === 'sword').length +
+	Object.values(BLADES as Record<string, unknown[]>).reduce((n, set) => n + set.length - 1, 0);
 export const WORLD_SCENES = SCENES.length;
 export const WORLD_MOTIFS = Object.keys(LEITMOTIFS).length;
 export const WORLD_RESEARCH = RESEARCH_IMAGES.length;

@@ -1,0 +1,66 @@
+{
+	"id": "kimi",
+	"name": "Kimi",
+	"korean": "기미",
+	"hanja": "岐味",
+	"title": "Naejwapyŏng (내좌평)",
+	"orgs": [
+		"ministersassembly",
+		"eightclans"
+	],
+	"color": "#d4d0c8",
+	"kingdom": "baekje",
+	"born": 605,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_kimi.png",
+	"stills": [
+		"/temp/worm-kimi-ecu.jpg",
+		"/temp/worm-fb-kimi.jpg",
+		"/temp/emo-gyogi-kimi-ear.jpg",
+		"/temp/emo-gyogi-kimi-exile.jpg"
+	],
+	"tagline": "Gyogi’s ear in the Assembly — white hair, red silk, and the numbers that keep a favourite favourite.",
+	"quote": "A prince who counts his own votes has already lost.",
+	"arc": "Confidant and Naejwapyŏng to Prince Gyogi through the succession fight. When Euija takes the throne, the Nihon Shoki pairs him with Gyogi in the island exile — the ear goes with the favourite.",
+	"nature": "The Satek calculator beside the Satek prince. White hair young — the portrait’s signature — and a habit of smiling while he moves chairs. Euija learns to hate the smile before he hates the brother.",
+	"voice": "Soft, precise, almost amused. He never argues the throne out loud; he rearranges who sits where until the vote has already happened. Korean: silky 하오체 in hall, 반말 to Gyogi alone.",
+	"events": [
+		{
+			"year": 640,
+			"label": "Naejwapyŏng; keeps Gyogi’s sleeve warm in the Ministers’ Assembly."
+		},
+		{
+			"year": 642,
+			"label": "Exiled with Gyogi and forty Satek men; goes to Japan."
+		}
+	],
+	"career": [
+		{
+			"title": "Naejwapyŏng",
+			"korean": "내좌평",
+			"hanja": "內佐平",
+			"org": "ministersassembly",
+			"from": 632,
+			"to": 642
+		}
+	],
+	"aliases": [
+		"Kimi",
+		"Naejwapyŏng Kimi",
+		"기미",
+		"岐味",
+		"내좌평 기미"
+	],
+	"clan": "clan-satek",
+	"family": [
+		{
+			"id": "gyogi",
+			"role": "Prince"
+		}
+	],
+	"meta": {
+		"beautyEstimate": 86
+	}
+}

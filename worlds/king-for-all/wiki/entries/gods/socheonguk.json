@@ -1,0 +1,33 @@
+{
+	"id": "socheonguk",
+	"name": "Socheon-guk",
+	"korean": "소천국",
+	"title": "God of the hunt",
+	"entity": "god",
+	"realm": {
+		"en": "Hunt",
+		"ko": "사냥"
+	},
+	"godTier": "IV",
+	"kingdom": "tamla",
+	"gender": "m",
+	"avatar": "/ch_socheonguk.png",
+	"tagline": "Ate the plough ox. Then ate somebody else’s.",
+	"quote": "Hunt first. Apologize never.",
+	"aliases": [
+		"Socheon-guk",
+		"Socheonguk"
+	],
+	"meta": {
+		"hue": "#a16207",
+		"domain": "living",
+		"post": {
+			"dept": "isung",
+			"grade": 8,
+			"role": {
+				"en": "Keeper of the Hunt",
+				"ko": "사냥 담당"
+			}
+		}
+	}
+}

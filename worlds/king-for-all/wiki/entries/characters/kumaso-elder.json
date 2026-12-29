@@ -1,0 +1,21 @@
+{
+	"id": "kumaso-elder",
+	"name": "The Bear",
+	"korean": "구마소 어른",
+	"kingdom": "yamato",
+	"gender": "m",
+	"tagline": "Votes for fire. The green wood refuses him.",
+	"quote": "Apuy.",
+	"arc": "An elder of a bear house that still shares the south coast with the falcon people. He sees a blue smear on the sky and a man the sea dropped, and he reaches for the old answer.",
+	"voice": "The same south tongue as the falcon houses. One word, and he means the pile.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Piles green wood for a foreigner. The wood will not catch."
+		}
+	],
+	"aliases": [
+		"The Bear",
+		"구마소 어른"
+	]
+}

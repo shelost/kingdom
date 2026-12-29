@@ -1,0 +1,30 @@
+{
+	"id": "living_world",
+	"name": "Living World",
+	"korean": "이승",
+	"x": 298,
+	"y": 420,
+	"kind": "realm",
+	"side": "other",
+	"offMap": true,
+	"title": "Land of the Living",
+	"blurb": "Little Star’s realm — warm, badly governed, and the side he cheated for.",
+	"arc": "이승 is one court of 삼계 under Hannim’s heaven. After Heaven–Earth King retired, the twins wagered flowers; Little Star swapped blooms and took the warm side — which is why thieves and bad hours live under his small law. Ibiga, Haemosu, and Samsin tend sky, sun, and birth here. Not Tamla the island and not a Samhan map.",
+	"sobriquets": [
+		"Land of the Living",
+		"이승"
+	],
+	"aliases": [
+		"Living World",
+		"the living world",
+		"Land of the Living",
+		"이승",
+		"Isung"
+	],
+	"wiki": {
+		"color": "#C94040",
+		"meta": {
+			"hue": "#C94040"
+		}
+	}
+}

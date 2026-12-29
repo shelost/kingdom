@@ -1,0 +1,43 @@
+{
+	"id": "nation-later-baekje",
+	"name": "Later Baekje",
+	"korean": "후백제",
+	"hanja": "後百濟",
+	"title": "The old name, worn again",
+	"entity": "nation",
+	"groups": [
+		"samhan"
+	],
+	"kingdom": "laterbaekje",
+	"born": 900,
+	"died": 936,
+	"tagline": "Kyun Hwon calls the southwest Baekje, and for thirty-six years the name answers.",
+	"arc": "He founds it in 900. For a while the road north of the Nakdong is his. In 936 his own son meets Wang Gun at Illicheon, and the kingdom ends on that field.",
+	"nature": "Kyun Hwon takes the southwest and hangs the old name on it. Wansan is the capital. The banner is yellow, and the dragon in the ring is his.",
+	"events": [
+		{
+			"year": 900,
+			"label": "Wansan — he calls the kingdom Baekje"
+		},
+		{
+			"year": 927,
+			"label": "The southwest is his, up to the old Silla road"
+		},
+		{
+			"year": 936,
+			"label": "Illicheon — the kingdom ends"
+		}
+	],
+	"aliases": [
+		"Hubaekje",
+		"New Baekje",
+		"후백제",
+		"後百濟"
+	],
+	"sobriquets": [
+		"Hubaekje",
+		"New Baekje"
+	],
+	"ideology": "A restored throne",
+	"ideologyNote": "Wansan is the capital. The claim is the old Baekje crown."
+}

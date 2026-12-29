@@ -1,0 +1,19 @@
+{
+	"id": "sillaveteran",
+	"name": "Old Soldier",
+	"korean": "늙은 병사",
+	"tags": [
+		"gen-i"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Has marched behind three kings and one very angry father.",
+	"voice": "A grizzled Silla foot soldier who talks down to young Hwarang and enjoys it: slow, dramatic, every pause a lesson. Korean: Gyungsang 반말 (-제, -데이, 마).",
+	"aliases": [
+		"Old Soldier",
+		"Silla veteran"
+	],
+	"meta": {
+		"hue": "#8a7a5a"
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"id": "yiwonhap",
+	"name": "Rhie Won",
+	"korean": "이원",
+	"hanja": "李元",
+	"color": "#8a7048",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Hapcheon. Father of Lady Hudaeryang.",
+	"aliases": [
+		"Yi Won",
+		"이원",
+		"李元"
+	],
+	"seal": "李",
+	"hojokOrder": 13,
+	"clan": "Hapju Rhie",
+	"meta": {
+		"role": "hojok"
+	}
+}

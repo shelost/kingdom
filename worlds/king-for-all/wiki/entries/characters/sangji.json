@@ -1,0 +1,59 @@
+{
+	"id": "sangji",
+	"name": "Hukchi Sangji",
+	"korean": "흑치상지",
+	"hanja": "黑齒常之",
+	"orgs": [
+		"restorationarmy"
+	],
+	"groups": [
+		"brafounders",
+		"traitors"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"born": 630,
+	"died": 689,
+	"gender": "m",
+	"avatar": "/ch_hukchi_sangji.png",
+	"tagline": "Held Imjon for the BRA — then won the West’s wars until the West invented a charge.",
+	"quote": "Black-tooth loyalty cuts both ways.",
+	"arc": "Rallied thirty thousand refugees at Imjon within ten days of Sabi’s fall — a BRA pillar who was never Satek or Yunbi enough for Sabi to have noticed him beforehand. When the army fractures he surrenders to the West and spends the rest of his life winning their steppe wars — until a slander he does not survive.",
+	"nature": "Frontier competence without Eight-Clan polish. Desire: a wall that holds. Wound: watching restoration eat itself.",
+	"voice": "Spare and soldierly, allergic to royal theatre.",
+	"events": [
+		{
+			"year": 660,
+			"label": "Raises Imjon Fortress against the occupation."
+		},
+		{
+			"year": 663,
+			"label": "Defects to the West as the BRA collapses."
+		},
+		{
+			"year": 689,
+			"label": "Dies imprisoned on a false charge in Luoyang."
+		}
+	],
+	"career": [
+		{
+			"title": "General of Imjon",
+			"korean": "장군",
+			"hanja": "將軍",
+			"org": "restorationarmy",
+			"from": 661,
+			"to": 663
+		}
+	],
+	"aliases": [
+		"Hukchi Sangji",
+		"Heukchi Sangji"
+	],
+	"meta": {
+		"hue": "#8a6b1f",
+		"power": 76,
+		"beautyEstimate": 58
+	}
+}

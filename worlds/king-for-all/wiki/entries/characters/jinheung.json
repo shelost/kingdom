@@ -1,0 +1,193 @@
+{
+	"id": "jinheung",
+	"name": "Kim Sumek",
+	"korean": "김심맥",
+	"hanja": "金深麥",
+	"title": "24th sovereign of Silla",
+	"groups": [
+		"buddhistvoices"
+	],
+	"color": "#2f6fd4",
+	"kingdom": "silla",
+	"born": 534,
+	"died": 576,
+	"gender": "m",
+	"avatar": "/ch_jinheung.png",
+	"poster": "/temp/poster_jinheung.jpg",
+	"tagline": "Sumek of the Sukhuljong house — the Cloud King who loved a Baekje girl, then ordered her father killed.",
+	"quote": "I was with her. I wasn’t even looking at the river.",
+	"arc": "Personal name Sumek (심맥), of the Sukhuljong house, same as his brother Suul. Temple name Jinhung. Crowned at six in a crown that did not fit. His brother kept the house; he kept the border. After Bald Mountain, King Sung gave him a daughter. He spent a year in her rooms and called it peace. Then Baekje marched, and he read the gift as a trick, and he made a slave cut the man who had been his friend. He finished Gaya afterward, because that is what he was for. When his eldest son died he shaved his head so the crown would have somewhere else to sit, and took the monk-name Dharma Cloud. The court kept calling him Majesty. He kept answering to the other thing.",
+	"voice": "Imperious and practical until he isn’t; he makes a cruelty sound like procedure, except once, in a ditch, when the procedure is a friend. Korean: royal 반말 and 하게체, slipping to 해요체 with Buyeo.",
+	"events": [
+		{
+			"year": 540,
+			"label": "Crowned at six. The crown is too big."
+		},
+		{
+			"year": 551,
+			"label": "Bald Mountain with King Sung; takes the Han; marries Sung’s daughter."
+		},
+		{
+			"year": 552,
+			"label": "A soft year. Suul keeps the house. And the river."
+		},
+		{
+			"year": 554,
+			"label": "Baekje marches. He orders King Sung killed, and does not watch it dry-eyed."
+		},
+		{
+			"year": 562,
+			"label": "Takes Great Gaya. Sadaham cuts the ropes."
+		},
+		{
+			"year": 568,
+			"label": "The four stones."
+		},
+		{
+			"year": 572,
+			"label": "Crown Prince Dongnyun dies. He takes the robe."
+		},
+		{
+			"year": 576,
+			"label": "Dies as Dharma Cloud. Saryun is left the chair."
+		}
+	],
+	"career": [
+		{
+			"title": "King",
+			"korean": "진흥왕",
+			"hanja": "眞興王",
+			"org": "clan-gyeongju-kim",
+			"from": 540
+		}
+	],
+	"stages": [
+		{
+			"id": "boy",
+			"until": 540,
+			"name": "Sumek",
+			"korean": "심맥",
+			"title": "Ipjong’s son",
+			"label": "Before the crown",
+			"avatar": "/ch_jinheung_young.png"
+		},
+		{
+			"id": "young",
+			"from": 540,
+			"until": 554,
+			"name": "King Jinhung",
+			"korean": "진흥왕",
+			"hanja": "眞興王",
+			"title": "24th sovereign of Silla",
+			"label": "The boy king",
+			"avatar": "/ch_jinheung_young.png"
+		},
+		{
+			"id": "king",
+			"from": 554,
+			"until": 572,
+			"name": "King Jinhung",
+			"korean": "진흥왕",
+			"hanja": "眞興王",
+			"title": "24th sovereign of Silla",
+			"label": "As King Jinhung",
+			"avatar": "/ch_jinheung.png"
+		},
+		{
+			"id": "court",
+			"lookOnly": true,
+			"name": "King Jinhung",
+			"korean": "진흥왕",
+			"hanja": "眞興王",
+			"title": "24th sovereign of Silla",
+			"label": "In the gold crown",
+			"avatar": "/ch_jinheung_king.png"
+		},
+		{
+			"id": "cloud",
+			"from": 572,
+			"name": "Dharma Cloud",
+			"korean": "법운",
+			"hanja": "法雲",
+			"title": "The Cloud King",
+			"label": "As Dharma Cloud",
+			"avatar": "/ch_jinheung_monk.png"
+		}
+	],
+	"aliases": [
+		"King Jinhung",
+		"Jinhung",
+		"Jinheung",
+		"Sumek",
+		"Sumekbu",
+		"Kim Sumekbu",
+		"심맥부",
+		"김심맥부",
+		"Kim Sumek",
+		"Sammaekjong",
+		"심맥",
+		"김심맥",
+		"삼맥종",
+		"숙흘종",
+		"the Cloud King",
+		"Cloud King",
+		"The Cloud King",
+		"구름왕",
+		"법운",
+		"진흥왕"
+	],
+	"sobriquets": [
+		"The Cloud King",
+		"the Cloud King",
+		"Cloud King",
+		"구름왕",
+		"법운",
+		"진흥왕"
+	],
+	"epithet": "The Cloud King",
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "ipjong",
+			"role": "Father"
+		},
+		{
+			"id": "jiso",
+			"role": "Mother"
+		},
+		{
+			"id": "sukhuljong",
+			"role": "Brother"
+		},
+		{
+			"id": "manho",
+			"role": "Sister"
+		},
+		{
+			"id": "sado",
+			"role": "Wife"
+		},
+		{
+			"id": "sobi",
+			"role": "Wife"
+		},
+		{
+			"id": "dongnyun",
+			"role": "Son"
+		},
+		{
+			"id": "jinji",
+			"role": "Son"
+		},
+		{
+			"id": "sukwon",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#2f6fd4",
+		"seat": 24,
+		"beautyEstimate": 75
+	}
+}

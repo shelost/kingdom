@@ -1,0 +1,56 @@
+{
+	"id": "chunnyun",
+	"name": "The Magistrate",
+	"korean": "천년장자",
+	"title": "Master of the thousand-year house",
+	"color": "#2a2a32",
+	"realm": {
+		"en": "The living world",
+		"ko": "이승"
+	},
+	"kingdom": "other",
+	"gender": "m",
+	"avatar": "/ch_chunnyun.png",
+	"tagline": "Bought a pregnant woman. Waited fifteen years. Fed her to crows.",
+	"quote": "After the child. I’m not a monster.",
+	"arc": "Buys Wonganghami on the third daughter’s advice. Explains his consent rule at a banquet. Lusts, trains until the grunts go ugly, waits for enthusiasm she will not give. Works mother and son as livestock. Sets the bloodhounds when the boy runs. Learns she secretly sent him to his father — kills her in anger with the training sword after she still will not give the west road; feeds her to the crows. Dies when Hallakgungi’s fighting flower turns his daughters’ hands on him.",
+	"nature": "Cheonnyeon Jangja — called only “the magistrate” in English. Handsome, fit, large-backed, soft-voiced confident smirk. Round-top gat. Owns the thousand-year house that buys Wonganghami. Banquets and dancing girls used to be enough; after her, every other woman is boring. Explains the rule to a dancer who asks: forced yes tastes like ash — she has to be enthusiastically onboard. Irredeemably horny; trains harder and grunts louder trying to burn it off; intrusive thoughts of her tight little body follow him through his own house. Trains every day with the ring-pommel sword he will later use to cut her apart. Keeps bloodhounds older than the roof. Listens to his third daughter. Dies mauled by his own daughters under the fighting flower.",
+	"voice": "Calm predator who thinks he is reasonable. Soft threats dressed as manners. Korean: 하오체 that curdles; never raises the volume, only the demand.",
+	"events": [
+		{
+			"label": "Buys Wonganghami and the unborn Hallakgungi."
+		},
+		{
+			"label": "Works them fifteen years. Kills her in anger for sending the boy to his father."
+		}
+	],
+	"aliases": [
+		"Chunnyun",
+		"천년",
+		"천년장자",
+		"Cheonnyeon Jangja",
+		"the magistrate",
+		"The Magistrate"
+	],
+	"family": [
+		{
+			"id": "beknyun",
+			"role": "Daughter"
+		},
+		{
+			"id": "swinyun",
+			"role": "Daughter"
+		},
+		{
+			"id": "sipnyun",
+			"role": "Daughter"
+		}
+	],
+	"meta": {
+		"hue": "#2a2a32",
+		"beautyEstimate": 94
+	},
+	"_notes": {
+		"meta.beautyEstimate": "the Magistrate: \"very attractive\", by his rules file"
+	}
+}

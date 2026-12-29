@@ -1,0 +1,79 @@
+{
+	"id": "bonerank",
+	"name": "The Bone Rank System",
+	"korean": "골품제",
+	"hanja": "骨品制",
+	"title": "Silla’s hereditary caste order",
+	"entity": "organization",
+	"orgChart": [
+		{
+			"id": "sunduk",
+			"role": "성골 · Sacred Bone",
+			"reportsTo": null
+		},
+		{
+			"id": "jinduk",
+			"role": "성골 · Sacred Bone",
+			"reportsTo": null
+		},
+		{
+			"id": "chunchu",
+			"role": "진골 · True Bone",
+			"reportsTo": "sunduk"
+		},
+		{
+			"id": "yushin",
+			"role": "진골 · True Bone",
+			"reportsTo": "sunduk"
+		},
+		{
+			"id": "munhee",
+			"role": "진골 · True Bone",
+			"reportsTo": "chunchu"
+		},
+		{
+			"id": "munmu",
+			"role": "진골 · True Bone",
+			"reportsTo": "chunchu"
+		},
+		{
+			"id": "pumsuk",
+			"role": "진골 · True Bone",
+			"reportsTo": "sunduk"
+		},
+		{
+			"id": "gotaso",
+			"role": "진골 · True Bone",
+			"reportsTo": "chunchu"
+		}
+	],
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/org_bonerank.jpg?v=1794205161825",
+	"tagline": "Birth decides everything — office, house width, and the colour of your robe.",
+	"arc": "Silla’s answer to who may rule: Sacred Bone, then True Bone (purple 자색 robes, councillor ranks 1–5 — including Pajinchan, 4th), then six head ranks — scarlet 비색 (6-dupum), blue 청색 (5-dupum), yellow 황색 (4-dupum and below). Colour is census, not fashion. True Bone begins as the Founding Six Elders’ descendant lines — Lee, Choi, Jung, Son, Bae, Sul — hereditary privilege above commoners; the egg-born king and dragon-born queen stay Sacred exception. It makes Dukman queen when Sacred Bone men run out; keeps Chunchu from the throne for decades; hands Daeya to purple Pumsuk while yellow sleeves die on the wall.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Only three Sacred Bone royals remain."
+		},
+		{
+			"year": 642,
+			"label": "Yellow-sleeve resentment and purple command meet at Daeya."
+		},
+		{
+			"year": 654,
+			"label": "The Sacred Bone line dies out; a True Bone takes the throne."
+		}
+	],
+	"aliases": [
+		"Bone Rank System",
+		"Bone Rank",
+		"골품제",
+		"골품",
+		"purple robe",
+		"자색",
+		"비색",
+		"청색",
+		"황색"
+	]
+}

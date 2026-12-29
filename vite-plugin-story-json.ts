@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import { world } from './vite-plugin-world.ts';
 import { chronicleHmrSkipArmed } from './src/lib/server/chronicleHmr.ts';
 
 const STORY = path.resolve('src/lib/data/story.json');
@@ -63,6 +64,7 @@ async function bakeFacts(root: string): Promise<{ facts: string; specimens: stri
 					id === shim + FACTS_ID ? 'export default {};' : id.startsWith(shim) ? APP_SHIMS[id.slice(shim.length)] : undefined
 			},
 			compactStoryJson(),
+			world(),
 			svelte({ configFile: false, compilerOptions: { runes: true } })
 		]
 	});

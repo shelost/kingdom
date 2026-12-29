@@ -1,0 +1,38 @@
+{
+	"id": "gap-over-under",
+	"name": "Overworld–Underworld Gȧap",
+	"korean": "이승저승ᄀᆞᆸ",
+	"title": "The border of 이승 and 저승 — set by Daebyul and Sobyul",
+	"entity": "concept",
+	"conceptKind": "idea",
+	"ideaFaith": "musok",
+	"ideaBook": "kfa",
+	"groups": [
+		"gaps"
+	],
+	"color": "#6b3a4a",
+	"kingdom": "other",
+	"weight": 52,
+	"avatar": "/cpt_gap_over_under.jpg",
+	"tagline": "After the flower wager, the brothers finish the wall between warm and cold.",
+	"arc": "Sobyul takes 이승 by a cheat and still cannot govern ghosts cleanly. Daebyul takes 저승 and makes the law below run clear. The Gȧap between them is the agreement neither brother says aloud. Kangrim and Haewonmek fetch across it. A gut that tries to cross it without leave is what gets a house talked about.",
+	"nature": "The Overworld–Underworld Gȧap is the barrier between the Land of the Living (이승) and the Land of the Dead (저승). Spell it Gȧap. Daebyul and Sobyul raise it together after the flower wager splits their father’s charge: one keeps the warm side, one the cold, and the Gȧap is what stops the two courts from bleeding back into one road.",
+	"events": [
+		{
+			"label": "The flower wager splits living and dead."
+		},
+		{
+			"label": "Daebyul and Sobyul set the Overworld–Underworld Gȧap."
+		}
+	],
+	"aliases": [
+		"Overworld–Underworld Gȧap",
+		"Overworld-Underworld Gap",
+		"Living–Dead Gȧap",
+		"이승저승ᄀᆞᆸ",
+		"이승–저승 Gȧap"
+	],
+	"meta": {
+		"hue": "#5a4a6b"
+	}
+}

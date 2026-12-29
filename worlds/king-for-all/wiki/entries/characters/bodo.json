@@ -1,0 +1,34 @@
+{
+	"id": "bodo",
+	"name": "Queen Bodo",
+	"korean": "보도부인",
+	"hanja": "保道夫人",
+	"title": "Queen consort of Silla",
+	"kingdom": "silla",
+	"gender": "f",
+	"tagline": "Buphung’s queen — named in the annals, and almost nowhere else.",
+	"arc": "Park clan queen consort of King Buphung. The records keep her temple-style name and little else; she has no surviving son, so the crown goes to her husband’s niece’s boy.",
+	"voice": "Few lines survive. Korean: 하게체.",
+	"career": [
+		{
+			"title": "Queen consort",
+			"korean": "왕후",
+			"hanja": "王后",
+			"org": "clan-gyeongju-kim"
+		}
+	],
+	"aliases": [
+		"Queen Bodo",
+		"보도",
+		"보도부인",
+		"保道",
+		"Bodo"
+	],
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "beopheung",
+			"role": "Husband"
+		}
+	]
+}

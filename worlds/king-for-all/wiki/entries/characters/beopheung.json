@@ -1,0 +1,65 @@
+{
+	"id": "beopheung",
+	"name": "King Buphung",
+	"korean": "법흥왕",
+	"hanja": "法興王",
+	"title": "23rd sovereign of Silla",
+	"groups": [
+		"buddhistvoices"
+	],
+	"kingdom": "silla",
+	"died": 540,
+	"gender": "m",
+	"avatar": "/ch_buphung.png",
+	"tagline": "Took Golden Gaya without a battle, and paid for it in rank.",
+	"voice": "Patient, transactional; a king who buys what he could take, because bought things stay bought. Korean: royal 하게체.",
+	"events": [
+		{
+			"year": 532,
+			"label": "Receives the surrender of Golden Gaya."
+		}
+	],
+	"career": [
+		{
+			"title": "King",
+			"korean": "법흥왕",
+			"hanja": "法興王",
+			"org": "clan-gyeongju-kim",
+			"from": 514
+		}
+	],
+	"aliases": [
+		"King Beopheung",
+		"Beopheung",
+		"King Bupheung",
+		"法興王"
+	],
+	"epithet": "The Lawgiver King",
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "jijeung",
+			"role": "Father"
+		},
+		{
+			"id": "bodo",
+			"role": "Wife"
+		},
+		{
+			"id": "ipjong",
+			"role": "Brother"
+		},
+		{
+			"id": "jiso",
+			"role": "Daughter"
+		},
+		{
+			"id": "ayang",
+			"role": "Daughter"
+		}
+	],
+	"meta": {
+		"seat": 23
+	}
+}

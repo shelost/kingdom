@@ -1,0 +1,57 @@
+{
+	"id": "wihye",
+	"name": "Wihwa",
+	"korean": "위화",
+	"hanja": "葦花",
+	"title": "River-daughter · second",
+	"entity": "god",
+	"orgs": [
+		"four_divisions"
+	],
+	"godTier": "IV",
+	"kingdom": "goguryeo",
+	"gender": "f",
+	"avatar": "/ch_wihye.png",
+	"tagline": "The middle sister — laughs, then follows Hwonhwa under.",
+	"quote": "If he is watching, he is already too late.",
+	"arc": "Class III: second of Habek’s three. She teases Yuhwa for staying upright in the shallows, then dives. The sun was never her appointment.",
+	"nature": "Middle: laughs, then follows Hwonhwa under. Mean-funny 반말. Teases Yuhwa mid-sentence and does not finish. Never interviews her (“she always stays”) — she just goes.",
+	"voice": "The middle river-daughter: laughs, teases, then follows. Mean-funny half-lines she never finishes. Korean: 반말 to her sisters.",
+	"events": [
+		{
+			"label": "Bathes with her sisters in the Ubal; dives after Hwonhwa."
+		}
+	],
+	"aliases": [
+		"Wihwa",
+		"위화",
+		"Wihye",
+		"위혜"
+	],
+	"family": [
+		{
+			"id": "habek",
+			"role": "Father"
+		},
+		{
+			"id": "hwahye",
+			"role": "Sister"
+		},
+		{
+			"id": "yuhwa",
+			"role": "Sister"
+		}
+	],
+	"meta": {
+		"hue": "#4fad72",
+		"domain": "river",
+		"post": {
+			"dept": "isung",
+			"grade": 7,
+			"role": {
+				"en": "River Goddess, Second",
+				"ko": "강의 여신 · 둘째"
+			}
+		}
+	}
+}

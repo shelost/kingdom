@@ -1,0 +1,13 @@
+{
+	"id": "flower_cliff",
+	"name": "Flower Cliff",
+	"korean": "꽃벼랑",
+	"x": 280,
+	"y": 400,
+	"kind": "mountain",
+	"side": "other",
+	"cityId": "western_flower_field",
+	"offMap": true,
+	"avatar": "/pl_flower_cliff.png",
+	"blurb": "A cliff-edge inside the Western Flower Field — not the field itself; Hallakgungi’s rows fall away here in story art."
+}

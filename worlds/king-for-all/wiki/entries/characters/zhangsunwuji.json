@@ -1,0 +1,69 @@
+{
+	"id": "zhangsunwuji",
+	"name": "Black Dragon",
+	"korean": "장손무기",
+	"hanja": "長孫無忌",
+	"chinese": {
+		"latin": "Zhǎngsūn Wújì",
+		"hangul": "장쑨우지",
+		"title": {
+			"script": "黑龍",
+			"latin": "Hēi Lóng",
+			"hangul": "헤이룽"
+		}
+	},
+	"title": "The Black Dragon",
+	"orgs": [
+		"tangcourt"
+	],
+	"groups": [
+		"fourdragons"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "tang",
+	"born": 594,
+	"died": 659,
+	"gender": "m",
+	"tagline": "The Black Dragon: the empress’s brother, the emperor’s oldest friend, the hidden wing at Stallion Mountain.",
+	"quote": "The road behind the mountain is the one they forget.",
+	"arc": "Zhangsun Wuji, brother of Empress Zhangsun and Li Shimin’s friend since boyhood; he plans the Xuanwu Gate with him and heads the Lingyan Pavilion roll of founders. He argues against war with Goguryeo when Yeon kills his king, then rides it as the Black Dragon: at Stallion Mountain his eleven thousand come out of the gorge behind Go Yunsu’s line while the emperor raises the drums on the northern peak. Guardian of Gaozong’s accession, he is broken by Wu Zetian’s party in 659. Real-world figure: 長孫無忌 / 장손무기 (594–659).",
+	"blade": "The Black Dragon straight sword (흑룡검 · 劍) — third of the Four Great Weapons: two edges, a gold dragon down each flat, a long black tassel.",
+	"events": [
+		{
+			"year": 626,
+			"label": "Plans the Xuanwu Gate with Li Shimin."
+		},
+		{
+			"year": 645,
+			"label": "Black Dragon; leads the hidden wing behind Go Yunsu at Stallion Mountain."
+		},
+		{
+			"year": 659,
+			"label": "Exiled by Wu Zetian’s party; forced to die."
+		}
+	],
+	"career": [
+		{
+			"title": "Black Dragon",
+			"korean": "흑룡",
+			"hanja": "黑龍",
+			"org": "fourdragons",
+			"from": 645,
+			"to": 649
+		}
+	],
+	"aliases": [
+		"Zhangsun Wuji",
+		"長孫無忌",
+		"장손무기",
+		"Black Dragon",
+		"the Black Dragon",
+		"흑룡"
+	],
+	"meta": {
+		"hue": "#2f2f36",
+		"power": 90
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"id": "gwija_mother",
+	"name": "The Mother in the Reeds",
+	"korean": "갈대밭 어미",
+	"orgs": [
+		"ghostchildren"
+	],
+	"kingdom": "silla",
+	"gender": "f",
+	"avatar": "/ch_rock_lady.png",
+	"stills": [
+		"/temp/worm-fb-gwija-mother.jpg"
+	],
+	"tagline": "The rock lady of the goblin song; in truth a mother whose three elder children Suul listed as Jinji’s men and killed.",
+	"quote": "Give her back a name. That’s all.",
+	"arc": "In the song she is the Rock Lady, who sits on the bridge stone and will not move. In the truth Suul wrote “Jinji’s man” beside her husband’s name, and then beside her children’s: fourteen, twelve and nine. Only the baby on her back is left, and the baby has no name, because a child of the list cannot be registered or buried. She asks Yongsu for the plainest thing the Restoration can give.",
+	"voice": "Flat and tired until her children come up, then sharp. Korean: 해요체, breaking into 반말.",
+	"stages": [
+		{
+			"id": "song",
+			"lookOnly": true,
+			"label": "As the song tells it",
+			"avatar": "/ch_rock_lady_spirit.png"
+		}
+	],
+	"aliases": [
+		"Mother in the Reeds",
+		"Rock Lady",
+		"갈대밭 어미"
+	],
+	"family": [
+		{
+			"id": "gildal",
+			"role": "Fellow Ghost Child"
+		},
+		{
+			"id": "yongsu",
+			"role": "The prince she asks for a name"
+		},
+		{
+			"id": "sukhuljong",
+			"role": "The man who listed her children"
+		}
+	],
+	"meta": {
+		"hue": "#c07060"
+	}
+}

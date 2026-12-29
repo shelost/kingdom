@@ -1,0 +1,49 @@
+{
+	"id": "jolbon",
+	"founded": -37,
+	"name": "Buyeo",
+	"korean": "졸본부여",
+	"hanja": "卒本扶餘",
+	"x": 244,
+	"y": 341,
+	"kind": "cave",
+	"side": "jolbon",
+	"avatar": "/pl_jumong_cave.png",
+	"title": "Jumong Cavern — where the holy king prayed",
+	"blurb": "Every northern vow begins in the cave Jumong hollowed out — 국동대혈, where every Goguryeo heir renews the vow before blood.",
+	"arc": "Before the tortoise-bridge and the founding, Jumong knelt in this hollow and asked heaven for a country that would outlast his brothers’ hatred. The cavern remembers the bow, the egg, the sun-line — and later kings come back not for scenery but for permission. Gesomun kneels here in the tenth month of 642, three nights after the banquet knives, and thanks the holy king for a direction; Yeon’s sons grow up hearing the story as weather you inherit. When Goguryeo falls, the cave does not. Later crowns still argue about who descended from the man who prayed here.",
+	"events": [
+		{
+			"year": -37,
+			"label": "Jumong founds Goguryeo at Jolbon after the river gives way."
+		},
+		{
+			"year": -37,
+			"label": "He prays in the cavern (국동대혈) for a kingdom of his own."
+		},
+		{
+			"year": 300,
+			"label": "A salt seller kneels here. The first king answers."
+		},
+		{
+			"year": 642,
+			"label": "Gesomun prays here after the Pyongyang massacre."
+		}
+	],
+	"gallery": [
+		"/pl_jolbon.png",
+		"/temp/space-gesomun.jpg"
+	],
+	"aliases": [
+		"Jolbon",
+		"Jumong Cavern",
+		"국동대혈",
+		"Jumong Cave",
+		"졸본",
+		"Jumong’s cavern"
+	],
+	"capitalYears": [
+		-37,
+		2
+	]
+}

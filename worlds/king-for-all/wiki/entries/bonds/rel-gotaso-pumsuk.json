@@ -1,0 +1,38 @@
+{
+	"id": "rel-gotaso-pumsuk",
+	"name": "Gotaso & Pumsuk",
+	"korean": "고타소 · 품석",
+	"title": "A vow, a wall, then Daeya",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_gotaso_pumsuk.jpg?v=1794205167680",
+	"tagline": "He swore to keep her safe. Then the fortress.",
+	"arc": "He is the third guard Chunchu sets on her after the ford, the one who keeps saying sorry. Daeya needs a man tied to the royal house, so she is married to him on paper at fourteen, with her own door, maid and key, and he swears to protect her with his life. At Daeya the oath fails; both die, and the private injury becomes a war.",
+	"events": [
+		{
+			"year": 641,
+			"label": "Married on paper for Daeya’s sake; they leave for the border."
+		},
+		{
+			"year": 642,
+			"label": "Die together when the fortress falls."
+		}
+	],
+	"aliases": [
+		"Gotaso & Pumsuk",
+		"Pumsuk & Gotaso"
+	],
+	"between": [
+		"gotaso",
+		"pumsuk"
+	],
+	"bond": "love",
+	"summary": {
+		"en": "Princess & Guard",
+		"ko": "공주와 호위"
+	},
+	"placeId": "daeya",
+	"meta": {
+		"hue": "#f472b6"
+	}
+}

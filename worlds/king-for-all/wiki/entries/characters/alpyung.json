@@ -1,0 +1,45 @@
+{
+	"id": "alpyung",
+	"name": "Alpyung",
+	"korean": "알평",
+	"hanja": "閼平",
+	"title": "Chief of Alchun Yangsan-chon · Geupnyang-bu",
+	"groups": [
+		"foundingsix"
+	],
+	"tags": [
+		"founders"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "First of the six — the Lee of Alchun who found the egg at Najung.",
+	"quote": "Dig where the horse kneels. The country begins in the hole.",
+	"arc": "One of the Founding Six Elders who raised the egg-born boy and installed him as king. His village and department survive in the bone-rank census two thousand years later — every True Bone noble who counts Lee blood still owes a fraction of their untouchable pride to the man who dug first.",
+	"nature": "Village chief of Alchun Yangsan-chon (알천 양산촌), head of Geupnyang-bu (급량부). When the white horse bowed and cried at Najung well in Yangsan, Alpyung was the one who ordered the earth opened — and the great egg lifted out. Surabol Lee (서라벌 이씨) begins here; modern registers call the house Gyungju Lee (경주 이씨).",
+	"events": [
+		{
+			"year": -57,
+			"label": "With the five other chiefs, crowns Hyukgosé at Surabol."
+		}
+	],
+	"career": [
+		{
+			"title": "Village chief",
+			"korean": "촌장",
+			"hanja": "村長",
+			"org": "foundingsix",
+			"from": -57,
+			"note": "Alchun Yangsan-chon · Geupnyang-bu"
+		}
+	],
+	"aliases": [
+		"Lee Alpyung",
+		"Alpyung",
+		"알평",
+		"閼平"
+	],
+	"clan": "clan-surabol-lee",
+	"meta": {
+		"hue": "#7a9e6b"
+	}
+}

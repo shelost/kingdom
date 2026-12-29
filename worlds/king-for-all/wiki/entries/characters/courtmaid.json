@@ -1,0 +1,40 @@
+{
+	"id": "courtmaid",
+	"name": "The Court Maids",
+	"korean": "궁녀",
+	"title": "Euija’s household",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "baekje",
+	"gender": "f",
+	"avatar": "/ch_maid_1.png",
+	"tagline": "Two at first. Hundreds by the end. They never stop suggesting.",
+	"voice": "A chorus: teasing half-lines passed from one maid to the next, flattery that is also a dare. Korean: polite 해요체 and 합쇼체 to the king, with a giggle under it.",
+	"events": [
+		{
+			"year": 641,
+			"label": "Two."
+		},
+		{
+			"year": 656,
+			"label": "Hundreds — and the king has stopped arguing."
+		},
+		{
+			"year": 660,
+			"label": "The Flower Cliffs."
+		}
+	],
+	"aliases": [
+		"court maid",
+		"court maids"
+	],
+	"meta": {
+		"hue": "#c9a0a8",
+		"faces": [
+			"/ch_maid_1.png",
+			"/ch_maid_2.png",
+			"/ch_maid_3.png"
+		]
+	}
+}

@@ -1,0 +1,77 @@
+{
+	"id": "pungbaek",
+	"name": "Baram",
+	"korean": "바람",
+	"title": "Elemental Sage",
+	"entity": "god",
+	"groups": [
+		"divineministers"
+	],
+	"color": "#9fb8b0",
+	"realm": {
+		"en": "Hanul · Hwanung’s sages",
+		"ko": "하늘 · 환웅의 현자"
+	},
+	"godTier": "III",
+	"kingdom": "joseon",
+	"gender": "m",
+	"avatar": "/ch_wind_sage.png",
+	"poster": "/temp/worm-pungudosa.jpg",
+	"stills": [
+		"/temp/worm-pungudosa.jpg",
+		"/temp/worm-pungu-rain.jpg",
+		"/temp/worm-pungu-aerial.jpg",
+		"/temp/worm-pungu-profile.jpg",
+		"/temp/worm-fb-pungu.jpg",
+		"/temp/worm-fb-pungu-cast.jpg",
+		"/temp/worm-fb-pungu-worm.jpg",
+		"/temp/worm-fb-pungu-dutch.jpg"
+	],
+	"tagline": "The first of Hwanung’s three sages. He goes down ahead, so the mountain knows who is coming.",
+	"quote": "Hold your hats.",
+	"arc": "Samguk Yusa 1, the founding of Gojoseon: Hwanung comes down under the sacred sandalwood on Mount Taebek with three thousand followers, and with the Earl of the Wind, the Master of Rain and the Master of Clouds takes charge of grain, life, sickness, punishment, and good and evil: three hundred and sixty human matters. The chronicle makes the three Hwanung’s own work: he made them in Hanul, his Elemental Sages, and they stand at his right hand before Hannim. Of wind, rain and cloud the three of them made Ibiga, the sky, their son in all but birth. (That Hwanung made them, and that they made Ibiga, are the chronicle’s.)",
+	"nature": "Baram, Earl of Wind: one of the three Elemental Sages whom Hwanung made, and who stand at his side in Hanul. A lean old man in sky-grey with a long white scarf that never settles, and a conch trumpet (나각) on a cord, the horn a Korean army still blows to move its ranks. He is the one who arrives first and is heard before he is seen. (Record: the Samguk Yusa names the Earl of the Wind among those who came down with Hwanung. His face, his dress and his manner are the chronicle’s.) Fun fact: the old books call him 풍백 (風伯, Pungbaek), the Earl of the Wind; Samguk Yusa names him so. That name is Chinese-made, and he does not go by it.",
+	"voice": "Brisk, a little loud, always already leaving. Korean: cheerful 반말, half the sentence lost to the wind.",
+	"events": [
+		{
+			"label": "Made by Hwanung in Hanul, the first of his three sages."
+		},
+		{
+			"label": "With Bí and Gurum, makes Ibiga, the sky, of wind, rain and cloud."
+		},
+		{
+			"label": "Comes down with Hwanung to Mount Taebek. (Samguk Yusa)"
+		}
+	],
+	"aliases": [
+		"Pungbek",
+		"Pungbaek",
+		"Pung-baek",
+		"Earl of the Wind",
+		"Lord of the Wind",
+		"풍백",
+		"風伯"
+	],
+	"epithet": "Earl of Wind",
+	"family": [
+		{
+			"id": "hwanung",
+			"role": "Maker"
+		},
+		{
+			"id": "ibiga",
+			"role": "Creation"
+		}
+	],
+	"meta": {
+		"domain": "sky",
+		"post": {
+			"dept": "hanul",
+			"grade": 4,
+			"role": {
+				"en": "Elemental Sage · Wind",
+				"ko": "현자 · 바람"
+			}
+		}
+	}
+}

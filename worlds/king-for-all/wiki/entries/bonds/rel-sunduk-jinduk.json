@@ -1,0 +1,44 @@
+{
+	"id": "rel-sunduk-jinduk",
+	"name": "Sunduk & Jinduk",
+	"korean": "선덕 · 진덕",
+	"title": "Two queens, one house",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_sunduk_jinduk.jpg?v=1794205171296",
+	"tagline": "Sister crowns; one dies in the crisis, one finishes the sentence.",
+	"arc": "Sacred Bone sisters under Jinpyung. Sunduk takes the throne first; after Bidam and the falling star, Jinduk inherits the unfinished work and the Tang question Chunchu will answer.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Sunduk crowned."
+		},
+		{
+			"year": 647,
+			"label": "Jinduk takes the throne after the rebellion."
+		}
+	],
+	"aliases": [
+		"Sunduk & Jinduk",
+		"Jinduk & Sunduk"
+	],
+	"between": [
+		"sunduk",
+		"jinduk"
+	],
+	"bond": "kin",
+	"tie": "sibling",
+	"dynamic": {
+		"en": "Sisterly cousins",
+		"ko": "자매 같은 사촌"
+	},
+	"summary": {
+		"en": "Sister Queens",
+		"ko": "자매 여왕"
+	},
+	"still": "rel-sunduk-jinduk",
+	"placeId": "moon_palace",
+	"meta": {
+		"hue": "#E8552B"
+	}
+}

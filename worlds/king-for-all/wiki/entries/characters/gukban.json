@@ -1,0 +1,54 @@
+{
+	"id": "gukban",
+	"name": "Kim Gukban",
+	"korean": "김국반",
+	"hanja": "金國飯",
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "The youngest of the three brothers — and the last Sacred Bone father Silla would have.",
+	"arc": "Youngest son of Dongnyun and Manho. Jinpyung makes him Jinan Galmunwang the year he is crowned. His wife is Lady Wolmyeong of the Park clan; their daughter Sungman wears the last Sacred Bone crown. Also written Gukbun, or Gukgian.",
+	"voice": "Quiet. Korean: 하오체.",
+	"career": [
+		{
+			"title": "Galmunwang",
+			"korean": "진안갈문왕",
+			"hanja": "眞安葛文王",
+			"org": "clan-gyeongju-kim",
+			"from": 579
+		}
+	],
+	"aliases": [
+		"Gukban",
+		"국반",
+		"國飯",
+		"Gukbun",
+		"국분",
+		"Gukgian",
+		"국기안",
+		"Kim Gukban"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "manho",
+			"role": "Mother"
+		},
+		{
+			"id": "jinpyung",
+			"role": "Brother"
+		},
+		{
+			"id": "baekban",
+			"role": "Brother"
+		},
+		{
+			"id": "wolmyeong",
+			"role": "Wife"
+		},
+		{
+			"id": "jinduk",
+			"role": "Daughter"
+		}
+	]
+}

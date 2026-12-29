@@ -1,0 +1,60 @@
+{
+	"id": "golhwa",
+	"name": "Golhwa",
+	"korean": "골화",
+	"hanja": "骨火",
+	"title": "Goddess of Mt. Golhwa · Youngest of the three",
+	"entity": "god",
+	"groups": [
+		"caverngoddesses"
+	],
+	"realm": {
+		"en": "Mt. Golhwa",
+		"ko": "골화산"
+	},
+	"godTier": "IV",
+	"kingdom": "silla",
+	"gender": "f",
+	"avatar": "/ch_golhwa.png",
+	"poster": "/temp/poster_golhwa.jpg",
+	"tagline": "Youngest — body talk, bad jokes, heat first, never sorry.",
+	"quote": "Quality control. Underwater. Don’t ask for a receipt.",
+	"arc": "Youngest daughter of Samsin and goddess of Mount Golhwa, the fire hill. Born last, after her mother was already Goddess Supreme. Forward to the point of comedy: she inspects chins for the clean-shave rule, inventories Yushin’s waist, mocks “Little Majesty,” drops Aladdin-genie and brand jokes, and once disappears under the water long enough that the steam itself looks compromised. Under the innuendo the counsel is still sharp. She wants him in the lake with them — hates most when Narim eats first — and still wants him alive enough to come back. On the night before Radiance’s tenth day, when his father and grandfather finish naming him, she is the one who looks away holding back tears: Look at him — he’s crying.",
+	"voice": "Fire: loud, teasing, impatient, shameless. Jokes first, propositions second, and when the hill speaks through her she catches herself (“Sorry. That was the hill. This is me.”). Korean: 반말 to her sisters and to any man she likes.",
+	"binyeo": "Coral-flame binyeo — red stone carved hot, ruby in a gold cap; worn crooked on purpose.",
+	"binyeoImage": "/bn_golhwa.png",
+	"aliases": [
+		"Golhwa",
+		"골화",
+		"Fire Goddess",
+		"Goddess of Mt. Golhwa"
+	],
+	"ideology": "Hedonist counsel",
+	"ideologyNote": "Desire as diplomacy; mocks every ideology while delivering the warning anyway.",
+	"family": [
+		{
+			"id": "samsin",
+			"role": "Mother"
+		},
+		{
+			"id": "narim",
+			"role": "Sister"
+		},
+		{
+			"id": "hyulle",
+			"role": "Sister"
+		}
+	],
+	"meta": {
+		"hue": "#e86820",
+		"domain": "mountain",
+		"post": {
+			"dept": "isung",
+			"grade": 7,
+			"role": {
+				"en": "Goddess of Mt. Golhwa · Samsin’s Youngest",
+				"ko": "골화산신 · 삼신의 막내"
+			}
+		}
+	}
+}

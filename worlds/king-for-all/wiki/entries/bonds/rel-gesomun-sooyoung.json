@@ -1,0 +1,34 @@
+{
+	"id": "rel-gesomun-sooyoung",
+	"name": "Gesomun & Sooyoung",
+	"korean": "개소문 · 수영",
+	"title": "The Supreme Commander’s sister",
+	"entity": "relationship",
+	"kingdom": "goguryeo",
+	"tagline": "He fed the heir rules; she fed the younger two supper.",
+	"arc": "Brother and sister of the Yeon house. Gesomun trusts Sooyoung and Jungto with Yeon Namgun and Yeon Namsan while he forges Namseng into a second self. She corrects the cruelty his drills leave behind — the one Yeon hall where a boy is not a blade first.",
+	"events": [
+		{
+			"label": "Entrusts Yeon Namgun and Yeon Namsan to Sooyoung and Jungto."
+		}
+	],
+	"aliases": [
+		"Gesomun & Sooyoung",
+		"Sooyoung & Gesomun",
+		"Yeon Gesomun & Yeon Sooyoung"
+	],
+	"between": [
+		"gesomun",
+		"sooyoung"
+	],
+	"bond": "kin",
+	"tie": "sibling",
+	"summary": {
+		"en": "Trusted Sister",
+		"ko": "믿는 누이"
+	},
+	"placeId": "pyongyang",
+	"meta": {
+		"hue": "#c07a70"
+	}
+}

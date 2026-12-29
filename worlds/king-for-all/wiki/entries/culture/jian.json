@@ -1,0 +1,67 @@
+{
+	"id": "jian",
+	"name": "Jian",
+	"korean": "검",
+	"hanja": "劍",
+	"title": "The straight double-edged sword",
+	"entity": "culture",
+	"cultureKind": "arms",
+	"origin": "china",
+	"model": "dragon-jian",
+	"examples": [
+		{
+			"name": "Straight sword of the Black Dragon",
+			"ko": "흑룡검",
+			"note": "Zhangsun Wuji’s. Invention.",
+			"model": "dragon-jian",
+			"id": "sword-zhangsunwuji"
+		},
+		{
+			"name": "Paired swords of the Red Fowl",
+			"ko": "주작 쌍고검",
+			"note": "Two blades in one scabbard, as Liu Bei carries in Romance of the Three Kingdoms.",
+			"model": "paired-swords",
+			"id": "sword-sudingfang"
+		},
+		{
+			"name": "Seven-Branched Sword",
+			"ko": "칠지도",
+			"note": "Baekje’s double-edged ritual blade with six branches, kept at Isonokami Shrine. Record.",
+			"model": "chiljido",
+			"id": "relic-chiljido"
+		},
+		{
+			"name": "Dragon-Light Sword of Haemosu",
+			"ko": "용광검",
+			"note": "The sun god’s sword (legend, in Yi Gyubo’s lay of King Dongmyeong). The form is the hall’s.",
+			"model": "dragon-sword",
+			"id": "relic-haemosu-dragon-sword"
+		},
+		{
+			"name": "Dark-Light Sword of Haewonmek",
+			"ko": "명광검",
+			"note": "Wholly the chronicle’s. Invention.",
+			"model": "myeonggwang-sword",
+			"id": "sword-haewonmek"
+		},
+		{
+			"name": "Bronze daggers of Old Joseon",
+			"ko": "비파형·세형 동검",
+			"note": "The double-edged bronze blades of the first kingdom. Excavated.",
+			"model": "bronze-daggers"
+		}
+	],
+	"color": "#3a4a5c",
+	"kingdom": "tang",
+	"tagline": "Two edges and a point. By the seventh century the soldier has left it, and the gentleman, the priest and the god have kept it.",
+	"arc": "In the chronicle a jian means the bearer is not a common soldier. Gods carry them: Haemosu’s Dragon-Light Sword, Haewonmek’s Dark-Light. So do Daoist masters at Yeon Gesomun’s court, and Tang envoys who will never draw one. A reader who sees two edges should think of rites before war.",
+	"nature": "RECORD: the jian (劍) is the straight sword with two edges. It was the sword of the Zhou and Han; by Tang the single-edged dao had replaced it in the ranks, and it stayed as the sword of ceremony, of Daoist rites and of rank. On the peninsula the oldest blades are double-edged too: the bronze daggers of Old Joseon. Baekje’s Seven-Branched Sword is a double-edged ritual blade. ORIGIN: Chinese. The peninsula’s two-edged blades are their own lines (the bronze daggers, Baekje’s branched sword) and have their own entries; the jian as the chronicle draws it, with its guard and long grip and its place in Daoist rite, is China’s. INVENTION: the dragon swords of the hall.",
+	"aliases": [
+		"Jian",
+		"劍",
+		"검",
+		"double-edged sword",
+		"straight sword",
+		"geom"
+	]
+}

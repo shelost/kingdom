@@ -1,0 +1,17 @@
+{
+	"id": "hall_dancer",
+	"name": "A Dancing Girl",
+	"korean": "기녀",
+	"title": "Banquet dancer of the thousand-year house",
+	"kingdom": "other",
+	"gender": "f",
+	"avatar": "/ch_hall_dancer.png",
+	"tagline": "Asked what was wrong. Heard the rule.",
+	"nature": "One of the magistrate’s dancing girls — the one who usually gets his eye. Stops mid-turn when he goes cold, asks why, and hears that forced yes tastes like ash.",
+	"voice": "Bold 해요체 to the master; unfinished when she is losing the room.",
+	"aliases": [
+		"dancing girl",
+		"the dancing girl",
+		"기녀"
+	]
+}

@@ -1,0 +1,237 @@
+{
+	"id": "yongsu",
+	"name": "Kim Yongsu",
+	"korean": "김용수",
+	"hanja": "金龍樹",
+	"title": "Son of King Jinji · called Bihyung",
+	"orgs": [
+		"bonerank",
+		"ghostchildren"
+	],
+	"tags": [
+		"gen-i"
+	],
+	"kingdom": "silla",
+	"born": 579,
+	"died": 653,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_yongsu.png",
+	"stills": [
+		"/temp/worm-fb-yongsu.jpg",
+		"/temp/worm-yongsu-ghosts.jpg",
+		"/temp/worm-fb-bihyung.jpg",
+		"/temp/worm-bihyung-listen.jpg"
+	],
+	"tagline": "Yongsu for Silla, Kogasi for the lane, Bihyung for the palace, Yongchun for himself; played the madman for forty years so nobody would count his house.",
+	"quote": "That room eats the men who amuse it. Stay out of that room.",
+	"arc": "A useful story for the street. A harder one for the house.",
+	"arcKo": "거리엔 쓸모 있는 이야기. 집엔 더 어려운 이야기.",
+	"lifeArc": [
+		{
+			"title": "Innocent Boy",
+			"titleKo": "순수한 아이",
+			"summary": "Raised by a single mother who sold charcoal.",
+			"summaryKo": "숯을 팔던 홀어머니의 아들.",
+			"year": 594,
+			"turn": "Summons by Jinpyung",
+			"turnKo": "진평의 부름",
+			"episode": "Bihyung"
+		},
+		{
+			"title": "Palace Outsider",
+			"titleKo": "월성의 이방인",
+			"summary": "Overwhelmed in the Moon Palace. Loyal. Competent.",
+			"summaryKo": "월성에서 압도된다. 충실하고, 유능하다.",
+			"year": 596,
+			"turn": "Ghost Children",
+			"turnKo": "귀동이들",
+			"episode": "Kim Yongsu"
+		},
+		{
+			"title": "Dual Operative",
+			"titleKo": "이중 첩자",
+			"summary": "Clerk by day. Something else by night.",
+			"summaryKo": "낮엔 서기. 밤엔 다른 사람.",
+			"turn": "Death of Gildal",
+			"turnKo": "길달의 죽음",
+			"episode": "Kim Yongsu"
+		},
+		{
+			"title": "Resigned Official",
+			"titleKo": "체념한 관리",
+			"summary": "Quiet. Still acts the madman when it helps.",
+			"summaryKo": "조용하다. 필요할 땐 미친 척을 한다.",
+			"year": 632,
+			"turn": "Summons by Sunduk",
+			"turnKo": "선덕의 부름",
+			"episode": "Kim Yongsu"
+		},
+		{
+			"title": "Rehabilitated Elder",
+			"titleKo": "복권된 원로",
+			"summary": "Grateful. The name comes back.",
+			"summaryKo": "고맙다. 이름이 돌아온다.",
+			"turn": "Cliff Conversation",
+			"turnKo": "절벽에서의 대화",
+			"episode": "Kim Yongsu"
+		},
+		{
+			"title": "Man at Peace",
+			"titleKo": "편한 사람",
+			"summary": "Nothing left to hide.",
+			"summaryKo": "숨길 것이 없다."
+		}
+	],
+	"nature": "Brilliant and strange. Up past midnight in the reeds with things nobody else can see, and loud about it, so the night watch can hear. Faster at a ledger than any clerk; useless at being looked at. Loves his boy in a sideways, distracted, total way.",
+	"voice": "In public the madman: chatty, cheerful, talking to rafters, streams and pillars, laughing a beat late. In private plain, quiet, a little dry, and always counting; he says the hard thing once and doesn’t repeat it. Korean: soft 반말 to his son, half to himself; childlike 해요체 to the king in public, plain speech to Jinpyung alone.",
+	"objectImage": "/icon_bihyung_charm.png",
+	"object": "Bihyung door charm (비형랑 문부) — his portrait, or the four-line verse naming his room, pasted on the gate so ghosts and dokkaebi will not stay. Samguk Yusa says they fled the name after Gildal; the paper is how the living keep that fear.",
+	"events": [
+		{
+			"year": 579,
+			"label": "Born in his mother’s hut in Saryang ward, the summer the Council takes his father’s crown. The record makes him a ghost’s son."
+		},
+		{
+			"year": 594,
+			"label": "Fifteen. Jinpyung finds him at his dying mother’s side; the river-bank “chance meeting” is agreed on the walk back. Palace servant."
+		},
+		{
+			"year": 594,
+			"label": "Jinpyung tells him in a small room that they are cousins, and puts the street name Kogasi into characters for the palace: 鼻荊, Bihyung."
+		},
+		{
+			"year": 602,
+			"label": "Reads the Spring and Autumn Annals to Chunmyung on the bridge and names himself Yongchun, Dragon Spring."
+		},
+		{
+			"year": 596,
+			"label": "Gildal calls him Majesty on the river bank and takes him under the west wall to the Ghost Children."
+		},
+		{
+			"year": 602,
+			"label": "The Ghost Bridge in one night, built by the masks; Gildal comes to court “turned into a man”; Princess Chunmyung chooses him, knowing."
+		},
+		{
+			"year": 603,
+			"label": "Father of Kim Chunchu."
+		},
+		{
+			"year": 612,
+			"label": "The night stones — “Stay out of that room.”"
+		},
+		{
+			"year": 625,
+			"label": "At Chunchu’s wedding, Suul asks if he was ever mad: “Ask the fox, my lord.”"
+		},
+		{
+			"year": 618,
+			"label": "Madman — walks Chunchu to the Hwarang gate, Class 59; the boy calls him the steward."
+		},
+		{
+			"year": 602,
+			"label": "Ordered to bring back Gildal dead; Gildal forbids a rising and sets the knife; Yongsu rides the body through Surabol crying “Long live King Jinpyung.” Jinpyung stops his confession and asks only two questions."
+		},
+		{
+			"year": 632,
+			"label": "Queen Sunduk, having ordered the truth from Chunmyung, restores the name Yongsu and makes him Chief Architect; the Ghost Children and their descendants become the builders."
+		},
+		{
+			"year": 642,
+			"label": "The night of Gotaso’s lotuses: tells Chunchu the truth on the bluff above the river (told in full on the morning of Chunchu’s coronation)."
+		},
+		{
+			"year": 645,
+			"label": "Oversees the two hundred workmen raising the nine-storey pagoda of Hwangnyong Temple."
+		},
+		{
+			"year": 653,
+			"label": "Dies beside Chunmyung the afternoon the Council names Chunchu heir. Kangrim asks: “Who is Bihyung?”"
+		},
+		{
+			"year": 654,
+			"label": "On the Ghost Bridge Kangrim reads him the name his mother gave: Kkotgassi, flower child."
+		}
+	],
+	"stages": [
+		{
+			"id": "bihyung",
+			"until": 604,
+			"name": "Bihyung",
+			"korean": "비형랑",
+			"title": "Son of King Jinji",
+			"label": "As Bihyung",
+			"avatar": "/ch_bihyung.png"
+		},
+		{
+			"id": "madman",
+			"from": 604,
+			"until": 632,
+			"name": "Bihyung",
+			"korean": "비형랑",
+			"title": "The madman of Surabol",
+			"label": "As the madman",
+			"avatar": "/ch_yongsu.png"
+		}
+	],
+	"aliases": [
+		"Kim Yongsu",
+		"Yongsu",
+		"김용수",
+		"金龍樹",
+		"Bihyung",
+		"Bihyung-rang",
+		"비형",
+		"비형랑",
+		"鼻荊",
+		"鼻荊郞",
+		"Kogasi",
+		"코가시",
+		"Yongchun",
+		"Kim Yongchun",
+		"용춘",
+		"김용춘",
+		"龍春",
+		"Kkotgassi",
+		"꽃갓이",
+		"Chunmyungbu",
+		"천명부"
+	],
+	"sobriquets": [
+		"The Ghost Child",
+		"귀자",
+		"The Madman of Surabol",
+		"The man with a thousand names",
+		"Chunmyungbu",
+		"천명부"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "jinji",
+			"role": "Father"
+		},
+		{
+			"id": "dohwa",
+			"role": "Mother"
+		},
+		{
+			"id": "sukwon",
+			"role": "Uncle"
+		},
+		{
+			"id": "chunmyung",
+			"role": "Wife"
+		},
+		{
+			"id": "chunchu",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#6a7cb0",
+		"beauty": 95
+	}
+}

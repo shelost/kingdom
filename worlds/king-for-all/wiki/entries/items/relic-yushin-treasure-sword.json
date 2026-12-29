@@ -1,0 +1,93 @@
+{
+	"id": "relic-yushin-treasure-sword",
+	"name": "Treasure Sword of Yushin",
+	"korean": "유신보검",
+	"hanja": "庾信寶劍",
+	"title": "Ritual blade of the Kim house",
+	"entity": "relic",
+	"model": "saingeom",
+	"color": "#2A5FB8",
+	"kingdom": "silla",
+	"avatar": "/obj_treasure_sword.png",
+	"stills": [
+		"/temp/saingeom-ref.png",
+		"/temp/yushin-treasure-tomb.jpg",
+		"/temp/saingeom-board-alt.png"
+	],
+	"tagline": "The fish sword fights. This one keeps the house. The tomb keeps both names quiet.",
+	"arc": "The chronicle’s ring-pommel fish sword is the blade a hand draws. The Treasure Sword, 보검, is the ritual steel that sits beside it — tiger stripes on the grip, seven stars in the blade, the house’s blade when a mudang or a marshal needs more than an edge. Muryuk keeps the house. Seohyun keeps the blue. Yushin wears the fish into Hwangsan and leaves the Treasure Sword for the rites that outlast a campaign. When he is buried at Gumsan the Treasure Sword goes in with the honours of a king. Songak does not send for it. The completing proof is a bow in another shrine.",
+	"objectImage": "/obj_treasure_sword.png",
+	"object": "A straight double-edged ritual sword of blued steel: Gaya’s twin fish in the ring, a lotus guard, tiger stripes chased round a rose-gold grip, the Seven Stars let into the blade in gold. 보검 — the Treasure Sword. The house’s treasure, not its edge.",
+	"events": [
+		{
+			"year": 532,
+			"where": "Gaya, then Surabol",
+			"label": "The house keeps a treasure blade beside the fish sword."
+		},
+		{
+			"year": 595,
+			"where": "Surabol",
+			"label": "Seohyun’s keeping. The treasure stays on the stand."
+		},
+		{
+			"year": 660,
+			"where": "Hwangsan Field",
+			"label": "Yushin draws the fish. The Treasure Sword waits for the rite."
+		},
+		{
+			"year": 673,
+			"where": "Gumsan",
+			"label": "Buried with him as 보검, the Treasure Sword. It is not taken to Songak."
+		}
+	],
+	"aliases": [
+		"Treasure Sword of Yushin",
+		"유신보검",
+		"庾信寶劍",
+		"보검",
+		"寶劍",
+		"the Treasure Sword",
+		"Treasure Sword",
+		"유신의 보검",
+		"김유신 보검",
+		"이성보검",
+		"二星寶劍"
+	],
+	"owners": [
+		"muryuk",
+		"seohyeon",
+		"yushin"
+	],
+	"ownersLabel": "Kept by",
+	"meta": {
+		"plate": {
+			"en": [
+				{
+					"text": "Treasure Sword"
+				},
+				{
+					"text": "of Yushin",
+					"light": true
+				}
+			],
+			"ko": [
+				{
+					"text": "유신",
+					"light": true
+				},
+				{
+					"text": "보검"
+				}
+			],
+			"hanja": [
+				{
+					"text": "庾信",
+					"light": true
+				},
+				{
+					"text": "寶劍"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"id": "sabi",
+	"founded": 538,
+	"name": "Sabi",
+	"korean": "사비 (부여)",
+	"hanja": "泗沘",
+	"x": 305,
+	"y": 596,
+	"kind": "city",
+	"side": "baekje",
+	"capital": true,
+	"avatar": "/pl_sabi_palace.png",
+	"gallery": [
+		"/pl_sabi_port.png",
+		"/pl_baekje_satek_mansion.png",
+		"/pl_baekje_yunbi_mansion.png"
+	],
+	"blurb": "Capital of the Heavenly Deer. Euija seats forty-one of his own sons in the Assembly here in 655, and the city falls to the Silla–Western army in 660.",
+	"sobriquets": [
+		"Capital of the Heavenly Deer"
+	],
+	"aliases": [
+		"Sabi",
+		"사비",
+		"Capital of the Heavenly Deer"
+	],
+	"capitalYears": [
+		538,
+		660
+	]
+}

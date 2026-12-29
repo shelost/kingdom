@@ -1,0 +1,54 @@
+{
+	"id": "dakmir",
+	"name": "Dakmir",
+	"korean": "닭미르",
+	"title": "The chicken dragon of Alyungjung well",
+	"entity": "god",
+	"color": "#3f9fc4",
+	"tags": [
+		"Gyeryong",
+		"계룡",
+		"雞龍"
+	],
+	"realm": {
+		"en": "Alyungjung well · Surabol",
+		"ko": "알영정 · 서라벌"
+	},
+	"godTier": "IV",
+	"kingdom": "silla",
+	"avatar": "/chicken_dragon.png",
+	"tagline": "A dragon with a hen’s head, who left Silla its first queen.",
+	"arc": "Comes up at Alyungjung well on the day the six villages find their king in an egg. Leaves a girl behind, and is not seen again. She is Lady Alyoung, Silla’s first queen.",
+	"nature": "A mir with a chicken’s head: red comb, yellow beak, white body, a blue mane and tail. Record: the Samguk Yusa says a chicken dragon (계룡) came to Alyungjung well and bore a girl from its left rib, and that her lips were a chicken’s beak until she was washed in the stream. The book gives the dragon no name. Dakmir is ours, from 닭, a chicken, and 미르, the old word for a dragon.",
+	"events": [
+		{
+			"year": -57,
+			"label": "Bears Alyoung from its left rib at Alyungjung well."
+		}
+	],
+	"aliases": [
+		"Dakmir",
+		"닭미르",
+		"Chicken Dragon",
+		"the chicken dragon"
+	],
+	"family": [
+		{
+			"id": "alyoung",
+			"role": "Creation"
+		}
+	],
+	"meta": {
+		"post": {
+			"dept": "isung",
+			"grade": 8,
+			"role": {
+				"en": "Chicken Dragon of Alyungjung Well",
+				"ko": "알영정의 닭미르"
+			}
+		}
+	},
+	"_notes": {
+		"tags": "The Sinic name is a row in `personNames.ts`. Here it is for search only: as an alias, “Gyeryong” would link the mountain."
+	}
+}

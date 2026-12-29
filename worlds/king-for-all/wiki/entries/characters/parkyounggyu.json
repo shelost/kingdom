@@ -1,0 +1,25 @@
+{
+	"id": "parkyounggyu",
+	"name": "Park Young-Gyu",
+	"korean": "박영규",
+	"hanja": "朴英規",
+	"color": "#e090b0",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Suncheon. Father of Lady Dongsan. He also marries daughters to the third king.",
+	"aliases": [
+		"Park Yeonggyu",
+		"박영규",
+		"朴英規"
+	],
+	"epithet": "risen peace",
+	"seal": "朴",
+	"hojokOrder": 17,
+	"clan": "Seungju Park",
+	"meta": {
+		"role": "hojok"
+	}
+}

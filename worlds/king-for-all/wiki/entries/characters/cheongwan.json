@@ -1,0 +1,22 @@
+{
+	"id": "cheongwan",
+	"name": "Chungwan",
+	"korean": "천관",
+	"hanja": "天官",
+	"title": "Courtesan of Surabol",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "f",
+	"tagline": "Her lantern was already lifted when the horse brought him back.",
+	"quote": "You came?",
+	"arc": "The courtesan young Yushin swore to his mother he would never see again. One night he fell asleep drunk in the saddle and his first horse, Hanbyul, carried him to her gate out of habit. He beheaded the horse there and walked home. Tradition says she answered with a song of resentment, and that a temple named for her later stood where her house had been.",
+	"aliases": [
+		"Cheongwan",
+		"Chongwan"
+	],
+	"meta": {
+		"hue": "#c9a0b4"
+	}
+}

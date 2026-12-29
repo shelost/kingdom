@@ -1,0 +1,35 @@
+{
+	"id": "animal-hanbyul",
+	"name": "Hanbyul",
+	"korean": "한별",
+	"title": "Kim Yushin’s first horse",
+	"entity": "animal",
+	"color": "#8A4B2A",
+	"kingdom": "silla",
+	"tagline": "Yushin’s first horse; took a sleeping rider where he always went, and lost its head for it.",
+	"arc": "Seventeen, drunk, and asleep in the saddle, Yushin let Hanbyul find the way home — and a good horse takes a sleeping rider where he always goes. He woke at the courtesan Chungwan’s gate with her lantern already lifted. He had sworn off that gate; the horse had not. He got down, drew, and took Hanbyul’s head off in one stroke, then walked home past the lantern. Chungwan’s song about that night outlived them both.",
+	"object": "Plain dark chestnut hwarang mount — nothing grand.",
+	"events": [
+		{
+			"year": 612,
+			"label": "Carries a sleeping Yushin to Chungwan’s gate; beheaded there."
+		}
+	],
+	"aliases": [
+		"Hanbyul",
+		"한별"
+	],
+	"owners": [
+		"yushin"
+	],
+	"ownersLabel": "Rider",
+	"meta": {
+		"scenes": {
+			"boards": [],
+			"names": [
+				"Hanbyul",
+				"한별"
+			]
+		}
+	}
+}

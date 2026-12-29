@@ -1,0 +1,39 @@
+{
+	"id": "maryeo",
+	"name": "Maryeo",
+	"korean": "마려",
+	"hanja": "馬黎",
+	"title": "Attendant of Onjo",
+	"groups": [
+		"tenattendants"
+	],
+	"kingdom": "baekje",
+	"gender": "m",
+	"tagline": "The other named man of the ten — horse in the name, south in the feet.",
+	"quote": "If the marsh is wrong, we turn. Not yet.",
+	"arc": "Named with Ogan as Onjo’s attendants at the founding. The Ten Attendants become eight houses; Maryeo is one of two faces the book can still point at.",
+	"nature": "The second name the annal kept. Horse-clan ring in the hanja. Walks beside Ogan; does not argue with the count.",
+	"events": [
+		{
+			"year": -18,
+			"label": "Walks south with Onjo; one of the Ten Attendants at Wirye."
+		}
+	],
+	"career": [
+		{
+			"title": "Attendant",
+			"korean": "신하",
+			"hanja": "臣",
+			"org": "tenattendants",
+			"from": -18
+		}
+	],
+	"aliases": [
+		"Maryeo",
+		"마려",
+		"馬黎"
+	],
+	"meta": {
+		"hue": "#b8862c"
+	}
+}

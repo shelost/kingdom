@@ -1,0 +1,66 @@
+{
+	"id": "gungye",
+	"name": "Gung Ye",
+	"korean": "궁예",
+	"hanja": "弓裔",
+	"color": "#1c1a17",
+	"tags": [
+		"gen-iii",
+		"l3k"
+	],
+	"kingdom": "other",
+	"born": 869,
+	"died": 918,
+	"gender": "m",
+	"avatar": "/ch_gung_ye.png",
+	"poster": "/cover_gung_ye.png",
+	"tagline": "One eye covered. He borrows a hundred men and forgets to bring them back.",
+	"quote": "They were.",
+	"arc": "A Silla-born monk with one eye. He leaves a captain who will not look at him, borrows a hundred men from Yang Gil, and does not bring them back. He calls the old northern kingdom back, renames it, and puts a gold patch over the eye. The country is already Wonhyo’s. The huts are dark. The streets are waiting for a man, and he tells the hall the man is him. One night the gate at Cheorwon opens from the inside.",
+	"nature": "Bald. A gold patch on the one eye he has left. Blue robe, a red sash with gold dragons, a staff with a gold finial. He talks to the room the way other men talk to a hill.",
+	"voice": "Quiet, and then the sentence turns. Polite to a patron exactly until he is finished being a patron. When the hall is his he speaks as if the room already agreed. Korean: 합쇼체 to Yang Gil, 반말 the moment the army is his.",
+	"events": [
+		{
+			"year": 901,
+			"label": "Founds Tebong (Later Goguryeo) at Songak."
+		},
+		{
+			"year": 918,
+			"label": "Overthrown and killed by his generals."
+		}
+	],
+	"career": [
+		{
+			"title": "King of Tebong",
+			"korean": "태봉왕",
+			"hanja": "泰封王",
+			"from": 901,
+			"to": 918
+		}
+	],
+	"aliases": [
+		"Gung Ye",
+		"Gungye",
+		"궁예",
+		"弓裔",
+		"One-Eye",
+		"the Monk",
+		"Sunjong",
+		"선종",
+		"善宗"
+	],
+	"sobriquets": [
+		"One-Eye",
+		"애꾸",
+		"the Monk",
+		"중",
+		"Iron Plain",
+		"철원"
+	],
+	"ideology": "Millenarian claimant",
+	"ideologyNote": "Wonhyo’s One Mind has already won the street. Gung Ye does not argue with it. He sits down in the waiting and says the man is him.",
+	"meta": {
+		"hue": "#4a7c6f",
+		"role": "other"
+	}
+}

@@ -1,0 +1,46 @@
+{
+	"id": "sipnyun",
+	"name": "The Third Daughter",
+	"korean": "십년",
+	"title": "Third daughter of the magistrate",
+	"color": "#c41e3a",
+	"kingdom": "other",
+	"gender": "f",
+	"avatar": "/ch_sipnyun.png",
+	"tagline": "Said buy her. Said work her. Lived to point at the bamboo.",
+	"arc": "Votes to buy Wonganghami. Votes to keep her as labor. Alone spared when the end-of-row flower eats the house. Names the bamboo grove.",
+	"nature": "Sipnyun (십년). In English, only “the third daughter.” The one the magistrate heeds: buy the pregnant woman; work her instead of killing her. Covers her eyes at the cannibal flower. Survives to tell Hallakgungi where the crows were fed.",
+	"voice": "Ledger-calm. Never cruel for sport — cruel for arithmetic. Korean: plain 해요체 that decides the room.",
+	"events": [
+		{
+			"label": "Advises the magistrate to buy Wonganghami."
+		},
+		{
+			"label": "Survives the party; shows Hallakgungi the bamboo."
+		}
+	],
+	"aliases": [
+		"Sipnyun",
+		"십년",
+		"the third daughter",
+		"Third Daughter"
+	],
+	"family": [
+		{
+			"id": "chunnyun",
+			"role": "Father"
+		},
+		{
+			"id": "beknyun",
+			"role": "Sister"
+		},
+		{
+			"id": "swinyun",
+			"role": "Sister"
+		}
+	],
+	"meta": {
+		"hue": "#c41e3a",
+		"beautyEstimate": 82
+	}
+}

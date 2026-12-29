@@ -1,0 +1,21 @@
+{
+	"id": "gongbang",
+	"name": "The Royal Guilds",
+	"korean": "궁중공방",
+	"hanja": "宮中工房",
+	"x": 309.7,
+	"y": 610.3,
+	"kind": "building",
+	"side": "baekje",
+	"cityId": "iksan",
+	"offMap": true,
+	"title": "The workshops inside the palace wall at Iksan",
+	"blurb": "Six walled guild yards down the west wall of Wanggung, where the digs found the gold and glass workshops: swords, bronze, tiles, temples, silk and paint, each under its guildmaster. The one estate the king holds without the Eight Clans, kept out of Sabi and away from them.",
+	"aliases": [
+		"Royal Guilds quarter",
+		"guild quarter",
+		"궁중공방",
+		"공방",
+		"Gongbang"
+	]
+}

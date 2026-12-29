@@ -1,0 +1,35 @@
+{
+	"id": "era-northsouth",
+	"name": "Northern and Southern",
+	"korean": "남북국",
+	"hanja": "南北國",
+	"title": "Two crowns, one peninsula",
+	"entity": "concept",
+	"conceptKind": "era",
+	"kingdom": "other",
+	"born": 676,
+	"died": 800,
+	"tagline": "Silla in the south. A Goguryeo sentence, still walking, in the north.",
+	"arc": "After the Final Ford the peninsula is two stories that have agreed to share a border. Balhae rises in 698. The balance holds past the edge of the chronicle.",
+	"nature": "The map stops calling this a war. Silla learns how to be large. In the millet, the shard of the old crown becomes Balhae. The West calls the north a kingdom.",
+	"events": [
+		{
+			"year": 676,
+			"label": "The age opens, south of the Daedong."
+		},
+		{
+			"year": 698,
+			"label": "Balhae rises."
+		},
+		{
+			"year": 800,
+			"label": "The map’s last era ends. The balance does not."
+		}
+	],
+	"aliases": [
+		"Northern and Southern",
+		"Northern and Southern States",
+		"남북국",
+		"南北國時代"
+	]
+}

@@ -1,0 +1,80 @@
+{
+	"id": "inmun",
+	"name": "Kim Inmun",
+	"korean": "김인문",
+	"hanja": "金仁問",
+	"orgs": [
+		"bonerank"
+	],
+	"groups": [
+		"defectors"
+	],
+	"color": "#6fb0d8",
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "silla",
+	"born": 629,
+	"died": 694,
+	"gender": "m",
+	"avatar": "/ch_inmun.png",
+	"tagline": "Chunchu’s other son — present in the West, mostly absent from the page on purpose.",
+	"quote": "Become necessary, or become forgotten.",
+	"arc": "Where Chunchu’s story keeps one heir in focus — Bupmin — Inmun is the deliberate offstage: hostage, envoy, and long-serving hinge in the West. He stays in Chang’an on and off for life; the page visits him only when the West must answer. Absent-by-design, not forgotten — the second son who makes the alliance breathe while his brother learns to rule.",
+	"nature": "Second-son diplomacy with a first-son’s polish: learns rooms by listening, not by claiming them. Desire: to remain useful enough that Chang’an cannot misplace him. Wound: the chronicle that follows Bupmin home and leaves him in the West.",
+	"voice": "Careful, bilingual, rarely the first to speak. Korean: polished 합쇼체 in Chang’an, quiet 반말 at home when he is home.",
+	"events": [
+		{
+			"year": 632,
+			"label": "A toddler in Munhee’s rooms while Surabol crowns a queen."
+		},
+		{
+			"year": 648,
+			"label": "Left in Chang’an as the living hinge of the Silla–Western alliance."
+		},
+		{
+			"year": 661,
+			"label": "Still west when Bupmin takes the throne."
+		}
+	],
+	"career": [
+		{
+			"title": "Hostage-envoy",
+			"korean": "인질사신",
+			"from": 648,
+			"note": "Chang’an hinge of the alliance"
+		}
+	],
+	"aliases": [
+		"Kim Inmun",
+		"Inmun",
+		"김인문",
+		"仁壽"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"ideology": "Hostage-diplomat",
+	"ideologyNote": "Living hinge to the West; westernization as bilingual daily life in Chang’an.",
+	"family": [
+		{
+			"id": "chunchu",
+			"role": "Father"
+		},
+		{
+			"id": "munhee",
+			"role": "Mother"
+		},
+		{
+			"id": "munmu",
+			"role": "Brother"
+		},
+		{
+			"id": "gotaso",
+			"role": "Sister"
+		}
+	],
+	"meta": {
+		"hue": "#6fb0d8",
+		"beautyEstimate": 82
+	}
+}

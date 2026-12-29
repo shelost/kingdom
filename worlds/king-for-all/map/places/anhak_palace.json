@@ -1,0 +1,20 @@
+{
+	"id": "anhak_palace",
+	"name": "Anhak Palace",
+	"korean": "안학궁",
+	"hanja": "安鶴宮",
+	"x": 260,
+	"y": 453,
+	"kind": "building",
+	"side": "goguryeo",
+	"cityId": "pyongyang",
+	"offMap": true,
+	"blurb": "The great square palace under Taesong Mountain in north-east Pyongyang, taken as the king’s palace after the move of 427, until the court went inside Jangan Fortress in 586.",
+	"arc": "Its walls, some 620 m a side, and the bases of its halls were dug in the 1950s. That it is the palace of 427 is the usual reading; some date it later. Behind it, Taesong Mountain’s fortress was the refuge in war.",
+	"aliases": [
+		"Anhak Palace",
+		"Anhakgung",
+		"안학궁",
+		"安鶴宮"
+	]
+}

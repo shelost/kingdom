@@ -1,0 +1,18 @@
+{
+	"id": "yodong",
+	"founded": -282,
+	"name": "Yodong",
+	"korean": "요동성",
+	"hanja": "遼東城",
+	"x": 153,
+	"y": 342,
+	"kind": "city",
+	"side": "goguryeo",
+	"avatar": "/pl_yodong_fortress.png",
+	"blurb": "The great western fortress guarding the Liao. Taizong storms it in the fifth month of 645.",
+	"aliases": [
+		"Yodong",
+		"요동성",
+		"Eastern Fortress"
+	]
+}

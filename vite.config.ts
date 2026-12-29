@@ -5,7 +5,7 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { compactStoryJson } from './vite-plugin-story-json.ts';
-import { peopleDetail } from './vite-plugin-people-detail.ts';
+import { world } from './vite-plugin-world.ts';
 import { staticAssetHmr } from './vite-plugin-static-hmr.ts';
 import { r2Proxy } from './vite-plugin-r2.ts';
 import { iconSubset } from './vite-plugin-icon-subset.ts';
@@ -65,14 +65,15 @@ export default defineConfig({
 	worker: {
 		// The ground workers fetch one site's builder each (stage/build/index.ts). As modules they
 		// download that site; bundled whole, every worker parsed all 28 sites (1.8 MB) to sample one.
-		format: 'es'
+		format: 'es',
+		plugins: () => [world()]
 	},
 	define: {
 		'import.meta.env.VERCEL': JSON.stringify(process.env.VERCEL ?? '')
 	},
 	plugins: [
 		compactStoryJson(),
-		peopleDetail(),
+		world(),
 		iconSubset(),
 		sveltekit({
 			// Kit options live in vite.config (2.62+); without this, `<style lang="scss">` $vars fail compile.

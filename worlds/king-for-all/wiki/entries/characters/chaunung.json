@@ -1,0 +1,22 @@
+{
+	"id": "chaunung",
+	"name": "Cha Un-Ung",
+	"korean": "차운웅",
+	"hanja": "車",
+	"color": "#c47840",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "The south river.",
+	"aliases": [
+		"Cha Unung",
+		"차운웅"
+	],
+	"epithet": "south river",
+	"seal": "車",
+	"meta": {
+		"role": "hojok"
+	}
+}

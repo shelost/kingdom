@@ -1,0 +1,43 @@
+{
+	"id": "murim",
+	"name": "Kim Murim",
+	"korean": "김무림",
+	"hanja": "金無林",
+	"orgs": [
+		"harmonycouncil"
+	],
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "silla",
+	"gender": "m",
+	"tagline": "Harmony Councillor — one of the six sleeves in the Sungman vote.",
+	"quote": "Raise your hand when the room has stopped pretending.",
+	"voice": "Conservative True Bone: plain objections, procedure, bone as the measure (“Bone does not change.”). Korean: 하오체.",
+	"events": [
+		{
+			"year": 645,
+			"label": "Raises his sleeve for Princess Sungman (Jinduk) against Bidam’s veto."
+		}
+	],
+	"career": [
+		{
+			"title": "Councillor",
+			"korean": "대등",
+			"hanja": "大等",
+			"org": "harmonycouncil",
+			"from": 632
+		}
+	],
+	"aliases": [
+		"Murim",
+		"Kim Murim",
+		"무림",
+		"無林"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"meta": {
+		"hue": "#8a7a6a"
+	}
+}

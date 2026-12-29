@@ -1,0 +1,33 @@
+{
+	"id": "alji",
+	"name": "Kim Alji",
+	"korean": "김알지",
+	"hanja": "金閼智",
+	"kingdom": "silla",
+	"born": 65,
+	"gender": "m",
+	"tagline": "The boy in the golden box — first of the Gyungju Kim.",
+	"quote": "Gold doesn’t rust, Majesty.",
+	"arc": "Found as a baby in a golden box hanging from a tree in the Sirim wood, with a white rooster crowing beneath it. Talhae raises him, names him Kim for the gold, and renames the wood Gyerim, Rooster Forest. Talhae names him heir; before the elders after Talhae’s death he declines, and they raise Pasa of the Park line. His descendant Michu takes the crown seven generations later, and the Kim kings of Silla count from him.",
+	"voice": "Quiet, patient and polite; says less than he knows and notices more than he says. A boy who answers a con man with one plain sentence and wins. Korean: 합쇼체 to the king and the elders, never a word wasted.",
+	"events": [
+		{
+			"year": 65,
+			"label": "Found in the golden box at Gyerim."
+		},
+		{
+			"year": 80,
+			"label": "Declines the throne before the elders’ council; Pasa is raised instead."
+		}
+	],
+	"aliases": [
+		"Alji",
+		"Kim Alji",
+		"알지",
+		"김알지"
+	],
+	"clan": "clan-gyeongju-kim",
+	"meta": {
+		"hue": "#d4b86a"
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"id": "era-wars",
+	"name": "Unification Wars",
+	"korean": "통일 전쟁",
+	"hanja": "統一戰爭",
+	"title": "The war the book is about",
+	"entity": "concept",
+	"conceptKind": "era",
+	"kingdom": "other",
+	"born": 632,
+	"died": 676,
+	"tagline": "From the queen’s crown to the Final Ford.",
+	"arc": "Daeya opens it. Everybody loses something before it is done. Sabi in 660. Pyongyang in 668. In 676 the West is pushed back to Liaodong, and the book’s war is over.",
+	"nature": "Alliances pick sides. Baekje falls. Goguryeo falls. Then Silla turns on the West that helped, and the peninsula below the Daedong is one crown.",
+	"events": [
+		{
+			"year": 632,
+			"label": "Seondeok is crowned. The story opens."
+		},
+		{
+			"year": 642,
+			"label": "Daeya falls. The war opens."
+		},
+		{
+			"year": 660,
+			"label": "Sabi falls."
+		},
+		{
+			"year": 668,
+			"label": "Pyongyang falls."
+		},
+		{
+			"year": 676,
+			"label": "Final Ford. The West pulls back."
+		}
+	],
+	"aliases": [
+		"Unification Wars",
+		"the living war",
+		"통일 전쟁",
+		"統一戰爭"
+	]
+}

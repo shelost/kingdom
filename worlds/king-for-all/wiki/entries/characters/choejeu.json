@@ -1,0 +1,43 @@
+{
+	"id": "choejeu",
+	"name": "Choe Je-u",
+	"korean": "최제우",
+	"hanja": "崔濟愚",
+	"title": "Founder of Donghak",
+	"groups": [
+		"chundovoices"
+	],
+	"color": "#6a8a4a",
+	"kingdom": "joseon",
+	"born": 1824,
+	"died": 1864,
+	"gender": "m",
+	"tagline": "The teacher whose name becomes a crime.",
+	"arc": "In 1860 he receives the teaching the counties will call Donghak. In 1864 the Confucian state executes him. His name stays a crime until the petition of 1893, and then a banner for Jeon Bong-jun’s spring. Cheondogyo will keep the half of the teaching that will not ask for the annexation.",
+	"nature": "The man who receives Eastern Learning. Not a party platform. A county religion with a Name. Thirty winters after his death the counties still petition to clear him, and the rising that follows keeps his name on its lips.",
+	"events": [
+		{
+			"year": 1860,
+			"label": "Receives the teaching. The counties will call it Donghak."
+		},
+		{
+			"year": 1864,
+			"label": "Executed. His name becomes the crime."
+		},
+		{
+			"year": 1893,
+			"label": "Followers petition to clear him."
+		}
+	],
+	"aliases": [
+		"Choe Je-u",
+		"최제우",
+		"崔濟愚",
+		"Suun",
+		"수운",
+		"水雲"
+	],
+	"meta": {
+		"hue": "#6a8a4a"
+	}
+}

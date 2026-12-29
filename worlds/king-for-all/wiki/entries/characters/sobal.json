@@ -1,0 +1,44 @@
+{
+	"id": "sobal",
+	"name": "Prince Sobal",
+	"korean": "소발",
+	"hanja": "素勃",
+	"title": "Prince of Goguryeo",
+	"kingdom": "goguryeo",
+	"died": 286,
+	"gender": "m",
+	"avatar": "/ch_sobal.png",
+	"tagline": "One eye, a loud spring, and a chair that was never empty.",
+	"quote": "The spring has to be loud. Inside has to be quiet.",
+	"arc": "Younger brother of King Suchun — 王弟, not a son. With Ilu he feigns illness and feasts at the 溫湯. He walks into the hall for a promotion and does not walk out.",
+	"voice": "Rougher than Ilu, a little too loud when he is nervous. Korean: 반말, short.",
+	"events": [
+		{
+			"year": 286,
+			"label": "Killed in the hall with Ilu. Head shown to the spring."
+		}
+	],
+	"aliases": [
+		"Sobal",
+		"소발",
+		"素勃"
+	],
+	"clan": "clan-go",
+	"family": [
+		{
+			"id": "suchun",
+			"role": "Brother"
+		},
+		{
+			"id": "ilu",
+			"role": "Brother"
+		},
+		{
+			"id": "dalga",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#a84838"
+	}
+}

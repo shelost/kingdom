@@ -1,0 +1,14 @@
+{
+	"id": "deer_rock",
+	"name": "Deer Rock",
+	"korean": "정사암",
+	"x": 307,
+	"y": 616,
+	"kind": "cave",
+	"side": "baekje",
+	"cityId": "sabi",
+	"offMap": true,
+	"avatar": "/pl_deer_rock.png",
+	"title": "Assembly stone of the Eight Clans",
+	"blurb": "Where Baekje’s Great Clans sit and unseat kings — emptied when Euija seats his own sons over them."
+}

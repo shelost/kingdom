@@ -1,0 +1,13 @@
+{
+	"id": "sasu",
+	"name": "Snake River",
+	"korean": "사수",
+	"hanja": "蛇水",
+	"x": 267,
+	"y": 462,
+	"kind": "river",
+	"side": "goguryeo",
+	"cityId": "pyongyang",
+	"avatar": "/pl_snake_river.png",
+	"blurb": "Where Yeon Gesomun destroyed the White Tiger’s army in the second month of 662 — one of the great victories of Goguryeo’s last decade."
+}

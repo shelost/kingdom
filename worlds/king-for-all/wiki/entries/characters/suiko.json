@@ -1,0 +1,59 @@
+{
+	"id": "suiko",
+	"name": "Empress Suiko",
+	"korean": "스이코 천황",
+	"hanja": "推古天皇",
+	"title": "Empress of the East",
+	"groups": [
+		"womansovereigns"
+	],
+	"tags": [
+		"legends"
+	],
+	"kingdom": "yamato",
+	"born": 554,
+	"died": 628,
+	"gender": "f",
+	"avatar": "/ch_suiko.png",
+	"tagline": "She kept the East while the men of the house were still killing each other for it.",
+	"quote": "Let them finish arguing. The reign is already sitting.",
+	"arc": "The first of them. She takes the East when the house will not stop drawing blood for it, and she keeps the seat for a long quiet reign. Dukman is not born. Takara grows up in a world that already knows a woman can hold it. Every woman sovereign after her is an argument she already won.",
+	"voice": "Old and finished with the argument. One sentence, then the room does what she said. Korean: slow royal 하오체, never a second time.",
+	"events": [
+		{
+			"year": 593,
+			"label": "Takes the Eastern throne."
+		},
+		{
+			"year": 628,
+			"label": "Dies. The East goes back to a man, for a while."
+		}
+	],
+	"career": [
+		{
+			"title": "Empress",
+			"korean": "천황",
+			"hanja": "天皇",
+			"org": "nation-yamato",
+			"from": 593,
+			"to": 628
+		}
+	],
+	"aliases": [
+		"Nukatabe",
+		"누카타베",
+		"額田部",
+		"Empress Suiko",
+		"Suiko",
+		"스이코",
+		"스이코 천황",
+		"推古",
+		"the first eastern empress"
+	],
+	"epithet": "The First Eastern Empress",
+	"meta": {
+		"hue": "#3d8a6a",
+		"seat": 33,
+		"beautyEstimate": 85
+	}
+}

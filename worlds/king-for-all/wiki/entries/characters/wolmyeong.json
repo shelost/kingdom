@@ -1,0 +1,30 @@
+{
+	"id": "wolmyeong",
+	"name": "Lady Wolmyeong",
+	"korean": "월명부인",
+	"hanja": "月明夫人",
+	"kingdom": "silla",
+	"gender": "f",
+	"tagline": "Gukban’s wife, Jinduk’s mother — Park clan, named in the annals and almost nowhere else.",
+	"arc": "Park clan wife of Galmunwang Gukban. Samguk Sagi names her Wolmyeong; Samguk Yusa prefers Ani, daughter of another Galmunwang, and says Wolmyeong is a mistake. The tree keeps the Sagi name. Mother of Sungman, the last Sacred Bone queen.",
+	"voice": "Few lines survive. Korean: 해요체.",
+	"aliases": [
+		"Lady Wolmyeong",
+		"월명",
+		"월명부인",
+		"月明",
+		"Ani",
+		"아니부인"
+	],
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "gukban",
+			"role": "Husband"
+		},
+		{
+			"id": "jinduk",
+			"role": "Daughter"
+		}
+	]
+}

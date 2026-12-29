@@ -1,0 +1,49 @@
+{
+	"id": "animal-sinrok",
+	"name": "Sinrok",
+	"korean": "신록",
+	"hanja": "神鹿",
+	"title": "Guardian deer of Baekje",
+	"entity": "animal",
+	"color": "#E3C98A",
+	"kingdom": "baekje",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/sinrok-buak-summit.jpg?v=1794202667928",
+	"tagline": "The guardian deer that led Onjo and Biryu south — and stayed with Onjo.",
+	"arc": "Owned by no one. The stag leads the two brothers south from Jolbon to the summit where the land can be read. Biryu laughs too loudly, says the deer has no taste, and takes his half of the people down to Michuhol and the salt flats. The stag stays. Baekje will call it Sinrok, the guardian deer, for as long as Baekje has anything to call. Long before Wirye, the same deer carries Hallakgungi west out of the magistrate’s house.",
+	"objectImage": "/obj_sinrok.png",
+	"object": "Pale white-gold stag with tall branching antlers.",
+	"events": [
+		{
+			"year": -18,
+			"label": "Leads Onjo and Biryu south; stays with Onjo."
+		},
+		{
+			"label": "Carries Hallakgungi west from the magistrate’s house."
+		},
+		{
+			"year": 632,
+			"label": "Answers a stolen crown on the White River and carries a drowning boy out."
+		}
+	],
+	"aliases": [
+		"Sinrok",
+		"신록",
+		"神鹿"
+	],
+	"owners": [
+		"onjo",
+		"biryu"
+	],
+	"ownersLabel": "Guided",
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/obj_sinrok.png"
+			],
+			"names": [
+				"Sinrok",
+				"신록"
+			]
+		}
+	}
+}

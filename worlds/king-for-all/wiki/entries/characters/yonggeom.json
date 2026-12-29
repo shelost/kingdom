@@ -1,0 +1,56 @@
+{
+	"id": "yonggeom",
+	"name": "Kyun Yong'gum",
+	"korean": "견용검",
+	"hanja": "甄龍劍",
+	"title": "3rd Prince",
+	"groups": [
+		"kyunprinces"
+	],
+	"color": "#8a6a28",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "baekje",
+	"died": 936,
+	"gender": "m",
+	"avatar": "/ch_yonggum.png",
+	"tagline": "The third son. Muju is his, until the river isn’t.",
+	"quote": "Hold the south.",
+	"arc": "Kyun Hwon’s third son, governor of Muju. He holds the south while the eldest stands at the father’s side. The three of them kill Gumgang and shut the old king in Geumsansa. After the surrender he is exiled with Yang'gum and killed.",
+	"nature": "Bearded, a black cap with a gold dragon, a yellow robe stamped with black dragons, grey lamellar, a dark blue sash, red sleeves. He looks like the dragon his name promised and his father stopped trusting.",
+	"voice": "Older than his brothers look. Short orders, a beard he earned in a saddle. Korean: 반말.",
+	"events": [
+		{
+			"year": 935,
+			"label": "Governor of Muju. Joins the coup."
+		},
+		{
+			"year": 936,
+			"label": "Exiled after Illicheon, and killed."
+		}
+	],
+	"aliases": [
+		"Kyun Yong'gum",
+		"Yong'gum",
+		"Yonggum",
+		"Yonggeom",
+		"Yong Geom",
+		"용검",
+		"견용검",
+		"龍劍",
+		"甄龍劍",
+		"Dragon Sword"
+	],
+	"epithet": "Dragon Sword",
+	"family": [
+		{
+			"id": "kyunhwon",
+			"role": "Father"
+		},
+		{
+			"id": "singeom",
+			"role": "Brother"
+		}
+	]
+}

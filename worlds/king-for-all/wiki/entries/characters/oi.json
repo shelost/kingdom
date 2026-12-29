@@ -1,0 +1,23 @@
+{
+	"id": "oi",
+	"name": "Oi",
+	"korean": "오이",
+	"hanja": "烏伊",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "goguryeo",
+	"gender": "m",
+	"tagline": "Took the ridge, not the shells — ended up in the Pine Kingdom until Jumong took the roof.",
+	"quote": "South before they count us.",
+	"arc": "Flees Buyeo with Jumong, then splits in the pines and takes the ridge while Jumong takes the river alone. The ridge does not deliver him to Tabal’s hall. He, Mari, and Hyupbo fetch up under Song Yang’s pine roof — 소나무 나라 — until King Jumong and Queen Sosuno annex that timber to get them back.",
+	"nature": "Short. Already packing. Talks over Mari. Does not wait for the pretty version.",
+	"aliases": [
+		"Oi",
+		"오이",
+		"烏伊"
+	],
+	"meta": {
+		"hue": "#7a6b5a"
+	}
+}

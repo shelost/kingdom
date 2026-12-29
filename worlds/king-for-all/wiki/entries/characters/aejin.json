@@ -1,0 +1,32 @@
+{
+	"id": "aejin",
+	"name": "Grandma Ajin",
+	"korean": "아진의선",
+	"hanja": "阿珍義先",
+	"kingdom": "silla",
+	"gender": "f",
+	"avatar": "/ch_aejin.png",
+	"tagline": "The fishwife of Ajinpo who hauled in a chest and kept what was inside.",
+	"quote": "Fish don’t leave you a house.",
+	"arc": "Mother of the first king’s fisherman, living alone on the shore at Ajinpo. She sees magpies circling a rock that was never in the sea, rows out, and drags in a chest with a boy inside. He is silent seven days. Then he talks, and she names him Suk Talhae, feeds him until he feeds her, and tells him to study because his bones are too good for nets.",
+	"voice": "Dry, practical fishwife; talks to the boy like a catch she has not yet decided to keep, and is soft only when nobody is watching. Korean: 반말 and 해라체.",
+	"events": [
+		{
+			"year": -19,
+			"label": "Hauls in the chest at Ajinpo and names the boy inside."
+		}
+	],
+	"aliases": [
+		"Ajinisun",
+		"Grandma Ajin",
+		"Ajin",
+		"아진의선",
+		"아진",
+		"Aejin",
+		"Aejin-uiseon"
+	],
+	"meta": {
+		"hue": "#c4a07a",
+		"beautyEstimate": 45
+	}
+}

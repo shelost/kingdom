@@ -1,0 +1,33 @@
+{
+	"id": "rel-munhee-bohee",
+	"name": "Munhee & Bohee",
+	"korean": "문희 · 보희",
+	"title": "Sisters and a drowned capital",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"tagline": "One dream, one silk skirt, one dynasty.",
+	"arc": "Bohee sells the dream; Munhee buys it. The worst trade in Silla’s thousand years becomes the marriage that produces kings.",
+	"events": [
+		{
+			"year": 625,
+			"label": "The dream is sold for a skirt."
+		}
+	],
+	"aliases": [
+		"Munhee & Bohee"
+	],
+	"between": [
+		"munhee",
+		"bohee"
+	],
+	"bond": "kin",
+	"tie": "sibling",
+	"summary": {
+		"en": "The Dream Trade",
+		"ko": "꿈을 사고판 자매"
+	},
+	"placeId": "moon_palace",
+	"meta": {
+		"hue": "#e07fa8"
+	}
+}

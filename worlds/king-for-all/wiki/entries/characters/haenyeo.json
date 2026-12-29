@@ -1,0 +1,26 @@
+{
+	"id": "haenyeo",
+	"name": "The Divers",
+	"korean": "해녀",
+	"title": "The women who work the seafloor of Tamla",
+	"tags": [
+		"gen-ii"
+	],
+	"kingdom": "tamla",
+	"gender": "f",
+	"tagline": "Do not hold the breath. Push it out with singing.",
+	"quote": "Do not hold the breath. Push it out with singing.",
+	"voice": "Island women: earthy, teasing, practical; they feed you before they talk. Korean: dialect-coloured 반말.",
+	"events": [
+		{
+			"label": "Taught an exiled Baekje general to carry water and, badly, to sing."
+		}
+	],
+	"aliases": [
+		"haenyeo",
+		"the divers"
+	],
+	"meta": {
+		"hue": "#6fa8a0"
+	}
+}

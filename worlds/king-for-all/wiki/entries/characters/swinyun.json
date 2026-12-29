@@ -1,0 +1,38 @@
+{
+	"id": "swinyun",
+	"name": "The Second Daughter",
+	"korean": "쉰년",
+	"title": "Second daughter of the magistrate",
+	"color": "#e07a3a",
+	"kingdom": "other",
+	"gender": "f",
+	"avatar": "/ch_swinyun.png",
+	"tagline": "Said don’t buy her. Looked away.",
+	"nature": "Swinyun (쉰년). In English, only “the second daughter.” Seconds the refusal to buy. Looks away when the mother is cut. Goes quiet at the party.",
+	"voice": "Quieter echo of the first. Korean: 해요체, unfinished.",
+	"aliases": [
+		"Swinyun",
+		"Swinnyun",
+		"쉰년",
+		"the second daughter",
+		"Second Daughter"
+	],
+	"family": [
+		{
+			"id": "chunnyun",
+			"role": "Father"
+		},
+		{
+			"id": "beknyun",
+			"role": "Sister"
+		},
+		{
+			"id": "sipnyun",
+			"role": "Sister"
+		}
+	],
+	"meta": {
+		"hue": "#e07a3a",
+		"beautyEstimate": 82
+	}
+}

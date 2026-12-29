@@ -1,0 +1,33 @@
+{
+	"id": "rel-yumla-kangrim",
+	"name": "Yumla & Kangrim",
+	"korean": "염라 · 강림",
+	"title": "Judge and reaper",
+	"entity": "relationship",
+	"kingdom": "underworld",
+	"tagline": "Heaven sent an arrest; the court kept a messenger.",
+	"arc": "Kangrim was meant to bring Judge Yumla up. He stayed. Under Big Star’s 저승, Yumla judges and Kangrim fetches — minutes kept, one question at the threshold — the way Silla runs on the Hwarang.",
+	"events": [
+		{
+			"label": "Kangrim stays; the crow scrambles the ledger."
+		}
+	],
+	"aliases": [
+		"Yumla & Kangrim",
+		"Kangrim & Yumla"
+	],
+	"between": [
+		"yumla",
+		"kangrim"
+	],
+	"bond": "sworn",
+	"tie": "liege",
+	"summary": {
+		"en": "Judge & Reaper",
+		"ko": "판관과 저승사자"
+	},
+	"placeId": "underworld",
+	"meta": {
+		"hue": "#7c3aed"
+	}
+}

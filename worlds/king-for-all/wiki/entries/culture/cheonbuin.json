@@ -1,0 +1,50 @@
+{
+	"id": "cheonbuin",
+	"name": "The Three Heavenly Seals",
+	"korean": "천부인",
+	"hanja": "天符印",
+	"title": "What Hwanung brought down from Heaven",
+	"entity": "culture",
+	"cultureKind": "myth",
+	"origin": "korea",
+	"model": "mirror",
+	"examples": [
+		{
+			"name": "Sword of Joseon",
+			"ko": "조선의 검",
+			"note": "Dangun’s sword. Invention, after the bronze daggers.",
+			"model": "sword-of-joseon"
+		},
+		{
+			"name": "Fine-lined bronze mirror",
+			"ko": "다뉴세문경",
+			"note": "Thirteen thousand lines on a hand’s breadth of bronze. Excavated.",
+			"model": "mirror"
+		},
+		{
+			"name": "Octagonal Bell of Hwanung",
+			"ko": "환웅의 팔주령",
+			"note": "Eight bells on a star. Excavated kind; the owner is myth.",
+			"model": "paljuryeong",
+			"id": "relic-dangun-paljuryeong"
+		},
+		{
+			"name": "Bronze daggers of Old Joseon",
+			"ko": "비파형·세형동검",
+			"note": "The lute-shaped and the slender. Excavated.",
+			"model": "bronze-daggers"
+		}
+	],
+	"color": "#2f6b5a",
+	"kingdom": "joseon",
+	"tagline": "Three seals of Heaven, never named: the chronicle reads them as a sword, a mirror and a bell.",
+	"arc": "The founder’s regalia: a sword to rule, a mirror to see, a bell to call. The chronicle keeps the bell (the Octagonal Bell of Hwanung) as the one you hear.",
+	"nature": "RECORD (Samguk Yusa 1, quoting the lost Gogi): Hwanin gave his son Hwanung three heavenly seals (天符印三箇) and sent him down to Mount Taebek. The record does not say what they were. FINDS: the bronze age of Old Joseon buries its chiefs with a bronze dagger, a fine-lined mirror and bells, and scholars read the seals as these. INVENTION: the chronicle’s three.",
+	"aliases": [
+		"Cheonbuin",
+		"천부인",
+		"天符印",
+		"Three Heavenly Seals",
+		"Three Seals"
+	]
+}

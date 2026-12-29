@@ -1,0 +1,75 @@
+{
+	"id": "gaewon",
+	"name": "Kim Gaewon",
+	"korean": "김개원",
+	"hanja": "金愷元",
+	"orgs": [
+		"bonerank",
+		"harmonycouncil"
+	],
+	"groups": [
+		"highcouncillors"
+	],
+	"color": "#7A4E9C",
+	"tags": [
+		"gen-iii"
+	],
+	"kingdom": "silla",
+	"born": 639,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_gaewon.png",
+	"tagline": "Youngest son with Munhee’s name on the slip — the one who outlives the rest.",
+	"quote": "I was the last one she counted.",
+	"arc": "Munhee’s last named son. Still a boy in the sickroom. Later he invests a queen and sits as High Councillor. The inscriptions are still praying for him in 719.",
+	"voice": "Young, earnest, still learning the room. Korean: 해요체 to his mother, 합쇼체 to the rest.",
+	"events": [
+		{
+			"year": 661,
+			"label": "The last Munhee son through the door."
+		},
+		{
+			"year": 683,
+			"label": "Invests Sinmun’s queen."
+		},
+		{
+			"year": 695,
+			"label": "Named High Councillor."
+		}
+	],
+	"career": [
+		{
+			"title": "High Councillor",
+			"korean": "상대등",
+			"hanja": "上大等",
+			"org": "harmonycouncil",
+			"from": 695
+		}
+	],
+	"aliases": [
+		"Kim Gaewon",
+		"Gaewon",
+		"김개원"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "chunchu",
+			"role": "Father"
+		},
+		{
+			"id": "munhee",
+			"role": "Mother"
+		},
+		{
+			"id": "munmu",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#7A4E9C",
+		"beautyEstimate": 80
+	}
+}

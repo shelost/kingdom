@@ -1,0 +1,35 @@
+{
+	"id": "rel-gesomun-bojang",
+	"name": "Yeon & Bojang",
+	"korean": "연개소문 · 보장",
+	"title": "Puppet crown, real sword",
+	"entity": "relationship",
+	"kingdom": "goguryeo",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_gesomun_bojang.jpg?v=1794205166567",
+	"tagline": "He seats a king so the Summit will still have a smile to finalise.",
+	"arc": "After the knives, Yeon installs Bojang. The boy-king keeps the forms; the Supreme Commander keeps the blades. When Yeon dies, the forms are not enough to hold three sons.",
+	"events": [
+		{
+			"year": 642,
+			"label": "Bojang enthroned under Yeon’s hand."
+		}
+	],
+	"aliases": [
+		"Yeon & Bojang",
+		"Gesomun & Bojang"
+	],
+	"between": [
+		"gesomun",
+		"bojang"
+	],
+	"bond": "mentor",
+	"tie": "liege",
+	"summary": {
+		"en": "Puppet King",
+		"ko": "꼭두각시 왕"
+	},
+	"placeId": "pyongyang",
+	"meta": {
+		"hue": "#d0362f"
+	}
+}

@@ -1,0 +1,32 @@
+{
+	"id": "tamhari",
+	"name": "Tamhari",
+	"korean": "탐하리",
+	"hanja": "耽下里",
+	"tags": [
+		"founders"
+	],
+	"kingdom": "gaya",
+	"gender": "m",
+	"avatar": "/ch_tamhari.png",
+	"tagline": "Suro’s man. Did the ugly job. Ran to the wrong roof.",
+	"quote": "He told me to. I did.",
+	"arc": "Suro’s retainer. When Hangibu seats a low man at Suro’s banquet, Suro sends Tamhari. He kills Boje and runs to Tachu Kan. Pasa wants him back. The roof that hid him falls.",
+	"nature": "Short, loyal, not sorry. Does not dress the knife up.",
+	"voice": "A servant’s 반말 that goes stiff in a Silla hall. Korean: 해요체 to Suro, 반말 once the knife is out.",
+	"events": [
+		{
+			"year": 102,
+			"label": "Kills Boje; flees to Tachu Kan."
+		}
+	],
+	"aliases": [
+		"Tamhari",
+		"탐하리",
+		"耽下里",
+		"耽夏里"
+	],
+	"meta": {
+		"hue": "#b08040"
+	}
+}

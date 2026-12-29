@@ -1,0 +1,31 @@
+{
+	"id": "rel-go-yang",
+	"name": "Go & Yang",
+	"korean": "고 · 양",
+	"title": "Princes of the hollow",
+	"entity": "relationship",
+	"kingdom": "tamla",
+	"tagline": "Two of three who rose from Samsunghyul — not from an egg.",
+	"arc": "They divide Tamla by arrow with Bu, marry princesses from the East Sea box, and leave surnames the island still counts.",
+	"events": [
+		{
+			"label": "Emergence from Samsunghyul; arrow-division of the island."
+		}
+	],
+	"aliases": [
+		"Go & Yang",
+		"Yang & Go",
+		"고 · 양"
+	],
+	"between": [
+		"go_tamla",
+		"yang_tamla"
+	],
+	"bond": "kin",
+	"tie": "sibling",
+	"summary": {
+		"en": "Earth-Born Brothers",
+		"ko": "땅에서 난 형제"
+	},
+	"placeId": "samseonghyeol"
+}

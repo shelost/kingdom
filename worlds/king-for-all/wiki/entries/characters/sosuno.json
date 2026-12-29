@@ -1,0 +1,123 @@
+{
+	"id": "sosuno",
+	"name": "Sosuno",
+	"korean": "소서노",
+	"hanja": "召西奴",
+	"groups": [
+		"greatwomen"
+	],
+	"tags": [
+		"founders"
+	],
+	"kingdom": "baekje",
+	"gender": "f",
+	"avatar": "/ch_sosuno.png",
+	"poster": "/temp/poster_sosuno.jpg",
+	"tagline": "Founded one kingdom with her husband, then walked south and founded another with her sons.",
+	"quote": "Don’t— don’t be nice. I’ll get stupid.",
+	"arc": "She is furious and blushing.",
+	"arcKo": "화나 있고, 얼굴이 붉다.",
+	"lifeArc": [
+		{
+			"title": "Tsundere",
+			"titleKo": "화내는 여자",
+			"summary": "She will not say it. The well yard. The ditch.",
+			"summaryKo": "그 말을 안 한다. 우물 마당. 도랑.",
+			"turn": "The Well Yard",
+			"turnKo": "우물 마당",
+			"episode": "Jumong"
+		},
+		{
+			"title": "Country-Building Wife",
+			"titleKo": "나라를 짓는 아내",
+			"summary": "She builds a country. The vote at Jolbon.",
+			"summaryKo": "나라를 짓는다. 졸본의 투표.",
+			"year": -37,
+			"turn": "The Vote at Jolbon",
+			"turnKo": "졸본의 투표",
+			"episode": "Jumong"
+		},
+		{
+			"title": "Mother on the Southern Road",
+			"titleKo": "남쪽 길의 어머니",
+			"summary": "Onjo and Biryu leave.",
+			"summaryKo": "온조와 비류가 떠난다.",
+			"turn": "Onjo and Biryu Leave",
+			"turnKo": "온조와 비류가 떠나다",
+			"episode": "Onjo"
+		},
+		{
+			"title": "The Country She Walks Into",
+			"titleKo": "걸어 들어간 나라",
+			"summary": "The country she walks into.",
+			"summaryKo": "걸어 들어간 나라."
+		}
+	],
+	"nature": "Tabal’s eldest, a young widow whose arranged match ended mid-winter — the unused peg, the dry second bowl; the chin-up is the lid. Girl-boss on the packed earth — hunt muster, spear-count, then the exile on her ledger as a worker she did not ask for. The first look cracks the stern face; she hates that something in her goes stupid. Hypersexual and repressed: she kicks other daughters off her well, then goes upstairs and Little Sosuno names the cover. Book-pervert in the loft — legs open on timber, fingers, shame in the same breath. She talks to herself down there and has named that voice Little Sosuno. After she is mean in the yard she goes upstairs, ogles Jumong’s working back (meat, not a pedigree), and comes down a different woman when her father calls. Tsundere hide — 그런 거 아니거든, 바보 같애, big idiot — until her mouth slips (those other bitches) and he grins. She denies past the blush. He kisses her without asking; she shoves, then covers. He turns for the pine. Only then: first morning, first look, don’t make me twice. He makes her say the rest — hate-fuck, don’t be nice — before he comes back. Grain room: reluctant virgin, jealous that he has done this, wet because of it. Unlocked she is a size queen and a jealous mate-guard. As first queen the split hardens — public: harsh stern girlboss who forbids concubines and second halls; behind the screen door: horny pervert bookworm who still talks to Little Sosuno and demands he cum only for her. Twenty winters later the yard is still calm chin-up; the grain room is still shy-back, then shame. Jumong being kind after she hears herself makes her melt into a bigger idiot.",
+	"voice": "Sharp, bossy, too much, then covering. Two-word orders (“Count the dirt.”), denials at full volume (“It’s not like that!!”), swearing when she is jealous, and a soft line she takes back before it can land (“Now come here before I take it back.”). Korean: rough 반말 to Jumong and the yard.",
+	"binyeo": "Patina-gold binyeo — openwork phoenix in a dark ring; Tabal wealth worn warm, not bright.",
+	"binyeoImage": "/bn_sosuno.png",
+	"events": [
+		{
+			"year": -37,
+			"label": "Helps Jumong found Goryeo at Jolbon."
+		},
+		{
+			"year": -18,
+			"label": "Leads her sons south; Baekje is founded."
+		}
+	],
+	"stages": [
+		{
+			"id": "widow",
+			"lookOnly": true,
+			"title": "Widow of Jolbon",
+			"label": "At the grain porch"
+		},
+		{
+			"id": "queen",
+			"lookOnly": true,
+			"name": "Queen Sosuno",
+			"title": "First Queen of Goryeo",
+			"titleKo": "왕비",
+			"label": "As queen",
+			"avatar": "/ch_sosuno_queen.png"
+		}
+	],
+	"aliases": [
+		"Sosuno",
+		"Queen Sosuno",
+		"소서노왕비"
+	],
+	"clan": "clan-yeon",
+	"clans": [
+		"clan-go"
+	],
+	"clanBy": {
+		"clan-go": "marriage"
+	},
+	"ideology": "Partner-founder",
+	"ideologyNote": "Co-architect at the root; power shared before it becomes a title.",
+	"family": [
+		{
+			"id": "utae",
+			"role": "First husband"
+		},
+		{
+			"id": "jumong",
+			"role": "Husband"
+		},
+		{
+			"id": "biryu",
+			"role": "Son"
+		},
+		{
+			"id": "onjo",
+			"role": "Son"
+		}
+	],
+	"meta": {
+		"hue": "#e8a04a",
+		"beautyEstimate": 90
+	}
+}

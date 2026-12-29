@@ -1,0 +1,15 @@
+{
+	"id": "buyeo_fort",
+	"founded": 410,
+	"name": "Buyeo Fortress",
+	"korean": "부여성",
+	"x": 239,
+	"y": 179,
+	"kind": "city",
+	"side": "goguryeo",
+	"blurb": "The northern end of the thousand-li wall, on the old Buyeo plain. The steppe is the next thing north. Xue Rengui takes it in the second month of 668.",
+	"aliases": [
+		"Buyeo Fortress",
+		"부여성"
+	]
+}

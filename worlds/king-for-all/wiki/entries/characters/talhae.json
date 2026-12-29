@@ -1,0 +1,64 @@
+{
+	"id": "talhae",
+	"name": "Suk Talhae",
+	"korean": "석탈해",
+	"hanja": "昔脫解",
+	"title": "4th sovereign of Silla",
+	"kingdom": "silla",
+	"died": 80,
+	"gender": "m",
+	"avatar": "/ch_talhae.png",
+	"tagline": "He lost a throne in Gaya and took the iron instead.",
+	"quote": "Prove it.",
+	"arc": "Laid as an egg by the queen of Dapana, a country a thousand li beyond the East, and set adrift in a chest. A magpie follows the chest to Ajinpo, where Grandma Ajin opens it. He is silent seven days, then tells her he came from a dragon castle, and she names him for the bird (鵲 → 昔, Suk) and for slipping the box (脫解, Talhae). In Gaya he works a season at Suro’s forges, learns the fire, challenges the throne with Queen Heo watching, and leaves with the smith-craft. He cons Hogong out of his house with buried whetstones and charcoal — Gaya tools, this time — marries Namhae’s daughter Ahyo, and takes the throne in 57. The yards of Surabol start to smell of charcoal. In his ninth year a white rooster crows in the Sirim wood over a golden box with a boy inside.",
+	"voice": "Cheerful and shameless, a con man with perfect manners; he states outrageous claims politely and dares you to disprove them. Korean: 하오체, dropping to 반말 when he is pleased with himself.",
+	"events": [
+		{
+			"year": -19,
+			"label": "The chest washes up at Ajinpo; Grandma Ajin names him."
+		},
+		{
+			"label": "Works Suro’s forges; loses the shapeshift; takes Gaya iron north."
+		},
+		{
+			"label": "The whetstone trick — takes Hogong’s house on the half-moon hill (the Moon Palace)."
+		},
+		{
+			"year": 57,
+			"label": "Becomes king; names Hogong Grand Minister."
+		},
+		{
+			"year": 65,
+			"label": "Finds Kim Alji in the golden box at Sirim; renames the wood Gyerim."
+		}
+	],
+	"stages": [
+		{
+			"id": "young",
+			"until": 57,
+			"label": "The boy from the chest",
+			"avatar": "/ch_talhae.png"
+		},
+		{
+			"id": "king",
+			"from": 57,
+			"name": "Talhae Isageum",
+			"korean": "탈해 이사금",
+			"hanja": "脫解尼師今",
+			"title": "4th sovereign of Silla",
+			"label": "As king",
+			"avatar": "/ch_talhae_king.png"
+		}
+	],
+	"aliases": [
+		"Talhae",
+		"Seok Talhae",
+		"탈해",
+		"탈해 이사금"
+	],
+	"meta": {
+		"hue": "#5a7fa8",
+		"seat": 4,
+		"beautyEstimate": 72
+	}
+}

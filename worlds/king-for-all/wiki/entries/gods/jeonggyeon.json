@@ -1,0 +1,63 @@
+{
+	"id": "jeonggyeon",
+	"name": "Lady of the Right View",
+	"korean": "정견모주",
+	"hanja": "正見母主",
+	"title": "Goddess of Mt. Gaya",
+	"entity": "god",
+	"realm": {
+		"en": "Gaya Mountain",
+		"ko": "가야산"
+	},
+	"godTier": "IV",
+	"kingdom": "gaya",
+	"gender": "f",
+	"avatar": "/ch_rightview.png",
+	"tagline": "Let the sky kneel on her ridge — and kept him until morning.",
+	"quote": "Nights when heaven kneels are not so common.",
+	"arc": "Goddess of the mountain — the ridge that answers the sky. Class III: a specific territory’s claim. She receives Ibiga not as a guest but as a court receives a visiting power, and keeps him until morning; Suro and Ijinasi hatch from that night’s mandate.",
+	"voice": "Regal and commanding, sensual on her own terms: imperatives and conditions (“If to touch… kneel first.”). Korean: imperative 반말 (-거라, -마).",
+	"binyeo": "Jade-mist binyeo — marbled green shaft, gold bands, cloud-head with a green orb; warm where heaven knelt until morning.",
+	"binyeoImage": "/bn_right_view.png",
+	"events": [
+		{
+			"label": "Mother of Suro and Ijinasi."
+		}
+	],
+	"aliases": [
+		"Lady of the Right View",
+		"Junggyun",
+		"Jeonggyeonmoju",
+		"Jeonggyeon",
+		"정견모주",
+		"rightview"
+	],
+	"wikiName": "Junggyun",
+	"epithet": "Lady of the Right View",
+	"family": [
+		{
+			"id": "ijinasi",
+			"role": "Son"
+		},
+		{
+			"id": "suro",
+			"role": "Son"
+		}
+	],
+	"chart": {
+		"x": 220,
+		"y": 520
+	},
+	"meta": {
+		"hue": "#c084fc",
+		"domain": "mountain",
+		"post": {
+			"dept": "isung",
+			"grade": 7,
+			"role": {
+				"en": "Goddess of Mount Gaya",
+				"ko": "가야산의 여신"
+			}
+		}
+	}
+}

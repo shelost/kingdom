@@ -1,0 +1,58 @@
+{
+	"id": "chuhang",
+	"name": "Chuhang",
+	"korean": "추항",
+	"hanja": "箒項",
+	"title": "Hwarang of the western hills",
+	"orgs": [
+		"hwarang"
+	],
+	"kingdom": "silla",
+	"born": 590,
+	"died": 602,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_chuhang.png",
+	"tagline": "Named the hard precept in the monk’s room, and kept it with Gwisan.",
+	"quote": "The fourth will be the hard one.",
+	"arc": "Goes with Gwisan to ask for rules. He is the one who says the fourth will be hard. Wongwang tells them to keep that one first. They do, at Amak, after the false win. The mural keeps both of them under the horse, and a monk in the corner writing.",
+	"voice": "Dry, a little amused, then done talking. Korean: 합쇼체 to Wongwang, 반말 to Gwisan.",
+	"events": [
+		{
+			"year": 601,
+			"label": "Asks Wongwang for a rule with Gwisan."
+		},
+		{
+			"year": 602,
+			"label": "Amak Fortress. Keeps the fourth precept. Dies under the horse."
+		}
+	],
+	"career": [
+		{
+			"title": "Hwarang",
+			"korean": "화랑",
+			"hanja": "花郎",
+			"org": "hwarang",
+			"to": 612
+		}
+	],
+	"aliases": [
+		"Chuhang",
+		"추항",
+		"箒項",
+		"Kim Chuhang"
+	],
+	"boneRank": "True Bone (진골)",
+	"family": [
+		{
+			"id": "gwisan",
+			"role": "Sworn friend"
+		}
+	],
+	"meta": {
+		"hue": "#4a7a8c",
+		"power": 72,
+		"beautyEstimate": 80
+	}
+}

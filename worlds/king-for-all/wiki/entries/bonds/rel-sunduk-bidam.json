@@ -1,0 +1,45 @@
+{
+	"id": "rel-sunduk-bidam",
+	"name": "Sunduk & Bidam",
+	"korean": "선덕 · 비담",
+	"title": "The rebellion of the star",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_sunduk_bidam.jpg?v=1794205170671",
+	"tagline": "He read an omen against a queen; Yushin read it back.",
+	"arc": "First look, 610: he bows toward the stands and she is looking at the other boy. In 632 he is the man who moves the last piece for her. In 647 he reads an omen against the same queen. Yushin reads it back.",
+	"events": [
+		{
+			"year": 610,
+			"label": "The yard. He bows at the wrong seat."
+		},
+		{
+			"year": 632,
+			"label": "He moves the last piece. All six."
+		},
+		{
+			"year": 647,
+			"label": "Bidam’s rebellion."
+		}
+	],
+	"aliases": [
+		"Sunduk & Bidam"
+	],
+	"between": [
+		"sunduk",
+		"bidam"
+	],
+	"bond": "rival",
+	"ties": [
+		"liege",
+		"enemy"
+	],
+	"summary": {
+		"en": "Betrayed Queen",
+		"ko": "배신당한 여왕"
+	},
+	"placeId": "radiance",
+	"meta": {
+		"hue": "#9f1239"
+	}
+}

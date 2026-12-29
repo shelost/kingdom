@@ -1,0 +1,42 @@
+{
+	"id": "animal-saluzi",
+	"name": "Saluzi",
+	"korean": "삽로자",
+	"hanja": "颯露紫",
+	"title": "The Second Emperor’s most loyal warrior",
+	"entity": "animal",
+	"color": "#6E2C4A",
+	"kingdom": "tang",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/steed-saluzi-arrow.jpg?v=1794202567898",
+	"tagline": "The most loyal warrior the emperor ever had — never held office, never asked for anything, and was a horse.",
+	"arc": "At their first audience the emperor tells Chunchu he is alive because he reads people well — “that, and Saluzi,” the most loyal warrior he ever had, who never held office and took an arrow meant for him outside Luoyang. Chunchu has a clerk of the Ministry of War search the rolls for an afternoon and finds no Saluzi anywhere. In the gallery of stone horses the emperor saves the third panel for last: the young prince had galloped too far ahead and found himself alone with the pretender’s army; an arrow took Saluzi in the chest, and he stood with it in him until one of the generals rode in and drew it out with his bare hands. Saluzi carried the prince back to camp, and then died. At Zhaoling he stands nearest the door.",
+	"object": "Purple, the colour of a fresh bruise, and quite as proud of himself.",
+	"events": [
+		{
+			"year": 621,
+			"label": "Takes an arrow outside Luoyang; carries the prince back to camp and dies."
+		},
+		{
+			"year": 648,
+			"label": "Introduced to Chunchu in the gallery of the six stone horses."
+		}
+	],
+	"aliases": [
+		"Saluzi",
+		"삽로자",
+		"颯露紫"
+	],
+	"owners": [
+		"taizong"
+	],
+	"ownersLabel": "Rider",
+	"meta": {
+		"scenes": {
+			"boards": [],
+			"names": [
+				"Saluzi",
+				"삽로자"
+			]
+		}
+	}
+}

@@ -1,0 +1,40 @@
+{
+	"id": "jeonbongjun",
+	"name": "Jeon Bong-jun",
+	"korean": "전봉준",
+	"hanja": "全琫準",
+	"title": "Nokdu of Gobu",
+	"groups": [
+		"chundovoices"
+	],
+	"color": "#5a7a3a",
+	"kingdom": "joseon",
+	"born": 1855,
+	"died": 1895,
+	"gender": "m",
+	"tagline": "The spring that takes Jeonju, then breaks at Ugeumchi.",
+	"arc": "Gobu, 1894. He rises on Choe Je-u’s name. Jeonju falls and accepts a truce. China comes for the peasants. Japan comes for China. Ugeumchi ends the second rising. He is executed the next spring. Cheondogyo will be the half of Donghak that survives him without asking for the annexation.",
+	"nature": "The captain of the Donghak rising. Not the party’s fourteen points. The magistrate, the grain, and a dead teacher’s name. The first march takes Jeonju. The second breaks. He dies in the spring of 1895. The teaching does not.",
+	"events": [
+		{
+			"year": 1894,
+			"label": "Rises at Gobu. Takes Jeonju. Breaks at Ugeumchi."
+		},
+		{
+			"year": 1895,
+			"label": "Executed in the spring."
+		}
+	],
+	"aliases": [
+		"Jeon Bong-jun",
+		"전봉준",
+		"全琫準",
+		"Nokdu",
+		"녹두",
+		"General Nokdu",
+		"녹두장군"
+	],
+	"meta": {
+		"hue": "#5a7a3a"
+	}
+}

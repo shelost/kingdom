@@ -1,0 +1,27 @@
+{
+	"id": "phrase-gesomun-method",
+	"name": "Yeon Gesomun Method",
+	"korean": "연개소문식",
+	"title": "Idiom — bulldozing through bureaucracy",
+	"entity": "concept",
+	"conceptKind": "idiom",
+	"kingdom": "goguryeo",
+	"tagline": "Skip the committee. Break the room. Keep the country.",
+	"quote": "The seals no longer wait for the Council.",
+	"arc": "Yeon Gesomun does not outvote the High Summit — he ends the men who would outvote him, then rules through a puppet and a Grand Herald. The Yeon Gesomun Method is what clerks whisper when someone stops asking permission: clear the table, keep the work. Admired by men who need speed; feared by every hall that lives on procedure. Chunchu’s Royal Secretariat is the polite cousin of the same instinct.",
+	"events": [
+		{
+			"year": 642,
+			"label": "Yeon’s Massacre — the method’s founding demonstration."
+		},
+		{
+			"label": "Named whenever will outruns unanimity."
+		}
+	],
+	"aliases": [
+		"Yeon Gesomun Method",
+		"Gesomun Method",
+		"the Gesomun method",
+		"the Yeon Gesomun Method"
+	]
+}

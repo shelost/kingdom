@@ -1,0 +1,35 @@
+{
+	"id": "rel-taizong-xuerengui",
+	"name": "Taizong & Xue Rengui",
+	"korean": "태종 · 설인귀",
+	"title": "The white coat and the eye that found it",
+	"entity": "relationship",
+	"kingdom": "tang",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_taizong_xuerengui.jpg?v=1794205171837",
+	"tagline": "“I am less happy about gaining Liaodong than about gaining you.”",
+	"arc": "A farmer answers the muster; at Stallion Mountain Taizong sees the white armour and the fangtian ji and chooses his eastern blade. Xue spends the rest of the war proving the choice was cheaper than another province.",
+	"events": [
+		{
+			"year": 645,
+			"label": "Taizong notices Xue Rengui in white at Stallion Mountain."
+		}
+	],
+	"aliases": [
+		"Taizong & Xue",
+		"Emperor & White Tiger II"
+	],
+	"between": [
+		"taizong",
+		"xuerengui"
+	],
+	"bond": "mentor",
+	"tie": "liege",
+	"summary": {
+		"en": "Loyal Warrior",
+		"ko": "충직한 무사"
+	},
+	"placeId": "jupil",
+	"meta": {
+		"hue": "#e8e3d5"
+	}
+}

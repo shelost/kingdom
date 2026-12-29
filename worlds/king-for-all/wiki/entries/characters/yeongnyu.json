@@ -1,0 +1,56 @@
+{
+	"id": "yeongnyu",
+	"name": "King Youngryu",
+	"korean": "영류왕",
+	"hanja": "榮留王",
+	"title": "27th sovereign of Goguryeo",
+	"orgs": [
+		"highsummit"
+	],
+	"tags": [
+		"gen-i"
+	],
+	"kingdom": "goguryeo",
+	"born": 583,
+	"died": 642,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_youngryu.png",
+	"tagline": "Bought peace with tribute until his own commander cut him down.",
+	"quote": "Keeping a court alive is its own crime.",
+	"voice": "A weary, dignified king who would rather pay gold than fight: measured rebukes and royal irony. Korean: 짐, royal 하게체 and -구나.",
+	"career": [
+		{
+			"title": "King",
+			"korean": "영류왕",
+			"hanja": "榮留王",
+			"org": "nation-goguryeo",
+			"from": 618
+		}
+	],
+	"aliases": [
+		"King Youngryu",
+		"Youngryu",
+		"Yeongnyu",
+		"King Yeongnyu"
+	],
+	"epithet": "The Builder",
+	"clan": "clan-go",
+	"ideology": "Accommodationist realist",
+	"ideologyNote": "Peace-through-tribute faction — survival over pride, until pride butchers the banquet.",
+	"family": [
+		{
+			"id": "jumong",
+			"role": "Ancestor"
+		},
+		{
+			"id": "bojang",
+			"role": "Nephew"
+		}
+	],
+	"meta": {
+		"hue": "#a83b34",
+		"seat": 27
+	}
+}

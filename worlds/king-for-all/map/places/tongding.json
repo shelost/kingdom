@@ -1,0 +1,17 @@
+{
+	"id": "tongding",
+	"name": "Tongding",
+	"korean": "통정진",
+	"hanja": "通定鎮",
+	"x": 141,
+	"y": 305,
+	"kind": "river",
+	"side": "tang",
+	"offMap": true,
+	"blurb": "A garrison on the upper Liao with an unwatched ford. In the fourth month of 645 the Blue Dragon turns north in the night and crosses here.",
+	"aliases": [
+		"Tongding",
+		"통정진",
+		"通定鎮"
+	]
+}

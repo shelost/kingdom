@@ -1,0 +1,48 @@
+{
+	"id": "horsechief",
+	"name": "Horse Ka",
+	"korean": "마가",
+	"hanja": "馬加",
+	"title": "Horse-ka chieftain of Jolbon",
+	"orgs": [
+		"fivetribes"
+	],
+	"groups": [
+		"fivechieftains"
+	],
+	"tags": [
+		"founders"
+	],
+	"kingdom": "jolbon",
+	"gender": "m",
+	"avatar": "/ch_horse_chief.png",
+	"tagline": "First of the four ka — few words, red sash, the heaviest roof and the most horses.",
+	"quote": "I came. That is the vote.",
+	"nature": "Heavy, few words. Black robe, red sash, horse-hair tassels at the shoulders. Does not speechify. Sits, eats, nods. The horse roof, not the crow.",
+	"events": [
+		{
+			"label": "Watches the vermilion cord from the horse fire."
+		}
+	],
+	"career": [
+		{
+			"title": "Horse ka",
+			"korean": "마가",
+			"hanja": "馬加",
+			"org": "fivetribes",
+			"from": -37,
+			"note": "Later the central commandery"
+		}
+	],
+	"aliases": [
+		"Horse Ka",
+		"마가",
+		"馬加",
+		"horse ka",
+		"horse chief"
+	],
+	"tribe": "central",
+	"meta": {
+		"hue": "#2c2c30"
+	}
+}

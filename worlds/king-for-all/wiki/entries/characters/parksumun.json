@@ -1,0 +1,26 @@
+{
+	"id": "parksumun",
+	"name": "Pak Su-mun",
+	"korean": "박수문",
+	"hanja": "朴守文",
+	"color": "#6a90b0",
+	"tags": [
+		"l3k"
+	],
+	"kingdom": "other",
+	"gender": "m",
+	"tagline": "Pyeongju, with his brother Pak Su-gyeong. Father of Lady Wolgyeong.",
+	"aliases": [
+		"Bak Su-mun",
+		"Park Su-mun",
+		"Park Sumun",
+		"박수문",
+		"朴守文"
+	],
+	"seal": "朴",
+	"hojokOrder": 27,
+	"clan": "Pyeongju Pak",
+	"meta": {
+		"role": "hojok"
+	}
+}

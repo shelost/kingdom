@@ -1,0 +1,57 @@
+{
+	"id": "eulje",
+	"name": "Eulje",
+	"korean": "을제",
+	"hanja": "乙祭",
+	"title": "High Councillor (상대등) of the Harmony Council",
+	"groups": [
+		"highcouncillors"
+	],
+	"kingdom": "silla",
+	"born": 558,
+	"died": 636,
+	"bornApprox": true,
+	"bornInvented": true,
+	"gender": "m",
+	"avatar": "/ch_eulje.png",
+	"tagline": "The boy with the brush at Jinji’s councils; fifty-six years later, the first chair.",
+	"quote": "…Then why are we voting?",
+	"arc": "At eighteen he sits at the end of the Harmony Council table with a brush, writing down the vote that crowns Jinji. At twenty-one his hand shakes writing down the vote that unmakes him. He spends his life in that room. At seventy-four he is one of the six who make Dukman queen, and she gives him the first chair. He dies four years later at seventy-eight, and the chair passes to Supum.",
+	"nature": "A clerk’s son of the council room who never forgot what he wrote in it. Asks the plain question at the wrong moment and turns red after. Old, he says even less, and the room listens harder for it.",
+	"voice": "Few words, careful ones; the honest question nobody wanted asked. Korean: careful 합쇼체 as a boy, slow, plain 하오체 as an old man.",
+	"events": [
+		{
+			"year": 576,
+			"label": "Keeps the minutes as the Council crowns Jinji."
+		},
+		{
+			"year": 579,
+			"label": "Writes down the vote that deposes him."
+		},
+		{
+			"year": 632,
+			"label": "One of the six who make Dukman queen; High Councillor."
+		},
+		{
+			"year": 636,
+			"label": "Dies at seventy-eight; the first chair passes to Supum."
+		}
+	],
+	"career": [
+		{
+			"title": "High Councillor",
+			"korean": "상대등",
+			"hanja": "上大等",
+			"org": "harmonycouncil",
+			"from": 632,
+			"to": 636
+		}
+	],
+	"aliases": [
+		"Eulje",
+		"Euljé",
+		"을제",
+		"乙祭",
+		"High Councillor Eulje"
+	]
+}

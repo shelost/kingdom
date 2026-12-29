@@ -1,0 +1,47 @@
+{
+	"id": "maya",
+	"name": "Lady Maya",
+	"korean": "마야부인",
+	"hanja": "摩耶夫人",
+	"title": "Queen consort of Silla",
+	"kingdom": "silla",
+	"gender": "f",
+	"tagline": "Jinpyung’s queen — named for the Buddha’s mother, and mother of three Sacred Bone daughters.",
+	"arc": "Daughter of Galmunwang Bokseung. Queen consort to King Jinpyung; the house named her after Māyā, as it named him after Śuddhodana. Mother of Dukman, Chunmyung, and Sunhwa. Dead before Chunmyung’s marriage — the girl in the fox mask asks for a dead mother’s name, and that is hers.",
+	"voice": "Warm, then gone. Korean: 하게체.",
+	"career": [
+		{
+			"title": "Queen consort",
+			"korean": "왕후",
+			"hanja": "王后",
+			"org": "clan-gyeongju-kim"
+		}
+	],
+	"aliases": [
+		"Queen Maya",
+		"Lady Maya",
+		"마야",
+		"마야부인",
+		"摩耶"
+	],
+	"clan": "clan-gyeongju-kim",
+	"boneRank": "Sacred Bone (성골)",
+	"family": [
+		{
+			"id": "jinpyung",
+			"role": "Husband"
+		},
+		{
+			"id": "sunduk",
+			"role": "Daughter"
+		},
+		{
+			"id": "chunmyung",
+			"role": "Daughter"
+		},
+		{
+			"id": "sunhwa",
+			"role": "Daughter"
+		}
+	]
+}

@@ -1,0 +1,100 @@
+{
+	"id": "hwandudaedo",
+	"name": "Gorikal",
+	"korean": "고리칼",
+	"hanja": "環頭大刀",
+	"title": "The ring sword of the Samhan",
+	"entity": "culture",
+	"cultureKind": "arms",
+	"origin": "korea",
+	"model": "hwandudaedo",
+	"examples": [
+		{
+			"name": "Gorikal of the tombs",
+			"ko": "삼한 고리칼",
+			"note": "The plain kind dug from every kingdom’s graves: an iron ring, a long straight blade. Excavated.",
+			"model": "hwandudaedo"
+		},
+		{
+			"name": "Treasure Sword of Yushin",
+			"ko": "유신 보검",
+			"note": "The sword the starlight entered at Inbak in 612 (Samguk Sagi). The form is the hall’s.",
+			"model": "saingeom",
+			"id": "relic-yushin-treasure-sword"
+		},
+		{
+			"name": "Fish sword",
+			"ko": "어검",
+			"note": "Gaya’s fish in the ring, from Muryuk to Seohyun to Yushin. Invention; shown by the plain Gorikal until the hall has its own.",
+			"model": "hwandudaedo",
+			"id": "sword-fish"
+		},
+		{
+			"name": "Dragon Sword of Chunchu",
+			"ko": "춘추의 용검",
+			"note": "A dragon in the ring. Invention.",
+			"model": "chunchu-sword",
+			"id": "sword-chunchu"
+		},
+		{
+			"name": "Three-ring sword of Kim Bupmin",
+			"ko": "법민의 삼루환두대도",
+			"note": "Three rings joined, the royal form of the Gyeongju tombs; the chronicle gives it to Bupmin, prince and then King Munmu.",
+			"model": "three-ring-sword",
+			"id": "sword-bupmin"
+		},
+		{
+			"name": "Three-leaf ring sword",
+			"ko": "삼엽환두대도",
+			"note": "Three leaves in a plain ring, the commoner form of Silla and Gaya. Excavated kind; its bearer in the chronicle is kept for later.",
+			"model": "three-leaf-sword"
+		},
+		{
+			"name": "Heavenly Horse Sword of Bidam",
+			"ko": "비담의 천마검",
+			"note": "Invention.",
+			"model": "horse-sword",
+			"id": "sword-bidam"
+		},
+		{
+			"name": "Phoenix blade of Gyebek",
+			"ko": "계백의 봉검",
+			"note": "A phoenix in Baekje’s ring, after the swords of Muryeong’s tomb.",
+			"model": "muryeong-sword",
+			"id": "sword-gyebek"
+		},
+		{
+			"name": "The Five Crow Blades",
+			"ko": "연개소문의 오도",
+			"note": "He wore five swords at once (Old Book of Tang, Samguk Sagi). One entry for all five: his own, and the four he took in 642.",
+			"model": "gesomun-swords",
+			"id": "sword-gesomun"
+		},
+		{
+			"name": "Death blade of Kangrim",
+			"ko": "강림의 저승검",
+			"note": "Black iron, a ring cold as the red warrant’s ink. Invention; shown by the plain Gorikal.",
+			"model": "hwandudaedo",
+			"id": "sword-kangrim"
+		}
+	],
+	"color": "#b08a3e",
+	"kingdom": "other",
+	"avatar": "/research/silla-ring-pommel-swords.jpg",
+	"tagline": "A long straight blade with a ring at the end of the grip, and in the ring, whose it is.",
+	"arc": "In the chronicle the ring on a gorikal is a name. Three leaves for a Silla officer, a dragon for a king’s man, a phoenix in Baekje’s gold, and a reader knows the side before the face. Beside the Tang dao, which has no ring, and the Yamato straight sword, whose grip is wrapped, the gorikal is how the reader learns which shore a blade came from.",
+	"nature": "THE NAME: gorikal (고리칼) is the plain Korean for “ring sword”; the scholars’ name is hwandu daedo (환두대도, 環頭大刀), the great sword with a ring head. The chronicle uses the Korean word. FINDS: from the tombs of every Samhan kingdom and Gaya: long straight single-edged swords whose grip ends in a ring. Plain rings, three rings (三累), three leaves (三葉), and rings holding a dragon or phoenix head in gilt bronze, the richest from Silla’s gold-crown tombs and Muryeong’s. NOT CLEAN: the plain iron ring sword was Han China’s too, and it reached the peninsula from there. The ornamented ring, made into a sign of the owner, is the Samhan’s own, and many of the ornamented ones found in Japan came from the peninsula. INVENTION: the chronicle’s rule of reading a man’s house in his ring.",
+	"aliases": [
+		"Gorikal",
+		"고리칼",
+		"Ring-Pommel Sword",
+		"ring-pommel sword",
+		"ring sword",
+		"환두대도",
+		"環頭大刀",
+		"hwandu daedo",
+		"hwandudaedo",
+		"three-leaf ring",
+		"dragon ring sword"
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"id": "rel-wonhyo-munmu",
+	"name": "Wonhyo & Munmu",
+	"korean": "원효 · 문무",
+	"title": "One Mind for a king for all",
+	"entity": "relationship",
+	"kingdom": "silla",
+	"tagline": "Temple lecture, road drum — the doctrine that turns spoils into people.",
+	"arc": "Munmu needs conquered Baekje and Goguryeo to stay under one roof. Wonhyo’s Ilsim drafts their gods as waves of One Mind. Hwangnyongsa for the Benevolent Kings; the gourd for the roads.",
+	"events": [
+		{
+			"year": 670,
+			"label": "Hwangnyongsa lecture; Muaega on the old Baekje roads."
+		}
+	],
+	"aliases": [
+		"Wonhyo & Munmu",
+		"Munmu & Wonhyo",
+		"원효와 문무"
+	],
+	"between": [
+		"wonhyo",
+		"munmu"
+	],
+	"bond": "ally",
+	"tie": "mentor",
+	"summary": {
+		"en": "Drum and Crown",
+		"ko": "북과 왕관"
+	},
+	"placeId": "seorabeol"
+}

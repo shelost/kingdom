@@ -1,0 +1,34 @@
+{
+	"id": "rel-onjo-sosuno",
+	"name": "Onjo & Sosuno",
+	"korean": "온조 · 소서노",
+	"title": "Mother of Baekje",
+	"entity": "relationship",
+	"kingdom": "baekje",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/rel_onjo_sosuno.jpg?v=1794205169894",
+	"tagline": "She walked south when Goguryeo chose another heir.",
+	"arc": "Sosuno takes Onjo and Biryu south after Yuri inherits. Onjo founds Baekje; her money and routes are the kingdom’s dowry.",
+	"events": [
+		{
+			"year": -18,
+			"label": "Baekje founded."
+		}
+	],
+	"aliases": [
+		"Onjo & Sosuno"
+	],
+	"between": [
+		"onjo",
+		"sosuno"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"summary": {
+		"en": "Founding Mother",
+		"ko": "건국의 어머니"
+	},
+	"placeId": "wirye",
+	"meta": {
+		"hue": "#e8a04a"
+	}
+}

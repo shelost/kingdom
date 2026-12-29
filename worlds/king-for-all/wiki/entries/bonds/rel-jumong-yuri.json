@@ -1,0 +1,34 @@
+{
+	"id": "rel-jumong-yuri",
+	"name": "Jumong & Yuri",
+	"korean": "주몽 · 유리",
+	"title": "First wife’s son",
+	"entity": "relationship",
+	"kingdom": "goguryeo",
+	"tagline": "The heir from Buyeo who costs Sosuno a kingdom.",
+	"arc": "Yuri arrives from Lady Ye’s line; Jumong names him heir. Sosuno walks south with Onjo and Biryu — Baekje’s dowry paid for Goguryeo’s succession.",
+	"events": [
+		{
+			"year": -19,
+			"label": "Yuri recognised; Sosuno leaves."
+		}
+	],
+	"aliases": [
+		"Jumong & Yuri",
+		"Yuri & Jumong"
+	],
+	"between": [
+		"jumong",
+		"yuri"
+	],
+	"bond": "kin",
+	"tie": "parent",
+	"summary": {
+		"en": "Long-Lost Son",
+		"ko": "잃어버린 아들"
+	},
+	"placeId": "jolbon",
+	"meta": {
+		"hue": "#e8563f"
+	}
+}

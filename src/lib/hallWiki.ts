@@ -5,10 +5,10 @@
  * - The hall of dress stands people (and kinds of dress): a person's figure opens that person.
  * - The flower hall's flowers are wiki flowers.
  * - The relic hall and the hall of bodies hold models: a piece opens the page whose model it is
- *   (`HALL_MODEL`), the most particular first (a relic or a named blade before the kind it belongs
+ *   (`model`), the most particular first (a relic or a named blade before the kind it belongs
  *   to); failing that, the page that shows it among its examples.
  */
-import { HALL_MODEL, STAND_INS } from '$lib/hallModels';
+import { STAND_INS } from '$lib/hallModels';
 import { PROFILES, byId } from '$lib/people';
 import { shelfKind } from '$lib/wiki';
 
@@ -32,7 +32,7 @@ function modelIndex(): Map<string, string> {
 		const have = m.get(model);
 		if (!have || particular(id) < particular(have)) m.set(model, id);
 	};
-	for (const [id, model] of Object.entries(HALL_MODEL)) if (byId.has(id) && !STAND_INS.has(id)) offer(model, id);
+	for (const p of PROFILES) if (p.model && !p.tags?.includes('tomb') && !STAND_INS.has(p.id)) offer(p.model, p.id);
 	// a piece shown among a page's examples opens the page the example names, or else that page
 	for (const p of PROFILES)
 		for (const ex of p.examples ?? []) {

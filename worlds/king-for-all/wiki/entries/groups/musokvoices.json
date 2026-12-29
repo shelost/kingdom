@@ -1,0 +1,22 @@
+{
+	"id": "musokvoices",
+	"name": "Musok Voices",
+	"korean": "무속의 입",
+	"title": "The mouths that keep the huts",
+	"entity": "group",
+	"kingdom": "other",
+	"tagline": "Bari, the Gukmu, Gesomun — knife, crown mouth, and the man who would not cut her.",
+	"arc": "Bari walks the road first. Goguryeo’s Gukmu is the crown’s only shaman. Yeon Gesomun butchers a court and leaves her alive, then prays at Jumong’s cavern — musok’s fiercest political client.",
+	"aliases": [
+		"Musok Voices",
+		"무속의 입",
+		"Musok proponents"
+	],
+	"meta": {
+		"roster": [
+			"bari",
+			"gukmu",
+			"gesomun"
+		]
+	}
+}

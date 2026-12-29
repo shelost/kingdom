@@ -1,0 +1,12 @@
+{
+	"id": "jupil",
+	"name": "Stallion Mountain",
+	"korean": "주필산",
+	"hanja": "駐蹕山",
+	"x": 144,
+	"y": 355,
+	"kind": "mountain",
+	"side": "goguryeo",
+	"cityId": "ansi",
+	"blurb": "Stallion Mountain. Taizong destroys a Goguryeo field army here in the sixth month of 645 — and rejoices at gaining a brave general rather than at the victory."
+}

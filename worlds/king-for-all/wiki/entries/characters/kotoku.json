@@ -1,0 +1,60 @@
+{
+	"id": "kotoku",
+	"name": "King Kōtoku",
+	"korean": "고토쿠 천황",
+	"hanja": "孝德",
+	"groups": [
+		"easterncourt"
+	],
+	"kingdom": "yamato",
+	"born": 596,
+	"died": 654,
+	"gender": "m",
+	"avatar": "/ch_kotoku.png",
+	"tagline": "The reforming king who heard Silla out, and would not fill the sea with ships.",
+	"quote": "The sea is wide. Let it stay between us.",
+	"arc": "He takes the throne after the Isshi coup of 645 and spends his reign rewriting the East on the West model. When Chunchu crosses the sea in 647 he listens politely; when his ministers urge him in 651 to fill the strait at Tsukushi with ships and punish Silla for wearing the Western dress, he does not. His successors try it at the White River.",
+	"voice": "A cautious reformer who prefers new laws to old wars. Courteous and curious with foreign envoys, noncommittal with his own war party; he ends arguments by thanking everyone and deciding nothing aloud. Korean: formal 하오체, unhurried.",
+	"events": [
+		{
+			"year": 647,
+			"label": "Receives Kim Chunchu at the Eastern court."
+		},
+		{
+			"year": 651,
+			"label": "Refuses the call to fill the sea at Tsukushi with ships."
+		}
+	],
+	"career": [
+		{
+			"title": "Emperor",
+			"korean": "천황",
+			"hanja": "天皇",
+			"org": "nation-yamato",
+			"from": 645,
+			"to": 654
+		}
+	],
+	"aliases": [
+		"King Kōtoku",
+		"Emperor Kōtoku",
+		"Kōtoku",
+		"Kotoku",
+		"The Eastern Emperor"
+	],
+	"epithet": "The Eastern Emperor",
+	"family": [
+		{
+			"id": "saimei",
+			"role": "Elder sister"
+		},
+		{
+			"id": "tenji",
+			"role": "Nephew"
+		}
+	],
+	"meta": {
+		"hue": "#e89ab0",
+		"seat": 36
+	}
+}

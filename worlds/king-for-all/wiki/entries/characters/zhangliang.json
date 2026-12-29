@@ -1,0 +1,26 @@
+{
+	"id": "zhangliang",
+	"name": "Zhang Liang",
+	"korean": "장량",
+	"hanja": "張良",
+	"chinese": {
+		"latin": "Zhāng Liáng",
+		"hangul": "장량"
+	},
+	"title": "Marquis of Liu · Zifang (子房)",
+	"kingdom": "other",
+	"died": -186,
+	"gender": "m",
+	"tagline": "A nobleman of Han who knocked on the First Emperor’s door for ten years.",
+	"quote": "I was wrong about the carriage.",
+	"arc": "Shiji, Hereditary House of the Marquis of Liu: his family served Han for five generations; Qin ended it; he spent the fortune on finding a strongman and had a 120-jin iron mallet made. At Bolangsha, 218 BC, it hit a spare carriage. He took another name and hid in Xiapi, and later became Gaozu’s counsellor. The Korean tales place the meeting with the strongman at Gangneung.",
+	"voice": "Courteous, ruined, exact. Speaks in doors and debts and lets the other man work out the rest. Sure of what emperors do; wrong once, and says so. Korean: 하오체.",
+	"aliases": [
+		"Zhang Liang",
+		"장량",
+		"張良",
+		"Jang Ryang",
+		"장자방",
+		"Zifang"
+	]
+}

@@ -1,0 +1,40 @@
+{
+	"id": "animal-gonyeon",
+	"name": "Gonyeon",
+	"korean": "곤연",
+	"hanja": "鯤淵",
+	"title": "Brown horse of Buyeo",
+	"entity": "animal",
+	"color": "#5C3A21",
+	"kingdom": "buyeo",
+	"avatar": "https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/guardian-geumwa-gonyeon.jpg?v=1794202352802",
+	"tagline": "The horse that wept at a boulder and found Buyeo a king underneath it.",
+	"arc": "King Haeburu of Buyeo had no son and prayed to every mountain and river that would listen. On the way home his horse stopped at the pond of Gonyun, looked at a large boulder, and wept. The king had the stone rolled over, and under it lay a small child, gold-coloured and shaped like a frog. Haeburu called the boy Gumwa, Gold Frog, and made him heir. The horse is named for the pond. It has walked beside the gold-frog king ever since, which in a horse kingdom is better proof of a crown than any document.",
+	"objectImage": "/obj_gonyeon.png",
+	"object": "Stocky chocolate-brown steppe horse, shaggy mane, a small gold frog on the halter.",
+	"events": [
+		{
+			"label": "Weeps at the boulder of Gonyun; the gold-frog child Gumwa is found beneath it."
+		}
+	],
+	"aliases": [
+		"Gonyeon",
+		"곤연",
+		"鯤淵"
+	],
+	"owners": [
+		"geumwa"
+	],
+	"ownersLabel": "Bound to",
+	"meta": {
+		"scenes": {
+			"boards": [
+				"/obj_gonyeon.png"
+			],
+			"names": [
+				"Gonyeon",
+				"곤연"
+			]
+		}
+	}
+}
