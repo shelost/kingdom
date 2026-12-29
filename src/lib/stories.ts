@@ -45,9 +45,9 @@ const COVERS: Record<string, { src?: string; alt?: string; at: number }> = {
 /** Where the figure stands in each poster. */
 const FACES: Record<string, { at: [number, number]; zoom: number }> = {
 	chunchu: { at: [51, 0], zoom: 1.7 },
-	xiangyu: { at: [50, 16], zoom: 2 },
-	sijo: { at: [32, 23], zoom: 2.4 },
-	shahanshah: { at: [42, 10], zoom: 2 },
+	xiangyu: { at: [50, 8], zoom: 1.9 },
+	sijo: { at: [32, 4], zoom: 2.2 },
+	shahanshah: { at: [42, 22], zoom: 2 },
 	khagan: { at: [4, 0], zoom: 1.8 },
 	'lord-and-shepherd': { at: [46, 0], zoom: 1.8 },
 	kings: { at: [55, 35], zoom: 1.1 },
