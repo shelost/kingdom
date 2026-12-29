@@ -1,33 +1,8 @@
 <script lang="ts">
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
-	import { staticAsset } from '$lib/staticAsset.svelte';
-	import { resolve } from '$app/paths';
-	import { episodeCount, heroStill, outlineShelves } from '$lib/outlines';
-	import { EPISODE_TOTAL } from '$lib/episodeDirectory';
+	import StoryFace from '$lib/components/StoryFace.svelte';
 	import { plateTab, reading } from '$lib/readingState.svelte';
-
-	const shelves = outlineShelves();
-
-	const SHELF_KO: Record<string, string> = {
-		Samhan: '삼한',
-		China: '중국',
-		'Persia and the Steppe': '페르시아와 초원',
-		Israel: '이스라엘',
-		America: '아메리카'
-	};
-
-	const chronicle = {
-		en: 'King for All',
-		ko: '삼한왕검',
-		taglineEn: 'The chronicle, from the myths through the unification wars.',
-		taglineKo: '신화에서 통일 전쟁까지의 연대기.',
-		metaEn: `${EPISODE_TOTAL} episodes`,
-		metaKo: `${EPISODE_TOTAL}편`,
-		accent: '#9a2b3a',
-		src: '/album_sunduk.png',
-		altEn: 'Queen Sunduk under the title 삼한왕검',
-		altKo: '삼한왕검, 선덕여왕'
-	};
+	import { STORIES } from '$lib/stories';
 </script>
 
 <svelte:head>
@@ -35,8 +10,8 @@
 	<meta
 		name="description"
 		content={plateTab(
-			'King for All, and the outlines that follow: Korea, China, Persia, the steppe, Israel and Silicon Valley.',
-			'삼한왕검, 그리고 그 다음 구상. 한국, 중국, 페르시아, 초원, 이스라엘, 실리콘밸리.'
+			'Every story as a card: the Samhan Cycle, which is all of Korea’s history, then China, Persia, the steppe, Israel and Silicon Valley.',
+			'모든 이야기를 한눈에. 한국의 역사 전체인 삼한록, 그리고 중국, 페르시아, 초원, 이스라엘, 실리콘밸리.'
 		)}
 	/>
 </svelte:head>
@@ -46,63 +21,35 @@
 
 	<header>
 		<h1>{plateTab('Stories', '이야기')}</h1>
-		<p>{plateTab('King for All, and the books that follow it.', '삼한왕검, 그리고 그 다음 책들.')}</p>
+		<p>{plateTab(`${STORIES.length} stories`, `이야기 ${STORIES.length}편`)}</p>
 	</header>
 
-	{#each shelves as { shelf, outlines } (shelf)}
-		<section>
-			<h2>{plateTab(shelf, SHELF_KO[shelf] ?? shelf)}</h2>
-			<ul class="grid">
-				{#if shelf === 'Samhan'}
-					<li style:--accent={chronicle.accent}>
-						<a href={resolve('/books')}>
-							<img src={staticAsset(chronicle.src)} alt={plateTab(chronicle.altEn, chronicle.altKo)} loading="lazy" />
-							<div class="text">
-								<h3>
-									{reading.lang === 'ko' ? chronicle.ko : chronicle.en}
-									{#if reading.lang === 'both'}<span class="ko">{chronicle.ko}</span>{/if}
-								</h3>
-								<p class="tagline">{plateTab(chronicle.taglineEn, chronicle.taglineKo)}</p>
-								<p class="meta">{plateTab(chronicle.metaEn, chronicle.metaKo)}</p>
-							</div>
-						</a>
-					</li>
-				{/if}
-				{#each outlines as o (o.slug)}
-					{@const cover = heroStill(o)}
-					<li style:--accent={o.accent}>
-						<a href={resolve('/stories/[slug]', { slug: o.slug })}>
-							{#if cover}
-								<img src={staticAsset(cover.src)} alt={cover.alt} loading="lazy" />
-							{/if}
-							<div class="text">
-								<h3>
-									{reading.lang === 'ko' ? o.ko : o.title}
-									{#if o.badge}<span class="badge">{o.badge}</span>{/if}
-									{#if reading.lang === 'both'}<span class="ko">{o.ko}</span>{/if}
-								</h3>
-								<p class="tagline">{o.tagline}</p>
-								<p class="meta">{o.years} · {plateTab(`${episodeCount(o)} episodes`, `${episodeCount(o)}편`)}</p>
-							</div>
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</section>
-	{/each}
+	<ul>
+		{#each STORIES as s (s.slug)}
+			<li>
+				<a href={s.href}>
+					<StoryFace face={s.face} />
+					<span class="name">{reading.lang === 'ko' ? s.ko : s.title}</span>
+					{#if reading.lang === 'both'}<span class="line" lang="ko">{s.ko}</span>{/if}
+					<span class="line">{plateTab(s.when, s.whenKo)}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
 </main>
 
-<style lang="scss">
+<style>
 	.stories {
 		min-height: 100dvh;
-		max-width: 72rem;
+		max-width: 68rem;
 		margin-inline: auto;
-		padding: 0 max(1.25rem, env(safe-area-inset-right, 0px) + 1rem) calc(5rem + var(--tabbar-space, 0px)) max(1.25rem, env(safe-area-inset-left, 0px) + 1rem);
+		padding: 0 max(1.25rem, env(safe-area-inset-right, 0px) + 1rem) calc(5rem + var(--tabbar-space, 0px))
+			max(1.25rem, env(safe-area-inset-left, 0px) + 1rem);
 		color: var(--fg);
 	}
 
 	header {
-		margin: 3rem 0 1rem;
+		margin: 3rem 0 1.5rem;
 	}
 
 	h1 {
@@ -117,95 +64,94 @@
 	header p {
 		margin: 0;
 		font-family: var(--ui);
+		font-size: 0.88rem;
 		color: var(--fg-dim);
 	}
 
-	h2 {
-		margin: 3rem 0 1rem;
-		font-family: var(--ui);
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--fg-faint);
-	}
-
-	.grid {
+	ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-		gap: 1.5rem;
+		grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+		gap: 0.75rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
+	li {
+		display: grid;
+		min-width: 0;
+	}
+
 	a {
-		display: block;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.25rem;
+		min-width: 0;
+		padding: 1.5rem 0.75rem 1.1rem;
+		border-radius: 14px;
+		background: var(--bg-raised);
+		box-shadow: 0 0 0 1px var(--hairline);
 		color: inherit;
+		font-family: var(--ui);
+		text-align: center;
 		text-decoration: none;
+		touch-action: manipulation;
+		transition:
+			box-shadow 0.14s ease,
+			transform 0.12s cubic-bezier(0.23, 1, 0.32, 1);
 	}
 
-	img {
-		display: block;
-		width: 100%;
-		aspect-ratio: 2;
-		object-fit: contain;
-		background: color-mix(in srgb, var(--fg) 6%, var(--bg));
-		border-radius: 0.5rem;
-		transition: opacity 0.2s;
-		a:hover & {
-			opacity: 0.85;
+	a:active {
+		transform: scale(0.97);
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--fg-strong);
+		outline-offset: 2px;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			box-shadow:
+				0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent),
+				var(--shadow-lift);
 		}
 	}
 
-	.text {
-		padding-top: 0.75rem;
-		border-top: 2px solid transparent;
-	}
-
-	h3 {
-		margin: 0;
-		font-family: var(--serif);
-		font-size: 1.3rem;
-		font-weight: 500;
+	.name {
+		max-width: 100%;
+		margin-top: 0.6rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		line-height: 1.3;
 		color: var(--fg-strong);
-		a:hover & {
-			color: var(--accent);
-		}
+		text-wrap: balance;
 	}
 
-	.ko {
-		font-family: var(--ui);
-		font-size: 0.7em;
-		color: var(--fg-faint);
-	}
-
-	.badge {
-		display: inline-block;
-		margin-left: 0.45rem;
-		padding: 0.05em 0.4em 0.08em;
-		border-radius: 2px;
-		background: color-mix(in srgb, var(--accent, #2f8f83) 22%, transparent);
-		color: var(--fg-strong);
-		font-family: var(--ui);
-		font-size: 0.62rem;
-		font-weight: 650;
-		letter-spacing: 0.06em;
-		vertical-align: 0.15em;
-	}
-
-	.tagline {
-		margin: 0.25rem 0 0;
-		font-family: var(--ui);
-		font-size: 0.88rem;
-		line-height: 1.45;
-		color: var(--fg-dim);
-	}
-
-	.meta {
-		margin: 0.25rem 0 0;
-		font-family: var(--ui);
+	.line {
+		max-width: 100%;
+		overflow: hidden;
 		font-size: 0.78rem;
-		color: var(--fg-faint);
+		color: var(--fg-dim);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	@media (max-width: 30rem) {
+		ul {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.5rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		a {
+			transition: none;
+		}
+
+		a:active {
+			transform: none;
+		}
 	}
 </style>

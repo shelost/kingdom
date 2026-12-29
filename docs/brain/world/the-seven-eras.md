@@ -1,5 +1,5 @@
 ---
-title: The Bonpuri Cycle: the seven eras, beside Tolkien's legendarium
+title: The Samhan Cycle: the seven eras, beside Tolkien's legendarium
 korean: 일곱 시대
 eyebrow: Our whole mythos in one table, with name candidates
 order: 14
@@ -59,7 +59,7 @@ Tolkien's own work has a name for the whole (*the legendarium*) and for its book
 | **Gaebyeok** | 개벽 | The Korean word for the world's opening. Good for eras 1 and 2 only. |
 | **King for All** | 삼한왕검 | Already the project's title. **Recommended for the whole**, with era 7 as its last book. |
 
-**Chosen (2026-12-09):** the mythos is titled **The Bonpuri Cycle** in English. Korean title not yet set (대본풀이 or 본풀이록 are the nearest). 삼한왕검 / King for All stays the title of the story proper, era 6 onward. The other candidates stay below as the record of the options.
+**Chosen (CANON, Heewon, 2026-12-29):** the whole is **The Samhan Cycle**, renamed from the Bonpuri Cycle (the name since 2026-12-09), and it is one story: "the entire korean history saga is one story". Its books run past era 7: King for All, King for All Shores, Kingmaker, Breaking and Seed (`src/lib/stories.ts`, page `/stories/samhan-cycle`). The site uses 삼한록 in Korean, from the table above; Heewon has not confirmed it. 삼한왕검 / King for All stays the title of the story proper, era 6 onward. The other candidates stay below as the record of the options.
 
 ## Where it lives
 

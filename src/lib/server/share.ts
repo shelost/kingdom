@@ -607,7 +607,7 @@ export function sitemapPaths(): string[] {
 	const pages = SITE_LINKS.filter((l) => l.group !== 'studio' && l.href !== '/inspo' && l.href !== READ_PATH && indexable(l.href)).map((l) => l.href);
 	const read = episodes.filter((ep) => ep.kind === 'entry').map((ep) => `${READ_PATH}?${EP_QUERY}=${encodeURIComponent(episodeQueryId(ep))}`);
 	const wiki = PROFILES.filter((p) => !p.retired).map((p) => `/wiki?id=${encodeURIComponent(p.id)}`);
-	const stories = OUTLINES.map((o) => `/stories/${o.slug}`);
+	const stories = ['/stories/samhan-cycle', ...OUTLINES.map((o) => `/stories/${o.slug}`)];
 	const games = GAMES.filter((g) => g.status === 'ready').map((g) => gameHref(g));
 	return [...new Set([...pages, READ_PATH, ...read, ...stories, ...games, '/about', '/privacy', '/support', ...wiki])];
 }

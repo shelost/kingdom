@@ -44,7 +44,7 @@ To save many at once: download them from midjourney.com into one folder, then `n
 
 ## Story order: twelve ages, with sub-eras
 
-CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages (a thirteenth, After the Kingdoms, was added 2026-12-17; see below), each tied to an era of the Bonpuri Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
+CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages (a thirteenth, After the Kingdoms, was added 2026-12-17; see below), each tied to an era of the Samhan Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
 
 - The ages and sub-eras are `CONCEPT_ERAS` in `src/lib/concept.ts`.
 - A picture is placed by its `era` and `sub` in `concept.json` when it has them, else by its `year`. Myths, folk gods and undated scenes have no year, so they need `era` (and `sub` where the age has sub-eras).

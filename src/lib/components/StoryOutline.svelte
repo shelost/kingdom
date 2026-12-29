@@ -6,6 +6,7 @@
 	import { filterNsfw } from '$lib/nsfwUi.svelte';
 	import { resolve } from '$app/paths';
 	import { episodeCount, heroStill } from '$lib/outlines';
+	import { CYCLE_SHELF, SAMHAN_CYCLE } from '$lib/stories';
 	import { EPISODE_KIND_META } from '$lib/episodeKindMeta';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 	import type { Lore, Note, Outline, Person, RenderedMap, Still, Verdict } from '$lib/outlines/types';
@@ -148,7 +149,11 @@
 
 	<div class="layout">
 		<nav class="toc" aria-label="Outline sections">
-			<a class="back" href={resolve('/stories')}>{plateTab('← All stories', '← 모든 이야기')}</a>
+			{#if outline.shelf === CYCLE_SHELF}
+				<a class="back" href={resolve('/stories/samhan-cycle')}>{plateTab(`← ${SAMHAN_CYCLE.title}`, `← ${SAMHAN_CYCLE.ko}`)}</a>
+			{:else}
+				<a class="back" href={resolve('/stories')}>{plateTab('← All stories', '← 모든 이야기')}</a>
+			{/if}
 			<ol>
 				{#each sections as s (s.id)}
 					<li><a href={`#${s.id}`}>{s.label}</a></li>
