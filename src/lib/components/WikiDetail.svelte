@@ -497,7 +497,7 @@
 	let works = $derived(worksOf(entry.id));
 	let hasCohorts = $derived(!!COHORT_ORG && entry.id === COHORT_ORG);
 	/** The order whose members come in yearly classes, by name. */
-	const cohortOrg = byId.get(COHORT_ORG ?? '')?.name ?? '';
+	const cohortOrg = (byId.get(COHORT_ORG ?? '')?.name ?? '').replace(/^The /, '');
 	let orgRoster = $derived(hasCohorts ? sortByCohort(orgMembers) : orgMembers);
 	/** A group whose whole roster sits a throne: birth name, reign title, numbered seat. */
 	let monarchRoster = $derived(

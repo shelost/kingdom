@@ -70,7 +70,7 @@
 		const out = KIN.map((k) => {
 			const sites = left.filter((s) => !taken.has(s.id) && k.has(s)).sort((a, b) => firstYear(a) - firstYear(b));
 			for (const s of sites) taken.add(s.id);
-			return { ...k, color: (KINGDOMS as Record<string, { color: string }>)[k.id]?.color ?? k.color, sites };
+			return { ...k, color: k.id in KINGDOMS ? KINGDOMS[k.id].color : k.color, sites };
 		});
 		// a place whose banner no shelf names yet still shows, at the end, until it is given one
 		const rest = left.filter((s) => !taken.has(s.id));
