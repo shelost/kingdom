@@ -1,24 +1,35 @@
 <script lang="ts">
-	/** Everyone in Kingdom of the Lord by their own name. Data: `$lib/kings/names`. */
-	import { KINGS_NAMES, LANG_LABEL, SOURCE_LABEL, type OriginalName } from '$lib/kings/names';
+	/** Everyone and everywhere in a Bible story by their own name. Data: `$lib/kings/names`. */
+	import { LANG_LABEL, SOURCE_LABEL, type NameKind, type OriginalName } from '$lib/kings/names';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 
-	const unsure = KINGS_NAMES.filter((n) => n.note);
+	/** `names`: the ones this story uses. `english`: its own English for a name two people share. */
+	let { names, english = {} }: { names: OriginalName[]; english?: Record<string, string> } = $props();
+
+	const KINDS: { id: NameKind; en: string; ko: string }[] = [
+		{ id: 'person', en: 'People', ko: '사람' },
+		{ id: 'place', en: 'Places', ko: '땅' },
+		{ id: 'people', en: 'Peoples and titles', ko: '민족과 칭호' },
+		{ id: 'book', en: 'Books of the Bible', ko: '성경 책 이름' }
+	];
+	const unsure = $derived(names.filter((n) => n.note));
+	const groups = $derived(KINDS.map((k) => ({ ...k, list: names.filter((n) => n.kind === k.id) })).filter((g) => g.list.length));
+	const small = (n: OriginalName) => english[n.name] ?? n.en;
 	const tongue = (n: OriginalName) => plateTab(LANG_LABEL[n.lang].en, LANG_LABEL[n.lang].ko);
 </script>
 
 {#snippet who(n: OriginalName)}
 	<b>{reading.lang === 'ko' ? n.ko : n.name}</b>
 	{#if n.script}<span class="script" lang={n.lang} dir="auto">{n.script}</span>{/if}
-	{#if reading.lang !== 'en' || n.en !== n.name}
-		<small>{reading.lang === 'ko' ? n.name : n.en}{#if reading.lang === 'both'}{' · '}{n.ko}{/if}</small>
+	{#if reading.lang !== 'en' || small(n) !== n.name}
+		<small>{reading.lang === 'ko' ? n.name : small(n)}{#if reading.lang === 'both'}{' · '}{n.ko}{/if}</small>
 	{/if}
 {/snippet}
 
 <p class="lede">
 	{plateTab(
-		'Everyone goes by the name they had in their own language. The ones under this line need a word of explanation.',
-		'모두 자기 말로 부르던 이름을 쓴다. 아래는 설명이 조금 필요한 이름들이다.'
+		'People, places and the books of the Bible go by their original names. The ones under this line need a word of explanation.',
+		'사람도, 땅도, 성경의 책도 본래 이름으로 부른다. 아래는 설명이 조금 필요한 이름들이다.'
 	)}
 </p>
 <ul class="unsure">
@@ -34,15 +45,18 @@
 </ul>
 
 <details>
-	<summary>{plateTab(`All ${KINGS_NAMES.length} names`, `이름 ${KINGS_NAMES.length}개 모두`)}</summary>
-	<ul class="all">
-		{#each KINGS_NAMES as n (n.name)}
-			<li>
-				<p class="who">{@render who(n)}</p>
-				<p class="from">{tongue(n)}{n.ref ? ` · ${n.ref.replace('.', ' ').replace('.', ':')}` : ''}</p>
-			</li>
-		{/each}
-	</ul>
+	<summary>{plateTab(`All ${names.length} names`, `이름 ${names.length}개 모두`)}</summary>
+	{#each groups as g (g.id)}
+		<h3>{plateTab(g.en, g.ko)}</h3>
+		<ul class="all">
+			{#each g.list as n (n.name)}
+				<li>
+					<p class="who">{@render who(n)}</p>
+					<p class="from">{tongue(n)}{n.ref ? ` · ${n.ref.replace('.', ' ').replace('.', ':')}` : ''}</p>
+				</li>
+			{/each}
+		</ul>
+	{/each}
 </details>
 
 <style>
@@ -94,6 +108,13 @@
 		border-radius: 999px;
 		font-family: var(--ui);
 		font-size: 0.7rem;
+		color: var(--fg-dim);
+	}
+	h3 {
+		margin: 1.6rem 0 0;
+		font-family: var(--ui);
+		font-size: 0.85rem;
+		font-weight: 600;
 		color: var(--fg-dim);
 	}
 	details {

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Named from '$lib/components/Named.svelte';
 	import KingsEmblem from '$lib/components/KingsEmblem.svelte';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import {
@@ -70,7 +71,7 @@
 	{#if ko}
 		{korean}
 	{:else}
-		{en}
+		<Named text={en} />
 		{#if reading.lang === 'both'}<span class="alt" lang="ko">{korean}</span>{/if}
 	{/if}
 {/snippet}
@@ -108,7 +109,7 @@
 		<p class="line">{@render t(item.r.en, item.r.ko)}</p>
 		<p class="verdict">
 			<i class={item.r.verdict}></i>
-			{@render t(verdictOf(item.r).en, verdictOf(item.r).ko)} · {item.r.ref}
+			{@render t(verdictOf(item.r).en, verdictOf(item.r).ko)} · <Named text={item.r.ref} />
 		</p>
 		<p class="verdict"><KingsEmblem id={item.r.side} size={18} /> {@render t(sideOf(item.r.side).en, sideOf(item.r.side).ko)}</p>
 	{:else if item.kind === 'prophet'}
@@ -163,9 +164,9 @@
 			{/each}
 			{#if realm === 'israel'}
 				<p class="empty" style:top="{y(970)}px">{@render t('One kingdom, under Shelomo.', '솔로몬 아래 한 나라.')}</p>
-				<p class="empty" style:top="{y(711)}px">{@render t('Assyria took the north in 722.', '722년, 앗수르가 북쪽을 가져갔다.')}</p>
+				<p class="empty" style:top="{y(711)}px">{@render t('Ashur took the north in 722.', '722년, 앗수르가 북쪽을 가져갔다.')}</p>
 			{:else}
-				<p class="empty" style:top="{y(577)}px">{@render t('Babylon took the south in 586.', '586년, 바벨론이 남쪽을 가져갔다.')}</p>
+				<p class="empty" style:top="{y(577)}px">{@render t('Babel took the south in 586.', '586년, 바벨론이 남쪽을 가져갔다.')}</p>
 			{/if}
 		</div>
 	</div>
@@ -175,7 +176,7 @@
 	<title>{plateTab('Kingdom of the Lord', '여호와의 나라')} · {plateTab('Kings and sides', '왕들과 세력')}</title>
 	<meta
 		name="description"
-		content="The forty who ruled Israel and Judah, each at the true length of the reign, with the Bible’s own verdict, and the sides they took between one God and every god, and between fighting the empires and paying them."
+		content="The forty who ruled Yisrael and Yehuda, each at the true length of the reign, with the Bible’s own verdict, and the sides they took between one God and every god, and between fighting the empires and paying them."
 	/>
 </svelte:head>
 
@@ -196,7 +197,7 @@
 		<h2 id="sides">{plateTab('The sides', '세력')}</h2>
 		<div class="field-wrap">
 			<div class="field">
-				<span class="end top">{plateTab('The LORD alone', '여호와만')}</span>
+				<span class="end top">{plateTab('YHWH alone', '여호와만')}</span>
 				<span class="end bottom">{plateTab('Every god', '온갖 신')}</span>
 				<span class="end left">{plateTab('Fight the empires', '제국과 싸운다')}</span>
 				<span class="end right">{plateTab('Pay them', '조공한다')}</span>
@@ -247,9 +248,9 @@
 			<div class="board">
 				<div class="heads">
 					<span></span>
-					<span class="north">{plateTab('Israel, the north', '북이스라엘')}</span>
+					<span class="north">{plateTab('Yisrael, the north', '북이스라엘')}</span>
 					<span class="mid">{plateTab('Prophets', '선지자')}</span>
-					<span class="south">{plateTab('Judah, the south', '남유다')}</span>
+					<span class="south">{plateTab('Yehuda, the south', '남유다')}</span>
 				</div>
 				<div class="rows" style:height="{HEIGHT}px">
 					<div class="gutter">

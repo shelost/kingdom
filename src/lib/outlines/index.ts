@@ -13,6 +13,7 @@ import { commandLine } from './command-line';
 import { judges } from './judges';
 import { lordAndShepherd } from './lord-and-shepherd';
 import { kings } from './kings';
+import { daniel } from './daniel';
 import { STORY_MAPS } from './maps';
 import { STORY_LORE } from './lore';
 
@@ -67,6 +68,7 @@ export const OUTLINES: Outline[] = [
 	judges,
 	lordAndShepherd,
 	kings,
+	daniel,
 	commandLine
 ].map(withExtras);
 

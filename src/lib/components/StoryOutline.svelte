@@ -8,7 +8,7 @@
 	import { filterNsfw } from '$lib/nsfwUi.svelte';
 	import { resolve } from '$app/paths';
 	import { episodeCount, heroStill } from '$lib/outlines';
-	import { originalName } from '$lib/kings/names';
+	import { namesIn, originalName } from '$lib/kings/names';
 	import { EPISODE_KIND_META } from '$lib/episodeKindMeta';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 	import type { Lore, Note, Outline, Person, RenderedMap, Still, Verdict } from '$lib/outlines/types';
@@ -16,8 +16,10 @@
 	/** `of` is the story this is a book of, when it is one of several. */
 	let { outline, of, maps = [] }: { outline: Outline; of?: { slug: string; title: string; ko: string }; maps?: RenderedMap[] } = $props();
 
-	/** Kingdom of the Lord: people keep the names of their own language, with the English small underneath. */
-	const named = $derived(outline.originalNames === true);
+	/** The Bible stories: people and places keep their original names, with the English small underneath. */
+	const named = $derived(!!outline.originalNames);
+	const english = $derived(typeof outline.originalNames === 'object' ? outline.originalNames : {});
+	const names = $derived(named ? namesIn(JSON.stringify(outline)) : []);
 	const hero = $derived(heroStill(outline));
 	const stills = $derived(filterNsfw(outline.images));
 	const hasIntimate = $derived(outline.images.some((s) => s.nsfw));
@@ -68,7 +70,7 @@
 	);
 </script>
 
-{#snippet say(text: string, before?: string[])}{#if named}<Named {text} {before} />{:else}{text}{/if}{/snippet}
+{#snippet say(text: string, before?: string[])}{#if named}<Named {text} {before} {english} />{:else}{text}{/if}{/snippet}
 
 {#snippet bi(en: string, ko?: string, extra?: string)}
 	{#if reading.lang === 'ko' && ko}
@@ -93,13 +95,14 @@
 		<div class="person-text">
 			{#if named && originalName(c.name)}
 				{@const own = originalName(c.name)}
+				{@const small = english[c.name] ?? own?.en}
 				<h3>
 					{reading.lang === 'ko' ? c.ko : c.name}
 					{#if own?.script}<span class="script" lang={own.lang} dir="auto">{own.script}</span>{/if}
 				</h3>
-				{#if reading.lang !== 'en' || own?.en !== c.name}
+				{#if reading.lang !== 'en' || small !== c.name}
 					<p class="english">
-						{reading.lang === 'ko' ? c.name : own?.en}{#if reading.lang === 'both'}{' · '}{c.ko}{/if}
+						{reading.lang === 'ko' ? c.name : small}{#if reading.lang === 'both'}{' · '}{c.ko}{/if}
 					</p>
 				{/if}
 			{:else}
@@ -113,12 +116,12 @@
 					{#each c.sobriquets as s (s)}<li>{@render say(s, [c.name])}</li>{/each}
 				</ul>
 			{/if}
-			<p class="person-meta"><span class="swatch"></span><span>{@render say(c.side, [c.name])} · {c.life}</span></p>
+			<p class="person-meta"><span class="swatch"></span><span>{@render say(c.side, [c.name])} · {@render say(c.life)}</span></p>
 			<blockquote class="line">{@render say(c.line, [c.name])}</blockquote>
 			<dl>
 				{#if c.creed}
 					<dt>Creed</dt>
-					<dd><b>{c.creed.stance}.</b> {@render say(c.creed.wants, [c.name])}</dd>
+					<dd><b>{@render say(c.creed.stance, [c.name])}.</b> {@render say(c.creed.wants, [c.name])}</dd>
 				{/if}
 				{#if c.look}
 					<dt>Look</dt>
@@ -185,7 +188,7 @@
 		<article class="column">
 			<header class="head">
 				<p class="eyebrow">
-					{outline.shelf} · {outline.era}
+					{outline.shelf} · {@render say(outline.era)}
 					{#if outline.badge}<span class="badge">{outline.badge}</span>{/if}
 				</p>
 				<h1>
@@ -220,7 +223,7 @@
 					<h2>{plateTab('Maps', '지도')}</h2>
 					<div class="maps">
 						{#each maps as m (m.id)}
-							<StoryWorldMap map={m} {named} />
+							<StoryWorldMap map={m} {named} {english} />
 						{/each}
 					</div>
 				</section>
@@ -280,7 +283,7 @@
 			{#if named}
 				<section id="names">
 					<h2>{plateTab('Names', '이름')}</h2>
-					<KingsNames />
+					<KingsNames {names} {english} />
 				</section>
 			{/if}
 
@@ -297,7 +300,7 @@
 									<div class="creed-head">
 										<span class="swatch"></span>
 										<b>{@render bi(c.name, c.ko)}</b>
-										<span class="stance">{c.creed.stance}</span>
+										<span class="stance">{@render say(c.creed.stance, [c.name])}</span>
 										<span class={`verdict ${c.creed.verdict}`}>{VERDICT[c.creed.verdict]}</span>
 									</div>
 									<p class="creed-wants">{@render say(c.creed.wants, [c.name])}</p>
@@ -353,7 +356,7 @@
 					<section class="part">
 						<header class="part-head">
 							<h3>{@render bi(part.title, part.ko)}</h3>
-							<span class="years">{part.years}</span>
+							<span class="years">{@render say(part.years)}</span>
 						</header>
 						<p class="part-summary">{@render say(part.summary)}</p>
 						<ol class="episodes">
@@ -383,7 +386,7 @@
 													>
 												{/if}
 											</span>
-											<span class="years">{ep.year}</span>
+											<span class="years">{@render say(ep.year)}</span>
 										</summary>
 										<div class="ep-body">
 											{#each stillsByEpisode.get(ep.title) ?? [] as still (still.src)}
@@ -477,7 +480,7 @@
 							{#if e.group && e.group !== outline.timeline[i - 1]?.group}
 								<li class="tl-group">{e.group}</li>
 							{/if}
-							<li><span class="years">{e.year}</span><span>{@render say(e.text)}</span></li>
+							<li><span class="years">{@render say(e.year)}</span><span>{@render say(e.text)}</span></li>
 						{/each}
 					</ol>
 				</section>

@@ -1189,7 +1189,7 @@ export const kings: Outline = {
 					hook: 'Izebel was not the first woman in Yisrael’s songs to wait at a window for a chariot.',
 					beats: [
 						'Debora judges under her palm tree and sends Baraq against Sisera’s nine hundred chariots of iron.',
-						'The river Qishon sweeps them away. Sisera runs on foot to the tent of Ya’el.',
+						'The river Qishon sweeps them away. Sisera runs on foot to the tent of Yael.',
 						'Milk in a lordly dish, a tent peg and a hammer.',
 						'The song: “The mother of Sisera looked out at a window, and cried through the lattice, Why is his chariot so long in coming?” Parallel: the woman at Yizre’el waiting for Yehu’s.'
 					],

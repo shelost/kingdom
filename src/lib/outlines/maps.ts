@@ -3,7 +3,7 @@ import type { StoryMap } from './types';
 /** Shared waterways for the three Israel books; land data has no lakes or rivers. */
 const JORDAN: StoryMap['routes'] = [
 	{ via: [[32.88, 35.6], [32.72, 35.58]], kind: 'water' },
-	{ via: [[32.71, 35.57], [32.45, 35.56], [32.1, 35.54], [31.78, 35.55]], kind: 'river', label: 'Jordan' },
+	{ via: [[32.71, 35.57], [32.45, 35.56], [32.1, 35.54], [31.78, 35.55]], kind: 'river', label: 'Yarden' },
 	{ via: [[31.75, 35.52], [31.5, 35.48], [31.2, 35.42]], kind: 'water' }
 ];
 
@@ -282,6 +282,28 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			routes: [
 				{ via: [[32.56, 35.33], [31.25, 34.79], 'horeb'], kind: 'flight', label: 'Eliyahu' },
 				{ via: ['jerusalem', 'riblah', [35.8, 39.5], 'babylon'], kind: 'march', label: 'Exile, 586 BC' }
+			]
+		}
+	],
+	daniel: [
+		{
+			id: 'captivity',
+			title: 'The road to Babel, and back',
+			years: '605–538 BC',
+			caption:
+				'Nobody crosses the desert, so the road goes north round it. Daniyel walks it at fifteen from Yerushalayim, past Karkemish. Yehezqel’s village is on a canal near Nippur. Nearly seventy years later the caravan goes home the same way.',
+			points: [
+				{ id: 'jerusalem', name: 'Yerushalayim', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'left' },
+				{ id: 'carchemish', name: 'Karkemish', ko: '갈그미스', at: [36.83, 38.02], kind: 'battle', side: 'above' },
+				{ id: 'nineveh', name: 'Ninwe', ko: '니느웨', at: [36.36, 43.15], kind: 'site' },
+				{ id: 'babylon', name: 'Babel', ko: '바벨론', at: [32.54, 44.42], kind: 'capital', side: 'left' },
+				{ id: 'telabib', name: 'Tel-Abib', ko: '델아빕', at: [32.13, 45.23], kind: 'site', side: 'below' },
+				{ id: 'susa', name: 'Shushan', ko: '수산', at: [32.19, 48.26], kind: 'site' },
+				{ id: 'tema', name: 'Tema', ko: '데마', at: [27.63, 38.54], kind: 'site' }
+			],
+			routes: [
+				{ via: ['jerusalem', [33.51, 36.29], [35.13, 36.75], 'carchemish', [35.3, 40.1], [33.6, 42.8], 'babylon'], kind: 'march', label: '605 BC' },
+				{ via: ['babylon', 'tema'], kind: 'journey', label: 'Nabu-na’id' }
 			]
 		}
 	],

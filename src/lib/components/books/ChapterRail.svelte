@@ -242,12 +242,12 @@
 												<span class="main">
 													<span class="num">{ep.number}</span>
 													<span class="title-cluster">
-														<span class="title">{ko && ep.ko ? ep.ko : ep.title}</span>
-														{#if ep.hook && ep.hook !== ep.title}<span class="blurb">{#if series === 'kings'}<Named text={ep.hook} />{:else}{ep.hook}{/if}</span>{/if}
+														<span class="title">{#if ko && ep.ko}{ep.ko}{:else if series === 'kings'}<Named text={ep.title} />{:else}{ep.title}{/if}</span>
+														{#if ep.hook && ep.hook !== ep.title}<span class="blurb">{#if series === 'kings'}<Named text={ep.hook} before={ko ? [] : [ep.title]} />{:else}{ep.hook}{/if}</span>{/if}
 													</span>
 												</span>
 												<span class="aside">
-													{#if ep.year}<span class="year">{ep.year}</span>{/if}
+													{#if ep.year}<span class="year">{#if series === 'kings'}<Named text={ep.year} />{:else}{ep.year}{/if}</span>{/if}
 												</span>
 											</a>
 										</li>

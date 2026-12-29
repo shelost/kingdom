@@ -1535,7 +1535,7 @@
 			{#if tab === 'kings'}
 				{ko
 					? '새 이야기 「여호와의 나라」: 열왕기를 따라 솔로몬부터 바벨론 포로까지, 창조와 창세기, 출애굽, 사사 시대까지 거슬러 오르는 회상과 함께. 중요한 순간들을 그린 장면이다.'
-					: 'A new series, Kingdom of the Lord: 1 and 2 Kings, from Solomon to the exile in Babylon, with flashbacks back through Creation, Genesis, Exodus and the Judges. Its key moments, in the order they happened.'}
+					: 'A new series, Kingdom of the Lord: from Shelomo (Solomon) to the exile in Babel (Babylon), with flashbacks through Creation, the Exodus and the Judges. Its key moments, in the order they happened.'}
 			{:else if tab === 'concept'}
 				{ko
 					? '하늘과 땅이 열린 날부터 북쪽 굴의 마지막 밤까지, 일어난 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'

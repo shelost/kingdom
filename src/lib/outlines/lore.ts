@@ -518,6 +518,40 @@ export const STORY_LORE: Record<string, StoryLore> = {
 		]
 	},
 
+	daniel: {
+		creeds: {
+			Daniyel: { stance: 'Serve the city, bow to nobody', wants: 'To do honest work for a bad empire and still be himself at the end of it.', verdict: 'backed', history: 'Daniyel 1–6. Yirmeyahu’s letter told the exiles to “seek the peace of the city”, and Daniyel is what that looks like at the top.' },
+			'Nabu-kudurri-usur': { stance: 'Everyone under one tree', wants: 'A Babel that outlives him.', verdict: 'partly', history: 'The builder and conqueror are in his own inscriptions. The dreams, the furnace and the grass are only in Daniyel.' },
+			Yehezqel: { stance: 'It’s already over. Listen.', wants: 'For them to stop waiting for the city to be saved.', verdict: 'backed', history: 'His book is the most carefully dated of the prophets, fourteen dates from 593 to 571 BC.' },
+			'Bel-shar-usur': { stance: 'After us, nobody', wants: 'One good night.', verdict: 'partly', history: 'Babylonian records show a capable regent. The feast is told by Daniyel, and Greek writers also say the city was at a festival when it fell.' },
+			Hoshea: { stance: 'God is a wronged husband', wants: 'Her back, and Yisrael back.', verdict: 'partly', history: 'Hoshea 1–3. Readers have argued for two thousand years about how much of the marriage is a parable.' },
+			Mika: { stance: 'Justice before incense', wants: 'The big houses to give the fields back.', verdict: 'backed', history: 'Mika 2–3 and 6. The elders of the land quote him a century later in Yirmeyahu 26.' },
+			Daryawesh: { stance: 'A quiet kingdom', wants: 'To be liked by everybody at once.', verdict: 'dramatized', history: 'Known only from Daniyel. See “What’s argued about”.' },
+			Kurush: { stance: 'Every god in his own house', wants: 'Peoples who are grateful.', verdict: 'backed', history: 'His clay cylinder says he sent gods and peoples home all over the empire. It doesn’t mention Yehuda, and Ezra does.' },
+			Haggai: { stance: 'Build it first', wants: 'A roof by winter.', verdict: 'backed', history: 'Haggai 1–2, five dated messages in four months of 520 BC.' }
+		},
+		sobriquets: {
+			Daniyel: ['Belteshatsar, on the payroll', 'Man Greatly Beloved (Gabriel’s name for him)'],
+			'Nabu-kudurri-usur': ['King of Kings', '“Nebukadnetsar”, as the captives heard it'],
+			Yehezqel: ['Son of Man (what God calls him, ninety-odd times)'],
+			Gabriel: ['The Man in the Vision']
+		},
+		legends: [
+			{ name: 'Yosep in Mitsrayim', body: 'Every child from Yehuda knows the one about the captive who read a foreign king’s dreams. Daniyel’s friends tease him with it.' },
+			{ name: 'Marduk and the sea', body: 'Babel’s own creation story: the god kills the sea and makes the world out of her. It’s read aloud every New Year. Daniyel’s beasts come up out of that same sea.' },
+			{ name: 'The seven wise ones', body: 'Fish-cloaked sages who taught people everything before the Flood. The king’s school says its lessons go back to them.' },
+			{ name: 'Tammuz', body: 'The shepherd god who dies in the summer heat and is wept for. Yehezqel finds the women of Yerushalayim crying for him at the Temple gate.' }
+		],
+		concepts: [
+			{ name: 'The exile', body: 'Babel took the leaders, the smiths and the clever, and left the poor to farm. Those taken weren’t slaves. They were settled in villages, taxed, and never allowed to forget it.' },
+			{ name: 'The Kasdim', body: 'A people of the southern marshes who took over Babel, and then, because they were known for reading the sky, the word for astrologers.' },
+			{ name: 'The law of Madai and Paras', body: 'In the story, a royal decree that not even the king can undo. Everyone’s scheme depends on it.' },
+			{ name: 'A prophet’s sign', body: 'Not a prediction so much as a performance: a brick, a shaved head, a marriage, a field.' },
+			{ name: 'Weeks of years', body: 'Seven years as one “week”. Every seventh the land rests. Seventy years of ruin gives it back the rests it was owed (2 Dibre-Hayamim 36:21).' },
+			{ name: 'Apocalypse', body: 'A Greek word for pulling off a cover. Animals for empires, numbers for time, an angel to explain, and the promise that somebody’s keeping count.' }
+		]
+	},
+
 	'command-line': {
 		creeds: {
 			'Steve Jobs': { stance: 'Integration as art', wants: 'Hardware and software as one beautiful thing he controls.', verdict: 'backed', history: 'Isaacson, Moritz and the Mac team’s own accounts.' },

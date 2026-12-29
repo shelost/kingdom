@@ -76,7 +76,7 @@ const PEOPLE: Row[] = [
 	['Debora', 'דְּבוֹרָה', 'Deborah', '드보라', 'Judg.4.4'],
 	['Baraq', 'בָּרָק', 'Barak', '바락', 'Judg.4.6'],
 	['Sisera', 'סִיסְרָא', 'Sisera', '시스라', 'Judg.4.2'],
-	['Ya’el', 'יָעֵל', 'Jael', '야엘', 'Judg.4.17'],
+	['Yael', 'יָעֵל', 'Jael', '야엘', 'Judg.4.17'],
 	['Shimshon', 'שִׁמְשׁוֹן', 'Samson', '삼손', 'Judg.13.24'],
 	['Delila', 'דְּלִילָה', 'Delilah', '들릴라', 'Judg.16.4'],
 	['Noomi', 'נָעֳמִי', 'Naomi', '나오미', 'Ruth.1.2'],
@@ -218,17 +218,18 @@ const PEOPLE: Row[] = [
 	['Shemer', 'שֶׁמֶר', 'Shemer', '세멜', '1Kgs.16.24'],
 	['Mara', 'מָרָא', 'Mara', '마라', 'Ruth.1.20'],
 	['Daniyel', 'דָּנִיֵּאל', 'Daniel', '다니엘', 'Dan.1.6'],
-	['Misha’el', 'מִישָׁאֵל', 'Mishael', '미사엘', 'Dan.1.6'],
+	['Mishael', 'מִישָׁאֵל', 'Mishael', '미사엘', 'Dan.1.6'],
 	['Azarya', 'עֲזַרְיָה', 'Azariah', '아사랴', 'Dan.1.6'],
 	['Belteshatsar', 'בֵּלְטְשַׁאצַּר', 'Belteshazzar', '벨드사살', 'Dan.1.7', 'The name Babylon gave Daniyel. In Akkadian it was probably Balatsu-usur, “guard his life”.'],
 	['Shadrak', 'שַׁדְרַךְ', 'Shadrach', '사드락', 'Dan.1.7', 'The name Babylon gave Hananya. Nobody is sure what it was in Akkadian, so this is the Hebrew spelling.'],
-	['Meshak', 'מֵישַׁךְ', 'Meshach', '메삭', 'Dan.1.7', 'The name Babylon gave Misha’el, and just as unsure. It may be a joke on his own.'],
+	['Meshak', 'מֵישַׁךְ', 'Meshach', '메삭', 'Dan.1.7', 'The name Babylon gave Mishael, and just as unsure. It may be a joke on his own.'],
 	['Abed-Nego', 'עֲבֵד־נְגוֹ', 'Abed-nego', '아벳느고', 'Dan.1.7', 'The name Babylon gave Azarya. Probably “servant of Nabu”, with the god’s name spoiled on purpose.'],
 	['Ashpenaz', 'אַשְׁפְּנַז', 'Ashpenaz', '아스부나스', 'Dan.1.3'],
 	['Aryok', 'אַרְיוֹךְ', 'Arioch', '아리옥', 'Dan.2.14'],
 	['Daryawesh', 'דָּרְיָוֶשׁ', 'Darius', '다리오', 'Dan.6.2', 'The Mede of the lions’ den. No record outside Daniel knows him. The Persian king of Haggai and Zechariah’s time has the same name in Hebrew, and goes here by his own, Darayawaush.'],
 	['Gabriel', 'גַּבְרִיאֵל', 'Gabriel', '가브리엘', 'Dan.8.16'],
-	['Mika’el', 'מִיכָאֵל', 'Michael', '미가엘', 'Dan.10.13'],
+	['Mikael', 'מִיכָאֵל', 'Michael', '미가엘', 'Dan.10.13'],
+	['Diblayim', 'דִּבְלָיִם', 'Diblaim', '디블라임', 'Hos.1.3'],
 	['Gomer', 'גֹּמֶר', 'Gomer', '고멜', 'Hos.1.3'],
 	['Lo-Ruhama', 'לֹא־רֻחָמָה', 'Lo-ruhamah', '로루하마', 'Hos.1.6'],
 	['Lo-Ammi', 'לֹא־עַמִּי', 'Lo-ammi', '로암미', 'Hos.1.9'],
@@ -240,6 +241,7 @@ const PEOPLE: Row[] = [
 	['Haggai', 'חַגַּי', 'Haggai', '학개', 'Hag.1.1'],
 	['Malaki', 'מַלְאָכִי', 'Malachi', '말라기', 'Mal.1.1'],
 	['Zerubbabel', 'זְרֻבָּבֶל', 'Zerubbabel', '스룹바벨', 'Hag.1.1'],
+	['Mitredat', 'מִתְרְדָת', 'Mithredath', '미드르닷', 'Ezra.1.8', 'A Persian name, Mithradata, “given by Mithra”, as Hebrew writers heard it.'],
 	['Hanamel', 'חֲנַמְאֵל', 'Hanamel', '하나멜', 'Jer.32.7'],
 	['Iyob', 'אִיּוֹב', 'Job', '욥', 'Ezek.14.14', 'Yehezqel puts him beside Noah and a Daniel as three good men.'],
 	['Ezra', 'עֶזְרָא', 'Ezra', '에스라', 'Ezra.7.1'],
@@ -347,6 +349,7 @@ const PLACES: Row[] = [
 	['Perat', 'פְּרָת', 'Euphrates', '유브라데', 'Gen.2.14'],
 	['Hiddeqel', 'חִדֶּקֶל', 'Tigris', '힛데겔', 'Gen.2.14'],
 	['Shushan', 'שׁוּשַׁן', 'Susa', '수산', 'Dan.8.2'],
+	['Tema', 'תֵּימָא', 'Tayma', '데마', 'Isa.21.14'],
 	['Dura', 'דּוּרָא', 'Dura', '두라', 'Dan.3.1'],
 	['Ulai', 'אוּלַי', 'Ulai', '을래', 'Dan.8.2'],
 	['Tel-Abib', 'תֵּל־אָבִיב', 'Tel-abib', '델아빕', 'Ezek.3.15'],
@@ -415,6 +418,7 @@ const ELSEWHERE: OriginalName[] = ([
 	{ name: 'Bel-shar-usur', script: '', en: 'Belshazzar', ko: '벨사살', lang: 'akk', source: 'record', ref: 'Dan.5.1', hebrew: 'בֵּלְשַׁאצַּר' },
 	{ name: 'Kurush', script: '𐎤𐎢𐎽𐎢𐏁', en: 'Cyrus', ko: '고레스', lang: 'peo', source: 'record', ref: 'Ezra.1.1', hebrew: 'כּוֹרֶשׁ' },
 	{ name: 'Nabu-na’id', script: '', en: 'Nabonidus', ko: '나보니두스', lang: 'akk', source: 'record', note: 'Bel-shar-usur’s father, and the last king of Babylon by its own lists. The Bible doesn’t mention him.' },
+	{ name: 'Ugbaru', script: '', en: 'Gubaru', ko: '우그바루', lang: 'akk', source: 'record', note: 'The general who took Babylon for Kurush, by the Babylonian Chronicle. Greek writers call him Gobryas.' },
 	{ name: 'Darayawaush', script: '𐎭𐎠𐎼𐎹𐎺𐎢𐏁', en: 'Darius', ko: '다리오', lang: 'peo', source: 'record', ref: 'Hag.1.1', hebrew: 'דָּרְיָוֶשׁ', note: 'Darius I of Persia, who let the Temple be finished. Not the Mede of the lions’ den, whom Daniel calls Daryawesh.' },
 	{ name: 'Antiochos', script: 'Ἀντίοχος', en: 'Antiochus', ko: '안티오코스', lang: 'grc', source: 'record' },
 	{ name: 'Matthaios', script: 'Μαθθαῖος', en: 'Matthew', ko: '마태', lang: 'grc', source: 'record' },
@@ -469,12 +473,19 @@ const PATTERN = new RegExp(
 	'gu'
 );
 
+/** Every name that comes up in a text, in the order of the list. */
+export function namesIn(text: string): OriginalName[] {
+	const found = new Set([...text.matchAll(PATTERN)].map((m) => m[0]));
+	return KINGS_NAMES.filter((n) => found.has(n.name));
+}
+
 /** Cut a line at the names in it. A name whose English form is the same comes back as plain text. */
-export function splitNames(text: string): NamePart[] {
+export function splitNames(text: string, english: Record<string, string> = {}): NamePart[] {
 	const parts: NamePart[] = [];
 	let at = 0;
 	for (const m of text.matchAll(PATTERN)) {
-		const who = BY_NAME.get(m[0]);
+		const own = BY_NAME.get(m[0]);
+		const who = own && english[own.name] ? { ...own, en: english[own.name]! } : own;
 		if (!who || who.en === who.name) continue;
 		if (m.index > at) parts.push({ text: text.slice(at, m.index) });
 		parts.push({ text: m[0], who });
@@ -487,12 +498,12 @@ export function splitNames(text: string): NamePart[] {
 export type NameMark = { text: string; who?: OriginalName; small?: boolean };
 
 /** The same cut, with the small English marked: at the first mention after `before`, or as SHOW_ENGLISH says. */
-export function markNames(text: string, before: string[] = []): NameMark[] {
+export function markNames(text: string, before: string[] = [], english: Record<string, string> = {}): NameMark[] {
 	const seen = new Set<string>();
 	if (SHOW_ENGLISH === 'first') {
-		for (const line of before) for (const p of splitNames(line)) if (p.who) seen.add(p.who.name);
+		for (const line of before) for (const p of splitNames(line, english)) if (p.who) seen.add(p.who.name);
 	}
-	return splitNames(text).map((p) => {
+	return splitNames(text, english).map((p) => {
 		if (!p.who) return p;
 		const small = SHOW_ENGLISH === 'every' || (SHOW_ENGLISH === 'first' && !seen.has(p.who.name));
 		seen.add(p.who.name);

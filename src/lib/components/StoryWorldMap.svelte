@@ -1,10 +1,20 @@
 <script lang="ts">
 	import { CROSSED_SWORDS, STAR_GLYPH } from '$lib/mapPaths';
 	import Named from '$lib/components/Named.svelte';
+	import { splitNames } from '$lib/kings/names';
 	import type { RenderedMap, RenderedPoint } from '$lib/outlines/types';
 
-	/** `named`: the caption uses original names, so it carries the small English under them. */
-	let { map, named = false }: { map: RenderedMap; named?: boolean } = $props();
+	/** `named`: the map uses original names, so the small English goes with them. */
+	let { map, named = false, english = {} }: { map: RenderedMap; named?: boolean; english?: Record<string, string> } = $props();
+
+	/** The familiar name of a place, when it isn’t the one on the map. */
+	function familiar(name: string): string {
+		if (!named) return '';
+		const en = splitNames(name, english)
+			.map((p) => p.who?.en ?? p.text)
+			.join('');
+		return en === name ? '' : en;
+	}
 
 	const GAP = 18;
 
@@ -33,13 +43,14 @@
 				<path class="line" d={r.d} />
 				{#if r.head}<path class="head" d={r.head} />{/if}
 				{#if r.label}
-					<text class="route-label" x={r.lx} y={r.ly - 12} text-anchor="middle">{r.label}</text>
+					<text class="route-label" x={r.lx} y={r.ly - 12} text-anchor="middle">{r.label}{#if familiar(r.label)}&nbsp;({familiar(r.label)}){/if}</text>
 				{/if}
 			</g>
 		{/each}
 
 		{#each map.points as p (p.id)}
 			{@const l = labelAt(p)}
+			{@const en = familiar(p.name)}
 			<g class={`pin ${p.kind ?? 'site'}`}>
 				{#if p.kind === 'capital'}
 					<path d={STAR_GLYPH} transform={`translate(${p.x - 15} ${p.y - 15}) scale(2.5)`} />
@@ -48,15 +59,15 @@
 				{:else}
 					<circle cx={p.x} cy={p.y} r="7" />
 				{/if}
-				<text x={l.x} y={l.y} text-anchor={l.anchor}>
-					{p.name}{#if p.ko}<tspan class="ko" dx="7">{p.ko}</tspan>{/if}
+				<text x={l.x} y={en && p.side === 'above' ? l.y - 20 : l.y} text-anchor={l.anchor}>
+					{p.name}{#if p.ko}<tspan class="ko" dx="7">{p.ko}</tspan>{/if}{#if en}<tspan class="en" x={l.x} dy="20">{en}</tspan>{/if}
 				</text>
 			</g>
 		{/each}
 	</svg>
 	<figcaption>
-		<b>{map.title}</b>{#if map.years}<span class="years"> · {map.years}</span>{/if}
-		<span class="caption">{#if named}<Named text={map.caption} />{:else}{map.caption}{/if}</span>
+		<b>{#if named}<Named text={map.title} {english} />{:else}{map.title}{/if}</b>{#if map.years}<span class="years"> · {map.years}</span>{/if}
+		<span class="caption">{#if named}<Named text={map.caption} before={[map.title]} {english} />{:else}{map.caption}{/if}</span>
 	</figcaption>
 </figure>
 
@@ -161,6 +172,12 @@
 	.pin .ko {
 		font-weight: 400;
 		fill: var(--fg-faint);
+	}
+
+	.pin .en {
+		font-size: 18px;
+		font-weight: 400;
+		fill: var(--fg-dim);
 	}
 
 	figcaption {

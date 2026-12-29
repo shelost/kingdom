@@ -14,7 +14,7 @@
 		"id": "gate-of-eden-01",
 		"title": "The Gate of Eden",
 		"kind": "scene",
-		"subject": "Adam and Eve in hide garments walk away into a dark plain, the cherub with the turning sword of fire at the garden gate behind them",
+		"subject": "Adam and Hawwa (Eve) in hide garments walk away into a dark plain, the cherub with the turning sword of fire at the garden gate behind them",
 		"year": -4000,
 		"url": "https://cdn.midjourney.com/404698f2-d8e3-4fed-9521-2d63919407b6/0_1.png",
 		"file": "gate-of-eden-01.jpg",
@@ -25,7 +25,7 @@
 		"id": "gate-of-eden-02",
 		"title": "The Gate of Eden",
 		"kind": "scene",
-		"subject": "Adam and Eve in hide garments walk away into a dark plain, the cherub with the turning sword of fire at the garden gate behind them",
+		"subject": "Adam and Hawwa (Eve) in hide garments walk away into a dark plain, the cherub with the turning sword of fire at the garden gate behind them",
 		"year": -4000,
 		"url": "https://cdn.midjourney.com/404698f2-d8e3-4fed-9521-2d63919407b6/0_2.png",
 		"file": "gate-of-eden-02.jpg",
@@ -91,7 +91,7 @@
 		"id": "burning-bush-horeb-01",
 		"title": "The Burning Bush",
 		"kind": "character",
-		"subject": "Moses kneels barefoot with his staff on the bare slope of Horeb before a small bush wrapped in fire that does not burn it",
+		"subject": "Moshe (Moses) kneels barefoot with his staff on the bare slope of Horeb before a small bush wrapped in fire that does not burn it",
 		"year": -1447,
 		"url": "https://cdn.midjourney.com/effc2795-9e9a-4298-a65f-f3f548fbc572/0_1.png",
 		"file": "burning-bush-horeb-01.jpg",
@@ -100,9 +100,9 @@
 	},
 	{
 		"id": "deborah-under-the-palm-01",
-		"title": "Deborah Judges Israel",
+		"title": "Debora (Deborah) Judges Yisrael (Israel)",
 		"kind": "character",
-		"subject": "Deborah sits as judge beneath a lone palm in the hill country, a line of people waiting quietly before her at dusk",
+		"subject": "Debora (Deborah) sits as judge beneath a lone palm in the hill country, a line of people waiting quietly before her at dusk",
 		"year": -1209,
 		"url": "https://cdn.midjourney.com/fb257407-6610-4282-b654-bdf34a2ecd50/0_2.png",
 		"file": "deborah-under-the-palm-01.jpg",
@@ -158,7 +158,7 @@
 		"id": "jacob-ladder-b01",
 		"title": "The Ladder",
 		"kind": "scene",
-		"subject": "Jacob asleep on a stone pillow in a rocky field at Bethel, a stair of light rising beside him with winged figures climbing it",
+		"subject": "Ya’aqob (Jacob) asleep on a stone pillow in a rocky field at Bet-El (Bethel), a stair of light rising beside him with winged figures climbing it",
 		"year": -1928,
 		"themes": [
 			"gods",
@@ -173,7 +173,7 @@
 		"id": "jacob-ladder-b02",
 		"title": "The Ladder",
 		"kind": "scene",
-		"subject": "Jacob asleep on a stone pillow in a rocky field at Bethel, a stair of light rising beside him with winged figures climbing it",
+		"subject": "Ya’aqob (Jacob) asleep on a stone pillow in a rocky field at Bet-El (Bethel), a stair of light rising beside him with winged figures climbing it",
 		"year": -1928,
 		"themes": [
 			"gods",
@@ -188,7 +188,7 @@
 		"id": "jacob-ladder-b03",
 		"title": "The Ladder",
 		"kind": "scene",
-		"subject": "Jacob asleep on a stone pillow in a rocky field at Bethel, a stair of light rising beside him with winged figures climbing it",
+		"subject": "Ya’aqob (Jacob) asleep on a stone pillow in a rocky field at Bet-El (Bethel), a stair of light rising beside him with winged figures climbing it",
 		"year": -1928,
 		"themes": [
 			"gods",
@@ -203,7 +203,7 @@
 		"id": "bethel-two-calves-b01",
 		"title": "Two Calves",
 		"kind": "scene",
-		"subject": "A golden calf on a high altar in a torchlit hill shrine at Bethel, Jeroboam and his priests bowing before it",
+		"subject": "A golden calf on a high altar in a torchlit hill shrine at Bet-El (Bethel), Yarobam (Jeroboam) and his priests bowing before it",
 		"year": -930,
 		"themes": [
 			"rite",
@@ -218,7 +218,7 @@
 		"id": "cleft-of-the-rock-b01",
 		"title": "The Cleft of the Rock",
 		"kind": "character",
-		"subject": "Moses pressed into a crack in the cliff on Sinai, face turned away and covered, as the brightness passes",
+		"subject": "Moshe (Moses) pressed into a crack in the cliff on Sinai, face turned away and covered, as the brightness passes",
 		"year": -1445,
 		"themes": [
 			"gods"
@@ -232,7 +232,7 @@
 		"id": "cloud-fills-house-b01",
 		"title": "The Cloud Fills the House",
 		"kind": "scene",
-		"subject": "Inside the golden temple at Jerusalem, priests fall back from the doors as a glowing cloud pours out of the inner sanctuary",
+		"subject": "Inside the golden temple at Yerushalayim (Jerusalem), priests fall back from the doors as a glowing cloud pours out of the inner sanctuary",
 		"year": -959,
 		"themes": [
 			"gods",
@@ -247,7 +247,7 @@
 		"id": "david-sling-b01",
 		"title": "The Sling",
 		"kind": "character",
-		"subject": "Close on the shepherd boy David whirling his sling in the Valley of Elah, the stone just leaving it, the giant a dark shape beyond",
+		"subject": "Close on the shepherd boy Dawid (David) whirling his sling in the Valley of Elah, the stone just leaving it, the giant a dark shape beyond",
 		"year": -1020,
 		"themes": [
 			"war"
@@ -261,7 +261,7 @@
 		"id": "you-are-the-man-b01",
 		"title": "You Are the Man",
 		"kind": "scene",
-		"subject": "The prophet Nathan points straight at King David on his throne, the king’s face falling as he understands",
+		"subject": "The prophet Natan (Nathan) points straight at King Dawid (David) on his throne, the king’s face falling as he understands",
 		"year": -995,
 		"themes": [
 			"court"
@@ -273,9 +273,9 @@
 	},
 	{
 		"id": "solomon-anointed-b01",
-		"title": "Solomon Anointed",
+		"title": "Shelomo (Solomon) Anointed",
 		"kind": "character",
-		"subject": "Young Solomon on a white mule anointed with oil from a horn at the Gihon spring at dawn, rams’ horns raised, a crowd shouting",
+		"subject": "Young Shelomo (Solomon) on a white mule anointed with oil from a horn at the Gihon spring at dawn, rams’ horns raised, a crowd shouting",
 		"year": -970,
 		"themes": [
 			"court",
@@ -290,7 +290,7 @@
 		"id": "temple-sunrise-b01",
 		"title": "The House",
 		"kind": "scene",
-		"subject": "The new temple on its mount at Jerusalem at sunrise, two bronze pillars at its porch and the bronze sea in the court, a priest small on the steps",
+		"subject": "The new temple on its mount at Yerushalayim (Jerusalem) at sunrise, two bronze pillars at its porch and the bronze sea in the court, a priest small on the steps",
 		"year": -959,
 		"themes": [
 			"place",
@@ -303,9 +303,9 @@
 	},
 	{
 		"id": "tyre-cedar-rafts-b01",
-		"title": "Tyre",
+		"title": "Tsor (Tyre)",
 		"kind": "scene",
-		"subject": "The island harbour of Tyre, Phoenician ships under purple sails, cedar logs bound into rafts floated south along the coast",
+		"subject": "The island harbour of Tsor (Tyre), Phoenician ships under purple sails, cedar logs bound into rafts floated south along the coast",
 		"year": -966,
 		"themes": [
 			"sea",
@@ -320,7 +320,7 @@
 		"id": "joseph-sold-b01",
 		"title": "Sold",
 		"kind": "scene",
-		"subject": "Joseph in his many-coloured coat pulled up out of a dry pit at Dothan by his brothers, a camel caravan waiting on the ridge",
+		"subject": "Yosep (Joseph) in his many-coloured coat pulled up out of a dry pit at Dotan (Dothan) by his brothers, a camel caravan waiting on the ridge",
 		"year": -1898,
 		"themes": [
 			"family"
@@ -334,7 +334,7 @@
 		"id": "joseph-sold-b02",
 		"title": "Sold",
 		"kind": "scene",
-		"subject": "Joseph in his many-coloured coat pulled up out of a dry pit at Dothan by his brothers, a camel caravan waiting on the ridge",
+		"subject": "Yosep (Joseph) in his many-coloured coat pulled up out of a dry pit at Dotan (Dothan) by his brothers, a camel caravan waiting on the ridge",
 		"year": -1898,
 		"themes": [
 			"family"
@@ -423,7 +423,7 @@
 		"id": "jericho-walls-b01",
 		"title": "The Walls Fall",
 		"kind": "scene",
-		"subject": "The mud-brick walls of Jericho collapse in dust as priests blow rams’ horns, a silent army waiting",
+		"subject": "The mud-brick walls of Yeriho (Jericho) collapse in dust as priests blow rams’ horns, a silent army waiting",
 		"year": -1406,
 		"themes": [
 			"war"
@@ -435,9 +435,9 @@
 	},
 	{
 		"id": "joseph-before-pharaoh-b01",
-		"title": "Before Pharaoh",
+		"title": "Before Paro (Pharaoh)",
 		"kind": "character",
-		"subject": "Joseph in white linen before Pharaoh on a high throne in a painted-column hall, explaining a dream with open hands",
+		"subject": "Yosep (Joseph) in white linen before Paro (Pharaoh) on a high throne in a painted-column hall, explaining a dream with open hands",
 		"year": -1885,
 		"themes": [
 			"court",
@@ -452,7 +452,7 @@
 		"id": "cain-abel-offerings-b01",
 		"title": "Two Offerings",
 		"kind": "scene",
-		"subject": "Two stone altars east of Eden, Abel’s smoke rising into the light and Cain’s falling flat along the ground, one brother staring at the other",
+		"subject": "Two stone altars east of Eden, the smoke of Hebel (Abel) rising into the light and that of Qayin (Cain) falling flat along the ground, one brother staring at the other",
 		"year": -3900,
 		"themes": [
 			"rite",
@@ -467,7 +467,7 @@
 		"id": "cain-abel-offerings-b02",
 		"title": "Two Offerings",
 		"kind": "scene",
-		"subject": "Two stone altars east of Eden, Abel’s smoke rising into the light and Cain’s falling flat along the ground, one brother staring at the other",
+		"subject": "Two stone altars east of Eden, the smoke of Hebel (Abel) rising into the light and that of Qayin (Cain) falling flat along the ground, one brother staring at the other",
 		"year": -3900,
 		"themes": [
 			"rite",

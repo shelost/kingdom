@@ -23,7 +23,7 @@ export const judges: Outline = {
 	images: [
 		{
 			src: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stories/judges/poster.jpg?v=1794205406536',
-			alt: 'Ya’el raises a mallet over the sleeping Sisera in a lamplit tent, a lamp on the floor',
+			alt: 'Yael raises a mallet over the sleeping Sisera in a lamplit tent, a lamp on the floor',
 			caption: 'The tent peg. Sisera asked for water. She gave him milk.',
 			kind: 'poster'
 		},
@@ -74,7 +74,7 @@ export const judges: Outline = {
 	synopsis: [
 		'The book opens on a mountain. Moshe, who freed the slaves and spoke to God face to face, is shown the Promised Land and dies before he can walk into it. God buries him; nobody knows where. His young assistant Yehoshua inherits a people who have only ever lived in tents.',
 		'Two spies hide on the roof of a prostitute named Rahab in Yeriho, and she bargains for her family’s lives with a red cord. The Yarden stops for the Ark. Yeriho falls to trumpets. Ai beats them because one man, Akan, hid some silver in his tent. The Gibonim trick Yehoshua into a treaty with stale bread. The sun stands still. The land is divided. An old Yehoshua gathers everyone and tells them to choose.',
-		'Then the cycle begins. Yisrael forgets God, is conquered, cries out, and a judge appears: Ehud, the left-handed assassin who stabs a fat king in his toilet; Debora, who judges under a palm tree, and Ya’el, who kills a general with a tent peg; Gidon, who tests God twice with a fleece and wins with three hundred men, jars and torches; his son Abimelek, who murders seventy brothers; Yiptah, who swears to sacrifice whatever comes out of his door first and sees his daughter dancing.',
+		'Then the cycle begins. Yisrael forgets God, is conquered, cries out, and a judge appears: Ehud, the left-handed assassin who stabs a fat king in his toilet; Debora, who judges under a palm tree, and Yael, who kills a general with a tent peg; Gidon, who tests God twice with a fleece and wins with three hundred men, jars and torches; his son Abimelek, who murders seventy brothers; Yiptah, who swears to sacrifice whatever comes out of his door first and sees his daughter dancing.',
 		'Shimshon is strong, vain and stupid with women. He kills a lion with his hands, burns the Pelishtim’ fields with foxes, kills a thousand men with a donkey’s jawbone, and tells Delila his secret on the fourth try. Blind, he pulls down the temple of Dagon. The last chapters are a horror story: an idol stolen, a woman murdered and cut into twelve pieces, a civil war that almost destroys Binyamin. “In those days there was no king in Yisrael.” In the epilogue, a Moabiya widow named Rut follows her mother-in-law to Bet-Lehem. Her great-grandson will be king.'
 	],
 	quotes: [
@@ -203,7 +203,7 @@ export const judges: Outline = {
 			arc: 'Judges under a palm, summons Baraq, rides to war with him because he won’t go alone.'
 		},
 		{
-			name: 'Ya’el',
+			name: 'Yael',
 			ko: '야엘',
 			epithet: 'Blessed Above Women in the Tent',
 			life: 'fl. c. 1150 BC',
@@ -306,9 +306,9 @@ export const judges: Outline = {
 		},
 		{
 			a: 'Debora',
-			b: 'Ya’el',
+			b: 'Yael',
 			kind: 'Two women, one general',
-			body: 'Debora prophesies that a woman will get the glory; Baraq assumes she means her. The song praises Ya’el. The mother of the dead Sisera waits at a window, wondering why his chariot is late.'
+			body: 'Debora prophesies that a woman will get the glory; Baraq assumes she means her. The song praises Yael. The mother of the dead Sisera waits at a window, wondering why his chariot is late.'
 		},
 		{
 			a: 'Yiptah',
@@ -469,7 +469,7 @@ export const judges: Outline = {
 					hook: 'Baraq said he would go to war only if Debora came, and Debora said fine, but the glory goes to a woman.',
 					beats: [
 						'Sisera has nine hundred iron chariots. The Qishon floods; the chariots stick.',
-						'Sisera runs on foot to Ya’el’s tent. Milk in a lordly dish.',
+						'Sisera runs on foot to Yael’s tent. Milk in a lordly dish.',
 						'The tent peg through his temple into the ground.',
 						'The Song of Debora: Sisera’s mother at the window. “Why is his chariot so long in coming?”'
 					],
@@ -667,7 +667,7 @@ export const judges: Outline = {
 		{
 			title: 'Women decide',
 			body: [
-				'Rahab, Debora, Ya’el, the woman with the millstone, Yiptah’s daughter, Delila, the concubine, Rut. In a book about men with swords, women decide almost every outcome, and the book’s moral collapse is measured by what happens to them.'
+				'Rahab, Debora, Yael, the woman with the millstone, Yiptah’s daughter, Delila, the concubine, Rut. In a book about men with swords, women decide almost every outcome, and the book’s moral collapse is measured by what happens to them.'
 			]
 		}
 	],
