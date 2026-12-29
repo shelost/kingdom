@@ -13,6 +13,7 @@
 	import { storyImg, wallImg } from '$lib/img';
 	import LayersPanel from '$lib/components/LayersPanel.svelte';
 	import KlingPanel from '$lib/components/KlingPanel.svelte';
+	import YearFlow from '$lib/components/YearFlow.svelte';
 	import { currentLevel } from '$lib/level.svelte';
 	import { openLightbox } from '$lib/imageLightbox.svelte';
 	import { deleteGalleryItems, editUi, permanentlyDeleteImage } from '$lib/editUi.svelte';
@@ -33,6 +34,7 @@
 		type Picture
 	} from '$lib/pictures';
 	import { masonry } from '$lib/masonry';
+	import { reached, wallYears } from '$lib/wallYear';
 	import { applyEdit, type Blend, type Layer, type PictureEdit, type Stars } from '$lib/pictureEdits';
 	import {
 		edit as editPictures,
@@ -446,10 +448,14 @@
 		return at;
 	});
 	const gridTop = () => (gridEl ? gridEl.getBoundingClientRect().top + window.scrollY : 0);
+	/** The line the wall is read at, a third of the way down the screen, in px from the wall's top. */
+	const readLine = $derived.by(() => {
+		const y = scrollY; // the dependency: the wall's top moves with every scroll
+		return viewH * 0.35 - (y >= 0 && gridEl ? gridEl.getBoundingClientRect().top : 0);
+	});
 	/** The mark whose pictures are crossing the upper part of the screen. */
 	const here = $derived.by(() => {
-		const y = scrollY; // the dependency: the wall's top moves with every scroll
-		const line = viewH * 0.35 - (y >= 0 && gridEl ? gridEl.getBoundingClientRect().top : 0);
+		const line = readLine;
 		let cur = marks[0]?.key ?? '';
 		let sub = '';
 		for (const m of marks) {
@@ -459,6 +465,11 @@
 		for (const x of m?.subs ?? []) if ((anchors.get(x.key) ?? Infinity) <= line) sub = x.key;
 		return { era: cur, sub };
 	});
+	/** The year at that line, for the counter beside the ages (Concept tab, story order). */
+	const years = $derived(tab === 'concept' && order === 'time' ? wallYears(shown.map((a, i) => ({ age: keysOf[i].era, year: a.year }))) : []);
+	const yearHere = $derived(tops.length ? (years[reached(tops, readLine)] ?? null) : null);
+	/** The rail at its tallest, in rem: every age, with the longest list of sub-eras open. */
+	const railHeight = $derived(marks.length > 1 ? marks.length * 1.46 + Math.max(...marks.map((m) => m.subs.length)) * 1.22 + 0.8 : 0);
 	async function goTo(key: string) {
 		if (anchors.get(key) == null) {
 			// not hung yet: hang the wall down to it, then go
@@ -1881,6 +1892,9 @@
 		{#key limit}<div class="more" aria-hidden="true" {@attach more}></div>{/key}
 	{/if}
 
+	{#if tab === 'concept' && order === 'time' && !labelsOn}
+		<YearFlow year={yearHere} {ko} rail={railHeight} />
+	{/if}
 	{#if order === 'time' && marks.length > 1 && !labelsOn}
 		<nav class="ages" aria-label={ko ? '시대' : 'Ages'}>
 			{#each marks as m (m.key)}
