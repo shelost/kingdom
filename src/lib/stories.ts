@@ -32,14 +32,30 @@ export type StoryBook = {
 	episodes: number;
 	href: string;
 	accent: string;
-	cover?: { src: string; alt: string };
+	/** `at` is how far down the poster the picture is cropped, in %. */
+	cover?: { src: string; alt: string; at?: number };
+};
+
+/** Books whose poster is a tall cover, and the ones with no poster of their own. */
+const COVERS: Record<string, { src?: string; alt?: string; at: number }> = {
+	reignmaker: { src: '/cover_bangwon.png', alt: 'Young Yi Bang-won in a blue coat, arms folded, under the title 태종대왕', at: 36 },
+	'small-seed': { at: 78 }
 };
 
 /** Where the figure stands in each poster. */
-const FACES: Record<string, { at: [number, number]; zoom: number }> = {};
+const FACES: Record<string, { at: [number, number]; zoom: number }> = {
+	chunchu: { at: [51, 0], zoom: 1.7 },
+	xiangyu: { at: [50, 16], zoom: 2 },
+	sijo: { at: [32, 23], zoom: 2.4 },
+	shahanshah: { at: [42, 10], zoom: 2 },
+	khagan: { at: [4, 0], zoom: 1.8 },
+	'lord-and-shepherd': { at: [46, 0], zoom: 1.8 },
+	kings: { at: [55, 35], zoom: 1.1 },
+	'command-line': { at: [50, 20], zoom: 1.05 }
+};
 
 const bookOf = (o: Outline): StoryBook => {
-	const cover = heroStill(o);
+	const cover = { ...heroStill(o), ...COVERS[o.slug] };
 	return {
 		id: o.slug,
 		title: o.title,
@@ -49,7 +65,7 @@ const bookOf = (o: Outline): StoryBook => {
 		episodes: episodeCount(o),
 		href: `/stories/${o.slug}`,
 		accent: o.accent,
-		cover: cover && { src: cover.src, alt: cover.alt }
+		cover: cover.src ? { src: cover.src, alt: cover.alt ?? o.title, at: cover.at } : undefined
 	};
 };
 
@@ -70,7 +86,7 @@ export const SAMHAN_CYCLE = {
 			episodes: EPISODE_TOTAL,
 			href: '/books',
 			accent: '#9a2b3a',
-			cover: { src: '/album_sunduk.png', alt: 'Queen Sunduk under the title 삼한왕검' }
+			cover: { src: '/album_sunduk.png', alt: 'Queen Sunduk under the title 삼한왕검', at: 4 }
 		},
 		...OUTLINES.filter((o) => o.shelf === CYCLE_SHELF).map(bookOf)
 	] as StoryBook[],

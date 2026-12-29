@@ -36,7 +36,7 @@
 			{#each cycle.books as b (b.id)}
 				<li style:--accent={b.accent}>
 					<a href={b.href}>
-						{#if b.cover}<img src={staticAsset(b.cover.src)} alt={b.cover.alt} loading="lazy" />{/if}
+						{#if b.cover}<img src={staticAsset(b.cover.src)} alt={b.cover.alt} loading="lazy" style:object-position="50% {b.cover.at ?? 28}%" />{/if}
 						<h3>
 							{reading.lang === 'ko' ? b.ko : b.title}
 							{#if reading.lang === 'both'}<span class="ko" lang="ko">{b.ko}</span>{/if}
