@@ -4,7 +4,7 @@ export const lordAndShepherd: Outline = {
 	slug: 'lord-and-shepherd',
 	title: 'Lord and Shepherd',
 	ko: '주와 목자',
-	shelf: 'Israel',
+	shelf: 'YHWH',
 	tagline: 'King David · the shepherd, the outlaw, the adulterer, the father',
 	era: 'Iron Age Israel and Judah',
 	years: 'c. 1040–970 BC',

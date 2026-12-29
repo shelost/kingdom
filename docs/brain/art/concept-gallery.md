@@ -44,7 +44,7 @@ To save many at once: download them from midjourney.com into one folder, then `n
 
 ## Story order: twelve ages, with sub-eras
 
-CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages (a thirteenth, After the Kingdoms, was added 2026-12-17; see below), each tied to an era of the Bonpuri Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
+CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages (a thirteenth, After the Kingdoms, was added 2026-12-17; see below), each tied to an era of Samhan (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
 
 - The ages and sub-eras are `CONCEPT_ERAS` in `src/lib/concept.ts`.
 - A picture is placed by its `era` and `sub` in `concept.json` when it has them, else by its `year`. Myths, folk gods and undated scenes have no year, so they need `era` (and `sub` where the age has sub-eras).
@@ -222,4 +222,10 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
 - The page has no visible title, intro or group headings. They stay for screen readers and the browser tab (`.sr-only`), and the wall starts at the top edge, behind the site nav, as one wall with no gaps between groups.
 - The controls are one glass pill at the bottom centre (the **dock**): the tabs, search, and **View**, a panel holding Order, Filter, Show (Edits, Animation), Labels, and the editor's tools. A gold count on View says how many filters and labels are on. It steps down out of sight while scrolling down and returns on scroll up, on a mouse near the bottom edge, or on focus.
 - With no headings, the group on screen (By theme, By episode, By nation, By character, and a label section when labels are on) shows as a small **caption** above the dock, read off the hidden headings (`data-where`, `data-where-sub`). For an episode it links to the episode. Story order has the ages rail instead.
-- On a phone the dock runs full width above the Momal button; while you type, the search takes the row from the tabs. The Stills and Kingdom tabs share the same layout.
+- On a phone the dock runs full width above the guide's button; while you type, the search takes the row from the tabs. The Stills and Kingdom tabs share the same layout.
+
+## The year beside the wall (2026-12-29)
+
+- **CANON** (Heewon, 2026-12-29: "can we have a number flow for the year on the side in chronological view?"): in story order the Concept tab shows the year at the right edge, above the rail of ages, and its digits roll as the reader scrolls. No other order shows it.
+- **How it reads** (an agent's choices, open to change): the year is that of the last picture to start above a line a third of the way down the screen, the same line that picks the age on the rail. An undated picture keeps the last year of its own age. The myths, the folk tales and undated pictures not yet placed in an age show no year. Digits roll upward as time goes on, BC years too. The first century is written AD 32, since a bare 32 does not read as a year.
+- The code is `src/lib/wallYear.ts` and `src/lib/components/YearFlow.svelte`, on `@number-flow/svelte`, which the map's timeline already used.

@@ -4,7 +4,7 @@ export const judges: Outline = {
 	slug: 'judges',
 	title: 'Judges',
 	ko: '사사',
-	shelf: 'Israel',
+	shelf: 'YHWH',
 	tagline: 'From the death of Moses to the days when there was no king',
 	era: 'Late Bronze and early Iron Age Canaan',
 	years: 'c. 1250–1050 BC',

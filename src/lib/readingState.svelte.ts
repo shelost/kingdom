@@ -1,7 +1,7 @@
 /**
  * The light half of the reader state: language, mode, view scope and the live
  * line, with no story data behind it. Every page's chrome (language switch,
- * Momal, the Intimate toggle) imports this; only the chronicle pulls in
+ * the guide, the Intimate toggle) imports this; only the chronicle pulls in
  * `reading.svelte.ts`, which re-exports it alongside the story-aware helpers.
  */
 import { browser } from '$app/environment';

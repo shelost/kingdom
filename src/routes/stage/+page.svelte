@@ -1958,7 +1958,7 @@
 	.stage {
 		--gap: 0.9rem;
 		--top: 4.1rem;
-		/* the right-hand panels stand clear of the Momal button in the corner (2.9rem tall, 1.1rem in) */
+		/* the right-hand panels stand clear of the guide's button in the corner (2.9rem tall, 1.1rem in) */
 		--foot: calc(4.6rem + var(--tabbar-space, 0px));
 		--side-w: min(22.5rem, 34vw);
 		--glass: color-mix(in srgb, var(--panel) 80%, transparent);

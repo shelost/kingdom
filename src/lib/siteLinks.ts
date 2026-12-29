@@ -35,7 +35,7 @@ export const SITE_LINKS = [
 	{ href: '/images', label: 'Images', ko: '그림', icon: 'photo_library', tab: true, group: 'media' },
 	{ href: '/comic', label: 'Comic', ko: '만화', icon: 'view_quilt', tab: false, group: 'read' },
 	{ href: '/quotes', label: 'Quotes', ko: '명언', icon: 'format_quote', tab: false, group: 'read' },
-	{ href: '/momal', label: 'Momal', ko: '모말', icon: 'forum', tab: false, group: 'explore' },
+	{ href: '/bari', label: 'Bari', ko: '바리', icon: 'forum', tab: false, group: 'explore' },
 	{ href: '/about', label: 'About', ko: '소개', icon: 'info', tab: false, group: 'explore' },
 	{ href: '/guide', label: 'Guide', ko: '안내', icon: 'article', tab: false, group: 'explore' },
 	{ href: '/font', label: 'Stele font', ko: '비석체', icon: 'font_download', tab: false, group: 'explore' },

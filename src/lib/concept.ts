@@ -187,7 +187,7 @@ export function parseMjCommand(cmd: string): MjCommand {
 
 /**
  * The ages the gallery's story order walks through. The twelve ages are Heewon's (2026-12-16); each
- * names the era of the Bonpuri Cycle it belongs to (`docs/brain/world/the-seven-eras.md`), and may be
+ * names the era of Samhan it belongs to (`docs/brain/world/the-seven-eras.md`), and may be
  * cut into sub-eras. A picture is placed by its `era` and `sub` when it has them, else by its year.
  */
 export type ConceptSub = { id: string; en: string; ko: string; from?: number; to?: number };
@@ -197,7 +197,7 @@ export type ConceptEra = {
 	ko: string;
 	/** The years it covers, as the page prints them. */
 	span: string;
-	/** Which of the Bonpuri Cycle's seven eras it sits in. */
+	/** Which of Samhan's seven eras it sits in. */
 	cycle: string;
 	cycleKo: string;
 	line: string;
@@ -214,8 +214,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'Primordial Age',
 		ko: '태초',
 		span: 'Before the count of years',
-		cycle: 'Bonpuri Cycle 1–2 · Creation and the primordial chaos',
-		cycleKo: '본풀이 1–2 · 천지개벽과 혼돈',
+		cycle: 'Samhan 1–2 · Creation and the primordial chaos',
+		cycleKo: '삼한 1–2 · 천지개벽과 혼돈',
 		line: 'Heaven and earth come apart. Two houses of gods come down to draw the lines.',
 		lineKo: '하늘과 땅이 갈라지고, 두 무리의 신이 내려와 금을 긋는다.',
 		subs: [
@@ -229,8 +229,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'Folk Tales',
 		ko: '옛이야기',
 		span: 'In any age',
-		cycle: 'Bonpuri Cycle 3 · The folk gods',
-		cycleKo: '본풀이 3 · 무속의 신들',
+		cycle: 'Samhan 3 · The folk gods',
+		cycleKo: '삼한 3 · 무속의 신들',
 		line: 'Not a stretch of time but a shelf: the gods and rites that belong to every age.',
 		lineKo: '한 시대가 아니라 선반이다. 어느 때에나 있는 신과 굿.',
 		subs: [
@@ -245,8 +245,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'First Kingdom',
 		ko: '첫 나라',
 		span: '2333 – 108 BC',
-		cycle: 'Bonpuri Cycle 4 · The early human era',
-		cycleKo: '본풀이 4 · 사람의 첫 시대',
+		cycle: 'Samhan 4 · The early human era',
+		cycleKo: '삼한 4 · 사람의 첫 시대',
 		line: 'Dangun sets a throne at Asadal and becomes the Wanggeom, the king for all.',
 		lineKo: '단군이 아사달에 나라를 열고 왕검이 된다.',
 		from: -3000,
@@ -257,8 +257,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'Descent of the Gods',
 		ko: '신들의 강림',
 		span: '69 BC – AD 48',
-		cycle: 'Bonpuri Cycle 5 · The proto-kingdoms',
-		cycleKo: '본풀이 5 · 여러 나라의 시작',
+		cycle: 'Samhan 5 · The proto-kingdoms',
+		cycleKo: '삼한 5 · 여러 나라의 시작',
 		line: 'A chariot of five dragons, an egg in a stable, a white horse at a well, a red sail from the sea.',
 		lineKo: '다섯 용의 수레, 마구간의 알, 우물가의 흰 말, 바다에서 온 붉은 돛.',
 		subs: [
@@ -272,8 +272,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'Early Tribes',
 		ko: '여러 부족',
 		span: '18 BC – AD 100',
-		cycle: 'Bonpuri Cycle 5 · The proto-kingdoms',
-		cycleKo: '본풀이 5 · 여러 나라의 시작',
+		cycle: 'Samhan 5 · The proto-kingdoms',
+		cycleKo: '삼한 5 · 여러 나라의 시작',
 		line: 'Baekje by its river, Nakrang and its drum, three gods out of the ground on Tamla, the wolf’s children on the steppe.',
 		lineKo: '강가의 백제, 낙랑과 북, 탐라의 땅에서 솟은 세 신, 초원의 이리 자손.'
 	},
@@ -282,8 +282,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'Great Kings',
 		ko: '큰 임금들',
 		span: '100 – 539',
-		cycle: 'Bonpuri Cycle 6 · The Three Kingdoms',
-		cycleKo: '본풀이 6 · 삼국',
+		cycle: 'Samhan 6 · The Three Kingdoms',
+		cycleKo: '삼한 6 · 삼국',
 		line: 'Three kingdoms hold all of Samhan. Gwanggeto rides the frozen north.',
 		lineKo: '세 나라가 삼한을 나누어 쥔다. 광개토가 얼어붙은 북쪽을 달린다.',
 		from: 100,
@@ -294,8 +294,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'The First Hwarang',
 		ko: '첫 화랑',
 		span: '540 – 631',
-		cycle: 'Bonpuri Cycle 6 · The Three Kingdoms',
-		cycleKo: '본풀이 6 · 삼국',
+		cycle: 'Samhan 6 · The Three Kingdoms',
+		cycleKo: '삼한 6 · 삼국',
 		line: 'Sadaham fasts by a grave. Two lovers run. A boy is born under seven stars and prays in a cave for a sword.',
 		lineKo: '사다함은 무덤 곁에서 곡기를 끊고, 두 연인은 달아나고, 일곱 별 아래 태어난 아이는 굴에서 칼을 빈다.',
 		from: 540,
@@ -311,8 +311,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'The Woman King',
 		ko: '여왕',
 		span: '632 – 647',
-		cycle: 'Bonpuri Cycle 7 · The Unification Wars',
-		cycleKo: '본풀이 7 · 삼한일통',
+		cycle: 'Samhan 7 · The Unification Wars',
+		cycleKo: '삼한 7 · 삼한일통',
 		line: 'Sunduk takes the crown; Gesomun takes the north; Euija takes forty forts.',
 		lineKo: '선덕이 왕관을 쓰고, 개소문이 북쪽을 쥐고, 의자가 마흔 성을 빼앗는다.',
 		from: 632,
@@ -328,8 +328,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'Kingfall',
 		ko: '왕들의 몰락',
 		span: '648 – 668',
-		cycle: 'Bonpuri Cycle 7 · The Unification Wars',
-		cycleKo: '본풀이 7 · 삼한일통',
+		cycle: 'Samhan 7 · The Unification Wars',
+		cycleKo: '삼한 7 · 삼한일통',
 		line: 'The armada crosses. Five thousand stand at Hwangsan. The ships burn on the White River. Pyongyang opens its gates.',
 		lineKo: '바다 건너 군함이 온다. 황산벌에 오천이 선다. 백강에서 배들이 탄다. 평양이 문을 연다.',
 		from: 648,
@@ -347,8 +347,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'The Final War',
 		ko: '마지막 싸움',
 		span: '669 – 676',
-		cycle: 'Bonpuri Cycle 7 · The Unification Wars',
-		cycleKo: '본풀이 7 · 삼한일통',
+		cycle: 'Samhan 7 · The Unification Wars',
+		cycleKo: '삼한 7 · 삼한일통',
 		line: 'Silla turns on the West: the riders at Maeso, the ships at Gibeolpo.',
 		lineKo: '신라가 서쪽 나라와 맞선다. 매소의 기병, 기벌포의 배.',
 		from: 669,
@@ -359,8 +359,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'North & South',
 		ko: '남과 북',
 		span: '677 – 895',
-		cycle: 'After the Cycle',
-		cycleKo: '본풀이 뒤',
+		cycle: 'After Samhan',
+		cycleKo: '삼한 뒤',
 		line: 'A king is buried in the sea. In a northern cave, something begins again.',
 		lineKo: '한 임금이 바다에 묻힌다. 북쪽 굴에서는 무언가 다시 시작된다.',
 		from: 677,
@@ -371,8 +371,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'The God King',
 		ko: '신왕',
 		span: '896 – 918',
-		cycle: 'After the Cycle',
-		cycleKo: '본풀이 뒤',
+		cycle: 'After Samhan',
+		cycleKo: '삼한 뒤',
 		line: 'A monk calls himself the Buddha to come, and his general takes the throne.',
 		lineKo: '한 승려가 스스로 미륵이라 하고, 그의 장수가 왕위에 오른다.',
 		from: 896,
@@ -383,8 +383,8 @@ export const CONCEPT_ERAS: ConceptEra[] = [
 		en: 'After the Kingdoms',
 		ko: '그 뒤의 나라',
 		span: '919 – 1989',
-		cycle: 'After the Cycle',
-		cycleKo: '본풀이 뒤',
+		cycle: 'After Samhan',
+		cycleKo: '삼한 뒤',
 		line: 'Goryeo, Joseon, the colony and the republic: the same land, still waiting for its king.',
 		lineKo: '고려, 조선, 식민지와 공화국. 같은 땅이 아직 제 임금을 기다린다.',
 		from: 919,

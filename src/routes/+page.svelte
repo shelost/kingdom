@@ -54,7 +54,7 @@
 		'/characters': { en: 'Who loves, hates, and serves whom.', ko: '누가 누구를 사랑하고 미워하나.' },
 		'/map': { en: 'The peninsula as it changes.', ko: '바뀌는 반도.' },
 		'/stage': { en: 'Walk the kingdoms in 3D.', ko: '3D로 걷는 왕국.' },
-		'/momal': { en: 'Ask the chronicle anything.', ko: '연대기에게 무엇이든.' },
+		'/bari': { en: 'Ask the messenger between the realms.', ko: '세계를 오가는 이에게 묻기.' },
 		'/about': { en: 'What this is, and why.', ko: '이 이야기에 대하여.' },
 		'/guide': { en: 'How to read it.', ko: '읽는 법.' },
 		'/research': { en: 'The sources under the myth.', ko: '신화 아래의 사료.' },

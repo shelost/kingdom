@@ -5,7 +5,7 @@ export const xiangyu: Outline = {
 	title: 'Overlord',
 	ko: '만인지적',
 	hanja: '萬人之敵',
-	shelf: 'China',
+	shelf: 'Huaxia',
 	tagline: 'Xiang Yu and the Chu–Han contention',
 	era: 'The fall of Qin',
 	years: '232–202 BC',

@@ -27,7 +27,7 @@
 	<h2>Common questions</h2>
 	<ul>
 		<li>
-			<strong>The app shows "needs a connection".</strong> The chronicle, its pictures and Momal are served
+			<strong>The app shows "needs a connection".</strong> The chronicle, its pictures and Bari are served
 			live, so the app needs the internet. Reconnect and tap Try again.
 		</li>
 		<li>

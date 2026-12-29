@@ -13,7 +13,8 @@
 	import { plateTab, reading } from '$lib/readingState.svelte';
 	import type { Lore, Note, Outline, Person, RenderedMap, Still, Verdict } from '$lib/outlines/types';
 
-	let { outline, maps = [] }: { outline: Outline; maps?: RenderedMap[] } = $props();
+	/** `of` is the story this is a book of, when it is one of several. */
+	let { outline, of, maps = [] }: { outline: Outline; of?: { slug: string; title: string; ko: string }; maps?: RenderedMap[] } = $props();
 
 	/** Kingdom of the Lord: people keep the names of their own language, with the English small underneath. */
 	const named = $derived(outline.originalNames === true);
@@ -169,7 +170,11 @@
 
 	<div class="layout">
 		<nav class="toc" aria-label="Outline sections">
-			<a class="back" href={resolve('/stories')}>{plateTab('← All stories', '← 모든 이야기')}</a>
+			{#if of}
+				<a class="back" href={resolve('/stories/[slug]', { slug: of.slug })}>{plateTab(`← ${of.title}`, `← ${of.ko}`)}</a>
+			{:else}
+				<a class="back" href={resolve('/stories')}>{plateTab('← All stories', '← 모든 이야기')}</a>
+			{/if}
 			<ol>
 				{#each sections as s (s.id)}
 					<li><a href={`#${s.id}`}>{s.label}</a></li>
