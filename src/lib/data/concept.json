@@ -18144,5 +18144,259 @@
 		"local": "/concept/alex-ross/jinduk-takes-off-the-crown-01.jpg",
 		"ratio": 1.498,
 		"model": "Midjourney V9"
+	},
+	{
+		"id": "haemosu-by-his-own-blade-01",
+		"title": "Haemosu by his own blade",
+		"kind": "character",
+		"subject": "In a black cave Haemosu bends over his bare sword, and the burning blue blade is the only light on him",
+		"person": "haemosu",
+		"year": -59,
+		"era": "descent",
+		"sub": "north",
+		"episode": "Haemosu",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"haemosu"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/35589450-8ace-46a5-abbb-92ff35c66686/0_0.png",
+		"local": "/concept/alex-ross/haemosu-by-his-own-blade-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bari-looks-back-from-the-boat-01",
+		"title": "Bari looks back from the boat",
+		"kind": "character",
+		"subject": "Bari poles her boat over a black river and looks back at whoever she is carrying, one lamp at her feet and a gold line on the water",
+		"person": "bari",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"death",
+			"gods",
+			"sea"
+		],
+		"people": [
+			"bari"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/b17d9a22-6439-46c7-8992-f04fe4dd82c6/0_3.png",
+		"local": "/concept/alex-ross/bari-looks-back-from-the-boat-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "mishil-and-the-mirror-01",
+		"title": "Mishil and the mirror",
+		"kind": "character",
+		"subject": "Alone at night, Mishil tilts a bronze mirror until the lamplight falls on her own face, and smiles",
+		"person": "mishil",
+		"year": 579,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"mishil"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/1c5d9591-0773-480c-93e7-56ba5b67db20/0_0.png",
+		"local": "/concept/alex-ross/mishil-and-the-mirror-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "munhee-waits-on-the-porch-01",
+		"title": "Munhee waits on the porch",
+		"kind": "character",
+		"subject": "At sunset Munhee sits on the wooden porch with her chin on her hand, a magenta coat over her knees and a kick-ball left beside her",
+		"person": "munhee",
+		"year": 625,
+		"episode": "Munhee",
+		"themes": [
+			"love",
+			"family"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"munhee"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/a2051fa5-b5d3-47ef-8282-95c79d4d7ce4/0_3.png",
+		"local": "/concept/alex-ross/munhee-waits-on-the-porch-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yunchung-after-daeya-01",
+		"title": "Yunchung after Daeya",
+		"kind": "character",
+		"subject": "The fortress has fallen, and Yunchung sits down under the broken gate and presses his fist to his forehead, smoke and yellow flags behind him",
+		"person": "yunchung",
+		"year": 642,
+		"episode": "Yunchung",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"baekje",
+			"silla"
+		],
+		"people": [
+			"yunchung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/87474629-9008-4a18-8e06-01be27b347a0/0_1.png",
+		"local": "/concept/alex-ross/yunchung-after-daeya-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gumil-in-the-granary-01",
+		"title": "Gumil in the granary",
+		"kind": "character",
+		"subject": "In the dark storehouse of Daeya, Gumil stands with his back to the straw, the torch still held away from it",
+		"person": "gumil",
+		"year": 642,
+		"episode": "Gumil",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"gumil"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/769c4ab2-e890-43c9-9277-30b26547a59b/0_2.png",
+		"local": "/concept/alex-ross/gumil-in-the-granary-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "boksin-and-the-hidden-knife-01",
+		"title": "Boksin and the hidden knife",
+		"kind": "character",
+		"subject": "Boksin sits up in the sickbed where he has been pretending to be ill, a knife drawn from under the blanket",
+		"person": "boksin",
+		"year": 663,
+		"episode": "Gwisil Boksin",
+		"themes": [
+			"court",
+			"war"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"boksin"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/4d0a3163-fbbc-4c5c-b161-695c418bf887/0_2.png",
+		"local": "/concept/alex-ross/boksin-and-the-hidden-knife-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yumla-holds-a-small-light-01",
+		"title": "Yumla holds a small light",
+		"kind": "character",
+		"subject": "The judge of the dead holds one small paper light in the palm of his hand and looks down at it with pity",
+		"person": "yumla",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"yumla"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/b6a2069e-5da2-4ba5-844a-70aedbaf687a/0_2.png",
+		"local": "/concept/alex-ross/yumla-holds-a-small-light-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "second-emperor-and-the-clay-fortress-01",
+		"title": "The Second Emperor and the clay fortress",
+		"kind": "character",
+		"subject": "At night the Second Emperor leans over a clay model of Ansi, one candle burning behind its walls",
+		"person": "taizong",
+		"year": 645,
+		"episode": "Lord of Ansi",
+		"themes": [
+			"war",
+			"foreign"
+		],
+		"nations": [
+			"tang",
+			"goguryeo"
+		],
+		"people": [
+			"taizong"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/9d949cdf-2c44-4352-908d-173b61742040/0_3.png",
+		"local": "/concept/alex-ross/second-emperor-and-the-clay-fortress-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jumong-turns-in-the-river-01",
+		"title": "Jumong turns in the river",
+		"kind": "character",
+		"subject": "At sunrise, mid-river, young Jumong twists round in the saddle and draws his horn bow on the riders behind him, grinning",
+		"person": "jumong",
+		"year": -37,
+		"era": "descent",
+		"sub": "north",
+		"episode": "Jumong",
+		"themes": [
+			"war",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/b2042b0f-85ee-4433-98d3-cb84f52eefaf/0_0.png",
+		"local": "/concept/alex-ross/jumong-turns-in-the-river-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
 	}
 ]
