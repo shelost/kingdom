@@ -248,9 +248,9 @@
 			<div class="board">
 				<div class="heads">
 					<span></span>
-					<span class="north">{plateTab('Yisrael, the north', '북이스라엘')}</span>
+					<span class="north">{@render t('Yisrael, the north', '북이스라엘')}</span>
 					<span class="mid">{plateTab('Prophets', '선지자')}</span>
-					<span class="south">{plateTab('Yehuda, the south', '남유다')}</span>
+					<span class="south">{@render t('Yehuda, the south', '남유다')}</span>
 				</div>
 				<div class="rows" style:height="{HEIGHT}px">
 					<div class="gutter">

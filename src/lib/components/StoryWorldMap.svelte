@@ -66,7 +66,7 @@
 		{/each}
 	</svg>
 	<figcaption>
-		<b>{#if named}<Named text={map.title} {english} />{:else}{map.title}{/if}</b>{#if map.years}<span class="years"> · {map.years}</span>{/if}
+		<b>{#if named}<Named text={map.title} {english} />{:else}{map.title}{/if}</b>{#if map.years}<span class="years">&nbsp;· {map.years}</span>{/if}
 		<span class="caption">{#if named}<Named text={map.caption} before={[map.title]} {english} />{:else}{map.caption}{/if}</span>
 	</figcaption>
 </figure>

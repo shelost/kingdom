@@ -24,7 +24,7 @@ export const daniel: Outline = {
 		'Babel’s crown prince beats Mitsrayim at Karkemish and takes some clever boys home from Yerushalayim to be trained. Daniyel, Hananya, Mishael and Azarya are given Babylonian names and three years of school. They won’t eat from the king’s table. Then the king has a dream, demands that his wise men tell him what it was, and orders them all killed when they can’t. Daniyel asks for one night.',
 		'He starts a collection. Every train of exiles brings scrolls out of the burning country, and he buys, borrows and copies what the prophets wrote. A second man is doing the same work out loud. By a canal near Nippur, a priest called Yehezqel sees God’s throne on wheels, eats a scroll, lies on his side for more than a year beside a brick, and loses his wife on the day the siege begins.',
 		'The king builds a golden image ninety feet high and everyone must bow. Three men stay standing. He throws them into a furnace and counts four. Later he looks out over the city he built, says so, and spends seven years eating grass.',
-		'He dies, and the kings after him are worse and shorter. Daniyel is out of a job and dreaming for himself: four beasts out of the sea, a throne of fire, a goat that runs without touching the ground. By the canals somebody is reading a new scroll that calls a foreign king by name. On the last night of Babel a hand writes on the palace wall, and they remember there’s an old man who can read.',
+		'He dies, and the kings after him are worse, and don’t last. Daniyel is out of a job and dreaming for himself: four beasts out of the sea, a throne of fire, a goat that runs without touching the ground. By the canals somebody is reading a new scroll that calls a foreign king by name. On the last night of Babel a hand writes on the palace wall, and they remember there’s an old man who can read.',
 		'The new government likes Daniyel too much, so his colleagues make praying illegal. He opens his window as usual. He spends a night with lions and comes out. Then he does a sum from Yirmeyahu’s letter, seventy years, and finds that it’s nearly up. The cups go home and the people go with them. He’s too old to go. The last thing he’s told is to shut the book and rest.',
 		'The house they build is so small that the old people cry. Haggai nags, Zekarya can’t sleep, and it gets finished. Eighty years later nobody is excited any more, and the last prophet has an argument with a bored congregation. He says somebody’s coming. That’s the end of the prophets, and nobody writes for four hundred years.'
 	],
@@ -420,6 +420,7 @@ export const daniel: Outline = {
 			episodes: [
 				{
 					title: 'New Names',
+					kinds: [],
 					ko: '새 이름',
 					year: '605 BC · Daniyel 1',
 					hook: 'They took the cups out of the Temple first, and then the cleverest boys.',
@@ -709,6 +710,7 @@ export const daniel: Outline = {
 				},
 				{
 					title: 'The Years the Locusts Ate',
+					kinds: ['flashback'],
 					ko: '메뚜기가 먹은 햇수',
 					year: 'Yo’el 1–2 · date unknown',
 					flashback: true,

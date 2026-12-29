@@ -292,6 +292,7 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			years: '605–538 BC',
 			caption:
 				'Nobody crosses the desert, so the road goes north round it. Daniyel walks it at fifteen from Yerushalayim, past Karkemish. Yehezqel’s village is on a canal near Nippur. Nearly seventy years later the caravan goes home the same way.',
+			frame: [[37.6, 31.2], [27, 50]],
 			points: [
 				{ id: 'jerusalem', name: 'Yerushalayim', ko: '예루살렘', at: [31.78, 35.23], kind: 'capital', side: 'left' },
 				{ id: 'carchemish', name: 'Karkemish', ko: '갈그미스', at: [36.83, 38.02], kind: 'battle', side: 'above' },
