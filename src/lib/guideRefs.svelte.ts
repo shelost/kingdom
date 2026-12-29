@@ -1,21 +1,21 @@
 /**
- * Client cache of the cards Momal's widgets draw (people, episodes, stills).
+ * Client cache of the cards the guide's cards draw (people, episodes, stills).
  * Each answer's trace fills it; ids the model named outside the trace are
- * fetched in one batch from `/api/momal/refs`.
+ * fetched in one batch from `/api/guide/refs`.
  */
 
 import { SvelteSet } from 'svelte/reactivity';
 import {
 	kinKey,
-	type MomalEpisodeRef,
-	type MomalFamily,
-	type MomalKin,
-	type MomalPersonRef,
-	type MomalRefs,
-	type MomalStill
-} from '$lib/momalTypes';
+	type GuideEpisodeRef,
+	type GuideFamily,
+	type GuideKin,
+	type GuidePersonRef,
+	type GuideRefs,
+	type GuideStill
+} from '$lib/guideTypes';
 
-const cache = $state<MomalRefs>({ people: {}, episodes: {}, stills: {}, kin: {}, family: {} });
+const cache = $state<GuideRefs>({ people: {}, episodes: {}, stills: {}, kin: {}, family: {} });
 /** Kin pairs requested (dedupe), and those the server has answered, tie or not. */
 const kinAsked = new Set<string>();
 const kinDone = new SvelteSet<string>();
@@ -23,7 +23,7 @@ const familyDone = new SvelteSet<string>();
 const asked = new Set<string>();
 let queued: { people: Set<string>; episodes: Set<string> } | null = null;
 
-function absorb(refs: Partial<MomalRefs> | undefined) {
+function absorb(refs: Partial<GuideRefs> | undefined) {
 	if (!refs) return;
 	for (const [id, p] of Object.entries(refs.people ?? {})) if (!cache.people[id]) cache.people[id] = p;
 	for (const [id, e] of Object.entries(refs.episodes ?? {})) if (!cache.episodes[id]) cache.episodes[id] = e;
@@ -40,32 +40,32 @@ async function flush() {
 	if (batch.people.size) q.set('people', [...batch.people].join(','));
 	if (batch.episodes.size) q.set('episodes', [...batch.episodes].join(','));
 	try {
-		const res = await fetch(`/api/momal/refs?${q}`);
-		if (res.ok) absorb((await res.json()) as MomalRefs);
+		const res = await fetch(`/api/guide/refs?${q}`);
+		if (res.ok) absorb((await res.json()) as GuideRefs);
 	} catch {
 		/* widgets fall back to the bare id */
 	}
 }
 
-export const momalRefs = {
+export const guideRefs = {
 	absorb,
-	person(id: string): MomalPersonRef | undefined {
+	person(id: string): GuidePersonRef | undefined {
 		return cache.people[id];
 	},
-	episode(id: string): MomalEpisodeRef | undefined {
+	episode(id: string): GuideEpisodeRef | undefined {
 		return cache.episodes[id];
 	},
-	stills(id: string): MomalStill[] | undefined {
+	stills(id: string): GuideStill[] | undefined {
 		return cache.stills[id];
 	},
-	kin(a: string, b: string): MomalKin | undefined {
+	kin(a: string, b: string): GuideKin | undefined {
 		return cache.kin[kinKey(a, b)];
 	},
 	/** True once the server has answered for this pair (with or without a tie). */
 	kinKnown(a: string, b: string): boolean {
 		return !!cache.kin[kinKey(a, b)] || kinDone.has(kinKey(a, b));
 	},
-	family(id: string): MomalFamily | undefined {
+	family(id: string): GuideFamily | undefined {
 		return cache.family[id];
 	},
 	/** Ask for the tie between two people (their cards come with it). */
@@ -73,8 +73,8 @@ export const momalRefs = {
 		const key = kinKey(a, b);
 		if (cache.kin[key] || kinAsked.has(key)) return;
 		kinAsked.add(key);
-		void fetch(`/api/momal/refs?people=${encodeURIComponent(a)},${encodeURIComponent(b)}`)
-			.then((res) => (res.ok ? (res.json() as Promise<MomalRefs>) : null))
+		void fetch(`/api/guide/refs?people=${encodeURIComponent(a)},${encodeURIComponent(b)}`)
+			.then((res) => (res.ok ? (res.json() as Promise<GuideRefs>) : null))
 			.then((refs) => absorb(refs ?? undefined))
 			.catch(() => {})
 			.finally(() => kinDone.add(key));
@@ -87,8 +87,8 @@ export const momalRefs = {
 	wantFamily(id: string) {
 		if (cache.family[id] || asked.has(`f:${id}`)) return;
 		asked.add(`f:${id}`);
-		void fetch(`/api/momal/refs?people=${encodeURIComponent(id)}`)
-			.then((res) => (res.ok ? (res.json() as Promise<MomalRefs>) : null))
+		void fetch(`/api/guide/refs?people=${encodeURIComponent(id)}`)
+			.then((res) => (res.ok ? (res.json() as Promise<GuideRefs>) : null))
 			.then((refs) => absorb(refs ?? undefined))
 			.catch(() => {})
 			.finally(() => familyDone.add(id));

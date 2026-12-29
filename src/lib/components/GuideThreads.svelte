@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** Momal's past conversations: search, New chat, then Today / Yesterday / Past 7 days / Older. */
+	/** Past conversations with the guide: search, New chat, then Today / Yesterday / Past 7 days / Older. */
 	import { tick } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
@@ -98,7 +98,6 @@
 				placeholder={ko ? '대화 검색' : 'Search chats'}
 				aria-label={ko ? '대화 검색' : 'Search chats'}
 			/>
-			<kbd>⌘K</kbd>
 		</label>
 
 		<button type="button" class="new" onclick={fresh}>
@@ -139,7 +138,7 @@
 				</section>
 			{:else}
 				<p class="none">
-					{query.trim() ? (ko ? '찾는 대화가 없다.' : 'No chats match.') : ko ? '아직 대화가 없다.' : 'No chats yet.'}
+					{query.trim() ? (ko ? '찾는 대화가 없어요.' : 'No chats match.') : ko ? '아직 대화가 없어요.' : 'No chats yet.'}
 				</p>
 			{/each}
 		</div>
@@ -147,8 +146,6 @@
 {/if}
 
 <style lang="scss">
-	$gold: #ffb900;
-
 	.scrim {
 		position: fixed;
 		inset: 0;
@@ -168,15 +165,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-		padding: 3.4rem 0.6rem 0.6rem;
-		border-radius: 18px;
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		background: rgba(16, 16, 21, 0.86);
-		backdrop-filter: blur(24px) saturate(1.3);
-		-webkit-backdrop-filter: blur(24px) saturate(1.3);
-		box-shadow:
-			inset 0 1px 0 rgba(255, 255, 255, 0.06),
-			0 24px 60px -20px rgba(0, 0, 0, 0.8);
+		padding: calc(3.4rem + env(safe-area-inset-top, 0px)) 0.6rem 0.6rem;
+		border-radius: 14px;
+		border: 1px solid var(--guide-line);
+		background: var(--guide-raised);
 	}
 
 	.search {
@@ -207,14 +199,8 @@
 		font-weight: 500;
 		outline: none;
 		&::placeholder {
-			color: rgba(255, 255, 255, 0.4);
+			color: var(--guide-quiet);
 		}
-	}
-
-	kbd {
-		font: inherit;
-		font-size: 0.7rem;
-		color: rgba(255, 255, 255, 0.35);
 	}
 
 	.new {
@@ -225,7 +211,7 @@
 		border: none;
 		border-radius: 10px;
 		background: transparent;
-		color: $gold;
+		color: var(--guide-lamp);
 		font: inherit;
 		font-size: 0.86rem;
 		font-weight: 600;
@@ -235,7 +221,7 @@
 			font-size: 1.1rem;
 		}
 		&:hover {
-			background: rgba($gold, 0.1);
+			background: rgba(255, 255, 255, 0.06);
 		}
 	}
 
@@ -258,7 +244,7 @@
 		font-size: 0.7rem;
 		font-weight: 600;
 		letter-spacing: 0;
-		color: rgba(255, 255, 255, 0.4);
+		color: var(--guide-quiet);
 	}
 
 	.item {
@@ -339,7 +325,7 @@
 	.none {
 		margin: 0.6rem;
 		font-size: 0.8rem;
-		color: rgba(255, 255, 255, 0.4);
+		color: var(--guide-quiet);
 	}
 
 	@media (hover: none) {

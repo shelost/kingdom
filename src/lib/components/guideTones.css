@@ -1,0 +1,20 @@
+/* The guide's colours: deep water, one lantern, and undyed cotton for the words. */
+.guide {
+	--guide-ink: #0a1615;
+	--guide-raised: #11211f;
+	--guide-lamp: #f2a54a;
+	--guide-cream: #f0e4cb;
+	--guide-soft: rgba(240, 228, 203, 0.66);
+	--guide-quiet: rgba(240, 228, 203, 0.55);
+	--guide-line: rgba(240, 228, 203, 0.16);
+	--guide-voice: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+	--guide-hand: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+	color: var(--guide-cream);
+	font-family: var(--guide-hand);
+	color-scheme: dark;
+}
+
+.guide :focus-visible {
+	outline: 2px solid var(--guide-lamp);
+	outline-offset: 2px;
+}

@@ -36,7 +36,7 @@ const untrusted = new Marked({
 	}
 });
 
-/** Markdown → HTML for what a model wrote (Momal's answers). */
+/** Markdown → HTML for what a model wrote (the guide's answers). */
 export function modelMarkdown(src: string): string {
 	return untrusted.parse(src, { async: false }) as string;
 }

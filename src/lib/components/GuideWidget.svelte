@@ -1,22 +1,23 @@
 <script lang="ts">
-	/** One inline card in a Momal answer, chosen by the widget's `type`. */
+	/** One inline card in the guide's answer, chosen by the widget's `type`. */
 	import { fly } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
-	import { momalRefs } from '$lib/momalRefs.svelte';
-	import { MOMAL_LAYERS, momalEpisodeHref } from '$lib/momal';
+	import { guideRefs } from '$lib/guideRefs.svelte';
+	import { GUIDE_LAYERS } from '$lib/guide';
+	import { guideEpisodeHref } from '$lib/guideNav';
 	import { storyImg } from '$lib/img';
 	import { openLightbox } from '$lib/imageLightbox.svelte';
-	import type { MomalWidget } from '$lib/momalTypes';
-	import MomalPerson from '$lib/components/MomalPerson.svelte';
-	import MomalSplit from '$lib/components/MomalSplit.svelte';
-	import MomalTimeline from '$lib/components/MomalTimeline.svelte';
-	import MomalStory from '$lib/components/MomalStory.svelte';
-	import MomalKin from '$lib/components/MomalKin.svelte';
-	import MomalFamily from '$lib/components/MomalFamily.svelte';
+	import type { GuideWidget } from '$lib/guideTypes';
+	import GuidePerson from '$lib/components/GuidePerson.svelte';
+	import GuideSplit from '$lib/components/GuideSplit.svelte';
+	import GuideTimeline from '$lib/components/GuideTimeline.svelte';
+	import GuideStory from '$lib/components/GuideStory.svelte';
+	import GuideKin from '$lib/components/GuideKin.svelte';
+	import GuideFamily from '$lib/components/GuideFamily.svelte';
 
-	let { widget, pending }: { widget?: MomalWidget; pending?: string } = $props();
+	let { widget, pending }: { widget?: GuideWidget; pending?: string } = $props();
 
 	const ko = $derived(reading.lang === 'ko');
 
@@ -35,8 +36,8 @@
 	const pendingCopy = $derived(PENDING[pending ?? ''] ?? { en: 'Drawing…', ko: '그리는 중…' });
 
 	$effect(() => {
-		if (widget?.type === 'episodes') momalRefs.want([], widget.ids);
-		if (widget?.type === 'gallery') momalRefs.want([widget.person]);
+		if (widget?.type === 'episodes') guideRefs.want([], widget.ids);
+		if (widget?.type === 'gallery') guideRefs.want([widget.person]);
 	});
 
 	function thumb(src: string) {
@@ -45,7 +46,7 @@
 	}
 
 	function openStills(person: string, index: number, from: EventTarget | null) {
-		const stills = momalRefs.stills(person) ?? [];
+		const stills = guideRefs.stills(person) ?? [];
 		openLightbox(
 			stills.map((s) => ({ src: s.src, alt: s.alt, title: s.episodeTitle, caption: s.alt, episodeId: s.episode })),
 			index,
@@ -65,24 +66,24 @@
 {:else}
 	<div class="widget" in:fly={{ y: 10, duration: 420, easing: cubicOut }}>
 		{#if widget.type === 'split'}
-			<MomalSplit {widget} />
+			<GuideSplit {widget} />
 		{:else if widget.type === 'story'}
-			<MomalStory id={widget.id} note={widget.note} />
+			<GuideStory id={widget.id} note={widget.note} />
 		{:else if widget.type === 'kin'}
-			<MomalKin a={widget.a} b={widget.b} />
+			<GuideKin a={widget.a} b={widget.b} />
 		{:else if widget.type === 'family'}
-			<MomalFamily person={widget.person} />
+			<GuideFamily person={widget.person} />
 		{:else if widget.type === 'timeline'}
-			<MomalTimeline {widget} />
+			<GuideTimeline {widget} />
 		{:else if widget.type === 'people'}
 			<div class="people" class:solo={widget.ids.length === 1}>
-				{#each widget.ids as id (id)}<MomalPerson {id} />{/each}
+				{#each widget.ids as id (id)}<GuidePerson {id} />{/each}
 			</div>
 			{#if widget.note}<p class="note">{widget.note}</p>{/if}
 		{:else if widget.type === 'relation'}
-			{@const layer = MOMAL_LAYERS[widget.layer ?? 'record']}
+			{@const layer = GUIDE_LAYERS[widget.layer ?? 'record']}
 			<div class="relation">
-				<MomalPerson id={widget.a} compact />
+				<GuidePerson id={widget.a} compact />
 				<div class="tie">
 					<span class="line"></span>
 					<span class="what">{widget.label}</span>
@@ -91,7 +92,7 @@
 						{ko ? layer.ko : layer.en}
 					</span>
 				</div>
-				<MomalPerson id={widget.b} compact />
+				<GuidePerson id={widget.b} compact />
 			</div>
 		{:else if widget.type === 'quote'}
 			<figure class="quote">
@@ -104,15 +105,15 @@
 					<p lang="ko">{widget.ko}</p>
 				{/if}
 				<figcaption>
-					<span class="material-symbols-outlined" aria-hidden="true">{MOMAL_LAYERS.record.icon}</span>
+					<span class="material-symbols-outlined" aria-hidden="true">{GUIDE_LAYERS.record.icon}</span>
 					{widget.source}
 				</figcaption>
 			</figure>
 		{:else if widget.type === 'episodes'}
 			<div class="episodes">
 				{#each widget.ids as id (id)}
-					{@const ep = momalRefs.episode(id)}
-					<a class="ep" href={momalEpisodeHref(ep?.queryId ?? id)} onclick={() => storyAsk.show()}>
+					{@const ep = guideRefs.episode(id)}
+					<a class="ep" href={guideEpisodeHref(ep?.queryId ?? id)} onclick={() => storyAsk.show()}>
 						<span class="cover">
 							{#if ep?.cover}<img {...thumb(ep.cover)} alt="" loading="lazy" decoding="async" />{/if}
 							<span class="play material-symbols-outlined" aria-hidden="true">play_arrow</span>
@@ -127,8 +128,8 @@
 			</div>
 		{:else if widget.type === 'gallery'}
 			{@const person = widget.person}
-			{@const stills = momalRefs.stills(person) ?? []}
-			{@const who = momalRefs.person(person)}
+			{@const stills = guideRefs.stills(person) ?? []}
+			{@const who = guideRefs.person(person)}
 			{#if stills.length}
 				<div class="gallery" aria-label={who?.name}>
 					{#each stills as s, i (s.id)}
@@ -149,10 +150,8 @@
 {/if}
 
 <style lang="scss">
-	$red: #e94949;
-	$gold: #ffb900;
-	$blue: #3e79e4;
-	$parchment: #efe3c8;
+	$gold: #f2a54a;
+	$parchment: #ead9b5;
 
 	.widget {
 		width: 100%;
@@ -166,7 +165,7 @@
 		display: flex;
 		align-items: flex-end;
 		padding: 0.75rem 0.9rem;
-		border-radius: 20px;
+		border-radius: 14px;
 		background:
 			linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.06) 50%, transparent 70%) 0 0 / 220% 100%,
 			rgba(255, 255, 255, 0.035);
@@ -213,7 +212,7 @@
 		align-items: start;
 		gap: 0.4rem;
 		padding: 0.9rem 0.6rem 0.75rem;
-		border-radius: 20px;
+		border-radius: 14px;
 		background: rgba(255, 255, 255, 0.035);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 	}
@@ -235,7 +234,7 @@
 		right: -0.4rem;
 		height: 2px;
 		border-radius: 2px;
-		background: linear-gradient(90deg, $red, $gold, $blue);
+		background: $gold;
 		opacity: 0.55;
 	}
 
@@ -243,7 +242,7 @@
 		position: relative;
 		padding: 0.15rem 0.65rem;
 		border-radius: 999px;
-		background: #0e0e14;
+		background: var(--guide-ink);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 		font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
 		font-size: 0.88rem;
@@ -255,10 +254,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.2rem;
-		font-size: 0.62rem;
-		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 0.74rem;
+		font-weight: 600;
 		& .material-symbols-outlined {
 			font-size: 0.85rem;
 		}
@@ -276,11 +273,9 @@
 	.quote {
 		margin: 0;
 		padding: 0.95rem 1.1rem 0.8rem;
-		border-radius: 20px;
+		border-radius: 14px;
 		color: rgba($parchment, 0.92);
-		background:
-			radial-gradient(120% 100% at 0% 0%, rgba($parchment, 0.12), transparent 70%),
-			rgba($parchment, 0.04);
+		background: rgba($parchment, 0.045);
 		box-shadow: inset 0 0 0 1px rgba($parchment, 0.16);
 		& p {
 			margin: 0.4rem 0 0;
@@ -296,7 +291,6 @@
 		font-family: 'Noto Serif KR', 'Noto Serif TC', serif;
 		font-size: 1.12rem;
 		line-height: 1.7;
-		letter-spacing: 0.04em;
 		color: #fff;
 	}
 
@@ -305,9 +299,8 @@
 		align-items: center;
 		gap: 0.3rem;
 		margin-top: 0.6rem;
-		font-size: 0.68rem;
-		font-weight: 650;
-		letter-spacing: 0.04em;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: rgba($parchment, 0.6);
 		& .material-symbols-outlined {
 			font-size: 0.95rem;
@@ -346,7 +339,7 @@
 		position: relative;
 		aspect-ratio: 2 / 1;
 		overflow: hidden;
-		background: linear-gradient(135deg, rgba($red, 0.25), rgba($blue, 0.25));
+		background: rgba(255, 255, 255, 0.05);
 		& img {
 			width: 100%;
 			height: 100%;
@@ -365,7 +358,7 @@
 		height: 2.4rem;
 		border-radius: 50%;
 		background: rgba(255, 255, 255, 0.92);
-		color: #0a0a0f;
+		color: var(--guide-ink);
 		font-size: 1.5rem;
 		opacity: 0;
 		transform: translate(-50%, -50%) scale(0.8);
@@ -382,9 +375,8 @@
 	}
 
 	.ep-year {
-		font-size: 0.64rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: $gold;
 	}
 
@@ -445,7 +437,7 @@
 		right: 0;
 		bottom: 0;
 		padding: 1rem 0.6rem 0.35rem;
-		font-size: 0.66rem;
+		font-size: 0.74rem;
 		font-weight: 600;
 		text-align: left;
 		color: #fff;

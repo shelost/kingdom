@@ -1,6 +1,6 @@
 /**
- * What Momal's answer widgets draw from: compact cards for people, episodes and
- * stills, plus the visible "thinking" steps built from the real retrieval.
+ * What the guide's answer cards draw from: compact cards for people, episodes and
+ * stills, plus the list of what she read, built from the real retrieval.
  */
 
 import IMAGE_PEOPLE from '$lib/data/image-people.json';
@@ -12,16 +12,15 @@ import { findEpisode } from '$lib/server/askCorpus';
 import type { AskFound } from '$lib/server/askContext';
 import { familyTree, kinAmong, kinPeople } from '$lib/server/askKin';
 import type { LiveRecord } from '$lib/server/askRecords';
-import { widgetType } from '$lib/widgets';
+import type { Passage } from '$lib/server/askLibrary';
 import type {
-	MomalEpisodeRef,
-	MomalPersonRef,
-	MomalRefs,
-	MomalSource,
-	MomalStep,
-	MomalStill,
-	MomalTrace
-} from '$lib/momalTypes';
+	GuideEpisodeRef,
+	GuidePersonRef,
+	GuideRefs,
+	GuideSource,
+	GuideStill,
+	GuideTrace
+} from '$lib/guideTypes';
 
 const STILLS_PER_PERSON = 6;
 const slotPeople = IMAGE_PEOPLE as Record<string, string[]>;
@@ -34,13 +33,13 @@ function shown(slot: ImageSlot): boolean {
 	return !slot.nsfw && !slot.hidden && !slot.gallery && !!artOf(slot);
 }
 
-type Indexed = { entries: Map<string, Entry>; stills: Map<string, MomalStill[]> };
+type Indexed = { entries: Map<string, Entry>; stills: Map<string, GuideStill[]> };
 let indexed: Indexed | null = null;
 
 function index(): Indexed {
 	if (indexed) return indexed;
 	const entries = new Map<string, Entry>();
-	const stills = new Map<string, MomalStill[]>();
+	const stills = new Map<string, GuideStill[]>();
 	for (const ch of chapters) {
 		for (const entry of ch.entries) {
 			if (entry.hidden) continue;
@@ -75,7 +74,7 @@ function coverOf(entry: Entry): string | undefined {
 	return wide ? artOf(wide) : undefined;
 }
 
-export function personRef(id: string): MomalPersonRef | null {
+export function personRef(id: string): GuidePersonRef | null {
 	const p = byId.get(id);
 	if (!p) return null;
 	const k = KINGDOMS[p.kingdom];
@@ -95,7 +94,7 @@ export function personRef(id: string): MomalPersonRef | null {
 	};
 }
 
-export function episodeRef(id: string): MomalEpisodeRef | null {
+export function episodeRef(id: string): GuideEpisodeRef | null {
 	const ep = findEpisode(id);
 	if (!ep) return null;
 	const entry = index().entries.get(ep.id);
@@ -110,7 +109,7 @@ export function episodeRef(id: string): MomalEpisodeRef | null {
 	};
 }
 
-export function stillsOf(id: string): MomalStill[] {
+export function stillsOf(id: string): GuideStill[] {
 	const all = index().stills.get(id) ?? [];
 	if (all.length <= STILLS_PER_PERSON) return all;
 	const step = all.length / STILLS_PER_PERSON;
@@ -118,8 +117,8 @@ export function stillsOf(id: string): MomalStill[] {
 }
 
 /** Cards for any ids the model named, keyed by the id it used, plus the family ties among them. */
-export function refsFor(people: string[], episodes: string[]): MomalRefs {
-	const refs: MomalRefs = { people: {}, episodes: {}, stills: {}, kin: kinAmong(people), family: {} };
+export function refsFor(people: string[], episodes: string[]): GuideRefs {
+	const refs: GuideRefs = { people: {}, episodes: {}, stills: {}, kin: kinAmong(people), family: {} };
 	for (const id of people) {
 		const ref = personRef(id);
 		if (!ref) continue;
@@ -140,81 +139,53 @@ export function refsFor(people: string[], episodes: string[]): MomalRefs {
 	return refs;
 }
 
-function uniq(list: string[]): string[] {
-	return [...new Set(list.filter(Boolean))];
+/** One line for each page, however many of its passages were read. */
+function sourcesOf(passages: Passage[]): GuideSource[] {
+	const seen = new Set<string>();
+	const out: GuideSource[] = [];
+	for (const p of passages) {
+		const key = p.href ?? p.parent ?? p.title;
+		if (seen.has(key)) continue;
+		seen.add(key);
+		out.push({ label: p.parent ?? p.title, url: p.href, layer: p.shelf === 'record' ? 'record' : 'chronicle' });
+	}
+	return out;
 }
 
-/** The briefing as the reader sees it while Momal thinks. `live` is null until outside records return. */
-export function buildTrace(found: AskFound, live: LiveRecord[] | null, ms: number): MomalTrace {
-	const people = found.ids;
+function addSources(have: GuideSource[], more: GuideSource[]): GuideSource[] {
+	const known = new Set(have.map((s) => s.url ?? s.label));
+	return [...have, ...more.filter((s) => !known.has(s.url ?? s.label))];
+}
+
+/** What was read for this question, as the reader sees it while the guide thinks and after. */
+export function buildTrace(found: AskFound, live: LiveRecord[], ms: number): GuideTrace {
 	const episodes = found.episodes.map((e) => e.queryId);
-	if (found.focus.episode && !episodes.includes(found.focus.episode.queryId))
-		episodes.unshift(found.focus.episode.queryId);
-	const refs = refsFor(people, episodes);
+	const here = found.focus.episode?.queryId;
+	if (here && !episodes.includes(here)) episodes.unshift(here);
+	const refs = refsFor(found.ids, episodes);
+	const sources = addSources(sourcesOf([...found.entries, ...found.notes, ...found.scenes, ...found.records]), [
+		...live.map((r): GuideSource => ({ label: r.source, url: r.url, layer: 'record' }))
+	]);
+	const first = sources.slice(0, 3).map((s) => s.label);
+	return {
+		...refs,
+		ms,
+		steps: first.length ? [{ en: `Reading ${first.join(', ')}`, ko: `${first.join(', ')} 읽는 중` }] : [],
+		sources
+	};
+}
 
-	const steps: MomalStep[] = [];
-	const where = found.focus.episode?.title ?? (found.focus.personId ? byId.get(found.focus.personId)?.name : '');
-	if (where) steps.push({ icon: 'visibility', en: 'Read the page you are on', ko: '지금 보는 페이지를 읽음', items: [where] });
-	const names = people.flatMap((id) => (refs.people[id] ? [refs.people[id].name] : []));
-	if (names.length)
-		steps.push({
-			icon: 'person_search',
-			en: `Looked up ${names.length} ${names.length === 1 ? 'person' : 'people'} in the wiki`,
-			ko: `위키에서 인물 ${names.length}명을 찾음`,
-			items: names
-		});
-	const ties = Object.values(refs.kin);
-	if (ties.length)
-		steps.push({
-			icon: 'family_history',
-			en: `Traced ${ties.length} family ${ties.length === 1 ? 'tie' : 'ties'} on the tree`,
-			ko: `족보에서 관계 ${ties.length}개를 따라감`,
-			items: ties.map((k) => `${refs.people[k.a]?.name ?? k.a} · ${refs.people[k.b]?.name ?? k.b}: ${k.en}`)
-		});
-	if (found.widgets.length)
-		steps.push({
-			icon: 'widgets',
-			en: `Found ${found.widgets.length} ${found.widgets.length === 1 ? 'widget' : 'widgets'} in the book`,
-			ko: `책에서 위젯 ${found.widgets.length}개를 찾음`,
-			items: found.widgets.map((w) => `${widgetType(w.w.kind)?.label ?? w.w.kind} · ${w.w.entryTitle}`)
-		});
-	if (found.episodes.length)
-		steps.push({
-			icon: 'auto_stories',
-			en: `Opened ${found.episodes.length} ${found.episodes.length === 1 ? 'episode' : 'episodes'}`,
-			ko: `에피소드 ${found.episodes.length}편을 펼침`,
-			items: found.episodes.map((e) => e.title)
-		});
-	if (found.scenes.length)
-		steps.push({
-			icon: 'theaters',
-			en: `Read ${found.scenes.length} ${found.scenes.length === 1 ? 'scene' : 'scenes'} of the script`,
-			ko: `대본 ${found.scenes.length}장면을 읽음`,
-			items: uniq(found.scenes.map((s) => s.title))
-		});
-	const quoted = uniq(found.records.map((r) => r.source));
-	if (quoted.length)
-		steps.push({
-			icon: 'history_edu',
-			en: `Checked ${found.records.length} passages of the record`,
-			ko: `기록 ${found.records.length}구절을 대조함`,
-			items: quoted
-		});
-	steps.push(
-		live === null
-			? { icon: 'travel_explore', en: 'Searching outside records…', ko: '바깥 기록을 찾는 중…', items: [] }
-			: {
-					icon: 'travel_explore',
-					en: live.length ? `Searched ${live.length} outside records` : 'No outside records found',
-					ko: live.length ? `바깥 기록 ${live.length}건을 찾음` : '바깥 기록 없음',
-					items: uniq(live.map((r) => r.source))
-				}
-	);
-
-	const sources: MomalSource[] = [
-		...quoted.map((label): MomalSource => ({ label, layer: 'record' })),
-		...(live ?? []).map((r): MomalSource => ({ label: r.source, url: r.url, layer: 'record' }))
-	];
-
-	return { ...refs, ms, steps, sources };
+/** The same trace after the guide has searched again in the middle of an answer. */
+export function lookedFurther(trace: GuideTrace, queries: string[], passages: Passage[]): GuideTrace {
+	const more = refsFor([...new Set(passages.flatMap((p) => (p.entry ? [p.entry] : [])))].slice(0, 6), []);
+	const said = queries.join(', ');
+	return {
+		...trace,
+		people: { ...more.people, ...trace.people },
+		stills: { ...more.stills, ...trace.stills },
+		kin: { ...more.kin, ...trace.kin },
+		family: { ...more.family, ...trace.family },
+		steps: said ? [...trace.steps, { en: `Looking further: ${said}`, ko: `더 찾아보는 중: ${said}` }] : trace.steps,
+		sources: addSources(trace.sources, sourcesOf(passages))
+	};
 }

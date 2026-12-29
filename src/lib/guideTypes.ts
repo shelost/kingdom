@@ -1,13 +1,13 @@
 /**
- * Momal's answer format, shared by the server (`/api/ask` trace, `/api/momal/refs`)
+ * The guide's answer format, shared by the server (`/api/ask` trace, `/api/guide/refs`)
  * and the client widgets. The model writes markdown with fenced ```widget blocks of
- * JSON; `parseMomal` splits a (possibly still streaming) answer into prose and widgets.
+ * JSON; `parseGuide` splits a (possibly still streaming) answer into prose and widgets.
  */
 
 /** Which layer a fact belongs to: the historical record, this chronicle's invention, or both. */
-export type MomalLayer = 'record' | 'chronicle' | 'both';
+export type GuideLayer = 'record' | 'chronicle' | 'both';
 
-export type MomalPersonRef = {
+export type GuidePersonRef = {
 	id: string;
 	name: string;
 	korean?: string;
@@ -23,7 +23,7 @@ export type MomalPersonRef = {
 	invented?: boolean;
 };
 
-export type MomalEpisodeRef = {
+export type GuideEpisodeRef = {
 	id: string;
 	queryId: string;
 	title: string;
@@ -33,14 +33,16 @@ export type MomalEpisodeRef = {
 	cover?: string;
 };
 
-export type MomalStill = { id: string; src: string; alt: string; episode: string; episodeTitle: string };
+export type GuideStill = { id: string; src: string; alt: string; episode: string; episodeTitle: string };
 
-export type MomalSource = { label: string; url?: string; layer: MomalLayer };
+/** One page she read. `url` is an address on this site, or an outside one. */
+export type GuideSource = { label: string; url?: string; layer: GuideLayer };
 
-export type MomalStep = { icon: string; en: string; ko: string; items: string[] };
+/** What she is doing now, one line at a time while the reader waits. */
+export type GuideStep = { en: string; ko: string };
 
 /** How two people are related on our wiki's family tree. Lines run from the common ancestor down. */
-export type MomalKin = {
+export type GuideKin = {
 	a: string;
 	b: string;
 	chon: number | null;
@@ -53,7 +55,7 @@ export type MomalKin = {
 };
 
 /** One person's immediate family on our wiki's tree. */
-export type MomalFamily = {
+export type GuideFamily = {
 	person: string;
 	parents: string[];
 	spouses: string[];
@@ -61,27 +63,27 @@ export type MomalFamily = {
 	children: string[];
 };
 
-export type MomalRefs = {
-	people: Record<string, MomalPersonRef>;
-	episodes: Record<string, MomalEpisodeRef>;
-	stills: Record<string, MomalStill[]>;
+export type GuideRefs = {
+	people: Record<string, GuidePersonRef>;
+	episodes: Record<string, GuideEpisodeRef>;
+	stills: Record<string, GuideStill[]>;
 	/** Keyed by `kinKey(a, b)`. */
-	kin: Record<string, MomalKin>;
-	family: Record<string, MomalFamily>;
+	kin: Record<string, GuideKin>;
+	family: Record<string, GuideFamily>;
 };
 
 export function kinKey(a: string, b: string): string {
 	return a < b ? `${a}|${b}` : `${b}|${a}`;
 }
 
-export type MomalTrace = MomalRefs & {
+export type GuideTrace = GuideRefs & {
 	/** Server time spent gathering the briefing. */
 	ms: number;
-	steps: MomalStep[];
-	sources: MomalSource[];
+	steps: GuideStep[];
+	sources: GuideSource[];
 };
 
-export type MomalWidget =
+export type GuideWidget =
 	| {
 			type: 'split';
 			topic?: string;
@@ -92,8 +94,8 @@ export type MomalWidget =
 			verdict?: string;
 	  }
 	| { type: 'people'; ids: string[]; note?: string }
-	| { type: 'relation'; a: string; b: string; label: string; layer?: MomalLayer }
-	| { type: 'timeline'; title?: string; events: { year: number; label: string; layer?: MomalLayer }[] }
+	| { type: 'relation'; a: string; b: string; label: string; layer?: GuideLayer }
+	| { type: 'timeline'; title?: string; events: { year: number; label: string; layer?: GuideLayer }[] }
 	| { type: 'quote'; source: string; hanja?: string; ko?: string; en?: string }
 	| { type: 'episodes'; ids: string[] }
 	| { type: 'gallery'; person: string }
@@ -102,9 +104,9 @@ export type MomalWidget =
 	| { type: 'kin'; a: string; b: string }
 	| { type: 'family'; person: string };
 
-export type MomalSegment =
+export type GuideSegment =
 	| { kind: 'text'; text: string }
-	| { kind: 'widget'; widget: MomalWidget }
+	| { kind: 'widget'; widget: GuideWidget }
 	/** A widget block that has started streaming but has not closed yet. */
 	| { kind: 'pending'; type?: string };
 
@@ -122,12 +124,12 @@ function asEpisodes(v: unknown, max: number): string[] {
 /** A lone "Follow-up questions:" line the model sometimes writes above the followups block. */
 const FOLLOW_HEAD = /^\s*(\*\*)?\s*(follow[- ]?up( questions)?|next questions|이어서 물어보기|다음 질문)\s*:?\s*(\*\*)?\s*:?\s*$/i;
 
-function asLayer(v: unknown): MomalLayer | undefined {
+function asLayer(v: unknown): GuideLayer | undefined {
 	return v === 'record' || v === 'chronicle' || v === 'both' ? v : undefined;
 }
 
 /** Validate one widget object; anything malformed is dropped rather than half-drawn. */
-function toWidget(raw: unknown): MomalWidget | 'followups' | null {
+function toWidget(raw: unknown): GuideWidget | 'followups' | null {
 	if (!raw || typeof raw !== 'object') return null;
 	const o = raw as Record<string, unknown>;
 	switch (o.type) {
@@ -193,8 +195,8 @@ function toWidget(raw: unknown): MomalWidget | 'followups' | null {
 }
 
 /** Split an answer into prose and widgets, and pull out its follow-up questions. */
-export function parseMomal(content: string, live = false): { segments: MomalSegment[]; followups: string[] } {
-	const segments: MomalSegment[] = [];
+export function parseGuide(content: string, live = false): { segments: GuideSegment[]; followups: string[] } {
+	const segments: GuideSegment[] = [];
 	let followups: string[] = [];
 	let last = 0;
 	const pushText = (text: string) => {
@@ -233,6 +235,6 @@ export function parseMomal(content: string, live = false): { segments: MomalSegm
 }
 
 /** The answer as plain text for copying: prose kept, widget JSON dropped. */
-export function momalPlain(content: string): string {
+export function guidePlain(content: string): string {
 	return content.replace(/```widget[\s\S]*?(?:```|$)/g, '').replace(/\n{3,}/g, '\n\n').trim();
 }

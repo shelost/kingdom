@@ -3512,7 +3512,7 @@
 		}
 	}
 	@media (max-width: 720px) {
-		/* full width, above the Momal button (which sits over the tab bar's right end) */
+		/* full width, above the guide's button (which sits over the tab bar's right end) */
 		.dock {
 			left: max(0.6rem, env(safe-area-inset-left, 0px));
 			right: max(0.6rem, env(safe-area-inset-right, 0px));
