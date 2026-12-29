@@ -9,7 +9,7 @@ order: 5
 
 ## Gating
 
-The site looks for `KingForAllApp` in the user agent (`src/lib/nativeApp.ts`). Inside the app it hides Intimate, edit mode, studio pages and Inspirations, and it asks consent before Momal sends anything to OpenAI.
+The site looks for `KingForAllApp` in the user agent (`src/lib/nativeApp.ts`). Inside the app it hides Intimate, edit mode, studio pages and Inspirations, and it asks consent before Bari sends anything to OpenAI.
 
 **Why:** explicit content and borrowed art would get the app rejected from the App Store.
 

@@ -1,26 +1,27 @@
 /**
- * Shared Momal chat state. Mount `Momal` once in the root layout; any page can open it,
- * and `/momal` reads the same store, so the corner panel and the full page share threads.
+ * The guide's chat state. Mount `Guide` once in the root layout; any page can open it,
+ * and her own page reads the same store, so the corner panel and the full page share threads.
  * Threads live in localStorage. `context` remembers the last page the reader was on, so
- * Momal can still answer about it from `/momal`.
+ * she can still answer about it from her page.
  */
 
-import type { MomalTrace } from '$lib/momalTypes';
+import type { GuideTrace } from '$lib/guideTypes';
 import { inNativeApp } from '$lib/nativeApp';
 
 export type AskMsg = {
 	id: string;
 	role: 'user' | 'assistant';
 	content: string;
-	/** What Momal looked up for this answer (assistant only). */
-	trace?: MomalTrace;
+	/** What she looked up for this answer (assistant only). */
+	trace?: GuideTrace;
 	/** Milliseconds from asking to the first word (assistant only). */
 	thinkMs?: number;
 };
-type AskFrame = { text?: string; trace?: MomalTrace; error?: string };
+type AskFrame = { text?: string; trace?: GuideTrace; error?: string };
 export type AskContext = { path: string; title: string };
 export type AskThread = { id: string; title: string; updated: number; messages: AskMsg[] };
 
+/* These names are older than the guide's: changing them would lose every reader's saved chats. */
 const STORE_KEY = 'momal:threads';
 const LEGACY_KEY = 'momal:thread';
 const MAX_THREADS = 60;

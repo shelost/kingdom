@@ -7,7 +7,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 //
 // The site sees `KingForAllApp` in the user agent and keeps to the App Store build
 // there (src/lib/nativeApp.ts): no Intimate, no edit mode, no studio pages, and a
-// consent step before Momal sends a question to the AI service.
+// consent step before Bari sends a question to the AI service.
 const config: CapacitorConfig = {
 	appId: 'com.kingforall.app',
 	appName: 'King for All',

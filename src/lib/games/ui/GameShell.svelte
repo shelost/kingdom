@@ -369,7 +369,7 @@
 			padding-bottom: var(--tabbar-space, 0px);
 		}
 	}
-	:global(html.in-game .momal) {
+	:global(html.in-game .guide.shell) {
 		display: none;
 	}
 	/* the site paints bold and italic text in its own ink, near-black in the light theme. Every card

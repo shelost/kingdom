@@ -8,7 +8,7 @@
 	import { navigating, page } from '$app/state';
 	import { onMount, untrack } from 'svelte';
 	import ImageLightbox from '$lib/components/ImageLightbox.svelte';
-	import Momal from '$lib/components/Momal.svelte';
+	import Guide from '$lib/components/Guide.svelte';
 	import MobileTabBar from '$lib/components/MobileTabBar.svelte';
 	import NavProgress from '$lib/components/NavProgress.svelte';
 	import SiteChrome from '$lib/components/SiteChrome.svelte';
@@ -52,7 +52,7 @@
 	let onChronicle = $derived(page.route.id?.startsWith('/(story)') ?? false);
 	/** Encyclopedia articles draw their own page chrome. */
 	let onWikipedia = $derived(page.route.id === '/wikipedia' || page.route.id === '/namuwiki');
-	/** Ovid Home embeds the Threlte shelf alone — no rail, nav, or Momal. */
+	/** Ovid Home embeds the Threlte shelf alone — no rail, nav, or guide. */
 	let onShelfEmbed = $derived(page.route.id === '/books/embed');
 	/** Ovid Home embeds the cosmos map the same way. */
 	let onMapEmbed = $derived(page.route.id === '/map/embed');
@@ -269,7 +269,7 @@
 			<ImageMenu />
 		{/await}
 	{/if}
-	<Momal />
+	<Guide />
 {/if}
 
 <style>

@@ -778,7 +778,7 @@ This matters for a mythology in a way it would not for a novel. A myth is recogn
 | **Explore** | A button on every 3D stage that lets the reader become any of 162 figures from the hall of dress and run, climb and swim through the diorama | The body: standing where it happened |
 | **Games** | Fifteen games on four shelves, from a 3D fighter to a tower defence of Ansi to yutnori and baduk against characters | The rules of a world, learned by playing them |
 | **Music and voice** | Leitmotifs planned for every god and hero; dialogue read aloud | Sound |
-| **Momal** | An AI guide inside the app | Questions answered in the world's own terms |
+| **Bari** | An AI guide inside the app | Questions answered in the world's own terms |
 | **The brain** | The rules and reasons, readable at `/brain` | The why |
 
 ### 11.3 The chronicle as a new kind of page
@@ -897,7 +897,7 @@ King for All was built by one author working with AI tools, in four months, in p
 | Data | One cast file of 562 entries (people, gods, clans, councils, horses) in about 18,800 lines; 3,100 lines of places; the chronicle as one 200,000-line file of bilingual blocks; a visual canon by year; the brain as Markdown |
 | Code size | About 680,000 lines under `src`, in 361 Svelte components and 647 TypeScript files |
 | Pictures | About 2,300 image files; 128 starred stills that may never be overwritten |
-| Voice and guide | Dialogue read aloud through a text-to-speech model; Momal, the in-app guide, answers through a hosted language model |
+| Voice and guide | Dialogue read aloud through a text-to-speech model; Bari, the in-app guide, answers through a hosted language model |
 | 3D figures | Bodies from MakeHuman (CC0), clothes and armour built in code plate by plate, Blender scripts for tailoring, and an image-to-3D sculpt (Rodin) as the bar for style |
 
 ### 13.2 Three phases

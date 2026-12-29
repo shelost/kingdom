@@ -1,5 +1,5 @@
 /**
- * Client lookup of a book widget by its `storyWidgetId`, for Momal's `story` widget.
+ * Client lookup of a book widget by its `storyWidgetId`, for the guide's `story` widget.
  * Loaded on demand so the corner shell does not pull the whole story bundle.
  */
 import { entryId } from '$lib/story';
@@ -8,14 +8,14 @@ import { collectWidgets, storyWidgetId, widgetType, type WidgetInstance } from '
 
 let byKey: Map<string, WidgetInstance> | null = null;
 
-export type MomalStoryWidget = {
+export type GuideStoryWidget = {
 	w: WidgetInstance;
 	/** `?ep=` value of the episode it sits in. */
 	episode: string;
 	label: { en: string; ko: string };
 };
 
-export function storyWidget(id: string): MomalStoryWidget | null {
+export function storyWidget(id: string): GuideStoryWidget | null {
 	byKey ??= new Map(collectWidgets(chapters).map((w) => [storyWidgetId(w), w]));
 	const w = byKey.get(id);
 	if (!w) return null;

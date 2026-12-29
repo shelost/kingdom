@@ -1,6 +1,6 @@
 <script lang="ts">
 	/**
-	 * Momal's conversation, shared by the corner panel and the full page.
+	 * The guide's conversation, shared by the corner panel and the full page.
 	 * `anchor="bottom"` sticks to the newest token (the panel). `anchor="turn"` lifts each
 	 * new question to the top and leaves room under it for the answer (the page).
 	 */
@@ -11,8 +11,7 @@
 	import { storyAsk, lastAssistant, type AskMsg } from '$lib/storyAsk.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { askAutoScroll } from '$lib/askScroll';
-	import { momalPlain } from '$lib/momalTypes';
-	import MomalAnswer from '$lib/components/MomalAnswer.svelte';
+	import GuideAnswer from '$lib/components/GuideAnswer.svelte';
 
 	type Turn = { key: string; user?: AskMsg; reply?: AskMsg };
 
@@ -50,7 +49,6 @@
 	let lastTurnEl: HTMLElement | undefined;
 	let pinned = $state(true);
 	let spacer = $state(0);
-	let copied = $state<string | null>(null);
 
 	function attachLog(el: HTMLElement) {
 		logEl = el;
@@ -101,7 +99,9 @@
 			requestAnimationFrame(() => {
 				if (!logEl || !lastTurnEl) return;
 				measure();
-				logEl.scrollTo({ top: Math.max(0, lastTurnEl.offsetTop - 16), behavior: first ? 'instant' : 'smooth' });
+				/* It stops below the page's header, where the first question stands. */
+				const head = parseFloat(getComputedStyle(logEl).paddingTop);
+				logEl.scrollTo({ top: Math.max(0, lastTurnEl.offsetTop - head), behavior: first ? 'instant' : 'smooth' });
 			})
 		);
 	});
@@ -112,17 +112,6 @@
 		logEl.scrollTo({ top: logEl.scrollHeight, behavior: 'smooth' });
 	}
 
-	async function copy(m: AskMsg) {
-		try {
-			await navigator.clipboard.writeText(momalPlain(m.content));
-			copied = m.id;
-			setTimeout(() => {
-				if (copied === m.id) copied = null;
-			}, 1400);
-		} catch {
-			/* clipboard blocked */
-		}
-	}
 </script>
 
 <div
@@ -141,39 +130,18 @@
 		{#each turns as turn, i (turn.key)}
 			<div class="turn" {@attach anchor === 'turn' && i === turns.length - 1 ? attachLastTurn : undefined}>
 				{#if turn.user}
-					<div class="row user" in:fly={{ y: 12, duration: 360, easing: cubicOut }}>
-						<p class="bubble user">{turn.user.content}</p>
-					</div>
+					<p class="asked" in:fly={{ y: 12, duration: 360, easing: cubicOut }}>{turn.user.content}</p>
 				{/if}
 				{#if turn.reply}
 					{@const m = turn.reply}
-					<div class="row assistant">
-							<div class="answer">
-								<MomalAnswer
-									{m}
-									{large}
-									{onask}
-									live={m.id === live?.id}
-									followups={m.id === lastId && !storyAsk.pending}
-								/>
-								{#if m.id !== live?.id}
-									<div class="actions">
-										<button type="button" class="act" onclick={() => copy(m)} aria-label={ko ? '답 복사' : 'Copy answer'}>
-											<span class="material-symbols-outlined" aria-hidden="true">
-												{copied === m.id ? 'check' : 'content_copy'}
-											</span>
-											{copied === m.id ? (ko ? '복사됨' : 'Copied') : ko ? '복사' : 'Copy'}
-										</button>
-										{#if m.id === lastId && !storyAsk.pending}
-											<button type="button" class="act" onclick={onretry} aria-label={ko ? '다시 묻기' : 'Ask again'}>
-												<span class="material-symbols-outlined" aria-hidden="true">refresh</span>
-												{ko ? '다시' : 'Retry'}
-											</button>
-										{/if}
-									</div>
-								{/if}
-							</div>
-					</div>
+					<GuideAnswer
+						{m}
+						{large}
+						{onask}
+						{onretry}
+						live={m.id === live?.id}
+						last={m.id === lastId && !storyAsk.pending}
+					/>
 				{/if}
 			</div>
 		{/each}
@@ -181,7 +149,7 @@
 			<p class="err">
 				{storyAsk.error}
 				{#if !storyAsk.pending && turns.length}
-					<button type="button" class="act" onclick={onretry}>{ko ? '다시 시도' : 'Try again'}</button>
+					<button type="button" onclick={onretry}>{ko ? '다시 시도' : 'Try again'}</button>
 				{/if}
 			</p>
 		{/if}
@@ -198,22 +166,17 @@
 {/if}
 
 <style lang="scss">
-	$red: #e94949;
-	$gold: #ffb900;
-	$blue: #3e79e4;
-	$ink: #0a0a0f;
-
 	.log {
 		position: relative;
 		flex: 1;
 		min-height: 0;
 		overflow: auto;
 		overscroll-behavior: contain;
-		padding: 0.6rem 1rem 1.1rem;
+		padding: 0.4rem 1.2rem 1.4rem;
 		scrollbar-width: thin;
-		scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+		scrollbar-color: var(--guide-line) transparent;
 		&.large {
-			padding: 5rem 1.25rem 11rem;
+			padding: calc(5rem + env(safe-area-inset-top, 0px)) 1.5rem 11rem;
 		}
 	}
 
@@ -221,116 +184,68 @@
 		min-height: 100%;
 		display: flex;
 		flex-direction: column;
-		gap: 0.9rem;
+		gap: 2rem;
 		.large & {
 			min-height: 0;
-			max-width: 48rem;
+			max-width: 42rem;
 			margin: 0 auto;
-			gap: 1.6rem;
+			gap: 4rem;
 		}
 	}
 
 	.turn {
 		display: flex;
 		flex-direction: column;
-		gap: 0.9rem;
+		gap: 0.8rem;
 		.large & {
-			gap: 1.1rem;
+			gap: 1.3rem;
 		}
 	}
 
-	.row {
-		display: flex;
-		max-width: 100%;
-		&.user {
-			justify-content: flex-end;
-		}
-	}
-
-	.bubble {
+	/* The question stands over its answer as a heading would. */
+	.asked {
 		margin: 0;
-		font-size: 0.88rem;
-		line-height: 1.55;
-		letter-spacing: -0.012em;
-		&.user {
-			max-width: 86%;
-			padding: 0.5rem 0.9rem;
-			border-radius: 20px;
-			background: #fff;
-			color: #18181b;
-			font-weight: 500;
-			white-space: pre-wrap;
-			word-break: break-word;
-		}
+		font-family: var(--guide-voice);
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: -0.01em;
+		color: var(--guide-lamp);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		text-wrap: balance;
 		.large & {
-			font-size: 1rem;
-			line-height: 1.65;
-			&.user {
-				max-width: 90%;
-				padding: 0.65rem 1.05rem;
-				color: #fff;
-				background: linear-gradient(
-					to top left,
-					rgba($blue, 0.34),
-					rgba($gold, 0.14) 55%,
-					rgba($red, 0.26)
-				);
-				box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-			}
-		}
-	}
-
-	.answer {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.35rem;
-		max-width: 100%;
-		width: 100%;
-		.large & {
-			gap: 0.55rem;
-		}
-	}
-
-	.actions {
-		display: flex;
-		gap: 0.15rem;
-		margin-left: -0.35rem;
-	}
-
-	.act {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.25rem;
-		padding: 0.2rem 0.5rem 0.2rem 0.38rem;
-		border: none;
-		border-radius: 999px;
-		background: transparent;
-		color: rgba(255, 255, 255, 0.4);
-		font: inherit;
-		font-size: 0.7rem;
-		font-weight: 550;
-		cursor: pointer;
-		& .material-symbols-outlined {
-			font-size: 0.9rem;
-		}
-		&:hover {
-			background: rgba(255, 255, 255, 0.08);
-			color: rgba(255, 255, 255, 0.85);
+			font-size: clamp(1.5rem, 3.4vw, 1.9rem);
+			line-height: 1.22;
+			letter-spacing: -0.015em;
 		}
 	}
 
 	.err {
 		margin: 0;
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
-		font-size: 0.8rem;
-		color: #ff9b9b;
+		.large & {
+			margin-top: -2.7rem;
+			font-size: 1rem;
+		}
+		font-size: 0.88rem;
+		line-height: 1.5;
+		color: var(--guide-soft);
+		button {
+			margin-left: 0.4rem;
+			padding: 0;
+			border: none;
+			background: none;
+			font: inherit;
+			color: var(--guide-lamp);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			cursor: pointer;
+		}
 	}
 
 	.spacer {
 		flex: 0 0 auto;
+		margin-top: -2rem;
 	}
 
 	.jump {
@@ -338,20 +253,16 @@
 		left: 50%;
 		bottom: 5.6rem;
 		z-index: 2;
-		width: 2.1rem;
-		height: 2.1rem;
+		width: 2.2rem;
+		height: 2.2rem;
 		display: grid;
 		place-items: center;
-		border: 1px solid rgba(255, 255, 255, 0.2);
-		border-radius: 999px;
-		background: rgba(20, 20, 26, 0.9);
-		color: #fff;
+		border: 1px solid var(--guide-line);
+		border-radius: 50%;
+		background: var(--guide-raised);
+		color: var(--guide-cream);
 		cursor: pointer;
 		transform: translateX(-50%);
-		&:hover {
-			background: #fff;
-			color: $ink;
-		}
 		& .material-symbols-outlined {
 			font-size: 1.1rem;
 		}

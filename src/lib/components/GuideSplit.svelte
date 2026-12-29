@@ -4,23 +4,23 @@
 	import { cubicOut } from 'svelte/easing';
 	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
-	import { momalRefs } from '$lib/momalRefs.svelte';
-	import { MOMAL_LAYERS, momalEpisodeHref } from '$lib/momal';
-	import type { MomalWidget } from '$lib/momalTypes';
+	import { guideRefs } from '$lib/guideRefs.svelte';
+	import { GUIDE_LAYERS } from '$lib/guide';
+	import { guideEpisodeHref } from '$lib/guideNav';
+	import type { GuideWidget } from '$lib/guideTypes';
 
-	let { widget }: { widget: Extract<MomalWidget, { type: 'split' }> } = $props();
+	let { widget }: { widget: Extract<GuideWidget, { type: 'split' }> } = $props();
 
 	const ko = $derived(reading.lang === 'ko');
-	const record = MOMAL_LAYERS.record;
-	const chronicle = MOMAL_LAYERS.chronicle;
+	const record = GUIDE_LAYERS.record;
+	const chronicle = GUIDE_LAYERS.chronicle;
 
-	$effect(() => momalRefs.want([], widget.episodes ?? []));
+	$effect(() => guideRefs.want([], widget.episodes ?? []));
 </script>
 
 <section class="split" aria-label={ko ? '기록과 이야기' : 'Record and chronicle'}>
 	<header>
-		<span class="kicker">{ko ? '기록 대 이야기' : 'Record vs. chronicle'}</span>
-		{#if widget.topic}<h4>{widget.topic}</h4>{/if}
+		<h4>{widget.topic || (ko ? '기록과 이야기' : 'The record and this story')}</h4>
 	</header>
 
 	<div class="cols">
@@ -43,8 +43,6 @@
 			{/if}
 		</div>
 
-		<span class="seal" aria-hidden="true">vs</span>
-
 		<div class="col chronicle" in:fly={{ x: 10, duration: 420, delay: 90, easing: cubicOut }}>
 			<span class="label">
 				<span class="material-symbols-outlined" aria-hidden="true">{chronicle.icon}</span>
@@ -55,13 +53,13 @@
 					{#each widget.chronicle as line, i (i)}<li>{line}</li>{/each}
 				</ul>
 			{:else}
-				<p class="none">{ko ? '이 이야기는 기록을 따른다.' : 'The chronicle follows the record.'}</p>
+				<p class="none">{ko ? '이 이야기는 기록을 따른다.' : 'The story follows the record.'}</p>
 			{/if}
 			{#if widget.episodes?.length}
 				<div class="chips">
 					{#each widget.episodes as id (id)}
-						{@const ep = momalRefs.episode(id)}
-						<a class="chip ep" href={momalEpisodeHref(ep?.queryId ?? id)} onclick={() => storyAsk.show()}>
+						{@const ep = guideRefs.episode(id)}
+						<a class="chip ep" href={guideEpisodeHref(ep?.queryId ?? id)} onclick={() => storyAsk.show()}>
 							<span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
 							{ep?.title ?? id}
 						</a>
@@ -73,17 +71,14 @@
 
 	{#if widget.verdict}
 		<p class="verdict">
-			<span class="material-symbols-outlined" aria-hidden="true">call_split</span>
 			{widget.verdict}
 		</p>
 	{/if}
 </section>
 
 <style lang="scss">
-	$red: #e94949;
-	$gold: #ffb900;
-	$blue: #3e79e4;
-	$parchment: #efe3c8;
+	$gold: #f2a54a;
+	$parchment: #ead9b5;
 
 	.split {
 		container-type: inline-size;
@@ -92,7 +87,7 @@
 		gap: 0.7rem;
 		width: 100%;
 		padding: 0.85rem;
-		border-radius: 20px;
+		border-radius: 14px;
 		background: rgba(255, 255, 255, 0.035);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 	}
@@ -102,14 +97,6 @@
 		flex-direction: column;
 		gap: 0.1rem;
 		padding: 0 0.15rem;
-	}
-
-	.kicker {
-		font-size: 0.64rem;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: rgba(255, 255, 255, 0.45);
 	}
 
 	h4 {
@@ -149,9 +136,7 @@
 
 	.record {
 		color: rgba($parchment, 0.92);
-		background:
-			radial-gradient(120% 90% at 0% 0%, rgba($parchment, 0.13), transparent 70%),
-			rgba($parchment, 0.045);
+		background: rgba($parchment, 0.045);
 		box-shadow: inset 0 0 0 1px rgba($parchment, 0.18);
 		& ul {
 			font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
@@ -165,24 +150,8 @@
 	.chronicle {
 		position: relative;
 		color: rgba(255, 255, 255, 0.92);
-		background: linear-gradient(
-			160deg,
-			rgba($red, 0.16),
-			rgba($gold, 0.07) 50%,
-			rgba($blue, 0.18)
-		);
-		&::before {
-			content: '';
-			position: absolute;
-			inset: 0;
-			border-radius: inherit;
-			padding: 1px;
-			background: linear-gradient(140deg, rgba($red, 0.7), rgba($gold, 0.5), rgba($blue, 0.7));
-			mask:
-				linear-gradient(#000 0 0) content-box exclude,
-				linear-gradient(#000 0 0);
-			pointer-events: none;
-		}
+		background: rgba($gold, 0.07);
+		box-shadow: inset 0 0 0 1px rgba($gold, 0.28);
 		& li::marker {
 			color: $gold;
 		}
@@ -192,10 +161,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		font-size: 0.68rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 0.74rem;
+		font-weight: 600;
 		& .material-symbols-outlined {
 			font-size: 1rem;
 		}
@@ -206,28 +173,6 @@
 		font-size: 0.82rem;
 		font-style: italic;
 		opacity: 0.6;
-	}
-
-	.seal {
-		display: none;
-		@container (min-width: 30rem) {
-			position: absolute;
-			top: 50%;
-			left: 50%;
-			z-index: 1;
-			display: grid;
-			place-items: center;
-			width: 1.9rem;
-			height: 1.9rem;
-			border-radius: 50%;
-			background: #0b0b10;
-			box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
-			font-family: 'Newsreader', Georgia, serif;
-			font-size: 0.78rem;
-			font-style: italic;
-			color: rgba(255, 255, 255, 0.7);
-			transform: translate(-50%, -50%);
-		}
 	}
 
 	.chips {
@@ -243,7 +188,7 @@
 		gap: 0.2rem;
 		padding: 0.12rem 0.5rem;
 		border-radius: 999px;
-		font-size: 0.66rem;
+		font-size: 0.74rem;
 		font-weight: 600;
 		background: rgba(255, 255, 255, 0.08);
 		color: inherit;
@@ -255,7 +200,7 @@
 			padding-left: 0.3rem;
 			&:hover {
 				background: #fff;
-				color: #0a0a0f;
+				color: var(--guide-ink);
 			}
 		}
 		& .material-symbols-outlined {
@@ -274,10 +219,5 @@
 		font-size: 0.84rem;
 		line-height: 1.5;
 		color: rgba(255, 255, 255, 0.86);
-		& .material-symbols-outlined {
-			font-size: 1.05rem;
-			color: $gold;
-			margin-top: 0.1rem;
-		}
 	}
 </style>

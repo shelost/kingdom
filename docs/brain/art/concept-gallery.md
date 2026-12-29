@@ -222,7 +222,7 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
 - The page has no visible title, intro or group headings. They stay for screen readers and the browser tab (`.sr-only`), and the wall starts at the top edge, behind the site nav, as one wall with no gaps between groups.
 - The controls are one glass pill at the bottom centre (the **dock**): the tabs, search, and **View**, a panel holding Order, Filter, Show (Edits, Animation), Labels, and the editor's tools. A gold count on View says how many filters and labels are on. It steps down out of sight while scrolling down and returns on scroll up, on a mouse near the bottom edge, or on focus.
 - With no headings, the group on screen (By theme, By episode, By nation, By character, and a label section when labels are on) shows as a small **caption** above the dock, read off the hidden headings (`data-where`, `data-where-sub`). For an episode it links to the episode. Story order has the ages rail instead.
-- On a phone the dock runs full width above the Momal button; while you type, the search takes the row from the tabs. The Stills and Kingdom tabs share the same layout.
+- On a phone the dock runs full width above the guide's button; while you type, the search takes the row from the tabs. The Stills and Kingdom tabs share the same layout.
 
 ## The year beside the wall (2026-12-29)
 

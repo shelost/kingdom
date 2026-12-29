@@ -1,23 +1,23 @@
 <script lang="ts">
-	/** A person from Momal's briefing: portrait card, or a compact face + name for relations. */
+	/** A person from the guide's briefing: portrait card, or a compact face + name for relations. */
 	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
-	import { momalRefs } from '$lib/momalRefs.svelte';
-	import { momalWikiHref } from '$lib/momal';
+	import { guideRefs } from '$lib/guideRefs.svelte';
+	import { guideWikiHref } from '$lib/guideNav';
 
 	let { id, compact = false }: { id: string; compact?: boolean } = $props();
 
 	const ko = $derived(reading.lang === 'ko');
-	const p = $derived(momalRefs.person(id));
+	const p = $derived(guideRefs.person(id));
 
-	$effect(() => momalRefs.want([id]));
+	$effect(() => guideRefs.want([id]));
 </script>
 
 {#if p}
 	<a
 		class="person"
 		class:compact
-		href={momalWikiHref(p.id)}
+		href={guideWikiHref(p.id)}
 		style:--tone={p.color}
 		onclick={() => storyAsk.show()}
 	>
@@ -64,11 +64,7 @@
 		min-width: 0;
 		padding: 0.65rem 0.75rem 0.7rem 0.65rem;
 		border-radius: 16px;
-		background: linear-gradient(
-			150deg,
-			color-mix(in srgb, var(--tone) 22%, transparent),
-			rgba(255, 255, 255, 0.035) 60%
-		);
+		background: rgba(255, 255, 255, 0.035);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 		color: inherit;
 		text-decoration: none;
@@ -76,10 +72,8 @@
 			transform 220ms cubic-bezier(0.32, 0.72, 0, 1),
 			box-shadow 220ms ease;
 		&:hover {
-			transform: translateY(-2px);
 			box-shadow:
-				inset 0 0 0 1px color-mix(in srgb, var(--tone) 60%, transparent),
-				0 10px 24px -14px var(--tone);
+				inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 		}
 		&.compact {
 			flex-direction: column;
@@ -107,7 +101,7 @@
 		background: rgba(255, 255, 255, 0.08);
 		box-shadow:
 			0 0 0 2px var(--tone),
-			0 0 0 4px rgba(10, 10, 15, 0.9);
+			0 0 0 4px var(--guide-ink);
 		& img {
 			width: 100%;
 			height: 100%;
@@ -160,7 +154,7 @@
 		flex-wrap: wrap;
 		gap: 0.3rem;
 		margin-top: 0.2rem;
-		font-size: 0.66rem;
+		font-size: 0.74rem;
 		font-weight: 600;
 	}
 
@@ -197,10 +191,10 @@
 		margin-top: 0.3rem;
 		padding: 0.08rem 0.45rem 0.08rem 0.3rem;
 		border-radius: 999px;
-		font-size: 0.62rem;
-		font-weight: 650;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: #fff;
-		background: linear-gradient(90deg, rgba(#e94949, 0.4), rgba(#ffb900, 0.28), rgba(#3e79e4, 0.4));
+		background: rgba(#f2a54a, 0.16);
 		& .material-symbols-outlined {
 			font-size: 0.8rem;
 		}

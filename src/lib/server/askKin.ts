@@ -1,11 +1,11 @@
 /**
  * Our wiki's family tree as a graph, built from every `family` row in people.ts,
- * so Momal can state (and draw) kinship that was computed, not remembered.
+ * so the guide can state (and draw) kinship that was computed, not remembered.
  */
 
 import { PROFILES, byId } from '$lib/people';
 import { kinshipGraph, kinshipLine } from '$lib/kinship';
-import { kinKey, type MomalFamily, type MomalKin } from '$lib/momalTypes';
+import { kinKey, type GuideFamily, type GuideKin } from '$lib/guideTypes';
 
 type Graph = ReturnType<typeof kinshipGraph>;
 
@@ -88,7 +88,7 @@ function kinName(dA: number, dB: number, f: boolean): { en: string; ko: string }
 }
 
 /** Kinship between two people (what b is to a), or null when the tree has no tie between them. */
-export function kinOf(a: string, b: string): MomalKin | null {
+export function kinOf(a: string, b: string): GuideKin | null {
 	if (!byId.has(a) || !byId.has(b) || a === b) return null;
 	const g = kinGraph();
 	const married = spouses.get(a)?.has(b) ?? false;
@@ -111,8 +111,8 @@ export function kinOf(a: string, b: string): MomalKin | null {
 }
 
 /** Every tie among a handful of people, keyed by `kinKey`. */
-export function kinAmong(ids: string[]): Record<string, MomalKin> {
-	const out: Record<string, MomalKin> = {};
+export function kinAmong(ids: string[]): Record<string, GuideKin> {
+	const out: Record<string, GuideKin> = {};
 	const list = [...new Set(ids)].slice(0, 12);
 	for (let i = 0; i < list.length; i++) {
 		for (let j = i + 1; j < list.length; j++) {
@@ -123,13 +123,13 @@ export function kinAmong(ids: string[]): Record<string, MomalKin> {
 	return out;
 }
 
-export function familyTree(id: string): MomalFamily | null {
+export function familyTree(id: string): GuideFamily | null {
 	if (!byId.has(id)) return null;
 	const g = kinGraph();
 	const parents = g.parents.get(id) ?? [];
 	const siblings = new Set<string>();
 	for (const p of parents) for (const c of g.children.get(p) ?? []) if (c !== id) siblings.add(c);
-	const out: MomalFamily = {
+	const out: GuideFamily = {
 		person: id,
 		parents: [...new Set(parents)],
 		spouses: [...(spouses.get(id) ?? [])],
@@ -140,7 +140,7 @@ export function familyTree(id: string): MomalFamily | null {
 }
 
 /** People named anywhere in these kin lines and families (so their cards ship too). */
-export function kinPeople(kin: Record<string, MomalKin>, family: Record<string, MomalFamily>): string[] {
+export function kinPeople(kin: Record<string, GuideKin>, family: Record<string, GuideFamily>): string[] {
 	const ids = new Set<string>();
 	for (const k of Object.values(kin)) for (const id of [...(k.toA ?? []), ...(k.toB ?? [])]) ids.add(id);
 	for (const f of Object.values(family))
@@ -149,7 +149,7 @@ export function kinPeople(kin: Record<string, MomalKin>, family: Record<string, 
 }
 
 /** The ties as plain lines for the system prompt. */
-export function kinBriefing(kin: Record<string, MomalKin>): string {
+export function kinBriefing(kin: Record<string, GuideKin>): string {
 	const name = (id: string) => byId.get(id)?.name ?? id;
 	return Object.values(kin)
 		.map((k) => {

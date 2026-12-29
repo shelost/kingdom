@@ -2,7 +2,7 @@
 
 A bilingual (English / Korean) illustrated chronicle of the Three Kingdoms of
 Korea, 632–698, with a mythic prologue. Around the reader: a wiki, maps, a 3D
-stage, comics, a film player, a book shelf, music, and Momal (an AI guide).
+stage, comics, a film player, a book shelf, music, and Bari (an AI guide).
 
 SvelteKit 2 · Svelte 5 (runes) · Vite · three.js / Threlte · deployed on Vercel.
 
@@ -83,7 +83,7 @@ The shell adds `KingForAllApp` to the user agent, and the site keeps to the App 
 - **Intimate** is off, and its toggle is hidden.
 - **Edit mode** can't turn on.
 - **Hidden pages:** the studio pages, Inspirations (other people's art) and the Wikipedia and Namuwiki look-alikes. Links to them are hidden, and visits go home (`src/hooks.server.ts`).
-- **Momal** asks for consent before the first question goes to OpenAI (App Store guideline 5.1.2(i)).
+- **Bari** asks for consent before the first question goes to OpenAI (App Store guideline 5.1.2(i)).
 
 **Deploy the site before shipping a build.** The launch screen waits for the site to call it down, and the shell's own fallback lifts it after 6 seconds.
 
@@ -100,8 +100,8 @@ To submit:
 3. Fill in App Store Connect:
    - **Privacy Policy URL:** `https://www.kingforall.com/privacy`
    - **Support URL:** `https://www.kingforall.com/support`. Both pages show the contact address from `SUPPORT_EMAIL` in `src/lib/appInfo.ts`.
-   - **App Privacy:** "Data collected: User Content → Other User Content" (Momal questions), used for App Functionality, not linked to identity, and not used for tracking.
+   - **App Privacy:** "Data collected: User Content → Other User Content" (Bari questions), used for App Functionality, not linked to identity, and not used for tracking.
    - **Age rating:** answer the questionnaire for the default build: war violence, mature themes and no sexual content. Expect 13+ or higher.
    - **Category:** Books, or Education.
    - **Screenshots:** 6.9" iPhone and 13" iPad.
-   - **Review notes:** say that the app needs no login, that Momal is an AI guide, and that the 3D halls are under 3D in the nav.
+   - **Review notes:** say that the app needs no login, that Bari is an AI guide, and that the 3D halls are under 3D in the nav.
