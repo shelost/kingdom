@@ -10,7 +10,7 @@ function ids(raw: string | null): string[] {
 		.slice(0, 12);
 }
 
-/** Cards for widget ids Momal named that were not in the answer's trace. */
+/** Cards for widget ids the guide named that were not in the answer's trace. */
 export const GET: RequestHandler = ({ url }) =>
 	json(refsFor(ids(url.searchParams.get('people')), ids(url.searchParams.get('episodes'))), {
 		headers: { 'cache-control': 'public, max-age=300' }

@@ -1,14 +1,14 @@
 <script lang="ts">
 	/** One person's household on our tree: parents above, spouses and siblings beside, children below. */
 	import { reading } from '$lib/readingState.svelte';
-	import { momalRefs } from '$lib/momalRefs.svelte';
-	import MomalPerson from '$lib/components/MomalPerson.svelte';
+	import { guideRefs } from '$lib/guideRefs.svelte';
+	import GuidePerson from '$lib/components/GuidePerson.svelte';
 
 	let { person }: { person: string } = $props();
 
 	const ko = $derived(reading.lang === 'ko');
-	const fam = $derived(momalRefs.family(person));
-	const known = $derived(momalRefs.familyKnown(person));
+	const fam = $derived(guideRefs.family(person));
+	const known = $derived(guideRefs.familyKnown(person));
 
 	const ROWS = [
 		{ key: 'parents', en: 'Parents', ko: '부모' },
@@ -17,7 +17,7 @@
 		{ key: 'children', en: 'Children', ko: '자녀' }
 	] as const;
 
-	$effect(() => momalRefs.wantFamily(person));
+	$effect(() => guideRefs.wantFamily(person));
 </script>
 
 <section class="family" aria-label={ko ? '가족' : 'Family'}>
@@ -28,14 +28,14 @@
 		</span>
 	</header>
 	{#if fam}
-		<div class="center"><MomalPerson id={person} /></div>
+		<div class="center"><GuidePerson id={person} /></div>
 		{#each ROWS as row (row.key)}
 			{@const ids = fam[row.key]}
 			{#if ids.length}
 				<div class="row">
 					<span class="label">{ko ? row.ko : row.en}</span>
 					<div class="faces">
-						{#each ids.slice(0, 8) as id (id)}<MomalPerson {id} compact />{/each}
+						{#each ids.slice(0, 8) as id (id)}<GuidePerson {id} compact />{/each}
 						{#if ids.length > 8}<span class="more">+{ids.length - 8}</span>{/if}
 					</div>
 				</div>
@@ -49,12 +49,12 @@
 </section>
 
 <style lang="scss">
-	$gold: #ffb900;
+	$gold: #f2a54a;
 
 	.family {
 		width: 100%;
 		padding: 0.8rem 0.9rem 0.6rem;
-		border-radius: 20px;
+		border-radius: 14px;
 		background: rgba(255, 255, 255, 0.035);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 	}
@@ -67,10 +67,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		font-size: 0.64rem;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: rgba(255, 255, 255, 0.5);
 		& .material-symbols-outlined {
 			font-size: 1rem;
@@ -94,10 +92,8 @@
 
 	.label {
 		padding-top: 1.2rem;
-		font-size: 0.66rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: rgba(255, 255, 255, 0.45);
 	}
 

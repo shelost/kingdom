@@ -6,19 +6,19 @@
 	import type BlocksView from '$lib/components/Blocks.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
-	import { momalEpisodeHref } from '$lib/momal';
-	import type { MomalStoryWidget } from '$lib/momalStory';
+	import { guideEpisodeHref } from '$lib/guideNav';
+	import type { GuideStoryWidget } from '$lib/guideStory';
 
 	let { id, note }: { id: string; note?: string } = $props();
 
 	const ko = $derived(reading.lang === 'ko');
-	let found = $state<MomalStoryWidget | null | undefined>(undefined);
+	let found = $state<GuideStoryWidget | null | undefined>(undefined);
 	let Blocks = $state<typeof BlocksView | null>(null);
 
 	$effect(() => {
 		const wid = id;
 		let gone = false;
-		void Promise.all([import('$lib/momalStory'), import('$lib/components/Blocks.svelte')]).then(([m, b]) => {
+		void Promise.all([import('$lib/guideStory'), import('$lib/components/Blocks.svelte')]).then(([m, b]) => {
 			if (gone) return;
 			found = m.storyWidget(wid);
 			Blocks = b.default;
@@ -39,30 +39,28 @@
 				<span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
 				{ko ? found.label.ko : found.label.en}
 			</span>
-			<a class="where" href={momalEpisodeHref(found.episode)} onclick={() => storyAsk.show()}>
+			<a class="where" href={guideEpisodeHref(found.episode)} onclick={() => storyAsk.show()}>
 				{w.entryTitle}
 				<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
 			</a>
 		</figcaption>
 		<div class="page">
-			<Blocks blocks={[w.block]} year={w.year} idPrefix={`momal-${id.replace(/[^a-z0-9]/gi, '-')}-`} unpinned />
+			<Blocks blocks={[w.block]} year={w.year} idPrefix={`guide-${id.replace(/[^a-z0-9]/gi, '-')}-`} unpinned />
 		</div>
 		{#if note}<p class="note">{note}</p>{/if}
 	</figure>
 {/if}
 
 <style lang="scss">
-	$gold: #ffb900;
+	$gold: #f2a54a;
 
 	.frame {
 		width: 100%;
 		margin: 0;
-		border-radius: 20px;
+		border-radius: 14px;
 		overflow: hidden;
 		background: rgba(255, 255, 255, 0.04);
-		box-shadow:
-			inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-			0 18px 40px -24px rgba(0, 0, 0, 0.9);
+		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 		&.loading {
 			height: 10rem;
 			background:
@@ -84,16 +82,14 @@
 		justify-content: space-between;
 		gap: 0.75rem;
 		padding: 0.55rem 0.8rem 0.5rem;
-		font-size: 0.68rem;
-		font-weight: 650;
+		font-size: 0.74rem;
+		font-weight: 600;
 	}
 
 	.kind {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		color: $gold;
 		& .material-symbols-outlined {
 			font-size: 0.95rem;

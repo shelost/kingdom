@@ -4,14 +4,14 @@
 	import { cubicOut } from 'svelte/easing';
 	import { reading } from '$lib/readingState.svelte';
 	import { formatYear } from '$lib/wiki';
-	import { MOMAL_LAYERS } from '$lib/momal';
-	import type { MomalLayer, MomalWidget } from '$lib/momalTypes';
+	import { GUIDE_LAYERS } from '$lib/guide';
+	import type { GuideLayer, GuideWidget } from '$lib/guideTypes';
 
-	let { widget }: { widget: Extract<MomalWidget, { type: 'timeline' }> } = $props();
+	let { widget }: { widget: Extract<GuideWidget, { type: 'timeline' }> } = $props();
 
 	const ko = $derived(reading.lang === 'ko');
 	const events = $derived([...widget.events].sort((a, b) => a.year - b.year));
-	const layers = $derived([...new Set(events.map((e) => e.layer ?? 'record'))] as MomalLayer[]);
+	const layers = $derived([...new Set(events.map((e) => e.layer ?? 'record'))] as GuideLayer[]);
 </script>
 
 <section class="timeline">
@@ -20,7 +20,7 @@
 		{#if layers.length > 1}
 			<span class="legend">
 				{#each layers as l (l)}
-					<span class="key"><i class="dot {l}"></i>{ko ? MOMAL_LAYERS[l].ko : MOMAL_LAYERS[l].en}</span>
+					<span class="key"><i class="dot {l}"></i>{ko ? GUIDE_LAYERS[l].ko : GUIDE_LAYERS[l].en}</span>
 				{/each}
 			</span>
 		{/if}
@@ -37,15 +37,13 @@
 </section>
 
 <style lang="scss">
-	$red: #e94949;
-	$gold: #ffb900;
-	$blue: #3e79e4;
-	$parchment: #efe3c8;
+	$gold: #f2a54a;
+	$parchment: #ead9b5;
 
 	.timeline {
 		width: 100%;
 		padding: 0.8rem 0.9rem 0.6rem;
-		border-radius: 20px;
+		border-radius: 14px;
 		background: rgba(255, 255, 255, 0.035);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 	}
@@ -60,17 +58,15 @@
 	}
 
 	.kicker {
-		font-size: 0.64rem;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: rgba(255, 255, 255, 0.45);
 	}
 
 	.legend {
 		display: flex;
 		gap: 0.7rem;
-		font-size: 0.66rem;
+		font-size: 0.74rem;
 		color: rgba(255, 255, 255, 0.6);
 	}
 
@@ -126,12 +122,12 @@
 		width: 0.62rem;
 		height: 0.62rem;
 		border-radius: 50%;
-		box-shadow: 0 0 0 3px #0b0b10;
+		box-shadow: 0 0 0 3px var(--guide-ink);
 		&.record {
 			background: $parchment;
 		}
 		&.chronicle {
-			background: conic-gradient($red, $gold, $blue, $red);
+			background: $gold;
 		}
 		&.both {
 			background: linear-gradient(90deg, $parchment 50%, $gold 50%);

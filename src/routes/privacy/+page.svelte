@@ -20,18 +20,18 @@
 	<h2>Kept on your device</h2>
 	<p>
 		Your settings (language, light or dark, voice and volume), where you stopped reading, and your
-		conversations with Momal are saved in your browser's or the app's own storage. They stay on your device.
-		Clearing the site's data, or deleting the app, removes them. You can also delete a Momal conversation from
+		conversations with Bari are saved in your browser's or the app's own storage. They stay on your device.
+		Clearing the site's data, or deleting the app, removes them. You can also delete a Bari conversation from
 		its list.
 	</p>
 
-	<h2>Momal, the guide</h2>
+	<h2>Bari, the guide</h2>
 	<p>
-		Momal's answers are written by an outside AI service. When you ask Momal something, the conversation you
+		Bari's answers are written by an outside AI service. When you ask Bari something, the conversation you
 		are in, the page you are on and your language are sent to our server and passed on to OpenAI (or to
 		OpenRouter, if OpenAI is unavailable) to write the answer. Nothing else about you is sent with it. Our
 		server does not keep your questions after answering. OpenAI and OpenRouter handle what they receive under
-		their own privacy policies. In the iOS app, Momal asks for your agreement before your first question is
+		their own privacy policies. In the iOS app, Bari asks for your agreement before your first question is
 		sent.
 	</p>
 
@@ -47,7 +47,7 @@
 			The site is hosted by Vercel. Like any web host, Vercel receives your device's IP address and browser
 			details with each request, and keeps short-lived logs to run and protect the service.
 		</li>
-		<li>To stop abuse, our server holds your IP address in memory for about a minute when you ask Momal something.</li>
+		<li>To stop abuse, our server holds your IP address in memory for about a minute when you ask Bari something.</li>
 		<li>Pictures are served from Cloudflare, and fonts from Google Fonts, which receive your IP address when they send them.</li>
 		<li>The site sets no cookies of its own and uses no analytics.</li>
 	</ul>

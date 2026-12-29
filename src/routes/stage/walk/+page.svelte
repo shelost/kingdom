@@ -830,7 +830,7 @@
 			max-height: none;
 		}
 	}
-	:global(html.in-game .momal) {
+	:global(html.in-game .guide.shell) {
 		display: none;
 	}
 	.legend {

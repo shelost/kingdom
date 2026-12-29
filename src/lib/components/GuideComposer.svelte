@@ -1,6 +1,7 @@
 <script lang="ts">
-	/** Momal's input: grows with the text, Enter sends, Shift+Enter breaks the line, Stop while he answers. */
+	/** The guide's input: grows with the text, Enter sends, Shift+Enter breaks the line, Stop while she answers. */
 	import { storyAsk } from '$lib/storyAsk.svelte';
+	import { GUIDE } from '$lib/guide';
 	import { reading } from '$lib/readingState.svelte';
 	import { resolve } from '$app/paths';
 
@@ -50,10 +51,10 @@
 		<div class="consent" role="alertdialog" aria-labelledby="{id}-consent">
 			<p id="{id}-consent">
 				{#if ko}
-					모말의 답은 외부 AI 서비스가 씁니다. 답하려면 여기 쓴 질문과 지금 보는 페이지가 OpenAI(예비로 OpenRouter)에
+					{GUIDE.name.ko}의 답은 외부 AI 서비스가 씁니다. 답하려면 여기 쓴 질문과 지금 보는 페이지가 OpenAI(예비로 OpenRouter)에
 					전달됩니다. 그 밖의 정보는 보내지 않습니다.
 				{:else}
-					Momal's answers are written by an outside AI service. To answer, your question and the page you're on are
+					{GUIDE.name.en}'s answers are written by an outside AI service. To answer, your question and the page you're on are
 					sent to OpenAI (or OpenRouter as a backup). Nothing else about you is sent.
 				{/if}
 				<a href={resolve('/privacy')}>{ko ? '개인정보 처리방침' : 'Privacy policy'}</a>
@@ -72,7 +73,7 @@
 		rows="1"
 		bind:this={field}
 		bind:value={storyAsk.input}
-		placeholder={ko ? '모말에게 묻기' : 'Ask Momal anything'}
+		placeholder={ko ? GUIDE.ask.ko : GUIDE.ask.en}
 		autocomplete="off"
 		enterkeyhint="send"
 		onkeydown={onKey}
@@ -96,43 +97,24 @@
 </form>
 
 <style lang="scss">
-	$red: #e94949;
-	$gold: #ffb900;
-	$blue: #3e79e4;
-	$ease: cubic-bezier(0.32, 0.72, 0, 1);
-
 	.composer {
 		position: relative;
 		width: 100%;
 		display: flex;
 		align-items: flex-end;
-		gap: 0.45rem;
-		padding: 0.42rem 0.42rem 0.42rem 0.95rem;
-		border-radius: 22px;
-		border: 1px solid rgba(255, 255, 255, 0.14);
-		background: rgba(255, 255, 255, 0.07);
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-		backdrop-filter: blur(18px) saturate(1.2);
-		-webkit-backdrop-filter: blur(18px) saturate(1.2);
-		transition:
-			border-color 0.2s ease,
-			background 0.2s ease,
-			transform 0.3s $ease;
+		gap: 0.5rem;
+		padding: 0.4rem 0.4rem 0.4rem 1rem;
+		border-radius: 14px;
+		border: 1px solid var(--guide-line);
+		background: var(--guide-raised);
+		transition: border-color 0.2s ease;
 		&:focus-within {
-			border-color: rgba(255, 255, 255, 0.3);
-			background: rgba(255, 255, 255, 0.1);
+			border-color: rgba(242, 165, 74, 0.6);
 		}
 		&.large {
-			padding: 0.8rem 0.7rem 0.8rem 1.25rem;
-			border-radius: 26px;
-			background: rgba(22, 22, 28, 0.82);
-			box-shadow:
-				inset 0 1px 0 rgba(255, 255, 255, 0.08),
-				0 20px 50px -20px rgba(0, 0, 0, 0.7);
-			&:focus-within {
-				transform: scale(1.01);
-				background: rgba(28, 28, 35, 0.9);
-			}
+			padding: 0.65rem 0.65rem 0.65rem 1.25rem;
+			border-radius: 18px;
+			background: rgba(13, 27, 26, 0.88);
 		}
 	}
 
@@ -140,56 +122,54 @@
 		flex: 1;
 		resize: none;
 		min-height: 1.6rem;
-		font: inherit;
-		font-size: 0.9rem;
-		font-weight: 500;
-		line-height: 1.45;
-		letter-spacing: -0.015em;
-		padding: 0.32rem 0;
+		padding: 0.36rem 0;
 		border: none;
 		background: transparent;
-		color: #fff;
+		color: var(--guide-cream);
+		font: inherit;
+		/* 16 px or more, so a phone does not zoom in on it. */
+		font-size: 1rem;
+		line-height: 1.45;
 		outline: none;
 		&::placeholder {
-			color: rgba(255, 255, 255, 0.4);
+			color: var(--guide-quiet);
+			opacity: 1;
 		}
 		.large & {
-			font-size: 1rem;
+			font-size: 1.08rem;
+			padding: 0.4rem 0;
 		}
 	}
 
 	.go {
 		flex: 0 0 auto;
-		width: 2.1rem;
-		height: 2.1rem;
+		width: 2.25rem;
+		height: 2.25rem;
 		display: grid;
 		place-items: center;
 		border: none;
-		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.12);
-		color: rgba(255, 255, 255, 0.5);
+		border-radius: 10px;
+		background: transparent;
+		color: var(--guide-quiet);
 		cursor: pointer;
 		transition:
 			background 0.2s ease,
-			color 0.2s ease,
-			transform 0.2s $ease;
-		&.ready {
-			background: conic-gradient(from 210deg, $red, $gold, $blue, $red);
-			color: #fff;
-			&:hover {
-				transform: scale(1.08) rotate(12deg);
-			}
-		}
+			color 0.2s ease;
+		&.ready,
 		&.stop {
-			background: #fff;
-			color: #0a0a0f;
+			background: var(--guide-lamp);
+			color: var(--guide-ink);
 		}
 		&:disabled {
 			cursor: default;
 		}
+		.large & {
+			width: 2.6rem;
+			height: 2.6rem;
+			border-radius: 12px;
+		}
 		& .material-symbols-outlined {
-			font-size: 1.15rem;
-			font-weight: 600;
+			font-size: 1.25rem;
 		}
 	}
 
@@ -199,19 +179,17 @@
 		right: 0;
 		bottom: calc(100% + 0.6rem);
 		z-index: 2;
-		padding: 0.9rem 1rem 0.8rem;
-		border-radius: 18px;
-		border: 1px solid rgba(255, 255, 255, 0.16);
-		background: rgba(18, 18, 24, 0.96);
-		box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
-		color: rgba(255, 255, 255, 0.86);
-		font-size: 0.82rem;
+		padding: 1rem 1.1rem 0.8rem;
+		border-radius: 14px;
+		border: 1px solid var(--guide-line);
+		background: var(--guide-raised);
+		font-size: 0.85rem;
 		line-height: 1.5;
 		p {
 			margin: 0;
 		}
 		a {
-			color: $gold;
+			color: var(--guide-lamp);
 			margin-left: 0.25rem;
 		}
 	}
@@ -222,21 +200,21 @@
 		gap: 0.5rem;
 		margin-top: 0.7rem;
 		button {
-			font: inherit;
-			font-size: 0.8rem;
-			font-weight: 600;
+			padding: 0.5rem 0.95rem;
 			border: none;
-			border-radius: 999px;
-			padding: 0.45rem 0.95rem;
+			border-radius: 10px;
+			font: inherit;
+			font-size: 0.85rem;
+			font-weight: 600;
 			cursor: pointer;
 		}
 		.no {
-			background: rgba(255, 255, 255, 0.1);
-			color: rgba(255, 255, 255, 0.75);
+			background: transparent;
+			color: var(--guide-soft);
 		}
 		.yes {
-			background: #fff;
-			color: #0a0a0f;
+			background: var(--guide-lamp);
+			color: var(--guide-ink);
 		}
 	}
 

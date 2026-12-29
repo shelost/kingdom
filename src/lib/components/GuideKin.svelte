@@ -1,15 +1,15 @@
 <script lang="ts">
 	/** How two people are related on our tree: the common ancestor, and the line down to each. */
 	import { reading } from '$lib/readingState.svelte';
-	import { momalRefs } from '$lib/momalRefs.svelte';
-	import { MOMAL_LAYERS } from '$lib/momal';
-	import MomalPerson from '$lib/components/MomalPerson.svelte';
+	import { guideRefs } from '$lib/guideRefs.svelte';
+	import { GUIDE_LAYERS } from '$lib/guide';
+	import GuidePerson from '$lib/components/GuidePerson.svelte';
 
 	let { a, b }: { a: string; b: string } = $props();
 
 	const ko = $derived(reading.lang === 'ko');
-	const kin = $derived(momalRefs.kin(a, b));
-	const known = $derived(momalRefs.kinKnown(a, b));
+	const kin = $derived(guideRefs.kin(a, b));
+	const known = $derived(guideRefs.kinKnown(a, b));
 	/** Lines below the ancestor, `a` on the left; an empty side means that person is the ancestor. */
 	const lines = $derived.by(() => {
 		if (!kin?.ancestor) return { left: [] as string[], right: [] as string[] };
@@ -21,11 +21,11 @@
 	const direct = $derived(!left.length || !right.length);
 
 	function nameOf(id: string): string {
-		const p = momalRefs.person(id);
+		const p = guideRefs.person(id);
 		return p ? (ko && p.korean ? p.korean : p.name) : id;
 	}
 
-	$effect(() => momalRefs.wantKin(a, b));
+	$effect(() => guideRefs.wantKin(a, b));
 </script>
 
 <section class="kin" aria-label={ko ? '관계도' : 'Kinship'}>
@@ -34,34 +34,34 @@
 			<span class="material-symbols-outlined" aria-hidden="true">family_history</span>
 			{ko ? '족보' : 'Family tree'}
 		</span>
-		<span class="layer">{ko ? MOMAL_LAYERS.chronicle.ko : MOMAL_LAYERS.chronicle.en} · {ko ? '위키 족보' : 'our wiki'}</span>
+		<span class="layer">{ko ? GUIDE_LAYERS.chronicle.ko : GUIDE_LAYERS.chronicle.en} · {ko ? '위키 족보' : 'our wiki'}</span>
 	</header>
 
 	{#if kin?.married}
 		<div class="pair">
-			<MomalPerson id={a} compact />
+			<GuidePerson id={a} compact />
 			<span class="wed" aria-hidden="true"><span class="material-symbols-outlined">favorite</span></span>
-			<MomalPerson id={b} compact />
+			<GuidePerson id={b} compact />
 		</div>
 	{:else if kin?.ancestor}
 		<div class="tree" class:direct>
-			<div class="root"><MomalPerson id={kin.ancestor} compact /></div>
+			<div class="root"><GuidePerson id={kin.ancestor} compact /></div>
 			{#if left.length}
 				<ol class="line l">
-					{#each left as id, i (id)}<li class:end={i === left.length - 1}><MomalPerson {id} compact /></li>{/each}
+					{#each left as id, i (id)}<li class:end={i === left.length - 1}><GuidePerson {id} compact /></li>{/each}
 				</ol>
 			{/if}
 			{#if right.length}
 				<ol class="line r">
-					{#each right as id, i (id)}<li class:end={i === right.length - 1}><MomalPerson {id} compact /></li>{/each}
+					{#each right as id, i (id)}<li class:end={i === right.length - 1}><GuidePerson {id} compact /></li>{/each}
 				</ol>
 			{/if}
 		</div>
 	{:else if known}
 		<div class="pair">
-			<MomalPerson id={a} compact />
+			<GuidePerson id={a} compact />
 			<span class="gap" aria-hidden="true">?</span>
-			<MomalPerson id={b} compact />
+			<GuidePerson id={b} compact />
 		</div>
 	{:else}
 		<div class="loading" aria-hidden="true"></div>
@@ -86,17 +86,13 @@
 </section>
 
 <style lang="scss">
-	$red: #e94949;
-	$gold: #ffb900;
-	$blue: #3e79e4;
+	$gold: #f2a54a;
 
 	.kin {
 		width: 100%;
 		padding: 0.8rem 0.9rem 0.75rem;
-		border-radius: 20px;
-		background:
-			radial-gradient(90% 70% at 50% 0%, rgba($gold, 0.08), transparent 70%),
-			rgba(255, 255, 255, 0.035);
+		border-radius: 14px;
+		background: rgba(255, 255, 255, 0.035);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 	}
 
@@ -112,10 +108,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.3rem;
-		font-size: 0.64rem;
-		font-weight: 700;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: rgba(255, 255, 255, 0.5);
 		& .material-symbols-outlined {
 			font-size: 1rem;
@@ -124,8 +118,8 @@
 	}
 
 	.layer {
-		font-size: 0.62rem;
-		font-weight: 650;
+		font-size: 0.74rem;
+		font-weight: 600;
 		color: $gold;
 		opacity: 0.8;
 	}
@@ -195,7 +189,7 @@
 			&.end :global(.face) {
 				box-shadow:
 					0 0 0 2px var(--tone),
-					0 0 0 4px #0b0b10,
+					0 0 0 4px var(--guide-ink),
 					0 0 0 5.5px $gold;
 			}
 		}
@@ -265,9 +259,9 @@
 		padding: 0.05rem 0.5rem;
 		border-radius: 999px;
 		font-size: 0.72rem;
-		font-weight: 700;
-		color: #0a0a0f;
-		background: linear-gradient(90deg, $red, $gold, $blue);
+		font-weight: 600;
+		color: var(--guide-ink);
+		background: $gold;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
