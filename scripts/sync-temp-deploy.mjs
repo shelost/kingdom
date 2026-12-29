@@ -15,12 +15,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { files } from './world.mjs';
 
 const ROOT = process.cwd();
 const TEMP_DIR = path.join(ROOT, 'static/temp');
 const STORY = path.join(ROOT, 'src/lib/data/story.json');
 const IMAGE_PEOPLE = path.join(ROOT, 'src/lib/data/image-people.json');
-const PEOPLE_TS = path.join(ROOT, 'src/lib/people.ts');
 const VERCELIGNORE = path.join(ROOT, '.vercelignore');
 const INVENTORY = path.join(ROOT, 'src/lib/tempArtInventory.ts');
 
@@ -57,11 +57,9 @@ function referencedKeys() {
 	const peopleMap = JSON.parse(fs.readFileSync(IMAGE_PEOPLE, 'utf8'));
 	for (const slotId of Object.keys(peopleMap)) addArtKey(keys, slotId);
 
-	const peopleSrc = fs.readFileSync(PEOPLE_TS, 'utf8');
-	for (const m of peopleSrc.matchAll(/['"](\/temp\/[^'"]+)['"]/g)) addArtKey(keys, m[1]);
-	for (const m of peopleSrc.matchAll(
-		/\b(?:avatar|poster|photo|binyeoImage|swordImage|objectImage)\s*:\s*['"]([^'"]+)['"]/g
-	)) {
+	const world = files().map((f) => fs.readFileSync(f, 'utf8')).join('\n');
+	for (const m of world.matchAll(/"(\/temp\/[^"]+)"/g)) addArtKey(keys, m[1]);
+	for (const m of world.matchAll(/"(?:avatar|poster|photo|binyeoImage|swordImage|objectImage)"\s*:\s*"([^"]+)"/g)) {
 		addArtKey(keys, m[1]);
 	}
 

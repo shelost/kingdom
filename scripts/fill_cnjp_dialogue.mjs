@@ -5,22 +5,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PAGES } from './world.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const storyPath = path.join(root, 'src/lib/data/story.json');
 const trPath = path.join(root, 'scripts/cnjp_translations.json');
-const peoplePath = path.join(root, 'src/lib/people.ts');
 
 const story = JSON.parse(fs.readFileSync(storyPath, 'utf8'));
 const TR = JSON.parse(fs.readFileSync(trPath, 'utf8'));
-const peopleSrc = fs.readFileSync(peoplePath, 'utf8');
 
-const kingdomById = new Map();
-for (const chunk of peopleSrc.split(/^\t\{/m)) {
-	const id = chunk.match(/id:\s*'([^']+)'/);
-	const kingdom = chunk.match(/kingdom:\s*'([^']+)'/);
-	if (id && kingdom) kingdomById.set(id[1], kingdom[1]);
-}
+const kingdomById = new Map(PAGES.map((p) => [p.id, p.kingdom]));
 
 let filledZh = 0;
 let filledJa = 0;

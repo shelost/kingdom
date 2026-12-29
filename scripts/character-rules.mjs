@@ -8,8 +8,8 @@
  * from lore already set in the repo:
  *
  *   src/lib/data/visual-canon.json   look, dress, demeanor, carry, fighting, horse, eras, never, …
- *   src/lib/swords.ts                the named blades and who owns them
- *   src/lib/people.ts                name, kingdom, the `blade` line, the character colour
+ *   worlds/<id>/wiki/entries         name, kingdom, the `blade` line, the character colour,
+ *                                    the named blades and who owns them
  *
  * Change a fact there, then run this again:
  *
@@ -20,7 +20,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { SWORD_DEFS } from '../src/lib/swords.ts';
+import { PAGE, SWORDS, huesOf } from './world.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'docs/characters');
@@ -29,36 +29,8 @@ const HAND = '## Also holds';
 const HAND_HINT =
 	'<!-- Hand-written rules the files above do not hold. One per line, each with where it comes from (an episode, a brain note, or "Heewon" and the date). Kept when the file is rebuilt. -->';
 
-/* ——— people.ts, read as text (it cannot be imported outside the app) ——— */
-const PEOPLE_SRC = fs.readFileSync(path.join(ROOT, 'src/lib/people.ts'), 'utf8');
-const PEOPLE = new Map();
-for (const chunk of PEOPLE_SRC.split(/\n\t\{\n/).slice(1)) {
-	const body = '\n' + chunk.split(/\n\t\},?\n/)[0];
-	const field = (name) => {
-		const m = body.match(new RegExp(`\\n\\t\\t${name}:\\s*(?:'((?:[^'\\\\]|\\\\.)*)'|"((?:[^"\\\\]|\\\\.)*)")`));
-		return m ? (m[1] ?? m[2]).replace(/\\'/g, "'") : undefined;
-	};
-	const id = field('id');
-	if (!id || PEOPLE.has(id)) continue;
-	PEOPLE.set(id, {
-		name: field('name'),
-		korean: field('korean'),
-		title: field('title'),
-		kingdom: field('kingdom'),
-		entity: field('entity'),
-		blade: field('blade')
-	});
-}
-
-/** The character's own colour: CHARACTER_COLORS first, else COLOR (as scripts/visual-canon.mjs reads it). */
-function hexFor(id) {
-	const key = `\\n\\t'?${id}'?: `;
-	const accents = PEOPLE_SRC.slice(PEOPLE_SRC.indexOf('const CHARACTER_COLORS'));
-	const a = accents.slice(0, accents.indexOf('\n};')).match(new RegExp(`${key}\\{ color: '(#\\w+)'`));
-	if (a) return a[1];
-	const base = PEOPLE_SRC.slice(PEOPLE_SRC.indexOf('const COLOR: Record'));
-	return base.slice(0, base.indexOf('\n};')).match(new RegExp(`${key}'(#[0-9a-fA-F]{3,8})'`))?.[1];
-}
+const PEOPLE = PAGE;
+const hexFor = (id) => huesOf(id)[0];
 
 const KINGDOM = {
 	silla: 'Silla',
@@ -121,13 +93,13 @@ function build(id) {
 	};
 
 	/* weapon */
-	const owned = SWORD_DEFS.filter((d) => d.owners.includes(id));
-	const named = typeof c.sword === 'string' ? SWORD_DEFS.find((d) => d.id === c.sword) : undefined;
+	const owned = SWORDS.filter((d) => d.owners.includes(id));
+	const named = typeof c.sword === 'string' ? SWORDS.find((d) => d.id === c.sword) : undefined;
 	const swords = [...new Set([named, ...owned].filter(Boolean))];
 	const weapon = swords.map((d) => `- ${swordLine(d)}`);
 	if (Array.isArray(c.sword))
 		for (const e of c.sword) {
-			const d = SWORD_DEFS.find((x) => x.id === (e.id ?? e.text));
+			const d = SWORDS.find((x) => x.id === (e.id ?? e.text));
 			const line = `- **${span(e)}:** ${d ? swordLine(d) : one(e.text ?? e.id)}`;
 			if (!d || !swords.includes(d)) weapon.push(line);
 		}
@@ -227,7 +199,7 @@ function handOf(file) {
 
 const ids = new Set([
 	...Object.keys(CANON.characters),
-	...SWORD_DEFS.flatMap((d) => d.owners),
+	...SWORDS.flatMap((d) => d.owners),
 	...Object.values(CANON.animals).map((a) => a.owner).filter(Boolean),
 	...[...PEOPLE].filter(([, p]) => p.blade && !p.entity).map(([id]) => id)
 ]);

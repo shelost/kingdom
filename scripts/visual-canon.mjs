@@ -1,9 +1,9 @@
 // Visual canon → GenerateImage refs + a prompt block, from one source of truth.
 // Hand-authored facts: src/lib/data/visual-canon.json.
-// Derived (never copied): portrait-by-year / binyeo / object board + hex from src/lib/people.ts,
-// sword tagline + pommel from src/lib/swords.ts, place boards from src/lib/places.ts.
+// Derived (never copied): portrait-by-year / binyeo / object board + hex, sword tagline + pommel, place
+// boards, all from the world's own pages (scripts/world.mjs).
 //
-// Kingdom flag ref from KINGDOMS in people.ts (flag_*.svg → flag_*.png, see scripts/rasterize-flags.mjs).
+// Kingdom flag ref from the world's nations (flag_*.svg → flag_*.png, see scripts/rasterize-flags.mjs).
 //
 // CLI: node scripts/visual-canon.mjs --year 660 [--battle] [--sword] [--mounted] [--flags] gyebek yushin gomanari place:hwangsan flag:tang
 //   --battle   armor kit refs + sword + fighting + horse + kingdom banners
@@ -20,88 +20,39 @@
 // A character `hat` ("jougwan" | false, or a year-ranged list) overrides that.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { SWORD_DEFS, SWORD_BLADE_REF, SWORD_STILL_ANATOMY } from '../src/lib/swords.ts';
-import { PLACES } from '../src/lib/places.ts';
+import { NATIONS, PAGE, PLACES, SWORDS, SWORD_LOOK, huesOf } from './world.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => fs.readFileSync(ROOT + p, 'utf8');
 
 export const CANON = JSON.parse(read('src/lib/data/visual-canon.json'));
-const PEOPLE_SRC = read('src/lib/people.ts');
 
-function block(src, start, end) {
-	const i = src.indexOf(start);
-	if (i < 0) return '';
-	return src.slice(i, src.indexOf(end, i));
-}
+/** A character's primary hex. */
+export const hexFor = (id) => huesOf(id)[0];
 
-const HEX = (() => {
-	const out = {};
-	for (const m of block(PEOPLE_SRC, 'const COLOR: Record', '\n};').matchAll(/\n\t'?([\wé-]+)'?: '(#[0-9a-fA-F]{3,8})'/g)) {
-		out[m[1]] = [m[2]];
-	}
-	const accents = block(PEOPLE_SRC, 'const CHARACTER_COLORS', '\n};');
-	for (const m of accents.matchAll(/\n\t'?([\wé-]+)'?: \{ color: '(#\w+)'(?:, colorSecondary: '(#\w+)')?/g)) {
-		out[m[1]] = [m[2], m[3]].filter(Boolean);
-	}
-	return out;
-})();
-
-/** Primary character hex from people.ts (CHARACTER_COLORS, else COLOR). */
-export const hexFor = (id) => HEX[id]?.[0];
-
-/** kingdom id → raster flag ref, from KINGDOMS in people.ts (only kingdoms whose png exists). */
+/** kingdom id → raster flag ref (only kingdoms whose png exists). */
 const FLAG_REF = (() => {
 	const out = {};
-	for (const m of block(PEOPLE_SRC, 'export const KINGDOMS', '\n};').matchAll(/\n\t(\w+): \{([^{}]*)\}/g)) {
-		const file = m[2].match(/flag: '([^']+)\.(?:svg|png)'/)?.[1];
-		if (file && fs.existsSync(`${ROOT}static${file}.png`)) out[m[1]] = `${file}.png`;
+	for (const [id, n] of Object.entries(NATIONS)) {
+		const file = n.flag?.replace(/\.(svg|png)$/, '');
+		if (file && fs.existsSync(`${ROOT}static${file}.png`)) out[id] = `${file}.png`;
 	}
 	return out;
 })();
 
-/** Flat `{…}` items of a top-level `key: [ … ]` list in one people.ts entry (one-line or multi-line). */
-function listField(entry, key) {
-	const start = entry.indexOf(`\n\t\t${key}: [`);
-	if (start < 0) return [];
-	let i = entry.indexOf('[', start);
-	for (let depth = 0; i < entry.length; i++) {
-		if (entry[i] === '[') depth++;
-		else if (entry[i] === ']' && --depth === 0) break;
-	}
-	return [...entry.slice(start, i).matchAll(/\{[^{}]*\}/g)].map(([s]) => s);
-}
-
-/** Person facts parsed from the people.ts source (people.ts itself imports $lib and can't load in Node). */
+/** The facts of a person's page that a picture needs. */
 function personFacts(id) {
-	const i = [`'`, `"`].map((q) => PEOPLE_SRC.indexOf(`\n\t\tid: ${q}${id}${q},`)).find((n) => n >= 0) ?? -1;
-	if (i < 0) return null;
-	const b = PEOPLE_SRC.slice(i, PEOPLE_SRC.indexOf('\n\t},', i));
-	const field = (k) => b.match(new RegExp(`\\n\\t\\t${k}: (?:'([^']+)'|"([^"]+)")`))?.slice(1).find(Boolean);
-	const stages = listField(b, 'stages')
-		.map((s) => ({
-			id: s.match(/\bid: ['"]([^'"]+)['"]/)?.[1],
-			lookOnly: /lookOnly: true/.test(s),
-			from: Number(s.match(/from: (-?\d+)/)?.[1] ?? -Infinity),
-			until: Number(s.match(/until: (-?\d+)/)?.[1] ?? Infinity),
-			avatar: s.match(/avatar: ['"]([^'"]+)['"]/)?.[1],
-			name: s.match(/\bname: ['"]([^'"]+)['"]/)?.[1]
-		}));
-	const career = listField(b, 'career').map((s) => ({
-		title: s.match(/title: '([^']+)'/)?.[1] ?? '',
-		org: s.match(/org: '([^']+)'/)?.[1],
-		from: Number(s.match(/from: (-?\d+)/)?.[1] ?? -Infinity),
-		until: Number(s.match(/\bto: (-?\d+)/)?.[1] ?? Infinity)
-	}));
+	const p = PAGE.get(id);
+	if (!p) return null;
 	return {
-		name: field('name') ?? id,
-		gender: field('gender'),
-		kingdom: field('kingdom'),
-		avatar: field('avatar'),
-		stages,
-		career,
-		binyeo: field('binyeoImage'),
-		object: field('objectImage')
+		name: p.name ?? id,
+		gender: p.gender,
+		kingdom: p.kingdom,
+		avatar: p.avatar,
+		stages: (p.stages ?? []).map((s) => ({ ...s, from: s.from ?? -Infinity, until: s.until ?? Infinity })),
+		career: (p.career ?? []).map((s) => ({ title: s.title ?? '', org: s.org, from: s.from ?? -Infinity, until: s.to ?? Infinity })),
+		binyeo: p.binyeoImage,
+		object: p.objectImage
 	};
 }
 
@@ -171,7 +122,7 @@ function animalBlock(id, ctx) {
 
 function placeBlock(id, ctx) {
 	const c = CANON.rooms?.[id] ?? CANON.places[id] ?? {};
-	const p = Array.isArray(PLACES) ? PLACES.find((x) => x.id === id) : PLACES[id];
+	const p = PLACES.find((x) => x.id === id);
 	const board = c.board ?? p?.avatar;
 	const isRoom = p?.kind === 'room' || Boolean(CANON.rooms?.[id]);
 	const word = isRoom ? 'ROOM' : 'PLACE';
@@ -267,10 +218,10 @@ function personBlock(raw, opts, ctx) {
 	}
 	if (armed) {
 		for (const sid of atYear(c?.sword, year)) {
-			const s = SWORD_DEFS.find((d) => d.id === sid);
+			const s = SWORDS.find((d) => d.id === sid);
 			if (!s) throw new Error(`${id}: unknown sword ${sid}`);
 			if (s.swordImage) {
-				refs.add(SWORD_BLADE_REF);
+				refs.add(SWORD_LOOK.bladeRef);
 				const motif = c?.pommel ?? s.swordImage.replace(/^\/sword_|\.png$/g, '');
 				out.push(`Sword: ${s.name} — ${s.tagline} Pommel motif ${motif} inside the small ring (name only; do not attach the pommel ECU).`);
 			} else out.push(`Weapon: ${s.name} — ${s.tagline}`);
@@ -278,8 +229,8 @@ function personBlock(raw, opts, ctx) {
 		for (const t of atYear(c?.carry, year)) out.push(`Carry: ${t}`);
 		for (const t of atYear(c?.fighting, year)) out.push(`Fighting: ${t}`);
 	} else if (!c?.sword) for (const t of atYear(c?.carry, year)) out.push(`Carry: ${t}`);
-	const hex = HEX[id];
-	if (hex) out.push(`${hex.join(' + ')} as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo.`);
+	const hex = huesOf(id);
+	if (hex.length) out.push(`${hex.join(' + ')} as the hard key / specular / bounce in the dark — real light, never a glow aura or body halo.`);
 	const never = (c?.never ?? []).filter((n) => typeof n === 'string' || inYear(n, year)).map((n) => n.text ?? n);
 	if (never.length) out.push(`Never: ${never.join('; ')}.`);
 	const lines = [out.join(' ')];
@@ -326,7 +277,7 @@ export function buildCanon(ids, opts = {}) {
 	const ships = [...ctx.ships].map((k) => CANON.ships.kingdoms[k]).filter(Boolean);
 	for (const s of ships) ctx.refs.add(s.board);
 	if (ships.length) lines.push(`${CANON.ships.common} ${ships.map((s) => s.text).join(' ')}`);
-	if (ctx.refs.has(SWORD_BLADE_REF)) lines.push(`SWORD ANATOMY: ${SWORD_STILL_ANATOMY}`);
+	if (ctx.refs.has(SWORD_LOOK.bladeRef)) lines.push(`SWORD ANATOMY: ${SWORD_LOOK.anatomy}`);
 	const uniq = [...new Set(lines)];
 	return { refs: [...ctx.refs], text: uniq.length ? `CANON — ${uniq.join(' | ')}` : '' };
 }

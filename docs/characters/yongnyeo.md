@@ -13,6 +13,7 @@ Goddess of Death & Return. Read this before writing or drawing Gusamsin. Wiki pr
 ## Dress and colours
 
 - Dragon Lady: pale blue robe painted with a green-and-coral dragon. Gusamsin: dark navy robe with a red-and-blue dragon, water beads in the air.
+- Their colour: `#1a6a8a`.
 
 ## Face and body
 

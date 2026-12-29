@@ -12,6 +12,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PAGES } from './world.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -45,74 +46,15 @@ function escapeRe(s) {
 	return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function parsePeople() {
-	const src = readFileSync(join(root, 'src/lib/people.ts'), 'utf8');
-	const start = src.indexOf('export const PEOPLE');
-	const end = src.indexOf('export const CONCEPTS');
-	if (start < 0 || end < 0) throw new Error('Could not slice PEOPLE from people.ts');
-	const body = src.slice(start, end);
-
-	/** @type {{ id: string, name: string, korean: string, aliases: string[], avatars: string[] }[]} */
-	const people = [];
-	/** @type {typeof people[0] | null} */
-	let current = null;
-	let aliasBuf = null;
-
-	const flushAlias = () => {
-		if (!current || aliasBuf == null) return;
-		current.aliases = [...aliasBuf.matchAll(/'((?:\\'|[^'])*)'/g)].map((m) =>
-			m[1].replace(/\\'/g, "'")
-		);
-		aliasBuf = null;
-	};
-
-	for (const line of body.split('\n')) {
-		const idm = line.match(/^\t\tid: '([^']+)',?\s*$/);
-		if (idm) {
-			flushAlias();
-			current = {
-				id: idm[1],
-				name: '',
-				korean: '',
-				aliases: [],
-				avatars: []
-			};
-			people.push(current);
-			continue;
-		}
-		if (!current) continue;
-
-		if (aliasBuf != null) {
-			aliasBuf += line;
-			if (line.includes(']')) flushAlias();
-			continue;
-		}
-
-		const av = line.match(/avatar:\s*'([^']+)'/);
-		if (av) current.avatars.push(av[1]);
-
-		const obj = line.match(/objectImage:\s*'([^']+)'/);
-		if (obj) current.avatars.push(obj[1]);
-
-		const nm = line.match(/^\t\tname:\s*'((?:\\'|[^'])*)'/);
-		if (nm) current.name = nm[1].replace(/\\'/g, "'");
-
-		const ko = line.match(/^\t\tkorean:\s*'((?:\\'|[^'])*)'/);
-		if (ko) current.korean = ko[1].replace(/\\'/g, "'");
-
-		const alOne = line.match(/aliases:\s*\[([^\]]*)\]/);
-		if (alOne) {
-			current.aliases = [...alOne[1].matchAll(/'((?:\\'|[^'])*)'/g)].map((m) =>
-				m[1].replace(/\\'/g, "'")
-			);
-			continue;
-		}
-		if (/aliases:\s*\[/.test(line) && !line.includes(']')) {
-			aliasBuf = line;
-		}
-	}
-	flushAlias();
-	return people;
+/** Who can be in a picture, with every portrait their page holds. */
+function cast() {
+	return PAGES.filter((p) => p.entity == null || p.entity === 'god' || p.entity === 'tribe').map((p) => ({
+		id: p.id,
+		name: p.name ?? '',
+		korean: p.korean ?? '',
+		aliases: p.aliases ?? [],
+		avatars: [p.avatar, p.objectImage, ...(p.stages ?? []).map((s) => s.avatar)].filter(Boolean)
+	}));
 }
 
 function normPath(raw) {
@@ -246,7 +188,7 @@ function boilerplateRefKeys(entry) {
 	return skip;
 }
 
-const people = parsePeople();
+const people = cast();
 const artIndex = buildArtIndex(people);
 const aliases = aliasList(people);
 const peopleByIdLen = [...people].sort((a, b) => b.id.length - a.id.length);

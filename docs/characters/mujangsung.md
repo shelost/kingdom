@@ -13,6 +13,7 @@ Gate Guardian. Read this before writing or drawing Mujangsung. Wiki profile: `/w
 ## Dress and colours
 
 - Black robe, white collar, white sash, white inner at the hem, black shoes with white ties. The eyes are the only light on the face.
+- Their colour: `#9bb4d0`.
 
 ## Face and body
 

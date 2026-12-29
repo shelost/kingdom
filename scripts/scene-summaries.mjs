@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { chapters, entryId } from '../src/lib/story.ts';
 import { summarySections, sectionText } from '../src/lib/sceneSummary.ts';
+import { PAGES } from './world.mjs';
 
 const OUT = 'src/lib/data/scene-summaries.json';
 const MODEL = process.env.SUMMARY_MODEL || 'gpt-4.1';
@@ -42,15 +43,7 @@ const force = args.includes('--force');
 const only = new Set(args.filter((a) => !a.startsWith('--')));
 
 const store = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
-/** people.ts imports a runes module, so read profile names from its source instead. */
-const NAMES = new Map(
-	fs
-		.readFileSync('src/lib/people.ts', 'utf8')
-		.split(/\n\t\tid: '/)
-		.slice(1)
-		.map((chunk) => [chunk.slice(0, chunk.indexOf("'")), chunk.match(/\n\t\tname: ['"](.+?)['"],/)?.[1]])
-		.filter(([, name]) => name)
-);
+const NAMES = new Map(PAGES.map((p) => [p.id, p.name]));
 const nameOf = (id) => NAMES.get(id) ?? id;
 const hash = (s) => crypto.createHash('sha1').update(s).digest('hex').slice(0, 12);
 

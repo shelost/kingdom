@@ -13,6 +13,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { files } from './world.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DRY = process.argv.includes('--dry');
@@ -64,16 +65,9 @@ const SKIP_KEYS = new Set([
 const SKIP_LINE = /\b(korean|hanja|aliases|prompt|match|id|titleKo):/;
 
 const TS_FILES = [
-	'src/lib/places.ts',
-	'src/lib/people.ts',
-	'src/lib/relations.ts',
-	'src/lib/animals.ts',
 	'src/lib/scenes.ts',
 	'src/lib/movieSequences.ts',
-	'src/lib/borders.ts',
-	'src/lib/personaMeta.ts',
-	'src/lib/instruments.ts',
-	'src/lib/phrases.ts'
+	'src/lib/borders.ts'
 ];
 
 let total = 0;
@@ -101,6 +95,15 @@ const before = total;
 const story = walk(JSON.parse(fs.readFileSync(storyPath, 'utf8')), '');
 console.log(`story.json: ${total - before}`);
 if (!DRY) fs.writeFileSync(storyPath, JSON.stringify(story, null, '\t') + '\n');
+
+for (const file of files()) {
+	const start = total;
+	const next = walk(JSON.parse(fs.readFileSync(file, 'utf8')), '');
+	if (total > start) {
+		console.log(`${path.relative(ROOT, file)}: ${total - start}`);
+		if (!DRY) fs.writeFileSync(file, JSON.stringify(next, null, '\t') + '\n');
+	}
+}
 
 for (const rel of TS_FILES) {
 	const file = path.join(ROOT, rel);

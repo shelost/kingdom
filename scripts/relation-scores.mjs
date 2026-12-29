@@ -15,6 +15,7 @@
 // character's bond scores low and still reads "appropriate"; a lead pair that rarely talks reads "underdeveloped".
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import { PAGES } from './world.mjs';
 
 const STORY = 'src/lib/data/story.json';
 const OUT = 'src/lib/data/relation-scores.json';
@@ -22,26 +23,18 @@ const CACHE = 'scripts/.cache/relation-scenes.json';
 const quiet = process.argv.includes('--quiet');
 
 const story = JSON.parse(fs.readFileSync(STORY, 'utf8'));
-const relSrc = fs.readFileSync('src/lib/relations.ts', 'utf8');
-const peopleSrc = fs.readFileSync('src/lib/people.ts', 'utf8');
 
 /* ——— who is who ——— */
 
 /** relationship id → { between, events } */
 const relations = new Map();
-for (const m of relSrc.matchAll(/\bid: '(rel-[a-z0-9-]+)'([\s\S]*?)\n\t\}/g)) {
-	const between = m[2].match(/between: \[([^\]]*)\]/)?.[1].match(/'([^']+)'/g)?.map((s) => s.slice(1, -1));
-	if (!between || between.length < 2) continue;
-	const events = (m[2].match(/events: \[([\s\S]*?)\n\t\t\]/)?.[1].match(/label:/g) ?? []).length;
-	relations.set(m[1], { between, events });
-}
+for (const p of PAGES) if (p.id.startsWith('rel-') && p.between?.length > 1) relations.set(p.id, { between: p.between, events: p.events?.length ?? 0 });
 
 /** Names a person is called in narration (4+ letters), longest first so "Kim Yushin" wins over "Kim". */
 const names = [];
-for (const m of peopleSrc.matchAll(/\bid: '([a-z0-9_-]+)',\s*name: '([^']+)'([\s\S]{0,4000}?)\n\t\}/g)) {
-	const [, id, name, rest] = m;
-	const aliases = rest.match(/aliases: \[([^\]]*)\]/)?.[1].match(/'([^']+)'/g)?.map((a) => a.slice(1, -1)) ?? [];
-	for (const n of [name, ...aliases]) if (/^[A-Z][\w’' -]{3,}$/.test(n) && !/ & /.test(n)) names.push([n, id]);
+for (const p of PAGES) {
+	if (p.between) continue;
+	for (const n of [p.name, ...(p.aliases ?? [])]) if (/^[A-Z][\w’' -]{3,}$/.test(n) && !/ & /.test(n)) names.push([n, p.id]);
 }
 names.sort((a, b) => b[0].length - a[0].length);
 const nameRes = names.map(([n, id]) => [new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`), id]);

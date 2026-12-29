@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { elevation, unproject } from './lib/terrarium.mjs';
+import { PLACES } from './world.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const BATTLES = path.join(ROOT, 'src/lib/data/battles');
@@ -23,9 +24,8 @@ const FIELD = { w: 1000, h: 560 };
 const GRID = { nx: 161, ny: 161 };
 
 function placeXY(id) {
-	const src = fs.readFileSync(path.join(ROOT, 'src/lib/places.ts'), 'utf8');
-	const m = new RegExp(`\\n\\t${id}: \\{[\\s\\S]*?\\n\\t\\tx: ([\\d.-]+),\\n\\t\\ty: ([\\d.-]+),`).exec(src);
-	return m ? [Number(m[1]), Number(m[2])] : null;
+	const p = PLACES.find((x) => x.id === id);
+	return p ? [p.x, p.y] : null;
 }
 
 async function bake(b) {

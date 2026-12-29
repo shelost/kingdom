@@ -4,22 +4,13 @@
 // instead of bare names.
 import fs from 'node:fs';
 import path from 'node:path';
+import { PAGES, PLACES } from './world.mjs';
 
 const STORY = 'src/lib/data/story.json';
 const story = JSON.parse(fs.readFileSync(STORY, 'utf8'));
 
-// person id -> reference art path, harvested from the profile modules rather than
-// hardcoded, so renamed avatars follow along.
-const refs = new Map();
-for (const module of ['src/lib/people.ts', 'src/lib/places.ts']) {
-	const source = fs.readFileSync(module, 'utf8');
-	for (const match of source.matchAll(/id:\s*'([^']+)',\s*\n\s*avatar:\s*'([^']+)'/g)) {
-		refs.set(match[1], match[2]);
-	}
-	for (const match of source.matchAll(/avatar:\s*'([^']+)',\s*\n\s*[\s\S]{0,200}?id:\s*'([^']+)'/g)) {
-		if (!refs.has(match[2])) refs.set(match[2], match[1]);
-	}
-}
+// person or place id -> its art, so renamed avatars follow along
+const refs = new Map([...PAGES, ...PLACES].filter((p) => p.avatar).map((p) => [p.id, p.avatar]));
 
 const text = (block) => {
 	const parts = [block?.html, block?.title, block?.note, block?.caption];

@@ -7,20 +7,18 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { putFile, r2Status } from './r2.mjs';
+import { files } from './world.mjs';
 
 const TEMP = 'static/temp';
 const PROG = 'scripts/.cache/r2-backfill.json';
 const STARS = 'src/lib/data/image-stars.json';
 const SOURCES = [
 	'src/lib/data/story.json',
-	'src/lib/people.ts',
 	'src/lib/scenes.ts',
-	'src/lib/animals.ts',
-	'src/lib/relations.ts',
-	'src/lib/places.ts',
 	'src/lib/data/image-grades.json',
 	'src/lib/data/visual-canon.json',
-	'src/lib/movieSequences.ts'
+	'src/lib/movieSequences.ts',
+	...files()
 ];
 
 const status = r2Status();
