@@ -1,0 +1,1604 @@
+{
+	"campaigns": [
+		{
+			"id": "wei-244",
+			"en": "Guanqiu Jian sacks Hwando",
+			"ko": "관구검의 환도성 함락",
+			"from": 244,
+			"to": 245,
+			"side": "china",
+			"troops": 10000,
+			"route": [
+				[123.9, 41.85],
+				[126.13, 41.17]
+			],
+			"battle": {
+				"en": "Hwando falls",
+				"ko": "환도성 함락"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Wei’s governor of Youzhou marched out of Xuantu with ten thousand, beat King Dongcheon and burned Hwando (Sanguo zhi; Samguk Sagi). The king fled to the Okjeo coast."
+		},
+		{
+			"id": "goguryeo-313",
+			"en": "Micheon takes Lelang",
+			"ko": "미천왕의 낙랑 병합",
+			"from": 313,
+			"side": "goguryeo",
+			"route": [
+				[126.18, 41.12],
+				[125.75, 39.02]
+			],
+			"battle": {
+				"en": "Lelang ends",
+				"ko": "낙랑 축출"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Micheon took Lelang and carried off two thousand of its people (Samguk Sagi, 313); four centuries of Chinese rule on the Taedong ended."
+		},
+		{
+			"id": "yan-342",
+			"en": "Murong Huang burns Hwando",
+			"ko": "모용황의 환도성 침공",
+			"from": 342,
+			"side": "china",
+			"troops": 55000,
+			"route": [
+				[120.45, 41.57],
+				[123.9, 41.9],
+				[126.13, 41.17]
+			],
+			"battle": {
+				"en": "Hwando falls",
+				"ko": "환도성 함락"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Former Yan sent 40,000 by the narrow southern road and 15,000 by the northern; Hwando fell, King Micheon’s body was dug up and the queen mother taken (Jin shu; Samguk Sagi)."
+		},
+		{
+			"id": "baekje-371",
+			"en": "Geunchogo’s siege of Pyongyang",
+			"ko": "근초고왕의 평양성 공격",
+			"from": 371,
+			"side": "baekje",
+			"troops": 30000,
+			"route": [
+				[127.12, 37.53],
+				[125.75, 39.02]
+			],
+			"battle": {
+				"en": "Siege of Pyongyang",
+				"ko": "평양성 전투"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Geunchogo and his crown prince led thirty thousand picked men north; King Gogugwon was killed by an arrow defending Pyongyang (Samguk Sagi, 371). Baekje at its height."
+		},
+		{
+			"id": "goguryeo-396",
+			"en": "Gwanggaeto’s fleet against Baekje",
+			"ko": "광개토대왕의 백제 정벌",
+			"from": 396,
+			"side": "goguryeo",
+			"naval": true,
+			"route": [
+				[125.1, 38.72],
+				[126.55, 37.72],
+				[127.12, 37.53]
+			],
+			"battle": {
+				"en": "Fifty-eight fortresses",
+				"ko": "58성 함락"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "The stele: in 396 the king led a fleet himself, took fifty-eight walled towns and seven hundred villages, and the Baekje king knelt and swore to be his slave forever."
+		},
+		{
+			"id": "goguryeo-400",
+			"en": "Gwanggaeto saves Silla",
+			"ko": "광개토대왕의 신라 구원",
+			"from": 400,
+			"side": "goguryeo",
+			"troops": 50000,
+			"route": [
+				[125.75, 39.02],
+				[128.4, 36.85],
+				[129.21, 35.84],
+				[128.88, 35.23]
+			],
+			"battle": {
+				"en": "Wa routed at Imna-Gara",
+				"ko": "임나가라 종발성"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "The stele: fifty thousand foot and horse drove the Wa out of Silla and chased them to Jongbal fortress in Imna-Gara. Geumgwan Gaya never recovered; the league’s head moved inland to Goryeong."
+		},
+		{
+			"id": "goguryeo-475",
+			"en": "Jangsu takes Hanseong",
+			"ko": "장수왕의 한성 함락",
+			"from": 475,
+			"side": "goguryeo",
+			"troops": 30000,
+			"route": [
+				[125.75, 39.02],
+				[127.12, 37.53]
+			],
+			"battle": {
+				"en": "Hanseong falls",
+				"ko": "한성 함락"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Thirty thousand under Jangsu took Hanseong in seven days; King Gaero was caught and beheaded below Achasan (Samguk Sagi, 475). Baekje moved south to Ungjin."
+		},
+		{
+			"id": "goguryeo-481",
+			"en": "Goguryeo strikes down the east coast",
+			"ko": "고구려의 미질부 진격",
+			"from": 481,
+			"side": "goguryeo",
+			"route": [
+				[129.17, 37.45],
+				[129.4, 36.99],
+				[129.35, 36.11]
+			],
+			"battle": {
+				"en": "Turned back at Mijilbu",
+				"ko": "미질부에서 격퇴"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Goguryeo and the Malgal took seven fortresses on Silla’s northern border, Homyeong among them, and pushed on to Mijilbu (Heunghae, by Pohang). Silla, with Baekje and Gaya relief, drove them back (Samguk Sagi, Soji 3)."
+		},
+		{
+			"id": "gaya-481",
+			"en": "Gaya and Baekje march to save Silla",
+			"ko": "가야·백제의 신라 구원",
+			"from": 481,
+			"side": "gaya",
+			"route": [
+				[128.26, 35.73],
+				[129.21, 35.84],
+				[129.35, 36.11]
+			],
+			"outcome": "won",
+			"sure": "approx",
+			"note": "The Samguk Sagi names Baekje and Gaya relief troops beside Silla’s at Mijilbu (Soji 3). Their road is ours. The Gaya league fighting as an ally of the two kingdoms: the Gaya Renaissance at work."
+		},
+		{
+			"id": "najae-551",
+			"en": "Silla and Baekje retake the Han",
+			"ko": "나제 동맹의 한강 회복",
+			"from": 551,
+			"side": "baekje",
+			"route": [
+				[126.91, 36.28],
+				[127.12, 37.53]
+			],
+			"battle": {
+				"en": "Six commanderies of the lower Han",
+				"ko": "한강 하류 6군"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Seong took back the six commanderies of the lower Han while Silla’s Geochil took ten of the upper (Samguk Sagi, 551). Two years later Silla turned on its ally and kept both."
+		},
+		{
+			"id": "silla-553",
+			"en": "Jinheung seizes the lower Han",
+			"ko": "진흥왕의 한강 장악",
+			"from": 553,
+			"side": "silla",
+			"route": [
+				[128.4, 36.85],
+				[127.12, 37.53]
+			],
+			"battle": {
+				"en": "Sinju founded",
+				"ko": "신주 설치"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Silla took Baekje’s new-won lands on the lower Han and set up Sinju there (Samguk Sagi, 553): the betrayal that opened Silla’s road to the Yellow Sea and to China."
+		},
+		{
+			"id": "baekje-554",
+			"en": "Seong marches on Gwansan",
+			"ko": "성왕의 관산성 전투",
+			"from": 554,
+			"side": "baekje",
+			"route": [
+				[126.91, 36.28],
+				[127.57, 36.3]
+			],
+			"battle": {
+				"en": "Battle of Gwansan",
+				"ko": "관산성 전투"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Seong, with Gaya and Wa men, struck at Gwansan; ambushed by Silla’s Kim Mu-ryeok, he was beheaded and 29,600 Baekje men were killed (Samguk Sagi, 554)."
+		},
+		{
+			"id": "silla-562",
+			"en": "Isa and Sadaham end Daegaya",
+			"ko": "이사와 사다함의 대가야 정벌",
+			"from": 562,
+			"side": "silla",
+			"route": [
+				[129.21, 35.84],
+				[128.26, 35.73]
+			],
+			"battle": {
+				"en": "Daegaya falls",
+				"ko": "대가야 멸망"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Isa led, and the fifteen-year-old hwarang Sadaham rode first through the gate with five thousand horse (Samguk Sagi, 562). The last of the Gaya league fell."
+		},
+		{
+			"id": "goguryeo-590",
+			"en": "Ondal’s march to the Han",
+			"ko": "온달의 한강 출정",
+			"from": 590,
+			"side": "goguryeo",
+			"route": [
+				[125.75, 39.02],
+				[127.1, 37.56]
+			],
+			"battle": {
+				"en": "Ondal falls at Adan",
+				"ko": "아단성 전투"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Ondal swore not to return until the land north of Jukryeong was Goguryeo’s again, and fell to an arrow below Adan fortress; his coffin would not move until Princess Pyeonggang spoke to it (Samguk Sagi, Ondal’s life)."
+		},
+		{
+			"id": "sui-598",
+			"en": "Sui’s first war",
+			"ko": "수의 1차 침공",
+			"from": 598,
+			"side": "china",
+			"troops": 300000,
+			"route": [
+				[120.45, 41.57],
+				[122.4, 41.45]
+			],
+			"battle": {
+				"en": "Turned back by flood and plague",
+				"ko": "장마와 역병으로 퇴각"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Wendi sent three hundred thousand by land and sea; rains, plague and storms broke them before they crossed the Liao, and nine in ten died (Sui shu, 598)."
+		},
+		{
+			"id": "sui-598-fleet",
+			"en": "Zhou Luohou’s fleet",
+			"ko": "주라후의 수군",
+			"from": 598,
+			"side": "china",
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[121.9, 39.1],
+				[125.1, 38.72]
+			],
+			"battle": {
+				"en": "Lost in a storm",
+				"ko": "폭풍으로 침몰"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "The fleet from Donglai made for Pyongyang and was wrecked by a storm at sea (Sui shu, 598)."
+		},
+		{
+			"id": "sui-612",
+			"en": "Yangdi’s great army",
+			"ko": "수 양제의 2차 침공",
+			"from": 612,
+			"side": "china",
+			"troops": 1133800,
+			"route": [
+				[120.45, 41.57],
+				[122.4, 41.45],
+				[123.17, 41.27]
+			],
+			"battle": {
+				"en": "Siege of Yodong",
+				"ko": "요동성 전투"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "The Sui shu counts 1,133,800 fighting men, the greatest host the age had seen; Yodong held all summer."
+		},
+		{
+			"id": "sui-612-salsu",
+			"en": "Yu Zhongwen’s march on Pyongyang",
+			"ko": "우중문·우문술의 별동대",
+			"from": 612,
+			"side": "china",
+			"troops": 305000,
+			"route": [
+				[123.17, 41.27],
+				[124.5, 40.2],
+				[125.65, 39.6],
+				[125.75, 39.02]
+			],
+			"battle": {
+				"en": "Battle of the Salsu",
+				"ko": "살수 대첩"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "A picked 305,000 struck for Pyongyang; Eulji Mundeok drew them in and broke them crossing the Salsu, and 2,700 came home (Sui shu; Samguk Sagi)."
+		},
+		{
+			"id": "sui-612-fleet",
+			"en": "Lai Huer’s fleet",
+			"ko": "내호아의 수군",
+			"from": 612,
+			"side": "china",
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[125.1, 38.72],
+				[125.75, 39.02]
+			],
+			"battle": {
+				"en": "Ambushed in Pyongyang",
+				"ko": "평양성 외곽 전투"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "The fleet sailed up the Taedong and stormed into Pyongyang’s outer town, where Geonmu’s men ambushed it (Sui shu; Samguk Sagi, 612)."
+		},
+		{
+			"id": "baekje-642",
+			"en": "Uija takes forty fortresses",
+			"ko": "의자왕의 신라 40성 공취",
+			"from": 642,
+			"side": "baekje",
+			"troops": 10000,
+			"route": [
+				[126.91, 36.28],
+				[128.17, 35.57]
+			],
+			"battle": {
+				"en": "Daeya falls",
+				"ko": "대야성 함락"
+			},
+			"at": [642.5, 642.5833333333334],
+			"fights": [
+				{
+					"at": [128.17, 35.57],
+					"from": 642.5833333333334,
+					"to": 642.6500000000001,
+					"en": "Siege of Daeya",
+					"ko": "대야성 전투"
+				}
+			],
+			"outcome": "won",
+			"sure": "record",
+			"note": "Uija took some forty of Silla’s western fortresses; General Yun Chung with ten thousand took Daeya, and Chunchu’s daughter and son-in-law died there (Samguk Sagi, 642)."
+		},
+		{
+			"id": "tang-645",
+			"en": "Taizong’s war: the land host",
+			"ko": "당 태종의 고구려 원정",
+			"from": 645,
+			"side": "china",
+			"troops": 100000,
+			"route": [
+				[120.45, 41.57],
+				[123.55, 41.62],
+				[123.17, 41.27],
+				[123.33, 41.43],
+				[122.69, 40.82]
+			],
+			"battle": {
+				"en": "Siege of Ansi",
+				"ko": "안시성 전투"
+			},
+			"at": [
+				645.2055555555555,
+				645.2888888888889,
+				645.3583333333333,
+				645.4166666666666,
+				645.4694444444444
+			],
+			"fights": [
+				{
+					"at": [123.55, 41.62],
+					"from": 645.2888888888889,
+					"to": 645.3194444444445,
+					"en": "Siege of Gaemo",
+					"ko": "개모성 전투"
+				},
+				{
+					"at": [123.17, 41.27],
+					"from": 645.3527777777778,
+					"to": 645.3777777777779,
+					"en": "Siege of Yodong",
+					"ko": "요동성 전투"
+				},
+				{
+					"at": [123.33, 41.43],
+					"from": 645.4083333333334,
+					"to": 645.4166666666666,
+					"en": "Baegam surrenders",
+					"ko": "백암성 항복"
+				},
+				{
+					"at": [122.69, 40.82],
+					"from": 645.4694444444444,
+					"to": 645.7138888888888,
+					"en": "Siege of Ansi",
+					"ko": "안시성 전투"
+				}
+			],
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Li Shiji crossed the Liao, took Gaemo, Bisa and Yodong; Taizong himself then sat eighty-eight days before Ansi and withdrew as winter came (Old Book of Tang; Samguk Sagi)."
+		},
+		{
+			"id": "tang-645-fleet",
+			"en": "Zhang Liang’s fleet",
+			"ko": "장량의 수군",
+			"from": 645,
+			"side": "china",
+			"troops": 43000,
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[121.9, 39.1]
+			],
+			"battle": {
+				"en": "Bisa falls",
+				"ko": "비사성 함락"
+			},
+			"at": [645.25, 645.325],
+			"fights": [
+				{
+					"at": [121.9, 39.1],
+					"from": 645.325,
+					"to": 645.3361111111111,
+					"en": "Bisa stormed",
+					"ko": "비사성 함락"
+				}
+			],
+			"outcome": "won",
+			"sure": "record",
+			"note": "Forty-three thousand on five hundred ships crossed from Laizhou and took Bisa on the Liaodong tip (Old Book of Tang, 645)."
+		},
+		{
+			"id": "goguryeo-645",
+			"en": "Go Yeonsu’s relief of Ansi",
+			"ko": "고연수의 안시성 구원",
+			"from": 645,
+			"side": "goguryeo",
+			"troops": 150000,
+			"route": [
+				[125.75, 39.02],
+				[124.5, 40.2],
+				[122.8, 40.9]
+			],
+			"battle": {
+				"en": "Jupil Mountain",
+				"ko": "주필산 전투"
+			},
+			"at": [645.3861111111112, 645.4277777777777, 645.4722222222222],
+			"fights": [
+				{
+					"at": [122.8, 40.9],
+					"from": 645.4722222222222,
+					"to": 645.4805555555555,
+					"en": "Jupil Mountain",
+					"ko": "주필산 전투"
+				}
+			],
+			"outcome": "lost",
+			"sure": "record",
+			"note": "A hundred and fifty thousand Goguryeo and Malgal marched to lift the siege and were beaten under Jupil Mountain; Go Yeonsu surrendered. Ansi held without them (Old Book of Tang)."
+		},
+		{
+			"id": "alliance-655",
+			"en": "Goguryeo and Baekje take thirty-three fortresses",
+			"ko": "여제 연합의 신라 33성 탈취",
+			"from": 655,
+			"side": "goguryeo",
+			"route": [
+				[125.75, 39.02],
+				[127.45, 37.75]
+			],
+			"battle": {
+				"en": "Thirty-three fortresses",
+				"ko": "북쪽 변경 33성"
+			},
+			"at": [654.9555555555555, 655.0666666666667],
+			"outcome": "won",
+			"sure": "record",
+			"note": "Goguryeo with Baekje and the Malgal took thirty-three fortresses on Silla’s northern border (Samguk Sagi, Muyeol 2). Chunchu sent to Tang for help."
+		},
+		{
+			"id": "baekje-655",
+			"en": "Baekje’s share of the thirty-three",
+			"ko": "여제 연합 (백제)",
+			"from": 655,
+			"side": "baekje",
+			"route": [
+				[126.91, 36.28],
+				[127.45, 37.75]
+			],
+			"at": [654.9555555555555, 655.0666666666667],
+			"outcome": "won",
+			"sure": "approx",
+			"note": "Baekje’s arm of the 655 offensive. The record names the allies, not their roads; this line is ours."
+		},
+		{
+			"id": "tang-660",
+			"en": "Su Dingfang crosses the sea",
+			"ko": "소정방의 백제 원정",
+			"from": 660,
+			"side": "china",
+			"troops": 130000,
+			"naval": true,
+			"route": [
+				[122.6, 37.4],
+				[126.15, 37.23],
+				[126.68, 36],
+				[126.91, 36.28]
+			],
+			"battle": {
+				"en": "Sabi falls",
+				"ko": "사비성 함락"
+			},
+			"at": [660.4277777777777, 660.4722222222222, 660.5222222222222, 660.5305555555556],
+			"fights": [
+				{
+					"at": [126.68, 36],
+					"from": 660.5222222222222,
+					"to": 660.525,
+					"en": "Landing at Gibeolpo",
+					"ko": "기벌포 상륙"
+				},
+				{
+					"at": [126.91, 36.28],
+					"from": 660.5305555555556,
+					"to": 660.5361111111112,
+					"en": "Siege of Sabi",
+					"ko": "사비성 전투"
+				}
+			],
+			"outcome": "won",
+			"sure": "record",
+			"note": "A hundred and thirty thousand sailed from Chengshan, met the Silla prince at Deokmul island and landed at the Baekgang mouth; Sabi fell in days (Samguk Sagi; Old Book of Tang, 660)."
+		},
+		{
+			"id": "silla-660",
+			"en": "Kim Yushin’s march on Sabi",
+			"ko": "김유신의 백제 원정",
+			"from": 660,
+			"side": "silla",
+			"troops": 50000,
+			"route": [
+				[129.21, 35.84],
+				[127.44, 37.27],
+				[127.42, 36.3],
+				[127.18, 36.2],
+				[126.91, 36.28]
+			],
+			"battle": {
+				"en": "Hwangsan Plain",
+				"ko": "황산벌 전투"
+			},
+			"at": [
+				660.4027777777778,
+				660.4638888888888,
+				660.5166666666667,
+				660.5222222222222,
+				660.5305555555556
+			],
+			"fights": [
+				{
+					"at": [127.18, 36.2],
+					"from": 660.5222222222222,
+					"to": 660.525,
+					"en": "Hwangsan Plain",
+					"ko": "황산벌 전투"
+				},
+				{
+					"at": [126.91, 36.28],
+					"from": 660.5305555555556,
+					"to": 660.5361111111112,
+					"en": "Siege of Sabi",
+					"ko": "사비성 전투"
+				}
+			],
+			"outcome": "won",
+			"sure": "record",
+			"note": "Fifty thousand came over Tanhyeon to the Hwangsan Plain, where Gyebaek’s five thousand beat them back four times before the boy Gwanchang’s death broke them (Samguk Sagi, 660)."
+		},
+		{
+			"id": "tang-661",
+			"en": "Tang besieges Pyongyang",
+			"ko": "당의 평양성 포위",
+			"from": 661,
+			"to": 662,
+			"side": "china",
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[125.1, 38.72],
+				[125.75, 39.02]
+			],
+			"battle": {
+				"en": "Siege of Pyongyang",
+				"ko": "평양성 포위"
+			},
+			"at": [661.525, 661.5833333333334, 661.6222222222223],
+			"fights": [
+				{
+					"at": [125.75, 39.02],
+					"from": 661.6222222222223,
+					"to": 662.0972222222223,
+					"en": "Siege of Pyongyang",
+					"ko": "평양성 포위"
+				}
+			],
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Su Dingfang’s fleet came up the Taedong and laid siege through the winter; Kim Yushin hauled rice to the camp in the snow; Yeon Gesomun crushed a Tang army on the Sasu and the siege was raised (Samguk Sagi, 661–662)."
+		},
+		{
+			"id": "wa-663",
+			"en": "The Wa fleet for Baekje",
+			"ko": "왜의 백제 구원군",
+			"from": 663,
+			"side": "wa",
+			"troops": 27000,
+			"naval": true,
+			"route": [
+				[130.4, 33.6],
+				[129.3, 34.4],
+				[126.75, 36.03]
+			],
+			"battle": {
+				"en": "Battle of Baekgang",
+				"ko": "백강 전투"
+			},
+			"at": [663.4166666666666, 663.525, 663.6555555555556],
+			"fights": [
+				{
+					"at": [126.75, 36.03],
+					"from": 663.6555555555556,
+					"to": 663.6611111111112,
+					"en": "Battle of Baekgang",
+					"ko": "백강 전투"
+				}
+			],
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Twenty-seven thousand sailed to restore Baekje; at the Baekgang mouth the Tang fleet burned four hundred of their ships and the sea ran red (Nihon shoki; Old Book of Tang, 663)."
+		},
+		{
+			"id": "tang-667",
+			"en": "Li Shiji’s last war",
+			"ko": "이세적의 고구려 원정",
+			"from": 667,
+			"to": 668,
+			"side": "china",
+			"route": [
+				[120.45, 41.57],
+				[123.9, 41.9],
+				[123.17, 41.27],
+				[124.5, 40.2],
+				[125.75, 39.02]
+			],
+			"battle": {
+				"en": "Pyongyang falls",
+				"ko": "평양성 함락"
+			},
+			"at": [
+				667.0833333333334,
+				667.7027777777778,
+				668.025,
+				668.4166666666666,
+				668.6361111111112
+			],
+			"fights": [
+				{
+					"at": [123.9, 41.9],
+					"from": 667.6666666666666,
+					"to": 667.7027777777778,
+					"en": "Siege of Sinseong",
+					"ko": "신성 전투"
+				},
+				{
+					"at": [125.75, 39.02],
+					"from": 668.6361111111112,
+					"to": 668.7222222222222,
+					"en": "Siege of Pyongyang",
+					"ko": "평양성 전투"
+				}
+			],
+			"outcome": "won",
+			"sure": "record",
+			"note": "Li Shiji took Sinseong and the Liaodong forts in 667 and joined Silla before Pyongyang in 668; after a month’s siege the monk Sinseong opened a gate and Bojang surrendered (Samguk Sagi; Old Book of Tang)."
+		},
+		{
+			"id": "silla-668",
+			"en": "Munmu’s march on Pyongyang",
+			"ko": "문무왕의 고구려 원정",
+			"from": 668,
+			"side": "silla",
+			"route": [
+				[129.21, 35.84],
+				[127.12, 37.53],
+				[125.75, 39.02]
+			],
+			"battle": {
+				"en": "Pyongyang falls",
+				"ko": "평양성 함락"
+			},
+			"at": [668.4722222222222, 668.5416666666666, 668.6500000000001],
+			"fights": [
+				{
+					"at": [125.75, 39.02],
+					"from": 668.6500000000001,
+					"to": 668.7222222222222,
+					"en": "Siege of Pyongyang",
+					"ko": "평양성 전투"
+				}
+			],
+			"outcome": "won",
+			"sure": "record",
+			"note": "Kim Inmun led Silla’s host north from Hanseong to join the Tang before Pyongyang (Samguk Sagi, 668); Kim Yushin, old and ill, stayed to guard the realm."
+		},
+		{
+			"id": "tang-675",
+			"en": "Li Jinxing at Maeso",
+			"ko": "이근행의 매소성 전투",
+			"from": 675,
+			"side": "china",
+			"troops": 200000,
+			"route": [
+				[125.75, 39.02],
+				[127.07, 38.08]
+			],
+			"battle": {
+				"en": "Battle of Maeso Fortress",
+				"ko": "매소성 전투"
+			},
+			"at": [675.5833333333334, 675.7194444444444],
+			"fights": [
+				{
+					"at": [127.07, 38.08],
+					"from": 675.7194444444444,
+					"to": 675.7472222222221,
+					"en": "Battle of Maeso",
+					"ko": "매소성 전투"
+				}
+			],
+			"outcome": "lost",
+			"sure": "record",
+			"note": "The Samguk Sagi has two hundred thousand Tang men camped at Maeso routed by Silla, with 30,380 horses taken (675). Tang’s grip on the peninsula broke."
+		},
+		{
+			"id": "tang-676",
+			"en": "Xue Rengui’s fleet at Gibeolpo",
+			"ko": "설인귀의 기벌포 전투",
+			"from": 676,
+			"side": "china",
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[126.15, 37.23],
+				[126.68, 36]
+			],
+			"battle": {
+				"en": "Battle of Gibeolpo",
+				"ko": "기벌포 전투"
+			},
+			"at": [676.75, 676.8027777777778, 676.8333333333334],
+			"fights": [
+				{
+					"at": [126.68, 36],
+					"from": 676.8333333333334,
+					"to": 676.9111111111112,
+					"en": "Battle of Gibeolpo",
+					"ko": "기벌포 전투"
+				}
+			],
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Silla’s fleet under Sideuk lost the first fight and won the next twenty-two, killing four thousand (Samguk Sagi, 676). The war ended; Silla held the land south of the Taedong."
+		},
+		{
+			"id": "baekje-636",
+			"en": "Uso’s ambush at the Jade Gate",
+			"ko": "우소의 옥문곡 매복",
+			"from": 636,
+			"side": "baekje",
+			"troops": 500,
+			"route": [
+				[126.91, 36.28],
+				[129.087, 35.87]
+			],
+			"at": [636.3333333333334, 636.3861111111112],
+			"fights": [
+				{
+					"at": [129.087, 35.87],
+					"from": 636.3861111111112,
+					"to": 636.3972222222222,
+					"en": "Jade Gate Valley",
+					"ko": "옥문곡 전투"
+				}
+			],
+			"battle": {
+				"en": "Jade Gate Valley",
+				"ko": "옥문곡"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Five hundred Baekje men under Uso hid in the valley below Obongsan; the queen read the winter frogs at the Jade Gate Pond and Alcheon’s two thousand killed them all (Samguk Sagi, Seondeok 5; Samguk Yusa)."
+		},
+		{
+			"id": "goguryeo-638",
+			"en": "Goguryeo at Chiljung",
+			"ko": "고구려의 칠중성 공격",
+			"from": 638,
+			"side": "goguryeo",
+			"route": [
+				[125.75, 39.02],
+				[126.95, 37.93]
+			],
+			"at": [638.7194444444444, 638.775],
+			"fights": [
+				{
+					"at": [126.95, 37.93],
+					"from": 638.775,
+					"to": 638.8583333333333,
+					"en": "Chiljung fortress",
+					"ko": "칠중성 전투"
+				}
+			],
+			"battle": {
+				"en": "Chiljung",
+				"ko": "칠중성"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Goguryeo struck Chiljung on the Imjin in the 10th month; in the 11th Alcheon beat it outside the walls (Samguk Sagi, Seondeok 7)."
+		},
+		{
+			"id": "silla-644",
+			"en": "Kim Yushin’s seven fortresses",
+			"ko": "김유신의 백제 7성 공취",
+			"from": 644,
+			"side": "silla",
+			"route": [
+				[129.21, 35.84],
+				[128, 35.62]
+			],
+			"at": [644.6666666666666, 644.7333333333333],
+			"fights": [
+				{
+					"at": [128, 35.62],
+					"from": 644.7194444444444,
+					"to": 644.7472222222221,
+					"en": "Seven Baekje fortresses",
+					"ko": "백제 7성"
+				}
+			],
+			"battle": {
+				"en": "Seven fortresses",
+				"ko": "7성"
+			},
+			"outcome": "won",
+			"sure": "approx",
+			"note": "Kim Yushin took seven Baekje fortresses, Gahye among them (Samguk Sagi, Seondeok 13). Where they stood is a reading: the hill forts Baekje held west of the Nakdong after Daeya."
+		},
+		{
+			"id": "silla-645",
+			"en": "Silla’s 30,000 strike north",
+			"ko": "신라 3만의 고구려 남부 공격",
+			"from": 645,
+			"side": "silla",
+			"troops": 30000,
+			"route": [
+				[127.12, 37.53],
+				[126.55, 38.05]
+			],
+			"at": [645.3333333333334, 645.3861111111112],
+			"outcome": "mixed",
+			"sure": "approx",
+			"note": "Silla sent 30,000 to help Tang by striking Goguryeo’s south (Samguk Sagi, Seondeok 14). Their road is ours. Baekje took seven of Silla’s fortresses behind them."
+		},
+		{
+			"id": "baekje-645",
+			"en": "Baekje strikes behind Silla",
+			"ko": "백제의 신라 서쪽 7성 기습",
+			"from": 645,
+			"side": "baekje",
+			"route": [
+				[126.91, 36.28],
+				[127.6, 36.02]
+			],
+			"at": [645.3444444444444, 645.4000000000001],
+			"fights": [
+				{
+					"at": [127.6, 36.02],
+					"from": 645.3861111111112,
+					"to": 645.4138888888889,
+					"en": "Seven western fortresses",
+					"ko": "서쪽 7성"
+				}
+			],
+			"battle": {
+				"en": "Seven fortresses",
+				"ko": "서쪽 7성"
+			},
+			"outcome": "won",
+			"sure": "approx",
+			"note": "While Silla’s army was away north, Baekje took seven fortresses in its west (Samguk Sagi, Seondeok 14). Which seven is a reading."
+		},
+		{
+			"id": "tang-645-retreat",
+			"en": "Taizong’s retreat",
+			"ko": "당 태종의 퇴각",
+			"from": 645,
+			"side": "china",
+			"route": [
+				[122.69, 40.82],
+				[122.4, 41.45],
+				[120.45, 41.57]
+			],
+			"at": [645.7138888888888, 645.775, 645.8166666666667],
+			"outcome": "lost",
+			"sure": "record",
+			"note": "The host turned for home in the 9th month and crossed the Liao swamps in wind and snow; seven or eight horses in ten died (Zizhi tongjian)."
+		},
+		{
+			"id": "tang-647",
+			"en": "Li Shiji’s raid over the Liao",
+			"ko": "이세적의 요동 습격",
+			"from": 647,
+			"side": "china",
+			"troops": 3000,
+			"route": [
+				[120.45, 41.57],
+				[123.9, 41.9]
+			],
+			"at": [647.1666666666666, 647.3333333333334],
+			"fights": [
+				{
+					"at": [123.9, 41.9],
+					"from": 647.3166666666667,
+					"to": 647.3444444444444,
+					"en": "Outer walls burned",
+					"ko": "외성 소각"
+				}
+			],
+			"battle": {
+				"en": "Namso and Sinseong",
+				"ko": "남소·신성"
+			},
+			"outcome": "mixed",
+			"sure": "record",
+			"note": "Tang changed its war to raids: Li Shiji crossed the Liao, beat the Goguryeo at Namso and burned the outer walls round Sinseong (Zizhi tongjian, 647)."
+		},
+		{
+			"id": "tang-647-fleet",
+			"en": "Niu Jinda’s raid by sea",
+			"ko": "우진달의 해상 습격",
+			"from": 647,
+			"side": "china",
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[122.9, 39.8]
+			],
+			"at": [647.25, 647.5],
+			"fights": [
+				{
+					"at": [122.9, 39.8],
+					"from": 647.4694444444444,
+					"to": 647.5111111111111,
+					"en": "Seokseong",
+					"ko": "석성 전투"
+				}
+			],
+			"battle": {
+				"en": "Seokseong",
+				"ko": "석성"
+			},
+			"outcome": "mixed",
+			"sure": "record",
+			"note": "Niu Jinda’s fleet raided the Liaodong coast, fought over a hundred times and broke Seokseong (Zizhi tongjian, 647)."
+		},
+		{
+			"id": "baekje-647",
+			"en": "Baekje at Musan",
+			"ko": "백제의 무산성 공격",
+			"from": 647,
+			"side": "baekje",
+			"troops": 10000,
+			"route": [
+				[126.91, 36.28],
+				[127.66, 35.98]
+			],
+			"at": [647.75, 647.7888888888889],
+			"fights": [
+				{
+					"at": [127.66, 35.98],
+					"from": 647.7888888888889,
+					"to": 647.8166666666667,
+					"en": "Musan, Gammul, Dongjam",
+					"ko": "무산·감물·동잠"
+				}
+			],
+			"battle": {
+				"en": "Musan",
+				"ko": "무산성"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Baekje’s 10,000 struck Musan, Gammul and Dongjam; Bi Nyeongja and his son charged and died, and Kim Yushin broke them (Samguk Sagi, Jindeok 1)."
+		},
+		{
+			"id": "tang-648",
+			"en": "Tang’s fleet at Bakjak",
+			"ko": "당 수군의 박작성 공격",
+			"from": 648,
+			"side": "china",
+			"troops": 30000,
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[124.45, 40.15]
+			],
+			"at": [648.25, 648.4166666666666],
+			"fights": [
+				{
+					"at": [124.45, 40.15],
+					"from": 648.4166666666666,
+					"to": 648.4833333333333,
+					"en": "Siege of Bakjak",
+					"ko": "박작성 전투"
+				}
+			],
+			"battle": {
+				"en": "Bakjak",
+				"ko": "박작성"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Xue Wanche’s 30,000 sailed to the Yalu mouth and besieged Bakjak; 30,000 Goguryeo came to its relief and Tang withdrew (Zizhi tongjian, 648)."
+		},
+		{
+			"id": "baekje-660-rising",
+			"en": "Boksin’s rising",
+			"ko": "복신의 부흥군",
+			"from": 660,
+			"to": 661,
+			"side": "baekje",
+			"route": [
+				[126.79, 36.63],
+				[126.91, 36.28]
+			],
+			"at": [660.6527777777778, 661.0833333333334],
+			"fights": [
+				{
+					"at": [126.91, 36.28],
+					"from": 661.0833333333334,
+					"to": 661.3027777777778,
+					"en": "Siege of Sabi",
+					"ko": "사비성 포위"
+				}
+			],
+			"battle": {
+				"en": "Sabi besieged",
+				"ko": "사비성 포위"
+			},
+			"outcome": "mixed",
+			"sure": "record",
+			"note": "Boksin and Dochim gathered Baekje again at Imjon and Juryu and besieged Liu Renyuan in Sabi; Silla’s relief under Pumil was beaten at Duryangyun (Samguk Sagi, Muyeol 7–8)."
+		},
+		{
+			"id": "goguryeo-660",
+			"en": "Goguryeo takes Chiljung",
+			"ko": "고구려의 칠중성 함락",
+			"from": 660,
+			"side": "goguryeo",
+			"route": [
+				[125.75, 39.02],
+				[126.95, 37.93]
+			],
+			"at": [660.7888888888889, 660.8333333333334],
+			"fights": [
+				{
+					"at": [126.95, 37.93],
+					"from": 660.8333333333334,
+					"to": 660.8861111111112,
+					"en": "Chiljung falls",
+					"ko": "칠중성 함락"
+				}
+			],
+			"battle": {
+				"en": "Chiljung",
+				"ko": "칠중성"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Goguryeo struck Chiljung while Silla’s strength was in Baekje; the commander Pilbu fought until the wall was set on fire and died (Samguk Sagi, Muyeol 7; Pilbu’s life)."
+		},
+		{
+			"id": "goguryeo-661",
+			"en": "Siege of Bukhansan",
+			"ko": "북한산성 포위",
+			"from": 661,
+			"side": "goguryeo",
+			"route": [
+				[125.75, 39.02],
+				[126.98, 37.66]
+			],
+			"at": [661.3027777777778, 661.3555555555556],
+			"fights": [
+				{
+					"at": [126.98, 37.66],
+					"from": 661.3555555555556,
+					"to": 661.4111111111112,
+					"en": "Siege of Bukhansan",
+					"ko": "북한산성 전투"
+				}
+			],
+			"battle": {
+				"en": "Bukhansan",
+				"ko": "북한산성"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Noeumsin of Goguryeo and Saenghae of the Malgal besieged Bukhansan for twenty days; Dongtacheon held with a few thousand, and a falling star and thunder broke the siege (Samguk Sagi, Muyeol 8)."
+		},
+		{
+			"id": "tang-661-yalu",
+			"en": "Qibi Heli at the Yalu",
+			"ko": "계필하력의 압록 전투",
+			"from": 661,
+			"side": "china",
+			"route": [
+				[120.45, 41.57],
+				[124.5, 40.2]
+			],
+			"at": [661.4166666666666, 661.6666666666666],
+			"fights": [
+				{
+					"at": [124.5, 40.2],
+					"from": 661.6666666666666,
+					"to": 661.7055555555555,
+					"en": "Battle of the Yalu",
+					"ko": "압록 전투"
+				}
+			],
+			"battle": {
+				"en": "The Yalu",
+				"ko": "압록"
+			},
+			"outcome": "mixed",
+			"sure": "record",
+			"note": "Qibi Heli broke Yeon Namsaeng at the Yalu, some 30,000 killed, and was then called home to face a Tiele rising (Zizhi tongjian)."
+		},
+		{
+			"id": "goguryeo-662",
+			"en": "Yeon Gaesomun at the Sasu",
+			"ko": "연개소문의 사수 전투",
+			"from": 661,
+			"to": 662,
+			"side": "goguryeo",
+			"route": [
+				[125.75, 39.02],
+				[125.66, 38.92]
+			],
+			"at": [661.9833333333333, 662.025],
+			"fights": [
+				{
+					"at": [125.66, 38.92],
+					"from": 662.025,
+					"to": 662.0666666666667,
+					"en": "Battle of the Sasu",
+					"ko": "사수 전투"
+				}
+			],
+			"battle": {
+				"en": "The Sasu",
+				"ko": "사수"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Yeon Gaesomun fell on Pang Xiaotai’s army camped by the Sasu and destroyed it; Pang and his thirteen sons died (Samguk Sagi, Bojang 21; Old Book of Tang)."
+		},
+		{
+			"id": "silla-662",
+			"en": "Kim Yushin’s rice through the snow",
+			"ko": "김유신의 군량 수송",
+			"from": 661,
+			"to": 662,
+			"side": "silla",
+			"route": [
+				[129.21, 35.84],
+				[126.95, 37.93],
+				[125.75, 39.02]
+			],
+			"at": [661.9416666666666, 662.0611111111111, 662.0972222222223],
+			"fights": [
+				{
+					"at": [126.4, 38.3],
+					"from": 662.1083333333333,
+					"to": 662.1361111111112,
+					"en": "The Pyo crossing",
+					"ko": "표하 전투"
+				}
+			],
+			"battle": {
+				"en": "Rice delivered",
+				"ko": "군량 전달"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Two thousand carts of rice and grain across the frozen Imjin and over the passes to the Tang camp at Pyongyang; on the way home Yushin turned on his pursuers at the Pyo and killed ten thousand (Samguk Sagi, Munmu 2; Kim Yushin’s life)."
+		},
+		{
+			"id": "tang-663",
+			"en": "The siege of Juryu",
+			"ko": "주류성 포위",
+			"from": 663,
+			"side": "china",
+			"route": [
+				[126.91, 36.28],
+				[126.8, 36.08]
+			],
+			"at": [663.6166666666667, 663.6277777777779],
+			"fights": [
+				{
+					"at": [126.8, 36.08],
+					"from": 663.6277777777779,
+					"to": 663.6833333333333,
+					"en": "Siege of Juryu",
+					"ko": "주류성 전투"
+				}
+			],
+			"battle": {
+				"en": "Juryu surrenders",
+				"ko": "주류성 항복"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Liu Rengui’s fleet went up the river while Silla and Tang came by land; when the Wa fleet burned at Baekgang, Juryu gave up (Nihon shoki; Samguk Sagi, Munmu 3)."
+		},
+		{
+			"id": "tang-668-buyeo",
+			"en": "Xue Rengui takes Buyeo",
+			"ko": "설인귀의 부여성 공략",
+			"from": 668,
+			"side": "china",
+			"troops": 3000,
+			"route": [
+				[123.9, 41.9],
+				[124.37, 43.17]
+			],
+			"at": [668.0388888888889, 668.1361111111112],
+			"fights": [
+				{
+					"at": [124.37, 43.17],
+					"from": 668.1222222222223,
+					"to": 668.1583333333334,
+					"en": "Buyeo fortress",
+					"ko": "부여성 전투"
+				}
+			],
+			"battle": {
+				"en": "Buyeo fortress",
+				"ko": "부여성"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Xue Rengui with 3,000 took Buyeo fortress and forty more forts came over (Zizhi tongjian, 668)."
+		},
+		{
+			"id": "silla-670",
+			"en": "Seol Oyu crosses the Yalu",
+			"ko": "설오유의 압록 도하",
+			"from": 670,
+			"side": "silla",
+			"troops": 20000,
+			"route": [
+				[126.95, 37.93],
+				[124.5, 40.2],
+				[124.07, 40.45]
+			],
+			"at": [670.0833333333334, 670.1583333333334, 670.175],
+			"fights": [
+				{
+					"at": [124.07, 40.45],
+					"from": 670.175,
+					"to": 670.2583333333333,
+					"en": "Ogol",
+					"ko": "오골성 전투"
+				}
+			],
+			"battle": {
+				"en": "Ogol",
+				"ko": "오골성"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Seol Oyu of Silla and Go Yeonmu of the Goguryeo loyalists, ten thousand each, crossed the Yalu and beat the Malgal at Gaedonyang before Ogol (Samguk Sagi, Munmu 10)."
+		},
+		{
+			"id": "silla-671",
+			"en": "Jukji at Seokseong",
+			"ko": "죽지의 석성 전투",
+			"from": 671,
+			"side": "silla",
+			"route": [
+				[127.42, 36.3],
+				[126.83, 36.2]
+			],
+			"at": [671.3861111111112, 671.4166666666666],
+			"fights": [
+				{
+					"at": [126.83, 36.2],
+					"from": 671.4166666666666,
+					"to": 671.4416666666666,
+					"en": "Battle of Seokseong",
+					"ko": "석성 전투"
+				}
+			],
+			"battle": {
+				"en": "Seokseong",
+				"ko": "석성"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Jukji beat the Tang garrison of Sabi at Seokseong, 5,300 killed (Samguk Sagi, Munmu 11)."
+		},
+		{
+			"id": "tang-672",
+			"en": "Tang and Malgal at Seokmun",
+			"ko": "당·말갈의 석문 전투",
+			"from": 672,
+			"side": "china",
+			"route": [
+				[125.75, 39.02],
+				[126.1, 38.4]
+			],
+			"at": [672.5, 672.5833333333334],
+			"fights": [
+				{
+					"at": [126.1, 38.4],
+					"from": 672.5833333333334,
+					"to": 672.6083333333333,
+					"en": "Battle of Seokmun",
+					"ko": "석문 전투"
+				}
+			],
+			"battle": {
+				"en": "Seokmun",
+				"ko": "석문"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Gao Kan and Li Jinxing broke Silla’s army on the Seokmun field; Kim Yushin’s son Wonsul fled and his father would not see him again (Samguk Sagi, Munmu 12). Where Seokmun was is a reading."
+		},
+		{
+			"id": "tang-673",
+			"en": "Tang at Horo",
+			"ko": "당의 호로하 전투",
+			"from": 673,
+			"side": "china",
+			"route": [
+				[125.75, 39.02],
+				[126.97, 38.02]
+			],
+			"at": [673.2888888888889, 673.3333333333334],
+			"fights": [
+				{
+					"at": [126.97, 38.02],
+					"from": 673.3333333333334,
+					"to": 673.3583333333333,
+					"en": "Horo on the Imjin",
+					"ko": "호로하 전투"
+				}
+			],
+			"battle": {
+				"en": "Horo",
+				"ko": "호로하"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Li Jinxing beat the Goguryeo loyalists at Horo on the Imjin; the last of them fled to Silla (Zizhi tongjian; Samguk Sagi, Munmu 13)."
+		},
+		{
+			"id": "tang-675-chiljung",
+			"en": "Liu Rengui breaks Chiljung",
+			"ko": "유인궤의 칠중성 공략",
+			"from": 675,
+			"side": "china",
+			"route": [
+				[125.75, 39.02],
+				[126.95, 37.93]
+			],
+			"at": [675.025, 675.0833333333334],
+			"fights": [
+				{
+					"at": [126.95, 37.93],
+					"from": 675.0833333333334,
+					"to": 675.1222222222223,
+					"en": "Chiljung falls",
+					"ko": "칠중성 함락"
+				}
+			],
+			"battle": {
+				"en": "Chiljung",
+				"ko": "칠중성"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Liu Rengui broke Chiljung; Munmu sent an apology and tribute, and Tang pulled part of its strength back for the Tibetan war (Zizhi tongjian; Samguk Sagi, Munmu 15)."
+		},
+		{
+			"id": "tang-675-fleet",
+			"en": "Xue Rengui’s fleet at Cheonseong",
+			"ko": "설인귀의 천성 공격",
+			"from": 675,
+			"side": "china",
+			"naval": true,
+			"route": [
+				[119.94, 37.18],
+				[126.15, 37.23],
+				[126.68, 37.77]
+			],
+			"at": [675.6222222222223, 675.6666666666666, 675.6916666666666],
+			"fights": [
+				{
+					"at": [126.68, 37.77],
+					"from": 675.6916666666666,
+					"to": 675.7194444444444,
+					"en": "Cheonseong",
+					"ko": "천성 전투"
+				}
+			],
+			"battle": {
+				"en": "Cheonseong",
+				"ko": "천성"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Xue Rengui brought a fleet up to Cheonseong to feed the army at Maeso; Silla’s Mungun beat him, 1,400 killed and forty ships taken (Samguk Sagi, Munmu 15). Cheonseong’s place is a reading."
+		},
+		{
+			"id": "laterbaekje-927",
+			"en": "Kyun Hwon takes Gyeongju",
+			"ko": "견훤의 경주 공격",
+			"from": 927,
+			"side": "laterbaekje",
+			"route": [
+				[127.15, 35.82],
+				[129.21, 35.84]
+			],
+			"at": [927.5833333333334, 927.7055555555555],
+			"fights": [
+				{
+					"at": [129.21, 35.84],
+					"from": 927.7055555555555,
+					"to": 927.7472222222221,
+					"en": "Gyeongju falls",
+					"ko": "경주 함락"
+				}
+			],
+			"battle": {
+				"en": "Gyeongju",
+				"ko": "경주"
+			},
+			"outcome": "won",
+			"sure": "approx",
+			"note": "Kyun Hwon came over the Sobaek and took the old capital in the 9th month; the king of Silla died in the ride out (Samguk Sagi, Gyeongae 1). The road is a reading."
+		},
+		{
+			"id": "goryeo-927",
+			"en": "Wang Geon marches on Gyeongju",
+			"ko": "왕건의 경주 구원",
+			"from": 927,
+			"side": "goryeo",
+			"troops": 10000,
+			"route": [
+				[126.55, 37.97],
+				[128.6, 35.87]
+			],
+			"at": [927.6666666666666, 927.75],
+			"fights": [
+				{
+					"at": [128.6, 35.87],
+					"from": 927.75,
+					"to": 927.8166666666667,
+					"en": "Battle of Gongsan",
+					"ko": "공산 전투"
+				}
+			],
+			"battle": {
+				"en": "Gongsan",
+				"ko": "공산"
+			},
+			"outcome": "lost",
+			"sure": "record",
+			"note": "Wang Geon went south to save the Silla king, was caught at Gongsan by Kyun Hwon and nearly killed; Shin Sungyeom died in his place (Samguk Sagi, Taejo 10)."
+		},
+		{
+			"id": "goryeo-930",
+			"en": "Gochang",
+			"ko": "고창 전투",
+			"from": 930,
+			"side": "goryeo",
+			"troops": 30000,
+			"route": [
+				[126.55, 37.97],
+				[126.7, 35.44]
+			],
+			"at": [930.8333333333334, 930.9555555555555],
+			"fights": [
+				{
+					"at": [126.7, 35.44],
+					"from": 930.9555555555555,
+					"to": 930.9972222222221,
+					"en": "Battle of Gochang",
+					"ko": "고창 전투"
+				}
+			],
+			"battle": {
+				"en": "Gochang",
+				"ko": "고창"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Wang Geon beat Kyun Hwon at Gochang; the lords along the Nakdong changed sides (Samguk Sagi, Taejo 13). The 30,000 is the chronicle’s figure."
+		},
+		{
+			"id": "goryeo-936",
+			"en": "Wang Geon’s march to Illicheon",
+			"ko": "왕건의 일리천 진군",
+			"from": 936,
+			"side": "goryeo",
+			"troops": 87000,
+			"route": [
+				[126.55, 37.97],
+				[128.3, 36.2]
+			],
+			"at": [936.5833333333334, 936.686111111111],
+			"fights": [
+				{
+					"at": [128.3, 36.2],
+					"from": 936.686111111111,
+					"to": 936.7055555555555,
+					"en": "Battle of Illicheon",
+					"ko": "일리천 전투"
+				}
+			],
+			"battle": {
+				"en": "Illicheon",
+				"ko": "일리천"
+			},
+			"outcome": "won",
+			"sure": "record",
+			"note": "Goryeo’s host, the chronicle says 87,000 with the Silla and Later Baekje lords, met Singeom’s army at the Illicheon, and Later Baekje surrendered (Samguk Sagi, Taejo 19). Illicheon’s place is the leading reading."
+		}
+	]
+}

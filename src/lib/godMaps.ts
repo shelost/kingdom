@@ -13,21 +13,12 @@
  */
 import { byId, type Person } from '$lib/people';
 import { pantheonSideOf } from '$lib/wiki';
+import DATA from '$world/map/gods';
 
 export type GodMapRealm = 'sky' | 'living' | 'founder' | 'dead' | 'flower';
 
 /** The Living realm's Nation gods (the founders), drawn apart from its Nature gods. */
-export const FOUNDER_IDS = new Set([
-	'dangun',
-	'jumong',
-	'hyukgose',
-	'alyoung',
-	'suro',
-	'ijinasi',
-	'go_tamla',
-	'yang_tamla',
-	'bu_tamla'
-]);
+export const FOUNDER_IDS = new Set<string>(DATA?.founders ?? []);
 
 /**
  * The three patron lords of all reality but Hanul (CANON, Heewon 2026-12-19):
@@ -35,84 +26,16 @@ export const FOUNDER_IDS = new Set([
  * over the founders. Two are the Heaven–Earth King's sons, one is Hwanung's:
  * the two elders' children keep the worlds, and Hanul stays the gods' own.
  */
-export const REALM_LORDS: Record<string, { en: string; ko: string }> = {
-	sobyeol: { en: 'Lord of Nature', ko: '자연의 주인' },
-	daebyeol: { en: 'Lord of the Dead', ko: '저승의 주인' },
-	dangun: { en: 'Lord of Nations', ko: '나라의 주인' }
-};
+export const REALM_LORDS: Record<string, { en: string; ko: string }> = DATA?.realmLords ?? {};
 
 /** Where the Living disc divides: Nature above, Nation (the founders) below. */
 export const FOUNDER_LINE_Y = 912;
 
 /** The one word of each god's domain, shown under the name. */
-export const GOD_DOMAIN_WORD: Record<string, { en: string; ko: string }> = {
-	hwanin: { en: 'Creator', ko: '창조주' },
-	heavenearthking: { en: 'Former steward', ko: '전 삼계 총괄' },
-	hwanung: { en: 'Heir · descent', ko: '천강' },
-	byeorak: { en: 'Lightning', ko: '벼락' },
-	beongae: { en: 'Thunder', ko: '우레' },
-	hwadeok: { en: 'Fire', ko: '불' },
-	pungbaek: { en: 'Wind', ko: '바람' },
-	usa: { en: 'Rain', ko: '비' },
-	unsa: { en: 'Clouds', ko: '구름' },
-	mundoryeong: { en: 'Sky-born', ko: '하늘 도령' },
-	sobyeol: { en: 'Nature', ko: '자연' },
-	ibiga: { en: 'Sky', ko: '하늘' },
-	haemosu: { en: 'Sun', ko: '해' },
-	samsin: { en: 'Birth', ko: '출산' },
-	yuhwa: { en: 'Moon', ko: '달' },
-	habek: { en: 'Amnok River', ko: '압록강' },
-	hwahye: { en: 'River', ko: '강' },
-	wihye: { en: 'River', ko: '강' },
-	dragonking: { en: 'East Sea', ko: '동해' },
-	rabbitking: { en: 'West end', ko: '서쪽 끝' },
-	suhoryong: { en: 'White River', ko: '백마강' },
-	dakmir: { en: 'Alyungjung well', ko: '알영정' },
-	ungnyeo: { en: 'Mt. Taebek', ko: '태백산' },
-	jeonggyeon: { en: 'Mt. Gaya', ko: '가야산' },
-	narim: { en: 'Mt. Narim', ko: '나림산' },
-	hyulle: { en: 'Mt. Hyullé', ko: '혈레산' },
-	golhwa: { en: 'Mt. Golhwa', ko: '골화산' },
-	sulmun: { en: 'Mt. Halla', ko: '한라산' },
-	sanbangdeok: { en: 'Sanbang cliff', ko: '산방산' },
-	jacheongbi: { en: 'Five grains', ko: '오곡' },
-	gameunjang: { en: 'Fortune', ko: '복' },
-	baekjuto: { en: 'Farming', ko: '농사' },
-	socheonguk: { en: 'Hunt', ko: '사냥' },
-	cheoyong: { en: 'Gate · plague', ko: '문 · 역신' },
-	dangun: { en: 'Nations', ko: '나라' },
-	suro: { en: 'Golden Gaya', ko: '금관가야' },
-	ijinasi: { en: 'Great Gaya', ko: '대가야' },
-	jumong: { en: 'Goguryeo', ko: '고구려' },
-	hyukgose: { en: 'Silla', ko: '신라' },
-	alyoung: { en: 'Silla', ko: '신라' },
-	go_tamla: { en: 'Tamla', ko: '탐라' },
-	yang_tamla: { en: 'Tamla', ko: '탐라' },
-	bu_tamla: { en: 'Tamla', ko: '탐라' },
-	daebyeol: { en: 'Death', ko: '죽음' },
-	yumla: { en: 'Judgment', ko: '심판' },
-	bari: { en: 'Guide of souls', ko: '망자 인도' },
-	yongnyeo: { en: 'The young dead', ko: '어린 넋' },
-	kangrim: { en: 'Summons', ko: '소환' },
-	haewonmek: { en: 'Escort', ko: '호송' },
-	taripa: { en: 'Stripping', ko: '옷 벗김' },
-	hyuniong: { en: 'Weighing', ko: '옷 달기' },
-	sara: { en: 'Flower field', ko: '꽃밭' },
-	saradoryeong: { en: 'Former master', ko: '전 꽃밭 주인' },
-	mujangsung: { en: 'Western gate', ko: '서천 문' }
-};
+export const GOD_DOMAIN_WORD: Record<string, { en: string; ko: string }> = DATA?.domainWords ?? {};
 
 /** Names too long for a map label. */
-export const GOD_MAP_NAME: Record<string, { en: string; ko?: string }> = {
-	jeonggyeon: { en: 'Jeonggyeon' },
-	heavenearthking: { en: 'Chunjiwang' },
-	gameunjang: { en: 'Gameunjang' },
-	alyoung: { en: 'Alyoung' },
-	socheonguk: { en: 'Socheon' },
-	yuhwa: { en: 'Yuhwa' },
-	suro: { en: 'Suro' },
-	ijinasi: { en: 'Ijinasi' }
-};
+export const GOD_MAP_NAME: Record<string, { en: string; ko?: string }> = DATA?.names ?? {};
 
 /* ------------------------------------------------------------------ Domains */
 
@@ -144,74 +67,7 @@ export const MAP_GAP = 96;
  * Rows are 105–115 apart: a god's name and domain word fill the space under it,
  * so only Hanul's two courts carry a group label (they have the room above).
  */
-const CLUSTERS: Cluster[] = [
-	{ key: 'creator', realm: 'sky', x: 600, y: 105, ids: ['hwanin'] },
-	{ key: 'chunjiwang', realm: 'sky', x: 300, y: 110, ids: ['heavenearthking'] },
-	{
-		key: 'warriors',
-		realm: 'sky',
-		label: { en: 'Elemental Warriors', ko: '삼신장' },
-		x: 300,
-		y: 252,
-		ids: ['byeorak', 'beongae', 'hwadeok']
-	},
-	{ key: 'hwanung', realm: 'sky', x: 900, y: 110, ids: ['hwanung'] },
-	{
-		key: 'sages',
-		realm: 'sky',
-		label: { en: 'Elemental Sages', ko: '바람 · 비 · 구름' },
-		x: 900,
-		y: 252,
-		ids: ['pungbaek', 'usa', 'unsa']
-	},
-	{ key: 'skyborn', realm: 'sky', x: 600, y: 240, ids: ['mundoryeong'] },
-
-	{
-		key: 'lens',
-		realm: 'flower',
-		x: 425,
-		y: 790,
-		column: true,
-		gap: 104,
-		ids: ['sara', 'saradoryeong', 'mujangsung']
-	},
-
-	// The dead, under their lord.
-	{ key: 'deadlord', realm: 'dead', x: 240, y: 622, ids: ['daebyeol'] },
-	{ key: 'court', realm: 'dead', x: 240, y: 727, ids: ['yumla', 'bari', 'yongnyeo'] },
-	{ key: 'reapers', realm: 'dead', x: 240, y: 832, ids: ['kangrim', 'haewonmek'] },
-	{ key: 'elders', realm: 'dead', x: 240, y: 937, ids: ['taripa', 'hyuniong'] },
-
-	// Nature, under its lord.
-	{ key: 'naturelord', realm: 'living', x: 800, y: 435, ids: ['sobyeol'] },
-	{ key: 'lifesky', realm: 'living', x: 820, y: 540, ids: ['ibiga', 'haemosu', 'samsin', 'yuhwa'] },
-	{
-		key: 'waters',
-		realm: 'living',
-		x: 830,
-		y: 645,
-		ids: ['rabbitking', 'habek', 'hwahye', 'wihye', 'suhoryong', 'dakmir', 'dragonking']
-	},
-	{
-		key: 'mountains',
-		realm: 'living',
-		x: 830,
-		y: 750,
-		ids: ['ungnyeo', 'jeonggyeon', 'narim', 'hyulle', 'golhwa', 'sulmun', 'sanbangdeok']
-	},
-	{
-		key: 'hearth',
-		realm: 'living',
-		x: 830,
-		y: 855,
-		ids: ['jacheongbi', 'baekjuto', 'gameunjang', 'socheonguk', 'cheoyong']
-	},
-
-	// Nation, under its lord.
-	{ key: 'nationlord', realm: 'founder', x: 800, y: 965, ids: ['dangun'] },
-	{ key: 'founders', realm: 'founder', x: 800, y: 1064, ids: ['jumong', 'hyukgose', 'alyoung', 'suro', 'ijinasi'] },
-	{ key: 'founders-tamla', realm: 'founder', x: 800, y: 1176, ids: ['go_tamla', 'yang_tamla', 'bu_tamla'] }
-];
+const CLUSTERS: Cluster[] = DATA?.clusters ?? [];
 
 /** Where unplaced gods go, by realm: one more row each. */
 const OVERFLOW: Record<GodMapRealm, { x: number; y: number }> = {
@@ -281,94 +137,19 @@ export function domainLayout(gods: Person[]): { nodes: MapNode[]; labels: MapLab
 }
 
 /* ------------------------------------------------------------------- Family */
-
-export const GENERATIONS: { en: string; ko: string; note: { en: string; ko: string } }[] = [
-	{ en: 'I', ko: '1대', note: { en: 'The Creator', ko: '창조주' } },
-	{ en: 'II', ko: '2대', note: { en: 'Elders and the kings at the world’s ends', ko: '어른들과 세상 끝의 왕들' } },
-	{ en: 'III', ko: '3대', note: { en: 'Patron lords, warriors and sages', ko: '세 주인, 신장과 현자' } },
-	{ en: 'IV', ko: '4대', note: { en: 'Sun, sky and moon; the courts below', ko: '해와 하늘과 달, 저승의 법정' } },
-	{ en: 'V', ko: '5대', note: { en: 'Founders and the later gods', ko: '시조와 뒤의 신들' } }
-];
+export const GENERATIONS: { en: string; ko: string; note: { en: string; ko: string } }[] = DATA?.generations ?? [];
 
 /**
  * Rough generation of each god (0 = the first), oldest at the top. The order
  * within a generation is the order gods without drawn parents take: the dead's
  * side first, then Hanul's, then nature, then the founders, so like stands by like.
  */
-const GENERATION_OF: Record<string, number> = {
-	hwanin: 0,
-
-	dragonking: 1,
-	rabbitking: 1,
-	heavenearthking: 1,
-	hwanung: 1,
-	ungnyeo: 1,
-	saradoryeong: 1,
-
-	yongnyeo: 2,
-	cheoyong: 2,
-	daebyeol: 2,
-	sobyeol: 2,
-	dangun: 2,
-	byeorak: 2,
-	beongae: 2,
-	hwadeok: 2,
-	pungbaek: 2,
-	usa: 2,
-	unsa: 2,
-	samsin: 2,
-	habek: 2,
-	sara: 2,
-
-	yumla: 3,
-	bari: 3,
-	taripa: 3,
-	hyuniong: 3,
-	haewonmek: 3,
-	mujangsung: 3,
-	haemosu: 3,
-	ibiga: 3,
-	yuhwa: 3,
-	wihye: 3,
-	hwahye: 3,
-	narim: 3,
-	hyulle: 3,
-	golhwa: 3,
-	jeonggyeon: 3,
-	sulmun: 3,
-	dakmir: 3,
-
-	kangrim: 4,
-	mundoryeong: 4,
-	suhoryong: 4,
-	sanbangdeok: 4,
-	jacheongbi: 4,
-	baekjuto: 4,
-	gameunjang: 4,
-	socheonguk: 4,
-	jumong: 4,
-	hyukgose: 4,
-	alyoung: 4,
-	ijinasi: 4,
-	suro: 4,
-	go_tamla: 4,
-	yang_tamla: 4,
-	bu_tamla: 4
-};
+const GENERATION_OF: Record<string, number> = DATA?.generationOf ?? {};
 
 const ORDER = Object.keys(GENERATION_OF);
 
 /** Named bands of gods who stand together in the genealogy, drawn as one framed group. */
-export const FAMILY_GROUPS: { key: string; en: string; ko: string; ids: string[] }[] = [
-	{ key: 'lords', en: 'Patron lords', ko: '세 주인', ids: ['daebyeol', 'sobyeol', 'dangun'] },
-	{ key: 'warriors', en: 'Elemental Warriors', ko: '삼신장', ids: ['byeorak', 'beongae', 'hwadeok'] },
-	{ key: 'sages', en: 'Elemental Sages', ko: '현자', ids: ['pungbaek', 'usa', 'unsa'] },
-	{ key: 'weighing', en: 'At the weighing tree', ko: '저울 나무', ids: ['taripa', 'hyuniong'] },
-	{ key: 'mountains', en: 'Three Mountain Goddesses', ko: '삼산 여신', ids: ['narim', 'hyulle', 'golhwa'] },
-	{ key: 'gaya', en: 'Kings of Gaya', ko: '가야의 왕', ids: ['ijinasi', 'suro'] },
-	{ key: 'tamla', en: 'Three of Tamla', ko: '탐라 삼을나', ids: ['go_tamla', 'yang_tamla', 'bu_tamla'] },
-	{ key: 'jeju', en: 'Jeju hearth gods', ko: '제주 본풀이', ids: ['jacheongbi', 'baekjuto', 'gameunjang', 'socheonguk'] }
-];
+export const FAMILY_GROUPS: { key: string; en: string; ko: string; ids: string[] }[] = DATA?.familyGroups ?? [];
 
 const PARENT_ROLE = /^(father|mother|maker)$/i;
 const CHILD_ROLE = /^(son|daughter|creation)$/i;

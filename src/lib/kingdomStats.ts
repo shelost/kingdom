@@ -17,48 +17,22 @@ import { CRAFTS, HUBS, PORTS, SIGNATURE, RESOURCE, type ResourceKind } from '$li
 import { DEFENCE_LINES } from '$lib/defenceLines';
 import { populationTotal } from '$lib/population';
 import { realmRuler, samhanKing } from '$lib/realmRulers';
+import DATA from '$world/map/realm-stats';
 
 export type StatSure = 'record' | 'approx';
 export type Figure = { n: number; sure: StatSure; note: string };
 
 type Era = { from: number; to: number; troops?: Figure; castles?: Figure; households?: Figure };
 
-const ERAS: Partial<Record<PolityId, Era[]>> = {
-	goguryeo: [
-		{ from: 300, to: 589, troops: { n: 200_000, sure: 'approx', note: 'The chronicle’s estimate for the age of Gwanggaeto and Jangsu.' } },
-		{
-			from: 590,
-			to: 668,
-			troops: { n: 300_000, sure: 'approx', note: 'Estimate. The relief army sent to Ansi in 645 alone was 150,000 (Old Book of Tang).' },
-			castles: { n: 176, sure: 'record', note: 'At its fall in 668 (Old Book of Tang).' },
-			households: { n: 697_000, sure: 'record', note: 'At its fall in 668 (Old Book of Tang, Samguk Sagi).' }
-		}
-	],
-	baekje: [
-		{ from: 300, to: 537, troops: { n: 50_000, sure: 'approx', note: 'The chronicle’s estimate.' } },
-		{
-			from: 538,
-			to: 660,
-			troops: { n: 60_000, sure: 'approx', note: 'Estimate. Gyebaek held Hwangsan with 5,000; the restoration raised 30,000 after the fall (Samguk Sagi).' },
-			castles: { n: 200, sure: 'record', note: 'Five provinces, 37 commanderies, 200 castles at its fall (Old Book of Tang).' },
-			households: { n: 760_000, sure: 'record', note: 'At its fall in 660 (Old Book of Tang).' }
-		}
-	],
-	silla: [
-		{ from: 300, to: 553, troops: { n: 20_000, sure: 'approx', note: 'The chronicle’s estimate before the Han was taken.' } },
-		{ from: 554, to: 668, troops: { n: 50_000, sure: 'record', note: 'The army Kim Yushin led against Baekje in 660 (Samguk Sagi); the whole realm’s strength was more.' } }
-	],
-	gaya: [{ from: 300, to: 562, troops: { n: 15_000, sure: 'approx', note: 'A league of small states; the chronicle’s estimate for all of them together.' } }],
-	wa: [{ from: 550, to: 710, troops: { n: 27_000, sure: 'record', note: 'The army Yamato sent to save Baekje in 663 (Nihon shoki); the realm’s whole strength was more.' } }],
-	china: [{ from: 618, to: 907, troops: { n: 130_000, sure: 'record', note: 'The expedition Su Dingfang brought against Baekje in 660 (Samguk Sagi); Tang’s whole army was many times that.' } }]
-};
+const ERAS: Partial<Record<PolityId, Era[]>> = DATA?.eras ?? {};
 
 /** The realms the stats show: the Korean kingdoms first, then the two foreign powers (Heewon, 2026-12-09). */
-export const STAT_REALMS: PolityId[] = ['goguryeo', 'baekje', 'silla', 'gaya', 'wa', 'china'];
-export const FOREIGN: PolityId[] = ['wa', 'china'];
+export const STAT_REALMS: PolityId[] = DATA?.realms ?? [];
+
+export const FOREIGN: PolityId[] = DATA?.foreign ?? [];
 
 /** Ports belong to these map sides. */
-const PORT_SIDE: Partial<Record<PolityId, string>> = { goguryeo: 'goguryeo', baekje: 'baekje', silla: 'silla', gaya: 'gaya', wa: 'yamato', china: 'tang' };
+const PORT_SIDE: Partial<Record<PolityId, string>> = DATA?.portSide ?? {};
 
 export interface RealmStats {
 	id: PolityId;
@@ -85,13 +59,7 @@ export interface RealmStats {
  * 12,351,681 people (Old Book of Tang, Geography); Tang's of 755, 8,914,709 households (Old Book of Tang).
  * The registers missed many: the true count is put far higher.
  */
-const REGISTERS: Partial<Record<PolityId, { from: number; to: number; n: number; note: string }[]>> = {
-	china: [
-		{ from: 581, to: 617, n: 8_907_546, note: 'Sui’s register of 609 (Book of Sui). The registers missed many.' },
-		{ from: 618, to: 699, n: 3_041_871, note: 'Tang’s register of 639: 3,041,871 households, 12,351,681 people (Old Book of Tang). The wars had emptied the rolls; the true count was far higher.' },
-		{ from: 700, to: 907, n: 8_914_709, note: 'Tang’s register of 755 (Old Book of Tang).' }
-	]
-};
+const REGISTERS: Partial<Record<PolityId, { from: number; to: number; n: number; note: string }[]>> = DATA?.registers ?? {};
 /** People to a household, for turning one count into the other (a common reading; itself an estimate). */
 const PER_HOUSE = 5;
 

@@ -21,6 +21,7 @@
  */
 import { project } from '$lib/borders';
 import type { Season } from '$lib/worldRelief';
+import DATA from '$world/map/steppe';
 
 export type SteppeSure = 'record' | 'approx' | 'invention';
 
@@ -97,170 +98,7 @@ const malgal = (id: string, en: string, ko: string, han: string, lon: number, la
 	note
 });
 
-export const STEPPE: SteppePeople[] = [
-	{
-		id: 'khitan',
-		en: 'Khitan',
-		ko: '거란',
-		color: '#b07a3c',
-		mobile: 1,
-		herders: true,
-		from: KHITAN_WEI,
-		to: KHITAN_END,
-		sure: 'record',
-		note: 'Eight tribes, each under its own chief, joined only in war or under a league chief.',
-		groups: [
-			khitan('k1', 119.6, 43.95, 0.16, ['Silmandan', '실만단', '悉萬丹'], ['Chugeun', '추근', '墜斤'], ['Danrigae', '단리개', '旦利皆'], 'Tang’s Mandan prefecture (萬丹州) was made of the Chugeun, on the old Silmandan ground.'),
-			khitan('k2', 120.7, 44.35, -0.14, ['Hadaeha', '하대하', '何大何'], ['Dalgye', '달계', '達稽'], ['Eulsilhwal', '을실활', '乙室活']),
-			khitan('k3', 121.75, 43.95, 0.08, ['Bokbuluk', '복불욱', '伏弗郁'], ['Heulpyeon', '흘편', '紇便'], ['Silhwal', '실활', '實活']),
-			khitan('k4', 118.95, 42.95, -0.06, ['Ureung', '우릉', '羽陵'], ['Bunmun', '분문', '芬問'], ['Nammi', '납미', '納尾'], 'Tang’s Yuling prefecture (羽陵州) was made of the Bunmun.'),
-			khitan('k5', 120.05, 42.75, 0.2, ['Illyeon', '일련', '日連'], ['Dolpyeon', '돌편', '突便'], ['Binmol', '빈몰', '頻沒'], 'Tang’s Illyeon prefecture (日連州) was made of the Dolpyeon.'),
-			khitan('k6', 121.3, 42.85, -0.18, ['Pilhyeol', '필혈', '匹絜'], ['Bok', '복', '伏'], ['Naehoegye', '내회계', '內會雞']),
-			khitan('k7', 122.4, 43.25, 0.12, ['Ryeo', '려', '黎'], ['Yehae', '예해', '芮奚'], ['Jiphae', '집해', '集解']),
-			khitan('k8', 122.7, 44.45, -0.1, ['Toryugu', '토륙우', '吐六于'], ['Dokhwal', '독활', '獨活'], ['Haeol', '해올', '奚嗢'])
-		]
-	},
-	{
-		id: 'mohe',
-		en: 'Malgal',
-		ko: '말갈',
-		color: '#4f7f99',
-		mobile: 0.4,
-		herders: false,
-		from: 480,
-		to: 1000,
-		sure: 'record',
-		note: 'Seven tribes of hunters, pig-keepers and millet farmers along the rivers, never one realm.',
-		groups: [
-			malgal('songmal', 'Songmal', '속말', '粟末', 126.9, 44.25, 80, 0.14, 480, 697, 'On the Songhua, nearest Goguryeo; their chiefs joined Dae Joyeong to found Balhae.'),
-			malgal('baekdol', 'Baekdol', '백돌', '伯咄', 126.2, 45.35, 75, -0.12, 480, 720, 'North of the Songmal (Sui Shu).'),
-			malgal('angeogol', 'Angeogol', '안거골', '安車骨', 127.6, 45.65, 75, 0.06, 480, 720, 'Northeast of the Baekdol (Sui Shu).'),
-			malgal('buryeol', 'Buryeol', '불열', '拂涅', 129.7, 45.05, 80, -0.18, 480, 720, 'East of the Baekdol (Sui Shu); toward Lake Khanka.'),
-			malgal('hosil', 'Hosil', '호실', '號室', 132.4, 45.6, 85, 0.18, 480, 720, 'East of the Buryeol (Sui Shu), on the Ussuri.'),
-			malgal('heuksu', 'Heuksu', '흑수', '黑水', 131.4, 47.7, 95, -0.08, 480, 1000, 'The Black River (Amur) tribe, northwest of the Angeogol by the Sui Shu, the strongest and the last free; the Jurchen came of them.'),
-			malgal('baeksan', 'Baeksan', '백산', '白山', 128.3, 42.65, 60, 0.1, 480, 668, 'Southeast of the Songmal, under Mt. Taebek; Goguryeo’s men in its wars.')
-		]
-	},
-	{
-		id: 'emishi',
-		en: 'Emishi',
-		ko: '에미시',
-		color: '#6f8f4e',
-		mobile: 0.45,
-		herders: false,
-		from: -400,
-		to: 1100,
-		sure: 'record',
-		note: 'Hunters, fishers and millet farmers of the north, never one realm. Yamato calls them Emishi; the court’s line pushes into their hills fort by fort.',
-		groups: [
-			{ id: 'nigi', lon: 140.95, lat: 38.55, km: 55, shade: 0.12, from: -400, to: 767, names: [n('Nigi Emishi', '니기 에미시', '熟蝦夷', -400, 767)], sure: 'record', note: 'The “ripe” Emishi nearest the court, who traded and bowed (Iki no Hakatoko’s account, 659, in the Nihon shoki); placed on the Miyagi plain.' },
-			{ id: 'isawa', lon: 141.1, lat: 39.15, km: 50, shade: -0.1, from: -400, to: 802, names: [n('Isawa', '이사와', '膽澤', -400, 802)], sure: 'record', note: 'The Kitakami basin, Aterui’s country; it held against the court until 802.' },
-			{ id: 'shiwa', lon: 141.15, lat: 39.6, km: 45, shade: 0.08, from: -400, to: 811, names: [n('Shiwa', '시와', '志波', -400, 811)], sure: 'record', note: 'North of Isawa on the Kitakami; Shiwa castle went up in 803.' },
-			{ id: 'agita', lon: 140.1, lat: 39.8, km: 50, shade: -0.14, from: -400, to: 878, names: [n('Agita', '아기타', '齶田', -400, 878)], sure: 'record', note: 'The Akita Emishi, who met Abe no Hirafu’s fleet in 658 (Nihon shoki).' },
-			{ id: 'nushiro', lon: 140.2, lat: 40.25, km: 45, shade: 0.16, from: -400, to: 900, names: [n('Nushiro', '누시로', '渟代', -400, 900)], sure: 'record', note: 'Nushiro (Noshiro), named with Agita in 658.' },
-			{ id: 'tsugaru', lon: 140.5, lat: 40.75, km: 55, shade: -0.06, from: -400, to: 1100, names: [n('Tsugaru', '쓰가루', '都加留', -400, 1100)], sure: 'record', note: 'The “far” Emishi, the most distant of Iki no Hakatoko’s three kinds (659).' },
-			{ id: 'watari', lon: 140.7, lat: 42.15, km: 60, shade: 0.1, from: 600, to: 1500, names: [n('Watarishima', '와타리시마', '渡嶋', 600, 1500)], sure: 'approx', note: 'The Emishi across the strait (southern Hokkaido), met in 658.' },
-		]
-	},
-	{
-		id: 'kumaso',
-		en: 'Kumaso',
-		ko: '구마소',
-		color: '#8c5a3c',
-		mobile: 0.3,
-		herders: false,
-		from: -400,
-		to: 702,
-		sure: 'record',
-		note: 'The bear people of southern Kyushu in the court’s legends (Yamato Takeru’s raid). Their two names are two lands, Kuma and Sō.',
-		groups: [
-			{ id: 'kuma', lon: 130.75, lat: 32.3, km: 40, shade: 0.12, from: -400, to: 702, names: [n('Kuma', '구마', '熊', -400, 702)], sure: 'approx', note: 'The Kuma river basin (Hitoyoshi).' },
-			{ id: 'so', lon: 130.85, lat: 31.85, km: 38, shade: -0.12, from: -400, to: 702, names: [n('Sō', '소', '襲', -400, 702)], sure: 'approx', note: 'The Sō country toward Kirishima.' },
-		]
-	},
-	{
-		id: 'hayato',
-		en: 'Hayato',
-		ko: '하야토',
-		color: '#3f7f8c',
-		mobile: 0.3,
-		herders: false,
-		from: -200,
-		to: 721,
-		sure: 'record',
-		note: 'The falcon people of Satsuma and Osumi: they came to court to wrestle and bark at the gates, and rose against it until 720.',
-		groups: [
-			{ id: 'satsuma_hayato', lon: 130.35, lat: 31.65, km: 40, shade: 0.1, from: -200, to: 702, names: [n('Satsuma Hayato', '사쓰마 하야토', '薩摩隼人', -200, 702)], sure: 'record', note: 'Named in the Nihon shoki; Satsuma became a province in 702.' },
-			{ id: 'ata_hayato', lon: 130.3, lat: 31.35, km: 32, shade: -0.1, from: -200, to: 702, names: [n('Ata Hayato', '아타 하야토', '阿多隼人', -200, 702)], sure: 'record', note: 'On the Satsuma peninsula; they wrestled the Osumi Hayato before the court in 682 (Nihon shoki).' },
-			{ id: 'osumi_hayato', lon: 130.95, lat: 31.4, km: 40, shade: -0.16, from: -200, to: 721, names: [n('Osumi Hayato', '오스미 하야토', '大隅隼人', -200, 721)], sure: 'record', note: 'Broken in the rising of 720–721.' },
-		]
-	},
-	{
-		id: 'taiwan',
-		en: 'Island peoples of Taiwan',
-		ko: '대만의 섬사람들',
-		color: '#4f9a7a',
-		mobile: 0.15,
-		herders: false,
-		from: 1,
-		to: 1500,
-		sure: 'record',
-		note: 'Austronesian villages of rice, millet and the sea, known to us by what they left in the ground; Sui sent ships to Liuqiu in 607 and 610.',
-		groups: [
-			{ id: 'shihsanhang', lon: 121.4, lat: 25.1, km: 45, shade: 0.1, from: 200, to: 1500, names: [n('Shihsanhang', '스싼항', '十三行', 200, 1500)], sure: 'record', note: 'Iron smelters at the Tamsui’s mouth, trading for Chinese coins and glass beads.' },
-			{ id: 'fanzaiyuan', lon: 120.6, lat: 24.25, km: 40, shade: -0.12, from: 200, to: 1500, names: [n('Fanzaiyuan', '판쯔위안', '番仔園', 200, 1500)], sure: 'record', note: 'Shell-mound villages on the Taichung coast.' },
-			{ id: 'niaosung', lon: 120.3, lat: 23.0, km: 45, shade: 0.16, from: 1, to: 1400, names: [n('Niaosung', '냐오쑹', '蔦松', 1, 1400)], sure: 'record', note: 'Rice villages of the Tainan plain and its lagoons.' },
-			{ id: 'jingpu', lon: 121.45, lat: 23.45, km: 35, shade: -0.06, from: 400, to: 1500, names: [n('Jingpu', '징푸', '靜浦', 400, 1500)], sure: 'approx', note: 'The east coast under the Coastal Range.' }
-		]
-	},
-	{
-		id: 'xueyantuo',
-		en: 'Xueyantuo',
-		ko: '설연타',
-		color: '#24857f',
-		mobile: 1.3,
-		herders: true,
-		from: 629,
-		to: 646,
-		sure: 'record',
-		note: 'Tiele Turks who took the steppe when Tang broke the Eastern Turks: from the Altai to the Shiwei, the Gobi to the north (Old Book of Tang). One khagan, one camp on the Tola.',
-		ring: [
-			[90.5, 46.2],
-			[92.5, 49.0],
-			[97.0, 51.2],
-			[103.5, 51.8],
-			[110.0, 50.8],
-			[116.5, 49.4],
-			[119.0, 47.4],
-			[116.5, 45.2],
-			[111.5, 43.8],
-			[105.5, 43.3],
-			[99.5, 43.8],
-			[94.0, 44.6]
-		]
-	},
-	{
-		id: 'simo',
-		en: 'Turks under Ashina Simo',
-		ko: '아사나사마의 돌궐',
-		color: '#279a90',
-		mobile: 0.8,
-		herders: true,
-		from: 639,
-		to: 644,
-		sure: 'record',
-		note: 'Tang set the Eastern Turks back beyond the Great Wall under Ashina Simo, between the Gobi and the Yellow River, as a shield against Xueyantuo; they broke and came south again in 644.',
-		ring: [
-			[106.8, 40.6],
-			[108.8, 41.8],
-			[111.8, 42.3],
-			[114.4, 41.9],
-			[115.0, 40.9],
-			[112.2, 40.3],
-			[109.0, 40.0]
-		]
-	}
-];
+export const STEPPE: SteppePeople[] = DATA?.peoples ?? [];
 
 /** The Göktürks' own colour, for the khaganates the cosmos data draws (552–630, 682–744): the turquoise of the Kök Türk, the sky Turks. */
 export const TURK_TURQUOISE = '#279a90';
@@ -417,8 +255,9 @@ const seedOf = (id: string) => {
 
 /** How far a people's camps stray inside their ground, as a share of the ground's reach. */
 /* Heewon, 2026-12-09: every people's camps walk, and further than before */
-const STRAY: Record<string, number> = { khitan: 0.95, mohe: 0.62, xueyantuo: 0.6, simo: 0.6, emishi: 0.6, kumaso: 0.55, hayato: 0.55, taiwan: 0.4 };
-const PACE: Record<string, number> = { khitan: 1.5, mohe: 1.05, xueyantuo: 0.8, simo: 0.8, emishi: 1.05, kumaso: 0.95, hayato: 1, taiwan: 0.7 };
+const STRAY: Record<string, number> = DATA?.stray ?? {};
+
+const PACE: Record<string, number> = DATA?.pace ?? {};
 
 export function nomadCampsAt(year: number, season: Season = 'summer'): NomadCamp[] {
 	const out: NomadCamp[] = [];
