@@ -197885,6 +197885,104 @@
 						"ko": "그는 맹세문을 걸린 그대로 둔다. 신라의 왕들은 선왕을 뵈러 올 때마다 그 앞을 지나가야 한다. 그는 그들이 그것을 읽기를 바란다."
 					},
 					{
+						"kind": "scene",
+						"label": "The Shore",
+						"ko": "바닷가"
+					},
+					{
+						"kind": "p",
+						"html": "He can’t sleep that night, so he saddles a horse himself and rides east until there’s no more road. It turns out to be a beach he knows. He was six here, with a pony of his own, and he told his father that when he was king everyone would have to listen to him. The tide’s a long way out, and it isn’t light yet.",
+						"ko": "그날 밤은 잠이 오지 않아, 그는 손수 말에 안장을 얹고 길이 끝날 때까지 동쪽으로 달린다. 와 보니 아는 바닷가다. 여섯 살에 제 조랑말을 타고 와서, 임금이 되면 다들 내 말을 들어야 한다고 아버지에게 큰소리치던 데다. 물은 멀리 빠졌고, 날은 아직 밝지 않았다."
+					},
+					{
+						"kind": "p",
+						"html": "Somebody has a driftwood fire going. It’s an old man, barefoot, in undyed hemp, turning fish over the coals, and you can tell the pot is borrowed because he doesn’t seem to own anything else.",
+						"ko": "누가 떠내려온 나무로 불을 피워 놓았다. 물들이지 않은 삼베옷을 입은 맨발의 노인이 숯불에 생선을 뒤집고 있는데, 달리 가진 게 없는 걸 보니 솥도 빌려 온 모양이다."
+					},
+					{
+						"kind": "p",
+						"html": "A tall man in black is standing back from the fire. Munmu knows about the man in black, and he knows about the ledger. It’s shut, which it never is in the middle of a job.",
+						"ko": "검은 옷을 입은 키 큰 사내가 불에서 떨어져 서 있다. 검은 옷의 사내 이야기는 문무도 들었고, 장부 이야기도 들었다. 그 장부가 덮여 있다. 일하는 중에는 덮는 법이 없다던 장부다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "kangrim",
+						"chip": "#5f5f6b",
+						"en": [
+							"I’m not here for you.",
+							"I told your father the sky doesn’t make house calls. I’ll have to correct that."
+						],
+						"lines": [
+							"그대를 데리러 온 게 아니오.",
+							"그대 아버지에게, 하늘은 왕진을 오지 않는다고 했소. 고쳐 적어야겠군."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He says no more than that. People are coming along the shore by now: a woman in white from some well in Baekje, a soldier with no rank who still looks half asleep, a boy from the north who has come to see about his pot. Munmu knows them. They were in the water, the night he asked a cave full of kings one question and couldn’t get a straight answer.",
+						"ko": "그 말뿐이다. 그사이 사람들이 바닷가를 따라 모여든다. 백제 어느 우물가에서 온 흰옷의 여인, 아직 잠이 덜 깬 관등 없는 군사, 빌려준 솥이 궁금해서 온 북쪽 아이. 문무가 아는 얼굴들이다. 동굴 가득한 왕들에게 질문 하나를 하고도 곧은 대답을 못 들은 그 밤, 물속에 있던 얼굴들이다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"en": [
+							"Sir. I’ve asked everyone else.",
+							"Who does a king serve?"
+						],
+						"lines": [
+							"어르신. 다른 분들께는 다 여쭤봤습니다.",
+							"왕은 누구를 섬깁니까?"
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The old man holds out a bowl. Munmu takes it, because he’s been a king for fifteen years and people hand him things, and then he sees it isn’t for him. It’s for the woman behind him.",
+						"ko": "노인이 사발 하나를 내민다. 문무는 받는다. 열다섯 해를 왕으로 살았으니 누가 뭘 내밀면 으레 제 것인 줄 안다. 그러다 자기 것이 아니라는 걸 안다. 뒤에 선 여인의 것이다."
+					},
+					{
+						"kind": "p",
+						"html": "So he gives it to her, and by then there’s another one, and that’s for the soldier, and the next is for the boy. More people keep coming. He carries bowls until the sun is up, and somewhere in there he forgets he was waiting for an answer.",
+						"ko": "그래서 여인에게 건네고 나니 벌써 다음 사발이 나와 있고, 그건 군사 것이고, 그다음은 아이 것이다. 사람은 자꾸 온다. 그는 해가 다 뜨도록 사발을 나르고, 그러다 어느 틈엔가 대답을 기다리던 것도 잊어버린다."
+					},
+					{
+						"kind": "p",
+						"html": "When everyone is sitting down with something hot, the old man looks up at him.",
+						"ko": "모두가 따뜻한 것을 들고 앉고 나서야, 노인이 고개를 들어 그를 본다."
+					},
+					{
+						"kind": "dialogue",
+						"speaker": "An old man",
+						"chip": "#8d8d95",
+						"en": [
+							"Have you eaten?"
+						],
+						"lines": [
+							"밥은 먹었느냐."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "He hasn’t. So he sits down in the sand with the rest of them and eats, and looks out at the water the Easterners come across.",
+						"ko": "안 먹었다. 그래서 그도 사람들 틈 모래밭에 앉아 먹으면서, 동국이 건너오는 그 바다를 내다본다."
+					},
+					{
+						"kind": "dialogue",
+						"person": "munmu",
+						"chip": "#C41E3A",
+						"en": [
+							"Somebody ought to keep an eye on that."
+						],
+						"lines": [
+							"저 바다는 누가 좀 지켜봐야겠습니다."
+						]
+					},
+					{
+						"kind": "p",
+						"html": "The old man doesn’t say no. The fish was a little burnt, honestly, and nobody said so.",
+						"ko": "노인은 말리지 않는다. 생선은 솔직히 조금 탔는데, 아무도 그 말은 하지 않았다."
+					},
+					{
 						"kind": "p",
 						"html": "<b>But we left someone in the snow. The winter Pyongyang fell, a Mohe father walked north with something in his pack…!</b>",
 						"ko": "<b>그런데 눈 속에 두고 온 사람이 있다. 평양이 떨어진 그 겨울, 말갈 사내 하나가 등짐에 무언가를 지고 북쪽으로 걸었다…!</b>"
