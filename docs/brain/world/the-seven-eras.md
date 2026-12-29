@@ -63,4 +63,4 @@ Tolkien's own work has a name for the whole (*the legendarium*) and for its book
 
 ## Where it lives
 
-The cast and dates are in `src/lib/people.ts`; the layout of the realms is [The four realms](four-realms.md). The prologue is `prologue-samhan` in `src/lib/data/story.json`.
+The cast and dates are in `worlds/king-for-all/wiki/entries`; the layout of the realms is [The four realms](four-realms.md). The prologue is `prologue-samhan` in `src/lib/data/story.json`.

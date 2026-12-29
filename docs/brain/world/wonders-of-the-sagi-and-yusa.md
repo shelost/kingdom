@@ -25,4 +25,4 @@ The unification wars are told on two registers (see `AGENTS.md`): armies on eart
 
 - Scene text may be playful about a wonder, but the narrator stays honest: where a wonder is legend or invention, the line says so (the Sabi scene's closing paragraph is the model: the Western record has the rock and the fish, the horse comes later).
 - `quote` blocks stay verbatim. A wonder that has no verbatim source never goes into a `quote`.
-- Munsa's cast entry in `src/lib/people.ts` keeps the record (rope, early surrender) in `arc` and marks the dragon scene as invention.
+- Munsa's cast entry in `worlds/king-for-all/wiki/entries` keeps the record (rope, early surrender) in `arc` and marks the dragon scene as invention.

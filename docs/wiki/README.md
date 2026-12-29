@@ -6,7 +6,7 @@ Open this folder (`docs/wiki`) as an [Obsidian](https://obsidian.md) vault and t
 
 ## Where a note lives
 
-`docs/wiki/<shelf>/<id>.md`. The id is the entry's id in `src/lib/people.ts` and its `/wiki?id=` address; ids are unique across shelves, so `[[gyebek]]` always finds one file.
+`docs/wiki/<shelf>/<id>.md`. The id is the entry's id in `worlds/king-for-all/wiki/entries` and its `/wiki?id=` address; ids are unique across shelves, so `[[gyebek]]` always finds one file.
 
 | Shelf | Holds |
 |---|---|
@@ -38,7 +38,7 @@ Title. Tagline.
 ## With others               HAND-WRITTEN
 ```
 
-Everything above `## Rules` is **built** by `scripts/wiki-notes.mjs` from `src/lib/people.ts`, `src/lib/data/visual-canon.json` and the story's cast lists. Do not edit it by hand: change the source, then run
+Everything above `## Rules` is **built** by `scripts/wiki-notes.mjs` from `worlds/king-for-all/wiki/entries`, `src/lib/data/visual-canon.json` and the story's cast lists. Do not edit it by hand: change the source, then run
 
 ```
 node scripts/wiki-notes.mjs            # write every note and src/lib/data/wiki-graph.json
@@ -48,7 +48,7 @@ node scripts/wiki-notes.mjs --check    # exit 1 if anything is out of date
 `## Rules` and `## With others` are **hand-written** and survive every rebuild.
 
 - **Rules**: what must always hold when the entry is written or drawn, one rule per line. Give each line its source (an episode, a brain note, or "Heewon" and the date) and mark it CANON, RECORD or INVENTION as `docs/brain/index.md` asks. Nothing guessed: if a rule is not settled, ask Heewon.
-- **With others**: how this entry meets the others, as `[[id]]` or `[[id|Name]]` links with a line on each: what passes between them, what each does to the other, what never happens between them. A link written here joins the graph as a *written link*. A pair that needs more than a line gets a bond note (`bonds/rel-<a>-<b>`, made by adding a relationship profile to `people.ts`).
+- **With others**: how this entry meets the others, as `[[id]]` or `[[id|Name]]` links with a line on each: what passes between them, what each does to the other, what never happens between them. A link written here joins the graph as a *written link*. A pair that needs more than a line gets a bond note (`bonds/rel-<a>-<b>`, made by adding a relationship profile to `worlds/king-for-all/wiki/entries`).
 
 ## The kinds of link
 

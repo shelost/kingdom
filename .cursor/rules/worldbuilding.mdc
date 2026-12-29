@@ -5,7 +5,7 @@ alwaysApply: true
 
 # World rules
 
-Names, dates, and voices live in `src/lib/people.ts`. This file is the rule. If a wiki entry and this file disagree, the wiki entry wins and this file should be corrected. Do not dump these rules into `story.json` as narration.
+Names, dates, and voices live in `worlds/king-for-all/wiki/entries`. This file is the rule. If a wiki entry and this file disagree, the wiki entry wins and this file should be corrected. Do not dump these rules into `story.json` as narration.
 
 The book is a character story. A fact belongs on the page only when someone wants it, hides it, risks it, or says it. The rest stays in the wiki.
 

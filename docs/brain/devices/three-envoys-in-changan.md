@@ -80,7 +80,7 @@ The Roman and the Persian are the oldest rivals at the table. They have just cro
 
 - **The plans left to Bupmin.** Show Chunchu making his plans against a Tang betrayal and handing them to his son, so that the Roman's lesson is spent. The likeliest place is the deathbed in *King Muyeol*, or the *Stone Gate* years.
 - **An echo in *Yuri Dora*, or in Chunchu's own mouth later,** so the reader who reaches the island feels the table in Chang'an behind it. One line would do. Not written; *Yuri Dora* is not touched by this scene.
-- **A portrait of the Roman.** `roman-envoy` in `src/lib/people.ts` has no `avatar`, so his card in the scene shows a name and no face. The Tibetan and Persian portraits are `/ch_tibetan.png` and `/ch_persian.png`. He wants a long dark coat with gold at the collar and a beard trimmed like a legal argument; no Roman costume cliché, no toga.
+- **A portrait of the Roman.** `roman-envoy` in `worlds/king-for-all/wiki/entries` has no `avatar`, so his card in the scene shows a name and no face. The Tibetan and Persian portraits are `/ch_tibetan.png` and `/ch_persian.png`. He wants a long dark coat with gold at the collar and a beard trimmed like a legal argument; no Roman costume cliché, no toga.
 - **The Roman in the attire hall.** `tibetan-envoy` and `persian-envoy` stand in `src/lib/stage/build/attireHall.ts`; the Roman does not yet.
 - **The stills for this scene** (`faraway-*` in the Tang entry) were painted for two envoys and a Persian refugee. They need new plates for the Roman, and for the carpet strip on the table.
 

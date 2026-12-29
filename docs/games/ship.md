@@ -28,7 +28,7 @@ One sea, a few kilometres across: open water, a scatter of islands and reefs, ba
 
 ## People and place
 
-`makeActor('chunchu')` at the steering oar, without the high cap: he gave it away. Read the `chunchu` and `ongunhae` entries in `src/lib/people.ts`. The boats are the stage's own (`src/lib/stage/build/boats.ts`: `skiff`, `silla`, `goguryeo`); the hull, mast and oar shapes are in `buildBoat` there. If you need a boat as a single group to steer, ask for it to be exported, or copy the shapes into your folder and say so in your report. The sea is a wide plane with moving normals, a low sun, far islands; dusk suits it (`golden`).
+`makeActor('chunchu')` at the steering oar, without the high cap: he gave it away. Read the `chunchu` and `ongunhae` entries in `worlds/king-for-all/wiki/entries`. The boats are the stage's own (`src/lib/stage/build/boats.ts`: `skiff`, `silla`, `goguryeo`); the hull, mast and oar shapes are in `buildBoat` there. If you need a boat as a single group to steer, ask for it to be exported, or copy the shapes into your folder and say so in your report. The sea is a wide plane with moving normals, a low sun, far islands; dusk suits it (`golden`).
 
 ## Basis: record and invention
 

@@ -27,7 +27,7 @@ The split is for **mouths** and only for the English line; the Korean speech lev
 | **Baekje** | The Greek-rooted word when English has a pair: drama, crisis, harmony, method | Euija and Gyebek quote a Buddhist scripture or the Spring and Autumn, never a Tang edict. Gyebek stays one short sentence. |
 | **Silla** | The Latinate twin: alliance, ceremony, decree, virtue, counsel | Chunchu may quote all three shelves and picks the one the room will hear. Wonhyo may teach One Mind in plain speech. |
 
-A person's `voice` note in `src/lib/people.ts` overrides the kingdom default. Tang and Yamato mouths are not in this split. Heewon's handwritten passages stay word for word and outrank every rule.
+A person's `voice` note in `worlds/king-for-all/wiki/entries` overrides the kingdom default. Tang and Yamato mouths are not in this split. Heewon's handwritten passages stay word for word and outrank every rule.
 
 ## Spoken scenes
 

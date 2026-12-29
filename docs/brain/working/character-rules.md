@@ -17,7 +17,7 @@ An agent writing a fight or prompting a picture used to have to find these facts
 
 ## How it is kept
 
-- The upper part of each file is built by `scripts/character-rules.mjs` from `src/lib/data/visual-canon.json`, `src/lib/swords.ts` and `src/lib/people.ts`. Change the source, then run the script. Never write a rule the lore does not support.
+- The upper part of each file is built by `scripts/character-rules.mjs` from `src/lib/data/visual-canon.json`, `src/lib/swords.ts` and `worlds/king-for-all/wiki/entries`. Change the source, then run the script. Never write a rule the lore does not support.
 - The part under `## Also holds` is hand-written and survives a rebuild. A lasting thing Heewon says about one character goes there, with the date.
 - `docs/characters/README.md` has the details.
 

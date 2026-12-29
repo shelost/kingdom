@@ -19,7 +19,7 @@ order: 6
 | **What they are at heart** | Scholars | Merchants | Warriors |
 | **How the council decides** | All must agree | A majority of houses | The king's last word, then Yeon's |
 
-The last row is not new: it restates the wiki entries for the three councils (`harmonycouncil`, `ministersassembly`, `highsummit` in `src/lib/people.ts`).
+The last row is not new: it restates the wiki entries for the three councils (`harmonycouncil`, `ministersassembly`, `highsummit` in `worlds/king-for-all/wiki/entries`).
 
 **Not yet decided.** These rows are proposals, not canon:
 
@@ -43,5 +43,5 @@ The last row is not new: it restates the wiki entries for the three councils (`h
 
 ## Where it shows
 
-- The councils, guild and clans are `entity: 'organization'` entries in `src/lib/people.ts`. The Taehak is a place in `src/lib/places.ts`.
+- The councils, guild and clans are `entity: 'organization'` entries in `worlds/king-for-all/wiki/entries`. The Taehak is a place in `src/lib/places.ts`.
 - **Not in the wiki yet**: Silla's Six Houses, and the Seonin as an order. Add them as organizations when their episode needs them.

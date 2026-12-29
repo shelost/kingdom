@@ -1,0 +1,20 @@
+{
+	"id": "wren",
+	"name": "Wren Ossery",
+	"gender": "f",
+	"kingdom": "harbor",
+	"title": "Lampkeeper",
+	"born": 12,
+	"tagline": "Keeps the lamp her mother left lit.",
+	"arc": "Wren climbs the tower every night and counts the boats home. The night one does not come, she carries the lamp down to the water.",
+	"voice": "Counts under her breath. Never says the word lost.",
+	"family": [
+		{
+			"id": "tobin",
+			"role": "Brother"
+		}
+	],
+	"meta": {
+		"hue": "#d99a2b"
+	}
+}

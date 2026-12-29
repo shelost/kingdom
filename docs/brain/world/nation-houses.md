@@ -5,7 +5,7 @@ eyebrow: One temper each, like the Hogwarts houses
 order: 15
 ---
 
-**CANON** (Heewon, 2026-12-09). Each Samhan nation has a fixed temper a reader can hold at a glance, the way Gryffindor is courage. The words live on each nation's wiki profile (`character.traits` in `src/lib/people.ts`) and show as chips above the temper line. Stories, dress, dialogue and crowds should lean the same way.
+**CANON** (Heewon, 2026-12-09). Each Samhan nation has a fixed temper a reader can hold at a glance, the way Gryffindor is courage. The words live on each nation's wiki profile (`character.traits` in `worlds/king-for-all/wiki/entries`) and show as chips above the temper line. Stories, dress, dialogue and crowds should lean the same way.
 
 | Nation | Korean | House words | Reads as |
 |---|---|---|---|

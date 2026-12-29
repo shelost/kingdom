@@ -5,7 +5,7 @@ eyebrow: Every person has a Names table; honorific suffixes are not names
 order: 16
 ---
 
-**CANON** (Heewon, 2026-12-16): people in the Samhan go by several names at once, and each wiki profile shows them all in a **Names** table: what kind of name it is, what it means, who gave it, which layer of the language it comes from (native, native put into hanja by meaning or by sound, Chinese-style, Buddhist, Confucian, royal, title, epithet) and whether it is record, legend, a scholar's reading, or ours. The rows live in `src/lib/personNames.ts`; people without hand-written rows get a table built from `people.ts` (name, birth name, stages).
+**CANON** (Heewon, 2026-12-16): people in the Samhan go by several names at once, and each wiki profile shows them all in a **Names** table: what kind of name it is, what it means, who gave it, which layer of the language it comes from (native, native put into hanja by meaning or by sound, Chinese-style, Buddhist, Confucian, royal, title, epithet) and whether it is record, legend, a scholar's reading, or ours. The rows live in `src/lib/personNames.ts`; people without hand-written rows get a table built from `worlds/king-for-all/wiki/entries` (name, birth name, stages).
 
 ## -bu and -jong are suffixes, not names
 

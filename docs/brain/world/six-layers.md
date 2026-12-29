@@ -58,6 +58,6 @@ All six reach for something none of them can give. The gods cannot keep their pr
 
 ## Where it shows
 
-- **Wiki**: the people, organizations and relics in `src/lib/people.ts`, `src/lib/places.ts` and `src/lib/relics.ts`.
+- **Wiki**: the people, organizations and relics in `worlds/king-for-all/wiki/entries`, `src/lib/places.ts` and `src/lib/relics.ts`.
 - **Story**: `src/lib/data/story.json`.
 - **Writing**: when you write an episode, name which layers it moves, and let at least one beat touch a layer the episode is not about.

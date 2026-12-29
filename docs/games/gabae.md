@@ -8,7 +8,7 @@ A season of romance in Surabol, told through live conversation. In 625 the women
 
 The candidates speak in their own voices, written live by Claude from the chronicle's `voice` and `nature` notes, and they remember what you said. Everything else is ordinary game code: the calendar, the places, the meters, the turning points and the endings. The model gives each person a voice. The game owns the numbers.
 
-The chronicle already sets the season's events in 625: Bohee sells her dream and will not sew a nobleman's coat, and Munhee buys the dream, sews the coat and marries Chunchu (see `bohee` and `munhee` in `src/lib/people.ts`). The game is the month in which any of that could have gone another way.
+The chronicle already sets the season's events in 625: Bohee sells her dream and will not sew a nobleman's coat, and Munhee buys the dream, sews the coat and marries Chunchu (see `bohee` and `munhee` in `worlds/king-for-all/wiki/entries`). The game is the month in which any of that could have gone another way.
 
 **Mechanics borrowed from big games:**
 - *Persona*: the calendar, and a bond with each person that you spend days on.
@@ -29,7 +29,7 @@ Only the mechanics are borrowed, not the looks or the stories.
 
 ## The cast
 
-Every candidate is an adult, with an age on their card. Voices come from `people.ts`; names are spelled the way it spells them.
+Every candidate is an adult, with an age on their card. Voices come from `worlds/king-for-all/wiki/entries`; names are spelled the way it spells them.
 
 | Candidate | Age in 625 | How they court | Moved by | Cooled by | Turning point |
 |---|---|---|---|---|---|
@@ -42,13 +42,13 @@ Every candidate is an adult, with an age on their card. Voices come from `people
 | **Bidam** | 31 | Courteous barbs, parables, sutra images | Argument; a sutra quoted rightly; a clever move | Sentiment; Yushin's name | His bout with Yushin in the yard (108 each in the chronicle): whose side you sit on |
 | **Chungwan** | adult (fix a year) | The courtesan of the lantern | Being treated as more than a house | Men who leave | The gate Yushin's horse once carried him to. She still lifts the lantern; this time someone walks in |
 
-**Mishil** is born in 548 (`people.ts`), so she is 77 in 625 and not a candidate in this season. She plays two parts:
+**Mishil** is born in 548 (`worlds/king-for-all/wiki/entries`), so she is 77 in 625 and not a candidate in this season. She plays two parts:
 1. **The dowager.** She keeps Surabol's rumour ledger, teases the player about every candidate, and can be bargained with: a rumour buried for a favour owed. She is Bidam's mother.
 2. **The dream route** (proposal, for the author). A mudang at the East Market sells "Mishil's dream": one night of her spring, at eighteen, with three crowns still ahead of her. There she is a candidate in her prime, and the dream ends at dawn. Dream-buying is in the record (Bohee and Munhee); the dream market is invention.
 
 **The other register.** Lady Yuhwa keeps the moon (see the world rules). She speaks a few lines each night over the waxing moon: flirty, brave, unfinished. Her own sun went away, so her counsel has an edge. On Gabae night the moon is full and she is at full strength. Samsin appears once, when a romance turns serious, with a life flower. The gods watch and comment; they do not play for you. Hannim never appears. The only seed is Yuhwa's: no god and no lover in Surabol can promise what she wishes someone could.
 
-**Others in Surabol, not courted in the MVP:** Alchun in the yard, Munhee's maids (the chorus of combs: "Munhee's Maids" in `people.ts`), King Jinpyung far off in the palace, and the spinning women of the six districts.
+**Others in Surabol, not courted in the MVP:** Alchun in the yard, Munhee's maids (the chorus of combs: "Munhee's Maids" in `worlds/king-for-all/wiki/entries`), King Jinpyung far off in the palace, and the spinning women of the six districts.
 
 ## The month
 
@@ -107,7 +107,7 @@ Every candidate is an adult, with an age on their card. Voices come from `people
 **Each request:**
 1. `system`: the house rules, the world bible (Surabol in 625, bone ranks, the season, what is real), and the content line below. All of it is stable and cached with `cache_control`.
 2. The candidate's card, cached per candidate. It holds:
-   - their voice and nature from `people.ts`
+   - their voice and nature from `worlds/king-for-all/wiki/entries`
    - likes and dislikes
    - their secret
    - what each stage allows
@@ -274,7 +274,7 @@ Rung 2 is something you could show anyone. Rung 3 is the Intimate toggle's. Anyt
 
 ## What to watch for
 
-- Write every name the way `people.ts` writes it, and every place the way `places.ts` does.
+- Write every name the way `worlds/king-for-all/wiki/entries` writes it, and every place the way `places.ts` does.
 - No candidate is ever written young. Ages are on the cards, and there is no flirting with anyone not on the cast list.
 - Claude voices; the game decides. Never let a model's reply set a stage, end a route or spend the player's money.
 - Hannim does not appear. Musok is alive: Yuhwa, Samsin and the dream-seller are real in this world.

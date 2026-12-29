@@ -1025,7 +1025,7 @@ Mentions are counted by searching each source's names (in English, Korean and ch
 
 - `AGENTS.md`, the statement of purpose read by every tool.
 - The brain (`docs/brain/`), about forty notes, read at `/brain`.
-- The cast (`src/lib/people.ts`), places, culture, relics and the visual canon.
+- The cast (`worlds/king-for-all/wiki/entries`), places, culture, relics and the visual canon.
 - The chronicle (`src/lib/data/story.json`).
 - The inspirations page (`/inspo`).
 - The style rules in `.cursor/rules/`.

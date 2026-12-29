@@ -23,7 +23,7 @@ It runs on the same engine as Gabae (`docs/games/gabae.md`): calendar, meters, l
 
 ## The court
 
-Voices come from `people.ts`. The player speaks as Euija, by typing or by picking one of three suggestions written in his voice: loud, royal and earthy, praise and threat in one breath, a farmyard proverb, a short order at the end. The player always sounds like him.
+Voices come from `worlds/king-for-all/wiki/entries`. The player speaks as Euija, by typing or by picking one of three suggestions written in his voice: loud, royal and earthy, praise and threat in one breath, a farmyard proverb, a short order at the end. The player always sounds like him.
 
 - **The Court Maids (궁녀).** The chronicle's chorus: "Two at first. Hundreds by the end. They never stop suggesting." For the game, eight of them get names (the author names them), adult ages on their cards (20 to 34), and a want each:
   - one wants to be a consort
@@ -101,7 +101,7 @@ Everything in Gabae's "The line" holds here. In short: no sex acts depicted, no 
 
 ## What to watch for
 
-- Spell names the way `people.ts` does: Euija, Ungo, Sunchung, Gyebek, Sabi.
+- Spell names the way `worlds/king-for-all/wiki/entries` does: Euija, Ungo, Sunchung, Gyebek, Sabi.
 - Musok lives here as theatre and as faith at once. Euija mocks it; the shaman means it; the queen pays her in full.
 - The fall is a tragedy, not a punchline and not a spectacle. The maids at the rock are people the player knew.
 - Hannim does not appear.

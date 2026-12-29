@@ -1,0 +1,9 @@
+{
+	"id": "tower",
+	"name": "The lamp tower",
+	"x": 420,
+	"y": 310,
+	"kind": "building",
+	"side": "harbor",
+	"blurb": "Ninety-one steps."
+}

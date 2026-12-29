@@ -30,7 +30,7 @@ The whole game, once, properly. Yut is rules, and the rules are small, so "a ten
 A mat in a courtyard of the Yeon house in Pyongyang, first month of the year: Goguryeo's red-brown tile and dark timber (`stageProp`, and the builders in `src/lib/stage/build/pyongyang.ts`).
 
 - You: `makeActor('gesomun', { weapon: 'none' })`, seated (`sit`). He is at home: the five blades are off.
-- **Yeon Soryu** (`dosuryu` in `src/lib/people.ts`; read the whole entry). The hall of dress has no figure for him yet. Look at his portrait, `static/ch_dosuryu.png`, and make a plain figure to match with `makeActor({ kind: 'official', robe, trim, height, beard, grey })`. Say in your report that the hall lacks him.
+- **Yeon Soryu** (`dosuryu` in `worlds/king-for-all/wiki/entries`; read the whole entry). The hall of dress has no figure for him yet. Look at his portrait, `static/ch_dosuryu.png`, and make a plain figure to match with `makeActor({ kind: 'official', robe, trim, height, beard, grey })`. Say in your report that the hall lacks him.
 - **His voice** is the point of playing with him: "familiar, scolding, teasing; he has held Gesomun by the scruff since boyhood and talks like it" (반말 to Gesomun). A line when he takes a piece, when he is taken, on a mo, at the end. Goguryeo speaks the old words (folk, kin, oath, foe); Gesomun says Goguryeo, never Goryeo. Keep the lines few, and list every one in your report as a draft for the author.
 
 Throw with the `toss` clip and set pieces with `place`.

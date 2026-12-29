@@ -46,4 +46,4 @@ The curse blooms (laugh, cry, fight, flame, ruin) and the rule that ruin must be
 
 - This is the quiet game. No timer on screen while playing, no fail state, soft sound. The pleasure is rows coming into bloom.
 - The work must be legible: a bed shows by its look what it needs next (dry soil, a seed mound, a dark wet patch, weeds, a bud, a bloom), with a small mark over it from far zoom.
-- Bari and the dead children: plain and tender, never cute. Read the `bari` entry in `src/lib/people.ts` before writing her a line; list any line you write as a draft for the author.
+- Bari and the dead children: plain and tender, never cute. Read the `bari` entry in `worlds/king-for-all/wiki/entries` before writing her a line; list any line you write as a draft for the author.

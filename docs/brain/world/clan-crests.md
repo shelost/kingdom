@@ -24,13 +24,13 @@ If a new house is added, give it the frame of its land.
 ## Labels
 
 - **Every crest is INVENTION.** No house of the Three Kingdoms is known to have had a crest. Teach none of this as history. The wiki calls it "the chronicle's crest".
-- **What each motif follows is RECORD, LEGEND or READING**, said in the table below and in each house's `crestNote` in `people.ts`.
+- **What each motif follows is RECORD, LEGEND or READING**, said in the table below and in each house's `crestNote` in `worlds/king-for-all/wiki/entries`.
 - **The modern crests are recent.** Modern Korean clan crests are widely said online to date from the early 1900s and to follow Japanese *kamon* (the claim comes from forum posts, not from a study, and the other view in the same threads is that some are older). Only the outline of two of them (Gyeongju Kim and Gimhae Kim) is borrowed, by Heewon's choice; their emblems and the other houses' are drawn from Silla objects and the village names of the founding legend, from Gaya, and from Goguryeo.
 - **Mark a surviving surname as living.** Kim, Lee, Choi, Jeong, Son, Bae, Seol, Go, Yeon, Buyeo and several of the Baekje eight survive today. Gwishil has no Korean lineage.
 
 ## The roundel (`scripts/clan-mon.mjs` → `static/crests/clans/<slug>.svg` + `.png`, 640 px)
 
-The eight Baekje roundels, and the simpler cousin of the great crests in [`baekje-clan-crests.md`](baekje-clan-crests.md). The eight Great Clans: one bold motif on a dark field in one metal colour, a thin rim, a ring of the house's characters from Stele (`scripts/baekje-clan-glyphs.json`), and a faint samtaegeuk (삼태극) ground. No curls, no sheared strokes, no seal or banner. The samtaegeuk stays the chronicle's own device (LEGEND / INVENTION; see the other note). `static/crests/clans/sheet.png` shows all twenty. The great Baekje crests stay in `static/crests/baekje-clans/`; the eight Baekje clan profiles show them too, as a "Great crest" row under the simple crest (`greatCrest` in `people.ts`).
+The eight Baekje roundels, and the simpler cousin of the great crests in [`baekje-clan-crests.md`](baekje-clan-crests.md). The eight Great Clans: one bold motif on a dark field in one metal colour, a thin rim, a ring of the house's characters from Stele (`scripts/baekje-clan-glyphs.json`), and a faint samtaegeuk (삼태극) ground. No curls, no sheared strokes, no seal or banner. The samtaegeuk stays the chronicle's own device (LEGEND / INVENTION; see the other note). `static/crests/clans/sheet.png` shows all twenty. The great Baekje crests stay in `static/crests/baekje-clans/`; the eight Baekje clan profiles show them too, as a "Great crest" row under the simple crest (`greatCrest` in `worlds/king-for-all/wiki/entries`).
 
 ## The twenty
 
@@ -61,7 +61,7 @@ The eight Baekje roundels, and the simpler cousin of the great crests in [`baekj
 
 ## Where they show
 
-- **Wiki.** `crest` on each `clan-*` entry in `src/lib/people.ts`, plus `crestNote` and `crestNoteKo` (the "Crest" row in the clan infobox, which says what the crest follows and that it is invented). A member's profile (Minister Satek, Yushin) shows the crests of their houses under their portrait, after any organisation seals, up to three.
+- **Wiki.** `crest` on each `clan-*` entry in `worlds/king-for-all/wiki/entries`, plus `crestNote` and `crestNoteKo` (the "Crest" row in the clan infobox, which says what the crest follows and that it is invented). A member's profile (Minister Satek, Yushin) shows the crests of their houses under their portrait, after any organisation seals, up to three.
 - **Story.** Each house has a "House" card (`kind: 'term'`, `tab: 'clan'`, `image` the crest) at the point it enters the story: the Eight Great Clans (Buyeo, then the eight) in *Eight Great Clans*; the six village houses on the ridge in *Park Hyukgosé*; Gyeongju Kim in *Alji*; Geumgwan Kim in *Suro*; Yeon in *Jumong* at Tabal's hall and Go where he takes the name; Gwishil in *King Pungjang*.
 
 ## Weakest drawings

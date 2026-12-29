@@ -17,7 +17,7 @@ Every new still is **2:1 horizontal** unless the user names another shape (album
 
 ## Visual canon (source of truth — run it before every prompt)
 
-Per-character and per-place visual facts live in **`src/lib/data/visual-canon.json`**: look, dress, demeanor, how they carry and fight, their horse by year, era changes, and a never-list. Plus armor kits, animals (`obj_*` boards) and place DNA. The builder **`scripts/visual-canon.mjs`** merges that with what already lives elsewhere — portrait-by-year, binyeo and object boards from `people.ts`, the character hex, sword tagline and pommel from `swords.ts`, place boards from `places.ts` — and prints refs plus a `CANON —` text block.
+Per-character and per-place visual facts live in **`src/lib/data/visual-canon.json`**: look, dress, demeanor, how they carry and fight, their horse by year, era changes, and a never-list. Plus armor kits, animals (`obj_*` boards) and place DNA. The builder **`scripts/visual-canon.mjs`** merges that with what already lives elsewhere — portrait-by-year, binyeo and object boards from `worlds/king-for-all/wiki/entries`, the character hex, sword tagline and pommel from `swords.ts`, place boards from `places.ts` — and prints refs plus a `CANON —` text block.
 
 - `node scripts/visual-canon.mjs --year 660 --battle gyebek yushin place:hwangsan` → attach every printed ref, paste the text into the GenerateImage `description` (before the house suffix). `--battle` adds armor, sword, fighting and horse; `--sword` adds sword and fighting; `--mounted` adds the horse.
 - `scripts/.cache/add-image-slots.mjs` does this automatically for manifest items with `people` (year from the entry; `canon: { battle, sword, mounted, with: ['gomanari', 'place:hwangsan'] }`, or `canon: false`).
@@ -97,7 +97,7 @@ Both bodies count: male bodies (shoulders, back, chest, forearms, wet skin) are 
 
 ## Oracle pronouncement (glowing eyes)
 
-When the cavern goddesses **pronounce** (the hill speaking — not ordinary talk, not teasing), their **entire eyes** go solid glowing character color. The whole eye, not a highlight or a ring. Hexes from `CHARACTER_COLORS` in `src/lib/people.ts`:
+When the cavern goddesses **pronounce** (the hill speaking — not ordinary talk, not teasing), their **entire eyes** go solid glowing character color. The whole eye, not a highlight or a ring. Hexes from `CHARACTER_COLORS` in `worlds/king-for-all/wiki/entries`:
 
 - Narim `#3d9e52`
 - Hyullé `#2eb8c4`
@@ -113,7 +113,7 @@ Before they settle, the steam-cavern goddesses may appear as foxes, crones, or m
 
 ## Color symbolism (real light, not a glow aura)
 
-Read accents from `CHARACTER_COLORS` in `src/lib/people.ts`.
+Read accents from `CHARACTER_COLORS` in `worlds/king-for-all/wiki/entries`.
 
 **The hex is the color of real light in a dark scene** — key bounce, specular on silk/armor/wet stone, a lamp, a shaft, a reflection on a floor. Crushed blacks + one hard key; that key / catchlight / bounce **reads the hex**. It is not a body halo, not magic outline, not neon-painting the figure, not floating color fog standing in for the person.
 

@@ -1,16 +1,16 @@
 ---
 description: Voice and period rules for chronicle narration and dialogue — spoken scenes, not telegram captions
-globs: src/lib/data/story.json,src/lib/people.ts
+globs: src/lib/data/story.json,worlds/king-for-all/wiki/entries
 alwaysApply: true
 ---
 
 # Chronicle script voice
 
-Applies when editing `src/lib/data/story.json` or voice fields in `src/lib/people.ts` (`voice`, `firstLine`, `lastLine`, `quote`, `nature`). Do not flatten wit. Do not lecture the reader.
+Applies when editing `src/lib/data/story.json` or voice fields in `worlds/king-for-all/wiki/entries` (`voice`, `firstLine`, `lastLine`, `quote`, `nature`). Do not flatten wit. Do not lecture the reader.
 
-**This is a character story, not a history book.** The reader follows people: what they want, what they hide, what it costs. The reader does not care about king numbers, reign lengths, era names, administrative units, troop counts, fortress name strings, or hanja/Korean glosses in parentheses. Keep a fact only if a character feels it, wants it, risks it, or says it. Everything else goes to the wiki (`people.ts`, `places.ts`), not the page.
+**This is a character story, not a history book.** The reader follows people: what they want, what they hide, what it costs. The reader does not care about king numbers, reign lengths, era names, administrative units, troop counts, fortress name strings, or hanja/Korean glosses in parentheses. Keep a fact only if a character feels it, wants it, risks it, or says it. Everything else goes to the wiki (`worlds/king-for-all/wiki/entries`, `places.ts`), not the page.
 
-**Each speaker’s `voice` in `src/lib/people.ts` is the voice bible.** Read it for everyone who talks in a scene before you write their lines, and match its rhythm and Korean speech level. Where this file and a `voice` note disagree about a character, the note wins. Heewon’s handwritten passages stay word for word and outrank both.
+**Each speaker’s `voice` in `worlds/king-for-all/wiki/entries` is the voice bible.** Read it for everyone who talks in a scene before you write their lines, and match its rhythm and Korean speech level. Where this file and a `voice` note disagree about a character, the note wins. Heewon’s handwritten passages stay word for word and outrank both.
 
 ## Kingdom English
 
@@ -158,7 +158,7 @@ These break the rules above on purpose. Audits and rewrite passes leave them as 
 - Bidam’s Rebellion uses `kind: "day"` headers. Don’t flatten them into prose prefixes.
 - Flashbacks must use `kind: "flashback"`, except when most of an episode is the flashback (Bihyung): then the blocks stay top-level and each leap opens on a scene plate with `jump: { year, en: "X Years Later…", ko }` (the large year, the jump text beneath, the scene label as the place line), plus a `map` block when the place changes.
 - Dead characters must not speak in later years unless wrapped in flashback.
-- Ages in prose are derived from `people.ts` `born` + entry year.
+- Ages in prose are derived from `worlds/king-for-all/wiki/entries` `born` + entry year.
 
 ## Hwarang
 
@@ -173,7 +173,7 @@ Classes are yearly: First Class (제일기, 560), Class 51 (오십일기), Class
 - The same event is not told twice (narration + dialogue + quote).
 - No mystery box opened early (a reveal or myth explained before its own episode).
 - The narrator sounds like a person talking to the reader, not a record.
-- The speaker sounds like their `voice` note in `people.ts`, not like the chronicler (Kangrim excepted).
+- The speaker sounds like their `voice` note in `worlds/king-for-all/wiki/entries`, not like the chronicler (Kangrim excepted).
 - Talk sounds like a scene, not a caption and not a telegram.
 - Image `at` still matches if you rewrote the beat.
 

@@ -61,7 +61,7 @@ The other nations get the same treatment in [Regions today, mouths in the story]
 ## Where it shows
 
 - `.cursor/rules/story-script-style.mdc`: the rule for writers.
-- `voice` on Euija, Gyebek, the Satek and Yunbi elders, Gwangmo and Chunbok in `src/lib/people.ts`.
+- `voice` on Euija, Gyebek, the Satek and Yunbi elders, Gwangmo and Chunbok in `worlds/king-for-all/wiki/entries`.
 - Baekje scenes in `src/lib/data/story.json` and the Korean lines of the script.
 
 ## Sources

@@ -37,4 +37,4 @@ Sixteen pictures in `static/biyam/`, chosen by Heewon on 2026-12-04 as the look 
 | `13-bearded-lord-and-lady-night-teal.jpeg` | A bearded lord in a tall white cap sits with a lady in green, teal night light. | Low-key interior grade; jewellery as small sparks. |
 | `14-sketch-armoured-back-and-kneeling-elder.jpeg` | Line sketch with construction notes: an armoured warrior seen from behind, sword and scabbard straps marked, an old man kneeling. | How the straps, back plates and helmet crest are built. |
 | `15-sketch-elder-in-fur-with-staff.jpeg` | Line sketch: an old bearded chief in a fur cloak with a staff, armour on a stand behind him. | Line weight before the finish. |
-| `16-sona-arrow-hedgehog-glaive-teal.jpeg` | Sona at Adal fortress (675): a soldier full of arrows leaning on his glaive in teal fog, thorns blurred in front. | The benchmark mood. He is a character in `people.ts`. |
+| `16-sona-arrow-hedgehog-glaive-teal.jpeg` | Sona at Adal fortress (675): a soldier full of arrows leaning on his glaive in teal fog, thorns blurred in front. | The benchmark mood. He is a character in `worlds/king-for-all/wiki/entries`. |

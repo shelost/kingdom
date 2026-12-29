@@ -27,7 +27,7 @@ One ride of about ninety seconds, from the palace road to the river.
 
 ## People and place
 
-`makeActor('jumong')` with his crow-bow (dark recurve, red grip, red ribbons at the tips). Pursuers are Buyeo riders in white (`buyeo-white` is Buyeo dress in the hall; Buyeo wears white) led by `daeso`, whom the chronicle spells **Deso**. Read the `jumong`, `daeso`, `oi`, `mari`, `hyupbo`, `yuhwa` and `geumwa` entries in `src/lib/people.ts`: in the chronicle's telling the three friends split from Jumong in the pines before the river and he crosses alone. So the ride can open with four horses and end with one.
+`makeActor('jumong')` with his crow-bow (dark recurve, red grip, red ribbons at the tips). Pursuers are Buyeo riders in white (`buyeo-white` is Buyeo dress in the hall; Buyeo wears white) led by `daeso`, whom the chronicle spells **Deso**. Read the `jumong`, `daeso`, `oi`, `mari`, `hyupbo`, `yuhwa` and `geumwa` entries in `worlds/king-for-all/wiki/entries`: in the chronicle's telling the three friends split from Jumong in the pines before the river and he crosses alone. So the ride can open with four horses and end with one.
 
 The land is Buyeo: a wide northern plain, pine woods, then the river. No mountains of the south.
 

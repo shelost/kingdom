@@ -34,4 +34,4 @@ When Heewon states a lasting rule, or you decide something that the next agent w
    ```
 
 3. Keep it short, one subject per note. Say the rule, then **why**, then where it shows in the code.
-4. Update a note rather than writing a second one on the same subject. Names, dates and the cast stay in `src/lib/people.ts`; the brain holds the reasons and the rules that run between files.
+4. Update a note rather than writing a second one on the same subject. Names, dates and the cast stay in `worlds/king-for-all/wiki/entries`; the brain holds the reasons and the rules that run between files.

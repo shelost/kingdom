@@ -33,7 +33,7 @@ The research behind them, with every source and URL, is in the side-session note
 - MEASURED: Samyang-dong (236 round pit houses, raised stores, graves apart), Yongdam-dong, Sanjihang's Han and Wang Mang coins, horse bones at Jongdal-ri.
 - **LATER, never in a Three Kingdoms Tamla scene**: stone-walled houses with roped thatch, batdam field walls (about 1234), the teu raft (1530), divers with floats (1629), the Mongol horse ranches (1276), the stone grandfathers, orange groves. The repo's `nation-tamla` oranges and divers, and the `teu` boat, need this tag (for Heewon to decide).
 - RECORD, Goryeosa: the founders in the order Yang, Go, Bu. Making Go the first king follows a later Go clan text: a READING.
-- The stage's Tamla folk dress is white jackets; the record's shaved heads and leather are not yet drawn. A dress change belongs to whoever owns `people.ts`.
+- The stage's Tamla folk dress is white jackets; the record's shaved heads and leather are not yet drawn. A dress change belongs to whoever owns `worlds/king-for-all/wiki/entries`.
 
 ## The harbour, the granaries, the market
 

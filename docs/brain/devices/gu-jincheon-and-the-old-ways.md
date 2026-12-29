@@ -39,4 +39,4 @@ Gu starts convinced that tools serve everyone. By Chang'an he has learned they s
 - A scene where Gu is put in front of **both** clergy at once, over the thousand-pace crossbow: the real Death Star meeting. It fits the Royal Secretariat entry (651) or a council before the Baekje campaign.
 - A scene of Gu in Chang'an with the Tang court's own priests (Daoist), where the empire's version of "the Force" is the Emperor.
 - **Euija's** thousand-year warning, which belongs in the same argument (see the worldview note).
-- A native-speaker read of the Korean in all three new scenes. The mudang's 반말 and Gu's 하오체 are written to the voice notes in `people.ts`; no one has read them aloud.
+- A native-speaker read of the Korean in all three new scenes. The mudang's 반말 and Gu's 하오체 are written to the voice notes in `worlds/king-for-all/wiki/entries`; no one has read them aloud.

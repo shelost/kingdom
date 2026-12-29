@@ -91,7 +91,7 @@ export function openWorld(dir: string) {
 	};
 
 	/** A page as the app sees it: its settings travel apart, in `wiki/by/<key>`. */
-	const page = ({ meta: _meta, ...rest }: WorldRecord): Record<string, Json> => rest;
+	const page = ({ meta: _meta, ...rest }: WorldRecord): Record<string, Json> => ({ ...rest, aliases: rest.aliases ?? [] });
 
 	const by = (key: string) => {
 		const out: Record<string, Json> = {};
@@ -129,7 +129,8 @@ export function openWorld(dir: string) {
 		by,
 		detail,
 		places: () =>
-			collection('map/places').map(({ record: { wiki, ...place } }) => {
+			collection('map/places').map(({ record: { wiki, ...rest } }) => {
+				const place: Record<string, Json> = { ...rest, aliases: rest.aliases ?? [] };
 				if (!wiki) return place;
 				const { meta: _meta, ...adds } = wiki;
 				return Object.keys(adds).length ? { ...place, wiki: adds } : place;

@@ -23,7 +23,7 @@ order: 20
 
 Moved to [image-preferences.md](image-preferences.md) on 2026-12-14, at Heewon's word: it is a working note for whoever makes pictures, not something for the gallery page.
 
-Titles in `concept.json` use the house names from `src/lib/people.ts` (Sunduk, Euija, Gyebek, the White River, the Second Emperor), whatever the Midjourney prompt called them.
+Titles in `concept.json` use the house names from `worlds/king-for-all/wiki/entries` (Sunduk, Euija, Gyebek, the White River, the Second Emperor), whatever the Midjourney prompt called them.
 
 ## Grades and removals
 
@@ -52,7 +52,7 @@ CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages
 
 ## Labels come from the prompt
 
-CANON (Heewon, 2026-12-16): the title and the person of a picture come from the prompt that made it, since the prompt says who everyone is. Do not title a picture from what it looks like when the prompt is known. Use the house names from `src/lib/people.ts` (the Blue Dragon for Li Shiji, Ulchi Munduk, the Eastern Empress, Queen Hu, Seorabeol for Gyeongju). The `subject` line still describes what is in the frame.
+CANON (Heewon, 2026-12-16): the title and the person of a picture come from the prompt that made it, since the prompt says who everyone is. Do not title a picture from what it looks like when the prompt is known. Use the house names from `worlds/king-for-all/wiki/entries` (the Blue Dragon for Li Shiji, Ulchi Munduk, the Eastern Empress, Queen Hu, Seorabeol for Gyeongju). The `subject` line still describes what is in the frame.
 
 The 93 likes of 2026-12-16 were labelled this way from the Midjourney thread's list. Two of them have no age yet (`royal-funeral-seorabeol-01`, `autumn-bluff-seorabeol-01`): the prompt does not say when.
 
@@ -90,7 +90,7 @@ CANON (Heewon, 2026-12-17): "the concept page itself should have a black backgro
 CANON (Heewon, 2026-12-17): the right-click (long-press) menu works on the live site too, and shows the full Midjourney prompt of a picture, copies it, or opens its job on midjourney.com. Grading and removing stay dev-only.
 
 - The prompts are `src/lib/data/concept-prompts.json`, by entry id, loaded only when asked for. Midjourney writes the prompt into every PNG it hands out (a `Description` text chunk), so `node scripts/concept-prompts.mjs <folders>` reads them back out of the downloads; `concept-import.mjs` keeps the prompt of every PNG it imports.
-- Labels must carry the specific context the prompt implies, not just its words: a prompt that says "the Goguryeo prince from the attached images" with the Princess of Nakrang is Hodong, so the title names Hodong (CANON, Heewon 2026-12-17). Use the story, `people.ts` and the image references to name who it is.
+- Labels must carry the specific context the prompt implies, not just its words: a prompt that says "the Goguryeo prince from the attached images" with the Princess of Nakrang is Hodong, so the title names Hodong (CANON, Heewon 2026-12-17). Use the story, `worlds/king-for-all/wiki/entries` and the image references to name who it is.
 ## The third batch: every like, read from the archive
 
 On 2026-12-17 an agent read the whole Midjourney archive through the signed-in site's own list (`/api/imagine`, which marks each liked image in `image_likes`) instead of a list kept by hand. 426 likes in all: the 206 already in `concept.json`, 217 new ones from December 2026, and three older ones that have nothing to do with the story (doodle borders, a webtoon thumbnail), left out. The 217 were labelled from their prompts and uploaded to the bucket; their prompts went into `concept-prompts.json` from the same list.
@@ -188,7 +188,7 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
   - Bul hurling the river of flame on `bul-flings-the-river-of-flame-01`
   - Uré in the thunderhead on `ure-hurls-the-thunderbolt-01`
   - Byurak in the crown of lightning on `byurak-crown-of-lightning-01`
-- **CANON (Heewon, 2026-12-22): Bí is a man.** `people.ts` (`usa`), the wiki note and the attire-hall figure now say so. The Midjourney stills, the clips and the character sheet `ch_rain_sage.png` still draw a woman; they stay on the wall as studies until he is drawn again. New prompts for Bí must ask for a man.
+- **CANON (Heewon, 2026-12-22): Bí is a man.** `worlds/king-for-all/wiki/entries` (`usa`), the wiki note and the attire-hall figure now say so. The Midjourney stills, the clips and the character sheet `ch_rain_sage.png` still draw a woman; they stay on the wall as studies until he is drawn again. New prompts for Bí must ask for a man.
 
 ## Likes read straight from Midjourney (2026-12-22, evening)
 

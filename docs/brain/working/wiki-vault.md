@@ -13,7 +13,7 @@ Heewon's words: interactions between characters and items and places should have
 
 ## Why
 
-The facts about one entry were spread across `people.ts`, the visual canon, the sword list and the story. An agent writing a scene at Hwangsan had to find Gyebek, his blade, his horse, the field and his bond with Yushin in five places. Now each is one note, and the notes point at each other.
+The facts about one entry were spread across `worlds/king-for-all/wiki/entries`, the visual canon, the sword list and the story. An agent writing a scene at Hwangsan had to find Gyebek, his blade, his horse, the field and his bond with Yushin in five places. Now each is one note, and the notes point at each other.
 
 Heewon also sees this as the template for Ovid: each entity an agent with its own rules, memory and relationships. So the format is general and written down in `docs/wiki/README.md`; nothing in it is specific to the Samhan.
 
@@ -22,4 +22,4 @@ Heewon also sees this as the template for Ovid: each entity an agent with its ow
 - The upper part of a note is built by `scripts/wiki-notes.mjs` from the profiles, the visual canon and the story's cast lists, and so is `src/lib/data/wiki-graph.json`. Change the source and run the script; `--check` fails when a note is stale.
 - `## Rules` and `## With others` are hand-written and survive rebuilds. A `[[link]]` written there joins the graph.
 - A character's drawing and fighting rules stay in `docs/characters/<id>.md` (see [A rules file for every character](character-rules.md)); the wiki note links to it.
-- Run the script whenever `people.ts` or the story's cast changes, and commit the notes with the change.
+- Run the script whenever `worlds/king-for-all/wiki/entries` or the story's cast changes, and commit the notes with the change.

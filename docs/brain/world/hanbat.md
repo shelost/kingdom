@@ -17,5 +17,5 @@ order: 12
 
 **Where it shows:**
 - **Places:** `usul`, `gyejoksan` and `yuseong` in `places.ts` and `mapFeatures.ts`.
-- **People:** Gyebek's and `clan-ahn`'s arcs in `people.ts`.
+- **People:** Gyebek's and `clan-ahn`'s arcs in `worlds/king-for-all/wiki/entries`.
 - **Map:** the `bj-ahn` district in `src/lib/districts.ts`.

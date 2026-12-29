@@ -14,4 +14,4 @@ eyebrow: Who may be written in love, and how it is written
 - A new age does not bring an old scene back. The passages rewritten on 2026-12-23 stay free of body talk.
 - Pictures of the old scenes came off the episodes. The files are kept, but they do not go back on a page.
 
-**Where it shows.** `src/lib/data/story.json`, `src/lib/people.ts` and `src/lib/relations.ts`.
+**Where it shows.** `src/lib/data/story.json`, `worlds/king-for-all/wiki/entries` and `src/lib/relations.ts`.

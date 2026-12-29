@@ -9,7 +9,7 @@ order: 23
 
 ## Where it lives
 
-- **Mandarin:** `chinese` on `Person` in `src/lib/people.ts` (type `SpokenName`). It shows as the "Mandarin" row under the name on the wiki profile, and searches by Latin (with or without tone marks) and Hangul. Banner names have a `title` layer: 白虎 / Bái Hǔ / 바이후 beside Xue Rengui, 赤龍 beside the Red Dragon, and so on. Heewon's Hangul spelling follows the sound (쉬에런구이), not the official Korean rule (쉐런구이).
+- **Mandarin:** `chinese` on `Person` in `worlds/king-for-all/wiki/entries` (type `SpokenName`). It shows as the "Mandarin" row under the name on the wiki profile, and searches by Latin (with or without tone marks) and Hangul. Banner names have a `title` layer: 白虎 / Bái Hǔ / 바이후 beside Xue Rengui, 赤龍 beside the Red Dragon, and so on. Heewon's Hangul spelling follows the sound (쉬에런구이), not the official Korean rule (쉐런구이).
 - **Old Turkic:** a row in the wiki's **Names** section, in the usual names format (`src/lib/personNames.ts`, see [names and their layers](names-and-their-layers.md)): kind `alias`, label "In Old Turkic", `origin: 'turkic'`, runes in `native`, Latin in `name`, Hangul in `korean`, `truth: 'reading'`. Heewon asked for it there on 2026-12-17, modelled on Kim Yongsu's entry. The Latin and Hangul forms and the runes are also aliases, so search finds them.
 
 ## Rules

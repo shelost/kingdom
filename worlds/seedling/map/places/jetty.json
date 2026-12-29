@@ -1,0 +1,9 @@
+{
+	"id": "jetty",
+	"name": "The jetty",
+	"x": 436,
+	"y": 322,
+	"kind": "harbor",
+	"side": "harbor",
+	"blurb": "Where the count is kept."
+}

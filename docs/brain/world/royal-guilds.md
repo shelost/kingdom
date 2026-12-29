@@ -25,5 +25,5 @@ order: 11
 
 **Where it shows.**
 - **3D stage:** `/stage?site=gongbang` (`src/lib/stage/build/gongbang.ts`).
-- **People:** the guild orgs and masters in `people.ts`.
+- **People:** the guild orgs and masters in `worlds/king-for-all/wiki/entries`.
 - **Stories:** the forge scene of 660 in the Gyebek episode.

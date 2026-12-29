@@ -1,0 +1,13 @@
+{
+	"ovid": 1,
+	"id": "seedling",
+	"name": "Seedling",
+	"story": "The Lamp at Low Harbor",
+	"languages": [
+		"en"
+	],
+	"parts": {
+		"wiki": "Six pages",
+		"map": "Two places"
+	}
+}

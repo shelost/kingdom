@@ -44,4 +44,4 @@ Which realm a god belongs to also decides what they wear (see [Gods dress by rea
 
 ## Where it lives
 
-Names, dates and the cast are in `src/lib/people.ts`; this note and the rule file `.cursor/rules/worldbuilding.mdc` give the layout. If a wiki entry and this note disagree, the wiki entry wins and this note should be corrected.
+Names, dates and the cast are in `worlds/king-for-all/wiki/entries`; this note and the rule file `.cursor/rules/worldbuilding.mdc` give the layout. If a wiki entry and this note disagree, the wiki entry wins and this note should be corrected.

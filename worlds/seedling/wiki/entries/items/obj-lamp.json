@@ -1,0 +1,10 @@
+{
+	"id": "obj-lamp",
+	"name": "The Low Harbor lamp",
+	"entity": "relic",
+	"kingdom": "harbor",
+	"owners": [
+		"wren"
+	],
+	"tagline": "Whale oil, a brass hood, and a crack that throws one long finger of light."
+}

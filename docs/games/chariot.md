@@ -27,7 +27,7 @@ One sky: the stage's own Sky Palace (`await loadSite(ctx, 'skypalace', { year: 6
 
 ## People and place
 
-`makeActor('haemosu')` stands in the car with the reins. The chronicle fixes the chariot (see `haemosu` in `src/lib/people.ts`): a **gold sun-chariot with two spoked wheels, an open floor, a curved rail and a yoke, drawn by five dragons, jade, azure, crimson, gold and white**. The same vehicle forever. The stage's first sketch of it is `dragonChariot` in `src/lib/stage/build/realms.ts` (all gold, bodies made of spheres); build the real one here in `chariot.ts`: five long bodies that swim through the air in a wave, heads with horns and whiskers, each its own colour, traces to the yoke. This model goes back to the stage afterwards, so keep it free of game rules.
+`makeActor('haemosu')` stands in the car with the reins. The chronicle fixes the chariot (see `haemosu` in `worlds/king-for-all/wiki/entries`): a **gold sun-chariot with two spoked wheels, an open floor, a curved rail and a yoke, drawn by five dragons, jade, azure, crimson, gold and white**. The same vehicle forever. The stage's first sketch of it is `dragonChariot` in `src/lib/stage/build/realms.ts` (all gold, bodies made of spheres); build the real one here in `chariot.ts`: five long bodies that swim through the air in a wave, heads with horns and whiskers, each its own colour, traces to the yoke. This model goes back to the stage afterwards, so keep it free of game rules.
 
 Heaven sits on white: white cloud, pale gold light (`daylight(ctx, 'heaven')`, then the site's own). The palace the site calls the Sky Lord's stands on its isle as a place; nobody is seen there and nothing is said of who keeps it.
 

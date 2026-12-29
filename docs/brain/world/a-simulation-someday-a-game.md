@@ -11,7 +11,7 @@ This is a direction, not a plan. Nothing is being built toward a game now, and n
 
 **Why it matters now.** The six layers ([the six layers](six-layers.md)) already say a living world has myth, faith, politics, technology, arms and money all moving every year. A simulation is the same idea made to run: each layer has its own state, its own actors and its own causes, and a year of the world is what they do to one another. So:
 
-- **Keep data separate from drawing.** Who holds a place in a year, what it grows, who marches, which faith gathers: these are facts in data (`src/lib/people.ts`, `story.json`, the map's layers), and a scene or a view reads them. A fact that lives only inside a drawing cannot be simulated.
+- **Keep data separate from drawing.** Who holds a place in a year, what it grows, who marches, which faith gathers: these are facts in data (`worlds/king-for-all/wiki/entries`, `story.json`, the map's layers), and a scene or a view reads them. A fact that lives only inside a drawing cannot be simulated.
 - **Prefer causes to captions.** When a layer is added (the population, the forts, the sea roads), ask what it would let one layer do to another: grain feeds a march, a march takes a fort, a fort turns a border. Write the link down even if nothing runs it yet.
 - **Mark what is record and what is invention**, as everywhere (the three labels in `docs/brain/index.md`). A simulation needs numbers, and the numbers must not pass for history: the map's 20,000-per-figure and each fort's rank are drawing choices unless a note says otherwise.
 - **Real places and real ground.** The real-surroundings work ([real surroundings](real-surroundings-on-the-stage.md)) is groundwork a game would stand on: real distances, rivers and passes decide marches.

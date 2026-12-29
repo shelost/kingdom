@@ -30,7 +30,7 @@ As Samhan Arena: move W A S D or left thumb; cut J/Space; heavy K/F; guard L/E; 
 - Record (Samguk Sagi, annals of King Yeongnyu for 642 and the biography of Gesomun; the Tang histories agree): the ministers and the king plotted to kill him; he heard, mustered his troops as if for a review, laid a banquet south of the fortress, invited the ministers and killed them, more than a hundred; then went to the palace, killed the king, set the king's nephew on the throne (King Bojang) and took the office of mangniji himself. The same biography says he wore five swords.
 - Ours: the fight with the guards as played, the sparing of the Gukmu, and the prayer at Jumong's cavern that the chronicle sets after it.
 
-Check the names against `src/lib/people.ts` (`gesomun`, `yeongnyu`, `bojang`, `gukmu`).
+Check the names against `worlds/king-for-all/wiki/entries` (`gesomun`, `yeongnyu`, `bojang`, `gukmu`).
 
 ## Reuse
 

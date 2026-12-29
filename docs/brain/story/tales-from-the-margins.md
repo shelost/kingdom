@@ -55,7 +55,7 @@ A tie-in must not make a Goguryeo man a copy of Yeon Gesomun or the Lord of Ansi
 
 ## Tales found, and whether the chronicle has them
 
-Checked against `story.json`, `people.ts` and `docs/` on 2026-12-13. Search the chronicle again before starting any of these; it grows daily.
+Checked against `story.json`, `worlds/king-for-all/wiki/entries` and `docs/` on 2026-12-13. Search the chronicle again before starting any of these; it grows daily.
 
 **Already told in the chronicle, so not candidates:** Hodong and Nakrang's drum (the Jamyeonggo), Dohwa and Bihyeong (Bihyung and Kim Yongsu), Seok Talhae and Suro's duel, Heo Hwang-ok, Park Jesang, Gwanchang, Daemusin.
 

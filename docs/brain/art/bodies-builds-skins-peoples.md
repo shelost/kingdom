@@ -42,7 +42,7 @@ All of it is **INVENTION** on a present-day model (MakeHuman, CC0). No record sa
 - **RECORD**: glass and metalwork from the far west lie in Silla's royal tombs; the stone guardians of Gwaereung (late 8th century) have the faces of men from the west.
 - **Legend**: the Persian epic Kushnama sends Prince Abtin to refuge in "Basila", which some read as Silla.
 - **RECORD**: the Tang called the Eastern Roman empire Fulin (拂菻); the mural of guest envoys in the tomb of the Tang prince Li Xian (706) shows three foreign envoys, generally read as an Eastern Roman, a man of Silla and a man of a north-eastern people. No Westerner is in the cast yet.
-- The cast has the first two: `heohwangok` and `persian-envoy` in `src/lib/people.ts`. Neither is dressed on these bodies yet.
+- The cast has the first two: `heohwangok` and `persian-envoy` in `worlds/king-for-all/wiki/entries`. Neither is dressed on these bodies yet.
 
 **How they are made (INVENTION):** MakeHuman has three broad measures of a people and no more (it names them Asian, Caucasian and African). Each people is a mix of those that we chose, with a face table of its own in place of the Korean one (`PEOPLES` in the Blender script): Indian is half Caucasian and a quarter each of the others, with a straight full-tipped nose, full lips and large eyes; Persian is nine tenths Caucasian, with a long high curved nose, a brow over deep-set eyes, a strong chin and a long head (장두형); the Westerner is wholly Caucasian, with the long head, a long straight nose, a heavy brow and a long chin. Each is kept in the man's and the woman's file as one more shape, so any height and any build go with it.
 

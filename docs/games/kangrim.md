@@ -27,7 +27,7 @@ The first level only, **The Three Hans**, two to three minutes long, with everyt
 
 `makeActor('kangrim')` seen from the side, in the hall's dress with the red cord. The Three Hans are the living world in full colour: thatched roofs, rice terraces, a river, pines, a mountain pass, the sea behind. Three layers of distance moving at different speeds give the depth. Later levels reach the Dead, which sits on black; not yet.
 
-Read the `kangrim` and `haewonmek` entries in `src/lib/people.ts` and the captions in `kangrimRoad.ts` for the tone: grave, dry, a man doing a hard errand. The road ghosts are not comic monsters.
+Read the `kangrim` and `haewonmek` entries in `worlds/king-for-all/wiki/entries` and the captions in `kangrimRoad.ts` for the tone: grave, dry, a man doing a hard errand. The road ghosts are not comic monsters.
 
 ## Basis: legend
 

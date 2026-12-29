@@ -1,12 +1,12 @@
 # Character rules
 
-One file per character, named by the character's id in `src/lib/people.ts` (`gyebek.md`, `yushin.md`). Each says what must always hold when that character is written or drawn: weapon and how it is held, fighting style, steed, armour, dress and colours, marks, what changes by year, and what never appears.
+One file per character, named by the character's id in `worlds/king-for-all/wiki/entries` (`gyebek.md`, `yushin.md`). Each says what must always hold when that character is written or drawn: weapon and how it is held, fighting style, steed, armour, dress and colours, marks, what changes by year, and what never appears.
 
 **Read a character's file before you write a scene with them or prompt a picture of them.**
 
 ## Two parts
 
-1. **Everything above `## Also holds` is built**, by `scripts/character-rules.mjs`, from lore already set in the repo: `src/lib/data/visual-canon.json` (look, dress, manner, carry, fighting, horse, eras, never), `src/lib/swords.ts` (the named blades) and `src/lib/people.ts` (name, kingdom, the `blade` line, the colour). Do not edit it by hand. Change the fact at its source, then run:
+1. **Everything above `## Also holds` is built**, by `scripts/character-rules.mjs`, from lore already set in the repo: `src/lib/data/visual-canon.json` (look, dress, manner, carry, fighting, horse, eras, never), `src/lib/swords.ts` (the named blades) and `worlds/king-for-all/wiki/entries` (name, kingdom, the `blade` line, the colour). Do not edit it by hand. Change the fact at its source, then run:
 
    ```
    node scripts/character-rules.mjs

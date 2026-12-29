@@ -14,4 +14,4 @@ order: 8
 - **Voice:** deep, slow, 하오체, short sentences with silences. Never cruel, never kind on purpose.
 - **He is a mir**: four claws, a yeouiju in his mouth, and an imugi once ([Mir and lung](../world/dragons-are-mir.md)). **CANON** (Heewon, 2026-12-23).
 - **He is one dragon in two episodes.** The dragon Gyebek meets in *Prince Euija* is the one Su Dingfang hooks out of the river in *Buyeo Euija*. The page of *Buyeo Euija* never says his name.
-- Where it shows: `people.ts` (no portrait yet, only a name), `personNames.ts`, `godRanks.ts`, and `story.json` ("Prince Euija"). The entry keeps its old id, `suhoryong`, so links and addresses still work; the id is never shown.
+- Where it shows: `worlds/king-for-all/wiki/entries` (no portrait yet, only a name), `personNames.ts`, `godRanks.ts`, and `story.json` ("Prince Euija"). The entry keeps its old id, `suhoryong`, so links and addresses still work; the id is never shown.

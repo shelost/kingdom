@@ -9,7 +9,7 @@
  *
  * Each note has two parts (docs/wiki/README.md says more):
  *
- *   1. Everything above "## Rules" is built here from src/lib/people.ts (the profiles, families,
+ *   1. Everything above "## Rules" is built here from the world's wiki (the profiles, families,
  *      groups, places, owners, bonds), src/lib/data/visual-canon.json (how places, rooms, animals
  *      and objects always look) and the story facts (which episodes name the entry). Never edit it
  *      by hand: change the source and run this again.

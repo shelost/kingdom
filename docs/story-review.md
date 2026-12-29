@@ -140,7 +140,7 @@ Scene by scene, much of it is already publishable. Examples: King Mu at the slui
   Label each speaker by the name they hold at that moment.
 - **Garbled sentences** to fix: EP29 "Sui locks", EP33 Euija's opening, EP53 "the man this ship wants killed", EP79 "the whole the Eastern court", EP100 "After they have lost the horses".
 
-### 7. Continuity (one pass with `src/lib/people.ts` as the source)
+### 7. Continuity (one pass with `worlds/king-for-all/wiki/entries` as the source)
 - **Ages and counts:**
   - Euija 30 or 32, with sons of 17 and 16.
   - Muryuk, a carried child in 532 who is 55 at Seohyun's birth.

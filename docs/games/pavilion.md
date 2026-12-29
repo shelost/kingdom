@@ -17,7 +17,7 @@ The islet and its three banks, on the stage's own model (`await loadSite(ctx, 't
   - the Dead: Daebyul, Yumla, Bari, Gusamsin (`gusamsin`), Kangrim, Haewonmek, `taripa`, `hyuniong`;
   - the Flower Field: Hallakgungi, `saradoryeong`.
   Use every one the hall of dress has (`castAll()`); who stands by whom follows the hall's rows (the Dragon King by the Rabbit King, Habek by his daughters, Samsin by the mountain goddesses).
-- **Meeting a god.** Walk up and greet them: they turn, and say one line. The line is the `quote` or `firstLine` already written for them in `src/lib/people.ts`; do not write new speech for a god where one exists. A greeting, once given, is kept: the HUD counts them.
+- **Meeting a god.** Walk up and greet them: they turn, and say one line. The line is the `quote` or `firstLine` already written for them in `worlds/king-for-all/wiki/entries`; do not write new speech for a god where one exists. A greeting, once given, is kept: the HUD counts them.
 - **Manners.** Bow, sit, and raise a hand in greeting, on three buttons; servants near you answer in kind. Bowing to a god before speaking gets a warmer nod. Nothing else is scored.
 - **Leaving.** A **Leave** action ends the visit with the tally of greetings. Greeting everyone ends it too. There is no loss.
 

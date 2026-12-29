@@ -48,7 +48,7 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 - **The style canon is binding.** `.cursor/rules/worldbuilding.mdc` (cosmos, faiths, what not to spend early), `story-script-style.mdc` (prose and voices), `chronicle-image-style.mdc` (stills), and the others. Visual facts per person and place come from `src/lib/data/visual-canon.json` through `scripts/visual-canon.mjs`.
 - **Each wiki entry has a note.** `docs/wiki/<shelf>/<id>.md` holds one entry's facts, its hand-kept rules and how it meets the others, with `[[id]]` links to them (an Obsidian vault; the graph is at `/wiki/graph`). Load the notes a scene touches. `docs/wiki/README.md` says how they are built and kept.
 - **Each character has a rules file.** Before writing or drawing someone, read `docs/characters/<id>.md`: weapon and grip, fighting style, steed, armour, colours, marks, and what never appears. `docs/characters/README.md` says how the files are kept.
-- **Names, dates and the cast** live in `src/lib/people.ts`. The story lives in `src/lib/data/story.json`.
+- **Names, dates and the cast** live in `worlds/king-for-all/wiki/entries`. The story lives in `src/lib/data/story.json`.
 - **Musok is never a leftover.** Musok and Buddhism are both living faiths through the wars (see the worldbuilding rule).
 - **Mark what is real.** Readers will learn history from this. Keep clear, in the wiki and in your own work, what is record (Samguk Sagi, Samguk Yusa), what is legend, and what is invention.
 - **Heat has a place.** Explicit material sits behind the Intimate toggle. The default experience stays something you could show anyone.
@@ -61,7 +61,7 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 
 - **Before you work**, open `docs/brain/index.md` and the folder for what you are touching.
 - **When Heewon states a lasting rule or fact, or you decide something the next agent would have to guess**, add or update a note in `docs/brain/` in the same commit. `docs/brain/index.md` says how, and marks each claim CANON, RECORD or INVENTION.
-- Names, dates and the cast stay in `src/lib/people.ts`; the brain keeps the rules and the why.
+- Names, dates and the cast stay in `worlds/king-for-all/wiki/entries`; the brain keeps the rules and the why.
 
 ## Working in the repo
 

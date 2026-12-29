@@ -1,0 +1,12 @@
+{
+	"nations": {
+		"harbor": {
+			"label": "Low Harbor",
+			"color": "#2f7f86",
+			"page": "nation-harbor"
+		}
+	},
+	"nationChips": [
+		"harbor"
+	]
+}

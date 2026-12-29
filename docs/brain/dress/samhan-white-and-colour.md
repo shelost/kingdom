@@ -33,4 +33,4 @@ A crowd of farmers, porters, servants and townsfolk should read as a field of so
 
 - `src/lib/data/visual-canon.json`, under `costume.common`: the line every generated still receives about commoners.
 - The hall of dress: `silla-commoner` in `src/lib/stage/build/attireHall.ts`, in unbleached hemp (warmer than the bleached white of the court), and Buyeo's commoner beside Gumwa in red brocade and sable.
-- The Daeya garrison (`src/lib/people.ts`): yellow-sleeved men of the fourth head rank die on the wall while purple True Bone Pumsuk holds the fortress. Colour is census, not fashion.
+- The Daeya garrison (`worlds/king-for-all/wiki/entries`): yellow-sleeved men of the fourth head rank die on the wall while purple True Bone Pumsuk holds the fortress. Colour is census, not fashion.

@@ -9,7 +9,7 @@ order: 4
 
 ## The wiki is the only source
 
-Nothing about kin or membership is decided in the hall. Groups come from each person's `groups`, kin from each person's `family` rows in `src/lib/people.ts` (`src/lib/stage/build/hallKin.ts` reads them). To add someone to a tree, add the row to the wiki; the floor follows.
+Nothing about kin or membership is decided in the hall. Groups come from each person's `groups`, kin from each person's `family` rows in `worlds/king-for-all/wiki/entries` (`src/lib/stage/build/hallKin.ts` reads them). To add someone to a tree, add the row to the wiki; the floor follows.
 
 A hall figure whose id is not its wiki id (대별왕 is `daebyul` in the hall and `daebyeol` in the wiki) is bridged in `WIKI` at the top of `hallKin.ts`. A new figure with a different id needs a line there, or it stands outside every tree.
 

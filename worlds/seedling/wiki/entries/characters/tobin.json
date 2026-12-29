@@ -1,0 +1,18 @@
+{
+	"id": "tobin",
+	"name": "Tobin Ossery",
+	"gender": "m",
+	"kingdom": "harbor",
+	"title": "Ferryman",
+	"born": 15,
+	"tagline": "Rows out when nobody else will.",
+	"family": [
+		{
+			"id": "wren",
+			"role": "Sister"
+		}
+	],
+	"meta": {
+		"hue": "#2f7f86"
+	}
+}

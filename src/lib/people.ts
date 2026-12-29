@@ -442,7 +442,7 @@ export interface Person {
 	/*
 	 * Profile prose — quote, first/last line, arc, lifeArc, nature, voice, events,
 	 * character, turns, object, ideologyNote — reaches the browser apart from the
-	 * rest (vite-plugin-people-detail.ts). A component that shows it waits for
+	 * rest (vite-plugin-world.ts). A component that shows it waits for
 	 * `peopleDetail.ready` ($lib/peopleDetailState.svelte); the server has it all.
 	 */
 	/** Defining line shown large on the profile panel — prefer actual chronicle dialogue. */

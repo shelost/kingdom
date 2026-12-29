@@ -30,7 +30,7 @@ order: 1
 
 ## Where it shows
 
-- Names and titles: `src/lib/people.ts` (`name`, `korean`, `hanja`, `rulerTitle`), the wiki's alias lists, `unnamedKo.ts`.
+- Names and titles: `worlds/king-for-all/wiki/entries` (`name`, `korean`, `hanja`, `rulerTitle`), the wiki's alias lists, `unnamedKo.ts`.
 - The culture shelf's origin labels and breadcrumbs, with no "shared" label: see [The culture shelf](culture-shelf.md).
 - The 3D halls' rows of feather caps, gorikal, white clothes and crowns, and the map's Samhan peoples and their territories.
 - The brain's dress and faith notes: [Samhan white and colour](../dress/samhan-white-and-colour.md), [Gods dress by realm](../dress/gods-by-realm.md).
