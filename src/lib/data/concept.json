@@ -18484,7 +18484,7 @@
 		"title": "Daebyul aims at the second sun",
 		"kind": "character",
 		"subject": "On a burnt peak, young Daebyul draws his horn bow straight up at one of the two suns",
-		"person": "daebyul",
+		"person": "daebyeol",
 		"era": "primordial",
 		"sub": "opening",
 		"episode": "Heaven–Earth King",
@@ -18493,7 +18493,7 @@
 			"founding"
 		],
 		"people": [
-			"daebyul"
+			"daebyeol"
 		],
 		"styles": [
 			"alex-ross"
@@ -19047,6 +19047,456 @@
 		],
 		"url": "https://cdn.midjourney.com/505a1505-a007-489a-b70a-a48bf8e0ddfc/0_1.png",
 		"local": "/concept/alex-ross/sunduk-and-yushin-the-last-night-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sobyul-aims-at-the-second-moon-01",
+		"title": "Sobyul aims at the second moon",
+		"kind": "character",
+		"subject": "High in the night sky, young Sobyul draws a red horn bow in front of the second moon",
+		"person": "sobyeol",
+		"era": "primordial",
+		"sub": "opening",
+		"episode": "Heaven–Earth King",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"people": [
+			"sobyeol"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/9d772114-58c7-44cb-b3d9-852992c7bb69/0_1.png",
+		"local": "/concept/alex-ross/sobyul-aims-at-the-second-moon-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sobyul-swaps-the-flowers-01",
+		"title": "Sobyul swaps the flowers",
+		"kind": "scene",
+		"subject": "While Daebyul sleeps beside one small lamp, Sobyul slides his brother’s blooming flower over to his own side",
+		"person": "sobyeol",
+		"era": "primordial",
+		"sub": "opening",
+		"episode": "Heaven–Earth King",
+		"themes": [
+			"gods",
+			"family"
+		],
+		"people": [
+			"sobyeol",
+			"daebyeol"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/80f35a11-1c4d-44c2-bde3-977c98b2f3a8/0_1.png",
+		"local": "/concept/alex-ross/sobyul-swaps-the-flowers-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "chunjiwang-holds-two-lights-01",
+		"title": "Chunjiwang holds two lights",
+		"kind": "character",
+		"subject": "In the dark before the world is settled, Chunjiwang weighs a small sun in one hand and a small moon in the other",
+		"person": "heavenearthking",
+		"era": "primordial",
+		"sub": "opening",
+		"episode": "Heaven–Earth King",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"people": [
+			"heavenearthking"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c766ee9b-42a5-4f7c-a794-9a3f48e8bb90/0_1.png",
+		"local": "/concept/alex-ross/chunjiwang-holds-two-lights-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "byurak-holds-the-bolt-01",
+		"title": "Byurak holds the bolt",
+		"kind": "character",
+		"subject": "Her hair blown wild, Byurak holds a white bolt of lightning across her body with both hands",
+		"person": "byeorak",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"byeorak"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/ba179ebd-b88d-417a-8bd3-c7ae4edaa384/0_2.png",
+		"local": "/concept/alex-ross/byurak-holds-the-bolt-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "baram-blows-the-shell-horn-01",
+		"title": "Baram blows the shell horn",
+		"kind": "character",
+		"subject": "The old lord of wind sounds a great white shell, and his sleeves stream out across the open sky",
+		"person": "pungbaek",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"pungbaek"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/b301bf52-8016-4882-9589-b99b2ecd1462/0_0.png",
+		"local": "/concept/alex-ross/baram-blows-the-shell-horn-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bi-tips-the-gourd-01",
+		"title": "Bí tips the gourd",
+		"kind": "character",
+		"subject": "Leaning out of the storm clouds, Bí empties one gourd dipper and it falls as a whole river of rain",
+		"person": "usa",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"usa"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/23861908-f434-493b-93b0-1f304d5b2cfe/0_1.png",
+		"local": "/concept/alex-ross/bi-tips-the-gourd-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gurum-wears-the-storm-01",
+		"title": "Gurum wears the storm",
+		"kind": "character",
+		"subject": "Gurum walks down out of the clouds with his staff, the storm hanging off his shoulders like a cloak",
+		"person": "unsa",
+		"era": "primordial",
+		"sub": "hwanung",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"unsa"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/88e3b347-918d-4913-b06c-37094e45b855/0_2.png",
+		"local": "/concept/alex-ross/gurum-wears-the-storm-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "mirhan-feeds-the-goldfish-01",
+		"title": "The Dragon King at his table",
+		"kind": "character",
+		"subject": "Under one round lamp at the bottom of the sea, the Dragon King holds out a dish and the goldfish come to it",
+		"person": "dragonking",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"people": [
+			"dragonking"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/da59ba6d-8369-499b-86f3-f19f631f0eff/0_2.png",
+		"local": "/concept/alex-ross/mirhan-feeds-the-goldfish-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "dragon-lady-rides-the-wave-01",
+		"title": "The Dragon Lady rides the wave",
+		"kind": "character",
+		"subject": "Laughing under a breaking green wave, the Dragon King’s daughter lifts her spear with a fish on the end of it",
+		"person": "yongnyeo",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"sea"
+		],
+		"people": [
+			"yongnyeo"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/797585a3-9c4a-4b82-909f-0e6eb0a9ee56/0_0.png",
+		"local": "/concept/alex-ross/dragon-lady-rides-the-wave-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "habek-points-from-the-river-01",
+		"title": "Habek rises from the river",
+		"kind": "character",
+		"subject": "Waist deep in the river at dusk, Habek points at someone on the bank who has made him angry",
+		"person": "habek",
+		"year": -59,
+		"era": "descent",
+		"sub": "north",
+		"themes": [
+			"gods",
+			"family"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"habek"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/8feefc73-6271-4146-9e73-bd7930de2061/0_0.png",
+		"local": "/concept/alex-ross/habek-points-from-the-river-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "haewonmek-reads-the-name-01",
+		"title": "Haewonmek at the door",
+		"kind": "character",
+		"subject": "In falling snow the reaper stands in an open gate, his face covered, holding up the red strip that calls the dead",
+		"person": "haewonmek",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"haewonmek"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/24d1cf67-8697-43a6-afd5-9700fa656102/0_1.png",
+		"local": "/concept/alex-ross/haewonmek-reads-the-name-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "mujangsung-holds-the-gate-01",
+		"title": "Mujangsung holds the gate",
+		"kind": "character",
+		"subject": "The keeper of the gate of the dead bars the way with his long blade held level in both hands",
+		"person": "mujangsung",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"mujangsung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/afb05501-dc40-4d12-8a6a-a9c00dc019fd/0_3.png",
+		"local": "/concept/alex-ross/mujangsung-holds-the-gate-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hyukgose-and-the-white-horse-01",
+		"title": "Hyukgosé and the white horse",
+		"kind": "character",
+		"subject": "At sunrise young Hyukgosé rests his forehead against the white horse that knelt beside his egg",
+		"person": "hyukgose",
+		"year": -49,
+		"era": "descent",
+		"sub": "silla",
+		"episode": "Park Hyukgosé",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"hyukgose"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/51ba0404-4bce-49ed-980f-0d71cb6b66ba/0_3.png",
+		"local": "/concept/alex-ross/hyukgose-and-the-white-horse-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "alyoung-and-the-chicken-dragon-01",
+		"title": "Alyoung and the chicken dragon",
+		"kind": "character",
+		"subject": "Beside the well, under the willow, Alyoung lays her hand on the beak of the dragon that brought her into the world",
+		"person": "alyoung",
+		"year": -49,
+		"era": "descent",
+		"sub": "silla",
+		"episode": "Park Hyukgosé",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"alyoung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/8c6b72dc-4e27-4d09-a073-0991d9e4ac85/0_2.png",
+		"local": "/concept/alex-ross/alyoung-and-the-chicken-dragon-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "narim-in-the-old-wood-01",
+		"title": "Narim in the old wood",
+		"kind": "character",
+		"subject": "Walking through the old forest, the goddess Narim reaches back to someone on the path behind her",
+		"person": "narim",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"narim"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c1655ca0-24eb-4c1b-b414-9ece8ad4897f/0_1.png",
+		"local": "/concept/alex-ross/narim-in-the-old-wood-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hyulle-lets-the-water-fall-01",
+		"title": "Hyullé lets the water fall",
+		"kind": "character",
+		"subject": "In the dark, Hyullé kneels and lets spring water run out of her cupped hands",
+		"person": "hyulle",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"hyulle"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/dccc3cd7-c560-4d35-9270-1b2f313e1671/0_0.png",
+		"local": "/concept/alex-ross/hyulle-lets-the-water-fall-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "golhwa-breathes-on-the-embers-01",
+		"title": "Golhwa breathes on the embers",
+		"kind": "character",
+		"subject": "Golhwa smiles over a handful of embers and blows, and the sparks light her face",
+		"person": "golhwa",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"golhwa"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/91c06846-c246-48eb-8022-ddb2750d641b/0_3.png",
+		"local": "/concept/alex-ross/golhwa-breathes-on-the-embers-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jachungbi-sows-the-five-grains-01",
+		"title": "Jachungbi sows the five grains",
+		"kind": "character",
+		"subject": "On the black fields of Tamla at sunset, Jachungbi throws the first seed with a full arm",
+		"person": "jacheongbi",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"jacheongbi"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/47c90103-a9f3-4902-9f76-2ca9764bc024/0_1.png",
+		"local": "/concept/alex-ross/jachungbi-sows-the-five-grains-01.jpg",
 		"ratio": 1.5,
 		"model": "Midjourney V9"
 	}
