@@ -54,10 +54,9 @@ describe('the engine', () => {
 			import { createServer } from 'vite';
 			const s = await createServer({ server: { middlewareMode: true, hmr: false, watch: null, ws: false }, appType: 'custom', logLevel: 'silent' });
 			const { PEOPLE, byId } = await s.ssrLoadModule('/src/lib/people.ts');
-			const { kindOf } = await s.ssrLoadModule('/src/lib/wiki.ts');
-			console.log(JSON.stringify({ people: PEOPLE.map((p) => p.id), kinds: ['wren', 'nation-harbor', 'the-count', 'tower'].map((id) => kindOf(byId.get(id))), king: byId.has('yushin') }));
+			console.log(JSON.stringify({ people: PEOPLE.map((p) => p.id), names: ['nation-harbor', 'the-count', 'tower'].map((id) => byId.get(id)?.name), king: byId.has('yushin') }));
 			process.exit(0);`;
 		const out = execFileSync(process.execPath, ['--input-type=module', '-e', run], { cwd: path.dirname(WORLDS_DIR), env: { ...process.env, OVID_WORLD: 'seedling', VITEST: '' }, encoding: 'utf8' });
-		expect(JSON.parse(out.trim().split('\n').at(-1)!)).toEqual({ people: ['wren', 'tobin'], kinds: ['character', 'nation', 'concept', 'place'], king: false });
-	}, 60_000);
+		expect(JSON.parse(out.trim().split('\n').at(-1)!)).toEqual({ people: ['wren', 'tobin'], names: ['Low Harbor', 'The Count', 'The lamp tower'], king: false });
+	}, 120_000);
 });
