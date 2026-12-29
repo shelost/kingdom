@@ -223,3 +223,9 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
 - The controls are one glass pill at the bottom centre (the **dock**): the tabs, search, and **View**, a panel holding Order, Filter, Show (Edits, Animation), Labels, and the editor's tools. A gold count on View says how many filters and labels are on. It steps down out of sight while scrolling down and returns on scroll up, on a mouse near the bottom edge, or on focus.
 - With no headings, the group on screen (By theme, By episode, By nation, By character, and a label section when labels are on) shows as a small **caption** above the dock, read off the hidden headings (`data-where`, `data-where-sub`). For an episode it links to the episode. Story order has the ages rail instead.
 - On a phone the dock runs full width above the Momal button; while you type, the search takes the row from the tabs. The Stills and Kingdom tabs share the same layout.
+
+## The year beside the wall (2026-12-29)
+
+- **CANON** (Heewon, 2026-12-29: "can we have a number flow for the year on the side in chronological view?"): in story order the Concept tab shows the year at the right edge, above the rail of ages, and its digits roll as the reader scrolls. No other order shows it.
+- **How it reads** (an agent's choices, open to change): the year is that of the last picture to start above a line a third of the way down the screen, the same line that picks the age on the rail. An undated picture keeps the last year of its own age. The myths, the folk tales and undated pictures not yet placed in an age show no year. Digits roll upward as time goes on, BC years too. The first century is written AD 32, since a bare 32 does not read as a year.
+- The code is `src/lib/wallYear.ts` and `src/lib/components/YearFlow.svelte`, on `@number-flow/svelte`, which the map's timeline already used.
