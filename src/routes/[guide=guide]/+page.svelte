@@ -163,7 +163,7 @@
 			opacity 1100ms ease,
 			transform 1400ms cubic-bezier(0.2, 0.8, 0.2, 1);
 		.started & {
-			opacity: 0.1;
+			opacity: 0.07;
 			transform: translateY(-5%);
 		}
 	}

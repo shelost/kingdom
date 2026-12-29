@@ -155,13 +155,13 @@
 
 	.widget {
 		width: 100%;
-		margin: 0.35rem 0 0.5rem;
+		margin: 1rem 0 1.1rem;
 	}
 
 	.skeleton {
 		width: 100%;
 		height: 4.5rem;
-		margin: 0.35rem 0 0.5rem;
+		margin: 1rem 0 1.1rem;
 		display: flex;
 		align-items: flex-end;
 		padding: 0.75rem 0.9rem;
