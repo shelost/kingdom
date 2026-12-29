@@ -130,8 +130,8 @@ export const SAGAS: Saga[] = [
 		slug: 'yhwh',
 		title: 'YHWH',
 		ko: '야훼',
-		line: 'The Bible’s history as one story, from the death of Moses to the exile in Babylon.',
-		lineKo: '모세의 죽음부터 바빌론 유수까지, 성경의 역사를 하나의 이야기로.',
+		line: 'The Bible’s history as one story, from the death of Moshe to the last of the prophets, home from Babel.',
+		lineKo: '모세의 죽음부터 바벨론에서 돌아온 뒤의 마지막 선지자까지, 성경의 역사를 하나의 이야기로.',
 		face: faceOf('kings'),
 		books: booksOf('YHWH')
 	}
