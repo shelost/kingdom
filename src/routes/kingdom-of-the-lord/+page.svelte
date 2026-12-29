@@ -300,7 +300,7 @@
 					</p>
 					<ul class="empires">
 						{#each EMPIRES as e (e.id)}
-							<li><KingsEmblem id={e.id} size={20} /> {ko ? e.ko : e.en}</li>
+							<li><KingsEmblem id={e.id} size={20} /> <span>{#if ko}{e.ko}{:else}<Named text={e.en} />{/if}</span></li>
 						{/each}
 					</ul>
 				{/if}
