@@ -29,10 +29,14 @@ export type ConceptArt = {
 	nations?: string[];
 	/** Hidden tags: every named character in it, by cast id; `person` is the main one and comes first. */
 	people?: string[];
+	/** The look it was painted in, when it was made in one on purpose (ids in `CONCEPT_STYLES`). */
+	styles?: string[];
 	/** The chronicle episode it belongs to, by its English title in story.json: "Hwangsan Field". */
 	episode?: string;
 	/** Object name in the concept bucket, once the image is saved there: `yushin-oath-01.jpg`. */
 	file?: string;
+	/** A path on the site (`static/concept/…`) for a picture not in the bucket yet. Drop it once `file` is set. */
+	local?: string;
 	/** The public image URL it came from. Shown as it is until `file` is set, then kept as the source. */
 	url?: string;
 	/** The model that made it, read off the prompt by `scripts/concept-prompts.mjs`: "Midjourney V8.2". */
@@ -66,10 +70,10 @@ export const CONCEPT_BUCKET = 'https://pub-7cb5f7ec7ba043729413fd996830c04a.r2.d
  */
 const CONCEPT_BASE = import.meta.env?.DEV ? CONCEPT_BUCKET : '/r2c';
 
-/** Where an entry's image is served from: the bucket if it is saved there, else its public URL. */
+/** Where an entry's image is served from: the bucket if it is saved there, else the site itself, else its public URL. */
 export function conceptSrc(a: ConceptArt): string | null {
 	if (a.file) return `${CONCEPT_BASE}/${a.file}`;
-	return a.url ?? null;
+	return a.local ?? a.url ?? null;
 }
 
 /**
@@ -89,7 +93,7 @@ export function conceptVideo(a: ConceptArt): string | null {
  * by `vite.config.ts`): the video bucket sends no CORS headers, so a cross-origin fetch of it fails.
  */
 export function conceptFileHref(a: ConceptArt): string | null {
-	return a.file ? `/r2c/${a.file}` : (a.url ?? null);
+	return a.file ? `/r2c/${a.file}` : (a.local ?? a.url ?? null);
 }
 export function conceptVideoHref(a: ConceptArt): string | null {
 	return a.video ? `/r2v/${a.video}` : null;
@@ -428,6 +432,8 @@ export const CONCEPT_THEMES: ConceptTag[] = [
 	{ id: 'place', en: 'Places', ko: '곳' },
 	{ id: 'freedom', en: 'Freedom and resistance', ko: '독립과 저항' }
 ];
+/** Looks a set of pictures was painted in on purpose. The tag names the inspiration, never who made the picture. */
+export const CONCEPT_STYLES: ConceptTag[] = [{ id: 'alex-ross', en: 'Alex Ross', ko: '알렉스 로스' }];
 export const CONCEPT_NATIONS: ConceptTag[] = [
 	{ id: 'joseon', en: 'Old Joseon', ko: '고조선' },
 	{ id: 'buyeo', en: 'Buyeo', ko: '부여' },

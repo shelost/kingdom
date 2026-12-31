@@ -59,6 +59,7 @@
 		CONCEPT_KINDS,
 		CONCEPT_NATIONS,
 		CONCEPT_PERIODS,
+		CONCEPT_STYLES,
 		CONCEPT_THEMES,
 		conceptColumn,
 		conceptJobLink,
@@ -97,6 +98,7 @@
 		source = '';
 		kind = '';
 		theme = '';
+		style = '';
 		selecting = false;
 		selected.clear();
 		animating = false;
@@ -104,6 +106,7 @@
 		const url = new URL(page.url);
 		if (t !== 'stills') url.searchParams.set('tab', t);
 		else url.searchParams.delete('tab');
+		url.searchParams.delete('style');
 		replaceState(url, page.state);
 		window.scrollTo({ top: 0 });
 	}
@@ -191,6 +194,9 @@
 
 	/** Filters; '' is no filter. `source` is a shelf (or "starred") on the stills tab, a model on the concept tab. */
 	let theme = $state('');
+	/** `?style=alex-ross` opens the Concept tab on that style, so a style has a link of its own. */
+	const styleParam = page.url.searchParams.get('style');
+	let style = $state(tabParam === 'concept' && CONCEPT_STYLES.some((s) => s.id === styleParam) ? styleParam! : '');
 	let nation = $state('');
 	let who = $state('');
 	let period = $state('');
@@ -205,6 +211,8 @@
 		return !!e && (e.title != null || e.ko != null);
 	};
 	const peopleOf = (a: Picture) => a.people ?? (a.person ? [a.person] : []);
+	/** The style's name in both languages, so the search finds it. */
+	const stylesOf = (a: Picture) => CONCEPT_STYLES.filter((s) => a.styles?.includes(s.id)).flatMap((s) => [s.en, s.ko]);
 	const starred = (a: Picture) => !!a.still && isStarred(a.still.starKey);
 	/** The tab's pictures before the filters. Unused files show only when asked for. */
 	const hung = $derived(
@@ -224,17 +232,18 @@
 				(!titled || renamed(a)) &&
 				(!kind || a.kind === kind) &&
 				(!theme || a.themes?.includes(theme)) &&
+				(!style || a.styles?.includes(style)) &&
 				(!nation || a.nations?.includes(nation)) &&
 				(!who || peopleOf(a).includes(who)) &&
 				(!period || conceptPeriod(a) === period) &&
 				(!q ||
-					[a.id, a.title, a.subject, a.episode, a.model, ...peopleOf(a).map(nameOf)]
+					[a.id, a.title, a.subject, a.episode, a.model, ...peopleOf(a).map(nameOf), ...stylesOf(a)]
 						.join(' ')
 						.toLowerCase()
 						.includes(q))
 		);
 	});
-	const filtersOn = $derived([theme, nation, who, period, source, kind, titled].filter(Boolean).length);
+	const filtersOn = $derived([theme, style, nation, who, period, source, kind, titled].filter(Boolean).length);
 	/** What the source filter offers on this tab, with counts. */
 	const sources = $derived.by(() => {
 		if (tab !== 'stills') {
@@ -363,7 +372,7 @@
 		for (const a of hung) for (const id of peopleOf(a)) n.set(id, (n.get(id) ?? 0) + 1);
 		return [...n].toSorted((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, count }));
 	});
-	const tagCount = (key: 'themes' | 'nations', id: string) => hung.filter((a) => a[key]?.includes(id)).length;
+	const tagCount = (key: 'themes' | 'nations' | 'styles', id: string) => hung.filter((a) => a[key]?.includes(id)).length;
 	/** The order the pictures came in, as moved by hand. */
 	const inOrder = $derived(picked.toSorted((a, b) => rankOf(a) - rankOf(b)));
 	/** Sorting by a tag: one group per tag, and a picture hangs in every group it is tagged with. */
@@ -500,7 +509,7 @@
 	/* Back to one stretch when the reader asks for another wall (tab, order or a filter), but not
 	   when a picture on it is starred, renamed or removed: that would cut the wall short under the
 	   reader and drop them far up the page (Heewon, 2026-12-19). */
-	const wallAsked = $derived([tab, order, source, titled, kind, theme, nation, who, period, query.trim()].join('\u0000'));
+	const wallAsked = $derived([tab, order, source, titled, kind, theme, style, nation, who, period, query.trim()].join('\u0000'));
 	$effect(() => {
 		void wallAsked;
 		limit = STRETCH;
@@ -1460,7 +1469,7 @@
 				/>
 			{:else}
 				<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}>
-					{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
+					{#if a.url && !a.file && !a.local}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
 				</span>
 			{/if}
 			{#if a.video}<span class="clip-watch" use:nearScreen={a.key}></span>{/if}
@@ -1698,6 +1707,15 @@
 								{/each}
 							</select>
 						</label>
+						<label hidden={tab !== 'concept'}>
+							<span>{ko ? '화풍' : 'Style'}</span>
+							<select bind:value={style} class:on={style}>
+								<option value="">{ko ? '모든 화풍' : 'Any style'}</option>
+								{#each CONCEPT_STYLES as t (t.id)}
+									<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('styles', t.id)}</option>
+								{/each}
+							</select>
+						</label>
 						<label>
 							<span>{ko ? '나라' : 'Nation'}</span>
 							<select bind:value={nation} class:on={nation}>
@@ -1729,7 +1747,7 @@
 							<button
 								type="button"
 								class="clear"
-								onclick={() => ((theme = ''), (nation = ''), (who = ''), (period = ''), (source = ''), (kind = ''), (titled = ''))}
+								onclick={() => ((theme = ''), (style = ''), (nation = ''), (who = ''), (period = ''), (source = ''), (kind = ''), (titled = ''))}
 							>
 								{ko ? '모두 지우기' : 'Clear all'} <span class="n">{picked.length}</span>
 							</button>
