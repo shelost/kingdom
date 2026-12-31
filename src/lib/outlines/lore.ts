@@ -522,7 +522,7 @@ export const STORY_LORE: Record<string, StoryLore> = {
 		creeds: {
 			Daniyel: { stance: 'Serve the city, bow to nobody', wants: 'To do honest work for a bad empire and still be himself at the end of it.', verdict: 'backed', history: 'Daniyel 1–6. Yirmeyahu’s letter told the exiles to “seek the peace of the city”, and Daniyel is what that looks like at the top.' },
 			'Nabu-kudurri-usur': { stance: 'Everyone under one tree', wants: 'A Babel that outlives him.', verdict: 'partly', history: 'The builder and conqueror are in his own inscriptions. The dreams, the furnace and the grass are only in Daniyel.' },
-			Yehezqel: { stance: 'It’s already over. Listen.', wants: 'For them to stop waiting for the city to be saved.', verdict: 'backed', history: 'His book is the most carefully dated of the prophets, fourteen dates from 593 to 571 BC.' },
+			Yehezqel: { stance: 'It’s already over, so listen', wants: 'For them to stop waiting for the city to be saved.', verdict: 'backed', history: 'His book is the most carefully dated of the prophets, fourteen dates from 593 to 571 BC.' },
 			'Bel-shar-usur': { stance: 'After us, nobody', wants: 'One good night.', verdict: 'partly', history: 'Babylonian records show a capable regent. The feast is told by Daniyel, and Greek writers also say the city was at a festival when it fell.' },
 			Hoshea: { stance: 'God is a wronged husband', wants: 'Her back, and Yisrael back.', verdict: 'partly', history: 'Hoshea 1–3. Readers have argued for two thousand years about how much of the marriage is a parable.' },
 			Mika: { stance: 'Justice before incense', wants: 'The big houses to give the fields back.', verdict: 'backed', history: 'Mika 2–3 and 6. The elders of the land quote him a century later in Yirmeyahu 26.' },
