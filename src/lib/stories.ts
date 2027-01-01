@@ -33,6 +33,8 @@ export type StoryBook = {
 	sketch?: boolean;
 	/** `at` is how far down the poster the picture is cropped, in %. */
 	cover?: { src: string; alt: string; at?: number };
+	/** With no picture yet: whose story it is, in their own letters, where the picture would be. */
+	script?: { text: string; lang: string };
 };
 
 /** Books whose poster is a tall cover, and the ones with no poster of their own. */
@@ -52,6 +54,12 @@ const FACES: Record<string, { at: [number, number]; zoom: number }> = {
 	'command-line': { at: [50, 20], zoom: 1.05 }
 };
 
+const SCRIPTS: Record<string, StoryBook['script']> = {
+	prophets: { text: 'דניאל', lang: 'he' },
+	son: { text: 'ישוע', lang: 'he' },
+	apostles: { text: 'Πέτρος', lang: 'grc' }
+};
+
 const bookOf = (o: Outline): StoryBook => {
 	const cover = { ...heroStill(o), ...COVERS[o.slug] };
 	return {
@@ -64,7 +72,8 @@ const bookOf = (o: Outline): StoryBook => {
 		href: `/stories/${o.slug}`,
 		accent: o.accent,
 		sketch: o.sketch,
-		cover: cover.src ? { src: cover.src, alt: cover.alt ?? o.title, at: cover.at } : undefined
+		cover: cover.src ? { src: cover.src, alt: cover.alt ?? o.title, at: cover.at } : undefined,
+		script: cover.src ? undefined : SCRIPTS[o.slug]
 	};
 };
 

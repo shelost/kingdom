@@ -33,11 +33,11 @@
 
 	<section aria-labelledby="books">
 		<h2 id="books">{plateTab('Books', '책')}</h2>
-		<ul class="books">
+		<ul class="books" class:around={saga.main}>
 			{#each books as b (b.id)}
 				<li class:main={b.id === saga.main} style:--accent={b.accent}>
 					<a href={b.href}>
-						{#if b.cover}<img src={staticAsset(b.cover.src)} alt={b.cover.alt} loading="lazy" style:object-position="50% {b.cover.at ?? 28}%" />{/if}
+						{#if b.cover}<img src={staticAsset(b.cover.src)} alt={b.cover.alt} loading="lazy" style:object-position="50% {b.cover.at ?? 28}%" />{:else if b.script}<span class="script" lang={b.script.lang} dir="auto" aria-hidden="true">{b.script.text}</span>{/if}
 						<div>
 							{#if saga.main}
 								<p class="place">
@@ -163,6 +163,24 @@
 		background: color-mix(in srgb, var(--fg) 6%, var(--bg));
 	}
 
+	/* the others stand in one row under the main one */
+	.around {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	}
+
+	.script {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 2;
+		margin-bottom: 0.7rem;
+		border-radius: 10px;
+		background: color-mix(in srgb, var(--accent) 22%, var(--bg));
+		font-family: var(--serif);
+		font-size: 2.1rem;
+		line-height: 1;
+		color: color-mix(in srgb, var(--accent) 45%, var(--fg-strong));
+	}
+
 	.main {
 		grid-column: 1 / -1;
 		margin-bottom: 0.75rem;
@@ -178,6 +196,7 @@
 		h3 {
 			font-size: clamp(1.8rem, 4vw, 2.6rem);
 			line-height: 1.1;
+			margin-bottom: 0.6rem;
 		}
 		@media (max-width: 44rem) {
 			a {
