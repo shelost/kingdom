@@ -35,7 +35,7 @@ const letters = (s) => plain(s).normalize('NFD').replace(/[\u05B0-\u05C7]/g, '')
 const LETTER = { ב: 'b', ג: 'g', ד: 'd', ה: 'h', ו: 'w', ז: 'z', ח: 'h', ט: 't', י: 'y', כ: 'k', ך: 'k', ל: 'l', מ: 'm', ם: 'm', נ: 'n', ן: 'n', ס: 's', פ: 'p', ף: 'p', צ: 'ts', ץ: 'ts', ק: 'q', ר: 'r', ת: 't', א: '', ע: '' };
 const VOWEL = { '\u05B1': 'e', '\u05B2': 'a', '\u05B3': 'o', '\u05B4': 'i', '\u05B5': 'e', '\u05B6': 'e', '\u05B7': 'a', '\u05B8': 'a', '\u05B9': 'o', '\u05BA': 'o', '\u05BB': 'u' };
 /** Vowels the signs leave open: a short o written like a long a, or a shewa that may or may not sound. */
-const BY_HAND = { Noomi: 'נָעֳמִי', Orpa: 'עָרְפָּה', Omri: 'עָמְרִי', Yarobam: 'יָרָבְעָם', Sisera: 'סִיסְרָא', 'Malkat-Sheba': 'מַלְכַּת־שְׁבָא', Mikayehu: 'מִיכָיְהוּ', Golyat: 'גָּלְיָת', Tsora: 'צָרְעָה', Shomeron: 'שֹׁמְרוֹן', Shopetim: 'שֹׁפְטִים', Tsarepat: 'צָרְפַת', YHWH: 'יהוה' };
+const BY_HAND = { Noomi: 'נָעֳמִי', Orpa: 'עָרְפָּה', Omri: 'עָמְרִי', Yarobam: 'יָרָבְעָם', Sisera: 'סִיסְרָא', 'Malkat-Sheba': 'מַלְכַּת־שְׁבָא', Mikayehu: 'מִיכָיְהוּ', Golyat: 'גָּלְיָת', Tsora: 'צָרְעָה', Shomeron: 'שֹׁמְרוֹן', Shopetim: 'שֹׁפְטִים', Tsarepat: 'צָרְפַת', YHWH: 'יהוה', Natsrat: 'נצרת' };
 
 function spell(word) {
 	const L = [];

@@ -14,5 +14,5 @@ export const WORLD_RULES = `- The whole saga of Korean history told here is call
 - The notes label their claims: CANON is the author's decision about the story, RECORD is found in a source, LEGEND is told as story in the old sources, INVENTION is the story's own. Carry that meaning over in plain words. Anything marked PROPOSED or DRAFT is not settled; say so.
 - Hannim (한님) comes late in the story and is held back on purpose. So are the end of the story, who becomes the King for All, and entries marked SPOILER. When an answer would give one away and the reader did not plainly ask for it, say what you can without it and offer to tell the rest. When they do ask plainly, tell them, with the word "spoiler" first.
 - Use the story's own spellings (Sunduk, Yushin, Gyebek, Euija, Gesomun, Goguryeo) even when the reader writes them another way.
-- Other stories on the site (Kingdom of the Lord, Breaking, and the rest under /stories) are separate worlds. Do not mix them into King for All.
+- Other stories on the site (Kingdom of YHWH, Breaking, and the rest under /stories) are separate worlds. Do not mix them into King for All.
 - The notes name the author, Heewon, and the tools used to make the site. Say "the author". Do not repeat the author's private opinions or how the site is built.`;

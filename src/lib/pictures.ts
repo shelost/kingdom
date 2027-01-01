@@ -108,7 +108,7 @@ export function conceptPictures(art: ConceptArt[] = CONCEPT_ART): Picture[] {
 }
 
 /**
- * Kingdom of the Lord (1 and 2 Kings, with flashbacks back to Creation; once called Kings): its key-moment stills, kept in
+ * Kingdom of YHWH (Dawid to the exile, with flashbacks back to Creation; once called Kings, then Kingdom of the Lord): its key-moment stills, kept in
  * `kings.json` in the concept shape (`file` in the concept bucket, or `url`). Year is BC, negative.
  */
 export function kingsPictures(art: ConceptArt[] = KINGS_ART): Picture[] {

@@ -1,12 +1,12 @@
 import type { Outline } from './types';
 
-export const daniel: Outline = {
-	slug: 'daniel',
-	title: 'Daniyel',
-	ko: '다니엘',
+export const prophets: Outline = {
+	slug: 'prophets',
+	title: 'Prophets of YHWH',
+	ko: '야훼의 선지자들',
 	shelf: 'YHWH',
 	originalNames: { Hoshea: 'Hosea' },
-	tagline: 'A boy taken to Babel, the kings he outlived, and the scrolls of the prophets he read to understand it',
+	tagline: 'Daniyel, a boy taken to Babel, the kings he outlived, and the scrolls of the prophets he read to understand it',
 	era: 'Babel and Paras',
 	years: '605–c. 430 BC',
 	accent: '#2f6f9f',
@@ -14,6 +14,7 @@ export const daniel: Outline = {
 		'Four boys from Yerushalayim are marched to Babel, given new names and taught to serve the king who took them. One of them can tell the king what he dreamed. He gets old in that palace. Kings go mad, a hand writes on a wall, the empire falls in a night, and he’s thrown to lions at about eighty. Whenever he can’t make sense of it he opens a scroll, and we go into it: a man who marries a woman he knows will leave, a valley of bones, a lost field that somebody buys anyway.',
 	opening: '“They gave me a new name, a new language and a plate of the king’s food. I took the first two.”',
 	altTitles: [
+		{ title: 'Daniyel', ko: '다니엘', note: 'What this story was called at first, after the boy it follows.' },
 		{ title: 'Understood by Books', ko: '책을 통하여', note: 'Daniyel 9:2. It’s how he works everything out, and how the prophets get into the story.' },
 		{ title: 'The Fourth Man', ko: '넷째 사람', note: 'For a pitch. Three go into the furnace.' },
 		{ title: 'The Writing on the Wall', ko: '벽에 쓴 글', note: 'Everybody already says it, and few know whose wall it was.' },
@@ -359,7 +360,7 @@ export const daniel: Outline = {
 	],
 	returning: [
 		{
-			title: 'From Kingdom of the Lord',
+			title: 'From Kingdom of YHWH',
 			body: [
 				'Yehoyakin is in a cell across the city for most of this, telling a guard the story from the first light. He and Daniyel meet once, at the table where Amel-Marduk gives him a chair (Part Four). Yirmeyahu is still alive when Part One begins, and arrives here as handwriting.',
 				'The burning of Yerushalayim, Hananya the false prophet’s two years, the ruined pot, Yona and Amos at Bet-El are told there. Here they’re a line.'
@@ -369,6 +370,12 @@ export const daniel: Outline = {
 			title: 'Into Shahanshah',
 			body: [
 				'The fall of Babel is one night seen from two sides. Shahanshah is out in the riverbed with Kurush’s men, and this is the dining room. The cups should be the same cups.'
+			]
+		},
+		{
+			title: 'Into Son of YHWH',
+			body: [
+				'The last scroll in the box says that Eliyahu will come first. When Yohanan walks out of the desert dressed like him, people who know that scroll stop what they’re doing.'
 			]
 		}
 	],
@@ -502,7 +509,7 @@ export const daniel: Outline = {
 						'Ninwe. The kings of Ashur carved themselves on their walls killing lions, and called themselves lions. Tribute from everywhere, heads piled at gates. Yehuda has paid them for a hundred years.',
 						'Nahum, whose name means “comfort”, writes the capital’s fall like a man watching it. “The chariots shall rage in the streets.” The river gates open and the palace dissolves.',
 						'Then the quiet question. “Where is the dwelling of the lions, and the feedingplace of the young lions?”',
-						'Yona was sent there once and they were sorry (that’s in Kingdom of the Lord). This time nobody’s sent. “All that hear the bruit of thee shall clap the hands over thee.”',
+						'Yona was sent there once and they were sorry (that’s in Kingdom of YHWH). This time nobody’s sent. “All that hear the bruit of thee shall clap the hands over thee.”',
 						'Babel did it, with Madai. Daniyel looks out of his window at the lions in blue tile along the king’s new road. Plant: the den.'
 					],
 					next: 'Ten years. More exiles. One of them sits down by a canal…!'
@@ -603,7 +610,7 @@ export const daniel: Outline = {
 						'He spends the day talking to people, because that’s the job. He’s home by dark. We stay outside the door.',
 						'Next morning he comes out with his turban on. The neighbours see him, and somebody finally asks. “Wilt thou not tell us what these things are to us?”',
 						'You’ll lose the thing you love most, he says. The Temple. Your sons and daughters who stayed. And you won’t cry either. It’ll be too big.',
-						'The day somebody gets out alive and comes to tell them, he’ll be able to talk again. (He does, in Kingdom of the Lord.)'
+						'The day somebody gets out alive and comes to tell them, he’ll be able to talk again. (He does, in Kingdom of YHWH.)'
 					],
 					death: 'Yehezqel’s wife',
 					next: 'And when the walls came down, the neighbours came to watch…!'
@@ -963,7 +970,7 @@ export const daniel: Outline = {
 						'“I will send my messenger.” “Unto you that fear my name shall the Sun of righteousness arise with healing in his wings.” Eliyahu will come first, to turn the fathers to the children.',
 						'He puts his scroll in the box with the others, on top of the one Daniyel sent. There’s nobody after him. He leaves the lid off.'
 					],
-					next: 'THE END (nobody writes for four hundred years, and then a man in camel hair walks out of the desert)'
+					next: 'THE END (nobody writes for four hundred years, and then a man in camel hair walks out of the desert). Continue in Son of YHWH…!'
 				}
 			]
 		}
@@ -1011,7 +1018,7 @@ export const daniel: Outline = {
 		{
 			who: 'Nabu-kudurri-usur',
 			steps: ['Karkemish', 'Gold head', 'Gold statue', 'Four in the fire', 'The roof', 'Grass', 'Looking up'],
-			mirror: 'Sha’ul in Lord and Shepherd: a king who loses his mind while somebody plays or reads to him. This one gets it back.'
+			mirror: 'Sha’ul in Kingdom of YHWH: a king who loses his mind while somebody plays or reads to him. This one gets it back.'
 		},
 		{
 			who: 'Yehezqel',
@@ -1069,7 +1076,7 @@ export const daniel: Outline = {
 	],
 	sources: [
 		{ title: 'Daniyel', body: ['The spine, chapters 1 to 12, half in Hebrew and half in Aramaic. The court stories (1–6) are told in the order of the kings, and the visions (7–12) are put back among them by the dates they give. Quotations are from the King James Version with only the names put back.'] },
-		{ title: 'The prophets', body: ['Yeshayahu 6, 40–45 and 53; Yirmeyahu 25, 29 and 32; Yehezqel 1–11, 24, 37 and 40–48; and Hoshea, Yo’el, Obadya, Mika, Nahum, Habaqquq, Tsepanya, Haggai, Zekarya and Malaki. That’s every book of the prophets except the two told in Kingdom of the Lord, Amos and Yona, along with the rest of Yeshayahu and Yirmeyahu.'] },
+		{ title: 'The prophets', body: ['Yeshayahu 6, 40–45 and 53; Yirmeyahu 25, 29 and 32; Yehezqel 1–11, 24, 37 and 40–48; and Hoshea, Yo’el, Obadya, Mika, Nahum, Habaqquq, Tsepanya, Haggai, Zekarya and Malaki. That’s every book of the prophets except the two told in Kingdom of YHWH, Amos and Yona, along with the rest of Yeshayahu and Yirmeyahu.'] },
 		{ title: 'Ezra 1–6', body: ['The return, the inventory of the cups, the foundation and the finished house.'] },
 		{ title: 'Babylonian records', body: ['The Babylonian Chronicle for Karkemish, 597 and 539 BC. The Verse Account and the Harran inscriptions for Nabu-na’id and his years at Tema. Kurush’s clay cylinder. Nabu-kudurri-usur’s own building inscriptions, which do sound like the man on the roof.'] },
 		{ title: 'The Dead Sea Scrolls', body: ['The Prayer of Nabu-na’id (4Q242): a king of Babel ill for seven years at Tema and set right by a Jewish seer. It may be an older cousin of the story of the grass.'] }
@@ -1111,7 +1118,7 @@ export const daniel: Outline = {
 		'A siege of Yerushalayim in 605 BC. The Babylonian Chronicle has Nabu-kudurri-usur sweeping through the region that year, and doesn’t mention the city.',
 		'The seven years of madness. Nothing in Babel’s records says so, and the Dead Sea Scrolls tell something like it of Nabu-na’id.',
 		'Bel-shar-usur’s father. The book calls Nabu-kudurri-usur his father. He was Nabu-na’id’s son, and “father” can mean a forebear.',
-		'What the four kingdoms are. The usual answers are Babel, Madai, Paras and Yawan, or Babel, Madai with Paras, Yawan and Rome. The series only names the ones that the book does.',
+		'What the four kingdoms are. The usual answers are Babel, Madai, Paras and Yawan, or Babel, Madai with Paras, Yawan and Roma. The series only names the ones that the book does.',
 		'Who wrote Yeshayahu 40–66. Most scholars hear a different prophet, writing in Babel around 545 BC. The scroll itself has one name on it.',
 		'Whether Yehezqel’s Daniyel (14:14) is this one, or a hero from much older stories. He’s listed between Noah and Iyob, and spelled a little differently.',
 		'When Yo’el and Obadya lived. Guesses for Yo’el run from the ninth century to the fourth.',

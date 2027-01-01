@@ -29,6 +29,8 @@ export type StoryBook = {
 	episodes: number;
 	href: string;
 	accent: string;
+	/** Only a short outline so far, with no episodes. */
+	sketch?: boolean;
 	/** `at` is how far down the poster the picture is cropped, in %. */
 	cover?: { src: string; alt: string; at?: number };
 };
@@ -46,8 +48,7 @@ const FACES: Record<string, { at: [number, number]; zoom: number }> = {
 	sijo: { at: [32, 4], zoom: 2.2 },
 	shahanshah: { at: [42, 22], zoom: 2 },
 	khagan: { at: [4, 0], zoom: 1.8 },
-	'lord-and-shepherd': { at: [46, 0], zoom: 1.8 },
-	kings: { at: [55, 35], zoom: 1.1 },
+	kingdom: { at: [55, 35], zoom: 1.1 },
 	'command-line': { at: [50, 20], zoom: 1.05 }
 };
 
@@ -62,6 +63,7 @@ const bookOf = (o: Outline): StoryBook => {
 		episodes: episodeCount(o),
 		href: `/stories/${o.slug}`,
 		accent: o.accent,
+		sketch: o.sketch,
 		cover: cover.src ? { src: cover.src, alt: cover.alt ?? o.title, at: cover.at } : undefined
 	};
 };
@@ -75,6 +77,8 @@ export type Saga = {
 	lineKo: string;
 	face: StoryCard['face'];
 	books: StoryBook[];
+	/** The id of the book the others lead into and out of, where one is the main one. */
+	main?: string;
 	/** The rooms of its world, where it has them. */
 	rooms?: { href: string; en: string; ko: string; icon: string }[];
 };
@@ -130,12 +134,16 @@ export const SAGAS: Saga[] = [
 		slug: 'yhwh',
 		title: 'YHWH',
 		ko: '야훼',
-		line: 'The Bible’s history as one story, from the death of Moshe to the last of the prophets, home from Babel.',
-		lineKo: '모세의 죽음부터 바벨론에서 돌아온 뒤의 마지막 선지자까지, 성경의 역사를 하나의 이야기로.',
-		face: faceOf('kings'),
-		books: booksOf('YHWH')
+		line: 'The Bible’s history as one story, from the death of Moshe to the last apostle on his island.',
+		lineKo: '모세의 죽음부터 섬에 홀로 남은 마지막 사도까지, 성경의 역사를 하나의 이야기로.',
+		face: faceOf('kingdom'),
+		books: booksOf('YHWH'),
+		// Heewon, 2027-01-01: “Kingdom of YHWH” (main one)
+		main: 'kingdom'
 	}
 ];
+
+const mainOf = (s: Saga) => s.books.find((b) => b.id === s.main);
 
 export const sagaBySlug = (slug: string) => SAGAS.find((s) => s.slug === slug);
 /** The story an outline is a book of, when it is one of several. */
@@ -147,8 +155,8 @@ export const STORIES: StoryCard[] = [
 			slug: s.slug,
 			title: s.title,
 			ko: s.ko,
-			when: `${s.books.length} books`,
-			whenKo: `책 ${s.books.length}권`,
+			when: mainOf(s) ? `${mainOf(s)!.title} and ${s.books.length - 1} more` : `${s.books.length} books`,
+			whenKo: mainOf(s) ? `${mainOf(s)!.ko} 외 ${s.books.length - 1}권` : `책 ${s.books.length}권`,
 			href: `/stories/${s.slug}`,
 			face: s.face
 		})

@@ -466,50 +466,38 @@ export const STORY_LORE: Record<string, StoryLore> = {
 		]
 	},
 
-	'lord-and-shepherd': {
+	kingdom: {
 		creeds: {
 			Dawid: { stance: 'The anointed outlaw', wants: 'God’s favour, and everything he looks at.', verdict: 'backed', history: 'Shemuel’s books are unusually frank: the giant, the outlaw years, Bat-Sheba, Abshalom. The Tel Dan stele names a “House of Dawid”.' },
 			'Sha’ul': { stance: 'The first king, unchosen twice', wants: 'To keep a crown he never asked for.', verdict: 'backed', history: '1 Shemuel: anointed, then rejected, then haunted.' },
-			Yehonatan: { stance: 'Love over succession', wants: 'Dawid to have what was his.', verdict: 'backed', history: 'He gives Dawid his robe, sword and bow, and dies beside his father at Gilboa.' }
-		},
-		sobriquets: {
-			Dawid: ['The Sweet Singer of Yisrael', 'The man after God’s own heart', 'Son of Yishai'],
-			'Sha’ul': ['Head and shoulders above the rest'],
-			Yehonatan: ['The bowman of Mikmas']
-		},
-		legends: [
-			{ name: 'Moshe and the Exodus', body: 'The founding memory everyone swears by.' },
-			{ name: 'The judges', body: 'Shimshon, Gidon, Debora: the heroes Yisrael’s elders want replaced with a king.' },
-			{ name: 'Rut of Moab', body: 'Dawid’s great-grandmother, a foreigner. It comes up when it is useful.' },
-			{ name: 'The Ark at Shilo', body: 'Captured by the Pelishtim, returned with plagues. Dawid will dance it into Yerushalayim.' }
-		],
-		concepts: [
-			{ name: 'Anointing', body: 'Oil poured by a prophet: the mashiach. Sha’ul and Dawid are both anointed, at the same time.' },
-			{ name: 'The prophet as kingmaker', body: 'Shemuel makes and unmakes; Natan rebukes. Kings answer to someone.' },
-			{ name: 'The Mighty Men', body: 'Dawid’s outlaw band turned royal guard. Uriya is one of them.' },
-			{ name: 'Pelishti iron', body: 'The Pelishtim control the smiths; Yisrael sharpens its ploughs at their forges.' }
-		]
-	},
-
-	kings: {
-		creeds: {
+			Yehonatan: { stance: 'Love over succession', wants: 'Dawid to have what was his.', verdict: 'backed', history: 'He gives Dawid his robe, sword and bow, and dies beside his father at Gilboa.' },
 			Shelomo: { stance: 'Wisdom as statecraft', wants: 'Peace, a temple, and every alliance a marriage can buy.', verdict: 'partly', history: 'The scale of his kingdom is debated by archaeologists; the text itself criticises the wives, horses and forced labour.' },
 			Eliyahu: { stance: 'YHWH alone', wants: 'Baal gone from Yisrael.', verdict: 'backed', history: '1 Melakim 17–19, 21 and 2 Melakim 2.' },
 			Izebel: { stance: 'Royal absolutism', wants: 'Baal’s kingdom, and a king who acts like one.', verdict: 'partly', history: 'The text is hostile; a princess of the Tsidonim raised where kings simply took vineyards.' },
 			Yirmeyahu: { stance: 'Submit to Babel', wants: 'Yehuda to live, even in chains.', verdict: 'backed', history: 'His book records the scroll burned, the cistern and the siege. Called a traitor for telling the truth.' }
 		},
 		sobriquets: {
+			Dawid: ['The Sweet Singer of Yisrael', 'The man after God’s own heart', 'Son of Yishai'],
+			'Sha’ul': ['Head and shoulders above the rest'],
+			Yehonatan: ['The bowman of Mikmas'],
 			Shelomo: ['Yedidyah, Beloved of YHWH', 'The Wise'],
 			Eliyahu: ['The Tishbi', 'The Troubler of Yisrael (said by Ahab)'],
 			Izebel: ['Daughter of the Tsidonim'],
 			Yirmeyahu: ['The Weeping Prophet']
 		},
 		legends: [
+			{ name: 'The judges', body: 'Shimshon, Gidon, Debora: the heroes Yisrael’s elders want replaced with a king.' },
+			{ name: 'Rut of Moab', body: 'Dawid’s great-grandmother, a foreigner. It comes up when it is useful.' },
+			{ name: 'The Ark at Shilo', body: 'Captured by the Pelishtim, returned with plagues. Dawid will dance it into Yerushalayim.' },
 			{ name: 'Dawid’s lamp', body: 'The promise that Dawid’s line will never lose the throne. Every disaster is measured against it.' },
-			{ name: 'Moshe and Sinai', body: 'The law the scroll found in the Temple claims to be.' },
+			{ name: 'Moshe and the Exodus', body: 'The founding memory everyone swears by, and the law that the scroll found in the Temple claims to be.' },
 			{ name: 'The Exodus calves', body: 'Yarobam’s golden calves echo Aharon’s; the text does not miss it.' }
 		],
 		concepts: [
+			{ name: 'Anointing', body: 'Oil poured by a prophet: the mashiach. Sha’ul and Dawid are both anointed, at the same time.' },
+			{ name: 'The prophet as kingmaker', body: 'Shemuel makes and unmakes; Natan rebukes. Kings answer to someone.' },
+			{ name: 'The Mighty Men', body: 'Dawid’s outlaw band turned royal guard. Uriya is one of them.' },
+			{ name: 'Pelishti iron', body: 'The Pelishtim control the smiths; Yisrael sharpens its ploughs at their forges.' },
 			{ name: 'The Temple', body: 'Shelomo’s house for God in Yerushalayim. The centre the north refuses.' },
 			{ name: 'The high places', body: 'Local altars on hills. Kings are graded by whether they tore them down.' },
 			{ name: 'Baal and Ashera', body: 'The storm god and the mother goddess of Kenaan, rivals for Yisrael’s worship.' },
@@ -518,7 +506,7 @@ export const STORY_LORE: Record<string, StoryLore> = {
 		]
 	},
 
-	daniel: {
+	prophets: {
 		creeds: {
 			Daniyel: { stance: 'Serve the city, bow to nobody', wants: 'To do honest work for a bad empire and still be himself at the end of it.', verdict: 'backed', history: 'Daniyel 1–6. Yirmeyahu’s letter told the exiles to “seek the peace of the city”, and Daniyel is what that looks like at the top.' },
 			'Nabu-kudurri-usur': { stance: 'Everyone under one tree', wants: 'A Babel that outlives him.', verdict: 'partly', history: 'The builder and conqueror are in his own inscriptions. The dreams, the furnace and the grass are only in Daniyel.' },

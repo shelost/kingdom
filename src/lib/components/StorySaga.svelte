@@ -9,6 +9,10 @@
 	let { saga }: { saga: Saga } = $props();
 
 	const episodes = $derived(saga.books.reduce((n, b) => n + b.episodes, 0));
+	/** In reading order, with the main one, where there is one, brought to the front. */
+	const books = $derived(
+		saga.books.map((b, i) => ({ ...b, n: i + 1 })).sort((a, b) => Number(b.id === saga.main) - Number(a.id === saga.main))
+	);
 </script>
 
 <main class="saga">
@@ -30,16 +34,25 @@
 	<section aria-labelledby="books">
 		<h2 id="books">{plateTab('Books', '책')}</h2>
 		<ul class="books">
-			{#each saga.books as b (b.id)}
-				<li style:--accent={b.accent}>
+			{#each books as b (b.id)}
+				<li class:main={b.id === saga.main} style:--accent={b.accent}>
 					<a href={b.href}>
 						{#if b.cover}<img src={staticAsset(b.cover.src)} alt={b.cover.alt} loading="lazy" style:object-position="50% {b.cover.at ?? 28}%" />{/if}
-						<h3>
-							{reading.lang === 'ko' ? b.ko : b.title}
-							{#if reading.lang === 'both'}<span class="ko" lang="ko">{b.ko}</span>{/if}
-						</h3>
-						<p>{plateTab(b.tagline, b.taglineKo ?? b.tagline)}</p>
-						<p class="count">{b.years} · {plateTab(`${b.episodes} episodes`, `${b.episodes}편`)}</p>
+						<div>
+							{#if saga.main}
+								<p class="place">
+									{#if b.id === saga.main}{plateTab(`The main story · Book ${b.n}`, `중심 이야기 · ${b.n}권`)}{:else}{plateTab(`Book ${b.n}`, `${b.n}권`)}{/if}
+								</p>
+							{/if}
+							<h3>
+								{reading.lang === 'ko' ? b.ko : b.title}
+								{#if reading.lang === 'both'}<span class="ko" lang="ko">{b.ko}</span>{/if}
+							</h3>
+							<p>{plateTab(b.tagline, b.taglineKo ?? b.tagline)}</p>
+							<p class="count">
+								{b.years} · {b.sketch ? plateTab('Short outline', '짧은 개요') : plateTab(`${b.episodes} episodes`, `${b.episodes}편`)}
+							</p>
+						</div>
 					</a>
 				</li>
 			{/each}
@@ -148,6 +161,36 @@
 		object-position: 50% 28%;
 		border-radius: 10px;
 		background: color-mix(in srgb, var(--fg) 6%, var(--bg));
+	}
+
+	.main {
+		grid-column: 1 / -1;
+		margin-bottom: 0.75rem;
+		a {
+			display: grid;
+			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			align-items: center;
+			gap: 1.75rem;
+		}
+		img {
+			margin-bottom: 0;
+		}
+		h3 {
+			font-size: clamp(1.8rem, 4vw, 2.6rem);
+			line-height: 1.1;
+		}
+		@media (max-width: 44rem) {
+			a {
+				grid-template-columns: minmax(0, 1fr);
+				gap: 0.9rem;
+			}
+		}
+	}
+
+	.place {
+		margin-bottom: 0.25rem;
+		font-size: 0.8rem;
+		color: var(--fg-dim);
 	}
 
 	h3 {

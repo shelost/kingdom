@@ -173,7 +173,7 @@
 {/snippet}
 
 <svelte:head>
-	<title>{plateTab('Kingdom of the Lord', '여호와의 나라')} · {plateTab('Kings and sides', '왕들과 세력')}</title>
+	<title>{plateTab('Kingdom of YHWH', '야훼의 나라')} · {plateTab('Kings and sides', '왕들과 세력')}</title>
 	<meta
 		name="description"
 		content="The forty who ruled Yisrael and Yehuda, each at the true length of the reign, with the Bible’s own verdict, and the sides they took between one God and every god, and between fighting the empires and paying them."
@@ -183,7 +183,7 @@
 <main class="page">
 	<SiteNavSpace />
 	<header class="head">
-		<p class="eyebrow"><a href={resolve('/stories/[slug]', { slug: 'kings' })}>{plateTab('Kingdom of the Lord', '여호와의 나라')}</a></p>
+		<p class="eyebrow"><a href={resolve('/stories/[slug]', { slug: 'kingdom' })}>{plateTab('Kingdom of YHWH', '야훼의 나라')}</a></p>
 		<h1>{plateTab('Kings and sides', '왕들과 세력')}</h1>
 		<p class="lede">
 			{@render t(

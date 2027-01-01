@@ -17,7 +17,7 @@ export const ALL_SECTIONS: AllSection[] = [
 	{ id: 'reignmaker', en: 'Kingmaker', ko: '태종대왕', rows: REIGNMAKER_ROWS, volumes: REIGNMAKER_VOLUMES },
 	{ id: 'ourland', en: 'Breaking', ko: '대한사람', rows: OURLAND_ROWS, volumes: OURLAND_VOLUMES },
 	{ id: 'seed', en: 'Seed', ko: '씨알소리', rows: SEED_ROWS, volumes: SEED_VOLUMES },
-	{ id: 'kings', en: 'Kingdom of the Lord', ko: '여호와의 나라', rows: KINGS_ROWS, volumes: KINGS_VOLUMES }
+	{ id: 'kings', en: 'Kingdom of YHWH', ko: '야훼의 나라', rows: KINGS_ROWS, volumes: KINGS_VOLUMES }
 ];
 
 export const ALL_ROWS: ShelfRow[] = ALL_SECTIONS.flatMap((section) => section.rows);

@@ -2,8 +2,8 @@ import type { Outline } from './types';
 
 export const judges: Outline = {
 	slug: 'judges',
-	title: 'Judges',
-	ko: '사사',
+	title: 'Judges of YHWH',
+	ko: '야훼의 사사들',
 	shelf: 'YHWH',
 	originalNames: true,
 	tagline: 'From the death of Moshe to the days when there was no king',
@@ -291,7 +291,7 @@ export const judges: Outline = {
 	],
 	returning: [
 		{
-			title: 'Into Lord and Shepherd',
+			title: 'Into Kingdom of YHWH',
 			body: [
 				'Rut’s son Obed is the father of Yishai, the father of Dawid. Bet-Lehem, Giba and Yabesh-Gilad all return in the next book: Giba’s crime here is why Sha’ul, a man of Binyamin from Giba, is a strange choice of king, and why Yabesh loves him.'
 			]
@@ -646,7 +646,7 @@ export const judges: Outline = {
 						'The threshing floor at midnight. “Spread therefore thy skirt over thine handmaid.”',
 						'At the gate, a sandal changes hands. A son, Obed. Obed begat Yishai, and Yishai begat Dawid.'
 					],
-					next: 'THE END. Bet-Lehem has a shepherd boy now. Continue in Lord and Shepherd…!'
+					next: 'THE END. Bet-Lehem has a shepherd boy now. Continue in Kingdom of YHWH…!'
 				}
 			]
 		}
@@ -680,7 +680,7 @@ export const judges: Outline = {
 		{
 			who: 'Gidon',
 			steps: ['Winepress', 'Altar', 'Fleece', 'Three hundred', 'Refuses the crown', 'The ephod'],
-			mirror: 'Sha’ul in Lord and Shepherd: the reluctant leader whose house falls after him.'
+			mirror: 'Sha’ul in Kingdom of YHWH: the reluctant leader whose house falls after him.'
 		},
 		{
 			who: 'Shimshon',

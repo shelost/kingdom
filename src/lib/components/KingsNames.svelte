@@ -3,8 +3,8 @@
 	import { LANG_LABEL, SOURCE_LABEL, type NameKind, type OriginalName } from '$lib/kings/names';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 
-	/** `names`: the ones this story uses. `english`: its own English for a name two people share. */
-	let { names, english = {} }: { names: OriginalName[]; english?: Record<string, string> } = $props();
+	/** `names`: the ones this story uses. `english` and `korean`: its own forms for a name two people share. */
+	let { names, english = {}, korean = {} }: { names: OriginalName[]; english?: Record<string, string>; korean?: Record<string, string> } = $props();
 
 	const KINDS: { id: NameKind; en: string; ko: string }[] = [
 		{ id: 'person', en: 'People', ko: '사람' },
@@ -14,15 +14,16 @@
 	];
 	const unsure = $derived(names.filter((n) => n.note));
 	const groups = $derived(KINDS.map((k) => ({ ...k, list: names.filter((n) => n.kind === k.id) })).filter((g) => g.list.length));
+	const inKo = (n: OriginalName) => korean[n.name] ?? n.ko;
 	const small = (n: OriginalName) => english[n.name] ?? n.en;
 	const tongue = (n: OriginalName) => plateTab(LANG_LABEL[n.lang].en, LANG_LABEL[n.lang].ko);
 </script>
 
 {#snippet who(n: OriginalName)}
-	<b>{reading.lang === 'ko' ? n.ko : n.name}</b>
+	<b>{reading.lang === 'ko' ? inKo(n) : n.name}</b>
 	{#if n.script}<span class="script" lang={n.lang} dir="auto">{n.script}</span>{/if}
 	{#if reading.lang !== 'en' || small(n) !== n.name}
-		<small>{reading.lang === 'ko' ? n.name : small(n)}{#if reading.lang === 'both'}{' · '}{n.ko}{/if}</small>
+		<small>{reading.lang === 'ko' ? n.name : small(n)}{#if reading.lang === 'both'}{' · '}{inKo(n)}{/if}</small>
 	{/if}
 {/snippet}
 

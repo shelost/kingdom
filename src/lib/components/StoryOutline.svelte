@@ -55,7 +55,7 @@
 			{ id: 'creeds', label: plateTab('Where they stand', '입장'), show: creeds.length > 0 },
 			{ id: 'bonds', label: plateTab('Bonds', '인연'), show: outline.bonds.length > 0 },
 			{ id: 'quotes', label: plateTab('Quotes', '인용'), show: outline.quotes.length > 0 },
-			{ id: 'chapters', label: plateTab('Chapters', '장'), show: outline.parts.length > 0 },
+			{ id: 'chapters', label: outline.sketch ? plateTab('Parts', '부') : plateTab('Chapters', '장'), show: outline.parts.length > 0 },
 			{ id: 'arcs', label: plateTab('Arcs', '궤적'), show: outline.arcs.length > 0 },
 			{ id: 'themes', label: plateTab('Themes', '주제'), show: outline.themes.length > 0 },
 			{ id: 'legends', label: plateTab('Legends', '전설'), show: legends.length > 0 },
@@ -195,10 +195,15 @@
 					{@render bi(outline.title, outline.ko, outline.hanja)}
 				</h1>
 				<p class="tagline">{@render say(outline.tagline)}</p>
-				<p class="meta">{outline.years} · {outline.parts.length} parts · {episodes} episodes</p>
-				{#if outline.slug === 'kings'}
+				<p class="meta">{outline.years} · {outline.parts.length} parts{outline.sketch ? '' : ` · ${episodes} episodes`}</p>
+				{#if outline.sketch}
+					<p class="sketch">
+						{plateTab('This is a short outline. Its episodes haven’t been written yet.', '짧은 개요다. 각 편은 아직 쓰지 않았다.')}
+					</p>
+				{/if}
+				{#if outline.slug === 'kingdom'}
 					<p class="factions-link">
-						<a href={resolve('/kingdom-of-the-lord')}>{plateTab('Kings and sides', '왕들과 세력')}</a>
+						<a href={resolve('/kingdom-of-yhwh')}>{plateTab('Kings and sides', '왕들과 세력')}</a>
 						· <a href={`${resolve('/books')}?shelf=kings`}>{plateTab('On the shelf', '서가')}</a>
 					</p>
 				{/if}
@@ -283,7 +288,7 @@
 			{#if named}
 				<section id="names">
 					<h2>{plateTab('Names', '이름')}</h2>
-					<KingsNames {names} {english} />
+					<KingsNames {names} {english} korean={outline.koreanNames} />
 				</section>
 			{/if}
 
@@ -345,13 +350,13 @@
 			{/if}
 
 			<section id="chapters">
-				<h2>{plateTab('Chapters', '장')}</h2>
-				<p class="lede">
+				<h2>{outline.sketch ? plateTab('Parts', '부') : plateTab('Chapters', '장')}</h2>
+				{#if !outline.sketch}<p class="lede">
 					{plateTab(
 						'Each episode opens on one short hook line and ends on a bold next-episode card. † marks a named death; flashbacks are told as memory inside the episode around them.',
 						'각 편은 짧은 첫 줄로 열고, 굵은 다음 편 카드로 닫는다. †는 이름이 있는 죽음이고, 회상은 그 편 안의 기억이다.'
 					)}
-				</p>
+				</p>{/if}
 				{#each numbered as part (part.id)}
 					<section class="part">
 						<header class="part-head">
@@ -359,7 +364,7 @@
 							<span class="years">{@render say(part.years)}</span>
 						</header>
 						<p class="part-summary">{@render say(part.summary)}</p>
-						<ol class="episodes">
+						{#if part.episodes.length}<ol class="episodes">
 							{#each part.episodes as ep (ep.n)}
 								<li
 									id={`ep-${ep.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}
@@ -409,7 +414,7 @@
 									</details>
 								</li>
 							{/each}
-						</ol>
+						</ol>{/if}
 					</section>
 				{/each}
 			</section>
@@ -681,6 +686,13 @@
 		font-family: var(--ui);
 		font-size: 0.85rem;
 		color: var(--fg-faint);
+	}
+
+	.sketch {
+		margin: 0.55rem 0 0;
+		font-family: var(--ui);
+		font-size: 0.9rem;
+		color: var(--fg-strong);
 	}
 
 	.factions-link {

@@ -11,9 +11,10 @@ import { shahanshah } from './shahanshah';
 import { khagan } from './khagan';
 import { commandLine } from './command-line';
 import { judges } from './judges';
-import { lordAndShepherd } from './lord-and-shepherd';
-import { kings } from './kings';
-import { daniel } from './daniel';
+import { kingdom } from './kingdom';
+import { prophets } from './prophets';
+import { son } from './son';
+import { apostles } from './apostles';
 import { STORY_MAPS } from './maps';
 import { STORY_LORE } from './lore';
 
@@ -66,9 +67,10 @@ export const OUTLINES: Outline[] = [
 	shahanshah,
 	khagan,
 	judges,
-	lordAndShepherd,
-	kings,
-	daniel,
+	kingdom,
+	prophets,
+	son,
+	apostles,
 	commandLine
 ].map(withExtras);
 

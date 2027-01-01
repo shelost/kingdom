@@ -216,7 +216,7 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			]
 		}
 	],
-	'lord-and-shepherd': [
+	kingdom: [
 		{
 			id: 'david',
 			title: 'Shepherd to king',
@@ -242,9 +242,7 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 				{ via: ['jerusalem', 'engedi', 'ziklag'], kind: 'flight', label: 'Outlaw years' },
 				{ via: ['jerusalem', 'mahanaim'], kind: 'flight', label: 'From Abshalom' }
 			]
-		}
-	],
-	kings: [
+		},
 		{
 			id: 'two-kingdoms',
 			title: 'Two kingdoms',
@@ -285,7 +283,7 @@ export const STORY_MAPS: Record<string, StoryMap[]> = {
 			]
 		}
 	],
-	daniel: [
+	prophets: [
 		{
 			id: 'captivity',
 			title: 'The road to Babel, and back',

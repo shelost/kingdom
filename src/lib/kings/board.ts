@@ -1,5 +1,5 @@
 /**
- * Kingdom of the Lord: the forty who ruled, and the sides they took.
+ * Kingdom of YHWH: the forty who ruled, and the sides they took.
  * The verdict on each ruler is the book’s own, at the verse named. Regnal years follow
  * Edwin Thiele’s chronology; older co-regencies are left out, so a reign can be shorter here
  * than the number the text gives. Where the sides sit on the graph is our reading.

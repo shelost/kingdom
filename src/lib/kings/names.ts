@@ -17,7 +17,7 @@
  * and every spelling against the rule above.
  */
 
-export type NameLang = 'he' | 'akk' | 'egy' | 'arc' | 'phn' | 'moa' | 'peo' | 'grc';
+export type NameLang = 'he' | 'akk' | 'egy' | 'arc' | 'phn' | 'moa' | 'peo' | 'grc' | 'lat';
 
 /**
  * text: the pointed Hebrew at `ref`. record: the person’s own language, from inscriptions.
@@ -181,7 +181,7 @@ const PEOPLE: Row[] = [
 	['Kemosh', 'כְּמוֹשׁ', 'Chemosh', '그모스', '1Kgs.11.7'],
 	['Molek', 'מֹלֶךְ', 'Molech', '몰록', '1Kgs.11.7'],
 	['Dagon', 'דָּגוֹן', 'Dagon', '다곤', 'Judg.16.23'],
-	// Judges, Lord and Shepherd, Daniyel and the prophets
+	// Judges, Dawid’s part of the kingdom, Daniyel and the prophets
 	['Kaleb', 'כָּלֵב', 'Caleb', '갈렙', 'Josh.14.6'],
 	['Akan', 'עָכָן', 'Achan', '아간', 'Josh.7.1'],
 	['Ehud', 'אֵהוּד', 'Ehud', '에훗', 'Judg.3.15'],
@@ -229,6 +229,9 @@ const PEOPLE: Row[] = [
 	['Daryawesh', 'דָּרְיָוֶשׁ', 'Darius', '다리오', 'Dan.6.2', 'The Mede of the lions’ den. No record outside Daniel knows him. The Persian king of Haggai and Zechariah’s time has the same name in Hebrew, and goes here by his own, Darayawaush.'],
 	['Gabriel', 'גַּבְרִיאֵל', 'Gabriel', '가브리엘', 'Dan.8.16'],
 	['Mikael', 'מִיכָאֵל', 'Michael', '미가엘', 'Dan.10.13'],
+	['Miryam', 'מִרְיָם', 'Miriam', '미리암', 'Exod.15.20'],
+	['Shimon', 'שִׁמְעוֹן', 'Simeon', '시므온', 'Gen.29.33'],
+	['Elazar', 'אֶלְעָזָר', 'Eleazar', '엘르아살', 'Exod.6.23'],
 	['Diblayim', 'דִּבְלָיִם', 'Diblaim', '디블라임', 'Hos.1.3'],
 	['Gomer', 'גֹּמֶר', 'Gomer', '고멜', 'Hos.1.3'],
 	['Lo-Ruhama', 'לֹא־רֻחָמָה', 'Lo-ruhamah', '로루하마', 'Hos.1.6'],
@@ -423,6 +426,35 @@ const ELSEWHERE: OriginalName[] = ([
 	{ name: 'Antiochos', script: 'Ἀντίοχος', en: 'Antiochus', ko: '안티오코스', lang: 'grc', source: 'record' },
 	{ name: 'Matthaios', script: 'Μαθθαῖος', en: 'Matthew', ko: '마태', lang: 'grc', source: 'record' },
 	{ name: 'Yeshua', script: 'יֵשׁוּעַ', en: 'Jesus', ko: '예수', lang: 'he', source: 'reading', ref: 'Ezra.3.2', note: 'The everyday form of Yehoshua in later Hebrew and Aramaic. The Greek of the New Testament has Iesous.' },
+	// Son and Apostles. Galileans go by Hebrew or Aramaic names, and everyone who used a Greek or Latin one by that.
+	{ name: 'Petros', script: 'Πέτρος', en: 'Peter', ko: '베드로', lang: 'grc', source: 'record', note: '“Rock”. His own name was Shimon. Yeshua nicknamed him Kepa, which is the same word in Aramaic, and Greek speakers translated it.' },
+	{ name: 'Paulos', script: 'Παῦλος', en: 'Paul', ko: '바울', lang: 'grc', source: 'record', note: 'How he signs his letters. At home he was Sha’ul, after the king.' },
+	{ name: 'Markos', script: 'Μᾶρκος', en: 'Mark', ko: '마가', lang: 'grc', source: 'record' },
+	{ name: 'Loukas', script: 'Λουκᾶς', en: 'Luke', ko: '누가', lang: 'grc', source: 'record' },
+	{ name: 'Stephanos', script: 'Στέφανος', en: 'Stephen', ko: '스데반', lang: 'grc', source: 'record' },
+	{ name: 'Priskilla', script: 'Πρίσκιλλα', en: 'Priscilla', ko: '브리스길라', lang: 'grc', source: 'record' },
+	{ name: 'Akylas', script: 'Ἀκύλας', en: 'Aquila', ko: '아굴라', lang: 'grc', source: 'record' },
+	{ name: 'Lydia', script: 'Λυδία', en: 'Lydia', ko: '루디아', lang: 'grc', source: 'record' },
+	{ name: 'Qayyapa', script: 'קיפא', en: 'Caiaphas', ko: '가야바', lang: 'arc', source: 'reading', note: 'The high priest. The Greek has Kaiaphas. An ossuary found in Jerusalem has the family’s name in these letters, without the vowels.' },
+	{ name: 'Pilatus', script: 'PILATVS', en: 'Pilate', ko: '빌라도', lang: 'lat', source: 'record', note: 'The Roman governor. His name is on a stone he put up at Caesarea.' },
+	{ name: 'Cornelius', script: 'CORNELIVS', en: 'Cornelius', ko: '고넬료', lang: 'lat', source: 'record' },
+	{ name: 'Nero', script: 'NERO', en: 'Nero', ko: '네로', lang: 'lat', source: 'record' },
+	{ name: 'Natsrat', script: 'נצרת', en: 'Nazareth', ko: '나사렛', kind: 'place', lang: 'he', source: 'reading', note: 'Too small for the Hebrew Bible to mention. The letters are on a stone list of priests’ villages from a few centuries later, and the vowels are a guess.' },
+	{ name: 'Kepar-Nahum', script: 'כְּפַר נַחוּם', en: 'Capernaum', ko: '가버나움', kind: 'place', lang: 'he', source: 'reading', note: '“Nahum’s village”.' },
+	{ name: 'Magdala', script: 'מַגְדְּלָא', en: 'Magdala', ko: '막달라', kind: 'place', lang: 'arc', source: 'reading' },
+	{ name: 'Gat-Shemanim', script: 'גַּת שְׁמָנִים', en: 'Gethsemane', ko: '겟세마네', kind: 'place', lang: 'he', source: 'reading', note: '“Oil press”, as most scholars read the Greek Gethsemani.' },
+	{ name: 'Gulgolta', script: 'גֻּלְגָּלְתָּא', en: 'Golgotha', ko: '골고다', kind: 'place', lang: 'arc', source: 'reading', note: '“The skull”.' },
+	{ name: 'Roma', script: 'ROMA', en: 'Rome', ko: '로마', kind: 'place', lang: 'lat', source: 'record' },
+	{ name: 'Antiocheia', script: 'Ἀντιόχεια', en: 'Antioch', ko: '안디옥', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Philippoi', script: 'Φίλιπποι', en: 'Philippi', ko: '빌립보', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Thessalonike', script: 'Θεσσαλονίκη', en: 'Thessalonica', ko: '데살로니가', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Athenai', script: 'Ἀθῆναι', en: 'Athens', ko: '아덴', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Korinthos', script: 'Κόρινθος', en: 'Corinth', ko: '고린도', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Ephesos', script: 'Ἔφεσος', en: 'Ephesus', ko: '에베소', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Melite', script: 'Μελίτη', en: 'Malta', ko: '멜리데', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Patmos', script: 'Πάτμος', en: 'Patmos', ko: '밧모', kind: 'place', lang: 'grc', source: 'record' },
+	{ name: 'Praxeis', script: 'Πράξεις', en: 'Acts', ko: '사도행전', kind: 'book', lang: 'grc', source: 'record', note: '“Deeds”. Its title in Greek is Praxeis Apostolon.' },
+	{ name: 'Apokalypsis', script: 'Ἀποκάλυψις', en: 'Revelation', ko: '요한계시록', kind: 'book', lang: 'grc', source: 'record', note: '“Taking the cover off”, its first word.' },
 	{ name: 'Ahushunu', script: '', en: 'the guard', ko: '아후슈누', lang: 'akk', source: 'ours', note: 'A real Babylonian name, “their brother”, given to an invented man.' }
 ] as (Omit<OriginalName, 'kind'> & { kind?: NameKind })[]).map((n) => ({ ...n, kind: n.kind ?? 'person' }));
 
@@ -448,7 +480,8 @@ export const LANG_LABEL: Record<NameLang, { en: string; ko: string }> = {
 	phn: { en: 'Phoenician', ko: '페니키아어' },
 	moa: { en: 'Moabite', ko: '모압어' },
 	peo: { en: 'Old Persian', ko: '고대 페르시아어' },
-	grc: { en: 'Greek', ko: '그리스어' }
+	grc: { en: 'Greek', ko: '그리스어' },
+	lat: { en: 'Latin', ko: '라틴어' }
 };
 
 export const SOURCE_LABEL: Record<NameSource, { en: string; ko: string }> = {

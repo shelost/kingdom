@@ -1,11 +1,11 @@
 /**
- * Kingdom of the Lord. Three rows, nine books, one for each part of the outline.
+ * Kingdom of YHWH. Three rows, twelve books, in the order of the outline. Dawid’s seven short parts make three.
  *
- * One Kingdom: the prisoner in Babylon starts at the beginning, and gets to Shelomo.
+ * One Kingdom: the prisoner in Babylon starts at the beginning, and gets to Dawid and Shelomo.
  * Two Kingdoms: Rehabam splits it, and the prophets walk between the halves.
  * The Exile: Assyria takes the north, Babylon takes the south, and one door opens.
  *
- * Titles and hooks match the outline, `$lib/outlines/kings`; `kings.test.ts` keeps them the same.
+ * Titles and hooks match the outline, `$lib/outlines/kingdom`; `kings.test.ts` keeps them the same.
  */
 import { buildStoryShelf, type StoryPartSrc } from './storyShelf';
 
@@ -14,7 +14,7 @@ const PARTS_SRC: StoryPartSrc[] = [
 		id: 'one',
 		title: 'One Kingdom',
 		ko: '한 나라',
-		years: '597 BC, and 970–931 BC',
+		years: '597 BC, and c. 1025–931 BC',
 		arcs: [
 			{
 				id: 'one',
@@ -41,6 +41,73 @@ const PARTS_SRC: StoryPartSrc[] = [
 						]
 					},
 					{
+						id: 'kl-shepherd',
+						title: 'The Shepherd',
+						ko: '목동',
+						spine: '#c1b2a2',
+						years: 'c. 1025–1010 BC',
+						blurb: {
+							en: 'Nobody thinks to fetch Dawid in from the sheep. He kills a giant, the king’s son loves him, and the king throws a spear at him, so he goes and lives in a cave.',
+							ko: '아무도 양 치는 다윗을 부를 생각을 하지 않는다. 그는 거인을 죽이고, 왕의 아들은 그를 사랑하고, 왕은 그에게 창을 던진다. 그래서 그는 굴에 가서 산다.'
+						},
+						episodes: [
+							{ title: 'The Eighth Son', ko: '여덟째 아들', year: '1 Shemuel 16', hook: 'Yishai showed the prophet seven sons, and forgot the one with the sheep.' },
+							{ title: 'The Lyre', ko: '수금', year: '1 Shemuel 16', hook: 'The king needed a musician, and a servant said he knew a boy.' },
+							{ title: 'Ela', ko: '엘라', year: '1 Shemuel 17', hook: 'For forty days the giant came out to talk, and nobody in Yisrael answered him.' },
+							{ title: 'The Robe', ko: '겉옷', year: '1 Shemuel 18', hook: 'Yehonatan gave Dawid his robe, his sword, his bow and his belt, and his father noticed.' },
+							{ title: 'The Spear', ko: '창', year: '1 Shemuel 18–19', hook: 'Sha’ul threw his spear at Dawid twice, and both times apologised.' },
+							{ title: 'Three Arrows', ko: '화살 세 개', year: '1 Shemuel 20', hook: 'If the arrows fell short, Dawid was safe, and Yehonatan shot them long.' },
+							{ title: 'Nob', ko: '놉', year: '1 Shemuel 21–22', hook: 'Dawid lied to a priest to get bread and a sword, and the priest’s whole town paid for it.' },
+							{ title: 'The Hem', ko: '옷자락', year: '1 Shemuel 24', hook: 'The king went into a cave to relieve himself, and it was the wrong cave.' },
+							{ title: 'Abigayil', ko: '아비가일', year: '1 Shemuel 25', hook: 'Nabal’s name meant fool, and his wife wanted to make sure Dawid knew she agreed.' },
+							{ title: 'Tsiqlag', ko: '시글락', year: '1 Shemuel 27–30', hook: 'For sixteen months Dawid raided the enemies of Yehuda and told the Pelishtim he was raiding Yehuda.' }
+						]
+					},
+					{
+						id: 'kl-crown',
+						title: 'King',
+						ko: '왕',
+						spine: '#c1b2a2',
+						years: 'c. 1010–1000 BC',
+						blurb: {
+							en: 'Sha’ul asks a witch what’s going to happen, and she tells him. Dawid writes the song for him, takes the crown and a city, and dances in front of both.',
+							ko: '사울은 신접한 여인에게 앞일을 묻고 답을 듣는다. 다윗은 그를 위한 노래를 짓고, 왕관과 도성을 얻고, 모두가 보는 앞에서 춤춘다.'
+						},
+						episodes: [
+							{ title: 'En-Dor', ko: '엔돌', year: '1 Shemuel 28', hook: 'Sha’ul had banned all mediums, and then he went looking for one in disguise.' },
+							{ title: 'The Mountain', ko: '산', year: '1 Shemuel 31', hook: 'Yehonatan died first, and his father watched.' },
+							{ title: 'How the Mighty Have Fallen', ko: '어찌하여 용사들이 엎드러졌는가', year: '2 Shemuel 1', hook: 'An Amaleqi brought Dawid Sha’ul’s crown and expected a reward.' },
+							{ title: 'Abner', ko: '아브넬', year: '2 Shemuel 2–3', hook: 'Sha’ul’s general came to make peace with Dawid, and Yoab met him at the gate.' },
+							{ title: 'Yebus', ko: '여부스', year: '2 Shemuel 5', hook: 'The Yebusi said even the blind and lame could hold their city, and Dawid came up through the water shaft.' },
+							{ title: 'The Dance', ko: '춤', year: '2 Shemuel 6', hook: 'The king danced before the Ark in a linen apron, and his wife watched from the window.' },
+							{ title: 'The King’s Table', ko: '왕의 식탁', year: '2 Shemuel 7–9', hook: 'Dawid asked if anyone was left of Sha’ul’s house, for Yehonatan’s sake, and also so he would know.' }
+						]
+					},
+					{
+						id: 'kl-abshalom',
+						title: 'Abshalom',
+						ko: '압살롬',
+						spine: '#c1b2a2',
+						years: 'c. 995–970 BC',
+						blurb: {
+							en: 'One evening Dawid looks down from his roof. Everything he does about it, his sons do after him, and the one he loves best comes for the throne.',
+							ko: '어느 저녁 다윗은 지붕에서 아래를 내려다본다. 그가 그 일로 저지른 것을 아들들이 그대로 따라 하고, 가장 사랑한 아들이 왕좌를 노린다.'
+						},
+						episodes: [
+							{ title: 'The Evening', ko: '저녁', year: '2 Shemuel 11', hook: 'It was the time of year when kings go out to battle, and Dawid stayed in Yerushalayim.' },
+							{ title: 'Uriya', ko: '우리아', year: '2 Shemuel 11', hook: 'Dawid tried to send Uriya home to his wife, and Uriya slept at the palace door.' },
+							{ title: 'The Lamb', ko: '어린 양', year: '2 Shemuel 12', hook: 'Natan told the king about a rich man, a poor man and a little ewe lamb, and asked for a ruling.' },
+							{ title: 'Tamar', ko: '다말', year: '2 Shemuel 13', hook: 'Amnon pretended to be sick, and asked his father to send Tamar to make him cakes.' },
+							{ title: 'The Shearing', ko: '양털 깎는 날', year: '2 Shemuel 13–14', hook: 'Abshalom waited two full years, then invited all the princes to a party.' },
+							{ title: 'The Gate', ko: '성문', year: '2 Shemuel 15–16', hook: 'Abshalom got up early every day and stood by the gate, and when men came to the king for justice, he got there first.' },
+							{ title: 'Counsel', ko: '모략', year: '2 Shemuel 17', hook: 'Ahitopel gave Abshalom the right advice, and Hushai gave him the beautiful one.' },
+							{ title: 'The Oak', ko: '상수리나무', year: '2 Shemuel 18', hook: 'Dawid asked his captains to deal gently with the young man, for his sake, and everyone heard him say it.' },
+							{ title: 'Abishag', ko: '아비삭', year: '1 Melakim 1', hook: 'King Dawid was old, and they covered him with clothes, but he could not get warm.' },
+							{ title: 'The Mule', ko: '노새', year: '1 Melakim 1', hook: 'Adoniyahu decided not to wait for his father to die, and it nearly worked.' },
+							{ title: 'Grey Hairs', ko: '백발', year: '1 Melakim 2', hook: 'Dawid told Shelomo to be strong and show himself a man, and then gave him a list.' }
+						]
+					},
+					{
 						id: 'kl-wisdom',
 						title: 'Wisdom',
 						ko: '지혜',
@@ -51,7 +118,6 @@ const PARTS_SRC: StoryPartSrc[] = [
 							ko: '솔로몬은 지혜를 구하고 모든 것을 받는다. 하나님의 집을 짓고, 아내들의 신에게도 몇 채 지어 준다.'
 						},
 						episodes: [
-							{ title: 'The Mule', ko: '노새', year: '1 Melakim 1', hook: 'Dawid was old and couldn’t get warm, and his son Adoniyahu decided not to wait for him to die.' },
 							{ title: 'Settling Accounts', ko: '정리', year: '1 Melakim 2', hook: 'Shelomo began his reign by carrying out his father’s list.' },
 							{ title: 'You Are the Man', ko: '당신이 그 사람이라', year: '2 Shemuel 11–12', hook: 'Shelomo’s mother had been another man’s wife, and his father had had the husband killed.', flashback: true },
 							{ title: 'The Baby', ko: '아기', year: '1 Melakim 3', hook: 'Two prostitutes came to the king with one living baby and one dead one, and both said the living one was hers.' },
@@ -252,7 +318,7 @@ const KNOWN = new Set(PARTS_SRC.flatMap((p) => p.arcs.flatMap((a) => a.volumes.f
 
 const shelf = buildStoryShelf({
 	shelf: 'kings',
-	story: '/stories/kings',
+	story: '/stories/kingdom',
 	known: KNOWN,
 	parts: PARTS_SRC
 });
