@@ -194,47 +194,86 @@ function toWidget(raw: unknown): GuideWidget | 'followups' | null {
 	}
 }
 
+/** Where a card starts when the model left off the fence, or used another: with the fence or the word "widget" before it. */
+const BARE =
+	/(?:```[ \t]*\w*[ \t]*\n?\s*|(?<![\w`])widget[ \t]*\n\s*)?\{\s*"type"\s*:\s*"(split|people|relation|timeline|quote|episodes|gallery|family|kin|story|followups)"/g;
+
+/** The last characters of a streaming answer that may turn out to be a card: a fence, or `{"type":"…`. */
+const OPENING = /(?:```\w*\s*)?\{\s*(?:"(?:t(?:y(?:p(?:e(?:"(?:\s*:?\s*|\s*:\s*"\w*))?)?)?)?)?)?$|```\w*\s*$/;
+
+/** The index just past the object that opens at `from`, or -1 while it is unfinished. */
+function objectEnd(s: string, from: number): number {
+	let depth = 0;
+	let quoted = false;
+	for (let i = from; i < s.length; i++) {
+		const c = s[i];
+		if (quoted) {
+			if (c === '\\') i++;
+			else if (c === '"') quoted = false;
+		} else if (c === '"') quoted = true;
+		else if (c === '{' || c === '[') depth++;
+		else if ((c === '}' || c === ']') && --depth === 0) return i + 1;
+	}
+	return -1;
+}
+
 /** Split an answer into prose and widgets, and pull out its follow-up questions. */
 export function parseGuide(content: string, live = false): { segments: GuideSegment[]; followups: string[] } {
 	const segments: GuideSegment[] = [];
 	let followups: string[] = [];
-	let last = 0;
-	const pushText = (text: string) => {
+	const pushProse = (text: string) => {
 		const kept = text
 			.split('\n')
 			.filter((line) => !FOLLOW_HEAD.test(line))
 			.join('\n');
 		if (kept.trim()) segments.push({ kind: 'text', text: kept });
 	};
-	for (const m of content.matchAll(FENCE)) {
-		pushText(content.slice(last, m.index));
-		last = (m.index ?? 0) + m[0].length;
-		const closed = m[0].endsWith('```');
-		const body = m[1].trim();
-		if (!closed) {
-			const type = body.match(/"type"\s*:\s*"(\w+)"/)?.[1];
-			if (live && type !== 'followups') segments.push({ kind: 'pending', type });
-			continue;
-		}
+	const pushCard = (json: string) => {
 		try {
-			const raw = JSON.parse(body) as Record<string, unknown>;
+			const raw = JSON.parse(json) as Record<string, unknown>;
 			const w = toWidget(raw);
 			if (w === 'followups') followups = asStrings(raw.items, 4);
 			else if (w) segments.push({ kind: 'widget', widget: w });
 		} catch {
 			/* malformed block: drop it */
 		}
+	};
+	const pushPending = (type?: string) => {
+		if (live && type !== 'followups') segments.push({ kind: 'pending', type });
+	};
+	/** Prose that may still hold cards the model wrote straight into it. */
+	const pushText = (text: string, atEnd: boolean) => {
+		let from = 0;
+		for (const m of text.matchAll(BARE)) {
+			if (m.index < from) continue;
+			pushProse(text.slice(from, m.index));
+			const open = m.index + m[0].indexOf('{');
+			const end = objectEnd(text, open);
+			if (end < 0) return pushPending(m[1]);
+			pushCard(text.slice(open, end));
+			from = end + (m[0].startsWith('```') ? (text.slice(end).match(/^\s*```/)?.[0].length ?? 0) : 0);
+		}
+		const rest = text.slice(from);
+		const partial = live && atEnd ? rest.match(OPENING) : null;
+		if (!partial) return pushProse(rest);
+		pushProse(rest.slice(0, partial.index));
+		pushPending();
+	};
+	let last = 0;
+	for (const m of content.matchAll(FENCE)) {
+		pushText(content.slice(last, m.index), false);
+		last = m.index + m[0].length;
+		if (m[0].endsWith('```')) pushCard(m[1].trim());
+		else pushPending(m[1].match(/"type"\s*:\s*"(\w+)"/)?.[1]);
 	}
-	const tail = content.slice(last);
-	const partial = live ? tail.match(/`{1,3}w?i?d?g?e?t?$/) : null;
-	if (partial && partial[0].length >= 3) {
-		pushText(tail.slice(0, partial.index));
-		segments.push({ kind: 'pending' });
-	} else pushText(tail);
+	pushText(content.slice(last), true);
 	return { segments, followups };
 }
 
 /** The answer as plain text for copying: prose kept, widget JSON dropped. */
 export function guidePlain(content: string): string {
-	return content.replace(/```widget[\s\S]*?(?:```|$)/g, '').replace(/\n{3,}/g, '\n\n').trim();
+	return parseGuide(content)
+		.segments.flatMap((s) => (s.kind === 'text' ? [s.text.trim()] : []))
+		.join('\n\n')
+		.replace(/\n{3,}/g, '\n\n');
 }

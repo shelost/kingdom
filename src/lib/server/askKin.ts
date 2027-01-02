@@ -41,7 +41,8 @@ function kinGraph(): Graph {
 			const r = f.role.trim();
 			if (PARENT.test(r)) descent.push([f.id, p.id]);
 			else if (CHILD.test(r)) descent.push([p.id, f.id]);
-			else if (SIBLING.test(r)) siblings.push([p.id, f.id]);
+			/* A brother "(maternal)" shares one parent, and both profiles name their own. */
+			else if (SIBLING.test(r) && !/maternal|paternal|half/i.test(r)) siblings.push([p.id, f.id]);
 			else if (SPOUSE.test(r)) {
 				marriages.push({ a: p.id, b: f.id, children: [] });
 				addSpouse(p.id, f.id);
@@ -148,16 +149,68 @@ export function kinPeople(kin: Record<string, GuideKin>, family: Record<string, 
 	return [...ids];
 }
 
-/** The ties as plain lines for the system prompt. */
-export function kinBriefing(kin: Record<string, GuideKin>): string {
+const called = (id: string) => `${byId.get(id)?.name ?? id} (${id})`;
+
+/** One tie as a sentence. */
+function kinLine(k: GuideKin): string {
 	const name = (id: string) => byId.get(id)?.name ?? id;
-	return Object.values(kin)
-		.map((k) => {
-			const head = k.married
-				? `${name(k.a)} (${k.a}) and ${name(k.b)} (${k.b}) are married`
-				: `${name(k.b)} (${k.b}) is ${name(k.a)}'s (${k.a}) ${k.en} — ${k.chon}-chon, ${k.ko}`;
-			if (!k.ancestor || !k.toA || !k.toB) return head;
-			return `${head}. Common ancestor ${name(k.ancestor)}: ${k.toA.map(name).join(' → ')} | ${k.toB.map(name).join(' → ')}`;
+	const head = k.married ? `${called(k.a)} and ${called(k.b)} are married` : `${called(k.b)} is ${name(k.a)}'s (${k.a}) ${k.en}: ${k.chon}-chon, ${k.ko}`;
+	if (!k.ancestor || !k.toA || !k.toB) return head;
+	return `${head}. Common ancestor ${name(k.ancestor)}: ${k.toA.map(name).join(' → ')} | ${k.toB.map(name).join(' → ')}`;
+}
+
+/** What a's own family row calls b: foster father, stepbrother, descendant. */
+function rowBetween(a: string, b: string): string | undefined {
+	for (const [x, y] of [
+		[a, b],
+		[b, a]
+	]) {
+		const role = byId.get(x)?.family?.find((f) => f.id === y)?.role;
+		if (role) return `${called(y)} is ${byId.get(x)?.name}'s ${role.toLowerCase()}`;
+	}
+	return undefined;
+}
+
+/** A tie through one marriage: a's sister is b's wife. */
+function byMarriage(a: string, b: string): string | undefined {
+	kinGraph();
+	let best: { far: number; line: string } | undefined;
+	for (const [x, y] of [
+		[a, b],
+		[b, a]
+	])
+		for (const s of spouses.get(x) ?? []) {
+			const k = kinOf(y, s);
+			const far = k?.married ? 0 : (k?.chon ?? 99);
+			if (!k || far > 4 || (best && best.far <= far)) continue;
+			best = { far, line: `${called(x)} is married to ${called(s)}, who is ${k.married ? `also married to ${called(y)}` : `${byId.get(y)?.name}'s ${k.en}`}` };
+		}
+	return best?.line;
+}
+
+/**
+ * The ties as plain lines for the prompt. Every pair among `asked`, the people the question names,
+ * gets a line, and a pair without a tie is told so: the model must never have to guess it.
+ */
+export function kinBriefing(kin: Record<string, GuideKin>, asked: string[] = []): string {
+	const lines: string[] = [];
+	const people = asked.filter((id) => byId.has(id) && !/^(nation|clan|seat|event|relic|sword|rel|lang|resource)-/.test(id)).slice(0, 4);
+	const told = new Set<string>();
+	people.forEach((a, i) =>
+		people.slice(i + 1).forEach((b) => {
+			told.add(kinKey(a, b));
+			const k = kin[kinKey(a, b)];
+			if (k) {
+				/* Distant cousins are often brothers-in-law too, and that is the tie people know. */
+				const near = k.married || (k.chon ?? 9) <= 3;
+				const row = rowBetween(a, b);
+				const also = [row && /'s (step|foster|half|adopt)/.test(row) ? row : undefined, near ? undefined : byMarriage(a, b)].filter(Boolean);
+				return lines.push(`- ASKED: ${[kinLine(k), ...also].join('. Also: ')}`);
+			}
+			const other = rowBetween(a, b) ?? byMarriage(a, b);
+			lines.push(`- ASKED: ${other ? `${other}. No blood tie is recorded` : `${called(a)} and ${called(b)}: the tree records no tie of blood or marriage`}.`);
 		})
-		.join('\n');
+	);
+	for (const [key, k] of Object.entries(kin)) if (!told.has(key)) lines.push(`- ${kinLine(k)}`);
+	return lines.join('\n');
 }
