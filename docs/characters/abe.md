@@ -1,10 +1,10 @@
 ---
 id: abe
 name: "Abe no Hirafu"
-korean: 아베노 히라부
+korean: 아베노 히라후
 ---
 
-# Abe no Hirafu 아베노 히라부: what always holds
+# Abe no Hirafu 아베노 히라후: what always holds
 
 Yamato. Read this before writing or drawing Abe no Hirafu. Wiki profile: `/wiki?id=abe`.
 

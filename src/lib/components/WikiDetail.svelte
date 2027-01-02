@@ -115,7 +115,9 @@
 	import { groundOf } from '$lib/placeGround';
 	import PlaceGround from './PlaceGround.svelte';
 	import { truthTag } from '$lib/truth';
-	import { GROUP_NAMES, PERSON_NAMES, namesOf } from '$lib/personNames';
+	import { epithetsOf } from '$lib/epithets';
+	import { peopleDetail } from '$lib/peopleDetailState.svelte';
+	import { GROUP_NAMES, namesOf } from '$lib/personNames';
 	import NameList from './NameList.svelte';
 	import Brief from './Brief.svelte';
 	import WikiOrgCharts from './diagrams/WikiOrgCharts.svelte';
@@ -204,7 +206,9 @@
 	let royal = $derived(royalNameOf(entry));
 	let koMode = $derived(reading.lang === 'ko');
 	/** Every name the person went by (`$lib/personNames`). */
-	let nameRows = $derived(hasHumanAge(entry) || GROUP_NAMES[entry.id] ? namesOf(entry) : []);
+	let nameRows = $derived(peopleDetail.ready && (hasHumanAge(entry) || GROUP_NAMES[entry.id]) ? namesOf(entry) : []);
+	/** A place's, nation's or tribe's other names; a person's epithets are rows in Names. */
+	let epithets = $derived(hasHumanAge(entry) ? [] : epithetsOf(entry));
 	/** The entry whose full event list the reader opened. */
 	let eventsOpenFor = $state<string | null>(null);
 	/** Key events shown before "All events". */
@@ -2022,12 +2026,12 @@
 			</section>
 		{/if}
 
-		{#if entry.sobriquets?.length && !PERSON_NAMES[entry.id]}
+		{#if epithets.length}
 			<section>
-				<h2>Sobriquets</h2>
+				<h2>{koMode ? '다른 이름' : 'Also called'}</h2>
 				<ul class="aliases sobriquets">
-					{#each [...new Set(entry.sobriquets)] as s (s)}
-						<li>{s}</li>
+					{#each epithets as s (s.name)}
+						<li>{koMode ? (s.korean ?? s.name) : s.name}</li>
 					{/each}
 				</ul>
 			</section>

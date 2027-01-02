@@ -5827,7 +5827,7 @@ export const PEOPLE: Person[] = [
 				id: 'prince',
 				until: 668,
 				name: 'Kazuraki',
-				korean: '카즈라키',
+				korean: '가즈라키',
 				hanja: '葛城',
 				title: 'Crown Prince of the East',
 				titleKo: '태자',
@@ -5851,6 +5851,7 @@ export const PEOPLE: Person[] = [
 		],
 		aliases: [
 			'Kazuraki',
+			'가즈라키',
 			'카즈라키',
 			'葛城',
 			'Emperor Tenji',
@@ -5902,7 +5903,7 @@ export const PEOPLE: Person[] = [
 		gender: 'm',
 		avatar: '/ch_abe.png',
 		name: 'Abe no Hirafu',
-		korean: '아베노 히라부',
+		korean: '아베노 히라후',
 		hanja: '阿倍比羅夫',
 		kingdom: 'yamato',
 		tagline: 'the East’s admiral of the cold north, sent west as rear general for Baekje.',
@@ -5921,7 +5922,7 @@ export const PEOPLE: Person[] = [
 			{ title: 'Rear General', korean: '후장군', hanja: '後將軍', org: 'nation-yamato', from: 661, to: 663 },
 			{ title: 'Governor of Tsukushi', korean: '쓰쿠시 대재', hanja: '筑紫大宰帥', org: 'nation-yamato', from: 664 }
 		],
-		aliases: ['Abe no Hirafu', 'Hirafu', 'Abe']
+		aliases: ['Abe no Hirafu', 'Hirafu', 'Abe', '아베노 히라후', '아베노히라후', '히라후', '아베노 히라부']
 	},
 	{
 		id: 'tibetan-envoy',

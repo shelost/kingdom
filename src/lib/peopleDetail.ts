@@ -7,9 +7,11 @@
  * elsewhere go through `loadPeopleDetail()` in `$lib/peopleDetailState.svelte`.
  */
 import detail from 'virtual:people/detail';
+import NAME_ORIGINS from '$lib/data/name-origins.json';
 import { LIFE_ARCS } from '$lib/lifeArcs';
 import { byId, CLANS, CONCEPTS, GROUPS, NATIONS, PEOPLE, TRIBES, type Person } from '$lib/people';
 import { peopleDetail } from '$lib/peopleDetailState.svelte';
+import { setNameOrigins, type NameEtymology } from '$lib/personNames';
 
 /** A life-arc journey (lifeArcs.ts) wins over the profile's own blurb, as in withProfileMeta. */
 const JOURNEY_FIELDS = new Set(['arc', 'arcKo', 'lifeArc']);
@@ -31,4 +33,5 @@ for (const [id, fields] of Object.entries(detail as Record<string, Record<string
 	}
 }
 
+setNameOrigins(NAME_ORIGINS as Record<string, NameEtymology>);
 peopleDetail.ready = true;

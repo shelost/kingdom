@@ -2667,7 +2667,7 @@ const OWNERS: Record<string, { en: string; ko: string }> = {
 	muryuk: { en: 'Kim Muryuk', ko: '김무력' },
 	dangun: { en: 'Dangun', ko: '단군' },
 	yuri: { en: 'King Yuri', ko: '유리왕' },
-	abe: { en: 'Abe no Hirafu', ko: '아베노 히라부' },
+	abe: { en: 'Abe no Hirafu', ko: '아베노 히라후' },
 	takutsu: { en: 'Echi no Takutsu', ko: '에치노 다쿠쓰' },
 	qibiheli: { en: 'White Dragon · Qibi Heli', ko: '백룡 계필하력' },
 	ashinasheer: { en: 'Red Dragon · Ashina She’er', ko: '적룡 아사나사이' },

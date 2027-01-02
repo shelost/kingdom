@@ -55,5 +55,18 @@ Royal houses lead every clan list (`compareWikiEntries`), and the royal Kim hous
 - Three groups: **Names** (birth, childhood, chosen, religious, other), **Titles** (reign, posthumous, temple, rank), **Epithets**. Each kind has its own colour and icon.
 - Origin shows as an icon: the musok crest for Korean, the Buddhist and Confucian crests for those faiths, a Stele character for the rest (字 hanja, 音 hanja for sound, 漢 Chinese, 和 Japanese, 突 Turkic).
 - Truth is a seal by the name: 記 solid red for the record, outlines for 傳 legend, 解 reading, 後 late tradition, 創 ours.
-- Foreign names give their own reading (Naka no Ōe, なかのおおえ) and the Korean reading of the hanja (중대형). A title such as Naka no Ōe is listed as a title, not a name.
+- A Japanese name is spelled in Hangul **as it sounds in Japanese**: 아베노 히라후, 나카노 오에, 쇼토쿠 태자 (**CANON**, Heewon, 2027-01-02). The Sino-Korean reading of its characters (아배비라부) is not a name anyone used; it stays in the data as `sinoKorean`, unshown. A Chinese name keeps the Korean reading of its hanja (이세민), which is how Korean books write it. A title such as Naka no Ōe is listed as a title, not a name.
 - Origin, source and notes open on a tap; by default a row shows only the name, its reading and a few words of meaning.
+
+## Two epithets at most
+
+**CANON** (Heewon, 2027-01-02: "too many epithets"). A profile shows two epithets or fewer, chosen in `src/lib/epithets.ts`:
+
+1. one the story or the record really calls them (Bidam is *Second Blade of Samhan* because Yushin shouts it at Radiance);
+2. a second only if it says something the first does not.
+
+A shorter form of the same words, a translation, a place name, and a repeat of the title are not shown. None of them is deleted: they stay in `aliases` and `sobriquets` in `people.ts`, so search, links and the guide still find them, and a row marked `hidden` stays in the file unshown. The old list mixed the two jobs, words for matching text and words for the reader, which is how Bidam came to have six.
+
+## Every name says where it comes from
+
+**CANON** (Heewon, 2027-01-02). One short line under the name, in English and Korean, with a seal for how sure it is. How they are written and sourced: [Where names come from](name-origins.md).

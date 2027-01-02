@@ -12,7 +12,7 @@ Yamato. Read this before writing or drawing Echi no Takutsu. Wiki profile: `/wik
 
 ## Steed and animals
 
-- **Kinshi 금치** (golden kite, guardian of Yamato). Large GOLDEN KITE (bird of prey): long angled wings with fingered primaries, forked tail, hooked beak, fierce yellow eye; feathers burnished gold with umber barring — match the board. A real bird lit by real light, never a glow outline. The kite of the Jimmu legend that landed on the first emperor's bow and blinded his enemies with its flash. It rides the wind ahead of Yamato's ships and lands only on a drawn bow. Board: `/obj_golden_kite.png`.
+- **Kinshi 긴시** (golden kite, guardian of Yamato). Large GOLDEN KITE (bird of prey): long angled wings with fingered primaries, forked tail, hooked beak, fierce yellow eye; feathers burnished gold with umber barring — match the board. A real bird lit by real light, never a glow outline. The kite of the Jimmu legend that landed on the first emperor's bow and blinded his enemies with its flash. It rides the wind ahead of Yamato's ships and lands only on a drawn bow. Board: `/obj_golden_kite.png`.
 
 ## Dress and colours
 

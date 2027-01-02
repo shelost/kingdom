@@ -2,14 +2,14 @@
 id: animal-kinshi
 kind: animal
 name: "Kinshi"
-korean: "금치"
+korean: "긴시"
 hanja: "金鵄"
 kingdom: yamato
-aliases: ["금치", "金鵄"]
+aliases: ["긴시", "金鵄"]
 wiki: /wiki?id=animal-kinshi
 ---
 
-# Kinshi 금치
+# Kinshi 긴시
 
 Golden kite of the East. The kite that landed on the first emperor’s bow, and flew ahead of the ships to the White River.
 

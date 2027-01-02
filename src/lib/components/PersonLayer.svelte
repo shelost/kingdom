@@ -23,6 +23,7 @@
 		type Person
 	} from '$lib/people';
 	import { BOND_LABEL } from '$lib/relations';
+	import { epithetsOf } from '$lib/epithets';
 	import {
 		orgsOf,
 		membersOf,
@@ -511,10 +512,10 @@
 
 			<p class="tagline">{peeked.tagline}</p>
 
-			{#if peeked.sobriquets?.length}
+			{#if epithetsOf(peeked).length}
 				<ul class="sobriquets">
-					{#each peeked.sobriquets as s (s)}
-						<li>{s}</li>
+					{#each epithetsOf(peeked) as s (s.name)}
+						<li>{koMode ? (s.korean ?? s.name) : s.name}</li>
 					{/each}
 				</ul>
 			{/if}

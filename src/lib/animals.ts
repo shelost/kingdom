@@ -242,6 +242,7 @@ const ANIMAL_DEFS: AnimalDef[] = [
 		title: 'Golden kite of the East',
 		cover: 'https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/takutsu-kinshi-prow.jpg?v=1794202835616',
 		hanja: '金鵄',
+		formerNames: ['금치'],
 		mythic: true,
 		coat: 'Large golden kite with long fingered wings and a forked tail.',
 		tagline: 'The kite that landed on the first emperor’s bow, and flew ahead of the ships to the White River.',

@@ -2589,7 +2589,7 @@ const EXHIBITS: ExhibitSpec[] = [
 		category: 'armour',
 		mount: 'mannequin',
 		en: 'Abe no Hirafu',
-		ko: '아베노 히라부',
+		ko: '아베노 히라후',
 		status: 'fictional',
 		date: 'fl. 658–664',
 		size: 'Figure 1.86 m',

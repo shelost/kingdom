@@ -7,6 +7,7 @@
  * The rules: docs/brain/world/names-and-their-layers.md.
  */
 import GIVEN from '$lib/data/given-names.json';
+import { epithetsOf } from '$lib/epithets';
 import type { Person } from '$lib/people';
 
 /** What a name is for. Names, titles and epithets are drawn as three groups. */
@@ -85,15 +86,59 @@ export const TRUTH: Record<NameTruth, { en: string; ko: string; seal: string }> 
 	invention: { en: 'Ours', ko: '창작', seal: '創' }
 };
 
+/** How sure an origin is. Beyond the truths of a name: what the characters say, and not known. */
+export type EtymologyTruth = NameTruth | 'characters' | 'unknown';
+
+/**
+ * Where a name comes from, in one short line (Heewon, 2027-01-02: every name has one). The name
+ * can be in the record while its origin is only a scholar's reading, so it carries its own truth
+ * and source. Data: `$lib/data/name-origins.json`, by entry id. Rules and sources:
+ * docs/brain/world/name-origins.md.
+ */
+export interface NameEtymology {
+	en: string;
+	ko: string;
+	truth: EtymologyTruth;
+	source?: string;
+	sourceKo?: string;
+	/** Kept in the data, out of the profile. */
+	hidden?: boolean;
+}
+
+/** Seals an origin can carry that a name cannot. */
+export const ORIGIN_TRUTH: Record<EtymologyTruth, { en: string; ko: string; seal: string }> = {
+	...TRUTH,
+	characters: { en: 'What the characters say', ko: '글자의 뜻', seal: '字' },
+	unknown: { en: 'Origin not recorded', ko: '유래 미상', seal: '未' }
+};
+
+/* The lines are prose only an open profile shows, so the browser gets them with the rest of it
+   ($lib/peopleDetail); the server hands them over as it starts (src/hooks.server.ts). */
+let origins: Record<string, NameEtymology> = {};
+export function setNameOrigins(data: Record<string, NameEtymology>): void {
+	origins = data;
+}
+export function originOf(id: string): NameEtymology | undefined {
+	const o = origins[id];
+	return o && !o.hidden ? o : undefined;
+}
+
 export interface PersonName {
 	kind: NameKind;
+	/** Where the name comes from. `namesOf` puts the entry's own line on its first name. */
+	etymology?: NameEtymology;
 	/** Overrides the kind's label: "Court name", "Geumgwan Gaya". */
 	label?: string;
 	labelKo?: string;
 	/** Romanized: Korean names in the house spelling, foreign ones in their own reading. */
 	name: string;
-	/** Hangul. For a foreign name, the Korean reading of its hanja. */
+	/**
+	 * Hangul. A Japanese name is spelled as it sounds in Japanese (아베노 히라후, Heewon,
+	 * 2027-01-02); a Chinese one keeps the Korean reading of its hanja (이세민).
+	 */
 	korean?: string;
+	/** A Japanese name's characters read the Korean way (아배비라부). Kept for reference, never shown. */
+	sinoKorean?: string;
 	hanja?: string;
 	/** A foreign name's native reading in its own script (kana), when it helps. */
 	native?: string;
@@ -114,6 +159,8 @@ export interface PersonName {
 	id?: string;
 	/** Revealed late in the story: hidden until the reader asks. */
 	spoiler?: boolean;
+	/** Kept in the data and for search; never drawn on the profile. */
+	hidden?: boolean;
 }
 
 const SAGI = { source: 'Samguk Sagi', sourceKo: '삼국사기' };
@@ -121,7 +168,7 @@ const YUSA = { source: 'Samguk Yusa', sourceKo: '삼국유사' };
 const SHOKI = { source: 'Nihon Shoki', sourceKo: '일본서기' };
 const TANG = { source: 'Old and New Book of Tang', sourceKo: '구당서 · 신당서' };
 
-/** Hand-written rows, by person id. */
+/** Hand-written rows, by person id. Epithets live in `$lib/epithets`. */
 export const PERSON_NAMES: Record<string, PersonName[]> = {
 	dakmir: [
 		{
@@ -262,64 +309,16 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 			fromKo: '도화가 해산 날 귓가에 한 이름. 썩은 씨라도 피라고. 산파는 코가시로 들었다.',
 			truth: 'invention',
 			spoiler: true
-		},
-		{
-			kind: 'epithet',
-			name: 'The Ghost Child',
-			korean: '귀자',
-			hanja: '鬼子',
-			meaning: 'The ghost’s son',
-			meaningKo: '귀신의 아들',
-			origin: 'hanja',
-			from: 'Surabol’s name for the son of King Jinji’s ghost.',
-			fromKo: '진지왕 혼령의 아들을 서라벌이 부른 말.',
-			truth: 'legend',
-			...YUSA
-		},
-		{
-			kind: 'epithet',
-			name: 'The Madman of Surabol',
-			korean: '서라벌 미치광이',
-			from: 'Forty years of playing mad, from 604.',
-			fromKo: '604년부터 마흔 해 미친 척.',
-			truth: 'invention'
-		},
-		{
-			kind: 'epithet',
-			name: 'Chunmyungbu',
-			korean: '천명부',
-			hanja: '千名夫 · 天明夫',
-			meaning: 'A thousand names; Chunmyung’s husband',
-			meaningKo: '이름 천 개; 천명의 지아비',
-			origin: 'hanja',
-			from: 'Chunmyung’s pun on the Ghost Bridge in 654.',
-			fromKo: '654년 귀교에서 천명이 지은 말장난.',
-			truth: 'invention'
 		}
 	],
 
-	dohwa: [
-		{
-			kind: 'epithet',
-			name: 'Dohwa',
-			korean: '도화',
-			hanja: '桃花',
-			meaning: 'Peach blossom',
-			meaningKo: '복숭아꽃',
-			origin: 'hanja',
-			from: 'Saryang ward’s name for her. Her own is lost.',
-			fromKo: '사량부가 부른 이름. 본명은 전하지 않는다.',
-			truth: 'record',
-			...YUSA,
-			note: 'The Yusa writes 桃花女, “peach-blossom girl”.',
-			noteKo: '삼국유사는 도화녀(桃花女)라 적는다.'
-		}
+	bidam: [
+		{ kind: 'name', name: 'Bidam', korean: '비담', hanja: '毗曇', origin: 'buddhist', truth: 'record', ...SAGI }
 	],
 
 	jinji: [
 		{ kind: 'birth', name: 'Kim Saryun', korean: '김사륜', hanja: '金舍輪', meaning: 'The wheel of the wheel-turning king', meaningKo: '전륜왕의 바퀴', origin: 'buddhist', truth: 'record', ...SAGI, note: 'Also written 金輪. His brother was Dongnyun, Bronze Wheel.', noteKo: '금륜(金輪)이라고도 한다. 형은 동륜(銅輪).' },
-		{ kind: 'posthumous', name: 'King Jinji', korean: '진지왕', hanja: '眞智王', meaning: 'True Wisdom', meaningKo: '참된 지혜', origin: 'sinic', truth: 'record', ...SAGI },
-		{ kind: 'epithet', name: 'The Outcast King', korean: '폐왕', from: 'Deposed by the Council in 579.', fromKo: '579년 화백이 폐위했다.', truth: 'invention' }
+		{ kind: 'posthumous', name: 'King Jinji', korean: '진지왕', hanja: '眞智王', meaning: 'True Wisdom', meaningKo: '참된 지혜', origin: 'sinic', truth: 'record', ...SAGI }
 	],
 
 	jinpyung: [
@@ -330,8 +329,7 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	sunduk: [
 		{ kind: 'birth', name: 'Kim Dukman', korean: '김덕만', hanja: '金德曼', meaning: 'Virtue', meaningKo: '덕', origin: 'buddhist', truth: 'record', ...SAGI },
 		{ kind: 'posthumous', name: 'Queen Sunduk', korean: '선덕여왕', hanja: '善德女王', meaning: 'Good Virtue', meaningKo: '착한 덕', origin: 'buddhist', truth: 'record', ...SAGI, note: 'Some tie it to a sutra’s woman ruler named 善德.', noteKo: '여인 선덕이 왕이 된다는 불경과 잇는 해석이 있다.' },
-		{ kind: 'title', name: 'Seongjo Hwanggo', korean: '성조황고', hanja: '聖祖皇姑', meaning: 'Holy-ancestor imperial lady', meaningKo: '성스러운 조상의 여황', origin: 'sinic', from: 'Given by the people of the country.', fromKo: '나라 사람들이 올린 칭호.', truth: 'record', ...SAGI },
-		{ kind: 'epithet', name: 'The Blue Moon', korean: '푸른 달', truth: 'invention' }
+		{ kind: 'title', name: 'Seongjo Hwanggo', korean: '성조황고', hanja: '聖祖皇姑', meaning: 'Holy-ancestor imperial lady', meaningKo: '성스러운 조상의 여황', origin: 'sinic', from: 'Given by the people of the country.', fromKo: '나라 사람들이 올린 칭호.', truth: 'record', ...SAGI }
 	],
 
 	jinduk: [
@@ -342,8 +340,7 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	jinheung: [
 		{ kind: 'birth', name: 'Sumek', korean: '심맥', hanja: '深麥 · 彡麥', origin: 'sound', truth: 'record', ...SAGI, note: 'Written 彡麥宗 or 深麥夫. -jong and -bu are one honorific suffix, not part of the name.', noteKo: '삼맥종(彡麥宗) 또는 심맥부(深麥夫). -종과 -부는 같은 존칭이지 이름이 아니다.' },
 		{ kind: 'religious', name: 'Beopun', korean: '법운', hanja: '法雲', meaning: 'Dharma Cloud', meaningKo: '법의 구름', origin: 'buddhist', from: 'Taken when he shaved his head, late in life.', fromKo: '말년에 머리를 깎고 지었다.', truth: 'record', ...SAGI },
-		{ kind: 'posthumous', name: 'King Jinheung', korean: '진흥왕', hanja: '眞興王', meaning: 'True Rising', meaningKo: '참되게 일어남', origin: 'sinic', truth: 'record', ...SAGI },
-		{ kind: 'epithet', name: 'The Cloud King', korean: '구름왕', from: 'From Dharma Cloud.', fromKo: '법운에서.', truth: 'invention' }
+		{ kind: 'posthumous', name: 'King Jinheung', korean: '진흥왕', hanja: '眞興王', meaning: 'True Rising', meaningKo: '참되게 일어남', origin: 'sinic', truth: 'record', ...SAGI }
 	],
 
 	sukhuljong: [
@@ -369,9 +366,7 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	chunchu: [
 		{ kind: 'birth', name: 'Kim Chunchu', korean: '김춘추', hanja: '金春秋', meaning: 'Spring and Autumn', meaningKo: '봄과 가을', origin: 'confucian', from: 'His father named him from the Annals: “I said I was saving it.”', fromKo: '아버지가 『춘추』에서 지었다. “아껴 둔다고 했잖아요.”', truth: 'record', ...SAGI, note: 'Taking it from the Annals is ours.', noteKo: '『춘추』에서 따왔다는 건 창작.' },
 		{ kind: 'posthumous', name: 'King Muyeol', korean: '무열왕', hanja: '武烈王', meaning: 'Martial and Blazing', meaningKo: '굳세고 맹렬함', origin: 'sinic', truth: 'record', ...SAGI },
-		{ kind: 'temple', name: 'Taejong', korean: '태종', hanja: '太宗', meaning: 'Great Ancestor', meaningKo: '큰 마루', origin: 'sinic', from: 'The same as Tang Taizong’s. Tang objected; Silla kept it.', fromKo: '당 태종과 같다. 당이 문제 삼았으나 신라가 지켰다.', truth: 'record', ...YUSA },
-		{ kind: 'epithet', name: 'The Nine-Tailed Fox', korean: '구미호', truth: 'invention' },
-		{ kind: 'epithet', name: 'The Magenta Devil', korean: '자의악마', truth: 'invention' }
+		{ kind: 'temple', name: 'Taejong', korean: '태종', hanja: '太宗', meaning: 'Great Ancestor', meaningKo: '큰 마루', origin: 'sinic', from: 'The same as Tang Taizong’s. Tang objected; Silla kept it.', fromKo: '당 태종과 같다. 당이 문제 삼았으나 신라가 지켰다.', truth: 'record', ...YUSA }
 	],
 
 	chunmyung: [
@@ -394,41 +389,24 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	yushin: [
 		{ kind: 'birth', name: 'Kim Yushin', korean: '김유신', hanja: '金庾信', origin: 'sinic', from: 'His father dreamed on a 庚辰 night. 庚 looks like 庾, 辰 sounds like 信, and an old sage was named Yu Xin.', fromKo: '아버지가 경진(庚辰)일 밤에 꿈을 꾸었다. 庚은 庾와 닮고 辰은 信과 소리가 같으며, 옛 현인 유신이 있었다.', truth: 'record', ...SAGI },
 		{ kind: 'title', name: 'Yushin-rang', korean: '유신랑', hanja: '庾信郞', meaning: 'Young lord, as a hwarang', meaningKo: '화랑 시절의 도련님', origin: 'sinic', truth: 'record', ...SAGI },
-		{ kind: 'posthumous', name: 'Heungmu Daewang', korean: '흥무대왕', hanja: '興武大王', meaning: 'Great King who Raised Arms', meaningKo: '무를 일으킨 대왕', origin: 'sinic', from: 'Made a king about 150 years after his death.', fromKo: '죽고 150여 년 뒤 왕으로 추봉되었다.', truth: 'record', ...SAGI },
-		{ kind: 'epithet', name: 'The Sword of Silla', korean: '신라의 도검', truth: 'invention' }
+		{ kind: 'posthumous', name: 'Heungmu Daewang', korean: '흥무대왕', hanja: '興武大王', meaning: 'Great King who Raised Arms', meaningKo: '무를 일으킨 대왕', origin: 'sinic', from: 'Made a king about 150 years after his death.', fromKo: '죽고 150여 년 뒤 왕으로 추봉되었다.', truth: 'record', ...SAGI }
 	],
 
 	gesomun: [
 		{ kind: 'birth', name: 'Yeon Gesomun', korean: '연개소문', hanja: '淵蓋蘇文', origin: 'sound', truth: 'record', ...SAGI, note: 'Some read 淵 as the Goguryeo word for water. A reading.', noteKo: '淵을 물을 뜻하는 고구려 말로 읽기도 한다. 해석이다.' },
 		{ kind: 'alias', label: 'In Tang books', labelKo: '당의 기록', name: 'Quan Gaisuwen', korean: '천개소문', hanja: '泉蓋蘇文', origin: 'chinese', from: 'Tang wrote 泉 for 淵, the personal name of its founder.', fromKo: '淵이 당 고조의 이름이라 泉으로 썼다.', truth: 'record', ...TANG },
-		{ kind: 'alias', label: 'In Japanese books', labelKo: '일본의 기록', name: 'Irikasumi', korean: '이리가수미', hanja: '伊梨柯須彌', native: 'いりかすみ', origin: 'japanese', from: 'Spelled out by sound. The closest we have to how it was said.', fromKo: '소리대로 적었다. 실제 발음에 가장 가까운 단서.', truth: 'record', ...SHOKI },
-		{ kind: 'title', name: 'Daemangniji', korean: '대막리지', hanja: '大莫離支', meaning: 'Supreme commander', meaningKo: '최고 집정', origin: 'sound', truth: 'record', ...SAGI },
-		{ kind: 'epithet', name: 'The Red Sun of Pyongyang', korean: '평양의 붉은 해', truth: 'invention' }
+		{ kind: 'alias', label: 'In Japanese books', labelKo: '일본의 기록', name: 'Irikasumi', korean: '이리카스미', sinoKorean: '이리가수미', hanja: '伊梨柯須彌', native: 'いりかすみ', origin: 'japanese', from: 'Spelled out by sound. The closest we have to how it was said.', fromKo: '소리대로 적었다. 실제 발음에 가장 가까운 단서.', truth: 'record', ...SHOKI },
+		{ kind: 'title', name: 'Daemangniji', korean: '대막리지', hanja: '大莫離支', meaning: 'Supreme commander', meaningKo: '최고 집정', origin: 'sound', truth: 'record', ...SAGI }
 	],
 
 	euija: [
 		{ kind: 'birth', name: 'Buyeo Euija', korean: '부여의자', hanja: '扶餘義慈', meaning: 'Righteous and Merciful', meaningKo: '의롭고 자애로움', origin: 'confucian', truth: 'record', ...SAGI },
-		{ kind: 'title', label: 'What Baekje called its king', labelKo: '백제가 임금을 부르던 말', name: 'Eraha · Geongilji', korean: '어라하 · 건길지', hanja: '於羅瑕 · 鞬吉支', origin: 'sound', from: 'The court said eraha; the people said geongilji.', fromKo: '지배층은 어라하, 백성은 건길지.', truth: 'record', source: 'Zhou shu', sourceKo: '주서' },
-		{ kind: 'epithet', name: 'Zengzi of the East', korean: '해동증자', hanja: '海東曾子', meaning: 'Like Confucius’ most filial disciple', meaningKo: '효로 이름난 공자의 제자처럼', origin: 'confucian', truth: 'record', ...SAGI }
+		{ kind: 'title', label: 'What Baekje called its king', labelKo: '백제가 임금을 부르던 말', name: 'Eraha · Geongilji', korean: '어라하 · 건길지', hanja: '於羅瑕 · 鞬吉支', origin: 'sound', from: 'The court said eraha; the people said geongilji.', fromKo: '지배층은 어라하, 백성은 건길지.', truth: 'record', source: 'Zhou shu', sourceKo: '주서' }
 	],
 
 	munmu: [
 		{ kind: 'birth', name: 'Kim Bupmin', korean: '김법민', hanja: '金法敏', meaning: 'Quick in the Dharma', meaningKo: '법에 밝음', origin: 'buddhist', truth: 'record', ...SAGI },
-		{ kind: 'posthumous', name: 'King Munmu', korean: '문무왕', hanja: '文武王', meaning: 'Letters and Arms', meaningKo: '글과 무', origin: 'sinic', truth: 'record', ...SAGI },
-		{
-			kind: 'epithet',
-			name: 'Purumir',
-			korean: '푸르미르',
-			meaning: 'Blue Dragon',
-			meaningKo: '푸른 미르(용)',
-			origin: 'native',
-			from: 'What the shore calls him once he guards Surabol from the sea.',
-			fromKo: '바다에서 서라벌을 지키는 그를 바닷가에서 부르는 이름.',
-			truth: 'invention',
-			note: 'The Samguk Yusa says he became a dragon that guards the country. The name is ours.',
-			noteKo: '『삼국유사』는 그가 호국룡이 되었다고 전한다. 이름은 창작.'
-		},
-		{ kind: 'epithet', name: 'Dragon of the East Sea', korean: '동해의 용', from: 'Buried at sea to guard Silla as a dragon.', fromKo: '용이 되어 나라를 지키겠다며 바다에 묻혔다.', truth: 'legend', ...YUSA }
+		{ kind: 'posthumous', name: 'King Munmu', korean: '문무왕', hanja: '文武王', meaning: 'Letters and Arms', meaningKo: '글과 무', origin: 'sinic', truth: 'record', ...SAGI }
 	],
 
 	gildal: [
@@ -440,14 +418,12 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	taizong: [
 		{ kind: 'birth', name: 'Li Shimin', korean: '이세민', hanja: '李世民', meaning: 'Save the world, calm the people', meaningKo: '세상을 구하고 백성을 편히', origin: 'chinese', truth: 'record', ...TANG },
 		{ kind: 'title', name: 'Tian Kehan', korean: '천가한', hanja: '天可汗', meaning: 'Heavenly Khan', meaningKo: '하늘의 칸', origin: 'turkic', from: 'Given by the steppe peoples in 630.', fromKo: '630년 초원 부족들이 올렸다.', truth: 'record', ...TANG },
-		{ kind: 'temple', name: 'Taizong', korean: '태종', hanja: '太宗', meaning: 'Great Ancestor', meaningKo: '큰 마루', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Second Emperor', korean: '두 번째 황제', truth: 'invention' }
+		{ kind: 'temple', name: 'Taizong', korean: '태종', hanja: '太宗', meaning: 'Great Ancestor', meaningKo: '큰 마루', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	gaozong: [
 		{ kind: 'birth', name: 'Li Zhi', korean: '이치', hanja: '李治', meaning: 'To govern', meaningKo: '다스림', origin: 'chinese', truth: 'record', ...TANG },
 		{ kind: 'courtesy', name: 'Weishan', korean: '위선', hanja: '爲善', meaning: 'Do good', meaningKo: '선을 행함', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'temple', name: 'Gaozong', korean: '고종', hanja: '高宗', meaning: 'High Ancestor', meaningKo: '높은 마루', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Third Emperor', korean: '세 번째 황제', truth: 'invention' }
+		{ kind: 'temple', name: 'Gaozong', korean: '고종', hanja: '高宗', meaning: 'High Ancestor', meaningKo: '높은 마루', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	wuzetian: [
 		{ kind: 'birth', name: 'Wu Zhao', korean: '무조', hanja: '武曌', meaning: 'Sun and moon over the sky', meaningKo: '해와 달이 하늘 위에', origin: 'chinese', from: 'She made the character 曌 herself.', fromKo: '曌 자는 그녀가 직접 만들었다.', truth: 'record', ...TANG },
@@ -457,20 +433,16 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	weizheng: [
 		{ kind: 'birth', name: 'Wei Zheng', korean: '위징', hanja: '魏徵', origin: 'chinese', truth: 'record', ...TANG },
 		{ kind: 'courtesy', name: 'Xuancheng', korean: '현성', hanja: '玄成', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'posthumous', name: 'Wenzhen', korean: '문정', hanja: '文貞', meaning: 'Lettered and upright', meaningKo: '글과 곧음', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Imperial Minister', korean: '황제의 재상', truth: 'invention' }
+		{ kind: 'posthumous', name: 'Wenzhen', korean: '문정', hanja: '文貞', meaning: 'Lettered and upright', meaningKo: '글과 곧음', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	chusuiliang: [
 		{ kind: 'birth', name: 'Chu Suiliang', korean: '저수량', hanja: '褚遂良', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'courtesy', name: 'Dengshan', korean: '등선', hanja: '登善', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Historian', korean: '사관', truth: 'invention' }
+		{ kind: 'courtesy', name: 'Dengshan', korean: '등선', hanja: '登善', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	xuerengui: [
 		{ kind: 'birth', name: 'Xue Li', korean: '설례', hanja: '薛禮', origin: 'chinese', truth: 'record', ...TANG },
 		{ kind: 'courtesy', name: 'Rengui', korean: '인귀', hanja: '仁貴', meaning: 'Kind and noble', meaningKo: '어질고 귀함', origin: 'chinese', from: 'Known by it: Xue Rengui.', fromKo: '이 이름으로 알려졌다. 설인귀.', truth: 'record', ...TANG },
-		{ kind: 'title', name: 'Protector-General of Andong', korean: '안동도호', hanja: '安東都護', meaning: 'Pacify the East', meaningKo: '동쪽을 편안히', origin: 'chinese', from: 'Tang’s governor over conquered Goguryeo, 668.', fromKo: '668년 무너진 고구려를 다스린 당의 도호.', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The White-Robed General', korean: '백포장군', hanja: '白袍將軍', origin: 'chinese', from: 'He fought in white at Ansi, 645.', fromKo: '645년 안시에서 흰 옷을 입고 싸웠다.', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'White Tiger II', korean: '백호 2세', truth: 'invention' }
+		{ kind: 'title', name: 'Protector-General of Andong', korean: '안동도호', hanja: '安東都護', meaning: 'Pacify the East', meaningKo: '동쪽을 편안히', origin: 'chinese', from: 'Tang’s governor over conquered Goguryeo, 668.', fromKo: '668년 무너진 고구려를 다스린 당의 도호.', truth: 'record', ...TANG }
 	],
 	xueliu: [
 		{ kind: 'birth', name: 'Lady Liu', korean: '유씨', hanja: '柳氏', origin: 'chinese', truth: 'record', ...TANG, note: 'The record gives only her surname.', noteKo: '기록엔 성만 있다.' },
@@ -493,8 +465,7 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 			truth: 'reading',
 			note: 'No stone names him. Heewon’s reconstruction from the Chinese spelling, not checked against a Turkologist.',
 			noteKo: '그를 적은 비석은 없다. 한자 표기에서 되짚은 Heewon의 복원이며 돌궐학 연구와 대조하지 않았다.'
-		},
-		{ kind: 'epithet', name: 'The Red Dragon', korean: '적룡', truth: 'invention' }
+		}
 	],
 	qibiheli: [
 		{ kind: 'birth', name: 'Qibi Heli', korean: '계필하력', hanja: '契苾何力', origin: 'turkic', from: 'Qibi is his Tiele tribe.', fromKo: '계필은 그의 철륵 부족.', truth: 'record', ...TANG },
@@ -513,34 +484,28 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 			truth: 'reading',
 			note: 'No stone names him. Heewon’s reconstruction from the Chinese spelling, not checked against a Turkologist.',
 			noteKo: '그를 적은 비석은 없다. 한자 표기에서 되짚은 Heewon의 복원이며 돌궐학 연구와 대조하지 않았다.'
-		},
-		{ kind: 'epithet', name: 'The White Dragon', korean: '백룡', truth: 'invention' }
+		}
 	],
 	sudingfang: [
 		{ kind: 'birth', name: 'Su Lie', korean: '소열', hanja: '蘇烈', meaning: 'Fierce', meaningKo: '맹렬함', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'courtesy', name: 'Dingfang', korean: '정방', hanja: '定方', meaning: 'Settle the quarters', meaningKo: '사방을 평정함', origin: 'chinese', from: 'Known by it: Su Dingfang.', fromKo: '이 이름으로 알려졌다. 소정방.', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Red Fowl', korean: '주작', truth: 'invention' }
+		{ kind: 'courtesy', name: 'Dingfang', korean: '정방', hanja: '定方', meaning: 'Settle the quarters', meaningKo: '사방을 평정함', origin: 'chinese', from: 'Known by it: Su Dingfang.', fromKo: '이 이름으로 알려졌다. 소정방.', truth: 'record', ...TANG }
 	],
 	lishiji: [
 		{ kind: 'birth', name: 'Xu Shiji', korean: '서세적', hanja: '徐世勣', origin: 'chinese', truth: 'record', ...TANG },
 		{ kind: 'alias', name: 'Li Shiji', korean: '이세적', hanja: '李世勣', origin: 'chinese', from: 'Given the imperial surname Li.', fromKo: '황제의 성 이(李)를 받았다.', truth: 'record', ...TANG },
 		{ kind: 'alias', name: 'Li Ji', korean: '이적', hanja: '李勣', origin: 'chinese', from: 'Dropped 世 after Taizong died: it was in the emperor’s name.', fromKo: '태종 사후 世를 뺐다. 황제의 이름자였다.', truth: 'record', ...TANG },
-		{ kind: 'courtesy', name: 'Maogong', korean: '무공', hanja: '懋功', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Blue Dragon', korean: '청룡', truth: 'invention' }
+		{ kind: 'courtesy', name: 'Maogong', korean: '무공', hanja: '懋功', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	zhangsunwuji: [
 		{ kind: 'birth', name: 'Zhangsun Wuji', korean: '장손무기', hanja: '長孫無忌', meaning: 'Without scruple', meaningKo: '꺼릴 것 없음', origin: 'chinese', from: 'Zhangsun is a Xianbei clan name.', fromKo: '장손은 선비족의 성.', truth: 'record', ...TANG },
-		{ kind: 'courtesy', name: 'Fuji', korean: '보기', hanja: '輔機', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Black Dragon', korean: '흑룡', truth: 'invention' }
+		{ kind: 'courtesy', name: 'Fuji', korean: '보기', hanja: '輔機', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	liurengui: [
 		{ kind: 'birth', name: 'Liu Rengui', korean: '유인궤', hanja: '劉仁軌', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'courtesy', name: 'Zhengze', korean: '정칙', hanja: '正則', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The Black Tortoise', korean: '현무', truth: 'invention' }
+		{ kind: 'courtesy', name: 'Zhengze', korean: '정칙', hanja: '正則', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	pangxiaotai: [
-		{ kind: 'birth', name: 'Pang Xiaotai', korean: '방효태', hanja: '龐孝泰', origin: 'chinese', truth: 'record', ...TANG },
-		{ kind: 'epithet', name: 'The White Tiger', korean: '백호', truth: 'invention' }
+		{ kind: 'birth', name: 'Pang Xiaotai', korean: '방효태', hanja: '龐孝泰', origin: 'chinese', truth: 'record', ...TANG }
 	],
 	simayi: [
 		{ kind: 'birth', name: 'Sima Yi', korean: '사마의', hanja: '司馬懿', origin: 'chinese', truth: 'record', source: 'Book of Jin', sourceKo: '진서' },
@@ -559,56 +524,54 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 		{ kind: 'posthumous', name: 'Wencheng', korean: '문성', hanja: '文成', origin: 'chinese', truth: 'record', source: 'Records of the Grand Historian', sourceKo: '사기' }
 	],
 
-	/* —— The East: Yamato. The name is the Japanese reading; the Korean reading of the hanja sits under it. "no" means "of". —— */
+	/* —— The East: Yamato. The name and its Hangul are the Japanese reading. "no" means "of". —— */
 
 	tenji: [
-		{ kind: 'birth', name: 'Katsuragi', korean: '갈성', hanja: '葛城', native: 'かつらぎ', meaning: 'Arrowroot fort (a place)', meaningKo: '칡 성 (땅 이름)', origin: 'japanese', truth: 'record', ...SHOKI },
-		{ kind: 'title', label: 'Prince’s title', labelKo: '왕자의 칭호', name: 'Naka no Ōe', korean: '중대형', hanja: '中大兄', native: 'なかのおおえ', meaning: 'The middle great elder brother', meaningKo: '가운데 큰형', origin: 'japanese', from: 'A rank among princes, not a personal name: ōe is the eldest, naka the second.', fromKo: '이름이 아니라 왕자들 사이의 서열. 오에는 맏이, 나카는 둘째.', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', name: 'Tenji', korean: '천지', hanja: '天智', native: 'てんじ', meaning: 'Heaven’s wisdom', meaningKo: '하늘의 지혜', origin: 'chinese', from: 'A Chinese-style name given in the 760s.', fromKo: '760년대에 붙인 한식 시호.', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', label: 'Native posthumous name', labelKo: '일본식 시호', name: 'Ame-mikoto-hirakasu-wake', korean: '천명개별', hanja: '天命開別', native: 'あめみことひらかすわけ', meaning: 'The lord who opened Heaven’s mandate', meaningKo: '하늘의 명을 연 분', origin: 'japanese', truth: 'record', ...SHOKI },
-		{ kind: 'epithet', name: 'The Eastern Prince', korean: '동쪽 왕자', truth: 'invention' }
+		{ kind: 'birth', name: 'Kazuraki', korean: '가즈라키', sinoKorean: '갈성', hanja: '葛城', native: 'かずらき', meaning: 'Arrowroot fort (a place)', meaningKo: '칡 성 (땅 이름)', origin: 'japanese', truth: 'record', ...SHOKI },
+		{ kind: 'title', label: 'Prince’s title', labelKo: '왕자의 칭호', name: 'Naka no Ōe', korean: '나카노 오에', sinoKorean: '중대형', hanja: '中大兄', native: 'なかのおおえ', meaning: 'The middle great elder brother', meaningKo: '가운데 큰형', origin: 'japanese', from: 'A rank among princes, not a personal name: ōe is the eldest, naka the second.', fromKo: '이름이 아니라 왕자들 사이의 서열. 오에는 맏이, 나카는 둘째.', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', name: 'Tenji', korean: '덴지', sinoKorean: '천지', hanja: '天智', native: 'てんじ', meaning: 'Heaven’s wisdom', meaningKo: '하늘의 지혜', origin: 'chinese', from: 'A Chinese-style name given in the 760s.', fromKo: '760년대에 붙인 한식 시호.', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', label: 'Native posthumous name', labelKo: '일본식 시호', name: 'Ame-mikoto-hirakasu-wake', korean: '아메미코토히라카스와케', sinoKorean: '천명개별', hanja: '天命開別', native: 'あめみことひらかすわけ', meaning: 'The lord who opened Heaven’s mandate', meaningKo: '하늘의 명을 연 분', origin: 'japanese', truth: 'record', ...SHOKI }
 	],
 	saimei: [
-		{ kind: 'birth', name: 'Takara', korean: '보', hanja: '寶', native: 'たから', meaning: 'Treasure', meaningKo: '보배', origin: 'japanese', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', label: 'First reign, 642–645', labelKo: '첫 재위 642–645', name: 'Kōgyoku', korean: '황극', hanja: '皇極', native: 'こうぎょく', meaning: 'Imperial pole', meaningKo: '황제의 극', origin: 'chinese', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', label: 'Second reign, 655–661', labelKo: '두 번째 재위 655–661', name: 'Saimei', korean: '제명', hanja: '齊明', native: 'さいめい', meaning: 'Even brightness', meaningKo: '고른 밝음', origin: 'chinese', from: 'She reigned twice, with a name for each.', fromKo: '두 번 즉위했고, 시호도 둘이다.', truth: 'record', ...SHOKI },
-		{ kind: 'epithet', name: 'The Eastern Empress', korean: '동쪽 여제', truth: 'invention' }
+		{ kind: 'birth', name: 'Takara', korean: '다카라', sinoKorean: '보', hanja: '寶', native: 'たから', meaning: 'Treasure', meaningKo: '보배', origin: 'japanese', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', label: 'First reign, 642–645', labelKo: '첫 재위 642–645', name: 'Kōgyoku', korean: '고교쿠', sinoKorean: '황극', hanja: '皇極', native: 'こうぎょく', meaning: 'Imperial pole', meaningKo: '황제의 극', origin: 'chinese', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', label: 'Second reign, 655–661', labelKo: '두 번째 재위 655–661', name: 'Saimei', korean: '사이메이', sinoKorean: '제명', hanja: '齊明', native: 'さいめい', meaning: 'Even brightness', meaningKo: '고른 밝음', origin: 'chinese', from: 'She reigned twice, with a name for each.', fromKo: '두 번 즉위했고, 시호도 둘이다.', truth: 'record', ...SHOKI }
 	],
 	suiko: [
-		{ kind: 'birth', name: 'Nukatabe', korean: '액전부', hanja: '額田部', native: 'ぬかたべ', origin: 'japanese', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', name: 'Suiko', korean: '추고', hanja: '推古', native: 'すいこ', meaning: 'Honouring the old', meaningKo: '옛것을 받듦', origin: 'chinese', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', label: 'Native posthumous name', labelKo: '일본식 시호', name: 'Toyomike-kashikiya-hime', korean: '풍어식취옥희', hanja: '豐御食炊屋姬', meaning: 'Princess of the rich rice-kitchen', meaningKo: '넉넉한 밥 짓는 집의 공주', origin: 'japanese', truth: 'record', ...SHOKI }
+		{ kind: 'birth', name: 'Nukatabe', korean: '누카타베', sinoKorean: '액전부', hanja: '額田部', native: 'ぬかたべ', origin: 'japanese', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', name: 'Suiko', korean: '스이코', sinoKorean: '추고', hanja: '推古', native: 'すいこ', meaning: 'Honouring the old', meaningKo: '옛것을 받듦', origin: 'chinese', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', label: 'Native posthumous name', labelKo: '일본식 시호', name: 'Toyomike-kashikiya-hime', korean: '도요미케카시키야히메', sinoKorean: '풍어식취옥희', hanja: '豐御食炊屋姬', native: 'とよみけかしきやひめ', meaning: 'Princess of the rich rice-kitchen', meaningKo: '넉넉한 밥 짓는 집의 공주', origin: 'japanese', truth: 'record', ...SHOKI }
 	],
 	jomei: [
-		{ kind: 'birth', name: 'Tamura', korean: '전촌', hanja: '田村', native: 'たむら', meaning: 'Field village', meaningKo: '밭 마을', origin: 'japanese', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', name: 'Jomei', korean: '서명', hanja: '舒明', native: 'じょめい', meaning: 'Unfolding brightness', meaningKo: '펼쳐진 밝음', origin: 'chinese', truth: 'record', ...SHOKI }
+		{ kind: 'birth', name: 'Tamura', korean: '다무라', sinoKorean: '전촌', hanja: '田村', native: 'たむら', meaning: 'Field village', meaningKo: '밭 마을', origin: 'japanese', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', name: 'Jomei', korean: '조메이', sinoKorean: '서명', hanja: '舒明', native: 'じょめい', meaning: 'Unfolding brightness', meaningKo: '펼쳐진 밝음', origin: 'chinese', truth: 'record', ...SHOKI }
 	],
 	kotoku: [
-		{ kind: 'birth', name: 'Karu', korean: '경', hanja: '輕', native: 'かる', meaning: 'Light', meaningKo: '가벼움', origin: 'japanese', truth: 'record', ...SHOKI },
-		{ kind: 'posthumous', name: 'Kōtoku', korean: '효덕', hanja: '孝德', native: 'こうとく', meaning: 'Filial virtue', meaningKo: '효와 덕', origin: 'chinese', truth: 'record', ...SHOKI }
+		{ kind: 'birth', name: 'Karu', korean: '가루', sinoKorean: '경', hanja: '輕', native: 'かる', meaning: 'Light', meaningKo: '가벼움', origin: 'japanese', truth: 'record', ...SHOKI },
+		{ kind: 'posthumous', name: 'Kōtoku', korean: '고토쿠', sinoKorean: '효덕', hanja: '孝德', native: 'こうとく', meaning: 'Filial virtue', meaningKo: '효와 덕', origin: 'chinese', truth: 'record', ...SHOKI }
 	],
 	shotoku: [
-		{ kind: 'birth', name: 'Umayado', korean: '구호', hanja: '厩戸', native: 'うまやど', meaning: 'Stable door', meaningKo: '마구간 문', origin: 'japanese', from: 'Born, says the Shoki, at a stable door.', fromKo: '일본서기는 마구간 문 앞에서 태어났다고 한다.', truth: 'legend', ...SHOKI },
-		{ kind: 'alias', name: 'Toyosatomimi', korean: '풍총이', hanja: '豐聡耳', native: 'とよさとみみ', meaning: 'Rich, wise ears', meaningKo: '밝은 귀', origin: 'japanese', from: 'He could hear ten petitions at once.', fromKo: '열 사람의 말을 한꺼번에 들었다고 한다.', truth: 'legend', ...SHOKI },
-		{ kind: 'posthumous', name: 'Shōtoku Taishi', korean: '성덕태자', hanja: '聖德太子', native: 'しょうとくたいし', meaning: 'Crown prince of holy virtue', meaningKo: '거룩한 덕의 태자', origin: 'buddhist', from: 'An honour given after his death.', fromKo: '죽은 뒤 붙은 존칭.', truth: 'record' }
+		{ kind: 'birth', name: 'Umayado', korean: '우마야도', sinoKorean: '구호', hanja: '厩戸', native: 'うまやど', meaning: 'Stable door', meaningKo: '마구간 문', origin: 'japanese', from: 'Born, says the Shoki, at a stable door.', fromKo: '일본서기는 마구간 문 앞에서 태어났다고 한다.', truth: 'legend', ...SHOKI },
+		{ kind: 'alias', name: 'Toyosatomimi', korean: '도요사토미미', sinoKorean: '풍총이', hanja: '豐聡耳', native: 'とよさとみみ', meaning: 'Rich, wise ears', meaningKo: '밝은 귀', origin: 'japanese', from: 'He could hear ten petitions at once.', fromKo: '열 사람의 말을 한꺼번에 들었다고 한다.', truth: 'legend', ...SHOKI },
+		{ kind: 'posthumous', name: 'Shōtoku Taishi', korean: '쇼토쿠 태자', sinoKorean: '성덕태자', hanja: '聖德太子', native: 'しょうとくたいし', meaning: 'Crown prince of holy virtue', meaningKo: '거룩한 덕의 태자', origin: 'buddhist', from: 'An honour given after his death.', fromKo: '죽은 뒤 붙은 존칭.', truth: 'record' }
 	],
 	nintoku: [
-		{ kind: 'birth', name: 'Ōsazaki', korean: '대초료', hanja: '大鷦鷯', native: 'おおさざき', meaning: 'Great wren', meaningKo: '큰 굴뚝새', origin: 'japanese', truth: 'legend', ...SHOKI },
-		{ kind: 'posthumous', name: 'Nintoku', korean: '인덕', hanja: '仁德', native: 'にんとく', meaning: 'Benevolent virtue', meaningKo: '어진 덕', origin: 'chinese', truth: 'legend', ...SHOKI }
+		{ kind: 'birth', name: 'Ōsazaki', korean: '오사자키', sinoKorean: '대초료', hanja: '大鷦鷯', native: 'おおさざき', meaning: 'Great wren', meaningKo: '큰 굴뚝새', origin: 'japanese', truth: 'legend', ...SHOKI },
+		{ kind: 'posthumous', name: 'Nintoku', korean: '닌토쿠', sinoKorean: '인덕', hanja: '仁德', native: 'にんとく', meaning: 'Benevolent virtue', meaningKo: '어진 덕', origin: 'chinese', truth: 'legend', ...SHOKI }
 	],
 	katsuragi: [
-		{ kind: 'birth', name: 'Katsuragi no Sotsuhiko', korean: '갈성습진언', hanja: '葛城襲津彦', native: 'かずらきのそつひこ', meaning: 'Sotsuhiko of Katsuragi', meaningKo: '가쓰라기의 소쓰히코', origin: 'japanese', truth: 'legend', ...SHOKI },
+		{ kind: 'birth', name: 'Katsuragi no Sotsuhiko', korean: '가쓰라기노 소쓰히코', sinoKorean: '갈성습진언', hanja: '葛城襲津彦', native: 'かつらぎのそつひこ', meaning: 'Sotsuhiko of Katsuragi', meaningKo: '가쓰라기의 소쓰히코', origin: 'japanese', truth: 'legend', ...SHOKI },
 		{ kind: 'alias', label: 'In a Baekje book', labelKo: '백제의 기록', name: 'Sajibigwe', korean: '사지비궤', hanja: '沙至比跪', origin: 'sound', from: 'The Baekje-gi, quoted in the Shoki, spells his name by sound.', fromKo: '일본서기가 인용한 『백제기』가 소리대로 적었다.', truth: 'record', ...SHOKI }
 	],
 	abe: [
-		{ kind: 'birth', name: 'Abe no Hirafu', korean: '아배비라부', hanja: '阿倍比羅夫', native: 'あべのひらふ', meaning: 'Hirafu of the Abe clan', meaningKo: '아베 가문의 히라부', origin: 'japanese', truth: 'record', ...SHOKI }
+		{ kind: 'birth', name: 'Abe no Hirafu', korean: '아베노 히라후', sinoKorean: '아배비라부', hanja: '阿倍比羅夫', native: 'あべのひらふ', meaning: 'Hirafu of the Abe clan', meaningKo: '아베 가문의 히라후', origin: 'japanese', truth: 'record', ...SHOKI }
 	],
 	kuromaro: [
-		{ kind: 'birth', name: 'Takamuko no Kuromaro', korean: '고향현리', hanja: '高向玄理', native: 'たかむこのくろまろ', meaning: 'Kuromaro of Takamuko', meaningKo: '다카무코의 구로마로', origin: 'japanese', from: 'His family came from the peninsula. 玄理 is also read Genri.', fromKo: '집안이 한반도에서 건너왔다. 玄理는 겐리로도 읽는다.', truth: 'record', ...SHOKI },
-		{ kind: 'title', name: 'Kuni no hakase', korean: '국박사', hanja: '國博士', native: 'くにのはかせ', meaning: 'Scholar of the realm', meaningKo: '나라의 박사', origin: 'japanese', from: 'Adviser to the Taika reform, 645.', fromKo: '645년 다이카 개신의 자문.', truth: 'record', ...SHOKI }
+		{ kind: 'birth', name: 'Takamuko no Kuromaro', korean: '다카무코노 구로마로', sinoKorean: '고향현리', hanja: '高向玄理', native: 'たかむこのくろまろ', meaning: 'Kuromaro of Takamuko', meaningKo: '다카무코의 구로마로', origin: 'japanese', from: 'His family came from the peninsula. 玄理 is also read Genri.', fromKo: '집안이 한반도에서 건너왔다. 玄理는 겐리로도 읽는다.', truth: 'record', ...SHOKI },
+		{ kind: 'title', name: 'Kuni no hakase', korean: '구니노 하카세', sinoKorean: '국박사', hanja: '國博士', native: 'くにのはかせ', meaning: 'Scholar of the realm', meaningKo: '나라의 박사', origin: 'japanese', from: 'Adviser to the Taika reform, 645.', fromKo: '645년 다이카 개신의 자문.', truth: 'record', ...SHOKI }
 	],
 	takutsu: [
-		{ kind: 'birth', name: 'Echi no Takutsu', korean: '박시전래진', hanja: '朴市田來津', native: 'えちのたくつ', meaning: 'Takutsu of Echi', meaningKo: '에치의 다쿠쓰', origin: 'japanese', from: 'Of the Hata, a family from the peninsula. Fell at Baekgang, 663.', fromKo: '한반도에서 건너간 하타 집안. 663년 백강에서 죽었다.', truth: 'record', ...SHOKI }
+		{ kind: 'birth', name: 'Echi no Takutsu', korean: '에치노 다쿠쓰', sinoKorean: '박시전래진', hanja: '朴市田來津', native: 'えちのたくつ', meaning: 'Takutsu of Echi', meaningKo: '에치의 다쿠쓰', origin: 'japanese', from: 'Of the Hata, a family from the peninsula. Fell at Baekgang, 663.', fromKo: '한반도에서 건너간 하타 집안. 663년 백강에서 죽었다.', truth: 'record', ...SHOKI }
 	]
 };
 
@@ -754,8 +717,9 @@ const ROYAL = /^(King|Queen|Emperor|Empress|Grand King)\b/;
 
 /** Rows for a person or group: hand-written if there are any, else built from `people.ts`. */
 export function namesOf(p: Person): PersonName[] {
+	const epithets = epithetsOf(p);
 	const hand = PERSON_NAMES[p.id] ?? GROUP_NAMES[p.id];
-	if (hand) return hand;
+	if (hand) return withOrigin(p.id, [...hand.filter((r) => !r.hidden), ...epithets]);
 	if (p.entity != null && p.entity !== 'god') return [];
 	const rows: PersonName[] = [];
 	const seen = new Set<string>();
@@ -771,9 +735,15 @@ export function namesOf(p: Person): PersonName[] {
 		push({ kind: ROYAL.test(n) ? 'regnal' : given ? 'alias' : 'name', name: n, korean, hanja });
 	for (const s of p.stages ?? []) if (s.name && !s.lookOnly) named(s.name, s.korean, s.hanja);
 	named(p.name, p.korean, p.hanja);
-	for (const s of new Set(p.sobriquets ?? [])) {
-		if (/[가-힣]/.test(s) && p.sobriquets!.some((o) => o !== s && !/[가-힣]/.test(o))) continue;
-		push({ kind: 'epithet', name: s });
-	}
-	return rows.length > 1 ? rows : [];
+	for (const r of epithets) push(r);
+	/* One bare name repeats the heading above it; with an origin it has something to say. */
+	return rows.length > 1 || originOf(p.id) ? withOrigin(p.id, rows) : [];
+}
+
+/** The entry's origin line goes on its first name: the birth name where there is one. */
+function withOrigin(id: string, rows: PersonName[]): PersonName[] {
+	const etymology = originOf(id);
+	if (!etymology || GROUP_NAMES[id]) return rows;
+	const at = Math.max(0, rows.findIndex((r) => KIND[r.kind].group === 'name' && !r.spoiler));
+	return rows.map((r, i) => (i === at ? { ...r, etymology } : r));
 }

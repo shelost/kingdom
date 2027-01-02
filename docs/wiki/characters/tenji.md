@@ -4,7 +4,7 @@ kind: character
 name: "The Eastern Prince"
 korean: "덴지 천황"
 kingdom: yamato
-aliases: ["Kazuraki", "카즈라키", "葛城", "Emperor Tenji", "Naka-no-Ōe", "Tenji", "the eastern prince"]
+aliases: ["Kazuraki", "가즈라키", "카즈라키", "葛城", "Emperor Tenji", "Naka-no-Ōe", "Tenji", "the eastern prince"]
 wiki: /wiki?id=tenji
 ---
 

@@ -1,6 +1,11 @@
 import { redirect, type Handle } from '@sveltejs/kit';
 import { dev } from '$app/environment';
+import NAME_ORIGINS from '$lib/data/name-origins.json';
 import { hiddenInApp, isNativeAppUserAgent } from '$lib/nativeApp';
+import { setNameOrigins, type NameEtymology } from '$lib/personNames';
+
+/** Where each name comes from: the browser loads these with the profile prose, the server has them from the start. */
+setNameOrigins(NAME_ORIGINS as Record<string, NameEtymology>);
 
 /**
  * Inside the iOS app (see $lib/nativeApp), pages the app never shows go back home.
