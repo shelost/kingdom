@@ -1,0 +1,7275 @@
+{
+	"polities": {
+		"gojoseon": {
+			"label": "Old Joseon",
+			"korean": "고조선",
+			"color": "#2f7f8f"
+		},
+		"jin": {
+			"label": "Jin",
+			"korean": "진국",
+			"color": "#c9a25f"
+		},
+		"china": {
+			"label": "the West",
+			"korean": "서국",
+			"color": "#b45309"
+		},
+		"buyeo": {
+			"label": "Buyeo",
+			"korean": "부여",
+			"color": "#9b4a5a"
+		},
+		"jolbon": {
+			"label": "Buyeo",
+			"korean": "졸본부여",
+			"color": "#4a6741"
+		},
+		"dongbuyeo": {
+			"label": "Eastern Buyeo",
+			"korean": "동부여",
+			"color": "#5f7d4f"
+		},
+		"galsa": {
+			"label": "Galsa Buyeo",
+			"korean": "갈사부여",
+			"color": "#7a9363"
+		},
+		"goguryeo": {
+			"label": "Goguryeo",
+			"korean": "고구려",
+			"color": "#e94949"
+		},
+		"baekje": {
+			"label": "Baekje",
+			"korean": "백제",
+			"color": "#ffb900"
+		},
+		"silla": {
+			"label": "Silla",
+			"korean": "신라",
+			"color": "#3e79e4"
+		},
+		"gaya": {
+			"label": "Gaya",
+			"korean": "가야",
+			"color": "#8b5cf6"
+		},
+		"mahan": {
+			"label": "Mahan",
+			"korean": "마한",
+			"color": "#c9a66b"
+		},
+		"jinhan": {
+			"label": "Jinhan",
+			"korean": "진한",
+			"color": "#7fa7c9"
+		},
+		"byeonhan": {
+			"label": "Byunhan",
+			"korean": "변한",
+			"color": "#b9a3e8"
+		},
+		"okjeo": {
+			"label": "Okjeo",
+			"korean": "옥저",
+			"color": "#6e9f6a"
+		},
+		"dongye": {
+			"label": "Dongye",
+			"korean": "동예",
+			"color": "#4e9e8e"
+		},
+		"tamla": {
+			"label": "Tamla",
+			"korean": "탐라",
+			"color": "#f97316"
+		},
+		"usan": {
+			"label": "Usan",
+			"korean": "우산국",
+			"color": "#5fa8a0"
+		},
+		"wa": {
+			"label": "Yamato",
+			"korean": "야마토",
+			"color": "#ec4899",
+			"_notes": {
+				"": "Yamato kingship — shades of this pink mark Emishi / Kumaso / Hayato beside it."
+			}
+		},
+		"emishi": {
+			"label": "Emishi",
+			"korean": "에미시",
+			"color": "#f9a8d4"
+		},
+		"kumaso": {
+			"label": "Kumaso",
+			"korean": "구마소",
+			"color": "#9d174d"
+		},
+		"hayato": {
+			"label": "Hayato",
+			"korean": "하야토",
+			"color": "#db2777"
+		},
+		"balhae": {
+			"label": "Balhae",
+			"korean": "발해",
+			"color": "#6b8e23"
+		},
+		"local": {
+			"label": "Local lords",
+			"korean": "호족",
+			"color": "#c4a574",
+			"_notes": {
+				"": "889: Silla's countryside keeps its own grain. Each site paints its own earth tone."
+			}
+		},
+		"ajagae": {
+			"label": "Yi Ajagé",
+			"korean": "이아자개",
+			"color": "#e0a04a"
+		},
+		"yanggil": {
+			"label": "Yang Gil",
+			"korean": "양길",
+			"color": "#c4563a"
+		},
+		"gihwon": {
+			"label": "Gi Hwon",
+			"korean": "기훤",
+			"color": "#8d6b4a"
+		},
+		"myeongju": {
+			"label": "Myeongju",
+			"korean": "명주",
+			"color": "#2f8f7a"
+		},
+		"yihwon": {
+			"label": "Kyun Hwon",
+			"korean": "견훤",
+			"color": "#e6b325",
+			"_notes": {
+				"": "Kyun Hwon from the day Mujinju is his. Yi is only the Sangju house he left."
+			}
+		},
+		"gungye": {
+			"label": "Gung Ye",
+			"korean": "궁예",
+			"color": "#4a3d7a",
+			"_notes": {
+				"": "A warlord until the north is already called Later Goguryeo, in 900."
+			}
+		},
+		"nungchang": {
+			"label": "Nungchang",
+			"korean": "능창",
+			"color": "#4a8a8c",
+			"_notes": {
+				"": "Southwest-island pirate, taken alive in 910."
+			}
+		},
+		"liao": {
+			"label": "Khitan",
+			"korean": "거란",
+			"color": "#5e5240",
+			"_notes": {
+				"": "Khitan, then the Liao dynasty. The steppe brown, not the Chinese orange."
+			}
+		},
+		"laterbaekje": {
+			"label": "Later Baekje",
+			"korean": "후백제",
+			"color": "#e6b325"
+		},
+		"taebong": {
+			"label": "Taebong",
+			"korean": "태봉",
+			"color": "#4a3d7a"
+		},
+		"goryeo": {
+			"label": "Goryeo",
+			"korean": "고려",
+			"color": "#9b2c2c"
+		}
+	},
+	"chinaEras": [
+		[
+			-999,
+			"Yan",
+			"연",
+			"燕"
+		],
+		[
+			-222,
+			"Qin",
+			"진",
+			"秦"
+		],
+		[
+			-206,
+			"Han",
+			"한",
+			"漢"
+		],
+		[
+			220,
+			"Wei",
+			"위",
+			"魏"
+		],
+		[
+			266,
+			"Jin",
+			"진",
+			"晉"
+		],
+		[
+			337,
+			"Former Yan",
+			"전연",
+			"前燕"
+		],
+		[
+			370,
+			"Former Qin",
+			"전진",
+			"前秦"
+		],
+		[
+			384,
+			"Later Yan",
+			"후연",
+			"後燕"
+		],
+		[
+			409,
+			"Northern Yan",
+			"북연",
+			"北燕"
+		],
+		[
+			436,
+			"Northern Wei",
+			"북위",
+			"北魏"
+		],
+		[
+			534,
+			"Eastern Wei",
+			"동위",
+			"東魏"
+		],
+		[
+			550,
+			"Northern Qi",
+			"북제",
+			"北齊"
+		],
+		[
+			577,
+			"Northern Zhou",
+			"북주",
+			"北周"
+		],
+		[
+			581,
+			"Sui",
+			"수",
+			"隋"
+		],
+		[
+			618,
+			"Tang",
+			"당",
+			"唐"
+		],
+		[
+			907,
+			"Later Liang",
+			"후량",
+			"後梁"
+		],
+		[
+			923,
+			"Later Tang",
+			"후당",
+			"後唐"
+		],
+		[
+			936,
+			"Later Jin",
+			"후진",
+			"後晉"
+		],
+		[
+			947,
+			"Later Han",
+			"후한",
+			"後漢"
+		],
+		[
+			951,
+			"Later Zhou",
+			"후주",
+			"後周"
+		],
+		[
+			960,
+			"Song",
+			"송",
+			"宋"
+		]
+	],
+	"laterSpan": {
+		"from": 889,
+		"to": 938
+	},
+	"storySpan": {
+		"from": 632,
+		"to": 676
+	},
+	"storyPhases": [
+		{
+			"from": 632,
+			"to": 645,
+			"en": "Three Kingdoms Wars",
+			"ko": "삼국 전쟁",
+			"color": "#d4a24a"
+		},
+		{
+			"from": 645,
+			"to": 646,
+			"en": "Goguryeo–Tang War",
+			"ko": "고구려·당 전쟁",
+			"color": "#e94949"
+		},
+		{
+			"from": 646,
+			"to": 660,
+			"en": "Go–Baek Alliance War",
+			"ko": "고·백 동맹",
+			"color": "#e07a2f"
+		},
+		{
+			"from": 660,
+			"to": 669,
+			"en": "Silla–Tang Alliance War",
+			"ko": "나당 동맹 전쟁",
+			"color": "#6a5fd0"
+		},
+		{
+			"from": 669,
+			"to": 676,
+			"en": "Silla–Tang War",
+			"ko": "나당전쟁",
+			"color": "#c41e3a"
+		}
+	],
+	"laterPhases": [
+		{
+			"from": 889,
+			"to": 900,
+			"en": "Hojok",
+			"ko": "호족",
+			"color": "#c4a574"
+		},
+		{
+			"from": 900,
+			"to": 918,
+			"en": "Later 3 Kingdoms",
+			"ko": "후삼국",
+			"color": "#e6b325"
+		},
+		{
+			"from": 918,
+			"to": 936,
+			"en": "Reunification",
+			"ko": "후삼국 통일",
+			"color": "#9b2c2c"
+		},
+		{
+			"from": 936,
+			"to": 943,
+			"en": "Goryeo",
+			"ko": "고려",
+			"color": "#7a2222"
+		}
+	],
+	"commanderies": {
+		"Lelang": {
+			"korean": "낙랑군",
+			"color": "#c2410c"
+		},
+		"Zhenfan": {
+			"korean": "진번군",
+			"color": "#9a3412"
+		},
+		"Lintun": {
+			"korean": "임둔군",
+			"color": "#d97706"
+		},
+		"Xuantu": {
+			"korean": "현도군",
+			"color": "#a16207"
+		},
+		"Daifang": {
+			"korean": "대방군",
+			"color": "#ea580c"
+		},
+		"Ungjin": {
+			"korean": "웅진도독부",
+			"color": "#c2410c"
+		},
+		"Andong": {
+			"korean": "안동도호부",
+			"color": "#9a3412"
+		}
+	},
+	"tribes": [
+		{
+			"id": "xianbei",
+			"en": "Xianbei",
+			"ko": "선비",
+			"han": "鮮卑",
+			"epithet": {
+				"en": "horse tribes",
+				"ko": "말 부족"
+			},
+			"culture": "Felt tents and left-closing robes on the grass north of the Liao — the steppe roof before the Turks.",
+			"lon": 121.4,
+			"lat": 44.6,
+			"from": -220,
+			"to": 400,
+			"band": "north"
+		},
+		{
+			"id": "khitan",
+			"en": "Khitan",
+			"ko": "거란",
+			"han": "契丹",
+			"epithet": {
+				"en": "steppe tribes",
+				"ko": "초원 부족"
+			},
+			"culture": "Riders of the Shira Muren. Steal horses, sell them back, and keep the northern marches of Goguryeo awake.",
+			"native": {
+				"text": "ᠬᠢᠲᠠᠨ",
+				"lang": "mn-Mong",
+				"latin": "Kitan"
+			},
+			"lon": 123.8,
+			"lat": 44.25,
+			"from": 388,
+			"to": 1001,
+			"band": "north",
+			"_notes": {
+				"lon": "north of Goguryeo, on the Xar Moron and the upper Liao (Heewon, 2026-12-10: \"khitans in the north\")"
+			}
+		},
+		{
+			"id": "turk",
+			"en": "Turks",
+			"ko": "돌궐",
+			"han": "突厥",
+			"epithet": {
+				"en": "sky khaganate",
+				"ko": "하늘의 카간국"
+			},
+			"culture": "The Kök Türk, the sky Turks, khagans of the steppe from the Altai to the Khingan. Goguryeo kept an envoy at their khagan’s tent while it armed against Sui (Sui Shu, 607). Their own ground lies far to the west, off this sheet; the name stands at its north-west corner, past the Khitan.",
+			"lon": 121.5,
+			"lat": 44.3,
+			"from": 552,
+			"to": 630,
+			"band": "north",
+			"_notes": {
+				"lon": "the sheet's north-west corner: the nearest the khagan's reach comes to Goguryeo's marches"
+			}
+		},
+		{
+			"id": "turk2",
+			"en": "Turks",
+			"ko": "돌궐",
+			"han": "後突厥",
+			"epithet": {
+				"en": "second khaganate",
+				"ko": "제2 카간국"
+			},
+			"culture": "The Second Turkic Khaganate of the Orkhon, risen in 682 out of Tang’s shadow. It reaches east to the Khingan and the Khitan, whom the Orkhon inscriptions name among the khagans’ enemies. Their own ground lies far to the west, off this sheet.",
+			"lon": 121.5,
+			"lat": 44.3,
+			"from": 682,
+			"to": 744,
+			"band": "north"
+		},
+		{
+			"id": "suksin",
+			"en": "Sukshin",
+			"ko": "숙신",
+			"han": "肅慎",
+			"epithet": {
+				"en": "forest tribes",
+				"ko": "숲 부족"
+			},
+			"culture": "Arrow-poison hunters of the northeastern timber — earth-roofed houses, pigs where the steppe counts horses.",
+			"lon": 130.6,
+			"lat": 44.2,
+			"from": -300,
+			"to": 480,
+			"band": "north"
+		},
+		{
+			"id": "mohe",
+			"en": "Malgal",
+			"ko": "말갈",
+			"han": "靺鞨",
+			"epithet": {
+				"en": "river tribes",
+				"ko": "강 부족"
+			},
+			"culture": "Seven rivers of the northeast forest. The name the Sui books keep; later mouths say Mohe. Gulgul’s people.",
+			"native": {
+				"text": "ᠮᠣᡥᡝ",
+				"lang": "mnc",
+				"latin": "Mohe"
+			},
+			"lon": 130.1,
+			"lat": 44.45,
+			"from": 480,
+			"to": 698,
+			"band": "north",
+			"_notes": {
+				"lon": "inside the 3D terrain's north edge (about 44.9°N), on the forest past Goguryeo's line"
+			}
+		},
+		{
+			"id": "heishui",
+			"en": "Black River Malgal",
+			"ko": "흑수말갈",
+			"han": "黑水靺鞨",
+			"epithet": {
+				"en": "river tribes",
+				"ko": "강 부족"
+			},
+			"culture": "The Malgal of the Amur, who never bow to Balhae. They send to the West over its head, and King Mu goes to war for it.",
+			"native": {
+				"text": "ᠰᠠᡥᠠᠯᡳᠶᠠᠨ ᡠᠯᠠ",
+				"lang": "mnc",
+				"latin": "Sahaliyan Ula"
+			},
+			"lon": 132.6,
+			"lat": 47.7,
+			"from": 698,
+			"to": 926,
+			"band": "north",
+			"_notes": {
+				"native": "Sahaliyan Ula, the Manchu name of the Amur: \"the Black River\""
+			}
+		},
+		{
+			"id": "emishi",
+			"en": "Emishi",
+			"ko": "에미시",
+			"han": "蝦夷",
+			"epithet": {
+				"en": "stag tribes",
+				"ko": "사슴 부족"
+			},
+			"culture": "Deer hunters of the northern islands. Yamato calls them Emishi; the wash covers their hills long before any court line does.",
+			"lon": 140.8,
+			"lat": 39.6,
+			"from": -400,
+			"to": 1001,
+			"band": "wa"
+		},
+		{
+			"id": "kumaso",
+			"en": "Kumaso",
+			"ko": "구마소",
+			"han": "熊襲",
+			"epithet": {
+				"en": "bear tribes",
+				"ko": "곰 부족"
+			},
+			"culture": "Bear people of southern Kyushu. An older roof than Yamato’s; the chronicles write them down as they are driven in.",
+			"lon": 130.7,
+			"lat": 32.1,
+			"from": -400,
+			"to": 702,
+			"band": "wa"
+		},
+		{
+			"id": "hayato",
+			"en": "Hayato",
+			"ko": "하야토",
+			"han": "隼人",
+			"epithet": {
+				"en": "falcon tribes",
+				"ko": "매 부족"
+			},
+			"culture": "Falcon people of Osumi and Satsuma. Serve, rebel, and keep a southern tongue under Yamato’s rising sun.",
+			"lon": 130.9,
+			"lat": 31.4,
+			"from": -200,
+			"to": 721,
+			"band": "wa"
+		}
+	],
+	"foreign": [
+		"china",
+		"wa",
+		"emishi",
+		"kumaso",
+		"hayato"
+	],
+	"leagues": {
+		"gumgwan": {
+			"label": "Golden Gaya",
+			"korean": "금관가야",
+			"color": "#8b5cf6",
+			"six": true
+		},
+		"takgisun": {
+			"label": "Taksun",
+			"korean": "탁순국",
+			"color": "#c4b5fd"
+		},
+		"ara": {
+			"label": "Water Gaya",
+			"korean": "아라가야",
+			"color": "#6d28d9",
+			"six": true
+		},
+		"sogaya": {
+			"label": "Little Gaya",
+			"korean": "소가야",
+			"color": "#d8b4fe",
+			"six": true
+		},
+		"bihwa": {
+			"label": "Bihwa Gaya",
+			"korean": "비화가야",
+			"color": "#a78bfa"
+		},
+		"degaya": {
+			"label": "Great Gaya",
+			"korean": "대가야",
+			"color": "#5b21b6",
+			"six": true
+		},
+		"sungsan": {
+			"label": "Star Gaya",
+			"korean": "성산가야",
+			"color": "#c084fc",
+			"six": true
+		},
+		"goryung": {
+			"label": "Old Peace Gaya",
+			"korean": "고령가야",
+			"color": "#9333ea",
+			"six": true
+		},
+		"dara": {
+			"label": "Dara",
+			"korean": "다라국",
+			"color": "#7e3fd8",
+			"_notes": {
+				"": "The lesser statelets (Heewon, 2026-12-10: \"the 6 main ones and all the smaller ones\"). The Nihon shoki\nnames them among the ten Gaya states Silla ended in 562 and in the talks of 541–544 (RECORD for the\nnames); where each stood is the usual reading of the tombs (approx): Dara at Okjeon (Hapcheon), Jolma\nat Hamyang, Sanbanha at Chogye, Imnye at Uiryeong, Geolchan at Sancheong, Jatagan at Jinju, and Gimun\nand Daesa, which Baekje took in 513 and 529, at Namwon and Hadong. Takguk, which Silla took in the 530s,\nis placed at Miryang; others read Gyeongsan."
+			}
+		},
+		"jolma": {
+			"label": "Jolma",
+			"korean": "졸마국",
+			"color": "#b892f2"
+		},
+		"gimun": {
+			"label": "Gimun",
+			"korean": "기문국",
+			"color": "#9a6ae8"
+		},
+		"daesa": {
+			"label": "Daesa",
+			"korean": "대사",
+			"color": "#cdb3fb"
+		},
+		"sanbanha": {
+			"label": "Sanbanha",
+			"korean": "산반하국",
+			"color": "#a57bf0"
+		},
+		"imnye": {
+			"label": "Imnye",
+			"korean": "임례국",
+			"color": "#c9a8f8"
+		},
+		"geolchan": {
+			"label": "Geolchan",
+			"korean": "걸찬국",
+			"color": "#8550e0"
+		},
+		"takguk": {
+			"label": "Takguk",
+			"korean": "탁국",
+			"color": "#b088f0"
+		},
+		"jatagan": {
+			"label": "Jatagan",
+			"korean": "자타국",
+			"color": "#7445d0"
+		}
+	},
+	"sites": [
+		{
+			"id": "liucheng",
+			"name": "Liucheng",
+			"lon": 120.45,
+			"lat": 41.57,
+			"r": 81,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					916,
+					"liao"
+				]
+			],
+			"_notes": {
+				"": "——— Liaoxi: always the Chinese side ———"
+			}
+		},
+		{
+			"id": "jinzhou",
+			"name": "Jinzhou",
+			"lon": 121.13,
+			"lat": 41.1,
+			"r": 62,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					916,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "xiangping",
+			"name": "Yodong (Liaoyang)",
+			"lon": 123.17,
+			"lat": 41.27,
+			"r": 59,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					404,
+					"goguryeo"
+				],
+				[
+					645.3778,
+					"china"
+				],
+				[
+					645.7139,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					761,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			],
+			"_notes": {
+				"": "——— Liaodong: Chinese commanderies until Gwanggeto, Goguryeo to 668, Tang after ———"
+			}
+		},
+		{
+			"id": "ansi",
+			"name": "Ansi",
+			"lon": 122.69,
+			"lat": 40.82,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					404,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					761,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "geonan",
+			"name": "Gunan",
+			"lon": 122.35,
+			"lat": 40.4,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					404,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					761,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "bisa",
+			"name": "Bisa",
+			"lon": 121.88,
+			"lat": 39.05,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					404,
+					"goguryeo",
+					"?"
+				],
+				[
+					645.3361,
+					"china"
+				],
+				[
+					645.7139,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					761,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "zhuanghe",
+			"name": "Zhuanghe",
+			"lon": 122.96,
+			"lat": 39.7,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					404,
+					"goguryeo",
+					"?"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					761,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "gaemo",
+			"name": "Gemo",
+			"lon": 123.4,
+			"lat": 41.6,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					404,
+					"goguryeo"
+				],
+				[
+					645.3194,
+					"china"
+				],
+				[
+					645.7139,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					761,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "sinseong",
+			"name": "New Fortress (Fushun)",
+			"lon": 123.95,
+			"lat": 41.88,
+			"groups": [
+				[
+					-75,
+					"Xuantu"
+				]
+			],
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					404,
+					"goguryeo"
+				],
+				[
+					667.7028,
+					"china"
+				],
+				[
+					761,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "xianping",
+			"name": "Xi’anping (Amnok mouth)",
+			"lon": 124.38,
+			"lat": 40.12,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-282,
+					"china"
+				],
+				[
+					311,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					676,
+					null
+				],
+				[
+					762,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "kaiyuan",
+			"name": "Kaiyuan",
+			"lon": 124,
+			"lat": 42.55,
+			"r": 59,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"buyeo",
+					"?"
+				],
+				[
+					346,
+					"china",
+					"?"
+				],
+				[
+					404,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					676,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "buyeo_fort",
+			"name": "Buyeo Fortress (Nong’an)",
+			"lon": 125.17,
+			"lat": 44.43,
+			"r": 22,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"buyeo"
+				],
+				[
+					494,
+					"goguryeo",
+					"?"
+				],
+				[
+					668,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			],
+			"_notes": {
+				"": "——— Buyeo and the northern plain ———\nGoguryeo's north stops on the Songhua plain, not beyond it. The widest reading (Im Gi-hwan) takes in\nNong'an and Changchun once Buyeo surrendered in 494; the Northeast Asian History Foundation's map\n(Song Ki-ho) stops nearer Jilin, where Goguryeo's Longtanshan fort stands. Neither carries it to\nHarbin or the Amur, as some later maps do. So the Jilin basin is drawn as held, the Nong'an plain\nas disputed, and north of them the upper Songhua and the Lalin river stay Buyeo’s, then the Mulgil’s: the line tops out near 45°N."
+			}
+		},
+		{
+			"id": "buyeo_jilin",
+			"name": "Buyeo (Jilin)",
+			"lon": 126.55,
+			"lat": 43.85,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"buyeo"
+				],
+				[
+					494,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "songyuan",
+			"name": "The upper Songhua (Songyuan)",
+			"lon": 124.83,
+			"lat": 45.15,
+			"r": 52,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"buyeo",
+					"?"
+				],
+				[
+					494,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			],
+			"_notes": {
+				"": "North of Goguryeo's line: Buyeo's own until 494, the Mulgil's (Wuji) after, Balhae's Buyeo province later."
+			}
+		},
+		{
+			"id": "yushu",
+			"name": "The Lalin river (Yushu)",
+			"lon": 126.53,
+			"lat": 44.83,
+			"r": 44,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"buyeo",
+					"?"
+				],
+				[
+					494,
+					null
+				],
+				[
+					762,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "liuhe",
+			"name": "Liuhe",
+			"lon": 125.6,
+			"lat": 42.5,
+			"r": 59,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"buyeo",
+					"?"
+				],
+				[
+					300,
+					"goguryeo",
+					"?"
+				],
+				[
+					668,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "dunhua",
+			"name": "Dongmo Mountain (Dunhua)",
+			"lon": 128.23,
+			"lat": 43.37,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-59,
+					"dongbuyeo",
+					"?"
+				],
+				[
+					410,
+					"goguryeo",
+					"?"
+				],
+				[
+					668,
+					null
+				],
+				[
+					698,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "yanji",
+			"name": "North Okjeo (Yanji)",
+			"lon": 129.5,
+			"lat": 42.9,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"okjeo"
+				],
+				[
+					56,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					698,
+					"balhae",
+					"?"
+				],
+				[
+					720,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "hunchun",
+			"name": "Chek Fortress (Hunchun)",
+			"lon": 130.36,
+			"lat": 42.86,
+			"r": 16,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"okjeo"
+				],
+				[
+					56,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					698,
+					"balhae",
+					"?"
+				],
+				[
+					720,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "sanggyeong",
+			"name": "Upper Capital (Ning’an)",
+			"lon": 129.18,
+			"lat": 44,
+			"r": 72,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					698,
+					"balhae",
+					"?"
+				],
+				[
+					720,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			],
+			"_notes": {
+				"": "Balhae past the old Goguryeo line, by its capitals and provinces (Xin Tangshu,\nBohai zhuan). Upper Capital on the Holhan river; Donggyeong's port at Yeomju,\nwhere the ships for Japan left; Solbin's horses; the Khanka lake and the\nSonghua taken under Seon (818–830), the Flourishing Land East of the Sea.\nThe Black River Malgal on the Amur never come in. Where a province sat is\nargued over; the later ones are drawn as disputed."
+			}
+		},
+		{
+			"id": "yeomju",
+			"name": "Yeomju (Kraskino)",
+			"lon": 130.78,
+			"lat": 42.72,
+			"r": 28,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "solbin",
+			"name": "Solbin (Ussuriysk)",
+			"lon": 131.95,
+			"lat": 43.8,
+			"r": 64,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					726,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "jeongni",
+			"name": "Jeongni (Partizansk)",
+			"lon": 133.1,
+			"lat": 43.15,
+			"r": 56,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					762,
+					"balhae",
+					"?"
+				],
+				[
+					818,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "annwon",
+			"name": "Annwon (the Olga coast)",
+			"lon": 134.9,
+			"lat": 44.1,
+			"r": 62,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "dongpyeong",
+			"name": "Dongpyeong (Lake Khanka)",
+			"lon": 131.9,
+			"lat": 45.3,
+			"r": 64,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					762,
+					"balhae",
+					"?"
+				],
+				[
+					818,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "mudan",
+			"name": "The lower Mudan",
+			"lon": 129.9,
+			"lat": 45.2,
+			"r": 56,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					726,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "cheolli",
+			"name": "Cheolli (Yilan)",
+			"lon": 129.6,
+			"lat": 46.3,
+			"r": 64,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "makhil",
+			"name": "Makhil (Acheng)",
+			"lon": 126.95,
+			"lat": 45.5,
+			"r": 62,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "jolbon",
+			"name": "Buyeo (Jolbon / Huanren)",
+			"lon": 125.36,
+			"lat": 41.27,
+			"groups": [
+				[
+					-75,
+					"Xuantu"
+				]
+			],
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-100,
+					"jolbon",
+					"?"
+				],
+				[
+					-75,
+					"china",
+					"?"
+				],
+				[
+					-37,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					676,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			],
+			"_notes": {
+				"": "——— the Goguryeo heartland ———"
+			}
+		},
+		{
+			"id": "gungnae",
+			"name": "Gungnae (Ji’an)",
+			"lon": 126.19,
+			"lat": 41.13,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-100,
+					"jolbon",
+					"?"
+				],
+				[
+					-37,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					676,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "tonghua",
+			"name": "Tonghua",
+			"lon": 125.94,
+			"lat": 41.72,
+			"groups": [
+				[
+					-75,
+					"Xuantu"
+				]
+			],
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-100,
+					"jolbon",
+					"?"
+				],
+				[
+					-75,
+					"china",
+					"?"
+				],
+				[
+					-37,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "kanggye",
+			"name": "Kanggye",
+			"lon": 126.6,
+			"lat": 40.97,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-100,
+					"jolbon",
+					"?"
+				],
+				[
+					-37,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "changbai",
+			"name": "Under Mount Taebek",
+			"lon": 128.2,
+			"lat": 41.4,
+			"r": 59,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					100,
+					"goguryeo",
+					"?"
+				],
+				[
+					668,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "pyongyang",
+			"name": "Pyongyang",
+			"lon": 125.75,
+			"lat": 39.02,
+			"groups": [
+				[
+					-108,
+					"Lelang"
+				]
+			],
+			"h": [
+				[
+					-999,
+					"gojoseon"
+				],
+				[
+					-108,
+					"china"
+				],
+				[
+					313,
+					"goguryeo"
+				],
+				[
+					668.7222,
+					"china"
+				],
+				[
+					676,
+					null,
+					"?"
+				],
+				[
+					735,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					919,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— the northwest: Old Joseon, then Lelang, then Goguryeo ———"
+			}
+		},
+		{
+			"id": "anju",
+			"name": "Anju (Salsu)",
+			"lon": 125.66,
+			"lat": 39.6,
+			"groups": [
+				[
+					-108,
+					"Lelang"
+				]
+			],
+			"h": [
+				[
+					-999,
+					"gojoseon"
+				],
+				[
+					-108,
+					"china"
+				],
+				[
+					313,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					670,
+					null
+				],
+				[
+					818,
+					"balhae",
+					"?"
+				],
+				[
+					920,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "uiju",
+			"name": "Uiju",
+			"lon": 124.6,
+			"lat": 40.2,
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-108,
+					"china"
+				],
+				[
+					311,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					676,
+					null
+				],
+				[
+					762,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "sariwon",
+			"name": "Daifang (Sariwon)",
+			"lon": 125.76,
+			"lat": 38.5,
+			"groups": [
+				[
+					-108,
+					"Lelang"
+				],
+				[
+					204,
+					"Daifang"
+				]
+			],
+			"h": [
+				[
+					-999,
+					"gojoseon"
+				],
+				[
+					-108,
+					"china"
+				],
+				[
+					314,
+					"goguryeo"
+				],
+				[
+					371,
+					"baekje",
+					"?"
+				],
+				[
+					392,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					670,
+					"silla",
+					"?"
+				],
+				[
+					735,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					896,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "haeju",
+			"name": "Haeju",
+			"lon": 125.7,
+			"lat": 38.04,
+			"groups": [
+				[
+					-108,
+					"Zhenfan"
+				],
+				[
+					-82,
+					"Lelang"
+				],
+				[
+					204,
+					"Daifang"
+				]
+			],
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-108,
+					"china"
+				],
+				[
+					314,
+					"goguryeo"
+				],
+				[
+					369,
+					"baekje"
+				],
+				[
+					392,
+					"goguryeo"
+				],
+				[
+					668,
+					"china"
+				],
+				[
+					670,
+					"silla",
+					"?"
+				],
+				[
+					735,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "kaesong",
+			"name": "Kesong",
+			"lon": 126.55,
+			"lat": 37.97,
+			"groups": [
+				[
+					-108,
+					"Zhenfan"
+				]
+			],
+			"h": [
+				[
+					-999,
+					"gojoseon",
+					"?"
+				],
+				[
+					-108,
+					"china",
+					"?"
+				],
+				[
+					-82,
+					null
+				],
+				[
+					250,
+					"baekje"
+				],
+				[
+					396,
+					"goguryeo"
+				],
+				[
+					668,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					896,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "hamhung",
+			"name": "Okjeo (Hamhung)",
+			"lon": 127.53,
+			"lat": 39.92,
+			"r": 54,
+			"groups": [
+				[
+					-107,
+					"Xuantu"
+				]
+			],
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"okjeo"
+				],
+				[
+					-107,
+					"china"
+				],
+				[
+					-75,
+					"okjeo"
+				],
+				[
+					56,
+					"goguryeo"
+				],
+				[
+					568,
+					"silla",
+					"?"
+				],
+				[
+					603,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					730,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— the east coast: Okjeo and Dongye ———"
+			}
+		},
+		{
+			"id": "bukcheong",
+			"name": "Bukchung",
+			"lon": 128.33,
+			"lat": 40.4,
+			"r": 54,
+			"groups": [
+				[
+					-107,
+					"Xuantu"
+				]
+			],
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"okjeo"
+				],
+				[
+					-107,
+					"china"
+				],
+				[
+					-75,
+					"okjeo"
+				],
+				[
+					56,
+					"goguryeo"
+				],
+				[
+					568,
+					"silla",
+					"?"
+				],
+				[
+					603,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					730,
+					"balhae",
+					"?"
+				],
+				[
+					762,
+					"balhae"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "anbyeon",
+			"name": "Biyulhol (Anbyun)",
+			"lon": 127.55,
+			"lat": 39.03,
+			"groups": [
+				[
+					-108,
+					"Lintun"
+				]
+			],
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"dongye"
+				],
+				[
+					-108,
+					"china",
+					"?"
+				],
+				[
+					-82,
+					"dongye"
+				],
+				[
+					100,
+					"goguryeo",
+					"?"
+				],
+				[
+					556,
+					"silla"
+				],
+				[
+					603,
+					"goguryeo"
+				],
+				[
+					668,
+					null
+				],
+				[
+					721,
+					"silla",
+					"?"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					895,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"local"
+				],
+				[
+					922,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "chuncheon",
+			"name": "Chunchun",
+			"lon": 127.73,
+			"lat": 37.88,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"dongye",
+					"?"
+				],
+				[
+					400,
+					"goguryeo",
+					"?"
+				],
+				[
+					551,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					895,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "gangneung",
+			"name": "Hasla (Gangnung)",
+			"lon": 128.9,
+			"lat": 37.75,
+			"groups": [
+				[
+					-108,
+					"Lintun"
+				]
+			],
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"dongye"
+				],
+				[
+					-108,
+					"china",
+					"?"
+				],
+				[
+					-82,
+					"dongye"
+				],
+				[
+					400,
+					"goguryeo",
+					"?"
+				],
+				[
+					505,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					891,
+					"myeongju"
+				],
+				[
+					894,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"myeongju"
+				],
+				[
+					922,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "samcheok",
+			"name": "Siljik (Samchuk)",
+			"lon": 129.17,
+			"lat": 37.45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"dongye"
+				],
+				[
+					400,
+					"silla",
+					"?"
+				],
+				[
+					468,
+					"goguryeo"
+				],
+				[
+					505,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					891,
+					"myeongju"
+				],
+				[
+					894,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"myeongju"
+				],
+				[
+					922,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "uljin",
+			"name": "Uljin",
+			"lon": 129.4,
+			"lat": 36.99,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-200,
+					"dongye",
+					"?"
+				],
+				[
+					400,
+					"silla",
+					"?"
+				],
+				[
+					468,
+					"goguryeo"
+				],
+				[
+					505,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					894,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"myeongju"
+				],
+				[
+					922,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "Goguryeo's Ujinya county in the Samguk Sagi's geography: held with Siljik from 468 until Silla's Jijeung took the coast back"
+			}
+		},
+		{
+			"id": "ulleung",
+			"name": "Usan (Ullung)",
+			"lon": 130.86,
+			"lat": 37.5,
+			"r": 12,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-100,
+					"usan",
+					"?"
+				],
+				[
+					512,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "wirye",
+			"name": "Wirye / River Palace",
+			"lon": 127.12,
+			"lat": 37.52,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					-18,
+					"baekje"
+				],
+				[
+					475,
+					"goguryeo"
+				],
+				[
+					551,
+					"baekje"
+				],
+				[
+					553,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					895,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— the Han river: Baekje’s cradle, everyone’s prize ———"
+			}
+		},
+		{
+			"id": "michuhol",
+			"name": "Michuhol",
+			"lon": 126.7,
+			"lat": 37.45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					-18,
+					"baekje"
+				],
+				[
+					475,
+					"goguryeo"
+				],
+				[
+					551,
+					"baekje"
+				],
+				[
+					553,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					895,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "paju",
+			"name": "Chiljung (Paju)",
+			"lon": 126.78,
+			"lat": 37.76,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"mahan",
+					"?"
+				],
+				[
+					-18,
+					"baekje"
+				],
+				[
+					396,
+					"goguryeo"
+				],
+				[
+					553,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					895,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "maeso",
+			"name": "Maeso (Yunchun)",
+			"lon": 127.07,
+			"lat": 38.1,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"baekje",
+					"?"
+				],
+				[
+					396,
+					"goguryeo"
+				],
+				[
+					668,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					896,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "north of the Imjin and the Hantan: Goguryeo's river forts (Hororogoru, Dangpo, Eundae-ri) held this bank until 668"
+			}
+		},
+		{
+			"id": "danghang",
+			"name": "Danghang Fortress (Hwasung)",
+			"lon": 126.8,
+			"lat": 37.2,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					250,
+					"baekje"
+				],
+				[
+					475,
+					"goguryeo",
+					"?"
+				],
+				[
+					551,
+					"baekje"
+				],
+				[
+					553,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					895,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "wonju",
+			"name": "Wonju",
+			"lon": 127.95,
+			"lat": 37.34,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"baekje",
+					"?"
+				],
+				[
+					475,
+					"goguryeo"
+				],
+				[
+					551,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					891,
+					"yanggil"
+				],
+				[
+					899,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "chungju",
+			"name": "Gugwon (Chungju)",
+			"lon": 127.93,
+			"lat": 36.97,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"baekje",
+					"?"
+				],
+				[
+					470,
+					"goguryeo"
+				],
+				[
+					550,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					897,
+					"yanggil"
+				],
+				[
+					899,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "danyang",
+			"name": "Juk Fortress (Danyang)",
+			"lon": 128.37,
+			"lat": 36.98,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					470,
+					"goguryeo"
+				],
+				[
+					550,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					900,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "cheonan",
+			"name": "Mokji (Chunan)",
+			"lon": 127.15,
+			"lat": 36.8,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					250,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					891,
+					"gihwon"
+				],
+				[
+					899,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— Mahan’s heartland, absorbed by Baekje ———"
+			}
+		},
+		{
+			"id": "asan",
+			"name": "Tangjung (Asan)",
+			"lon": 127,
+			"lat": 36.79,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					250,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					899,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "The Naepo country west of Mokji, Baekje's to the end. Without these the Danghang cell ran south over\nthe Taean peninsula and gave Silla half the Yellow Sea coast; Silla's own coast in the wars ran only\nfrom the Han's mouth to Danghang (RECORD: Samguk Sagi, the 643 attack on Danghang to cut Silla's road to Tang)."
+			}
+		},
+		{
+			"id": "dangjin",
+			"name": "Dangjin",
+			"lon": 126.63,
+			"lat": 36.89,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					250,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					899,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "seosan",
+			"name": "Susan",
+			"lon": 126.45,
+			"lat": 36.78,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					300,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					899,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "hongseong",
+			"name": "Gyulgi (Hongsung)",
+			"lon": 126.66,
+			"lat": 36.6,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					300,
+					"baekje",
+					"?"
+				],
+				[
+					660.5472,
+					"china"
+				],
+				[
+					660.6528,
+					"baekje",
+					"?"
+				],
+				[
+					663.8333,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					899,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "cheongju",
+			"name": "Nangbi (Chungju)",
+			"lon": 127.49,
+			"lat": 36.64,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					300,
+					"baekje",
+					"?"
+				],
+				[
+					475,
+					"goguryeo",
+					"?"
+				],
+				[
+					629,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					900,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "ungjin",
+			"name": "Ungjin (Gongju)",
+			"lon": 127.12,
+			"lat": 36.46,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					300,
+					"baekje"
+				],
+				[
+					660.5472,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					918,
+					"laterbaekje"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "sabi",
+			"name": "Sabi (Buyeo)",
+			"lon": 126.91,
+			"lat": 36.28,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					300,
+					"baekje"
+				],
+				[
+					660.5333,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					918,
+					"laterbaekje"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "juryu",
+			"name": "Juryu",
+			"lon": 126.7,
+			"lat": 36.1,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					300,
+					"baekje"
+				],
+				[
+					663.6833,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					918,
+					"laterbaekje"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "daejeon",
+			"name": "Dejun",
+			"lon": 127.38,
+			"lat": 36.35,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					300,
+					"baekje"
+				],
+				[
+					663.6833,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					918,
+					"laterbaekje"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "iksan",
+			"name": "Iksan",
+			"lon": 126.95,
+			"lat": 35.95,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					369,
+					"baekje"
+				],
+				[
+					663.6833,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					892,
+					"yihwon"
+				],
+				[
+					900,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "jeonju",
+			"name": "Wansan (Junju)",
+			"lon": 127.15,
+			"lat": 35.82,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					369,
+					"baekje"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					892,
+					"yihwon"
+				],
+				[
+					900,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "gochang",
+			"name": "Gochang",
+			"lon": 126.7,
+			"lat": 35.43,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					369,
+					"baekje"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					892,
+					"yihwon"
+				],
+				[
+					900,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "gwangju",
+			"name": "Gwangju",
+			"lon": 126.85,
+			"lat": 35.15,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					369,
+					"baekje"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					892,
+					"yihwon"
+				],
+				[
+					900,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "naju",
+			"name": "Yungsan river (Naju)",
+			"lon": 126.7,
+			"lat": 34.95,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					500,
+					"baekje",
+					"?"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					903,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "the Yeongsan basin keeps its own Mahan lords (jar coffins, keyhole tombs) until Baekje rules it directly, early in the 6th century"
+			}
+		},
+		{
+			"id": "haenam",
+			"name": "Haenam",
+			"lon": 126.6,
+			"lat": 34.57,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					500,
+					"baekje",
+					"?"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "suncheon",
+			"name": "Sunchun",
+			"lon": 127.48,
+			"lat": 34.95,
+			"league": "degaya",
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					470,
+					"gaya",
+					"?"
+				],
+				[
+					512,
+					"baekje"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					892,
+					"yihwon"
+				],
+				[
+					900,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "the four counties of Imna (Yeosu, Suncheon, Gwangyang): Daegaya's ground in the late 5th century, ceded to Baekje in 512"
+			}
+		},
+		{
+			"id": "namwon",
+			"name": "Gimun (Namwon)",
+			"lon": 127.39,
+			"lat": 35.41,
+			"league": "gimun",
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"mahan"
+				],
+				[
+					450,
+					"gaya",
+					"?"
+				],
+				[
+					513,
+					"baekje"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					892,
+					"yihwon"
+				],
+				[
+					900,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "Gimun: Daegaya-style tombs from the mid 5th century (Unbong, Wolsan-ri); Baekje's from 513"
+			}
+		},
+		{
+			"id": "boeun",
+			"name": "Samnyun (Boeun)",
+			"lon": 127.73,
+			"lat": 36.49,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"mahan",
+					"?"
+				],
+				[
+					300,
+					"baekje",
+					"?"
+				],
+				[
+					470,
+					"silla"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					900,
+					"silla"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— the Sobek line: where Silla climbs west ———"
+			}
+		},
+		{
+			"id": "okcheon",
+			"name": "Gwansan (Okchun)",
+			"lon": 127.57,
+			"lat": 36.3,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"mahan",
+					"?"
+				],
+				[
+					300,
+					"baekje",
+					"?"
+				],
+				[
+					500,
+					"silla",
+					"?"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					900,
+					"gungye"
+				],
+				[
+					901,
+					"taebong"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					930,
+					"goryeo"
+				],
+				[
+					934,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "gimhae",
+			"league": "gumgwan",
+			"name": "Gumgwan Gaya (Gimhae)",
+			"lon": 128.88,
+			"lat": 35.23,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					532,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— Byunhan, then the Gaya leagues ———"
+			}
+		},
+		{
+			"id": "changwon",
+			"league": "takgisun",
+			"name": "Takgisun (Changwon)",
+			"lon": 128.68,
+			"lat": 35.23,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					532,
+					"silla",
+					"?"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "busan",
+			"league": "gumgwan",
+			"name": "Guchilsan (Busan)",
+			"lon": 129.08,
+			"lat": 35.2,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"byeonhan",
+					"?"
+				],
+				[
+					42,
+					"gaya",
+					"?"
+				],
+				[
+					400,
+					"silla",
+					"?"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "haman",
+			"league": "ara",
+			"name": "Ara Gaya (Haman)",
+			"lon": 128.41,
+			"lat": 35.27,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					561,
+					"silla",
+					"?"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "goseong",
+			"league": "sogaya",
+			"name": "Sogaya (Gosung)",
+			"lon": 128.32,
+			"lat": 34.97,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "changnyeong",
+			"league": "bihwa",
+			"name": "Bihwa (Changnyung)",
+			"lon": 128.49,
+			"lat": 35.54,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					480,
+					"silla",
+					"?"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "Bihwa, east of the Nakdong, buried its kings in Silla's way from the later 5th century (Gyodong and\nSonghyeon-dong tombs) and was Silla's Bisabeol by 555 (the 561 Jinheung stele stands there): Silla's\nfrom about 480, the year a reading (Heewon, 2026-12-10: \"gaya seems too large\")."
+			}
+		},
+		{
+			"id": "goryeong",
+			"league": "degaya",
+			"name": "Degaya (Goryung)",
+			"lon": 128.26,
+			"lat": 35.73,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "hapcheon",
+			"league": "dara",
+			"name": "Dara · Daeya (Hapchun)",
+			"lon": 128.17,
+			"lat": 35.57,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					642.5833,
+					"baekje"
+				],
+				[
+					660.5333,
+					"silla"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "Baekje's from Yunchung's siege of 642. Whether Yushin's raids of 648 won it back or it stayed Baekje's until 660 is disputed; the annals name no recapture"
+			}
+		},
+		{
+			"id": "geochang",
+			"league": "degaya",
+			"name": "Guchang",
+			"lon": 127.91,
+			"lat": 35.69,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"byeonhan",
+					"?"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					624,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"silla"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "Baekje's 624 campaign took Sokham and five castles round it (Samguk Sagi); their sites are disputed, most placed in the Hamyang–Geochang hills"
+			}
+		},
+		{
+			"id": "hamyang",
+			"league": "jolma",
+			"name": "Sokham (Hamyang)",
+			"lon": 127.72,
+			"lat": 35.52,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"byeonhan",
+					"?"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					624,
+					"baekje"
+				],
+				[
+					660,
+					"silla"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "Sokham fortress, taken by Baekje in 624 (Samguk Sagi). Baekje stood here on Daeya's western edge until 642"
+			}
+		},
+		{
+			"id": "jinju",
+			"league": "jatagan",
+			"name": "Jinju",
+			"lon": 128.08,
+			"lat": 35.18,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					642,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"silla"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "hadong",
+			"league": "daesa",
+			"name": "Daesa (Hadong)",
+			"lon": 127.75,
+			"lat": 35.07,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"byeonhan",
+					"?"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					529,
+					"baekje"
+				],
+				[
+					663,
+					"china"
+				],
+				[
+					671,
+					"silla"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "seongju",
+			"league": "sungsan",
+			"name": "Sungsan Gaya (Sungju)",
+			"lon": 128.28,
+			"lat": 35.92,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					450,
+					"silla",
+					"?"
+				],
+				[
+					929,
+					"laterbaekje"
+				],
+				[
+					937,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "Byeokjin: its 5th-century tombs are Silla's in style, and it stood with Silla against Daegaya"
+			}
+		},
+		{
+			"id": "hamchang",
+			"league": "goryung",
+			"name": "Goryung Gaya (Hamchang)",
+			"lon": 128.18,
+			"lat": 36.57,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"jinhan",
+					"?"
+				],
+				[
+					42,
+					"gaya",
+					"?"
+				],
+				[
+					250,
+					"silla",
+					"?"
+				],
+				[
+					889,
+					"local"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "a Goryeo-era tradition; the ground goes with Sabeol (Sangju), Silla's from the 3rd century"
+			}
+		},
+		{
+			"id": "chogye",
+			"league": "sanbanha",
+			"name": "Sanbanha (Chogye)",
+			"lon": 128.27,
+			"lat": 35.55,
+			"r": 30,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					642,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "uiryeong",
+			"league": "imnye",
+			"name": "Imnye (Uiryung)",
+			"lon": 128.26,
+			"lat": 35.32,
+			"r": 30,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					561,
+					"silla",
+					"?"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "sancheong",
+			"league": "geolchan",
+			"name": "Geolchan (Sanchung)",
+			"lon": 127.88,
+			"lat": 35.38,
+			"r": 34,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"byeonhan",
+					"?"
+				],
+				[
+					42,
+					"gaya"
+				],
+				[
+					562,
+					"silla"
+				],
+				[
+					642,
+					"baekje",
+					"?"
+				],
+				[
+					660,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "miryang",
+			"league": "takguk",
+			"name": "Takguk (Miryang)",
+			"lon": 128.75,
+			"lat": 35.49,
+			"r": 34,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"byeonhan"
+				],
+				[
+					42,
+					"gaya",
+					"?"
+				],
+				[
+					532,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"h": "Silla took Takguk in the 530s (Nihon shoki); placed at Miryang, a reading"
+			}
+		},
+		{
+			"id": "gyeongju",
+			"name": "Saro (Gyungju)",
+			"lon": 129.21,
+			"lat": 35.84,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					-57,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— Jinhan: the twelve statelets Saro swallows ———"
+			}
+		},
+		{
+			"id": "pohang",
+			"name": "Umjupbul (Pohang)",
+			"lon": 129.35,
+			"lat": 36.02,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					102,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "ulsan",
+			"name": "Ulsan",
+			"lon": 129.31,
+			"lat": 35.54,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					100,
+					"silla",
+					"?"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "gyeongsan",
+			"name": "Apdok (Gyungsan)",
+			"lon": 128.74,
+			"lat": 35.82,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					102,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "uiseong",
+			"name": "Jomun (Uisung)",
+			"lon": 128.7,
+			"lat": 36.35,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					185,
+					"silla"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "yeongcheon",
+			"name": "Golbul (Yungchun)",
+			"lon": 128.94,
+			"lat": 35.97,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					236,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "sangju",
+			"name": "Sabul (Sangju)",
+			"lon": 128.16,
+			"lat": 36.41,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					249,
+					"silla"
+				],
+				[
+					887,
+					"ajagae"
+				],
+				[
+					918,
+					"goryeo"
+				],
+				[
+					927,
+					"laterbaekje"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "daegu",
+			"name": "Dalgubul (Degu)",
+			"lon": 128.6,
+			"lat": 35.87,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					261,
+					"silla"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "cheongdo",
+			"name": "Isu (Chungdo)",
+			"lon": 128.73,
+			"lat": 35.65,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					297,
+					"silla"
+				],
+				[
+					935,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "andong",
+			"name": "Andong",
+			"lon": 128.73,
+			"lat": 36.57,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin"
+				],
+				[
+					-100,
+					"jinhan"
+				],
+				[
+					300,
+					"silla",
+					"?"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "yeongju",
+			"name": "Yungju",
+			"lon": 128.6,
+			"lat": 36.82,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"jin",
+					"?"
+				],
+				[
+					-100,
+					"jinhan",
+					"?"
+				],
+				[
+					400,
+					"silla",
+					"?"
+				],
+				[
+					930,
+					"goryeo"
+				]
+			]
+		},
+		{
+			"id": "jeju",
+			"name": "Tamla (Jeju)",
+			"lon": 126.53,
+			"lat": 33.4,
+			"r": 26,
+			"h": [
+				[
+					-999,
+					"tamla"
+				],
+				[
+					938,
+					"goryeo"
+				]
+			],
+			"_notes": {
+				"": "——— the islands ———"
+			}
+		},
+		{
+			"id": "nungchang",
+			"name": "Nungchang",
+			"lon": 124.88,
+			"lat": 34.38,
+			"r": 15,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					903,
+					"nungchang"
+				],
+				[
+					910,
+					null
+				]
+			],
+			"_notes": {
+				"": "The islands off the southwest, far enough from Haenam that the reach stays\na sea holding. Nungchang, the Sea Otter, holds them until Wang Geon takes him."
+			}
+		},
+		{
+			"id": "galsa",
+			"name": "Galsa",
+			"lon": 130,
+			"lat": 43.3,
+			"r": 18,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-59,
+					"dongbuyeo",
+					"?"
+				],
+				[
+					22,
+					"galsa",
+					"?"
+				],
+				[
+					68,
+					"goguryeo",
+					"?"
+				],
+				[
+					668,
+					null
+				],
+				[
+					720,
+					"balhae",
+					"?"
+				],
+				[
+					926,
+					"liao"
+				]
+			]
+		},
+		{
+			"id": "tsushima",
+			"name": "Tsushima",
+			"lon": 129.3,
+			"lat": 34.4,
+			"r": 28,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-300,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "kyushu",
+			"name": "Tsukushi (northern Kyushu)",
+			"lon": 130.5,
+			"lat": 33.5,
+			"r": 55,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					-100,
+					"wa"
+				]
+			],
+			"_notes": {
+				"": "Yamato's reach, province by province (reaches are in sheet units, ~50 per degree), so the court's\ncolour grows west to east and the tribes keep their own ground until the record takes it.\nRecord: the Wei zhi's Wa of the 3rd century and Na's gold seal (57); the keyhole tombs of Makimuku\n(from c. 250, read here as Yamato from 200); the Eta Funayama and Inariyama swords naming one great\nking, Wakatakeru, in Higo and Musashi (c. 471); the Kibi rising put down (c. 470s, in the Nihon\nshoki); Nutari fort in Echigo (647); Satsuma province (702), Dewa (712), the Hayato broken in Osumi\n(721), Taga castle (724), Akita fort (733), Momonoo (759–767), and Aterui's surrender, with Isawa\n(802) and Shiwa (803) castles. Legend: the Kumaso and the eastern Emishi of Yamato Takeru's\ncampaigns; the Kumaso's end at 528 follows their last place in the story, not a dated record.\n'?' marks a year read from tombs and later chronicles, not a court act. Northern Mutsu and Tsugaru\nstay Emishi to the end of the map.\nKyushu"
+			}
+		},
+		{
+			"id": "hizen",
+			"name": "Hizen",
+			"lon": 129.9,
+			"lat": 33.1,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					0,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "bungo",
+			"name": "Toyo (Buzen and Bungo)",
+			"lon": 131.4,
+			"lat": 33.3,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					200,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "higo",
+			"name": "Hi (northern Higo)",
+			"lon": 130.75,
+			"lat": 32.85,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					450,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "kumaso_land",
+			"name": "Kumaso (Kuma and Sō)",
+			"lon": 130.75,
+			"lat": 32.2,
+			"r": 38,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					702,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "hyuga",
+			"name": "Hyuga",
+			"lon": 131.4,
+			"lat": 32.2,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					400,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "satsuma",
+			"name": "Hayato (Satsuma)",
+			"lon": 130.35,
+			"lat": 31.6,
+			"r": 38,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					702,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "hayato_land",
+			"name": "Hayato (Osumi)",
+			"lon": 130.95,
+			"lat": 31.4,
+			"r": 38,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					721,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "nagato",
+			"name": "Nagato and Suo",
+			"lon": 131.6,
+			"lat": 34.15,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					200,
+					"wa"
+				]
+			],
+			"_notes": {
+				"": "western Honshu and the Inland Sea"
+			}
+		},
+		{
+			"id": "aki",
+			"name": "Aki",
+			"lon": 132.5,
+			"lat": 34.45,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "kibi",
+			"name": "Kibi",
+			"lon": 133.6,
+			"lat": 34.75,
+			"r": 55,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"wa",
+					"?"
+				],
+				[
+					470,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "izumo",
+			"name": "Izumo",
+			"lon": 132.75,
+			"lat": 35.35,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					350,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "inaba",
+			"name": "Inaba and Tajima",
+			"lon": 134.4,
+			"lat": 35.4,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "harima",
+			"name": "Harima",
+			"lon": 134.7,
+			"lat": 34.85,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "yamato_kinai",
+			"name": "Yamato (Kinai)",
+			"lon": 135.8,
+			"lat": 34.6,
+			"r": 60,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					200,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "kii",
+			"name": "Kii",
+			"lon": 135.5,
+			"lat": 33.95,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "ise",
+			"name": "Ise and Owari",
+			"lon": 136.6,
+			"lat": 34.8,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					300,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "shikoku",
+			"name": "Sanuki and Iyo (northern Shikoku)",
+			"lon": 133.3,
+			"lat": 34,
+			"r": 55,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"wa"
+				]
+			],
+			"_notes": {
+				"": "Shikoku"
+			}
+		},
+		{
+			"id": "awa",
+			"name": "Awa",
+			"lon": 134.4,
+			"lat": 33.9,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					250,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "tosa",
+			"name": "Tosa",
+			"lon": 133.3,
+			"lat": 33.4,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					400,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "mino",
+			"name": "Mino",
+			"lon": 136.8,
+			"lat": 35.5,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					350,
+					"wa"
+				]
+			],
+			"_notes": {
+				"": "the middle of Honshu"
+			}
+		},
+		{
+			"id": "koshi",
+			"name": "Koshi (Hokuriku)",
+			"lon": 136.6,
+			"lat": 36.4,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					400,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "shinano",
+			"name": "Shinano",
+			"lon": 138.1,
+			"lat": 36.2,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					450,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "suruga",
+			"name": "Suruga and Totomi",
+			"lon": 138.2,
+			"lat": 34.95,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					400,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "echigo",
+			"name": "Echigo",
+			"lon": 138.9,
+			"lat": 37.6,
+			"r": 55,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					647,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "kamitsukeno",
+			"name": "Kamitsukeno",
+			"lon": 139.05,
+			"lat": 36.4,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					400,
+					"wa"
+				]
+			],
+			"_notes": {
+				"": "the Kanto"
+			}
+		},
+		{
+			"id": "musashi",
+			"name": "Musashi",
+			"lon": 139.5,
+			"lat": 35.85,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					400,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "kazusa",
+			"name": "Fusa (Kazusa and Shimosa)",
+			"lon": 140.2,
+			"lat": 35.4,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					400,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "shimotsuke",
+			"name": "Shimotsuke",
+			"lon": 139.85,
+			"lat": 36.6,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					450,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "hitachi",
+			"name": "Hitachi",
+			"lon": 140.3,
+			"lat": 36.35,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					450,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "iwaki",
+			"name": "Iwaki and Aizu",
+			"lon": 140.4,
+			"lat": 37.3,
+			"r": 50,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					450,
+					"wa",
+					"?"
+				]
+			],
+			"_notes": {
+				"": "the north: the Emishi frontier, fort by fort"
+			}
+		},
+		{
+			"id": "sendai",
+			"name": "Miyagi plain",
+			"lon": 140.85,
+			"lat": 38.25,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					650,
+					"wa",
+					"?"
+				],
+				[
+					724,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "mogami",
+			"name": "Mogami (Yamagata basin)",
+			"lon": 140.3,
+			"lat": 38.3,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					712,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "dewa",
+			"name": "Dewa (Shonai)",
+			"lon": 139.85,
+			"lat": 38.85,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					712,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "osaki",
+			"name": "Osaki and Momonoo",
+			"lon": 141,
+			"lat": 38.65,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					737,
+					"wa",
+					"?"
+				],
+				[
+					767,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "akita",
+			"name": "Akita",
+			"lon": 140.15,
+			"lat": 39.75,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					733,
+					"wa",
+					"?"
+				]
+			]
+		},
+		{
+			"id": "isawa",
+			"name": "Isawa",
+			"lon": 141.1,
+			"lat": 39.15,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					802,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "shiwa",
+			"name": "Shiwa",
+			"lon": 141.15,
+			"lat": 39.55,
+			"r": 40,
+			"h": [
+				[
+					-999,
+					null
+				],
+				[
+					803,
+					"wa"
+				]
+			]
+		},
+		{
+			"id": "mutsu_north",
+			"name": "Emishi (northern Mutsu)",
+			"lon": 141.2,
+			"lat": 40.3,
+			"r": 60,
+			"h": [
+				[
+					-999,
+					null
+				]
+			]
+		},
+		{
+			"id": "tsugaru",
+			"name": "Emishi (Tsugaru)",
+			"lon": 140.5,
+			"lat": 40.7,
+			"r": 45,
+			"h": [
+				[
+					-999,
+					null
+				]
+			]
+		}
+	],
+	"events": [
+		{
+			"year": -700,
+			"en": "The first record: the Guanzi names Joseon, trading furs with Qi.",
+			"ko": "《관자》에 조선이 처음 기록된다. 제나라와 모피를 교역한다."
+		},
+		{
+			"year": -300,
+			"en": "Jin holds the south of the peninsula; Old Joseon the north.",
+			"ko": "진국이 한반도 남부를, 고조선이 북부를 차지한다."
+		},
+		{
+			"year": -282,
+			"en": "Yan’s general Qin Kai drives Old Joseon east across the Liao.",
+			"ko": "연나라 장수 진개가 고조선을 요하 동쪽으로 밀어낸다."
+		},
+		{
+			"year": -222,
+			"en": "Qin swallows Yan. The frontier changes masters.",
+			"ko": "진이 연을 멸한다."
+		},
+		{
+			"year": -194,
+			"en": "Wiman, an exile from Yan, takes the throne of Old Joseon.",
+			"ko": "위만이 고조선의 왕위를 차지한다."
+		},
+		{
+			"year": -108,
+			"en": "The Han take Old Joseon: Lelang, Zhenfan, Lintun and Xuantu.",
+			"ko": "한이 고조선을 무너뜨리고 낙랑·진번·임둔·현도를 둔다."
+		},
+		{
+			"year": -100,
+			"en": "Jin gives way to the three Han: Mahan, Jinhan and Byunhan.",
+			"ko": "진국이 마한·진한·변한의 삼한으로 나뉜다."
+		},
+		{
+			"year": -82,
+			"en": "The Han give up Zhenfan and Lintun.",
+			"ko": "한이 진번군과 임둔군을 폐지한다."
+		},
+		{
+			"year": -75,
+			"en": "Xuantu is pushed out of Okjeo, west over the mountains.",
+			"ko": "현도군이 옥저에서 서쪽으로 밀려난다."
+		},
+		{
+			"year": -59,
+			"en": "Haeburu moves his court east to Gaseopwon: Eastern Buyeo.",
+			"ko": "해부루가 가섭원으로 옮겨 동부여를 세운다."
+		},
+		{
+			"year": -57,
+			"en": "Saro, the later Silla, is founded (by its own count).",
+			"ko": "사로국, 훗날의 신라가 선다."
+		},
+		{
+			"year": -37,
+			"en": "Jumong founds Goguryeo at Buyeo.",
+			"ko": "주몽이 졸본부여에서 고구려를 세운다."
+		},
+		{
+			"year": -18,
+			"en": "Onjo founds Baekje at Wirye.",
+			"ko": "온조가 위례에서 백제를 세운다."
+		},
+		{
+			"year": 22,
+			"en": "Goguryeo kills King Daeso. His brother founds Galsa Buyeo.",
+			"ko": "고구려가 대소왕을 죽이고, 그 아우가 갈사부여를 세운다."
+		},
+		{
+			"year": 42,
+			"en": "Suro founds Gumgwan Gaya; Byunhan becomes the Gaya league.",
+			"ko": "수로가 금관가야를 세운다."
+		},
+		{
+			"year": 56,
+			"en": "Goguryeo swallows East Okjeo.",
+			"ko": "고구려가 동옥저를 병합한다."
+		},
+		{
+			"year": 68,
+			"en": "Galsa Buyeo surrenders to Goguryeo.",
+			"ko": "갈사부여가 고구려에 항복한다."
+		},
+		{
+			"year": 249,
+			"en": "Silla takes Sabul; Jinhan is nearly gone.",
+			"ko": "신라가 사벌국을 병합한다."
+		},
+		{
+			"year": 311,
+			"en": "Goguryeo takes the Amnok mouth.",
+			"ko": "고구려가 서안평을 차지한다."
+		},
+		{
+			"year": 313,
+			"en": "Goguryeo ends Lelang. Daifang falls a year later.",
+			"ko": "고구려가 낙랑을 몰아낸다."
+		},
+		{
+			"year": 346,
+			"en": "Former Yan sacks Buyeo.",
+			"ko": "전연이 부여를 친다."
+		},
+		{
+			"year": 369,
+			"en": "Baekje subdues the last Mahan statelets.",
+			"ko": "백제가 마한의 남은 나라들을 복속한다."
+		},
+		{
+			"year": 396,
+			"en": "Gwanggeto takes fifty-eight Baekje fortresses.",
+			"ko": "광개토왕이 백제의 58성을 빼앗는다."
+		},
+		{
+			"year": 404,
+			"en": "Goguryeo seizes Liaodong.",
+			"ko": "고구려가 요동을 차지한다."
+		},
+		{
+			"year": 410,
+			"en": "Gwanggeto takes Eastern Buyeo.",
+			"ko": "광개토왕이 동부여를 정벌한다."
+		},
+		{
+			"year": 475,
+			"en": "The River Palace falls. Baekje flees south to Ungjin.",
+			"ko": "한성 함락. 백제가 웅진으로 옮긴다."
+		},
+		{
+			"year": 494,
+			"en": "Buyeo submits to Goguryeo.",
+			"ko": "부여가 고구려에 항복한다."
+		},
+		{
+			"year": 512,
+			"en": "Silla takes Usan.",
+			"ko": "신라가 우산국을 복속한다."
+		},
+		{
+			"year": 200,
+			"en": "Yamato stands in the Kinai, the kingship that will take the islands; the great tombs of Makimuku follow.",
+			"ko": "야마토가 기내에 선다. 섬들을 차지할 왕권이다. 마키무쿠의 큰 무덤들이 뒤따른다."
+		},
+		{
+			"year": 400,
+			"en": "Yamato’s tombs reach the Kanto, Hyuga and Koshi; the Emishi frontier moves north.",
+			"ko": "야마토의 무덤이 간토와 휴가, 고시에 이른다. 에미시 변경이 북으로 밀린다."
+		},
+		{
+			"year": 450,
+			"en": "One great king’s name, Wakatakeru, is cut on swords in Higo and in Musashi: Yamato from Kyushu to the Kanto.",
+			"ko": "와카타케루라는 한 대왕의 이름이 히고와 무사시의 칼에 새겨진다. 규슈에서 간토까지 야마토다."
+		},
+		{
+			"year": 528,
+			"en": "Yamato takes the last Kumaso roofs in southern Kyushu.",
+			"ko": "야마토가 규슈 남쪽의 구마소를 평정한다."
+		},
+		{
+			"year": 532,
+			"en": "Gumgwan Gaya surrenders to Silla.",
+			"ko": "금관가야가 신라에 항복한다."
+		},
+		{
+			"year": 647,
+			"en": "Nutari fort rises in Echigo: the court’s first wall against the Emishi.",
+			"ko": "에치고에 누타리 책이 선다. 에미시를 막는 조정의 첫 성벽이다."
+		},
+		{
+			"year": 658,
+			"en": "Abe no Hirafu sails north along the Sea of Japan coast with a hundred and eighty ships.",
+			"ko": "아베노 히라후가 배 백팔십 척으로 동해 연안을 따라 북으로 간다."
+		},
+		{
+			"year": 702,
+			"en": "Satsuma becomes a province; the Hayato hold on in Osumi.",
+			"ko": "사쓰마가 국이 된다. 하야토는 오스미에서 버틴다."
+		},
+		{
+			"year": 712,
+			"en": "Dewa becomes a province on the Emishi coast.",
+			"ko": "에미시 해안에 데와국이 선다."
+		},
+		{
+			"year": 721,
+			"en": "Yamato breaks the Hayato; Osumi takes the court colour.",
+			"ko": "야마토가 하야토를 평정하고 오스미가 조정 색을 입는다."
+		},
+		{
+			"year": 724,
+			"en": "Taga castle rises over the Miyagi plain: the court’s seat in the north.",
+			"ko": "미야기 평야에 다가성이 선다. 북쪽의 조정 거점이다."
+		},
+		{
+			"year": 733,
+			"en": "Akita fort on the northern coast of Dewa.",
+			"ko": "데와 북쪽 해안에 아키타 책이 선다."
+		},
+		{
+			"year": 802,
+			"en": "Aterui of the Isawa Emishi surrenders to Sakanoue no Tamuramaro; Isawa castle rises.",
+			"ko": "이사와 에미시의 아테루이가 사카노우에노 다무라마로에게 항복한다. 이사와성이 선다."
+		},
+		{
+			"year": 551,
+			"en": "Baekje and Silla take back the Han river.",
+			"ko": "백제와 신라가 한강을 되찾는다."
+		},
+		{
+			"year": 553,
+			"en": "Silla turns on Baekje and keeps the Han river.",
+			"ko": "신라가 백제의 한강 하류를 빼앗는다."
+		},
+		{
+			"year": 562,
+			"en": "Degaya falls. Gaya is gone.",
+			"ko": "대가야 멸망."
+		},
+		{
+			"year": 568,
+			"en": "Jinhung raises his steles at Hwangcho and Maun passes.",
+			"ko": "진흥왕이 황초령비와 마운령비를 세운다."
+		},
+		{
+			"year": 603,
+			"en": "Goguryeo takes back the northeast coast.",
+			"ko": "고구려가 동북 해안을 되찾는다."
+		},
+		{
+			"year": 629,
+			"en": "Silla takes Nangbi.",
+			"ko": "신라가 낭비성을 빼앗는다."
+		},
+		{
+			"year": 631,
+			"en": "Goguryeo begins the Western Wall after the Sui wars.",
+			"ko": "고구려가 천리장성을 쌓기 시작한다."
+		},
+		{
+			"year": 641,
+			"en": "The Western Wall stands, a thousand li from Buyeo Fortress to the sea.",
+			"ko": "천리장성이 부여성에서 바다까지 완성된다."
+		},
+		{
+			"year": 642,
+			"en": "Daeya falls to Baekje.",
+			"ko": "대야성이 백제에 떨어진다."
+		},
+		{
+			"year": 660,
+			"en": "Sabi falls. Baekje is gone; the West holds its ground.",
+			"ko": "사비 함락. 백제 멸망."
+		},
+		{
+			"year": 663,
+			"en": "White River. The restoration ends.",
+			"ko": "백강 전투. 부흥군이 무너진다."
+		},
+		{
+			"year": 668,
+			"en": "Pyongyang falls. Goguryeo is gone.",
+			"ko": "평양 함락. 고구려 멸망."
+		},
+		{
+			"year": 670,
+			"en": "The court takes a new name in its letter to Chang’an: Japan.",
+			"ko": "조정이 장안에 보내는 글에서 새 이름을 쓴다. 일본."
+		},
+		{
+			"year": 671,
+			"en": "Silla takes Sabi from the West.",
+			"ko": "신라가 사비를 차지한다."
+		},
+		{
+			"year": 676,
+			"en": "Final Ford. The West pulls back to Liaodong.",
+			"ko": "기벌포 전투. 서국이 요동으로 물러난다."
+		},
+		{
+			"year": 698,
+			"en": "Dae Jo-yeong founds Balhae.",
+			"ko": "대조영이 발해를 세운다."
+		},
+		{
+			"year": 720,
+			"en": "Balhae takes the old Goguryeo north and Buyeo’s plain.",
+			"ko": "발해가 옛 고구려 북방과 부여 땅을 차지한다."
+		},
+		{
+			"year": 726,
+			"en": "King Mu turns on the Black River Malgal. Solbin and the lower Mudan come in.",
+			"ko": "무왕이 흑수말갈을 친다. 솔빈과 목단강 아래가 들어온다."
+		},
+		{
+			"year": 735,
+			"en": "The West grants Silla everything south of the Daedong.",
+			"ko": "서국이 대동강 이남을 신라 땅으로 인정한다."
+		},
+		{
+			"year": 761,
+			"en": "The West gives up Andong. Liaodong is nobody’s.",
+			"ko": "서국이 안동도호부를 거둔다. 요동은 주인이 없다."
+		},
+		{
+			"year": 762,
+			"en": "The West names Balhae a kingdom. Its capitals hold the Amnok, the Buyeo plain and the coast to Namgyeong.",
+			"ko": "서국이 발해를 나라로 부른다. 그 서울들이 압록강과 부여 들판, 남경까지의 해안을 쥔다."
+		},
+		{
+			"year": 818,
+			"en": "King Seon takes the Malgal of the north, to the Songhua and the sea, and Liaodong with them.",
+			"ko": "선왕이 북쪽 말갈을 송화강과 바다까지 거두고, 요동도 함께 차지한다."
+		},
+		{
+			"year": 889,
+			"en": "Silla cracks. The capital keeps the southeast. The rest of the country keeps itself.",
+			"ko": "신라가 갈라진다. 서울은 동남을 지키고, 나머지 고을은 스스로를 지킨다."
+		},
+		{
+			"year": 891,
+			"en": "Yang Gil holds Bukwon. Gi Hwon holds Jukju. Myeongju is still its own coast.",
+			"ko": "양길이 북원을 쥔다. 기훤이 죽주를 쥔다. 명주는 아직 제 해안이다."
+		},
+		{
+			"year": 892,
+			"en": "Kyun Hwon takes Mujinju. The counties come in behind him. The west already uses his name.",
+			"ko": "견훤이 무진주를 잡는다. 고을이 그 뒤를 따른다. 서쪽은 이미 그 이름을 쓴다."
+		},
+		{
+			"year": 894,
+			"en": "Gung Ye takes Myeongju, and does not bring it back.",
+			"ko": "궁예가 명주를 잡는다. 돌려주지 않는다."
+		},
+		{
+			"year": 896,
+			"en": "Songak opens its gate. The north of the Han starts to follow.",
+			"ko": "송악이 문을 연다. 한강 이북이 따르기 시작한다."
+		},
+		{
+			"year": 899,
+			"en": "Yang Gil brings his thirty forts down and loses them.",
+			"ko": "양길이 서른 성을 끌고 내려왔다가 잃는다."
+		},
+		{
+			"year": 900,
+			"en": "A king at Wansan. The north is already called Later Goguryeo.",
+			"ko": "완산에 왕이 선다. 북쪽은 이미 후고구려라 불린다."
+		},
+		{
+			"year": 901,
+			"en": "He proclaims it. The name was already in use.",
+			"ko": "그가 선포한다. 이름은 이미 쓰이고 있었다."
+		},
+		{
+			"year": 903,
+			"en": "The Sea Otter takes the islands. Wang Geon takes Naju.",
+			"ko": "수달이 섬을 쥔다. 왕건이 나주를 잡는다."
+		},
+		{
+			"year": 904,
+			"en": "He changes the name to Majin.",
+			"ko": "국호를 마진으로 바꾼다."
+		},
+		{
+			"year": 911,
+			"en": "He changes it again. Taebong, the Great Peace.",
+			"ko": "다시 바꾼다. 태봉, 큰 평화."
+		},
+		{
+			"year": 910,
+			"en": "Wang Geon takes the Sea Otter alive. Gung Ye does not spare him.",
+			"ko": "왕건이 수달을 산 채로 잡는다. 궁예는 살려 두지 않는다."
+		},
+		{
+			"year": 916,
+			"en": "The Khitan take a dynasty name. Liaoxi leaves the Chinese frontier.",
+			"ko": "거란이 나라 이름을 갖는다. 요서는 중국 국경에서 빠진다."
+		},
+		{
+			"year": 918,
+			"en": "The gate at Cheorwon opens from the inside. Gongju goes to Later Baekje. Myeongju does not come in.",
+			"ko": "철원 문이 안에서 열린다. 공주는 후백제로 간다. 명주는 들어오지 않는다."
+		},
+		{
+			"year": 919,
+			"en": "Pyongyang becomes the western capital. Little Goguryeo’s colour comes off.",
+			"ko": "평양이 서경이 된다. 소고구려의 색이 걷힌다."
+		},
+		{
+			"year": 920,
+			"en": "The forts step past Pyongyang to the Salsu.",
+			"ko": "요새가 평양을 지나 살수까지 올라간다."
+		},
+		{
+			"year": 922,
+			"en": "Kim Sun-sik comes in off the east coast. Unseon with him.",
+			"ko": "김순식이 동해안에서 들어온다. 운선도 함께."
+		},
+		{
+			"year": 926,
+			"en": "Balhae falls. Liaodong goes to Liao. The coast above Anbyeon comes to Goryeo.",
+			"ko": "발해가 무너진다. 요동은 요나라로 간다. 안변 위쪽 해안은 고려로 온다."
+		},
+		{
+			"year": 927,
+			"en": "The king of the old capital rides out and does not ride back. Sangju and Chungcheong go to Later Baekje.",
+			"ko": "옛 서울의 왕이 말을 타고 나갔다가 돌아오지 않는다. 상주와 충청이 후백제로 간다."
+		},
+		{
+			"year": 929,
+			"en": "Later Baekje takes Naju back. This is as wide as it gets.",
+			"ko": "후백제가 나주를 되찾는다. 여기가 가장 넓다."
+		},
+		{
+			"year": 930,
+			"en": "Gochang. The lords along the Nakdong change sides.",
+			"ko": "고창. 낙동강의 성주들이 편을 바꾼다."
+		},
+		{
+			"year": 934,
+			"en": "Unju. Chungcheong comes back.",
+			"ko": "운주. 충청이 돌아온다."
+		},
+		{
+			"year": 935,
+			"en": "The last Silla king walks out with the seals.",
+			"ko": "신라의 마지막 왕이 도장을 들고 걸어 나온다."
+		},
+		{
+			"year": 936,
+			"en": "The morning of Illicheon. Later Baekje still holds the southwest.",
+			"ko": "일리천 아침. 후백제는 아직 서남을 쥐고 있다."
+		},
+		{
+			"year": 937,
+			"en": "The river is over. One crown.",
+			"ko": "강이 끝났다. 왕관은 하나."
+		},
+		{
+			"year": 938,
+			"en": "Tamla’s prince comes to court. The island takes the colour.",
+			"ko": "탐라의 태자가 입조한다. 섬이 색을 입는다."
+		},
+		{
+			"year": 956,
+			"en": "Gwangjong frees the people the great houses held as slaves, and the hojok lose their hands.",
+			"ko": "광종이 호족이 거느린 노비를 풀어 주고, 호족은 손발을 잃는다.",
+			"_notes": {
+				"": "after the story: Goryeo's early kings (Goryeosa); no border moves on this map until the year 1000"
+			}
+		},
+		{
+			"year": 958,
+			"en": "The first civil-service examination: the court starts choosing men by what they know, not by whose son they are.",
+			"ko": "첫 과거 시험: 조정이 누구의 아들인지가 아니라 무엇을 아는지로 사람을 뽑기 시작한다."
+		},
+		{
+			"year": 993,
+			"en": "Liao’s army comes down. Seo Hui talks it back across the river, and Goryeo wins the land up to the Amnok.",
+			"ko": "거란이 내려온다. 서희가 담판으로 돌려보내고, 고려는 압록강까지의 땅을 얻는다."
+		}
+	],
+	"peaks": [
+		{
+			"polity": "gojoseon",
+			"year": -120,
+			"en": "Old Joseon at its height: Ugu bars the southern states from the Han.",
+			"ko": "고조선의 전성기: 우거왕이 남쪽 나라들과 한의 길을 막는다."
+		},
+		{
+			"polity": "buyeo",
+			"year": 49,
+			"en": "Buyeo at its height: the Han’s favoured ally in the north.",
+			"ko": "부여의 전성기: 한의 총애를 받는 북방의 동맹."
+		},
+		{
+			"polity": "baekje",
+			"year": 371,
+			"en": "Baekje at its height: at Pyongyang, Goguryeo’s king dies by a stray arrow.",
+			"ko": "백제의 전성기: 평양에서 고구려 왕이 흐르는 화살에 맞는다."
+		},
+		{
+			"polity": "goguryeo",
+			"year": 494,
+			"en": "Goguryeo at its height: the Han river held since Jangsu took the River Palace, the east coast down to Uljin, and the last Buyeo court comes over.",
+			"ko": "고구려의 전성기: 장수왕이 한성을 빼앗은 뒤로 한강을 쥐고, 동해안은 울진까지, 마지막 부여 왕실이 투항한다.",
+			"_notes": {
+				"": "the widest Goguryeo: the Han and the upper Nakdong held since 475, the east coast to Uljin, and in 494 the last Buyeo court comes over (Samguk Sagi, Munja 3)"
+			}
+		},
+		{
+			"polity": "gaya",
+			"year": 510,
+			"en": "Gaya at its height: Great Gaya’s league reaches over the Sobaek to Gimun and down to the southern sea, two years before Baekje begins to take it back.",
+			"ko": "가야의 전성기: 대가야 연맹이 소백산맥 너머 기문과 남해안까지 닿는다. 두 해 뒤 백제가 되찾기 시작한다.",
+			"_notes": {
+				"": "the widest Gaya: Daegaya's league over the Sobaek into Gimun (Namwon) and down to the southern sea, before Baekje takes the four counties (512) and Gimun (513) (Nihon shoki)"
+			}
+		},
+		{
+			"polity": "silla",
+			"year": 568,
+			"en": "Silla at its height under Jinhung: the Han river and the east coast to Maun Pass.",
+			"ko": "신라의 전성기: 진흥왕이 한강 유역과 마운령까지의 동해안을 차지한다."
+		},
+		{
+			"polity": "china",
+			"year": 661,
+			"en": "Tang’s farthest west: for a few years the roads past the Pamirs answer to Anxi. The steppe is already Anbei’s. Goguryeo is still standing.",
+			"ko": "당의 가장 먼 서쪽. 몇 해 동안 파미르 너머의 길이 안서에 대답한다. 초원은 이미 안북 것이고, 고구려는 아직 서 있다."
+		},
+		{
+			"polity": "silla",
+			"year": 735,
+			"en": "Unified Silla at its height: Tang grants it the land south of the Taedong.",
+			"ko": "통일신라의 전성기: 당이 패강 이남의 땅을 내어 준다.",
+			"_notes": {
+				"": "Unified Silla's widest: Tang grants the land south of the Paesu (the Taedong) in 735 (Samguk Sagi, Seongdeok 34)"
+			}
+		},
+		{
+			"polity": "wa",
+			"year": 803,
+			"en": "Japan at its height: Aterui has surrendered and Shiwa castle stands. Only the far north is still Emishi.",
+			"ko": "일본의 전성기: 아테루이가 항복하고 시와성이 선다. 북쪽 끝만 아직 에미시 땅이다."
+		},
+		{
+			"polity": "balhae",
+			"year": 830,
+			"en": "Balhae at its height under Seon: the Flourishing Land East of the Sea, five capitals from the Songhua to the Amnok.",
+			"ko": "선왕 때 발해의 전성기: 해동성국. 송화강에서 압록강까지 다섯 서울."
+		},
+		{
+			"polity": "goryeo",
+			"year": 938,
+			"en": "Goryeo after Tamla: one crown, the island, and the line past the Daedong.",
+			"ko": "탐라 이후의 고려: 왕관은 하나, 섬도, 대동강 너머의 선도."
+		}
+	],
+	"eras": [
+		{
+			"from": -400,
+			"to": -108,
+			"en": "Early Age",
+			"ko": "상고",
+			"color": "#2f7f8f",
+			"_notes": {
+				"": "Gojoseon on this map, until the Han take it in 108 BCE."
+			}
+		},
+		{
+			"from": -108,
+			"to": 346,
+			"en": "Proto-Samhan",
+			"ko": "원삼국",
+			"color": "#c9a25f",
+			"_notes": {
+				"": "Lelang’s founding through the proto kingdoms, up to Geunchogo’s hegemony."
+			}
+		},
+		{
+			"from": 346,
+			"to": 396,
+			"en": "Baekje hegemony",
+			"ko": "백제 패권",
+			"color": "#ffb900",
+			"senior": "baekje",
+			"_notes": {
+				"": "The ages of the three crowns are cut at turning points so each runs fifty years or so, and none towers\non the bar (Heewon, 2026-12-11: the Goguryeo and Gaya ages were too long, the Silla one too short).\nGeunchogo 346–375; the chip runs to 396, when Gwanggaeto takes fifty-eight walled towns and Asin kneels\n(the Gwanggaeto Stele), so the bar has no hole."
+			}
+		},
+		{
+			"from": 396,
+			"to": 475,
+			"en": "Goguryeo hegemony",
+			"ko": "고구려 패권",
+			"color": "#e94949",
+			"senior": "goguryeo",
+			"_notes": {
+				"": "Gwanggaeto’s conquests and Jangsu’s reign, to 475, when Jangsu takes Hanseong and Baekje flees to Ungjin."
+			}
+		},
+		{
+			"from": 475,
+			"to": 532,
+			"en": "Gaya Renaissance",
+			"ko": "가야 중흥",
+			"color": "#8b5cf6",
+			"_notes": {
+				"": "Between the two hegemonies, from the fall of Hanseong (475) until Geumgwan Gaya yields to Silla (532),\nGaya flowers a second time round Daegaya at Goryeong (Heewon, 2026-12-10). The name is ours (INVENTION); historians speak\nof the late Gaya league (후기 가야 연맹) and Daegaya’s height. RECORD for what fills it: Haji of Gara’s\nembassy to Southern Qi and its title in 479 (Nan Qi shu); Gaya troops beside Baekje’s against Goguryeo\nin 481 (Samguk Sagi); the marriage with Silla in 522 (Samguk Sagi, Beopheung 9); King Gasil’s gayageum\nand Ureuk’s twelve songs (Samguk Sagi, Music). Archaeology: Daegaya pottery and crowns across the\nwest of the Nakdong and over the Sobaek into Namwon and Jangsu; the great mounds of Jisan-dong (Tomb 44\nand its thirty-odd sacrificial burials), one of the Gaya Tumuli inscribed by UNESCO in 2023."
+			}
+		},
+		{
+			"from": 532,
+			"to": 576,
+			"en": "Silla hegemony",
+			"ko": "신라 패권",
+			"color": "#3e79e4",
+			"senior": "silla",
+			"_notes": {
+				"": "Silla’s rise: Geumgwan Gaya yields (532), Jinheung crowned (540), the Han river (551), to his death in 576."
+			}
+		},
+		{
+			"from": 576,
+			"to": 632,
+			"en": "Three Kingdoms",
+			"ko": "삼국 시대",
+			"color": "#d4a24a",
+			"grad": [
+				"#e94949",
+				"#ffb900",
+				"#3e79e4"
+			],
+			"_notes": {
+				"": "Peers again, until Queen Seondeok takes the throne and the story opens."
+			}
+		},
+		{
+			"from": 632,
+			"to": 676,
+			"en": "Unification Wars",
+			"ko": "통일 전쟁",
+			"color": "#c41e3a",
+			"hot": true,
+			"_notes": {
+				"": "The whole of the story (Heewon, 2026-12-10): from Seondeok’s accession in 632, through Daeya, the Tang wars and the fall of two kingdoms, to Gibeolpo in 676."
+			}
+		},
+		{
+			"from": 676,
+			"to": 889,
+			"en": "Northern and Southern",
+			"ko": "남북국",
+			"color": "#4f8a7e",
+			"grad": [
+				"#3e79e4",
+				"#6b8e23"
+			],
+			"_notes": {
+				"": "After the war. Balhae is founded in 698, inside this age."
+			}
+		},
+		{
+			"from": 889,
+			"to": 936,
+			"en": "Later Three Kingdoms",
+			"ko": "후삼국",
+			"color": "#d4a24a",
+			"grad": [
+				"#e6b325",
+				"#4a3d7a",
+				"#9b2c2c"
+			],
+			"_notes": {
+				"": "Silla cracks (889: Wonjong and Aeno, then a countryside of local lords, the hojok), then Later Baekje,\nTaebong (Gung Ye's Later Goguryeo, Majin, Taebong) and the Silla remnant, until Goryeo takes the north\nat Cheorwon, the seals and the river at Illicheon (936) (Heewon, 2026-12-11: the Hojok age is part of\nthis one and shows by itself only in the Later 3 Kingdoms view, `LATER_PHASES`)."
+			}
+		},
+		{
+			"from": 936,
+			"to": 1000,
+			"en": "Goryeo",
+			"ko": "고려",
+			"color": "#9b2c2c",
+			"senior": "goryeo",
+			"_notes": {
+				"": "Wang Geon’s Goryeo, to the end of the bar in the year 1000."
+			}
+		}
+	],
+	"equalEras": [
+		"Baekje hegemony",
+		"Goguryeo hegemony",
+		"Silla hegemony",
+		"Gaya Renaissance",
+		"Three Kingdoms",
+		"Unification Wars",
+		"Northern and Southern",
+		"Later Three Kingdoms",
+		"Goryeo"
+	],
+	"tribeLands": [
+		{
+			"id": "khitan",
+			"en": "Khitan",
+			"ko": "거란",
+			"color": "#b07a3c",
+			"from": 388,
+			"to": 916,
+			"ring": [
+				[118.6, 42.6],
+				[119.8, 41.9],
+				[121.2, 42],
+				[122.6, 42.3],
+				[123.6, 42.1],
+				[124.3, 42.8],
+				[124.8, 43.6],
+				[124.9, 44.5],
+				[124.3, 45.3],
+				[122.6, 45.7],
+				[120.6, 45.5],
+				[119.2, 44.6]
+			],
+			"_notes": {
+				"color": "steppe ochre: the Liao brown would sink into the forest green of the relief"
+			}
+		},
+		{
+			"id": "mohe",
+			"en": "Malgal",
+			"ko": "말갈",
+			"color": "#4f7f99",
+			"from": 480,
+			"to": 698,
+			"ring": [
+				[125.5, 45.4],
+				[125.9, 44.4],
+				[126.8, 43.6],
+				[128.2, 43],
+				[129.6, 42.6],
+				[130.8, 42.7],
+				[131.6, 43.3],
+				[133.2, 44.2],
+				[134.6, 45.6],
+				[134.8, 47.4],
+				[133.2, 48.4],
+				[130.6, 48.3],
+				[128, 47.6],
+				[126.4, 46.6]
+			]
+		},
+		{
+			"id": "emishi",
+			"en": "Emishi",
+			"ko": "에미시",
+			"color": "#6f8f4e",
+			"from": -400,
+			"to": 1100,
+			"ring": [
+				[138.3, 36],
+				[139.3, 37.2],
+				[139.7, 38.3],
+				[139.8, 39.4],
+				[139.9, 40.6],
+				[140.3, 41.5],
+				[141, 41.6],
+				[141.6, 41.3],
+				[141.9, 40.3],
+				[142, 39.3],
+				[141.6, 38.4],
+				[141, 37.6],
+				[140.9, 36.6],
+				[140.2, 35.8],
+				[139.2, 35.4]
+			],
+			"_notes": {
+				"color": "the deer hunters' hills: a moss green apart from Yamato's rose"
+			}
+		},
+		{
+			"id": "emishi_watari",
+			"en": "Watarishima Emishi",
+			"ko": "와타리시마 에미시",
+			"color": "#6f8f4e",
+			"from": 600,
+			"to": 1500,
+			"ring": [
+				[139.9, 41.7],
+				[140.4, 41.4],
+				[141.3, 41.8],
+				[141.8, 42.5],
+				[141.2, 43.2],
+				[140.3, 43.1],
+				[139.8, 42.5]
+			]
+		},
+		{
+			"id": "kumaso",
+			"en": "Kumaso",
+			"ko": "구마소",
+			"color": "#8c5a3c",
+			"from": -400,
+			"to": 702,
+			"ring": [
+				[130.15, 32.55],
+				[130.8, 32.7],
+				[131.25, 32.4],
+				[131.15, 31.85],
+				[130.6, 31.8],
+				[130.15, 32]
+			],
+			"_notes": {
+				"color": "bear brown"
+			}
+		},
+		{
+			"id": "hayato",
+			"en": "Hayato",
+			"ko": "하야토",
+			"color": "#3f7f8c",
+			"from": -200,
+			"to": 721,
+			"ring": [
+				[130.1, 31.95],
+				[130.7, 32],
+				[131.35, 31.75],
+				[131.3, 31.1],
+				[130.75, 30.95],
+				[130.15, 31.2]
+			],
+			"_notes": {
+				"color": "falcon sea-teal"
+			}
+		},
+		{
+			"id": "heishui",
+			"en": "Black River Malgal",
+			"ko": "흑수말갈",
+			"color": "#4f7f99",
+			"from": 698,
+			"to": 926,
+			"ring": [
+				[128.8, 47],
+				[131, 46.4],
+				[133.6, 46.4],
+				[135.4, 47.6],
+				[135, 49.2],
+				[131.8, 49.8],
+				[129, 49]
+			]
+		}
+	],
+	"lowerLiao": [
+		[
+			-999,
+			"gojoseon",
+			"?"
+		],
+		[
+			-282,
+			"china"
+		],
+		[
+			404,
+			"goguryeo"
+		],
+		[
+			668,
+			"china"
+		],
+		[
+			761,
+			null
+		],
+		[
+			818,
+			"balhae",
+			"?"
+		],
+		[
+			926,
+			"liao"
+		]
+	],
+	"upperLiao": [
+		[
+			-999,
+			null
+		],
+		[
+			-200,
+			"buyeo",
+			"?"
+		],
+		[
+			346,
+			"china",
+			"?"
+		],
+		[
+			404,
+			"goguryeo"
+		],
+		[
+			668,
+			"china"
+		],
+		[
+			676,
+			null
+		],
+		[
+			720,
+			"balhae",
+			"?"
+		],
+		[
+			926,
+			"liao"
+		]
+	],
+	"lords": {
+		"pyongyang": {
+			"ko": "금용",
+			"en": "Geumyong",
+			"hanja": "金",
+			"epi": "little goguryeo",
+			"epiKo": "소고구려",
+			"color": "#b07cc4"
+		},
+		"anbyeon": {
+			"ko": "운선",
+			"en": "Unseon",
+			"color": "#7eb8c9"
+		},
+		"sariwon": {
+			"ko": "황보제공",
+			"en": "Hwangbo Jegong",
+			"hanja": "皇甫",
+			"epi": "the loyal",
+			"epiKo": "충의",
+			"color": "#6fbf8a"
+		},
+		"haeju": {
+			"ko": "명귀",
+			"en": "Myeong-Gwi",
+			"hanja": "明",
+			"epi": "red and yellow",
+			"epiKo": "적황의",
+			"color": "#d0a0c0"
+		},
+		"kaesong": {
+			"ko": "왕릉",
+			"en": "Wang Ryung",
+			"hanja": "王",
+			"epi": "pine peak",
+			"epiKo": "송악",
+			"color": "#e07a5f"
+		},
+		"paju": {
+			"ko": "강연창",
+			"en": "Kang Yeon-Chang",
+			"hanja": "康",
+			"color": "#c4b48a"
+		},
+		"michuhol": {
+			"ko": "류금순",
+			"en": "Ryu Gumsun",
+			"hanja": "柳",
+			"epi": "the salt coast",
+			"epiKo": "염주",
+			"color": "#8fb86a"
+		},
+		"wirye": {
+			"ko": "박지윤",
+			"en": "Pak Ji-Yun",
+			"hanja": "朴",
+			"epi": "Pyeongju",
+			"epiKo": "평주",
+			"color": "#5aa0c8"
+		},
+		"maeso": {
+			"ko": "최준웅",
+			"en": "Choe Jun-Ung",
+			"hanja": "崔",
+			"color": "#d4c06a"
+		},
+		"danghang": {
+			"ko": "유천궁",
+			"en": "Yoo Chun-Gung",
+			"hanja": "柳",
+			"epi": "river mouth",
+			"epiKo": "예성",
+			"color": "#c9844a"
+		},
+		"chuncheon": {
+			"ko": "김순식",
+			"en": "Kim Sun-Sik",
+			"hanja": "金",
+			"epi": "east of the ridge",
+			"epiKo": "영동",
+			"color": "#7a8fd4"
+		},
+		"uljin": {
+			"ko": "울진",
+			"en": "Uljin",
+			"color": "#6a9a8a"
+		},
+		"chungju": {
+			"ko": "중원경",
+			"en": "Jungwon",
+			"color": "#d07070"
+		},
+		"danyang": {
+			"ko": "유긍달",
+			"en": "Yuh Gung-Dal",
+			"hanja": "劉",
+			"epi": "middle plain",
+			"epiKo": "중원",
+			"color": "#c45a8a"
+		},
+		"cheongju": {
+			"ko": "서원경",
+			"en": "Seowon",
+			"color": "#3d9a6a"
+		},
+		"ungjin": {
+			"ko": "웅주",
+			"en": "Ungju",
+			"color": "#e0a060"
+		},
+		"daejeon": {
+			"ko": "홍기",
+			"en": "Hoong-Gi",
+			"hanja": "弘",
+			"epi": "bear ferry",
+			"epiKo": "곰나루",
+			"color": "#c46a4a"
+		},
+		"sabi": {
+			"ko": "웅주",
+			"en": "Ungju",
+			"color": "#e0a060"
+		},
+		"juryu": {
+			"ko": "웅주",
+			"en": "Ungju",
+			"color": "#e0a060"
+		},
+		"boeun": {
+			"ko": "이총언",
+			"en": "Lee Chong-Eon",
+			"hanja": "李",
+			"epi": "green ford",
+			"epiKo": "벽진",
+			"color": "#80a060"
+		},
+		"okcheon": {
+			"ko": "이의",
+			"en": "Rhee Ui",
+			"hanja": "李",
+			"color": "#d0b070"
+		},
+		"hamchang": {
+			"ko": "아지태",
+			"en": "Aji-Tae",
+			"hanja": "阿",
+			"epi": "the accuser",
+			"epiKo": "참소",
+			"color": "#4e9a78"
+		},
+		"jeonju": {
+			"ko": "견훤",
+			"en": "Kyun Hwon",
+			"hanja": "甄",
+			"epi": "Dragon of the West",
+			"epiKo": "서룡",
+			"color": "#e6b325"
+		},
+		"iksan": {
+			"ko": "견훤",
+			"en": "Kyun Hwon",
+			"hanja": "甄",
+			"epi": "Dragon of the West",
+			"epiKo": "서룡",
+			"color": "#e6b325"
+		},
+		"namwon": {
+			"ko": "남원경",
+			"en": "Namwon",
+			"color": "#d05050"
+		},
+		"gochang": {
+			"ko": "지훤",
+			"en": "Ji-Hwon",
+			"hanja": "池",
+			"epi": "martial plain",
+			"epiKo": "무주",
+			"color": "#8a8a8a"
+		},
+		"gwangju": {
+			"ko": "무주",
+			"en": "Muju",
+			"color": "#c08090"
+		},
+		"naju": {
+			"ko": "오다련",
+			"en": "Oh Daryeon",
+			"hanja": "吳",
+			"epi": "gold castle",
+			"epiKo": "금성",
+			"color": "#3a8a6a"
+		},
+		"haenam": {
+			"ko": "다련군",
+			"en": "Daryeon",
+			"epi": "the tip",
+			"epiKo": "해남",
+			"color": "#3a8a6a"
+		},
+		"suncheon": {
+			"ko": "박영규",
+			"en": "Park Young-Gyu",
+			"hanja": "朴",
+			"epi": "risen peace",
+			"epiKo": "승평",
+			"color": "#e090b0"
+		},
+		"jinju": {
+			"ko": "차운웅",
+			"en": "Cha Un-Ung",
+			"hanja": "車",
+			"epi": "south river",
+			"epiKo": "남강",
+			"color": "#c47840"
+		},
+		"hadong": {
+			"ko": "차운웅",
+			"en": "Cha Un-Ung",
+			"hanja": "車",
+			"epi": "south river",
+			"epiKo": "남강",
+			"color": "#c47840"
+		},
+		"geochang": {
+			"ko": "차운웅",
+			"en": "Cha Un-Ung",
+			"hanja": "車",
+			"epi": "south river",
+			"epiKo": "남강",
+			"color": "#c47840"
+		},
+		"hapcheon": {
+			"ko": "차운웅",
+			"en": "Cha Un-Ung",
+			"hanja": "車",
+			"epi": "south river",
+			"epiKo": "남강",
+			"color": "#c47840"
+		},
+		"gimhae": {
+			"ko": "김인광",
+			"en": "Kim In-Gwang",
+			"hanja": "金",
+			"epi": "gold crown",
+			"epiKo": "금관",
+			"color": "#d06060"
+		},
+		"busan": {
+			"ko": "김인광",
+			"en": "Kim In-Gwang",
+			"hanja": "金",
+			"epi": "gold crown",
+			"epiKo": "금관",
+			"color": "#d06060"
+		},
+		"changwon": {
+			"ko": "김인광",
+			"en": "Kim In-Gwang",
+			"hanja": "金",
+			"epi": "gold crown",
+			"epiKo": "금관",
+			"color": "#d06060"
+		},
+		"haman": {
+			"ko": "김인광",
+			"en": "Kim In-Gwang",
+			"hanja": "金",
+			"epi": "gold crown",
+			"epiKo": "금관",
+			"color": "#d06060"
+		},
+		"goseong": {
+			"ko": "김인광",
+			"en": "Kim In-Gwang",
+			"hanja": "金",
+			"epi": "gold crown",
+			"epiKo": "금관",
+			"color": "#d06060"
+		},
+		"changnyeong": {
+			"ko": "김인광",
+			"en": "Kim In-Gwang",
+			"hanja": "金",
+			"epi": "gold crown",
+			"epiKo": "금관",
+			"color": "#d06060"
+		},
+		"goryeong": {
+			"ko": "김인광",
+			"en": "Kim In-Gwang",
+			"hanja": "金",
+			"epi": "gold crown",
+			"epiKo": "금관",
+			"color": "#d06060"
+		}
+	},
+	"lordPolities": [
+		"local",
+		"ajagae",
+		"yanggil",
+		"gihwon",
+		"myeongju",
+		"yihwon",
+		"gungye",
+		"nungchang"
+	],
+	"lordHanja": {
+		"ajagae": "李",
+		"yanggil": "梁",
+		"gihwon": "箕",
+		"yihwon": "甄",
+		"gungye": "弓",
+		"nungchang": "能"
+	},
+	"lordEpithets": {
+		"ajagae": {
+			"en": "bird pass",
+			"ko": "조령"
+		},
+		"yanggil": {
+			"en": "pheasant mountain",
+			"ko": "치악"
+		},
+		"gihwon": {
+			"en": "bamboo gate",
+			"ko": "죽주"
+		},
+		"yihwon": {
+			"en": "Dragon of the West",
+			"ko": "서룡"
+		},
+		"gungye": {
+			"en": "iron plain",
+			"ko": "철원"
+		},
+		"nungchang": {
+			"en": "sea otter",
+			"ko": "수달"
+		}
+	},
+	"confederacies": [
+		"gaya",
+		"mahan",
+		"jinhan",
+		"byeonhan",
+		"jin"
+	],
+	"wallGaps": [
+		{
+			"id": "daeya-642",
+			"pair": [
+				"silla",
+				"baekje"
+			],
+			"at": [128, 35.3],
+			"km": 48,
+			"from": 642,
+			"to": 660,
+			"sure": "approx",
+			"note": "Baekje took Daeya and some forty forts west of the Nakdong in 642 (record): the southern corridor of the Silla–Baekje frontier lay open toward Gyeongju until Kim Yushin held at Apryang. The extent of the gap is the chronicle’s reading."
+		}
+	],
+	"walledTribes": [
+		"xianbei",
+		"khitan"
+	],
+	"stateletNudge": {
+		"takgisun": [-4, 7],
+		"gumgwan": [4, -2]
+	},
+	"_notes": {
+		"sites.later": "Plates, matched to the korsica year-maps:\n900 Later Goguryeo in the north, Later Baekje in Jeolla, Silla in the southeast,\npockets at Pyongyang (Little Goguryeo), Haeju, Ungju, Sangju, the southwest tip.\n918 Goryeo takes the old north. Gongju goes to Later Baekje. Myeongju and Unseon stay out.\n927 After Gongsan: Sangju and Chungcheong go to Later Baekje. Naju is still Goryeo.\n929 Later Baekje at its widest, Naju included, and the west of Gyeongsang.\n936 The morning of Illicheon: Baekje still holds that southwest. The crown lands in 937.\n938 Tamla comes in.\nBalhae’s land passes to Liao in 926, except the coast just north of Silla’s old line.\nLater Three Kingdoms, dated from Samguk Sagi (Silla annals + the Gung Ye and\nKyun Hwon lives) and the encyclopedia articles that follow them.\nA town changes only in a year the annals name it, or the year a named\ncampaign makes the hold unmistakable. Undated countryside stays `local`.\n887 Ajagae at Sangju. He submits in 918. Gyeon Hwon takes the town in 927. Gochang returns it in 930.\n889 The capital circuit, Yangju, Gangju and Geumgwan stay Silla. The rest becomes castle lords.\n892 Kyun Hwon takes Wansan and Muju. Naju and the tip are not his.\n894 Gung Ye enters Myeongju.\n895 Hanju and Sakju.\n896 Songak, and Sariwon with it. Haeju (Myeong-gwi) stays his own colour through 900.\n899 Yang Gil loses Bukwon, Gukwon and Jukju.\n900 The north is Later Goguryeo. Cheongju goes over. Wansan becomes Later Baekje.\n903 Wang Geon takes Naju. The Sea Otter holds the islands until 910.\n918 Goryeo. Ajagae submits. Gongju and Ungju go to Later Baekje.\nMyeongju and Unseon stay out. Pyongyang is still Little Goguryeo.\n919 Seogyeong. Pyongyang joins.\n920 Gangju surrenders. Anju, on the Salsu, steps the border past Silla’s Daedong line.\n922 Kim Sun-sik and Unseon come in.\n926 Liao takes Liaodong and the old Balhae land. Hamhung, just north of Anbyeon, comes to Goryeo.\n927 Sangju and the Chungcheong towns go to Later Baekje.\n929 Naju, the tip, and the west of Gyeongsang. Later Baekje at its widest.\n930 Gochang. The Nakdong lords, and Sangju, come to Goryeo.\n934 Unju. Chungcheong comes back.\n935 The seals. What is still Silla comes in.\n936 Morning of Illicheon. Later Baekje still holds the southwest.\n937 The crown. 938 Tamla."
+	}
+}
