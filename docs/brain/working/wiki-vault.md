@@ -23,3 +23,9 @@ Heewon also sees this as the template for Ovid: each entity an agent with its ow
 - `## Rules` and `## With others` are hand-written and survive rebuilds. A `[[link]]` written there joins the graph.
 - A character's drawing and fighting rules stay in `docs/characters/<id>.md` (see [A rules file for every character](character-rules.md)); the wiki note links to it.
 - Run the script whenever `people.ts` or the story's cast changes, and commit the notes with the change.
+
+## Reading the file on the site
+
+**CANON** (Heewon, 2027-01-02: "add an option to view the raw md file"). **Raw**, beside Expand on every entry, turns the panel over to the entry's own file, with Copy; **Page** turns it back. `?md=1` in the address keeps it turned, `[[links]]` lead to the next file, and `/wiki/raw/<id>` is the plain text by itself.
+
+What a file keeps behind the scenes stays there: the drawing and fighting rules, how it always looks, and the hand-written rules; in a page file, `hidden:` and everything under `# Behind the scenes`. The panel says how many parts were left out. The whole file shows in dev, or in `?edit=true` to a browser that holds the editor key. `src/lib/server/wikiSource.ts` is the one place that knows where the files are and what to leave out.

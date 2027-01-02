@@ -151,13 +151,32 @@
 		}
 	}
 
+	/* Bari's button stands beside an open entry; where the entry fills a phone, it folds to its face. */
+	:global(:root) {
+		--peek-w: min(46rem, calc(100vw - 1.7rem));
+		--dock-w: min(36rem, 46vw);
+	}
+	@media (min-width: 961px) {
+		:global(:root:has(.peek:not(.full))) {
+			--beside: calc(var(--peek-w) + 0.5rem);
+		}
+		:global(:root:has(.peek.docked:not(.full))) {
+			--beside: calc(var(--dock-w) + 0.5rem);
+		}
+	}
+	@media (max-width: 960px) {
+		:global(:root:has(.peek)) {
+			--guide-fab: 2.9rem;
+		}
+	}
+
 	.peek {
 		position: fixed;
 		top: 0.85rem;
 		right: 0.85rem;
 		bottom: 0.85rem;
 		z-index: 115;
-		width: min(46rem, calc(100vw - 1.7rem));
+		width: var(--peek-w);
 		overflow: hidden;
 		border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
 		border-radius: 18px;
@@ -180,7 +199,7 @@
 		}
 		&.docked:not(.full) {
 			top: 4.4rem;
-			width: min(36rem, 46vw);
+			width: var(--dock-w);
 			box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.25);
 			/* a phone: the lower half, the scene above it */
 			@media (max-width: 760px) {

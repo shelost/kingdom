@@ -173,7 +173,7 @@
 
 	.shell {
 		/* Sizes for each shape. The body always keeps the panel size. */
-		--fab-w: 5.9rem;
+		--fab-w: var(--guide-fab, 5.9rem);
 		--fab-h: 2.9rem;
 		--panel-w: min(27rem, calc(100vw - 1.4rem));
 		--panel-h: min(38rem, calc(100dvh - 6.5rem));
@@ -182,7 +182,8 @@
 		--h: var(--fab-h);
 
 		position: fixed;
-		right: calc(var(--edge) + var(--app-push, 0px));
+		/* Beside an open wiki entry, not on it (WikiPeek says how wide it is). */
+		right: min(calc(var(--edge) + var(--app-push, 0px) + var(--beside, 0px)), calc(100vw - var(--w) - var(--edge)));
 		bottom: var(--edge);
 		z-index: 210;
 		width: var(--w);

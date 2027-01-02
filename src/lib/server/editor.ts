@@ -19,6 +19,9 @@ export function keyMatches(given: string): boolean {
 	return timingSafeEqual(digest(given.trim()), digest(want));
 }
 
+/** This browser holds the key itself: for what must stay hidden, where `isEditor` is open to all. */
+export const hasEditorKey = (cookies: Cookies): boolean => keyMatches(cookies.get(EDITOR_COOKIE) ?? '');
+
 /**
  * Open to anyone (Heewon, 2026-12-18): picture edits are for whoever turns on `?edit=true`, with no
  * key. The cookie still counts when given, so nothing that sets it breaks.
