@@ -107,6 +107,19 @@
 					"value": "public, max-age=31536000, immutable"
 				}
 			]
+		},
+		{
+			"source": "/_perf/clear.txt",
+			"headers": [
+				{
+					"key": "Clear-Site-Data",
+					"value": "\"cache\""
+				},
+				{
+					"key": "Cache-Control",
+					"value": "no-store"
+				}
+			]
 		}
 	]
 }

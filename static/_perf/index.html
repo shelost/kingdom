@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><title>probe</title>
+<style>body{font:12px monospace;margin:8px;background:#fff;color:#000}iframe{width:1280px;height:800px;border:1px solid #888;transform-origin:0 0}pre{white-space:pre-wrap}</style></head>
+<body><p id="state">idle</p><pre id="out"></pre><div id="stage"></div>
+<script>
+const out=document.getElementById('out'),state=document.getElementById('state'),stage=document.getElementById('stage');
+const log=(s)=>{out.textContent+=s+'\n'};
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const q=new URLSearchParams(location.search);
+const W=Number(q.get('w')||1280),H=Number(q.get('h')||800);
+async function wipe(){
+  for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister();
+  for(const k of await caches.keys())await caches.delete(k);
+  try{await fetch('/_perf/clear.txt?'+Math.random(),{cache:'no-store'})}catch(e){}
+  await sleep(300);
+}
+function frame(src){return new Promise((ok)=>{stage.textContent='';const f=document.createElement('iframe');f.style.width=W+'px';f.style.height=H+'px';
+  f.src=src;stage.append(f);
+  const t0=performance.now();
+  const hook=()=>{const w=f.contentWindow;if(!w||w.location.href==='about:blank')return setTimeout(hook,5);if(w.__probe)return;w.__probe={lcp:0,long:0,tbt:0};
+    try{w.performance.setResourceTimingBufferSize(5000)}catch(e){}
+    try{new w.PerformanceObserver(l=>{for(const e of l.getEntries())w.__probe.lcp=Math.max(w.__probe.lcp,e.startTime)}).observe({type:'largest-contentful-paint',buffered:true})}catch(e){}
+    try{new w.PerformanceObserver(l=>{for(const e of l.getEntries()){w.__probe.long=Math.max(w.__probe.long,e.duration);w.__probe.tbt+=Math.max(0,e.duration-50)}}).observe({type:'longtask',buffered:true})}catch(e){}
+  };hook();
+  f.addEventListener('load',()=>{hook();ok(f)},{once:true});setTimeout(()=>ok(f),40000)})}
+const kind=(e)=>{const p=new URL(e.name).pathname;if(/\.js$/.test(p))return'js';if(/\.css$/.test(p))return'css';if(e.initiatorType==='img'||e.initiatorType==='image'||/\.(png|jpe?g|webp|avif|gif|svg)$/i.test(p)||p.startsWith('/_vercel/image')||p.includes('cover-file'))return'img';if(/\.(glb|bin|ktx2|hdr|json)$/.test(p))return'data';return'other'};
+async function quiet(w,max=25000,still=1800){const t=performance.now();let n=-1,at=performance.now();while(performance.now()-t<max){const c=w.performance.getEntriesByType('resource').length;if(c!==n){n=c;at=performance.now()}const pend=[...w.document.images].some(i=>!i.complete&&i.getBoundingClientRect().top<H&&i.getBoundingClientRect().bottom>0&&i.getBoundingClientRect().width>0);if(!pend&&performance.now()-at>still)return true;await sleep(60)}return false}
+function seenImages(w){return[...w.document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width>4&&r.height>4&&r.top<H&&r.bottom>0&&r.left<W&&r.right>0})}
+function sum(w,since){const es=w.performance.getEntriesByType('resource').filter(e=>e.startTime>=since&&e.startTime<1e9);const b={};let tot=0,n=0;for(const e of es){const k=kind(e);const s=e.transferSize||0;b[k]=(b[k]||0)+s;tot+=s;if(s||e.duration>5)n++}
+  const slow=es.slice().sort((a,b)=>b.duration-a.duration)[0];
+  const big=es.slice().sort((a,b)=>(b.transferSize||0)-(a.transferSize||0)).slice(0,3).map(e=>Math.round((e.transferSize||0)/1024)+'K '+decodeURIComponent(e.name.replace(location.origin,'')).slice(0,80)).join(' ; ');
+  // when the last picture on screen arrived
+  const vis=new Set(seenImages(w).map(i=>i.currentSrc));let last=0;for(const e of es)if(vis.has(e.name))last=Math.max(last,e.responseEnd);
+  return{tot,n,b,slow:slow&&Math.round(slow.duration)+'ms '+slow.name.replace(location.origin,'').slice(0,70),big,last}}
+const K=(x)=>Math.round((x||0)/1024);
+async function load(path,tag){state.textContent='load '+path;const sep=path.includes('?')?'&':'?';const f=await frame(path);const w=f.contentWindow;const done=await quiet(w);
+  const nav=w.performance.getEntriesByType('navigation')[0];const fcp=w.performance.getEntriesByName('first-contentful-paint')[0];const s=sum(w,0);
+  log([tag.padEnd(5),path.padEnd(26),'ttfb',Math.round(nav.responseStart-nav.requestStart),'html',K(nav.transferSize)+'K','fcp',fcp?Math.round(fcp.startTime):'-','lcp',Math.round(w.__probe.lcp),'pics',Math.round(s.last),'load',Math.round(nav.loadEventEnd),'| total',K(s.tot+nav.transferSize)+'K','req',s.n,'js',K(s.b.js)+'K','img',K(s.b.img)+'K','data',K(s.b.data)+'K','| block',Math.round(w.__probe.tbt),'long',Math.round(w.__probe.long),done?'':'(not quiet)'].join(' '));
+  log('      slow: '+s.slow);log('      big: '+s.big);return f}
+async function hop(f,href){const w=f.contentWindow;const d=w.document;let a=[...d.querySelectorAll('a[href]')].find(x=>{const u=new URL(x.href);return u.pathname+u.search===href});
+  if(!a){a=d.createElement('a');a.href=href;a.textContent='go';a.style.cssText='position:fixed;left:0;top:0;z-index:99';d.querySelector('main')?.append(a)||d.body.append(a)}
+  state.textContent='hop '+href;const before=w.__perf?w.__perf.spans.length:0;w.__probe.long=0;w.__probe.tbt=0;const from=w.location.pathname;const t=w.performance.now();
+  a.dispatchEvent(new w.MouseEvent('click',{bubbles:true,cancelable:true,view:w,button:0}));
+  let moved=0,span=null;const lim=performance.now()+30000;while(performance.now()<lim){if(!moved&&w.location.pathname+w.location.search!==from&&w.location.pathname!==from)moved=w.performance.now()-t;span=(w.__perf?.spans||[]).slice(before).find(s=>s.name==='hop');if(span)break;await sleep(10)}
+  const done=await quiet(w);const s=sum(w,t);
+  log(['hop  ',(from+' → '+href).padEnd(34),'shown',span?Math.round(span.ms):'-','pics',s.last?Math.round(s.last-t):0,'| total',K(s.tot)+'K','req',s.n,'js',K(s.b.js)+'K','img',K(s.b.img)+'K','data',K(s.b.data)+'K','| block',Math.round(w.__probe.tbt),'long',Math.round(w.__probe.long),done?'':'(not quiet)'].join(' '));log('      slow: '+s.slow);log('      big: '+s.big)}
+async function run(){const t=Date.now();const only=q.get('do')||'cold,hops';
+  const pages=(q.get('p')||'/,/wiki,/wiki?id=bidam,/images?tab=concept,/read?ep=queen-sunduk,/map,/bari').split(',');
+  if(only.includes('cold'))for(const p of pages){await wipe();await load(p,'cold')}
+  if(only.includes('warm'))for(const p of pages)await load(p,'warm');
+  if(only.includes('hops')){await wipe();const f=await load(q.get('from')||'/about','start');for(const h of (q.get('h2')||'/wiki,/images,/,/books,/bari,/wiki,/map,/wiki').split(','))await hop(f,h)}
+  state.textContent='DONE in '+Math.round((Date.now()-t)/1000)+'s'}
+run().catch(e=>{log('ERR '+e.stack);state.textContent='DONE err'});
+</script></body></html>
