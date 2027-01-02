@@ -66,6 +66,7 @@ Royal houses lead every clan list (`compareWikiEntries`), and the royal Kim hous
 2. a second only if it says something the first does not.
 
 A shorter form of the same words, a translation, a place name, and a repeat of the title are not shown. None of them is deleted: they stay in `aliases` and `sobriquets` in `people.ts`, so search, links and the guide still find them, and a row marked `hidden` stays in the file unshown. The old list mixed the two jobs, words for matching text and words for the reader, which is how Bidam came to have six.
+- `aliases` and `sobriquets` are for search and links. A person or god has no "Also known as" list: it brought the cut epithets back.
 
 ## Every name says where it comes from
 

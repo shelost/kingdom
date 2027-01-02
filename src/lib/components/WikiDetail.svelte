@@ -2409,7 +2409,8 @@
 			<PlaceGround {ground} {koMode} />
 		{/if}
 
-		{#if entry.aliases.length}
+		<!-- A person's other spellings are for search and links; the Names section is what a reader sees. -->
+		{#if entry.aliases.length && !['character', 'god'].includes(kindOf(entry))}
 			{@const akas = [...new Set(entry.aliases)].filter((a) => a !== entry.name && a !== entry.korean)}
 			{#if akas.length}
 				<section>
