@@ -17,7 +17,27 @@ export const apostles: Outline = {
 		'Eleven frightened people in a locked room have been told to go to the ends of the earth, and most of them have never left the country. Within thirty years there’s a table in nearly every big city of the empire where a slave and a senator’s wife eat the same bread. A fisherman who ran away starts it. A man who hunted them down carries it furthest. They can’t stand each other for a while, and Roma kills them both.',
 	opening: '“He said to wait in the city, so we waited. Nobody told us what it would sound like.”',
 	altTitles: [],
-	images: [],
+	images: [
+		{
+			src: '/concept/alex-ross/fire-in-the-upper-room-01.jpg',
+			alt: 'A dark room full of people, each with a small flame standing over their head',
+			caption: 'The upper room. Nobody gets burned.',
+			kind: 'poster',
+			year: 'AD 30'
+		},
+		{
+			src: '/concept/alex-ross/paulos-on-the-road-01.jpg',
+			alt: 'Paulos on his back in the dust of the road, one hand up against the light',
+			caption: 'The hunter falls down.',
+			year: 'c. AD 33'
+		},
+		{
+			src: '/concept/alex-ross/yohanan-on-patmos-01.jpg',
+			alt: 'Yohanan, very old, sitting at the mouth of a cave at night, his face lifted to a light over the sea',
+			caption: 'Patmos. He’s the last of them.',
+			year: 'c. AD 95'
+		}
+	],
 	synopsis: [
 		'The last thing they ask Yeshua is whether he’ll bring the kingdom back now. He says that’s not for them to know, and leaves. Ten days later there’s a noise like wind, and people from every country in the city hear fishermen talking in their own languages. It’s the tower of Babel backwards. Petros, who wouldn’t admit to a servant girl that he knew him, stands up in front of thousands. They share their money. Then Stephanos says too much in front of the council and is stoned, while a young man named Paulos looks after everybody’s coats.',
 		'Paulos goes to Dammeseq with a list of names and arrives blind. A man on the list, Hananya, is sent to put a hand on him and call him brother. Meanwhile Petros is invited to dinner by Cornelius, a Roman officer, and it’s the wrong house and the wrong food, and he goes in. So now there’s an argument: do you have to become a Jew first? Ya’aqob, Yeshua’s own brother, has to settle it, and Petros and Paulos have a row about it in Antiocheia in front of everyone.',

@@ -142,7 +142,7 @@
 		const at = conceptPlace(a);
 		return at.era < 0 ? LAST : at.era * 100 + at.sub + 1;
 	}
-	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : `${y}`);
+	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : y < 100 ? `AD ${y}` : `${y}`);
 
 	/*
 	 * Every picture is its base (concept.json, or the chronicle for a still) with Heewon's edits laid
@@ -194,9 +194,9 @@
 
 	/** Filters; '' is no filter. `source` is a shelf (or "starred") on the stills tab, a model on the concept tab. */
 	let theme = $state('');
-	/** `?style=alex-ross` opens the Concept tab on that style, so a style has a link of its own. */
+	/** `?style=alex-ross` opens the Concept or YHWH tab on that style, so a style has a link of its own. */
 	const styleParam = page.url.searchParams.get('style');
-	let style = $state(tabParam === 'concept' && CONCEPT_STYLES.some((s) => s.id === styleParam) ? styleParam! : '');
+	let style = $state((tabParam === 'concept' || tabParam === 'kings') && CONCEPT_STYLES.some((s) => s.id === styleParam) ? styleParam! : '');
 	let nation = $state('');
 	let who = $state('');
 	let period = $state('');
@@ -1420,7 +1420,7 @@
 />
 
 <svelte:head>
-	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : tab === 'kings' ? (ko ? ' · 야훼의 나라' : ' · Kingdom of YHWH') : ''} · King for All</title>
+	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : tab === 'kings' ? (ko ? ' · 야훼' : ' · YHWH') : ''} · King for All</title>
 	<meta
 		name="description"
 		content={ko
@@ -1543,8 +1543,8 @@
 		<p>
 			{#if tab === 'kings'}
 				{ko
-					? '새 이야기 「야훼의 나라」: 다윗부터 바벨론 포로까지, 창조와 창세기, 출애굽, 사사 시대까지 거슬러 오르는 회상과 함께. 중요한 순간들을 그린 장면이다.'
-					: 'A new series, Kingdom of YHWH: from Dawid (David) to the exile in Babel (Babylon), with flashbacks through Creation, the Exodus and the Judges. Its key moments, in the order they happened.'}
+					? '「야훼」 다섯 이야기: 사사들, 나라, 선지자들, 아들, 사도들. 창조부터 밧모 섬까지, 중요한 순간들을 일어난 순서대로.'
+					: 'The five stories of YHWH: Judges, Kingdom, Prophets, Son and Apostles. Their key moments in the order they happened, from Creation to Patmos.'}
 			{:else if tab === 'concept'}
 				{ko
 					? '하늘과 땅이 열린 날부터 북쪽 굴의 마지막 밤까지, 일어난 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'
@@ -1576,7 +1576,7 @@
 						{ko ? '콘셉트' : 'Concept'} <span class="n">{tabCount.concept}</span>
 					</button>
 					<button type="button" role="tab" aria-selected={tab === 'kings'} onclick={() => setTab('kings')}>
-						<span class="long">{ko ? '야훼의 나라' : 'Kingdom of YHWH'}</span><span class="short">{ko ? '야훼' : 'Kingdom'}</span>
+						{ko ? '야훼' : 'YHWH'}
 						<span class="n">{tabCount.kings}</span>
 					</button>
 				</div>
@@ -1707,7 +1707,7 @@
 								{/each}
 							</select>
 						</label>
-						<label hidden={tab !== 'concept'}>
+						<label hidden={tab === 'stills'}>
 							<span>{ko ? '화풍' : 'Style'}</span>
 							<select bind:value={style} class:on={style}>
 								<option value="">{ko ? '모든 화풍' : 'Any style'}</option>
@@ -3398,9 +3398,6 @@
 		font-size: 0.7rem;
 		font-variant-numeric: tabular-nums;
 	}
-	.kinds .short {
-		display: none;
-	}
 	.search {
 		flex: 0 1 auto;
 		min-width: 0;
@@ -3535,12 +3532,6 @@
 	@media (max-width: 1100px) {
 		.dock {
 			max-width: calc(100vw - 2rem);
-		}
-		.kinds .long {
-			display: none;
-		}
-		.kinds .short {
-			display: inline;
 		}
 	}
 	@media (max-width: 720px) {

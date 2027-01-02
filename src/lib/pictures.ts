@@ -109,7 +109,7 @@ export function conceptPictures(art: ConceptArt[] = CONCEPT_ART): Picture[] {
 
 /**
  * Kingdom of YHWH (Dawid to the exile, with flashbacks back to Creation; once called Kings, then Kingdom of the Lord): its key-moment stills, kept in
- * `kings.json` in the concept shape (`file` in the concept bucket, or `url`). Year is BC, negative.
+ * `kings.json` in the concept shape (`file` in the concept bucket, or `url`). Since 2027-01-02 it holds all five YHWH stories. Year is negative for BC.
  */
 export function kingsPictures(art: ConceptArt[] = KINGS_ART): Picture[] {
 	return art.map((a) => ({ ...a, key: `kings:${a.id}`, ek: `kings:${a.id}`, source: 'concept' as const, model: a.model ?? 'Midjourney' }));

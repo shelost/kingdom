@@ -17,7 +17,39 @@ export const son: Outline = {
 		'Yehuda hasn’t had a king of Dawid’s line for six hundred years. Then a carpenter from a village nobody rates starts telling fishermen that the kingdom’s here. He heals people on the wrong day and eats with the wrong people, and he won’t say in public who he is. When he walks into Yerushalayim the crowd calls him a king, and by Friday the Romans have nailed that word over his head.',
 	opening: '“You asked me once who the king would be. It’s a long time since anybody asked. Listen.”',
 	altTitles: [],
-	images: [],
+	images: [
+		{
+			src: '/concept/alex-ross/yohanan-and-yeshua-in-the-yarden-01.jpg',
+			alt: 'Yeshua and Yohanan chest deep in the river, holding on to each other, Yeshua looking up',
+			caption: 'The river. One of the people who got in line was his cousin.',
+			kind: 'poster',
+			year: 'AD 28'
+		},
+		{
+			src: '/concept/alex-ross/petros-goes-under-01.jpg',
+			alt: 'Petros sinking in a night storm, his wrist caught by a hand from above',
+			caption: 'Petros tries it too, for about four steps.',
+			year: 'AD 29'
+		},
+		{
+			src: '/concept/alex-ross/yeshua-at-gat-shemanim-01.jpg',
+			alt: 'Yeshua bent over a rock in prayer under old olive trees at night',
+			caption: 'Gat-Shemanim. His friends have fallen asleep.',
+			year: 'AD 30'
+		},
+		{
+			src: '/concept/alex-ross/pilatus-washes-his-hands-01.jpg',
+			alt: 'Pilatus in a white and purple toga washing his hands over a bronze basin',
+			caption: 'Pilatus knows he’s innocent, and signs.',
+			year: 'AD 30'
+		},
+		{
+			src: '/concept/alex-ross/miryam-hears-her-name-01.jpg',
+			alt: 'Miryam in a red cloak, hand to her mouth, an open grave behind her and a man standing close',
+			caption: 'She took him for the gardener.',
+			year: 'AD 30'
+		}
+	],
 	synopsis: [
 		'Nobody has written a prophet’s scroll for four hundred years. Then Yohanan walks out of the desert in camel hair and tells people to wash in the Yarden, because somebody’s coming. One of the people who gets in line is his cousin from Natsrat. Kingdom of YHWH ended on a promise to Dawid that no king had kept. This is the answer, and hardly anybody likes it.',
 		'Yeshua goes home to Galil and picks twelve men, and most of them are the wrong men: fishermen, a tax collector, somebody who wants to fight the Romans. The first of them is Shimon, whom he nicknames Petros, “rock”, and who sinks the first time he tries to walk on water. There are women with them too, who pay for it all, and the one who matters most to this story is Miryam of Magdala. He tells stories about seeds and sons and lost coins. The sick get up. He asks his friends who they think he is, and when Petros says it out loud he tells them not to repeat it, and that he’s going to be killed.',

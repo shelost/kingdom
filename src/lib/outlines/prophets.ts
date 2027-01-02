@@ -20,7 +20,37 @@ export const prophets: Outline = {
 		{ title: 'The Writing on the Wall', ko: '벽에 쓴 글', note: 'Everybody already says it, and few know whose wall it was.' },
 		{ title: 'If Not', ko: '그리 아니하실지라도', note: 'What the three of them say to the king before he burns them.' }
 	],
-	images: [],
+	images: [
+		{
+			src: '/concept/alex-ross/daniyel-among-the-lions-01.jpg',
+			alt: 'Daniyel, white-bearded, asleep against the mane of a lion in a dark pit',
+			caption: 'The den. He’s about eighty, and he sleeps better than the king does.',
+			kind: 'poster',
+			year: '538 BC',
+			episode: 'The Den'
+		},
+		{
+			src: '/concept/alex-ross/four-in-the-furnace-01.jpg',
+			alt: 'Figures in long robes walk about inside a roaring furnace',
+			caption: 'Three were thrown in. The king counts four.',
+			year: 'c. 580 BC',
+			episode: 'The Fourth Man'
+		},
+		{
+			src: '/concept/alex-ross/yehezqel-in-the-valley-01.jpg',
+			alt: 'Yehezqel from behind, hands spread, as a crowd rises out of the dust of a wide valley',
+			caption: 'Dry bones, and then not.',
+			year: 'after 585 BC',
+			episode: 'Dry Bones'
+		},
+		{
+			src: '/concept/alex-ross/bel-shar-usur-and-the-hand-01.jpg',
+			alt: 'Bel-shar-usur at his table, wine spilled, the shadow of a pointing hand on the wall behind him',
+			caption: 'The last night of Babel.',
+			year: '539 BC',
+			episode: 'The Hand'
+		}
+	],
 	synopsis: [
 		'Babel’s crown prince beats Mitsrayim at Karkemish and takes some clever boys home from Yerushalayim to be trained. Daniyel, Hananya, Mishael and Azarya are given Babylonian names and three years of school. They won’t eat from the king’s table. Then the king has a dream, demands that his wise men tell him what it was, and orders them all killed when they can’t. Daniyel asks for one night.',
 		'He starts a collection. Every train of exiles brings scrolls out of the burning country, and he buys, borrows and copies what the prophets wrote. A second man is doing the same work out loud. By a canal near Nippur, a priest called Yehezqel sees God’s throne on wheels, eats a scroll, lies on his side for more than a year beside a brick, and loses his wife on the day the siege begins.',
