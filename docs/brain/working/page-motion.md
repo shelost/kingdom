@@ -17,3 +17,13 @@ CANON (how we work). Heewon asked on 2026-12-14 for the whole app to feel animat
 - Chips and pills are soft fills with no outline; hover changes the fill only, nothing jumps.
 - Labels are in sentence case, never small capitals.
 - The top bar gets its hairline only once the entry has scrolled under it. A new entry fades up 6px over 320ms (none under reduced motion).
+
+## The wiki's portrait cards are small lit stages
+
+**CANON** (Heewon, 2027-01-02: "make the wiki cards slightly more visually interesting especially on hover"; the design is Claude's).
+
+- **At rest** one soft light falls behind the head and the corners go a little darker, in the card's own colour. Nothing moves by itself.
+- **Under the pointer, or with the keyboard's focus,** the light wakes and leans toward the hand, the figure steps forward from its feet (7%), and the person's name stands behind them in hanja, in Stele. It takes under half a second and can be left at any moment.
+- Hanja names of one to five characters only. An entry with no hanja has the light and the step.
+- A finger gets the same answer while it presses; nothing stays behind after a tap. With reduced motion the light and the name show without moving.
+- Only the card under the hand is touched, and only `transform` and `opacity` change. One listener serves the page (`src/lib/cardLight.ts`); the drawing is in `src/routes/wiki/+page.svelte`.
