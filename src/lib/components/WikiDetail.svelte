@@ -2355,6 +2355,23 @@
 			</section>
 		{/if}
 
+		{#each entry.sections ?? [] as s (s.title)}
+			<section>
+				<h2>{koMode ? (s.titleKo ?? s.title) : s.title}</h2>
+				{#each (koMode ? (s.textKo ?? s.text) : s.text).split(/\n{2,}/) as para, i (i)}
+					{#if para.startsWith('- ')}
+						<ul class="prose">
+							{#each para.split(/\n(?=- )/) as row, j (j)}
+								<li><WikiText text={row.slice(2)} selfId={entry.id} {onOpen} /></li>
+							{/each}
+						</ul>
+					{:else}
+						<p class="prose"><WikiText text={para} selfId={entry.id} {onOpen} /></p>
+					{/if}
+				{/each}
+			</section>
+		{/each}
+
 		{#if entry.event?.episodes?.length}
 			<section>
 				<h2>{koMode ? '등장' : 'Shown in'}</h2>
@@ -3825,6 +3842,14 @@
 		line-height: 1.65;
 		letter-spacing: var(--tracking-body);
 		color: var(--fg);
+	}
+
+	.prose + .prose {
+		margin-top: 0.75rem;
+	}
+
+	ul.prose {
+		padding-left: 1.1rem;
 	}
 
 	.arc-blurb {

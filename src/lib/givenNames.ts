@@ -1,11 +1,12 @@
 /**
  * The names monarchs were born with, for the cards that write their reign title:
- * 김덕만 beneath 선덕여왕. Listed in `data/given-names.json` by person id; a record
+ * 김덕만 beneath 선덕여왕. On the person's page as `given`, or listed in `data/given-names.json`; a record
  * whose reign stage renamed it falls back to its own birth name.
  *
  * Wiki profiles invert the card: birth name is the hero, royal name sits small above.
  */
-import GIVEN from '$lib/data/given-names.json';
+import LISTED_HERE from '$lib/data/given-names.json';
+import WORLD_GIVEN from '$world/wiki/given';
 import { fullName, personName, sameName } from '$lib/names';
 import {
 	KINGDOMS,
@@ -24,7 +25,7 @@ export interface GivenName {
 	english?: string;
 }
 
-const LISTED: Record<string, { korean: string; hanja?: string; english: string }> = GIVEN;
+export const GIVEN: Record<string, { korean: string; hanja?: string; english: string }> = { ...LISTED_HERE, ...WORLD_GIVEN };
 
 const REIGN_NAME =
 	/^(?:The\s+)?(?:(?:First|Second|Third|Fourth)\s+)?(?:King|Queen|Emperor|Empress|Khagan|Heavenly Sovereign)\b|^(?:The\s+)?(?:Eastern|Western)\s+(?:Empress|Emperor)\b/i;
@@ -281,7 +282,7 @@ const fold = (s: string) =>
 
 /** Birth name from the catalogue, when we have one. */
 export function birthNameOf(p: Person): GivenName | undefined {
-	const listed = LISTED[p.id];
+	const listed = GIVEN[p.id];
 	if (!listed) return undefined;
 	return { ...personName(p, listed.hanja, listed.korean), english: listed.english };
 }
@@ -569,7 +570,7 @@ export function givenName(
 	look: string | null | undefined,
 	shown?: string
 ): GivenName | undefined {
-	const listed = LISTED[p.id];
+	const listed = GIVEN[p.id];
 	const given: GivenName | undefined = listed
 		? { ...personName(p, listed.hanja, listed.korean), english: listed.english }
 		: fullName(p, year, look).birth;

@@ -578,6 +578,8 @@ export interface Person {
 	 * Strong personality trait tags for LLM chat (merged from personaMeta when set).
 	 */
 	personality?: string[];
+	/** Sections the page's own file adds beyond the ones the profile knows: shown as written, in order. */
+	sections?: { title: string; titleKo?: string; text: string; textKo?: string }[];
 	/**
 	 * Hand-authored LLM system prompt for “Chat as…” / wiki “LLM prompt”.
 	 * Alias field `llmPrompt` is accepted and normalized onto `prompt`.

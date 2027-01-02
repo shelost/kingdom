@@ -9,6 +9,8 @@
  *   wiki/entries/<shelf>    one shelf of them
  *   wiki/by/<key>           one of the page settings (`meta.<key>`), as { id: value }
  *   wiki/detail             the long prose of the profile shelves, as { id: { arc, nature, … } }
+ *   wiki/names, wiki/given  the rows of every name a page goes by; a ruler's own given name
+ *   wiki/drawing            what a picture of each must keep
  *   map/places              every place record, in map order
  *   <file>[/<key>…]         a JSON file, or a value inside it: wiki/config/nations
  *
@@ -16,6 +18,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { readPage } from './page.ts';
 
 export const WORLDS_DIR = path.resolve(import.meta.dirname, '../worlds');
 export const DEFAULT_WORLD = 'king-for-all';
@@ -30,10 +33,13 @@ const COLLECTIONS: Record<string, string> = { 'wiki/entries': 'wiki/order.json',
 /** Profile prose the browser fetches only when a profile opens. */
 export const DETAIL_FIELDS = new Set([
 	'arc', 'arcKo', 'nature', 'natureKo', 'voice', 'lifeArc', 'quote', 'events', 'firstLine', 'lastLine',
-	'character', 'turns', 'object', 'ideologyNote'
+	'character', 'turns', 'object', 'ideologyNote', 'sections'
 ]);
 /** The shelves whose prose waits: everything that opens as a profile panel. */
 export const DETAIL_SHELVES = new Set(['characters', 'gods', 'peoples', 'organizations', 'groups', 'clans', 'nations', 'concepts']);
+
+/** Parts of a page that are asked for by name (`wiki/names`), so a card never carries them. */
+const APART = ['names', 'given', 'drawing'];
 
 // A world's JSON is whatever its files say; each reader names the shape it expects.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -52,6 +58,10 @@ export function withoutNotes(v: Json): Json {
 	for (const [k, x] of Object.entries(v)) if (k !== '_notes') out[k] = withoutNotes(x);
 	return out;
 }
+
+/** One record: a page as Markdown (`ovid/page.ts`), or any record as JSON. */
+export const readRecord = (file: string): WorldRecord =>
+	file.endsWith('.md') ? readPage(path.basename(file, '.md'), fs.readFileSync(file, 'utf8')).record : readJson(file);
 
 /** One opened world. `file` paths are relative to its folder; `reload` forgets what was read. */
 export function openWorld(dir: string) {
@@ -76,10 +86,7 @@ export function openWorld(dir: string) {
 			if (!fs.existsSync(d)) return;
 			for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
 				if (e.isDirectory()) walk(path.join(d, e.name), shelf ? `${shelf}/${e.name}` : e.name);
-				else if (e.name.endsWith('.json')) {
-					const record = withoutNotes(readJson(path.join(d, e.name)));
-					found.push({ shelf, record });
-				}
+				else if (/\.(md|json)$/.test(e.name)) found.push({ shelf, record: withoutNotes(readRecord(path.join(d, e.name))) });
 			}
 		};
 		walk(at, '');
@@ -91,7 +98,14 @@ export function openWorld(dir: string) {
 	};
 
 	/** A page as the app sees it: its settings travel apart, in `wiki/by/<key>`. */
-	const page = ({ meta: _meta, ...rest }: WorldRecord): Record<string, Json> => ({ ...rest, aliases: rest.aliases ?? [] });
+	const page = (record: WorldRecord): Record<string, Json> => {
+		const { meta: _meta, ...rest } = record;
+		for (const k of APART) delete rest[k];
+		return { ...rest, aliases: rest.aliases ?? [] };
+	};
+
+	const apart = (key: string) =>
+		Object.fromEntries(collection('wiki/entries').flatMap(({ record }) => (record[key] === undefined ? [] : [[record.id, record[key]]])));
 
 	const by = (key: string) => {
 		const out: Record<string, Json> = {};
@@ -143,6 +157,7 @@ export function openWorld(dir: string) {
 			if (at.startsWith('wiki/entries/')) return entries(parts.slice(2).join('/'), options);
 			if (at.startsWith('wiki/by/')) return by(parts[2]);
 			if (at === 'wiki/detail') return options.lite ? detail() : {};
+			if (parts[0] === 'wiki' && parts.length === 2 && APART.includes(parts[1])) return apart(parts[1]);
 			if (at === 'map/places') return this.places();
 			for (let n = parts.length; n > 0; n--) {
 				const rel = parts.slice(0, n).join('/') + '.json';

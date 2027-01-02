@@ -14,7 +14,14 @@
 		onOpen: (id: string) => void;
 	} = $props();
 
-	let segments = $derived(linkSegments(text, selfId));
+	/** A link the page's author wrote, `[[id]]` or `[[id|words]]`. Names in the rest of the text link by themselves. */
+	const WRITTEN = /(\[\[[^\]]+\]\])/;
+	const written = (s: string) => {
+		const [id, words] = s.slice(2, -2).split('|');
+		const page = byId.get(id);
+		return { text: words ?? (page ? nameOf(page) : id), id: page ? id : undefined };
+	};
+	let segments = $derived(text.split(WRITTEN).flatMap((s, i) => (i % 2 ? [written(s)] : s ? linkSegments(s, selfId) : [])));
 
 	/** Plain click opens in place; modified clicks keep the real href (new tab, copy link). */
 	function follow(e: MouseEvent, id: string) {

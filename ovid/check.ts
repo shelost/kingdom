@@ -2,7 +2,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { okId, listFiles, problems, pack } from './pack.ts';
-import { readJson, withoutNotes, type Json } from './world.ts';
+import { readJson, readRecord, withoutNotes, type Json } from './world.ts';
 
 /** Fields of a page that name other pages. */
 const LINKS = ['between', 'owners', 'madeBy', 'groups', 'clans'] as const;
@@ -21,9 +21,16 @@ export function check(dir: string): { errors: string[]; loose: string[]; pages: 
 	for (const rel of listFiles(dir)) {
 		const kind = rel.startsWith('wiki/entries/') ? 'page' : rel.startsWith('map/places/') ? 'place' : null;
 		if (!kind) continue;
-		const record = withoutNotes(readJson(path.join(dir, rel)));
+		let record: Json;
+		try {
+			record = withoutNotes(readRecord(path.join(dir, rel)));
+		} catch (e) {
+			errors.push((e as Error).message);
+			continue;
+		}
 		const id = record?.id;
-		if (typeof id !== 'string' || path.posix.basename(rel, '.json') !== id) errors.push(`${rel}: its id should be "${path.posix.basename(rel, '.json')}".`);
+		const own = path.posix.basename(rel).replace(/\.(md|json)$/, '');
+		if (id !== own) errors.push(`${rel}: its id should be "${own}".`);
 		const other = home.get(id);
 		if (other) (other.startsWith(rel.split('/')[0]) ? errors : loose).push(`${rel}: the id "${id}" is already ${other}.`);
 		home.set(id, rel);

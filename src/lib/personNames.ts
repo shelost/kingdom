@@ -6,7 +6,8 @@
  * here; everyone else gets rows built from `people.ts` (see `namesOf`).
  * The rules: docs/brain/world/names-and-their-layers.md.
  */
-import GIVEN from '$lib/data/given-names.json';
+import { GIVEN } from '$lib/givenNames';
+import WORLD_NAMES from '$world/wiki/names';
 import type { Person } from '$lib/people';
 
 /** What a name is for. Names, titles and epithets are drawn as three groups. */
@@ -122,7 +123,7 @@ const SHOKI = { source: 'Nihon Shoki', sourceKo: '일본서기' };
 const TANG = { source: 'Old and New Book of Tang', sourceKo: '구당서 · 신당서' };
 
 /** Hand-written rows, by person id. */
-export const PERSON_NAMES: Record<string, PersonName[]> = {
+const HERE: Record<string, PersonName[]> = {
 	dakmir: [
 		{
 			kind: 'name',
@@ -325,13 +326,6 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 	jinpyung: [
 		{ kind: 'birth', name: 'Kim Baekjung', korean: '김백정', hanja: '金白淨', meaning: 'Śuddhodana, the Buddha’s father', meaningKo: '석가의 아버지 정반왕', origin: 'buddhist', from: 'His queen was Maya; his brothers took the names of the Buddha’s uncles.', fromKo: '왕비는 마야, 아우들은 석가 숙부들의 이름.', truth: 'record', ...SAGI },
 		{ kind: 'posthumous', name: 'King Jinpyung', korean: '진평왕', hanja: '眞平王', meaning: 'True Peace', meaningKo: '참된 평안', origin: 'sinic', truth: 'record', ...SAGI }
-	],
-
-	sunduk: [
-		{ kind: 'birth', name: 'Kim Dukman', korean: '김덕만', hanja: '金德曼', meaning: 'Virtue', meaningKo: '덕', origin: 'buddhist', truth: 'record', ...SAGI },
-		{ kind: 'posthumous', name: 'Queen Sunduk', korean: '선덕여왕', hanja: '善德女王', meaning: 'Good Virtue', meaningKo: '착한 덕', origin: 'buddhist', truth: 'record', ...SAGI, note: 'Some tie it to a sutra’s woman ruler named 善德.', noteKo: '여인 선덕이 왕이 된다는 불경과 잇는 해석이 있다.' },
-		{ kind: 'title', name: 'Seongjo Hwanggo', korean: '성조황고', hanja: '聖祖皇姑', meaning: 'Holy-ancestor imperial lady', meaningKo: '성스러운 조상의 여황', origin: 'sinic', from: 'Given by the people of the country.', fromKo: '나라 사람들이 올린 칭호.', truth: 'record', ...SAGI },
-		{ kind: 'epithet', name: 'The Blue Moon', korean: '푸른 달', truth: 'invention' }
 	],
 
 	jinduk: [
@@ -600,9 +594,6 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 		{ kind: 'birth', name: 'Katsuragi no Sotsuhiko', korean: '갈성습진언', hanja: '葛城襲津彦', native: 'かずらきのそつひこ', meaning: 'Sotsuhiko of Katsuragi', meaningKo: '가쓰라기의 소쓰히코', origin: 'japanese', truth: 'legend', ...SHOKI },
 		{ kind: 'alias', label: 'In a Baekje book', labelKo: '백제의 기록', name: 'Sajibigwe', korean: '사지비궤', hanja: '沙至比跪', origin: 'sound', from: 'The Baekje-gi, quoted in the Shoki, spells his name by sound.', fromKo: '일본서기가 인용한 『백제기』가 소리대로 적었다.', truth: 'record', ...SHOKI }
 	],
-	abe: [
-		{ kind: 'birth', name: 'Abe no Hirafu', korean: '아배비라부', hanja: '阿倍比羅夫', native: 'あべのひらふ', meaning: 'Hirafu of the Abe clan', meaningKo: '아베 가문의 히라부', origin: 'japanese', truth: 'record', ...SHOKI }
-	],
 	kuromaro: [
 		{ kind: 'birth', name: 'Takamuko no Kuromaro', korean: '고향현리', hanja: '高向玄理', native: 'たかむこのくろまろ', meaning: 'Kuromaro of Takamuko', meaningKo: '다카무코의 구로마로', origin: 'japanese', from: 'His family came from the peninsula. 玄理 is also read Genri.', fromKo: '집안이 한반도에서 건너왔다. 玄理는 겐리로도 읽는다.', truth: 'record', ...SHOKI },
 		{ kind: 'title', name: 'Kuni no hakase', korean: '국박사', hanja: '國博士', native: 'くにのはかせ', meaning: 'Scholar of the realm', meaningKo: '나라의 박사', origin: 'japanese', from: 'Adviser to the Taika reform, 645.', fromKo: '645년 다이카 개신의 자문.', truth: 'record', ...SHOKI }
@@ -611,6 +602,9 @@ export const PERSON_NAMES: Record<string, PersonName[]> = {
 		{ kind: 'birth', name: 'Echi no Takutsu', korean: '박시전래진', hanja: '朴市田來津', native: 'えちのたくつ', meaning: 'Takutsu of Echi', meaningKo: '에치의 다쿠쓰', origin: 'japanese', from: 'Of the Hata, a family from the peninsula. Fell at Baekgang, 663.', fromKo: '한반도에서 건너간 하타 집안. 663년 백강에서 죽었다.', truth: 'record', ...SHOKI }
 	]
 };
+
+/** Every hand-written row: the ones still in this file, and the ones already in the person's own page (`## Names`). */
+export const PERSON_NAMES: Record<string, PersonName[]> = { ...HERE, ...WORLD_NAMES };
 
 /** Groups: one row per member, for founding circles whose members mostly have no entry of their own. */
 export const GROUP_NAMES: Record<string, PersonName[]> = {
@@ -765,7 +759,7 @@ export function namesOf(p: Person): PersonName[] {
 		seen.add(key);
 		rows.push(r);
 	};
-	const given = (GIVEN as Record<string, { korean: string; hanja?: string; english: string }>)[p.id];
+	const given = GIVEN[p.id];
 	if (given) push({ kind: 'birth', name: given.english, korean: given.korean, hanja: given.hanja });
 	const named = (n: string, korean?: string, hanja?: string) =>
 		push({ kind: ROYAL.test(n) ? 'regnal' : given ? 'alias' : 'name', name: n, korean, hanja });
