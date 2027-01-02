@@ -126,7 +126,6 @@
 	import WikiLibrary from '$lib/components/WikiLibrary.svelte';
 	import WikiOrgPreview from '$lib/components/diagrams/WikiOrgPreview.svelte';
 	import { chartsForWikiEntry } from '$lib/components/diagrams/wikiCharts';
-	import WikiFilterExplainer from '$lib/components/WikiFilterExplainer.svelte';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { storyImg } from '$lib/img';
 	import GodIdCard from '$lib/components/GodIdCard.svelte';
@@ -1046,7 +1045,6 @@
 
 <svelte:window onkeydown={onKey} onpopstate={onPopState} onpagehide={onPageHide} />
 
-<WikiFilterExplainer {kind} />
 
 <main class="wiki" class:dimmed={!!selectedId}>
 	<SiteNavSpace />
