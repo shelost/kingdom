@@ -30,6 +30,20 @@ describe('parseGuide', () => {
 		expect(guidePlain(answer)).toBe('They are cousins.');
 	});
 
+	it.each(['Who is Jumong?\nWhere is Wirye?\nWho is Biryu?', '- Who is Jumong?\n- Where is Wirye?\n- Who is Biryu?', '1. Who is Jumong?\n2. Where is Wirye?\n3. Who is Biryu?'])(
+		'takes questions written as plain lines: %s',
+		(tail) => {
+			const { segments, followups } = parseGuide(`She is his grandmother.\n\n${fence(KIN)}\n\n${tail}`);
+			expect(followups).toEqual(['Who is Jumong?', 'Where is Wirye?', 'Who is Biryu?']);
+			expect(segments.map((x) => x.kind)).toEqual(['text', 'widget']);
+		}
+	);
+
+	it('leaves one question, and a paragraph with questions in it, in the prose', () => {
+		for (const s of ['Who knows?', 'He asked her once.\n\nWas it love?', 'He asked:\nWas it love?\nShe left.'])
+			expect(parseGuide(s).followups).toEqual([]);
+	});
+
 	it('keeps the prose after a bare card', () => {
 		expect(kinds(`Before. ${KIN} After. ${NEXT}`)).toEqual(['text', 'widget', 'text']);
 	});
