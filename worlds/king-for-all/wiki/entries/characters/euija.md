@@ -287,3 +287,7 @@ Tiger-ring sword is ceremonial; he barely draws it.
 
 - heroic battle pose
 - smiling innocence
+
+## Notes
+
+- `stills`: other pictures made for this page, not in its gallery: /temp/emo-euija-gyogi-seam.jpg, /temp/emo-euija-gyebek-lock.jpg

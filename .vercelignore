@@ -9,7 +9,6 @@ static/style_battle_*
 static/biyam
 # --- generated: unreferenced static/temp (scripts/sync-temp-deploy.mjs) ---
 static/temp/bh-ghost-bridge.jpg
-static/temp/chiljido-forge.jpg
 static/temp/cover-bidam-gaya.jpg
 static/temp/cover-bihyung-bridge-a.jpg
 static/temp/cover-bihyung-bridge-b.jpg
@@ -29,15 +28,6 @@ static/temp/cover-tamla-poster-a.jpg
 static/temp/cover-tamla-poster-b.jpg
 static/temp/cover-tamla-poster-c.jpg
 static/temp/dangun-realm-gods.jpg
-static/temp/flower_air.png
-static/temp/flower_burning.png
-static/temp/flower_crying.png
-static/temp/flower_fighting.png
-static/temp/flower_flesh.png
-static/temp/flower_good.png
-static/temp/flower_organ.png
-static/temp/flower_soul.png
-static/temp/flower_wealthy.png
 static/temp/gs-beds-smile.jpg
 static/temp/gs-cloud-stair.jpg
 static/temp/gs-dragon-spear.jpg
@@ -154,8 +144,6 @@ static/temp/mur-walk-ibiga.jpg
 static/temp/mur-walk-suro.jpg
 static/temp/muryuk-ditch-face.jpg
 static/temp/omen-trees-weep.jpg
-static/temp/saingeom-board-alt.png
-static/temp/saingeom-ref.png
 static/temp/samsin-open-breath.jpg
 static/temp/sasu-other-way.jpg
 static/temp/seong-face-bokeh.jpg
@@ -186,7 +174,6 @@ static/temp/tr-comic-first-time.jpg
 static/temp/tr-comic-gate-boy.jpg
 static/temp/tr-comic-gotaso-father.jpg
 static/temp/tr-comic-gotaso-name.jpg
-static/temp/tr-comic-hallak-laugh.jpg
 static/temp/tr-comic-ill-go.jpg
 static/temp/tr-comic-kangrim-book.jpg
 static/temp/tr-comic-kangrim-never.jpg

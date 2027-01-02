@@ -289,3 +289,7 @@ hat:
   - { until: 640, text: none }
   - { from: 640, text: jougwan }
 ```
+
+## Notes
+
+- `stills`: other pictures made for this page, not in its gallery: /temp/worm-gyebek.jpg, /temp/worm-gyebek-tamla.jpg, /temp/worm-fb-gyebek-tamla.jpg, /temp/worm-fb-gyebek-tamla-kneel.jpg, /temp/worm-fb-gyebek-reverse.jpg, /temp/emo-euija-gyebek-lock.jpg

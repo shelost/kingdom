@@ -24,3 +24,9 @@ Narim, Golhwa, and Hyullé — the three mountain goddesses of Silla, who meet K
 ## Arc
 
 Eldest, youngest, and the quiet one between: daughters of Samsin, each the goddess of her own mountain round Surabol — Narim of Mount Narim, Hyullé of Mount Hyullé, Golhwa of Mount Golhwa. Where the three mountains’ valleys run together into one gorge there is a cave, and in it the steam lake where the sisters meet the men they choose. (Record: the Samguk Yusa names Narim, Hyeollye and Golhwa as the three guardian mountains of Silla, whose gods saved the young Yushin; the cave, the gorge and the steam are the chronicle’s.) They loved Kim Seohyun first — surname and steam, same sound — and every Kim who finds the lake after him is heirloom.
+
+# Behind the scenes
+
+## Notes
+
+- `stills`: other pictures made for this page, not in its gallery: /temp/poster_grp_caverngoddesses.jpg, /temp/still_grp_caverngoddesses.jpg

@@ -57,9 +57,12 @@ function referencedKeys() {
 	const peopleMap = JSON.parse(fs.readFileSync(IMAGE_PEOPLE, 'utf8'));
 	for (const slotId of Object.keys(peopleMap)) addArtKey(keys, slotId);
 
+	// The world is JSON and Markdown pages, so a path may stand with or without quotes.
 	const world = files().map((f) => fs.readFileSync(f, 'utf8')).join('\n');
-	for (const m of world.matchAll(/"(\/temp\/[^"]+)"/g)) addArtKey(keys, m[1]);
-	for (const m of world.matchAll(/"(?:avatar|poster|photo|binyeoImage|swordImage|objectImage)"\s*:\s*"([^"]+)"/g)) {
+	for (const m of world.matchAll(/\/temp\/[^\s"'`)\],?]+/g)) addArtKey(keys, m[0]);
+	for (const m of world.matchAll(
+		/"?\b(?:avatar|poster|photo|binyeoImage|swordImage|objectImage)"?\s*:\s*["']?([^\s"',}\]]+)/g
+	)) {
 		addArtKey(keys, m[1]);
 	}
 

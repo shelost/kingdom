@@ -303,3 +303,7 @@ eras:
   - from: 660
     text: "Last years (ch_yeon_gesomun_old): iron-grey hair in a tight topknot tied with red cord, grey-streaked beard, heavier jowls, same glare; still in red-wing Goguryeo lamellar and a red cape."
 ```
+
+## Notes
+
+- `stills`: other pictures made for this page, not in its gallery: /temp/emo-gesomun-lock.jpg

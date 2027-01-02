@@ -351,3 +351,7 @@ eras:
 ### Hat
 
 jougwan
+
+## Notes
+
+- `stills`: other pictures made for this page, not in its gallery: /temp/worm-chunchu-ecu-soft.jpg, /temp/worm-fb-chunchu-ecu-soft.jpg, /temp/worm-chunchu-ecu-jaw.jpg, /temp/worm-fb-chunchu-ecu-jaw.jpg, /temp/worm-chunchu-ecu-emo.jpg, /temp/worm-fb-chunchu-ecu-emo.jpg, /temp/worm-chunchu-munhee-close.jpg, /temp/worm-fb-chunchu-munhee.jpg, /temp/emo-chunchu-lock.jpg
