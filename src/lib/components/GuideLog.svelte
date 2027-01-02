@@ -6,8 +6,7 @@
 	 */
 	import type { Snippet } from 'svelte';
 	import { tick } from 'svelte';
-	import { fly } from 'svelte/transition';
-	import { cubicOut } from 'svelte/easing';
+	import { lift, settle } from '$lib/guideMotion';
 	import { storyAsk, lastAssistant, type AskMsg } from '$lib/storyAsk.svelte';
 	import { reading } from '$lib/readingState.svelte';
 	import { askAutoScroll } from '$lib/askScroll';
@@ -44,6 +43,14 @@
 		return out;
 	});
 	const lastUserId = $derived(turns[turns.length - 1]?.user?.id);
+
+	/** "more", "why?", "더 알려줘": a nudge, not a heading. It stays small over its answer. */
+	const isAside = (q: string) => q.trim().length <= 18 && q.trim().split(/\s+/).length <= 3;
+
+	function askFrom(q: string, from?: Element) {
+		lift(from);
+		onask?.(q);
+	}
 
 	let logEl = $state<HTMLElement | undefined>();
 	let lastTurnEl: HTMLElement | undefined;
@@ -130,14 +137,14 @@
 		{#each turns as turn, i (turn.key)}
 			<div class="turn" {@attach anchor === 'turn' && i === turns.length - 1 ? attachLastTurn : undefined}>
 				{#if turn.user}
-					<p class="asked" in:fly={{ y: 12, duration: 360, easing: cubicOut }}>{turn.user.content}</p>
+					<p class="asked" class:aside={i > 0 && isAside(turn.user.content)} in:settle>{turn.user.content}</p>
 				{/if}
 				{#if turn.reply}
 					{@const m = turn.reply}
 					<GuideAnswer
 						{m}
 						{large}
-						{onask}
+						onask={onask && askFrom}
 						{onretry}
 						live={m.id === live?.id}
 						last={m.id === lastId && !storyAsk.pending}
@@ -202,8 +209,11 @@
 		}
 	}
 
-	/* The question stands over its answer as a heading would. */
+	/* The question stands over its answer as a heading would. In flight it passes over the input. */
 	.asked {
+		position: relative;
+		z-index: 4;
+		width: fit-content;
 		margin: 0;
 		font-family: var(--guide-voice);
 		font-size: 1.25rem;
@@ -218,6 +228,13 @@
 			font-size: clamp(1.5rem, 3.4vw, 1.9rem);
 			line-height: 1.22;
 			letter-spacing: -0.015em;
+		}
+		&.aside {
+			font-size: 1.05rem;
+			letter-spacing: 0;
+			.large & {
+				font-size: 1.2rem;
+			}
 		}
 	}
 

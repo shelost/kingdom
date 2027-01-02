@@ -12,6 +12,7 @@
 	import { reading } from '$lib/readingState.svelte';
 	import { GUIDE } from '$lib/guide';
 	import { leaveGuidePage } from '$lib/guideNav';
+	import { lift } from '$lib/guideMotion';
 	import { wallImg } from '$lib/img';
 	import GuideLog from '$lib/components/GuideLog.svelte';
 	import GuideComposer from '$lib/components/GuideComposer.svelte';
@@ -23,6 +24,26 @@
 	const from = $derived(storyAsk.context.title);
 	const starters = $derived(from ? [GUIDE.aboutPage(from), ...GUIDE.starters.slice(1)] : GUIDE.starters);
 	const picture = wallImg(GUIDE.picture.src, '(max-aspect-ratio: 1) 110vh, 100vw', [828, 1200, 1920]);
+
+	/* Where the painting's lantern falls once the picture is cropped to the screen. */
+	const [atX, atY] = GUIDE.picture.at.split(' ').map((v) => parseFloat(v) / 100);
+	let lamp = $state<{ x: number; y: number; r: number } | null>(null);
+	function findLamp(img: HTMLImageElement) {
+		const place = () => {
+			const { naturalWidth: nw, naturalHeight: nh, clientWidth: w, clientHeight: h } = img;
+			if (!nw || !w) return;
+			const k = Math.max(w / nw, h / nh);
+			lamp = { x: (w - nw * k) * atX + GUIDE.picture.lamp.x * nw * k, y: (h - nh * k) * atY + GUIDE.picture.lamp.y * nh * k, r: nw * k * 0.16 };
+		};
+		const ro = new ResizeObserver(place);
+		ro.observe(img);
+		img.addEventListener('load', place);
+		place();
+		return () => {
+			ro.disconnect();
+			img.removeEventListener('load', place);
+		};
+	}
 
 	let drawer = $state(false);
 	let composer = $state<ReturnType<typeof GuideComposer> | undefined>();
@@ -36,7 +57,8 @@
 		return () => clearTimeout(id);
 	});
 
-	function send(preset?: string) {
+	function send(preset?: string, from?: Element) {
+		if (from) lift(from);
 		void storyAsk.send(storyAsk.context.path, lang, preset);
 	}
 
@@ -81,7 +103,10 @@
 </svelte:head>
 
 <div class="guide page" class:started>
-	<img class="painting" {...picture} alt="" fetchpriority="high" decoding="async" style:object-position={GUIDE.picture.at} />
+	<img class="painting" {...picture} alt="" fetchpriority="high" decoding="async" style:object-position={GUIDE.picture.at} {@attach findLamp} />
+	{#if lamp}
+		<span class="lamplight" aria-hidden="true" style:left="{lamp.x}px" style:top="{lamp.y}px" style:--r="{lamp.r}px"></span>
+	{/if}
 
 	<GuideThreads bind:this={threads} open={drawer} onclose={() => (drawer = false)} onpick={picked} />
 
@@ -113,7 +138,9 @@
 	<div class="dock">
 		<div class="column">
 			{#if !started}
-				<h1 transition:slide={{ duration: 420, easing: cubicOut }}>{ko ? GUIDE.greeting.ko : GUIDE.greeting.en}</h1>
+				<h1 out:slide={{ duration: 420, easing: cubicOut }}>
+					{#each (ko ? GUIDE.greeting.ko : GUIDE.greeting.en).split(' ') as word, i (i)}<span style:--i={i}>{word}</span>{' '}{/each}
+				</h1>
 			{:else}
 				<h1 class="sr">{ko ? GUIDE.ask.ko : GUIDE.ask.en}</h1>
 			{/if}
@@ -121,9 +148,9 @@
 			<GuideComposer bind:this={composer} id="guide-page-q" large onsend={() => send()} />
 
 			{#if !started}
-				<ul class="starters" transition:slide={{ duration: 420, easing: cubicOut }}>
-					{#each starters as q (q.en)}
-						<li><button type="button" onclick={() => send(ko ? q.ko : q.en)}>{ko ? q.ko : q.en}</button></li>
+				<ul class="starters" out:slide={{ duration: 420, easing: cubicOut }}>
+					{#each starters as q, i (q.en)}
+						<li style:--i={i}><button type="button" onclick={(e) => send(ko ? q.ko : q.en, e.currentTarget)}>{ko ? q.ko : q.en}</button></li>
 					{/each}
 				</ul>
 			{/if}
@@ -165,6 +192,45 @@
 		.started & {
 			opacity: 0.07;
 			transform: translateY(-5%);
+		}
+	}
+
+	/* The painting's own lantern, breathing. It goes out of the picture when the talk begins, and
+	   the small lamp beside her words is the same one. */
+	.lamplight {
+		position: absolute;
+		width: calc(var(--r) * 2);
+		height: calc(var(--r) * 2);
+		margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1);
+		border-radius: 50%;
+		pointer-events: none;
+		background: radial-gradient(closest-side, rgba(255, 190, 104, 0.4), rgba(242, 150, 60, 0.13) 45%, transparent);
+		mix-blend-mode: screen;
+		animation: glow 5.2s ease-in-out infinite;
+		transition: opacity 900ms ease;
+		.started & {
+			opacity: 0;
+			animation: none;
+		}
+	}
+
+	@keyframes glow {
+		0%,
+		100% {
+			opacity: 0.55;
+			scale: 0.94;
+		}
+		38% {
+			opacity: 1;
+			scale: 1.04;
+		}
+		52% {
+			opacity: 0.82;
+			scale: 1;
+		}
+		66% {
+			opacity: 0.95;
+			scale: 1.02;
 		}
 	}
 
@@ -242,25 +308,45 @@
 		line-height: 1.08;
 		letter-spacing: -0.025em;
 		text-wrap: balance;
+		span {
+			display: inline-block;
+			animation: word 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(260ms + var(--i) * 90ms) both;
+		}
+	}
+
+	@keyframes word {
+		from {
+			opacity: 0;
+			transform: translateY(0.45em);
+			filter: blur(6px);
+		}
 	}
 
 	.starters {
 		margin: 0;
 		padding: 0.9rem 0 0;
 		list-style: none;
+		li {
+			animation: word 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(900ms + var(--i) * 90ms) both;
+		}
 		button {
 			padding: 0.42rem 0;
 			border: none;
 			background: none;
 			font: inherit;
-			font-size: 0.95rem;
+			font-family: var(--guide-voice);
+			font-size: 1.08rem;
 			line-height: 1.4;
 			text-align: left;
 			color: var(--guide-soft);
 			cursor: pointer;
-			transition: color 0.15s ease;
-			&:hover {
-				color: var(--guide-lamp);
+			transition:
+				color 0.3s ease,
+				transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+			&:hover,
+			&:focus-visible {
+				color: var(--guide-cream);
+				transform: translateX(0.5rem);
 			}
 		}
 	}
@@ -300,7 +386,10 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.page {
+		.page,
+		.lamplight,
+		h1 span,
+		.starters li {
 			animation: none;
 		}
 		.painting,

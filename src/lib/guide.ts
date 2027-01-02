@@ -27,8 +27,8 @@ export const GUIDE = {
 	caution: { en: 'Bari is an AI and can be wrong.', ko: '바리는 AI라서 틀릴 수 있어요.' },
 	/** Her face, for the corner button: a portrait, how far to zoom in, and where the face is. */
 	face: { src: '/ch_bari.png', zoom: '340%', at: '56.5% 17%' },
-	/** The one picture on her page: a wide painting, and the part of it to keep in view. */
-	picture: { src: '/r2c/bari-poles-the-soul-boat-03.jpg', at: '90% 62%' },
+	/** The one picture on her page: a wide painting, the part of it to keep in view, and where its lantern hangs (0 to 1). */
+	picture: { src: '/r2c/bari-poles-the-soul-boat-03.jpg', at: '90% 62%', lamp: { x: 0.836, y: 0.565 } },
 	/** Three questions to start with. Each leans on a different shelf: a note, the wiki, the story against the record. */
 	starters: [
 		{ en: 'Why do the common people wear white?', ko: '평민들은 왜 흰옷을 입나요?' },

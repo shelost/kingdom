@@ -217,6 +217,22 @@ function objectEnd(s: string, from: number): number {
 	return -1;
 }
 
+/**
+ * Follow-ups the model wrote as plain lines: a last paragraph of two to four lines, every one a
+ * question. While the answer streams the last line may still be on its way.
+ */
+function trailingQuestions(text: string, live: boolean): { prose: string; asked: string[] } {
+	const at = text.trimEnd().lastIndexOf('\n\n');
+	const lines = text
+		.slice(at + 1)
+		.split('\n')
+		.map((l) => l.replace(/^\s*(?:[-*•]|\d[.)])\s+/, '').trim())
+		.filter(Boolean);
+	const whole = live ? lines.slice(0, -1) : lines;
+	const all = lines.length >= 2 && lines.length <= 4 && whole.every((l) => /[?？]$/.test(l) && l.length <= 140);
+	return all ? { prose: text.slice(0, Math.max(0, at)), asked: lines } : { prose: text, asked: [] };
+}
+
 /** Split an answer into prose and widgets, and pull out its follow-up questions. */
 export function parseGuide(content: string, live = false): { segments: GuideSegment[]; followups: string[] } {
 	const segments: GuideSegment[] = [];
@@ -267,6 +283,15 @@ export function parseGuide(content: string, live = false): { segments: GuideSegm
 		else pushPending(m[1].match(/"type"\s*:\s*"(\w+)"/)?.[1]);
 	}
 	pushText(content.slice(last), true);
+	const end = segments.at(-1);
+	if (!followups.length && end?.kind === 'text') {
+		const { prose, asked } = trailingQuestions(end.text, live);
+		if (asked.length) {
+			followups = asked;
+			if (prose.trim()) segments[segments.length - 1] = { kind: 'text', text: prose };
+			else segments.pop();
+		}
+	}
 	return { segments, followups };
 }
 

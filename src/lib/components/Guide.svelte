@@ -14,6 +14,7 @@
 	import { GUIDE } from '$lib/guide';
 	import { GUIDE_PATH, leaveGuidePage, openGuidePage } from '$lib/guideNav';
 	import { optimizeSrc } from '$lib/img';
+	import { lift } from '$lib/guideMotion';
 	import GuideMark from '$lib/components/GuideMark.svelte';
 	import GuideLog from '$lib/components/GuideLog.svelte';
 	import GuideComposer from '$lib/components/GuideComposer.svelte';
@@ -46,7 +47,8 @@
 		};
 	});
 
-	function send(preset?: string) {
+	function send(preset?: string, from?: Element) {
+		if (from) lift(from);
 		void storyAsk.send(path, lang, preset);
 	}
 
@@ -151,7 +153,7 @@
 					<h2>{ko ? GUIDE.greeting.ko : GUIDE.greeting.en}</h2>
 					<ul>
 						{#each GUIDE.starters as q (q.en)}
-							<li><button type="button" onclick={() => send(ko ? q.ko : q.en)}>{ko ? q.ko : q.en}</button></li>
+							<li><button type="button" onclick={(e) => send(ko ? q.ko : q.en, e.currentTarget)}>{ko ? q.ko : q.en}</button></li>
 						{/each}
 					</ul>
 				</div>
@@ -171,7 +173,7 @@
 
 	.shell {
 		/* Sizes for each shape. The body always keeps the panel size. */
-		--fab-w: 5.9rem;
+		--fab-w: var(--guide-fab, 5.9rem);
 		--fab-h: 2.9rem;
 		--panel-w: min(27rem, calc(100vw - 1.4rem));
 		--panel-h: min(38rem, calc(100dvh - 6.5rem));
@@ -180,7 +182,8 @@
 		--h: var(--fab-h);
 
 		position: fixed;
-		right: calc(var(--edge) + var(--app-push, 0px));
+		/* Beside an open wiki entry, not on it (WikiPeek says how wide it is). */
+		right: min(calc(var(--edge) + var(--app-push, 0px) + var(--beside, 0px)), calc(100vw - var(--w) - var(--edge)));
 		bottom: var(--edge);
 		z-index: 210;
 		width: var(--w);
@@ -346,27 +349,26 @@
 			margin: 0;
 			padding: 0;
 			list-style: none;
-			border-top: 1px solid var(--guide-line);
-		}
-		li {
-			border-bottom: 1px solid var(--guide-line);
-			&:last-child {
-				border: none;
-			}
 		}
 		button {
 			width: 100%;
-			padding: 0.75rem 0;
+			padding: 0.5rem 0;
 			border: none;
 			background: none;
 			font: inherit;
-			font-size: 0.9rem;
+			font-family: var(--guide-voice);
+			font-size: 1rem;
 			line-height: 1.4;
 			text-align: left;
 			color: var(--guide-soft);
 			cursor: pointer;
-			&:hover {
+			transition:
+				color 0.3s ease,
+				transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+			&:hover,
+			&:focus-visible {
 				color: var(--guide-cream);
+				transform: translateX(0.4rem);
 			}
 		}
 	}

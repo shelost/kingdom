@@ -42,3 +42,9 @@ Every entry has at least one link (Heewon, 2026-12-17): an entry that still has 
 ## Why one file
 
 The facts about an entry used to stand in five places (the cast list, the names list, the visual canon, a built note, a built rules file), and a change had to reach them all. Heewon also sees this as the template for Ovid: each entity an agent with its own rules, memory and relationships. So the format is general, and nothing in the app names this world.
+
+## Reading the file on the site
+
+**CANON** (Heewon, 2027-01-02: "add an option to view the raw md file"). **Raw**, beside Expand on every entry, turns the panel over to the entry's own file, with Copy; **Page** turns it back. `?md=1` in the address keeps it turned, `[[links]]` lead to the next file, and `/wiki/raw/<id>` is the plain text by itself.
+
+What a file keeps behind the scenes stays there: `hidden:` among its facts, and everything under `# Behind the scenes`. The panel says how many parts were left out. The whole file shows in dev, or in `?edit=true` to a browser that holds the editor key. `src/lib/server/wikiSource.ts` is the one place that knows where the files are and what to leave out.

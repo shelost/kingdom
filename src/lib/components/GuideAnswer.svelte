@@ -1,12 +1,13 @@
 <script lang="ts">
 	/** One answer: what she is reading, then prose with its cards, then what she read and what to ask next. */
 	import { untrack } from 'svelte';
-	import { slide } from 'svelte/transition';
+	import { fade, fly, slide } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { reading } from '$lib/readingState.svelte';
 	import { modelMarkdown } from '$lib/askMarkdown';
 	import { guideRefs } from '$lib/guideRefs.svelte';
 	import { GUIDE_LAYERS } from '$lib/guide';
+	import { freshInk, spoken, stride, writtenSoFar } from '$lib/guideMotion';
 	import { guidePlain, parseGuide } from '$lib/guideTypes';
 	import type { AskMsg } from '$lib/storyAsk.svelte';
 	import GuideThinking from '$lib/components/GuideThinking.svelte';
@@ -27,16 +28,37 @@
 		large?: boolean;
 		/** The newest answer: it alone offers the next questions and another try. */
 		last?: boolean;
-		onask?: (q: string) => void;
+		onask?: (q: string, from?: Element) => void;
 		onretry: () => void;
 	} = $props();
 
 	const ko = $derived(reading.lang === 'ko');
-	const waiting = $derived(live && !m.content.trim());
 	const parsed = $derived(parseGuide(m.content, live));
-	const lastText = $derived.by(() => {
-		const s = parsed.segments;
-		return s.length && s[s.length - 1].kind === 'text' ? s.length - 1 : -1;
+
+	/* What has arrived is written out at an even hand; an answer opened from before is simply there. */
+	const total = $derived(spoken(parsed.segments));
+	let hand = $state(untrack(() => (live ? 0 : Infinity)));
+	const writing = $derived(live || hand < total);
+	const shown = $derived(hand >= total ? parsed.segments : writtenSoFar(parsed.segments, hand));
+	const waiting = $derived(writing && !shown.length);
+	const lastText = $derived(shown.length && shown[shown.length - 1].kind === 'text' ? shown.length - 1 : -1);
+
+	let root = $state<HTMLElement | undefined>();
+	$effect(() => {
+		if (!writing || !root) return;
+		/* The corner panel keeps the same talk behind the page: nobody sees it, so it does not act it out. */
+		if (root.closest('[inert]') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			hand = Infinity;
+			return;
+		}
+		let then = performance.now();
+		let frame = requestAnimationFrame(function write(now) {
+			const behind = total - hand;
+			if (behind > 0) hand = Math.min(total, hand + stride(behind, Math.min(64, now - then), !live));
+			then = now;
+			frame = requestAnimationFrame(write);
+		});
+		return () => cancelAnimationFrame(frame);
 	});
 	const sources = $derived(m.trace?.sources ?? []);
 	const shelves = $derived(
@@ -66,14 +88,14 @@
 	const outside = (url: string) => /^https?:/i.test(url);
 </script>
 
-<div class="answer" class:large>
+<div class="answer" class:large bind:this={root}>
 	{#if waiting}
-		<GuideThinking trace={m.trace} />
+		<GuideThinking trace={m.trace} {large} />
 	{:else}
 		<div class="flow">
-			{#each parsed.segments as seg, i (i)}
+			{#each shown as seg, i (i)}
 				{#if seg.kind === 'text'}
-					<div class="md" class:live={live && i === lastText}>
+					<div class="md" class:live={writing && i === lastText} {@attach writing && i === lastText ? freshInk : undefined}>
 						<!-- eslint-disable-next-line svelte/no-at-html-tags -- modelMarkdown shows the model's raw HTML as text -->
 						{@html modelMarkdown(seg.text)}
 					</div>
@@ -89,16 +111,18 @@
 			{/each}
 		</div>
 
-		{#if !live}
+		{#if !writing}
 			{#if last && parsed.followups.length && onask}
 				<ul class="next" aria-label={ko ? '이어서 묻기' : 'Ask next'}>
-					{#each parsed.followups as q (q)}
-						<li><button type="button" onclick={() => onask(q)}>{q}</button></li>
+					{#each parsed.followups as q, i (q)}
+						<li in:fly|global={{ y: 10, duration: 520, delay: 90 + i * 80, easing: cubicOut }}>
+							<button type="button" onclick={(e) => onask(q, e.currentTarget.lastElementChild ?? undefined)}><i aria-hidden="true"></i><span>{q}</span></button>
+						</li>
 					{/each}
 				</ul>
 			{/if}
 
-			<div class="acts">
+			<div class="acts" in:fade|global={{ duration: 400, delay: 380 }}>
 				{#if sources.length}
 					<button type="button" aria-expanded={showSources} onclick={() => (showSources = !showSources)}>
 						{ko ? `읽은 자료 ${sources.length}개` : `${sources.length} ${sources.length === 1 ? 'source' : 'sources'} read`}
@@ -173,6 +197,9 @@
 		:global(strong) {
 			font-weight: 600;
 		}
+		:global(:is(strong, em, li)) {
+			color: inherit;
+		}
 		:global(ul),
 		:global(ol) {
 			padding-left: 1.2em;
@@ -236,7 +263,8 @@
 		vertical-align: middle;
 		border-radius: 50%;
 		background: var(--guide-lamp);
-		box-shadow: 0 0 10px 1px rgba(242, 165, 74, 0.5);
+		box-shadow: 0 0 12px 2px rgba(242, 165, 74, 0.5);
+		animation: guide-breathe 1.4s ease-in-out infinite;
 	}
 
 	button {
@@ -247,30 +275,54 @@
 		cursor: pointer;
 	}
 
+	/* What to ask next: each waits behind a short oar of light that reaches out under the hand. */
 	.next {
-		margin: 1.2rem 0 0;
+		margin: 1.3rem 0 0;
 		padding: 0;
 		list-style: none;
-		border-top: 1px solid var(--guide-line);
-		li {
-			border-bottom: 1px solid var(--guide-line);
-		}
 		button {
 			width: 100%;
-			padding: 0.7rem 0;
-			font-size: 0.88rem;
+			display: flex;
+			align-items: baseline;
+			padding: 0.5rem 0;
+			font-family: var(--guide-voice);
+			font-size: 1.02rem;
 			line-height: 1.4;
 			text-align: left;
 			color: var(--guide-soft);
-			transition: color 0.15s ease;
-			&:hover {
+			transition: color 0.3s ease;
+			&:hover,
+			&:focus-visible {
 				color: var(--guide-cream);
+				i {
+					transform: scaleX(1);
+					background: var(--guide-lamp);
+				}
+				span {
+					transform: translateX(0.5rem);
+				}
 			}
 		}
+		i {
+			flex: 0 0 auto;
+			width: 1.5rem;
+			height: 1px;
+			margin-right: 0.35rem;
+			translate: 0 -0.3em;
+			background: var(--guide-quiet);
+			transform: scaleX(0.55);
+			transform-origin: 0 50%;
+		}
+		i,
+		span {
+			transition:
+				transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+				background 0.3s ease;
+		}
 		.large & {
-			margin-top: 1.6rem;
+			margin-top: 1.9rem;
 			button {
-				font-size: 0.95rem;
+				font-size: 1.14rem;
 			}
 		}
 	}
@@ -279,7 +331,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 1.1rem;
-		margin-top: 0.6rem;
+		margin-top: 0.9rem;
 		font-size: 0.78rem;
 		color: var(--guide-quiet);
 		button {

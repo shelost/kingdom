@@ -12,6 +12,7 @@
  *   wiki/names, wiki/given  the rows of every name a page goes by; a ruler's own given name
  *   wiki/drawing, map/drawing   what a picture of each page or place must keep
  *   wiki/behind             what stands behind the scenes of each page, as { id: { Rules, … } }; server only
+ *   wiki/files              the text of every Markdown file, by its path in the world; server only
  *   map/places              every place record, in map order
  *   map/battles             every battle's map
  *   map/tombs, map/economy, map/districts, wiki/events   a table whose rows are files of their own (`TABLES`)
@@ -36,9 +37,10 @@ const COLLECTIONS: Record<string, string> = { 'wiki/entries': 'wiki/order.json',
 /**
  * Tables whose rows are one file each. The JSON file keeps the rest of the table, and under `list`
  * the ids in order; the rows come from `folder`. `apart` names the row fields the app asks for on
- * their own, as `{ [field of the table]: { id: those fields } }`; `dict`: the app wants the rows by id.
+ * their own, as `{ [field of the table]: { id: those fields } }`; `dict`: the app wants the rows by id;
+ * `one`: the table has a single such row, and names it.
  */
-type Table = { folder: string; apart?: Record<string, string[]>; dict?: boolean };
+type Table = { folder: string; apart?: Record<string, string[]>; dict?: boolean; one?: boolean };
 export const TABLES: Record<string, Record<string, Table>> = {
 	'map/tombs': { tombs: { folder: 'map/tombs', apart: { text: ['ident', 'lies', 'buried', 'summary', 'look', 'story', 'known', 'events'] } } },
 	'map/districts': { districts: { folder: 'map/districts' } },
@@ -49,7 +51,7 @@ export const TABLES: Record<string, Record<string, Table>> = {
 		farmlands: { folder: 'map/economy/farmlands' },
 		resources: { folder: 'map/economy/goods', dict: true, apart: { resourceText: ['real', 'ours'] } }
 	},
-	'wiki/events': { battles: { folder: 'wiki/events/battles' }, wars: { folder: 'wiki/events/wars' } }
+	'wiki/events': { battles: { folder: 'wiki/events/battles' }, wars: { folder: 'wiki/events/wars' }, set: { folder: 'wiki/events/sets', one: true } }
 };
 /** How a folder's files differ from a wiki page's (`ovid/page.ts`). A wiki page needs no entry here. */
 export const SHAPES: Record<string, Shape> = {
@@ -162,7 +164,12 @@ export function openWorld(dir: string) {
 		if (!TABLES[at] || tables.has(at)) return tables.get(at) ?? own;
 		if (!own && !Object.values(TABLES[at]).some((t) => fs.existsSync(path.join(dir, t.folder)))) return undefined;
 		const out = { ...own };
-		for (const [list, { folder, apart = {}, dict }] of Object.entries(TABLES[at])) {
+		for (const [list, { folder, apart = {}, dict, one }] of Object.entries(TABLES[at])) {
+			if (one) {
+				const row = collection(folder).find((r) => r.record.id === own?.[list]);
+				if (row) out[list] = { ...row.record };
+				continue;
+			}
 			if (own?.[list] && !own[list].every?.((x: Json) => typeof x === 'string')) continue;
 			const rows = new Map(collection(folder).map((r) => [r.record.id, { ...r.record }]));
 			const ids: string[] = [...new Set([...(own?.[list] ?? []), ...rows.keys()])].filter((id) => rows.has(id));
@@ -177,6 +184,18 @@ export function openWorld(dir: string) {
 			out[list] = dict ? Object.fromEntries(ids.map((id) => [id, (({ id: _id, ...rest }) => rest)(rows.get(id)!)])) : ids.map((id) => rows.get(id));
 		}
 		tables.set(at, out);
+		return out;
+	};
+
+	/** Every page's own file as it is written, by its path without `.md`. */
+	const sources = () => {
+		const out: Record<string, string> = {};
+		for (const folder of ['wiki/entries', 'map/places', ...Object.values(TABLES).flatMap((t) => Object.values(t).map((l) => l.folder))]) {
+			const at = path.join(dir, folder);
+			if (!fs.existsSync(at)) continue;
+			for (const f of (fs.readdirSync(at, { recursive: true }) as string[]).sort())
+				if (f.endsWith('.md')) out[`${folder}/${f.slice(0, -3).split(path.sep).join('/')}`] = fs.readFileSync(path.join(at, f), 'utf8');
+		}
 		return out;
 	};
 
@@ -233,6 +252,7 @@ export function openWorld(dir: string) {
 			if (at === 'wiki/detail') return options.lite ? detail() : {};
 			if (parts[0] === 'wiki' && parts.length === 2 && APART.includes(parts[1])) return apart(parts[1]);
 			if (at === 'wiki/behind') return options.lite ? {} : behind();
+			if (at === 'wiki/files') return options.lite ? {} : sources();
 			if (at === 'map/drawing') return apart('drawing', ['map/places']);
 			if (at === 'map/places') return this.places();
 			if (at === 'map/battles') return collection(at).map((b) => b.record);
