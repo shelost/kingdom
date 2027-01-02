@@ -218,6 +218,16 @@ export function pick(hits: Hit<Passage>[], max: number, { each = 2, near = 0.5, 
 
 /* ——— Names ——— */
 
+/** One letter added, dropped, changed, or two swapped. */
+function oneOff(a: string, b: string): boolean {
+	if (Math.abs(a.length - b.length) > 1) return false;
+	let i = 0;
+	while (i < a.length && a[i] === b[i]) i++;
+	const x = a.slice(i);
+	const y = b.slice(i);
+	return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || (x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2));
+}
+
 /**
  * Finds named entries in a question. English names match whole words; Korean ones match the front
  * of a word, since particles follow the noun (유신과 → 유신).
@@ -244,9 +254,22 @@ export class Names {
 		return [...foldText(name).matchAll(RUNS)].map(([r]) => (/[a-z]/.test(r) ? foldRoman(r) : r)).join(' ');
 	}
 
-	/** Entries named in the text, longest name first at each spot. */
-	find(text: string): { id: string; name: string }[] {
-		const runs = [...foldText(text).matchAll(RUNS)].map(([r]) => (/[a-z]/.test(r) ? foldRoman(r) : r));
+	/** The name a reader meant: "onjos" for Onjo's, or a longer name with one slip in it. */
+	private meant(run: string, telling: (word: string) => number): string | undefined {
+		if (!/^[a-z]{5,}$/.test(run) || this.byName.has(run) || telling(run) > 0) return undefined;
+		if (run.endsWith('s') && this.byName.has(run.slice(0, -1))) return run.slice(0, -1);
+		/* Of two names as near, the one written more often is the one more likely meant. */
+		return [...this.byName.keys()]
+			.filter((k) => k.length >= 5 && k[0] === run[0] && /^[a-z]+$/.test(k) && telling(k) > 0 && oneOff(k, run))
+			.sort((a, b) => telling(a) - telling(b))[0];
+	}
+
+	/** Entries named in the text, longest name first at each spot. `telling` is a word's weight on the shelves: one at zero may be a slip. */
+	find(text: string, telling: (word: string) => number = () => 1): { id: string; name: string }[] {
+		const runs = [...foldText(text).matchAll(RUNS)].map(([r]) => {
+			const key = /[a-z]/.test(r) ? foldRoman(r) : r;
+			return this.meant(key, telling) ?? key;
+		});
 		const out: { id: string; name: string }[] = [];
 		const take = (key: string) => {
 			const ids = [...(this.byName.get(key) ?? [])];

@@ -19,8 +19,8 @@ type Library = {
 
 const fold = (s: string) => foldText(s).replace(/\s+/g, ' ').trim();
 
-/** Entries whose name is also a plain word (Eat, Seed, Order): they count only alone, or written as a name. */
-const PLAIN = /^[a-z]{1,4}$/;
+/** Names that are also plain English words: beside another name they count only when written as a name. */
+const PLAIN = new Set('ansi bra cham chun clay furs gap gaps go god gold gut hemp iron ji jian lamp lord oi polo rome seed sky sou tang wa won'.split(' '));
 const asName = (name: string, text: string) => new RegExp(`\\S\\s+["“‘']?${name[0].toUpperCase()}${name.slice(1)}\\b`).test(text);
 
 function build(workshop?: boolean): Library {
@@ -111,10 +111,11 @@ export type AskQuery = {
 
 /** The question as search words, with the names in it said in both languages. */
 export function readQuestion(latest: string, earlier = ''): AskQuery {
-	const { names, called } = corpus();
+	const { names, called, shelf } = corpus();
+	const telling = (w: string) => shelf.idf(w);
 	const leans = LEANS.test(latest) || words(latest).length < 2;
-	const found = names.find(latest);
-	const before = leans ? names.find(earlier).filter((b) => !found.some((f) => f.id === b.id)) : [];
+	const found = names.find(latest, telling);
+	const before = leans ? names.find(earlier, telling).filter((b) => !found.some((f) => f.id === b.id)) : [];
 	const spread = [...found, ...before].slice(0, 6).map((f) => called.get(f.id) ?? '').join(' ');
 	const query = weigh([
 		{ text: leans ? earlier : '', weight: 0.3 },
@@ -124,7 +125,7 @@ export function readQuestion(latest: string, earlier = ''): AskQuery {
 	const nameWords = new Set(words(`${spread} ${found.map((f) => f.name).join(' ')}`, true));
 	const rest = new Map([...query].filter(([w]) => !nameWords.has(w)));
 	const all = [...found, ...before];
-	const named = all.filter((f) => !PLAIN.test(f.name) || all.length === 1 || asName(f.name, `${latest} ${earlier}`)).map((f) => f.id);
+	const named = all.filter((f) => !PLAIN.has(f.name.replace(/^the /, '')) || words(latest).length < 2 || asName(f.name, `${latest} ${earlier}`)).map((f) => f.id);
 	return { words: query, rest, named };
 }
 

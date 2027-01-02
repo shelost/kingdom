@@ -215,7 +215,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 					talk.push({ role: 'assistant', content: said || null, tool_calls: calls });
 					for (const call of calls) {
 						const queries = queriesOf(call);
-						const more = askAgain(queries, seen, lang);
+						const more = askAgain(queries, seen, lang, found.named);
 						talk.push({ role: 'tool', tool_call_id: call.id, content: more.text });
 						trace = lookedFurther(trace, queries, more.passages, lang === 'Korean');
 					}
