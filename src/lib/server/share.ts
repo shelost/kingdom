@@ -344,9 +344,6 @@ const ENTITY_LABEL: Partial<Record<NonNullable<Person['entity']>, string>> = {
 	event: 'Battle'
 };
 
-/** Hanja in a Tang or Yamato hand keep the printed face; the Samhan's are cut in Stele. */
-const PRINT_HANDS: ReadonlySet<Person['kingdom']> = new Set(['tang', 'yamato']);
-
 function profilePlan(p: Person): CardPlan {
 	const kingdom = KINGDOMS[p.kingdom]?.label;
 	const kind = p.entity ? ENTITY_LABEL[p.entity] : undefined;
@@ -361,7 +358,7 @@ function profilePlan(p: Person): CardPlan {
 		title: p.name,
 		korean: p.korean,
 		hanja: p.hanja,
-		hanjaFace: PRINT_HANDS.has(p.kingdom) ? 'print' : 'stele',
+		hanjaFace: 'stele',
 		// a profile marked as giving a later turn away keeps its line to itself
 		line: p.spoiler ? (p.title === kicker ? undefined : p.title) : sentence(p.tagline, 150),
 		color: p.color ?? KINGDOMS[p.kingdom]?.color ?? GOLD,
@@ -406,8 +403,7 @@ function storyPlan(slug: string): CardPlan | null {
 		title: o.title,
 		korean: o.ko,
 		hanja: o.hanja,
-		// only the Samhan shelf is in a Korean hand
-		hanjaFace: o.shelf === 'Samhan' ? 'stele' : 'print',
+		hanjaFace: 'stele',
 		line: sentence(o.tagline || o.logline, 150),
 		color: o.accent || GOLD,
 		art: still && withoutCacheKey(still.src)

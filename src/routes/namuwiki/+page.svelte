@@ -1319,7 +1319,7 @@
 		background: var(--paper);
 		color: var(--ink);
 		color-scheme: dark;
-		font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+		font-family: 'Stele Text', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
 		font-size: 15.5px;
 		line-height: 1.78;
 	}

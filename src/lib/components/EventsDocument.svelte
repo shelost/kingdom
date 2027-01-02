@@ -271,7 +271,7 @@
 		font-size: 0.86rem;
 	}
 
-	.native { font-family: 'Noto Serif KR', var(--serif); }
+	.native { font-family: 'Stele Text', 'Noto Serif KR', var(--serif); }
 
 	.move, .generals {
 		display: flex;

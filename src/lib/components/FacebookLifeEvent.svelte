@@ -135,7 +135,7 @@
 		--fb-event: #f0f2f5;
 		margin: var(--widget-gap) 0;
 		overflow: hidden;
-		font-family: -apple-system, system-ui, 'Segoe UI Historic', 'Segoe UI', Helvetica, Arial, 'Noto Sans KR', sans-serif;
+		font-family: -apple-system, system-ui, 'Segoe UI Historic', 'Segoe UI', Helvetica, Arial, 'Stele Text', 'Noto Sans KR', sans-serif;
 		color: var(--fb-ink);
 		background: var(--fb-bg);
 		border: 1px solid color-mix(in srgb, var(--fb-rule) 60%, transparent);

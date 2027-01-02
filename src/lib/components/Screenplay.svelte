@@ -108,7 +108,7 @@
 
 	.second {
 		margin: 0.4rem 0 0;
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		font-size: 1rem;
 		color: var(--fg-dim);
 	}

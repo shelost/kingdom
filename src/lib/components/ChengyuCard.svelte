@@ -125,7 +125,7 @@
 	}
 
 	.reading {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1.15rem;
 		font-weight: 900;
 		letter-spacing: 0.08em;

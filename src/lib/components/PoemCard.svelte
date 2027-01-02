@@ -140,7 +140,7 @@
 	.col {
 		writing-mode: vertical-rl;
 		padding: 0.15rem 0.38rem;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1.22rem;
 		font-weight: 600;
 		line-height: 1;

@@ -15,9 +15,9 @@ One layout, 1200×630, drawn on the server (`/og/…`):
 - a kicker (`CHAPTER 1 · 632`, `GOD · SUN`), the title, the Korean name, the hanja, one line;
 - a wide still fills the card (episodes, places); a tall portrait stands on the right on its kingdom's colour (people, gods); a page with no art shows the seal.
 
-Hanja follow the Stele rule: the Samhan's are cut in Stele, Tang and Yamato keep the printed face (see [Stele](../art/stele-font.md)).
+Hanja follow the Stele rule: all of them are cut in Stele (see [Stele](../art/stele-font.md)).
 
-**A card never draws an empty box.** The printed face (Noto Serif KR) is a Korean one: it holds 覇, 鎭 and 靑 but not the Chinese and Japanese forms 霸, 鎮 and 青. A browser borrows those from the reader's machine; a card has no machine to borrow from. So a hanja word that the card's faces cannot set whole is left off the card, and the Korean and English names stand alone (twelve cards on 2026-12-12, among them the Spring & Autumn story and the Tang garrisons). Adding a Chinese and a Japanese printed face to the card would bring them back; that is not done yet.
+**A card never draws an empty box.** The printed face (Noto Serif KR) is a Korean one: it holds 覇, 鎭 and 靑 but not the Chinese and Japanese forms 霸, 鎮 and 青. A browser borrows those from the reader's machine; a card has no machine to borrow from. So a hanja word that the card's faces cannot set whole is left off the card, and the Korean and English names stand alone (twelve cards on 2026-12-12, among them the Spring & Autumn story and the Tang garrisons). Since 2027-01-02 the cards set hanja in Stele, which holds all of them, so none is left off.
 
 **The words never climb into the seal.** The kicker stays on one line (set smaller, then cut), and the title steps down in size until the whole block fits under the seal. `share.test.ts` holds every card to this in all three forms.
 

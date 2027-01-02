@@ -3195,7 +3195,7 @@
 			opacity: 0.62;
 		}
 		&.seal {
-			font-family: 'LXGW WenKai TC', 'Nanum Brush Script', serif;
+			font-family: 'Stele Text', 'LXGW WenKai TC', 'Nanum Brush Script', serif;
 			font-size: 1.7rem;
 			font-weight: 700;
 			letter-spacing: 0.02em;
@@ -3430,13 +3430,14 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: 0.35rem;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.78rem;
 		letter-spacing: 0.02em;
 		color: var(--fg-dim);
 	}
 
 	.card-sub .hanja {
+		font-weight: 700;
 		color: var(--fg-faint);
 	}
 
@@ -3659,7 +3660,7 @@
 		white-space: nowrap;
 	}
 	.ev-native {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.72rem;
 		opacity: 0.82;
 	}

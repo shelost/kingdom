@@ -1387,7 +1387,7 @@
 
 	.episode-ko {
 		margin: 0.35rem 0 0;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: clamp(1.15rem, 2.2vw, 1.6rem);
 		font-weight: 500;
 		letter-spacing: -0.03em;
@@ -1446,7 +1446,7 @@
 
 	.tagline-ko {
 		margin: 0.2rem 0 0;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.82em;
 		color: color-mix(in srgb, var(--gold) 70%, var(--fg-dim));
 	}

@@ -277,12 +277,6 @@
 		--text-faint: rgb(20 17 13 / 0.58);
 	}
 
-	/* Korean records are written in Stele, the stone-cut face; Chinese and Japanese books keep the printed one. */
-	.record.nation-korea,
-	.record.nation-jeju {
-		--record-face: var(--stele);
-	}
-
 	/* Foreign histories on their own paper: Chinese books in Tang crimson (redder than the
 	Samguk Yusa's orange), Japanese in Yamato indigo. Korean books keep the gold; stones,
 	sutras and shaman cloth keep their own surfaces. */
@@ -350,7 +344,7 @@
 
 	.native {
 		margin: 0;
-		font-family: 'Noto Serif KR', 'Noto Serif Devanagari', 'Kohinoor Devanagari', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', 'Noto Serif Devanagari', 'Kohinoor Devanagari', var(--serif);
 		font-size: 1.08rem;
 		line-height: 1.6;
 		color: var(--glyph, var(--text-ko));

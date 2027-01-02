@@ -166,7 +166,7 @@
 	}
 
 	.glyph {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 34px;
 		font-weight: 900;
 		text-anchor: middle;

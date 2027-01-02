@@ -3,6 +3,7 @@
  * Build Stele, the chronicle's face for Korean hanja (docs/brain/art/stele-font.md).
  *
  *   pnpm stele-font    build every hanja the site uses (glyphs already drawn with this recipe are reused)
+ *   node scripts/stele-font/add.mjs    draw only the hanja Stele lacks, into one more file (under a minute)
  *
  * 1. Collect every hanja in src/ and count how often each appears.
  * 2. Draw each one in headless Chrome with glyphs.html (the recipe lives there) and trace its outline.
@@ -23,6 +24,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildTTF, toWOFF } from './sfnt.mjs';
+import { writeText } from './text.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -30,13 +32,13 @@ const OUT_DIR = join(ROOT, 'static', 'fonts', 'stele');
 const CSS = join(ROOT, 'src', 'lib', 'styles', 'stele-font.css');
 const CACHE_DIR = join(ROOT, 'scripts', '.cache', 'stele-font');
 const PAGE = join(HERE, 'glyphs.html');
-const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+export const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 const CORE = 600; // most-used characters, in the first file every page with hanja loads
 const SLICE = 450; // the rest, by code point
 const BATCH = 60; // characters per Chrome run (each is drawn at all nine weights)
-const MAIN = 700; // Stele as first drawn: the face the site uses everywhere, exactly as it was
-const WEIGHTS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+export const MAIN = 700; // Stele as first drawn: the face the site uses everywhere, exactly as it was
+export const WEIGHTS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
 const LABELS = { 100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold', 800: 'ExtraBold', 900: 'Black' };
 const WEIGHT_DIR = join(OUT_DIR, 'weights');
 const WEIGHT_CSS = join(ROOT, 'src', 'lib', 'styles', 'stele-weights.css');
@@ -90,7 +92,7 @@ async function drawBatch(batch) {
 	return { ...(await drawBatch(batch.slice(0, mid))), ...(await drawBatch(batch.slice(mid))) };
 }
 
-async function draw(chars, cache) {
+export async function draw(chars, cache) {
 	const todo = chars.filter((c) => !(c in cache));
 	const batches = [];
 	for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
@@ -107,7 +109,7 @@ async function draw(chars, cache) {
 	if (todo.length) process.stdout.write('\n');
 }
 
-const range = (codes) => {
+export const range = (codes) => {
 	// Collapse sorted code points into CSS unicode-range parts.
 	const parts = [];
 	for (let i = 0; i < codes.length; ) {
@@ -120,7 +122,7 @@ const range = (codes) => {
 	return parts.join(', ');
 };
 
-const NAMES = {
+export const NAMES = {
 	0:
 		'Copyright 2026 King for All 삼한왕검. Drawn from Stick (Copyright 2020 The Stick Project Authors), ' +
 		'Shippori Antique B1 (Copyright 2020 The Shippori Antique Project Authors), ' +
@@ -137,7 +139,7 @@ const NAMES = {
 };
 
 /** Name table for one weight of the downloadable family: Regular and Bold are plain styles, the rest get their own family. */
-function namesFor(w) {
+export function namesFor(w) {
 	const label = LABELS[w], plain = w === 400 || w === 700;
 	const names = { ...NAMES, 1: plain ? 'Stele' : `Stele ${label}`, 2: plain ? label : 'Regular', 3: `Stele ${label} 1.000`, 4: `Stele ${label}`, 6: `Stele-${label}` };
 	if (!plain) { names[16] = 'Stele'; names[17] = label; }
@@ -165,7 +167,7 @@ async function main() {
 	const slices = [core];
 	for (let i = 0; i < rest.length; i += SLICE) slices.push(rest.slice(i, i + SLICE));
 
-	rmSync(OUT_DIR, { recursive: true, force: true });
+	rmSync(OUT_DIR, { recursive: true, force: true }); // text/ too: writeText() below makes it again
 	mkdirSync(OUT_DIR, { recursive: true });
 	const faces = [];
 	let total = 0;
@@ -233,11 +235,13 @@ async function main() {
 			'\n'
 	);
 	console.log(`Wrote ${relative(ROOT, WEIGHT_CSS)} and ${WEIGHTS.length} whole fonts in ${relative(ROOT, DOWNLOAD_DIR)}`);
+	writeText();
 	if (missing.length) console.log(`No source face has these ${missing.length}, so they fall back: ${missing.join('')}`);
 
 }
 
-main().catch((e) => {
-	console.error(e);
-	process.exit(1);
-});
+if (process.argv[1] === fileURLToPath(import.meta.url))
+	main().catch((e) => {
+		console.error(e);
+		process.exit(1);
+	});

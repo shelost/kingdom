@@ -846,14 +846,9 @@
 		line-height: 1;
 	}
 
-	/* Hanja on a Samhan card are cut in Stele; Tang and Yamato cards keep the printed face. */
+	/* All hanja are cut in Stele, whoever's name it is. */
 	.person-card {
 		--han-face: var(--stele);
-	}
-
-	.person-card[data-culture='tang'],
-	.person-card[data-culture='yamato'] {
-		--han-face: 'Noto Serif KR', var(--serif);
 	}
 
 	.sub-line {
@@ -925,7 +920,7 @@
 		display: inline-flex;
 		align-items: baseline;
 		gap: 0.35rem;
-		font-family: 'Noto Sans KR', var(--ui);
+		font-family: 'Stele Text', 'Noto Sans KR', var(--ui);
 		font-size: 0.78rem;
 		font-weight: 700;
 		color: var(--sumi-dim);

@@ -3003,7 +3003,7 @@
 	.realm-han {
 		display: block;
 		margin-bottom: 0.7em;
-		font-family: 'LXGW WenKai TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Batang', serif;
+		font-family: 'Stele Text', 'LXGW WenKai TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Batang', serif;
 		font-size: 4.2em;
 		font-weight: 700;
 		line-height: 1;
@@ -3077,7 +3077,7 @@
 		border-radius: 0.3em;
 		background: rgb(20 14 8 / 0.72);
 		color: #f2c14e;
-		font-family: 'LXGW WenKai TC', 'Nanum Brush Script', serif;
+		font-family: 'Stele Text', 'LXGW WenKai TC', 'Nanum Brush Script', serif;
 		font-size: 1.05em;
 		font-weight: 700;
 		line-height: 1;

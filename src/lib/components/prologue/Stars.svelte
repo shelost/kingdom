@@ -129,7 +129,7 @@
 					const c = land([REALMS[r].capital])[0];
 					g.globalAlpha = alpha * ramp(p, 0.6, 0.8);
 					g.fillStyle = REALMS[r].color;
-					g.font = `700 ${Math.max(13, unit * 2.6)}px 'Noto Serif KR', serif`;
+					g.font = `700 ${Math.max(13, unit * 2.6)}px 'Stele Text', 'Noto Serif KR', serif`;
 					g.textAlign = 'center';
 					g.fillText(now.ko ? REALMS[r].ko : REALMS[r].en, sx(c[0]), sy(c[1]) + unit * 5);
 					g.globalAlpha = 1;
@@ -160,7 +160,7 @@
 				g.shadowBlur = 0;
 				if (told > 0.05 && !emo) {
 					g.globalAlpha = alpha * Math.min(1, told * 3);
-					g.font = `600 ${Math.max(11, unit * 1.7)}px 'Newsreader', 'Noto Serif KR', serif`;
+					g.font = `600 ${Math.max(11, unit * 1.7)}px 'Newsreader', 'Stele Text', 'Noto Serif KR', serif`;
 					g.textAlign = 'center';
 					g.fillText(now.ko ? e.ko : e.en, x, y + unit * 4.4);
 				}
@@ -346,13 +346,13 @@
 		bottom: 15vh;
 		margin: 0;
 		text-align: center;
-		font: 900 clamp(2.2rem, 8vw, 6rem) / 1 'Playfair Display', 'Noto Serif KR', serif;
+		font: 900 clamp(2.2rem, 8vw, 6rem) / 1 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 		color: #ffe9b0;
 		text-shadow: 0 0 0.6em rgba(255, 200, 90, 0.5);
 		small {
 			display: block;
 			margin-top: 0.7em;
-			font: 600 0.22em/1 'Inter', 'Noto Serif KR', sans-serif;
+			font: 600 0.22em/1 'Inter', 'Stele Text', 'Noto Serif KR', sans-serif;
 			letter-spacing: 0.5em;
 			color: #f4efe2;
 		}

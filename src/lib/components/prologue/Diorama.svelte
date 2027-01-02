@@ -92,7 +92,7 @@
 		right: 0;
 		margin: 0;
 		text-align: center;
-		font: 900 clamp(2.4rem, 8vw, 6rem) / 1 'Playfair Display', 'Noto Serif KR', serif;
+		font: 900 clamp(2.4rem, 8vw, 6rem) / 1 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 		color: #fff8e8;
 		text-shadow:
 			0 0 0.3em rgba(0, 0, 0, 0.7),
@@ -100,7 +100,7 @@
 		small {
 			display: block;
 			margin-top: 0.4em;
-			font: 700 0.3em/1 'Noto Serif KR', serif;
+			font: 700 0.3em/1 'Stele Text', 'Noto Serif KR', serif;
 			letter-spacing: 0.4em;
 			color: var(--c);
 			filter: brightness(1.5);
@@ -122,13 +122,13 @@
 		bottom: 13vh;
 		margin: 0;
 		text-align: center;
-		font: 900 clamp(2rem, 6.5vw, 5.4rem) / 1 'Playfair Display', 'Noto Serif KR', serif;
+		font: 900 clamp(2rem, 6.5vw, 5.4rem) / 1 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 		color: #ffe9b0;
 		text-shadow: 0 0 0.6em rgba(255, 190, 80, 0.55);
 		small {
 			display: block;
 			margin-top: 0.7em;
-			font: 600 0.22em/1 'Noto Serif KR', 'Inter', sans-serif;
+			font: 600 0.22em/1 'Stele Text', 'Noto Serif KR', 'Inter', sans-serif;
 			letter-spacing: 0.5em;
 			color: #f4efe2;
 		}

@@ -15,7 +15,7 @@ It says which of three things happened, in English and Korean, and gives the way
 | The device is offline | 不通 불통 | The road is cut. |
 | The page failed (anything else) | 誤 오 | Something went wrong on our side. |
 
-The marks are cut in Stele, as Korean hanja are (see [Stele](../art/stele-font.md)).
+The marks are cut in Stele, as all hanja are (see [Stele](../art/stele-font.md)).
 
 **RECORD:** the 404's note cites the Samguk Sagi, whose geography ends (book 37) with a list headed 三國有名未詳地分: places of the three kingdoms whose names remain but whose ground is unknown. The page gives no count of them, because none was checked. 不通 and 誤 are plain words, not quotations.
 
