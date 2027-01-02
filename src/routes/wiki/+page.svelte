@@ -108,6 +108,9 @@
 		type WikiSortId
 	} from '$lib/wiki';
 
+	/** The name that rises behind a portrait: hanja only, and short enough to stand in one column. */
+	const cardName = (hanja: string | undefined) => (hanja && /^\p{Script=Han}{1,5}$/u.test(hanja) ? hanja : undefined);
+
 	const WIDE_THUMB_KIND = new Set<string>([
 		...WIKI_WIDE_THUMB_KINDS,
 		'sword',
@@ -128,6 +131,7 @@
 	import { chartsForWikiEntry } from '$lib/components/diagrams/wikiCharts';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { storyImg } from '$lib/img';
+	import { cardLight } from '$lib/cardLight';
 	import GodIdCard from '$lib/components/GodIdCard.svelte';
 	import { godCardOf } from '$lib/godRanks';
 	import { ui } from '$lib/uiLang';
@@ -1050,7 +1054,7 @@
 	<SiteNavSpace />
 	<WikiLibrary bind:kind bind:sub bind:q onKind={onKindChange} onSub={onSubChange} />
 
-	<section class="browse" aria-label="Wiki results">
+	<section class="browse" aria-label="Wiki results" {@attach cardLight}>
 		<div class="browse-main">
 		<div class="filters">
 			{#if showKingdomFilter}
@@ -1834,7 +1838,12 @@
 											{/if}
 										</span>
 									{:else}
-										<span class={['avatar', { silhouette: isPlaceholderArt(art), seal: !!p.seal }]} aria-hidden="true">
+										<span
+											class={['avatar', { silhouette: isPlaceholderArt(art), seal: !!p.seal }]}
+											data-hanja={compressed && isPortraitCard ? cardName(cardHanja) : undefined}
+											style:--n={cardHanja?.length}
+											aria-hidden="true"
+										>
 											{#if art}
 												<img
 													{...storyImg(art, {
@@ -3031,8 +3040,91 @@
 		}
 	}
 
+	/* A portrait tile is a small lit stage. At rest one light falls behind the head and the corners go
+	   dark. Under the pointer ($lib/cardLight) or the keyboard's focus the light wakes and leans toward the
+	   hand, the figure steps forward from its feet, and the name stands behind it in hanja, cut in Stele.
+	   Only transform and opacity move. */
+
+	.grid.dense .card.card-dense.card-character .avatar:not(.model-avatar) {
+		container-type: size;
+		--wall: color-mix(in srgb, var(--k) 78%, var(--bg));
+		background:
+			radial-gradient(95% 72% at 50% 30%, transparent 30%, rgb(6 5 4 / 0.34) 100%),
+			radial-gradient(70% 48% at 50% 26%, rgb(255 244 222 / 0.16), transparent 100%),
+			var(--wall);
+		&::before,
+		&::after {
+			position: absolute;
+			pointer-events: none;
+			opacity: 0;
+			transition:
+				opacity 320ms var(--ease-out),
+				transform 420ms var(--ease-out);
+		}
+		&::before {
+			content: '';
+			inset: -30%;
+			background: radial-gradient(38% 32% at 50% 42%, rgb(255 240 210 / 0.55), rgb(255 240 210 / 0.16) 55%, transparent 100%);
+			transform: translate3d(calc(var(--lx, 0) * 12%), calc(var(--ly, 0) * 9%), 0);
+		}
+		&[data-hanja]::after {
+			content: attr(data-hanja);
+			top: 3cqh;
+			left: 4cqw;
+			writing-mode: vertical-rl;
+			font-family: 'Stele Text', serif;
+			font-size: min(44cqw, calc(56cqh / var(--n, 2)));
+			font-weight: 700;
+			line-height: 1;
+			letter-spacing: 0;
+			color: rgb(255 248 232 / 0.9);
+			transform: translate3d(calc(var(--lx, 0) * -3px), 10px, 0);
+		}
+		& img {
+			position: relative;
+			z-index: 1;
+			transform-origin: 50% 100%;
+			transform: translate3d(calc(var(--lx, 0) * 3px), 0, 0) scale(var(--art-scale, 1));
+			transition: transform 420ms var(--ease-out);
+		}
+	}
+
+	/* The spoiler eye and the years of a reign keep their corner. */
+	.grid.dense .card.card-dense.card-character {
+		&:has(.spoiler-mark) .avatar[data-hanja]::after,
+		&:has(.reign-years) .avatar[data-hanja]::after {
+			top: 2.1rem;
+		}
+		&:has(.spoiler-mark):has(.reign-years) .avatar[data-hanja]::after {
+			top: 3.6rem;
+		}
+	}
+
 	.card.card-org {
 		align-items: flex-start;
+	}
+
+	@mixin lit {
+		--art-scale: 1.07;
+		& .avatar::before {
+			opacity: 1;
+		}
+		& .avatar[data-name='on']::after {
+			opacity: 1;
+			transform: translate3d(calc(var(--lx, 0) * -3px), calc(var(--ly, 0) * -2px), 0);
+		}
+	}
+	.grid.dense .card.card-dense.card-character {
+		&:focus-visible,
+		&:active {
+			@include lit;
+		}
+		/* A finger has no hover, and a tap would leave one behind. */
+		@media (hover: hover) {
+			&:hover {
+				@include lit;
+			}
+		}
 	}
 
 	.card:hover {
@@ -3983,6 +4075,15 @@
 		.card .avatar img,
 		.card .showcase img {
 			transform: none;
+		}
+		/* The light and the name still answer, without moving. */
+		.grid.dense .card.card-dense.card-character .avatar:not(.model-avatar) {
+			&::before,
+			&::after,
+			& img {
+				transform: none;
+				transition: none;
+			}
 		}
 	}
 
