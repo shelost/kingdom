@@ -703,7 +703,7 @@
 		width: 1.15rem;
 		height: 1.15rem;
 		border-radius: 3px;
-		font-family: 'Yuji Boku', 'LXGW WenKai TC', 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Yuji Boku', 'LXGW WenKai TC', 'Noto Serif KR', serif;
 		font-size: 0.8rem;
 		font-weight: 700;
 		line-height: 1;
@@ -863,7 +863,7 @@
 		&.zh, &.ja {
 			/* Tang / Yamato native speech, and its transcription */
 			margin-top: 0.12rem;
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 			letter-spacing: 0.06em;
 			line-height: 1.42;
 			color: color-mix(in srgb, var(--chip) 38%, var(--fg-dim));

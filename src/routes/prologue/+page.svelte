@@ -258,7 +258,7 @@
 		max-width: 1180px;
 		margin: 0 auto;
 		padding: 0 1.2rem 5rem;
-		font-family: 'Newsreader', 'Noto Serif KR', serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 	}
 	header {
 		padding-bottom: 1.6rem;
@@ -272,7 +272,7 @@
 	}
 	h1 {
 		margin: 0;
-		font: 900 clamp(2.2rem, 6vw, 4.2rem) / 1.02 'Playfair Display', 'Noto Serif KR', serif;
+		font: 900 clamp(2.2rem, 6vw, 4.2rem) / 1.02 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 		letter-spacing: -0.02em;
 		text-wrap: balance;
 	}
@@ -377,7 +377,7 @@
 		opacity: 0.6;
 	}
 	strong {
-		font: 700 1.45rem/1.1 'Playfair Display', 'Noto Serif KR', serif;
+		font: 700 1.45rem/1.1 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 	}
 	.blurb {
 		grid-column: 1 / -1;
@@ -408,7 +408,7 @@
 		margin-top: 4.5rem;
 		h2 {
 			margin: 0;
-			font: 900 2rem/1 'Playfair Display', 'Noto Serif KR', serif;
+			font: 900 2rem/1 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 		}
 		ol {
 			list-style: none;
@@ -432,10 +432,10 @@
 			margin-bottom: 0.3rem;
 		}
 		.word {
-			font: 900 1.7rem/1 'Playfair Display', 'Noto Serif KR', serif;
+			font: 900 1.7rem/1 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 			i {
 				margin-left: 0.4em;
-				font: 600 0.6em 'Noto Serif KR', serif;
+				font: 600 0.6em 'Stele Text', 'Noto Serif KR', serif;
 				color: var(--c);
 			}
 		}

@@ -618,7 +618,7 @@
 			color: var(--plate-fg-quiet);
 		}
 		&.zh, &.ja {
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 			letter-spacing: 0.05em;
 			color: color-mix(in srgb, var(--k) 42%, var(--plate-fg));
 		}

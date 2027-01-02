@@ -1098,7 +1098,7 @@
 		margin: 0.3rem 0 0;
 		display: flex;
 		gap: 0.7rem;
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		& .hanja {
 			color: var(--k);
 			font-weight: 900;

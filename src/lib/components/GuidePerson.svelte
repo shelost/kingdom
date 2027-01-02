@@ -115,7 +115,7 @@
 	}
 
 	.initial {
-		font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 		font-size: 1.3rem;
 		color: #fff;
 	}
@@ -128,7 +128,7 @@
 	}
 
 	.name {
-		font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 		font-size: 1.02rem;
 		font-weight: 600;
 		line-height: 1.2;
@@ -145,7 +145,7 @@
 
 	.hanja {
 		margin-left: 0.35em;
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		color: rgba(255, 255, 255, 0.4);
 	}
 

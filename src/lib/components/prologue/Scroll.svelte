@@ -160,7 +160,7 @@
 			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),
 			linear-gradient(#efe4cb, #e6d8b9);
 		color: #18130f;
-		font-family: 'Newsreader', 'Noto Serif KR', serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 	}
 	canvas,
 	.mood {
@@ -238,7 +238,7 @@
 				height: 100%;
 			}
 			text {
-				font: 900 5px 'Noto Serif KR', serif;
+				font: 900 5px 'Stele Text', 'Noto Serif KR', serif;
 				text-anchor: middle;
 				fill: #18130f;
 			}
@@ -251,7 +251,7 @@
 		bottom: 12%;
 		margin: 0;
 		writing-mode: vertical-rl;
-		font: 400 clamp(1.5rem, 4.6vmin, 2.9rem) / 1.25 'Nanum Brush Script', 'Noto Serif KR', serif;
+		font: 400 clamp(1.5rem, 4.6vmin, 2.9rem) / 1.25 'Nanum Brush Script', 'Stele Text', 'Noto Serif KR', serif;
 		letter-spacing: 0.04em;
 		max-width: 22%;
 	}
@@ -272,7 +272,7 @@
 		writing-mode: vertical-rl;
 		background: #b3261a;
 		color: #f6ead0;
-		font: 400 clamp(0.9rem, 2.6vmin, 1.6rem) / 1 'Yuji Boku', 'Noto Serif KR', serif;
+		font: 400 clamp(0.9rem, 2.6vmin, 1.6rem) / 1 'Stele Text', 'Yuji Boku', 'Noto Serif KR', serif;
 		border-radius: 3px;
 		mix-blend-mode: multiply;
 		box-shadow: inset 0 0 0 2px #b3261a, inset 0 0 0 3px rgba(246, 234, 208, 0.7);

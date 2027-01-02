@@ -310,7 +310,7 @@
 		border-radius: 5px;
 		background: var(--seal);
 		color: #fbefe0;
-		font-family: 'LXGW WenKai TC', 'Noto Serif TC', serif;
+		font-family: 'Stele Text', 'LXGW WenKai TC', 'Noto Serif TC', serif;
 		font-size: 1.25rem;
 		line-height: 1;
 		box-shadow: inset 0 0 0 2px rgb(255 240 220 / 0.25);

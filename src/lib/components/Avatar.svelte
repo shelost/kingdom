@@ -138,7 +138,7 @@
 		font-weight: 700;
 		color: #fff;
 		&.seal {
-			font-family: 'LXGW WenKai TC', 'Nanum Brush Script', serif;
+			font-family: 'Stele Text', 'LXGW WenKai TC', 'Nanum Brush Script', serif;
 		}
 		&.long {
 			font-size: calc(var(--size) * 0.28);

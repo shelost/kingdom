@@ -59,7 +59,7 @@
 		width: 1.75rem;
 		height: 1.75rem;
 		border-radius: 3px;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1.12rem;
 		font-weight: 900;
 		line-height: 1;

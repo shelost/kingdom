@@ -188,7 +188,7 @@
 	}
 
 	.han {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.58em;
 		font-weight: 600;
 		letter-spacing: 0.01em;
@@ -197,7 +197,7 @@
 	}
 
 	.main {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1.05em;
 		font-weight: 700;
 		letter-spacing: 0.01em;
@@ -222,7 +222,7 @@
 
 	.han.sub,
 	.subline {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.72em;
 		font-weight: 600;
 		letter-spacing: 0;
@@ -404,7 +404,7 @@
 		letter-spacing: 0;
 		opacity: 0.9;
 		& b {
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 			font-weight: 700;
 		}
 	}
@@ -486,7 +486,7 @@
 	/** 이승, 저승 and the Western Heavens: the largest names on the map, one line each. */
 
 	.realm .main {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 2.2em;
 		font-weight: 800;
 		letter-spacing: -0.01em;

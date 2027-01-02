@@ -192,7 +192,7 @@
 	}
 
 	.kind {
-		font-family: 'Noto Sans KR', var(--ui);
+		font-family: 'Stele Text', 'Noto Sans KR', var(--ui);
 		font-size: 0.66rem;
 		font-weight: 700;
 		letter-spacing: 0.04em;
@@ -320,7 +320,7 @@
 	}
 
 	.modern {
-		font-family: 'Noto Sans KR', var(--ui);
+		font-family: 'Stele Text', 'Noto Sans KR', var(--ui);
 		font-size: 0.74rem;
 		font-weight: 500;
 		color: var(--sumi-dim);

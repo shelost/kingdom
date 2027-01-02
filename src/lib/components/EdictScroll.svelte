@@ -174,7 +174,7 @@
 
 	.heading {
 		writing-mode: vertical-rl;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.82rem;
 		font-weight: 700;
 		letter-spacing: 0.3em;

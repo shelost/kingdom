@@ -45,7 +45,7 @@
 		place-items: center;
 		box-sizing: content-box;
 		padding: 0.28em;
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		font-size: 0.82rem;
 		font-weight: 900;
 		line-height: 1;

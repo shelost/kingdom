@@ -147,7 +147,7 @@
 		width: 2.5rem;
 		height: 2.5rem;
 		border-radius: 50%;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-weight: 800;
 		color: var(--hanji);
 		background: var(--sumi);

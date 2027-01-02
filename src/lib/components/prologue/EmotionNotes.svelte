@@ -53,7 +53,7 @@
 		--dim: rgba(251, 246, 234, 0.72);
 		--shade: rgba(0, 0, 0, 0.85);
 		color: var(--ink);
-		font-family: 'Newsreader', 'Noto Serif KR', serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 		text-shadow:
 			0 0 0.6em var(--shade),
 			0 0 1.6em var(--shade);
@@ -68,7 +68,7 @@
 		right: 3vw;
 		top: 50%;
 		translate: 0 -55%;
-		font: 900 min(62vh, 44vw) / 1 'Noto Serif KR', serif;
+		font: 900 min(62vh, 44vw) / 1 'Stele Text', 'Noto Serif KR', serif;
 		color: var(--c);
 		text-shadow: none;
 	}
@@ -88,7 +88,7 @@
 	h2 {
 		margin: 0.1em 0 0;
 		transform-origin: left center;
-		font: 900 clamp(3rem, 11vw, 8.5rem) / 0.95 'Playfair Display', 'Noto Serif KR', serif;
+		font: 900 clamp(3rem, 11vw, 8.5rem) / 0.95 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 		letter-spacing: -0.02em;
 		i {
 			color: var(--c);

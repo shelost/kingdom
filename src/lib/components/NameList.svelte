@@ -252,7 +252,7 @@
 	}
 	/* Tang and Yamato hanja keep the printed face (docs/brain/art/stele-font.md). */
 	.hanja.foreign {
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 	}
 	.big {
 		font-size: 1.5rem;

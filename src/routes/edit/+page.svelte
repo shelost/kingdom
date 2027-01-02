@@ -356,7 +356,7 @@
 	}
 
 	:global(.editable.ch-hanja) {
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		font-weight: 900;
 		font-size: 1rem;
 		padding: 2px 4px;

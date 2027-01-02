@@ -1,15 +1,17 @@
 ---
-title: Stele, the face for Korean hanja
+title: Stele, the face for hanja
 korean: 비석체
-eyebrow: Square, round-cornered, older than kaishu; Tang and Yamato write differently
+eyebrow: Square, round-cornered, older than kaishu; every hanja on the site
 order: 4
 ---
 
-**CANON** (Heewon, 2026-12-11). Hanja written by Koreans are set in **Stele**, a face we made for the chronicle. Heewon chose its look step by step and named it.
+**CANON** (Heewon, 2026-12-11). **Stele** is a face we made for the chronicle's hanja. Heewon chose its look step by step and named it.
+
+**CANON** (Heewon, 2027-01-02). "use stele font for all hanja and korean", then "actually only hanja" and "keep korean fonts as is currently". So **every hanja on the site is in Stele**, Tang and Yamato included, in names, records, dialogue, labels and the brush cards. Hangul, kana and Latin keep the faces they had.
 
 ## Why
 
-Korean, Tang and Yamato writing all use hanja, and in a common printed face they look the same. Stele gives the Samhan their own hand, the way their own dress and crowns do. It looks back to the **Gwanggaeto stele** (414): square characters that fill their boxes, older than regular script (kaishu) but not seal script, with even strokes and corners worn round by the chisel and the weather.
+In a common printed face the hanja could be any book's. Stele gives the chronicle its own hand. It looks back to the **Gwanggaeto stele** (414): square characters that fill their boxes, older than regular script (kaishu) but not seal script, with even strokes and corners worn round by the chisel and the weather.
 
 - The Gwanggaeto stele and its square hand are **RECORD** (the stone at Ji'an, Jilin).
 - Stele the font is **INVENTION**: a modern face in the spirit of that hand. It is not a tracing of the stone.
@@ -23,15 +25,16 @@ Korean, Tang and Yamato writing all use hanja, and in a common printed face they
 
 ## Where it shows
 
-The variable `--stele` in `src/app.scss` is `'Stele', 'Noto Serif KR', serif`. Stele holds only hanja, so Hangul and Latin in the same line fall through to Noto Serif KR. It is used for:
+Stele holds only hanja, and its files are limited to them (`unicode-range`), so it can stand first in any stack: Hangul, kana and Latin in the same line fall through to the face behind it.
 
-- record quotes from Korean books and stones (`RecordQuote`, through `--record-face` on `RecordOriginal`), and the Imsin oath stone;
-- part and division titles;
-- hanja on person cards from the Samhan, god cards, term cards and hanja name glosses.
+There are two families of the same drawings:
+
+- **`Stele Text`** is for running text and labels. It stands before the first Korean or Chinese face in the site's stacks (`--brush`, `--serif`, `--sans`, `--ui`, `--display-ko` in `src/app.scss`, and the stacks written out in components). It has two weights: SemiBold for text set at 100 to 599, Bold for 600 to 900. Its files are small, about a hundred characters each and the commonest first, so a page with a few names loads little.
+- **`Stele`** (`--stele`) is Bold in seven large files, for calligraphy and big settings: record quotes, part titles, person, god and term cards, and the glyphs that write themselves stroke by stroke (`BrushGlyphs`).
+
+**When you write a new font stack, put `'Stele Text'` before the first Korean or Chinese face.** Left as they are: the `/font` page's comparisons, the prints on `/stage`, and writing painted into 3D models and canvases.
 
 The page `/font` shows it: a specimen, a tester, the four sources side by side and every character.
-
-**Tang and Yamato keep their own faces.** Chinese and Japanese records, and Tang and Yamato person cards, stay in the printed face (Noto Serif KR). The brush faces (Yuji Boku, LXGW WenKai) stay where they are.
 
 ## Nine weights
 
@@ -47,7 +50,9 @@ The page `/font` shows it: a specimen, a tester, the four sources side by side a
 
 ## How it is made
 
-`pnpm stele-font` (in `scripts/stele-font/`) rebuilds it. Run it after adding new hanja to the story; until then, new characters show in Noto Serif KR.
+`pnpm stele-font` (in `scripts/stele-font/`) rebuilds it all.
+
+**After adding new hanja to the story, run `node scripts/stele-font/add.mjs`.** It draws only the characters Stele lacks, puts them in one more file per weight and rebuilds Stele Text. Until then, new characters show in the face behind Stele. `share.test.ts` fails once ten wiki entries have hanja it lacks. `text.mjs` cuts Stele Text from outlines already drawn.
 
 - The build averages four open fonts for Bold: Stick, Shippori Antique B1, Kiwi Maru and Chiron GoRound TC. Each character is first stretched to fill its square. The other weights average only the fonts that have that weight.
 - The build then rounds the corners and wears the edge, and traces the outlines.

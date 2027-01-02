@@ -321,7 +321,7 @@
 	}
 
 	.initial {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-weight: 700;
 		text-anchor: middle;
 		fill: var(--fg-dim, #aaa);

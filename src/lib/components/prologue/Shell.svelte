@@ -193,7 +193,7 @@
 		width: min(46rem, 86vw);
 		margin: 0;
 		text-align: center;
-		font-family: 'Newsreader', 'Noto Serif KR', serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 		font-size: clamp(1.05rem, 2.1vw, 1.6rem);
 		line-height: 1.35;
 		font-weight: 500;

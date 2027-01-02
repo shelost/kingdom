@@ -285,7 +285,7 @@
 		text-align: left;
 		line-height: 1.15;
 		& b {
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 			font-size: 1em;
 			color: #fff8e6;
 		}

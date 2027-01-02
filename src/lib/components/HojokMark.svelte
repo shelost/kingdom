@@ -51,7 +51,7 @@
 		border-radius: 50%;
 		background: #000;
 		color: var(--c, #fff);
-		font-family: 'LXGW WenKai TC', 'Nanum Brush Script', serif;
+		font-family: 'Stele Text', 'LXGW WenKai TC', 'Nanum Brush Script', serif;
 		font-style: normal;
 		font-weight: 700;
 		font-size: 1.35em;

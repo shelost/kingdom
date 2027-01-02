@@ -101,7 +101,7 @@
 		inset: 0;
 		background: #000;
 		overflow: hidden;
-		font-family: 'Playfair Display', 'Noto Serif KR', serif;
+		font-family: 'Playfair Display', 'Stele Text', 'Noto Serif KR', serif;
 		color: #fbf6ea;
 	}
 	.plate {
@@ -141,7 +141,7 @@
 		margin: auto;
 		width: min(48rem, 84vw);
 		height: fit-content;
-		font: italic 500 clamp(1.5rem, 4.2vw, 3.2rem) / 1.25 'Newsreader', 'Noto Serif KR', serif;
+		font: italic 500 clamp(1.5rem, 4.2vw, 3.2rem) / 1.25 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 		text-wrap: balance;
 		text-shadow: 0 0 1em #000;
 	}
@@ -204,7 +204,7 @@
 		height: fit-content;
 		width: 84vw;
 		text-align: center;
-		font: italic 500 clamp(1.2rem, 3vw, 2.2rem) / 1.3 'Newsreader', 'Noto Serif KR', serif;
+		font: italic 500 clamp(1.2rem, 3vw, 2.2rem) / 1.3 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 	}
 	.line {
 		position: absolute;
@@ -212,7 +212,7 @@
 		bottom: 13vh;
 		width: min(40rem, 80vw);
 		margin: 0;
-		font: 500 clamp(1.15rem, 2.7vw, 2.1rem) / 1.25 'Newsreader', 'Noto Serif KR', serif;
+		font: 500 clamp(1.15rem, 2.7vw, 2.1rem) / 1.25 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 		text-wrap: balance;
 		text-shadow: 0 0 0.8em #000, 0 0 2em #000;
 	}
@@ -287,10 +287,10 @@
 		b {
 			color: inherit;
 			margin-top: 0.4rem;
-			font: 600 clamp(1rem, 2vw, 1.5rem) / 1.1 'Newsreader', 'Noto Serif KR', serif;
+			font: 600 clamp(1rem, 2vw, 1.5rem) / 1.1 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 		}
 		.role {
-			font: italic 400 clamp(0.8rem, 1.4vw, 1.05rem) / 1.2 'Newsreader', 'Noto Serif KR', serif;
+			font: italic 400 clamp(0.8rem, 1.4vw, 1.05rem) / 1.2 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 			opacity: 0.75;
 		}
 	}
@@ -303,7 +303,7 @@
 		margin: 0;
 		padding-left: 0.9rem;
 		border-left: 3px solid var(--c);
-		font: 500 clamp(0.95rem, 1.9vw, 1.4rem) / 1.32 'Newsreader', 'Noto Serif KR', serif;
+		font: 500 clamp(0.95rem, 1.9vw, 1.4rem) / 1.32 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 		text-shadow: 0 0 0.8em #000, 0 0 2em #000;
 	}
 	.say {
@@ -330,7 +330,7 @@
 		small {
 			display: block;
 			margin-top: 0.8em;
-			font: 600 0.2em/1 'Inter', 'Noto Serif KR', sans-serif;
+			font: 600 0.2em/1 'Inter', 'Stele Text', 'Noto Serif KR', sans-serif;
 			letter-spacing: 0.5em;
 			color: #fbf6ea;
 		}

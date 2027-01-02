@@ -50,7 +50,7 @@
 		--news-navy: #0b1b33;
 		margin: var(--widget-gap) 0 0.75rem;
 		overflow: hidden;
-		font-family: 'Helvetica Neue', Arial, 'Noto Sans KR', sans-serif;
+		font-family: 'Helvetica Neue', Arial, 'Stele Text', 'Noto Sans KR', sans-serif;
 		letter-spacing: normal;
 		border-radius: 0.5rem;
 		box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent);

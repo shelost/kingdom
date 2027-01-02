@@ -248,7 +248,7 @@
 		text-align: center;
 		color: rgba(255, 255, 255, 0.75);
 		& b {
-			font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+			font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 			font-size: 1.05rem;
 			font-weight: 600;
 			color: #fff;

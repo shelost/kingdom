@@ -101,7 +101,7 @@
 
 	h4 {
 		margin: 0;
-		font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 		font-size: 1.12rem;
 		font-weight: 600;
 		color: #fff;
@@ -139,7 +139,7 @@
 		background: rgba($parchment, 0.045);
 		box-shadow: inset 0 0 0 1px rgba($parchment, 0.18);
 		& ul {
-			font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+			font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 			font-size: 0.9rem;
 		}
 		& li::marker {

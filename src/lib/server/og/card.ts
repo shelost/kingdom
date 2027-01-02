@@ -59,8 +59,8 @@ const INK = '#0b0a09';
 const GOLD = '#d8b26a';
 const SERIF = 'Platypi, Noto Serif KR';
 const KOREAN = 'Noto Serif KR, Platypi';
-/** Stele comes in six files; satori takes one font per name, so each file has its own. */
-export const STELE_FILES = 6;
+/** Stele comes in seven files; satori takes one font per name, so each file has its own. */
+export const STELE_FILES = 7;
 const STELE = Array.from({ length: STELE_FILES }, (_, i) => `Stele ${i}`).join(', ');
 /** The printed face's hanja come in files too (`hanja.ts`); the route names them `Hanja 0`, `Hanja 1`, … */
 const PRINT = Array.from({ length: PRINT_FILES }, (_, i) => `Hanja ${i}`).join(', ');

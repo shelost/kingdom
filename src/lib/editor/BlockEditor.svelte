@@ -634,7 +634,7 @@
 
 	.glyph {
 		width: 4.2rem;
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		font-size: 2.2rem;
 		font-weight: 900;
 		border: none;

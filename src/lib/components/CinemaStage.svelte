@@ -1186,7 +1186,7 @@
 
 	.char-ko {
 		display: block;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.68rem;
 		color: color-mix(in srgb, var(--gold) 70%, var(--plate-fg));
 	}
@@ -1236,7 +1236,7 @@
 
 	.nar-ko {
 		margin-left: 0.5rem;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.8rem;
 		font-weight: 400;
 		color: var(--plate-fg-quiet);
@@ -1361,7 +1361,7 @@
 	}
 
 	.end-ko {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.78rem;
 		color: var(--plate-fg-quiet);
 	}
@@ -1442,7 +1442,7 @@
 
 	.cold-ko {
 		margin: 0.35rem 0 0;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: clamp(0.95rem, 1.8vw, 1.2rem);
 		color: var(--plate-fg);
 	}
