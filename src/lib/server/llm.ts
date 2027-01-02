@@ -5,8 +5,11 @@ export type Provider = { name: string; url: string; key: string; model: string }
 /** Statuses that mean "this key can't pay or isn't accepted": try the next provider. */
 export const FALL_THROUGH = [401, 402, 403, 429];
 
-/** OpenAI first; OpenRouter (same wire format) when OpenAI is out of credit or refuses the key. */
-export function providers(): Provider[] {
+/**
+ * OpenAI first; OpenRouter (same wire format) when OpenAI is out of credit or refuses the key.
+ * `openrouter` is the caller's own choice of model there, in place of the shared default.
+ */
+export function providers({ openrouter: chosen }: { openrouter?: string } = {}): Provider[] {
 	const list: Provider[] = [];
 	const openai = env.OPENAI_API_KEY?.trim();
 	if (openai)
@@ -22,7 +25,7 @@ export function providers(): Provider[] {
 			name: 'OpenRouter',
 			url: 'https://openrouter.ai/api/v1/chat/completions',
 			key: openrouter,
-			model: env.OPENROUTER_REWRITE_MODEL?.trim() || 'openai/gpt-4.1'
+			model: chosen || env.OPENROUTER_REWRITE_MODEL?.trim() || 'openai/gpt-4.1'
 		});
 	return list;
 }

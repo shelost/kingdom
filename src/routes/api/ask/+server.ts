@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { env } from '$env/dynamic/private';
 import { FALL_THROUGH, providers, type Provider } from '$lib/server/llm';
 import { rateLimiter } from '$lib/server/rateLimit';
 import { fromAnotherSite } from '$lib/server/guard';
@@ -18,8 +19,10 @@ const MAX_MESSAGES = 24;
 const MAX_CHARS = 4000;
 /** The whole conversation sent upstream; the oldest turns go first. */
 const MAX_HISTORY_CHARS = 12_000;
-/** An answer's length. The longest (prose and a widget or two) run to about half this. */
-const MAX_ANSWER_TOKENS = 1500;
+/** An answer's length, with the little thinking before it. The longest answers run to about a quarter of this. */
+const MAX_ANSWER_TOKENS = 3000;
+/** Half the price of gpt-4.1, and it thinks before its first word. OPENROUTER_GUIDE_MODEL overrides it. */
+const GUIDE_MODEL = 'openai/gpt-6.1-terra';
 /** The page address: enough for any real one, and no room for a prompt of its own. */
 const MAX_PAGE_CHARS = 300;
 /** What the local search reads of the question. */
@@ -60,6 +63,8 @@ async function openUpstream(list: Provider[], messages: ChatMessage[], mayLook: 
 				stream: true,
 				stream_options: { include_usage: true },
 				max_tokens: MAX_ANSWER_TOKENS,
+				/* OpenRouter's own fields: a little thought first, and what the answer cost. */
+				...(p.name === 'OpenRouter' ? { reasoning: { effort: 'low' }, usage: { include: true } } : {}),
 				tools: [LOOK_UP],
 				tool_choice: mayLook ? 'auto' : 'none'
 			})
@@ -71,7 +76,7 @@ async function openUpstream(list: Provider[], messages: ChatMessage[], mayLook: 
 	return { error: `Ask failed. ${failures.join(' · ')}` };
 }
 
-type Usage = { prompt_tokens?: number; completion_tokens?: number; prompt_tokens_details?: { cached_tokens?: number } };
+type Usage = { cost?: number; prompt_tokens?: number; completion_tokens?: number; prompt_tokens_details?: { cached_tokens?: number } };
 type Delta = { content?: string | null; tool_calls?: { index: number; id?: string; function?: { name?: string; arguments?: string } }[] };
 
 /** OpenAI/OpenRouter SSE deltas → `{text}` frames on our stream. Returns the searches the model asked for. */
@@ -158,7 +163,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	let total = messages.reduce((n, m) => n + m.content.length, 0);
 	while (messages.length > 1 && total > MAX_HISTORY_CHARS) total -= messages.shift()!.content.length;
 
-	const list = providers();
+	const list = providers({ openrouter: env.OPENROUTER_GUIDE_MODEL?.trim() || GUIDE_MODEL });
 	if (!list.length) {
 		console.error('The guide has no key: set OPENAI_API_KEY or OPENROUTER_API_KEY');
 		error(503, body.lang === 'ko' ? `${GUIDE.name.ko}는 아직 대답할 수 없어요.` : `${GUIDE.name.en} can't answer yet.`);
@@ -208,6 +213,7 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 							in: usage?.prompt_tokens,
 							cached: usage?.prompt_tokens_details?.cached_tokens,
 							out: usage?.completion_tokens,
+							cost: usage?.cost,
 							ms: Date.now() - t0
 						})
 					);
