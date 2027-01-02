@@ -3801,5 +3801,49 @@
 	"jachungbi-sows-the-five-grains-01": {
 		"job": "47c90103-a9f3-4902-9f76-2ca9764bc024/1",
 		"made": "2026-12-29"
+	},
+	"gusamsin-and-the-black-flower-01": {
+		"job": "1b4434e2-f51a-4ed0-8d66-5d926ec6831e/1",
+		"made": "2026-12-29"
+	},
+	"sulmun-makes-the-island-01": {
+		"job": "4466c597-3c07-45d6-8902-ecf7939c75db/0",
+		"made": "2026-12-29"
+	},
+	"jeonggyun-waits-on-the-peak-01": {
+		"job": "19687b88-6807-4b42-8291-2bcb30a7357b/1",
+		"made": "2026-12-29"
+	},
+	"taripa-takes-the-red-coat-01": {
+		"job": "c7f13d33-5cc1-4f21-91a5-9604b8a293f9/1",
+		"made": "2026-12-29"
+	},
+	"socheonguk-brings-home-the-ox-01": {
+		"job": "c167f415-8f33-47b0-9831-b8d8cf55ca43/2",
+		"made": "2026-12-29"
+	},
+	"bekjuto-comes-ashore-01": {
+		"job": "beece800-eaf6-4ba4-893f-c9a619999832/3",
+		"made": "2026-12-29"
+	},
+	"gamunjang-at-the-beggars-feast-01": {
+		"job": "3be2ed3f-49ac-4c84-9f96-74ceb920ebc0/3",
+		"made": "2026-12-29"
+	},
+	"haewonmek-falls-from-the-sun-01": {
+		"job": "54c42538-5787-4a1f-9b45-14ad85fe2a93/1",
+		"made": "2026-12-29"
+	},
+	"the-red-rabbit-01": {
+		"job": "44562499-e022-410e-94df-8de99a635873/0",
+		"made": "2026-12-29"
+	},
+	"sara-walks-the-flower-rows-01": {
+		"job": "d3904fa5-5f75-41de-b8e4-653364c469c4/2",
+		"made": "2026-12-29"
+	},
+	"hwanung-under-the-sacred-tree-01": {
+		"job": "74846c0a-5a69-49ed-a39a-309fd91f3b92/2",
+		"made": "2026-12-29"
 	}
 }

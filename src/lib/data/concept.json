@@ -19499,5 +19499,280 @@
 		"local": "/concept/alex-ross/jachungbi-sows-the-five-grains-01.jpg",
 		"ratio": 1.5,
 		"model": "Midjourney V9"
+	},
+	{
+		"id": "gusamsin-and-the-black-flower-01",
+		"title": "Gusamsin and the black flower",
+		"kind": "character",
+		"subject": "White-haired Gusamsin looks down at the flower that blackened in her hands and made her the keeper of the children who die",
+		"person": "yongnyeo",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"yongnyeo"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/1b4434e2-f51a-4ed0-8d66-5d926ec6831e/0_1.png",
+		"local": "/concept/alex-ross/gusamsin-and-the-black-flower-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sulmun-makes-the-island-01",
+		"title": "Sulmun makes the island",
+		"kind": "character",
+		"subject": "Head in the clouds and feet in the sea, Sulmun tips black earth out of her skirt and it smokes up into an island",
+		"person": "sulmun",
+		"era": "primordial",
+		"sub": "opening",
+		"themes": [
+			"gods",
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"sulmun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/4466c597-3c07-45d6-8902-ecf7939c75db/0_0.png",
+		"local": "/concept/alex-ross/sulmun-makes-the-island-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jeonggyun-waits-on-the-peak-01",
+		"title": "The Lady of the Right View waits",
+		"kind": "character",
+		"subject": "Chin on her hand, the lady of the mountain sits on the top of her own peak and watches one cloud come closer",
+		"person": "jeonggyeon",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods",
+			"love"
+		],
+		"nations": [
+			"gaya"
+		],
+		"people": [
+			"jeonggyeon"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/19687b88-6807-4b42-8291-2bcb30a7357b/0_1.png",
+		"local": "/concept/alex-ross/jeonggyun-waits-on-the-peak-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "taripa-takes-the-red-coat-01",
+		"title": "Taripa takes the red coat",
+		"kind": "scene",
+		"subject": "On the river of the dead, Taripa holds up the coat she has taken from the newly dead, and Hyuniong waits to hang it on the tree",
+		"person": "taripa",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"taripa",
+			"hyuniong"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c7f13d33-5cc1-4f21-91a5-9604b8a293f9/0_1.png",
+		"local": "/concept/alex-ross/taripa-takes-the-red-coat-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "socheonguk-brings-home-the-ox-01",
+		"title": "Socheonguk and the ox",
+		"kind": "character",
+		"subject": "In the snow under a red sun, the hunter god stands with his bow beside the black ox he should never have eaten",
+		"person": "socheonguk",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"family"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"socheonguk"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c167f415-8f33-47b0-9831-b8d8cf55ca43/0_2.png",
+		"local": "/concept/alex-ross/socheonguk-brings-home-the-ox-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bekjuto-comes-ashore-01",
+		"title": "Bekjuto comes ashore",
+		"kind": "character",
+		"subject": "Bekjuto steps out of her boat onto Tamla at sunrise with a sack of seed grain in her hand",
+		"person": "baekjuto",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"founding",
+			"sea"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"baekjuto"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/beece800-eaf6-4ba4-893f-c9a619999832/0_3.png",
+		"local": "/concept/alex-ross/bekjuto-comes-ashore-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gamunjang-at-the-beggars-feast-01",
+		"title": "Gamunjang at the beggars’ feast",
+		"kind": "character",
+		"subject": "Gamunjang puts a cup into the hands of a blind old beggar who does not know yet that she is his daughter",
+		"person": "gameunjang",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"family"
+		],
+		"nations": [
+			"tamla"
+		],
+		"people": [
+			"gameunjang"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/3be2ed3f-49ac-4c84-9f96-74ceb920ebc0/0_3.png",
+		"local": "/concept/alex-ross/gamunjang-at-the-beggars-feast-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "haewonmek-falls-from-the-sun-01",
+		"title": "Haewonmek falls from the sun",
+		"kind": "character",
+		"subject": "The second sun falls out of the sky with a golden arrow in him, one hand still reaching back for the light",
+		"person": "haewonmek",
+		"era": "primordial",
+		"sub": "opening",
+		"episode": "Heaven–Earth King",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"haewonmek"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/54c42538-5787-4a1f-9b45-14ad85fe2a93/0_1.png",
+		"local": "/concept/alex-ross/haewonmek-falls-from-the-sun-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-red-rabbit-01",
+		"title": "The Rabbit King and the red rabbit",
+		"kind": "character",
+		"subject": "Sitting on a cloud in front of the evening moon, the old king tries to keep hold of an enormous red rabbit",
+		"person": "rabbitking",
+		"era": "folk",
+		"sub": "sky",
+		"themes": [
+			"gods"
+		],
+		"people": [
+			"rabbitking"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/44562499-e022-410e-94df-8de99a635873/0_0.png",
+		"local": "/concept/alex-ross/the-red-rabbit-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sara-walks-the-flower-rows-01",
+		"title": "Sara walks the flower rows",
+		"kind": "character",
+		"subject": "Under a red sky the lord of the Western Flower Field lets petals go from his hand, row after row in front of him",
+		"person": "saradoryeong",
+		"era": "folk",
+		"sub": "garden",
+		"themes": [
+			"gods",
+			"place"
+		],
+		"people": [
+			"saradoryeong"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/d3904fa5-5f75-41de-b8e4-653364c469c4/0_2.png",
+		"local": "/concept/alex-ross/sara-walks-the-flower-rows-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hwanung-under-the-sacred-tree-01",
+		"title": "Hwanung under the sacred tree",
+		"kind": "character",
+		"subject": "Bronze mirror, bells and dagger at his belt, Hwanung stands under the great tree on the mountain with his three thousand behind him",
+		"person": "hwanung",
+		"era": "primordial",
+		"sub": "hwanung",
+		"episode": "Dangun",
+		"themes": [
+			"gods",
+			"founding"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"hwanung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/74846c0a-5a69-49ed-a39a-309fd91f3b92/0_2.png",
+		"local": "/concept/alex-ross/hwanung-under-the-sacred-tree-01.jpg",
+		"ratio": 1.5,
+		"model": "Midjourney V9"
 	}
 ]
