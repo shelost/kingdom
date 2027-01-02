@@ -36,7 +36,7 @@ Kept as they are: **Ipjong** (the root is one syllable), and **Imjong, Suljong, 
 
 ## Groups list their members by name
 
-**CANON** (Heewon, 2026-12-16): founding circles show every member's name in a "Members by name" table (`GROUP_NAMES` in `personNames.ts`), with the source for each.
+**CANON** (Heewon, 2026-12-16): founding circles show every member's name in a "Members by name" table (`## Members` in the group's own file), with the source for each.
 
 - **Nine Headmen of Gaya** (九干): all nine names and Suro's later renaming are in the Garakgukgi (Samguk Yusa). RECORD (legend in a record). The old note that "the annal never writes who they were" was wrong.
 - **Six Kings of Gaya**: only Suro (Garakgukgi) and Ijinasi 伊珍阿豉 (Samguk Sagi, geography of Goryeong; aliases 內珍朱智, 惱窒朱日) have early sources. Aro, Malro, Byeokro and Goro come from clan genealogies or later lists: tagged **Late tradition**, never taught as record.
@@ -60,12 +60,13 @@ Royal houses lead every clan list (`compareWikiEntries`), and the royal Kim hous
 
 ## Two epithets at most
 
-**CANON** (Heewon, 2027-01-02: "too many epithets"). A profile shows two epithets or fewer, chosen in `src/lib/epithets.ts`:
+**CANON** (Heewon, 2027-01-02: "too many epithets"). A profile shows two epithets or fewer, chosen in the person's own file (`## Names`, the rows of kind `epithet`):
 
 1. one the story or the record really calls them (Bidam is *Second Blade of Samhan* because Yushin shouts it at Radiance);
 2. a second only if it says something the first does not.
 
-A shorter form of the same words, a translation, a place name, and a repeat of the title are not shown. None of them is deleted: they stay in `aliases` and `sobriquets` in `people.ts`, so search, links and the guide still find them, and a row marked `hidden` stays in the file unshown. The old list mixed the two jobs, words for matching text and words for the reader, which is how Bidam came to have six.
+A shorter form of the same words, a translation, a place name, and a repeat of the title are not shown. None of them is deleted: they stay in the file's `aliases`, or under `hidden: search` when a link on them would be wrong, so search and the guide still find them, and a row can stand unshown under `## Names not shown`. The old list mixed the two jobs, words for matching text and words for the reader, which is how Bidam came to have six.
+- `aliases` are for search and links. A person or god has no "Also known as" list: it brought the cut epithets back.
 
 ## Every name says where it comes from
 

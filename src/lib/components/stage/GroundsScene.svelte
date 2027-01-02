@@ -1474,7 +1474,7 @@
 		padding: 0.2rem 0.6rem;
 		border: 0;
 		border-radius: 999px;
-		font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Helvetica Neue', system-ui, sans-serif;
+		font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Stele Text', 'Apple SD Gothic Neo', 'Helvetica Neue', system-ui, sans-serif;
 		font-size: 0.68rem;
 		letter-spacing: -0.005em;
 		line-height: 1.2;

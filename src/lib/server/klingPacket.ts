@@ -19,6 +19,7 @@ import path from 'node:path';
 import { CONCEPT_ART, CONCEPT_BUCKET, type ConceptArt } from '$lib/concept';
 import { byId } from '$lib/people';
 import { PLACES } from '$lib/places';
+import { openNotes, rulesOf } from '$lib/server/wikiNotes';
 import { buildCanon, CANON } from '../../../scripts/visual-canon.mjs';
 
 import type { KlingPacket, KlingRatio, KlingRef, KlingFact, KlingBeat } from '$lib/kling';
@@ -40,26 +41,12 @@ const RATIO_NUM: Record<KlingRatio, number> = { '16:9': 16 / 9, '9:16': 9 / 16, 
 
 /* ---------- wiki notes and character rules ---------- */
 
-let noteIndex: Map<string, string> | null = null;
-/** id → path of its wiki note, over every shelf. */
-function notes(): Map<string, string> {
-	if (noteIndex) return noteIndex;
-	noteIndex = new Map();
-	const base = path.join(ROOT, 'docs/wiki');
-	for (const shelf of fs.readdirSync(base, { withFileTypes: true })) {
-		if (!shelf.isDirectory()) continue;
-		for (const f of fs.readdirSync(path.join(base, shelf.name))) {
-			if (f.endsWith('.md')) noteIndex.set(f.slice(0, -3), path.join(base, shelf.name, f));
-		}
-	}
-	return noteIndex;
-}
+let opened: ReturnType<typeof openNotes> | null = null;
 
 /** The lines of a wiki note a camera can use: its one-line tagline, realm, what it carries, temperament, and its hand rules. */
 function noteFacts(id: string): { lines: string[]; note?: string } {
-	const file = notes().get(id);
-	if (!file) return { lines: [] };
-	const md = fs.readFileSync(file, 'utf8').replace(/^---[\s\S]*?\n---\n/, '');
+	const md = (opened ??= openNotes()).noteOf(id).replace(/^---[\s\S]*?\n---\n/, '');
+	if (!md) return { lines: [] };
 	const lines: string[] = [];
 	const tagline = md
 		.split('\n## ')[0]
@@ -74,14 +61,12 @@ function noteFacts(id: string): { lines: string[]; note?: string } {
 	const rules = md.split(/\n## Rules\n/)[1]?.split(/\n## /)[0] ?? '';
 	for (const r of rules.split('\n').filter((l) => l.startsWith('- ')).slice(0, 4))
 		lines.push(`Rule: ${r.slice(2).replace(/;?\s*\[[^\]]*\]\([^)]*\)/g, '').trim()}`);
-	return { lines, note: path.relative(ROOT, file) };
+	return { lines, note: `/wiki?id=${encodeURIComponent(id)}` };
 }
 
-/** The weapon and steed headings of docs/characters/<id>.md, which a moving shot most often gets wrong. */
+/** The weapon and fighting lines of a character's drawing rules, which a moving shot most often gets wrong. */
 function ruleFacts(id: string): string[] {
-	const file = path.join(ROOT, 'docs/characters', `${id}.md`);
-	if (!fs.existsSync(file)) return [];
-	const md = fs.readFileSync(file, 'utf8');
+	const md = rulesOf(id);
 	const out: string[] = [];
 	for (const head of ['Weapon', 'How they fight']) {
 		const sec = md.split(`\n## ${head}\n`)[1]?.split(/\n## /)[0] ?? '';

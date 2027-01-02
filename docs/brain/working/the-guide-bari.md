@@ -11,7 +11,7 @@ order: 19
 
 - **This world's own part is three files.** `src/lib/guide.ts` (her name, picture, first words and sample questions), `src/lib/server/askVoice.ts` (how she speaks and what must hold in this world) and `src/lib/server/askSources.ts` (the only place that reads the wiki, notes and script). The search, the page and the corner panel know nothing about King for All.
 - **Her page is `/bari`.** `/momal` sends on to it. Saved chats keep their old storage names, so nobody loses one.
-- **A new note is hers without any step.** `askSources.ts` reads `docs/wiki`, `docs/brain`, `docs/characters` and the documents it lists; the next build has them.
+- **A new note is hers without any step.** `askSources.ts` reads every wiki entry's file, `docs/brain` and the documents it lists; the next build has them.
 
 ## What she keeps back
 

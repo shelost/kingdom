@@ -15,12 +15,13 @@ import { BRAIN_FILES } from '$lib/brainSource';
 import { splitHeader } from '$lib/brain';
 import { BONDS as FACTION_BONDS, FACTIONS } from '$lib/breaking/factions';
 import { THREADS, KINDS } from '$lib/callbacks';
+import SEARCH_WORDS from '$world/wiki/by/search';
 import { LEITMOTIFS, INSTRUMENT_LABELS, tempsOf } from '$lib/leitmotifs';
 import { OUTLINES } from '$lib/outlines';
 import { RHYMES, SCRIPTURE_TYPES, TITLE_TYPES } from '$lib/parallels';
 import { EPITHETS } from '$lib/epithets';
 import { PERSON_NAMES, originOf } from '$lib/personNames';
-import { KINGDOMS, byId, nameOf, type Person } from '$lib/people';
+import { KINGDOMS, PROFILES, byId, nameOf, type Person } from '$lib/people';
 import { TOPICS } from '$lib/research';
 import { SCENES } from '$lib/scenes';
 import { plainText } from '$lib/speech';
@@ -28,9 +29,8 @@ import { entryId, entrySlug, type Block, type Entry } from '$lib/story';
 import { chapters } from '$lib/storyFull';
 import { beautyIsEstimate, beautyOf, clanOf, kindOf, powerOf } from '$lib/wiki';
 import { cutMarkdown, type Passage } from '$lib/server/askLibrary';
+import { openNotes, rulesOf } from '$lib/server/wikiNotes';
 
-const WIKI_NOTES = import.meta.glob('/docs/wiki/**/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
-const CHARACTER_RULES = import.meta.glob('/docs/characters/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 const DOCS = import.meta.glob('/docs/{document,elements-in-the-story,living-world-catalogue,story-review,games,vision-plates}.md', {
 	query: '?raw',
 	import: 'default',
@@ -122,18 +122,15 @@ function profileExtras(p: Person): string[] {
 
 function wikiPassages(): Passage[] {
 	const out: Passage[] = [];
-	const rules = new Map(Object.entries(CHARACTER_RULES).map(([file, md]) => [file.split('/').pop()!.replace(/\.md$/, ''), md]));
-	for (const [file, raw] of Object.entries(WIKI_NOTES)) {
-		const { header, body } = splitHeader(raw);
-		const id = header.id;
-		const p = id ? byId.get(id) : undefined;
-		if (!p || file.endsWith('/README.md')) continue;
+	const notes = openNotes();
+	for (const p of PROFILES) {
+		const { body } = splitHeader(notes.noteOf(p.id));
 		const names = entryNames(p);
 		const title = `${nameOf(p)}${p.korean ? ` / ${p.korean}` : ''}${p.hanja ? ` / ${p.hanja}` : ''}`;
 		const base = {
 			shelf: 'wiki',
 			title,
-			find: [...names, p.arcKo, p.natureKo].filter(Boolean).join(' '),
+			find: [...names, ...(SEARCH_WORDS?.[p.id] ?? []), p.arcKo, p.natureKo].filter(Boolean).join(' '),
 			href: `/wiki?id=${encodeURIComponent(p.id)}`,
 			parent: `wiki:${p.id}`,
 			entry: p.id
@@ -145,7 +142,6 @@ function wikiPassages(): Passage[] {
 		for (const { heading, text } of cutMarkdown(body)) {
 			const [head, sub] = heading.split(' › ');
 			if (sub && PADDING.has(sub)) continue;
-			if (head === 'Drawing and fighting rules') continue;
 			const lines = openLinks(text);
 			if (!head) main.push(lines);
 			else if (head === 'Links') tail.push(`${sub}: ${lines.replace(/^- /gm, '').replace(/\n+/g, '; ')}`);
@@ -155,9 +151,9 @@ function wikiPassages(): Passage[] {
 		if (!main.some((l) => l.startsWith('What it is'))) main.push(...profileExtras(p));
 		out.push({ ...base, id: `wiki:${p.id}`, text: [...main, ...tail].join('\n') });
 
-		const rule = rules.get(p.id);
+		const rule = rulesOf(p.id);
 		if (rule) {
-			const parts = cutMarkdown(splitHeader(rule).body);
+			const parts = cutMarkdown(rule);
 			let buf = '';
 			let n = 0;
 			const put = () => {

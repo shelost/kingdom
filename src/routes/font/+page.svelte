@@ -61,7 +61,7 @@
 
 <svelte:head>
 	<title>Stele font · King for All</title>
-	<meta name="description" content="Stele (비석체), the chronicle's own face for Korean hanja: square, round-cornered, after the Gwanggaeto stele." />
+	<meta name="description" content="Stele (비석체), the chronicle's own face for hanja: square, round-cornered, after the Gwanggaeto stele." />
 	<link rel="stylesheet" href={SOURCE_HREF} />
 </svelte:head>
 
@@ -73,8 +73,8 @@
 			<h1>Stele</h1>
 			<p class="ko" lang="ko">비석체</p>
 			<p class="lede">
-				Our own face for hanja written by Koreans. Every character fills its square, strokes keep one weight inside a character, and corners wear round, the way they do on the
-				Gwanggaeto stele. Tang and Yamato writing stay in print, so a Samhan line never looks like theirs.
+				Our own face for hanja. Every character fills its square, strokes keep one weight inside a character, and corners wear round, the way they do on the
+				Gwanggaeto stele. Every hanja on the site is set in it.
 			</p>
 		</div>
 
@@ -108,7 +108,7 @@
 			<p class="row stele" style:font-size="{size}px">{text || ' '}</p>
 			<p class="row-label">Stele</p>
 			<p class="row print" style:font-size="{size}px">{text || ' '}</p>
-			<p class="row-label">Printed face, for Tang and Yamato writing</p>
+			<p class="row-label">Printed face, to compare</p>
 		</div>
 	</section>
 
@@ -214,9 +214,9 @@
 	<section class="block">
 		<h2>Where it is used</h2>
 		<ul class="uses">
-			<li>Quotes from Korean records and stones, such as the Samguk Sagi lines in <a href="{resolve('/read')}?ep=queen-sunduk">Queen Sunduk</a>, and the Imsin oath stone.</li>
-			<li>Part and division titles.</li>
-			<li>Hanja on Samhan person cards, god cards, term cards and name glosses.</li>
+			<li>Quotes from records and stones, such as the Samguk Sagi lines in <a href="{resolve('/read')}?ep=queen-sunduk">Queen Sunduk</a>, and the Imsin oath stone.</li>
+			<li>Names, titles and labels across the wiki, the story and the map.</li>
+			<li>Person, god, term and place cards, where the characters write themselves stroke by stroke.</li>
 		</ul>
 		<p class="note">
 			Stele is under the SIL Open Font License, like the four fonts it comes from: <a href="/fonts/stele/OFL.txt">licence and credits</a>. Why it exists and how it is

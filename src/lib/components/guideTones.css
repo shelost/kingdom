@@ -7,8 +7,8 @@
 	--guide-soft: rgba(240, 228, 203, 0.66);
 	--guide-quiet: rgba(240, 228, 203, 0.55);
 	--guide-line: rgba(240, 228, 203, 0.16);
-	--guide-voice: 'Newsreader', 'Noto Serif KR', Georgia, serif;
-	--guide-hand: 'Inter', 'Noto Sans KR', system-ui, sans-serif;
+	--guide-voice: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
+	--guide-hand: 'Inter', 'Stele Text', 'Noto Sans KR', system-ui, sans-serif;
 	color: var(--guide-cream);
 	font-family: var(--guide-hand);
 	color-scheme: dark;

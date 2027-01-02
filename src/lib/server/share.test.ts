@@ -1,10 +1,13 @@
+import printCss from '@fontsource/noto-serif-kr/700.css?raw';
 import { describe, expect, it } from 'vitest';
 import { SITE_ORIGIN } from '$lib/appInfo';
 import { outlineBySlug } from '$lib/outlines';
 import { PROFILES } from '$lib/people';
 import { EP_QUERY, episodeQueryId, episodes, resolveEpisodeIndex } from '$lib/reading.svelte';
 import { chapters } from '$lib/storyWithImages';
+import steleCss from '$lib/styles/stele-font.css?raw';
 import { cardLayout, wordsFit } from './og/card';
+import { hanjaDrawable } from './og/hanja';
 import { cardPlan, indexable, readHead, shareFor, sitemapPaths, sitemapXml, withShareTags } from './share';
 
 const at = (path: string) => new URL(path, 'https://www.kingforall.com');
@@ -94,11 +97,11 @@ describe('what a wiki profile says of itself', () => {
 		}
 	});
 
-	it('sets Samhan hanja in Stele and Tang hanja in the printed face', () => {
+	it('sets hanja in Stele, Samhan and Tang alike', () => {
 		const samhan = PROFILES.find((p) => p.kingdom === 'silla' && p.hanja)!;
 		const tang = PROFILES.find((p) => p.kingdom === 'tang' && p.hanja)!;
 		expect(cardPlan('wiki', samhan.id)?.hanjaFace).toBe('stele');
-		expect(cardPlan('wiki', tang.id)?.hanjaFace).toBe('print');
+		expect(cardPlan('wiki', tang.id)?.hanjaFace).toBe('stele');
 	});
 });
 
@@ -179,11 +182,17 @@ describe('the sitemap', () => {
 describe('hanja', () => {
 	it('never draws a box: a word the card’s faces cannot set is left off the card', () => {
 		expect(cardPlan('wiki', 'sudingfang')?.hanja).toBe('蘇定方');
-		// 霸 is the Chinese form; the printed face, a Korean one, holds only 覇
-		expect(outlineBySlug('chunchu')?.hanja).toContain('霸');
-		const spring = cardPlan('story', 'chunchu');
-		expect(spring?.title).toBeTruthy();
-		expect(spring?.hanja).toBeUndefined();
+		// 霸 is the Chinese form: the printed face, a Korean one, holds only 覇, and Stele holds both.
+		const spring = outlineBySlug('chunchu')?.hanja ?? '';
+		expect(spring).toContain('霸');
+		expect(hanjaDrawable(spring, printCss)).toBe(false);
+		expect(cardPlan('story', 'chunchu')?.hanja).toBe(spring);
+	});
+
+	it('has nearly every hanja of the wiki in Stele (to draw the rest: node scripts/stele-font/add.mjs)', () => {
+		const missing = PROFILES.filter((p) => p.hanja && !hanjaDrawable(p.hanja, steleCss)).map((p) => `${p.id} ${p.hanja}`);
+		// A few new names may wait in the printed face; more than a few means nobody has drawn them.
+		expect(missing.length, missing.join(', ')).toBeLessThan(10);
 	});
 
 	it('still shows the hanja on nearly every card that has them', () => {

@@ -13,7 +13,7 @@ On `/images?tab=concept` in local dev, **Animate** turns the wall into a picker:
 
 - the start (and end) frame;
 - the references found for it, each one a toggle: every person's visual-canon boards (`/ch_*`, hair ornaments, objects), their two best-graded concept portraits, place boards, and the kit the canon attaches (kingdom hanbok charts, crowns, flags, swords);
-- the facts from each person's and place's wiki note (tagline, realm, what they carry, temperament, the hand rules) and the weapon lines of `docs/characters/<id>.md`, with the full visual-canon block;
+- the facts from each person's and place's wiki note (tagline, realm, what they carry, temperament, the hand rules) and the weapon lines of their drawing rules, with the full visual-canon block;
 - the prompt, editable, with a count against Kling's ~2,500 characters.
 
 **Copy prompt** copies it; **Save to Downloads** writes `~/Downloads/kling-packets/<picture>-<date>/`: the pictures numbered in upload order, `prompt.txt` and `packet.md`. Upload those to Kling by hand.

@@ -290,7 +290,7 @@
 		background: #fdf3c4;
 		border: 0.3vmin solid #0d0b0a;
 		color: #14110f;
-		font: 600 clamp(0.72rem, 2vmin, 1.15rem) / 1.3 'Newsreader', 'Noto Serif KR', serif;
+		font: 600 clamp(0.72rem, 2vmin, 1.15rem) / 1.3 'Newsreader', 'Stele Text', 'Noto Serif KR', serif;
 		box-shadow: 0.5vmin 0.5vmin 0 rgba(0, 0, 0, 0.55);
 		&.tl {
 			left: 3%;
@@ -318,7 +318,7 @@
 		border: 0.35vmin solid #0d0b0a;
 		border-radius: 50% / 46%;
 		color: #111;
-		font: 700 clamp(0.72rem, 2.1vmin, 1.2rem) / 1.22 'Inter', 'Noto Sans KR', sans-serif;
+		font: 700 clamp(0.72rem, 2.1vmin, 1.2rem) / 1.22 'Inter', 'Stele Text', 'Noto Sans KR', sans-serif;
 		text-align: center;
 		text-wrap: balance;
 		transform-origin: 30% 100%;
@@ -384,7 +384,7 @@
 		small {
 			display: block;
 			margin-top: 0.6em;
-			font: 700 0.22em 'Noto Sans KR', 'Inter', sans-serif;
+			font: 700 0.22em 'Stele Text', 'Noto Sans KR', 'Inter', sans-serif;
 			letter-spacing: 0.4em;
 			color: #fff;
 			-webkit-text-stroke: 0;
@@ -415,6 +415,6 @@
 		padding: 0.4em 0.8em;
 		background: #fdf3c4;
 		color: #111;
-		font: 700 clamp(0.7rem, 1.9vmin, 1rem) 'Inter', 'Noto Sans KR', sans-serif;
+		font: 700 clamp(0.7rem, 1.9vmin, 1rem) 'Inter', 'Stele Text', 'Noto Sans KR', sans-serif;
 	}
 </style>

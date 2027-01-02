@@ -2,7 +2,7 @@
 import path from 'node:path';
 import fs from 'node:fs';
 import { okId, listFiles, problems, pack } from './pack.ts';
-import { readJson, readRecord, withoutNotes, type Json } from './world.ts';
+import { readFile, readJson, shapeOf, withoutNotes, type Json } from './world.ts';
 
 /** Fields of a page that name other pages. */
 const LINKS = ['between', 'owners', 'madeBy', 'groups', 'clans'] as const;
@@ -23,7 +23,7 @@ export function check(dir: string): { errors: string[]; loose: string[]; pages: 
 		if (!kind) continue;
 		let record: Json;
 		try {
-			record = withoutNotes(readRecord(path.join(dir, rel)));
+			record = withoutNotes(readFile(path.join(dir, rel), shapeOf(rel)).record);
 		} catch (e) {
 			errors.push((e as Error).message);
 			continue;

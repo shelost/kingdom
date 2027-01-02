@@ -90,6 +90,18 @@ function walk(node, key) {
 	return node;
 }
 
+/** A page file: every line but its aliases, links' ids and name fields, which keep their own spelling. */
+function localizePage(source) {
+	let aliases = false;
+	return source
+		.split('\n')
+		.map((line) => {
+			if (/^\w+:/.test(line)) aliases = /^(aliases|sobriquets|hidden|given|avatar|korean|hanja):/.test(line);
+			return aliases || /^- (Hanja|Page|Picture|Source|Id):/.test(line) ? line : line.split(/(\[\[[^\]|]+)/).map((part, i) => (i % 2 ? part : localize(part))).join('');
+		})
+		.join('\n');
+}
+
 const storyPath = path.join(ROOT, 'src/lib/data/story.json');
 const before = total;
 const story = walk(JSON.parse(fs.readFileSync(storyPath, 'utf8')), '');
@@ -98,10 +110,11 @@ if (!DRY) fs.writeFileSync(storyPath, JSON.stringify(story, null, '\t') + '\n');
 
 for (const file of files()) {
 	const start = total;
-	const next = walk(JSON.parse(fs.readFileSync(file, 'utf8')), '');
+	const source = fs.readFileSync(file, 'utf8');
+	const next = file.endsWith('.md') ? localizePage(source) : JSON.stringify(walk(JSON.parse(source), ''), null, '\t') + '\n';
 	if (total > start) {
 		console.log(`${path.relative(ROOT, file)}: ${total - start}`);
-		if (!DRY) fs.writeFileSync(file, JSON.stringify(next, null, '\t') + '\n');
+		if (!DRY) fs.writeFileSync(file, next);
 	}
 }
 

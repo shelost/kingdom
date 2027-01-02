@@ -202,7 +202,7 @@
 	}
 
 	.glyph {
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		font-weight: 900;
 		font-size: 9px;
 		fill: color-mix(in srgb, var(--tone) 70%, var(--fg));

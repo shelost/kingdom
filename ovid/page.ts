@@ -175,17 +175,19 @@ const etymology: Section = {
 	}
 };
 
-/** Several short fields, each a labelled row. Some hold `{ en, ko }`. */
-const labelled = (title: string, table: [label: string, field: string, inside: boolean][]): Section => ({
+/** Several short fields, each a labelled row. Some hold `{ en, ko }`. `under`: they are the parts of one field. */
+const labelled = (title: string, table: [label: string, field: string, inside: boolean | 'list'][], under?: string): Section => ({
 	title,
-	fields: table.map(([, f]) => f),
-	write: (r) =>
-		table
+	fields: under ? [under] : table.map(([, f]) => f),
+	write: (page) => {
+		const r = under ? page[under] : page;
+		return table
 			.filter(([, f]) => r[f] !== undefined)
-			.map(([label, f, inside]) => `- ${label}: ${inside ? [r[f].en, r[f].ko].filter((x) => x !== undefined).join(PAIR) : r[f]}`)
-			.join('\n') || undefined,
-	read: (text) =>
-		Object.assign(
+			.map(([label, f, inside]) => `- ${label}: ${inside === 'list' ? r[f].join(', ') : inside ? [r[f].en, r[f].ko].filter((x) => x !== undefined).join(PAIR) : r[f]}`)
+			.join('\n') || undefined;
+	},
+	read: (text) => {
+		const own = Object.assign(
 			{},
 			...bullets(text).map((row) => {
 				const cut = row.indexOf(': ');
@@ -193,9 +195,11 @@ const labelled = (title: string, table: [label: string, field: string, inside: b
 				if (!spec) throw new Error(`“${row}”: the labels here are ${table.map(([l]) => l).join(', ')}`);
 				const value = row.slice(cut + 2);
 				const [en, ko] = halves(value);
-				return { [spec[1]]: spec[2] ? filled({ en, ko }) : value };
+				return { [spec[1]]: spec[2] === 'list' ? value.split(', ') : spec[2] ? filled({ en, ko }) : value };
 			})
-		)
+		);
+		return under ? { [under]: own } : own;
+	}
 });
 
 const BELONGS: [label: string, field: string, one: boolean][] = [
@@ -336,6 +340,7 @@ const NAME_ROWS: Row[] = [
 /** Every section the app knows, in the order a page file keeps. */
 export const SECTIONS: Section[] = [
 	items('Names', 'names', ['name', 'korean'], [], NAME_ROWS),
+	items('Members', 'members', ['name', 'korean'], [], NAME_ROWS),
 	etymology,
 	prose('Summary', 'summary', { inside: true }),
 	ids('Between', 'between'),
@@ -358,6 +363,24 @@ export const SECTIONS: Section[] = [
 	prose('Weapon', 'blade'),
 	prose('Object', 'object'),
 	prose('Crest', 'crestNote'),
+	prose('Hairpin', 'binyeo'),
+	labelled('Character', [
+		['Traits', 'traits', 'list'],
+		['Temper', 'temper', false],
+		['Strengths', 'strengths', false],
+		['Weaknesses', 'weaknesses', false],
+		['What the others say', 'said', false]
+	], 'character'),
+	rows('Beats', 'beats', 'The gate holds', (x) => x, (row) => row),
+	prose('What stands there', 'look'),
+	items('Who lies there', 'buried', ['en', 'ko'], ['note'], [
+		['Page', 'id', undefined, 'id'],
+		['How sure', 'sure']
+	]),
+	prose('Its story', 'story'),
+	prose('What is known', 'known'),
+	prose('What is real', 'real'),
+	prose('What is ours', 'ours'),
 	offices,
 	timeline,
 	family,
@@ -393,7 +416,7 @@ const CARD = new Set(['hue', 'power', 'beauty', 'beautyEstimate', 'role', 'domai
 
 const TOP = [
 	'name', 'korean', 'hanja', 'given', 'wikiName', 'aliases', 'sobriquets', 'epithet', 'title', 'entity', 'kingdom', 'gender',
-	'born', 'bornApprox', 'bornInvented', 'died', 'diedInvented', 'main', 'tags'
+	'born', 'bornApprox', 'bornInvented', 'died', 'diedInvented', 'main', 'tags', 'kind', 'side', 'pin', 'lon', 'lat', 'cityId', 'founded', 'fell'
 ];
 
 /* ————— reading ————— */
@@ -416,7 +439,15 @@ export type Page = {
 	behind: Record<string, string>;
 };
 
-export function readPage(id: string, source: string): Page {
+/** How one folder's files differ from a wiki page's. */
+export type Shape = {
+	/** The field the text before the first heading fills. */
+	intro?: string;
+	/** The fields its `name` and `korean` fill. */
+	names?: [string, string];
+};
+
+export function readPage(id: string, source: string, { intro = 'tagline', names }: Shape = {}): Page {
 	const text = source.replace(/\r\n?/g, '\n');
 	const m = text.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
 	if (!m) throw new Error(`${id}.md: the file starts with its facts between two “---” lines`);
@@ -441,7 +472,7 @@ export function readPage(id: string, source: string): Page {
 	for (const [hide, body] of [[false, open.text], ...back.map((b) => [true, b.text])] as [boolean, string][]) {
 		for (const { title, text: own } of cut(body, '##')) {
 			if (!title) {
-				if (own && !hide) record.tagline = own;
+				if (own && !hide) record[intro] = own;
 				continue;
 			}
 			const known = SECTION.get(title);
@@ -459,6 +490,14 @@ export function readPage(id: string, source: string): Page {
 		record.names = [...(record.names ?? []), ...record.unshown.map((n: Fields) => ({ ...n, hidden: true }))];
 		delete record.unshown;
 	}
+	if (record.pin) {
+		[record.x, record.y] = record.pin;
+		delete record.pin;
+	}
+	if (names) {
+		const { id: _id, name, korean, ...rest } = record;
+		return { record: { id, ...filled({ [names[0]]: name, [names[1]]: korean }), ...rest }, behind };
+	}
 	return { record, behind };
 }
 
@@ -466,8 +505,19 @@ export function readPage(id: string, source: string): Page {
 
 const SAFE = /^(?!.*^#{1,3} )(?!.*<!--)/ms;
 
-export function writePage({ record, behind = {} }: { record: Fields; behind?: Record<string, string> }, name: NameOf = () => undefined): string {
-	const { id: _id, tagline, meta, sections, ...rest } = record;
+export function writePage({ record, behind = {} }: { record: Fields; behind?: Record<string, string> }, name: NameOf = () => undefined, { intro = 'tagline', names }: Shape = {}): string {
+	const { id: _id, [intro]: tagline, meta, sections, ...rest } = record;
+	if (names) {
+		const { [names[0]]: en, [names[1]]: ko } = rest;
+		delete rest[names[0]];
+		delete rest[names[1]];
+		Object.assign(rest, filled({ name: en, korean: ko }));
+	}
+	if (typeof rest.x === 'number' && typeof rest.y === 'number') {
+		rest.pin = [rest.x, rest.y];
+		delete rest.x;
+		delete rest.y;
+	}
 	if (rest.names?.some((n: Fields) => n.hidden)) {
 		rest.unshown = rest.names.filter((n: Fields) => n.hidden).map(({ hidden: _, ...n }: Fields) => n);
 		rest.names = rest.names.filter((n: Fields) => !n.hidden);

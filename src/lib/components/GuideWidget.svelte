@@ -244,7 +244,7 @@
 		border-radius: 999px;
 		background: var(--guide-ink);
 		box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
-		font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 		font-size: 0.88rem;
 		font-weight: 600;
 		color: #fff;
@@ -279,7 +279,7 @@
 		box-shadow: inset 0 0 0 1px rgba($parchment, 0.16);
 		& p {
 			margin: 0.4rem 0 0;
-			font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+			font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 			font-size: 0.95rem;
 			font-style: italic;
 			line-height: 1.55;
@@ -288,7 +288,7 @@
 
 	.hanja {
 		margin: 0;
-		font-family: 'Noto Serif KR', 'Noto Serif TC', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', 'Noto Serif TC', serif;
 		font-size: 1.12rem;
 		line-height: 1.7;
 		color: #fff;
@@ -381,7 +381,7 @@
 	}
 
 	.ep-title {
-		font-family: 'Newsreader', 'Noto Serif KR', Georgia, serif;
+		font-family: 'Newsreader', 'Stele Text', 'Noto Serif KR', Georgia, serif;
 		font-size: 0.98rem;
 		font-weight: 600;
 		color: #fff;

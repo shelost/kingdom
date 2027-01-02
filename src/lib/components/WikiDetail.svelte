@@ -2429,7 +2429,8 @@
 			<PlaceGround {ground} {koMode} />
 		{/if}
 
-		{#if entry.aliases.length}
+		<!-- A person's other spellings are for search and links; the Names section is what a reader sees. -->
+		{#if entry.aliases.length && !['character', 'god'].includes(kindOf(entry))}
 			{@const akas = [...new Set(entry.aliases)].filter((a) => a !== entry.name && a !== entry.korean)}
 			{#if akas.length}
 				<section>
@@ -3036,7 +3037,7 @@
 		color: #fff;
 		background: color-mix(in srgb, var(--k) 72%, #000);
 		&.seal {
-			font-family: 'LXGW WenKai TC', 'Nanum Brush Script', serif;
+			font-family: 'Stele Text', 'LXGW WenKai TC', 'Nanum Brush Script', serif;
 			border-radius: 999px;
 		}
 		&.long {
@@ -3070,7 +3071,7 @@
 		align-items: baseline;
 		gap: 0.45rem;
 		margin: 0 0 0.2rem;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.92rem;
 		letter-spacing: 0.03em;
 		line-height: 1.2;
@@ -3155,7 +3156,7 @@
 	}
 
 	.short-desc-ko {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 0.82em;
 		font-style: normal;
 		color: var(--fg-dim);
@@ -3166,7 +3167,7 @@
 		flex-wrap: wrap;
 		gap: 0.6rem;
 		margin: 0.6rem 0 0;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1rem;
 		letter-spacing: 0.04em;
 		color: var(--fg-dim);
@@ -3204,16 +3205,21 @@
 			color: var(--fg-faint);
 		}
 		& .t-script {
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 			color: var(--fg-faint);
 		}
 		& .t-ko {
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		}
 	}
 
+	/* The name in hanja, in the heavy cut of Stele (docs/brain/art/stele-font.md). */
 	.hanja {
-		color: var(--fg-faint);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
+		font-size: 1.14em;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		color: color-mix(in srgb, var(--fg-dim) 82%, var(--fg-faint));
 	}
 
 	.quote {
@@ -3700,7 +3706,7 @@
 
 	.h2-ko {
 		margin-left: 0.5rem;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1.1em;
 		font-weight: 500;
 		letter-spacing: 0.04em;

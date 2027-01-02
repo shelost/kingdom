@@ -302,7 +302,7 @@
 		inset: 0;
 		overflow: hidden;
 		pointer-events: none;
-		font-family: Platypi, 'Noto Serif KR', serif;
+		font-family: Platypi, 'Stele Text', 'Noto Serif KR', serif;
 	}
 	.name {
 		position: absolute;

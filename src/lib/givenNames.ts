@@ -1,11 +1,10 @@
 /**
  * The names monarchs were born with, for the cards that write their reign title:
- * 김덕만 beneath 선덕여왕. On the person's page as `given`, or listed in `data/given-names.json`; a record
+ * 김덕만 beneath 선덕여왕. On the person's page as `given`; a record
  * whose reign stage renamed it falls back to its own birth name.
  *
  * Wiki profiles invert the card: birth name is the hero, royal name sits small above.
  */
-import LISTED_HERE from '$lib/data/given-names.json';
 import WORLD_GIVEN from '$world/wiki/given';
 import { fullName, personName, sameName } from '$lib/names';
 import {
@@ -25,7 +24,7 @@ export interface GivenName {
 	english?: string;
 }
 
-export const GIVEN: Record<string, { korean: string; hanja?: string; english: string }> = { ...LISTED_HERE, ...WORLD_GIVEN };
+export const GIVEN: Record<string, { korean: string; hanja?: string; english: string }> = WORLD_GIVEN ?? {};
 
 const REIGN_NAME =
 	/^(?:The\s+)?(?:(?:First|Second|Third|Fourth)\s+)?(?:King|Queen|Emperor|Empress|Khagan|Heavenly Sovereign)\b|^(?:The\s+)?(?:Eastern|Western)\s+(?:Empress|Emperor)\b/i;

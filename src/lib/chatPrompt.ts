@@ -11,6 +11,7 @@ import {
 	koreanOf,
 	type Person
 } from '$lib/people';
+import { epithetsOf } from '$lib/epithets';
 import { kindOf, formatYear, clanOf, familyOf } from '$lib/wiki';
 
 /** Flesh-and-blood figures and gods (not nations, places, phrases, bonds, systems). */
@@ -47,7 +48,7 @@ export function buildChatPrompt(p: Person): string {
 	const ko = koreanOf(p);
 	const title = titleOf(p);
 	const kingdom = KINGDOMS[p.kingdom]?.label ?? p.kingdom;
-	const sobriquets = (p.sobriquets ?? []).filter(Boolean);
+	const sobriquets = epithetsOf(p).map((e) => e.name);
 	const clan = clanOf(p);
 	const family = familyOf(p);
 

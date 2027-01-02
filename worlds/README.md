@@ -20,10 +20,11 @@ node ovid/cli.ts import my-world.ovid.json # and back
 | `wiki/config.json` | The world's own lists: nations and their colours, eras, faiths, how its shelves divide. |
 | `wiki/redirects.json` | Old ids and the page each one opens now. |
 | `wiki/chart.json`, `wiki/events.json` | The relationship chart; sides, wars and battles. |
-| `map/places/<id>.json`, `map/order.json` | Every place, with `x` and `y` on the map sheet. |
+| `map/places/<id>.md`, `map/order.json` | Every place; `pin: [x, y]` is where it stands on the map sheet. The text before the first heading is its card on the map. |
+| `map/tombs/`, `map/districts/`, `map/economy/<list>/`, `wiki/events/<list>/` | Tombs, great houses, mines, harbours, fields, goods, wars and battles: one `.md` each, and a page on the wiki. `map/tombs.json` and the others list their ids in order and keep what the whole table shares. |
 | `map/*.json`, `map/battles/<id>.json` | Routes, realms, borders, rivers, the cosmos; each battle's moves. `map/baked` is made by scripts: never edit it by hand. |
 | `halls/*.json` | What stands in the 3D halls and what their cards say. |
-| `look/props.json` | What a picture of this world must keep. |
+| `look/canon.json`, `look/props.json` | What every picture of this world must keep: armour, flags, dress, ships. What one person or place must keep is in their own file, under `## Drawing`. |
 
 ## A page file
 
@@ -60,7 +61,7 @@ Quiet. Counts twice. Owes a boat to [[tobin|Tobin]].
 
 - **The facts** stand between the two `---` lines, one to a line.
 - **The text before the first heading** is the line under the name.
-- **Each `## ` heading** is one part of the page. The ones the app knows (Names, Where the name comes from, Summary, Nature, Arc, Life, Personality, Voice, Lines, Weapon, Offices, Timeline, Family, Belongs to, Looks… the whole list is `SECTIONS` in `ovid/page.ts`) fill their own place on the page. Any other heading is shown as written, below them.
+- **Each `## ` heading** is one part of the page. The ones the app knows (Names, Members, Where the name comes from, Summary, Nature, Arc, Life, Personality, Voice, Lines, Weapon, Offices, Timeline, Family, Belongs to, Looks… the whole list is `SECTIONS` in `ovid/page.ts`) fill their own place on the page. Any other heading is shown as written, below them.
 - **`### 한국어`** inside a part starts its Korean. In a heading or a labelled row the two languages stand side by side: `Late Son / 늦은 아들`.
 - **`[[id|words]]`** links to a page. Only the id counts; `[[id]]` alone is enough.
 - **Everything under `# Behind the scenes`** stays there: how to draw it (Drawing), what must always hold (Rules), how it meets others (With others), names kept for reference, notes on why a value is what it is. No reader is sent any of it.

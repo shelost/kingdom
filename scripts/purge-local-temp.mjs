@@ -16,7 +16,6 @@ const SOURCES = [
 	'src/lib/data/story.json',
 	'src/lib/scenes.ts',
 	'src/lib/data/image-grades.json',
-	'src/lib/data/visual-canon.json',
 	'src/lib/movieSequences.ts',
 	...files()
 ];

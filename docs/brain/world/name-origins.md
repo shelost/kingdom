@@ -5,7 +5,7 @@ eyebrow: One sourced line for every name, and a seal for how sure it is
 order: 17
 ---
 
-**CANON** (Heewon, 2027-01-02): every name on the wiki has an etymology. The lines live in the entry's own page (`## Where the name comes from`) where that page is a Markdown file, and in `src/lib/data/name-origins.json`, by entry id, where it is not yet:
+**CANON** (Heewon, 2027-01-02): every name on the wiki has an etymology. The lines live in the entry's own page (`## Where the name comes from`): the line, its Korean, then these rows:
 
 | Field | What |
 |---|---|

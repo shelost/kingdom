@@ -45,9 +45,9 @@ A **mythology for Korea**, the way Tolkien wanted a mythology for England. It is
 
 ## Rules every agent keeps
 
-- **The style canon is binding.** `.cursor/rules/worldbuilding.mdc` (cosmos, faiths, what not to spend early), `story-script-style.mdc` (prose and voices), `chronicle-image-style.mdc` (stills), and the others. Visual facts per person and place come from `src/lib/data/visual-canon.json` through `scripts/visual-canon.mjs`.
-- **Each wiki entry has a note.** `docs/wiki/<shelf>/<id>.md` holds one entry's facts, its hand-kept rules and how it meets the others, with `[[id]]` links to them (an Obsidian vault; the graph is at `/wiki/graph`). Load the notes a scene touches. `docs/wiki/README.md` says how they are built and kept.
-- **Each character has a rules file.** Before writing or drawing someone, read `docs/characters/<id>.md`: weapon and grip, fighting style, steed, armour, colours, marks, and what never appears. `docs/characters/README.md` says how the files are kept.
+- **The style canon is binding.** `.cursor/rules/worldbuilding.mdc` (cosmos, faiths, what not to spend early), `story-script-style.mdc` (prose and voices), `chronicle-image-style.mdc` (stills), and the others. Visual facts per person and place come from each entry's own file (`## Drawing`) and the shared kits in `worlds/king-for-all/look/canon.json`, through `scripts/visual-canon.mjs`.
+- **Each wiki entry is one Markdown file, and its page is that file, drawn.** `worlds/king-for-all/wiki/entries/<shelf>/<id>.md` (places: `worlds/king-for-all/map/places/<id>.md`) holds its facts, its text, and under `# Behind the scenes` what no reader sees: how to draw it, its hand-kept rules, how it meets the others, with `[[id]]` links. Edit that file and nothing else; `worlds/README.md` says how one is written.
+- **Before writing or drawing someone, read `node scripts/wiki-notes.mjs <id>`.** It prints their file's facts with their weapon and grip, fighting style, steed, armour, colours, marks, what never appears, every link and every episode they are in.
 - **Names, dates and the cast** live in `worlds/king-for-all/wiki/entries`. The story lives in `src/lib/data/story.json`.
 - **Musok is never a leftover.** Musok and Buddhism are both living faiths through the wars (see the worldbuilding rule).
 - **Mark what is real.** Readers will learn history from this. Keep clear, in the wiki and in your own work, what is record (Samguk Sagi, Samguk Yusa), what is legend, and what is invention.

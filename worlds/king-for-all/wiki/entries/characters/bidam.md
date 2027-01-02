@@ -20,16 +20,6 @@ aliases:
   - Black-Robed Gentleman
   - 흑의군자
   - Legend of the Hwarang
-sobriquets:
-  - Second Blade of Samhan
-  - Second Blade
-  - 삼한제이검
-  - Spear of Silla
-  - Long Blade of Silla
-  - 신라의 장검
-  - Black-Robed Gentleman
-  - 흑의군자
-  - Legend of the Hwarang
 title: High Councillor (상대등) of Silla
 kingdom: silla
 gender: m

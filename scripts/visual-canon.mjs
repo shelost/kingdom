@@ -1,5 +1,5 @@
 // Visual canon → GenerateImage refs + a prompt block, from one source of truth.
-// Hand-authored facts: src/lib/data/visual-canon.json.
+// Hand-authored facts: each page's `## Drawing` in the world's wiki, and the shared kits in `look/canon.json`.
 // Derived (never copied): portrait-by-year / binyeo / object board + hex, sword tagline + pommel, place
 // boards, all from the world's own pages (scripts/world.mjs).
 //
@@ -20,12 +20,12 @@
 // A character `hat` ("jougwan" | false, or a year-ranged list) overrides that.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { NATIONS, PAGE, PLACES, SWORDS, SWORD_LOOK, huesOf } from './world.mjs';
+import { CANON, NATIONS, PAGE, PLACES, SWORDS, SWORD_LOOK, huesOf } from './world.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (p) => fs.readFileSync(ROOT + p, 'utf8');
 
-export const CANON = JSON.parse(read('src/lib/data/visual-canon.json'));
+export { CANON };
 
 /** A character's primary hex. */
 export const hexFor = (id) => huesOf(id)[0];

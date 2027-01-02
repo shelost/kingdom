@@ -1,6 +1,5 @@
-/** Where each name comes from: the lines still listed in `data/name-origins.json`, and those in an entry's own page. */
-import LISTED_HERE from '$lib/data/name-origins.json';
+/** Where each name comes from, by entry id, from the entry's own page (`## Where the name comes from`). */
 import WORLD_ORIGINS from '$world/wiki/etymology';
 import type { NameEtymology } from '$lib/personNames';
 
-export const NAME_ORIGINS: Record<string, NameEtymology> = { ...(LISTED_HERE as Record<string, NameEtymology>), ...WORLD_ORIGINS };
+export const NAME_ORIGINS: Record<string, NameEtymology> = WORLD_ORIGINS ?? {};

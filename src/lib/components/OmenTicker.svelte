@@ -88,7 +88,7 @@
 	}
 
 	.mark {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1.6rem;
 		font-weight: 900;
 		line-height: 1;
@@ -155,7 +155,7 @@
 	}
 
 	.hanja {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-size: 1.02rem;
 		letter-spacing: 0.12em;
 		color: var(--text-ko);

@@ -204,7 +204,7 @@
 	}
 
 	.ko {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 		font-weight: 700;
 		&.gloss {
 			font-weight: 500;

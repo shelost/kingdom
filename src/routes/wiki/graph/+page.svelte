@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * The wiki as a graph, after Obsidian's graph view: every entry a dot, every [[link]] in its note
-	 * (docs/wiki/<shelf>/<id>.md) a line. Built by scripts/wiki-notes.mjs into wiki-graph.json.
+	 * (worlds/<world>/wiki/entries) a line. Built by scripts/wiki-notes.mjs into wiki-graph.json.
 	 * `?id=` opens the local graph around one entry; `depth` widens it to two steps.
 	 * A bond (a relationship entry) is drawn as the line between its two people, not as a dot:
 	 * the line is the entry, and hovering or clicking it opens the bond.
@@ -654,7 +654,7 @@
 						<button type="button" class:on={depth === 2} onclick={() => open(focus.id, depth === 2 ? 1 : 2)}>{ko ? '두 걸음' : 'Two steps'}</button>
 						<button type="button" onclick={() => open(null)}>{ko ? '전체' : 'Whole graph'}</button>
 					</p>
-					<p class="note">{ko ? '규칙 노트' : 'Rules note'}: <code>docs/wiki/{focus.shelf}/{focus.id}.md</code></p>
+					<p class="note">{ko ? '파일' : 'File'}: <code>{focus.id}.md</code></p>
 					{#if neighbours.length}
 						<ul class="near">
 							{#each neighbours as n (n.id)}

@@ -175,7 +175,7 @@
 			color: #e2b54f;
 		}
 		.crown & {
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 			font-size: 1.4rem;
 			font-weight: 900;
 			color: var(--gold, #e2b54f);

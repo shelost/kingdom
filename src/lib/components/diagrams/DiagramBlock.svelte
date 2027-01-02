@@ -100,7 +100,7 @@
 		line-height: 1.55;
 		color: var(--fg-dim);
 		& .ko {
-			font-family: 'Noto Serif KR', var(--serif);
+			font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 			color: var(--fg);
 			&.sub {
 				color: var(--fg-dim);

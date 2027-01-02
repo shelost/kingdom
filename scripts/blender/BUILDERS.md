@@ -10,7 +10,7 @@ against their code versions (the /stage/pilot page) and judged the Blender ones 
 The author now wants **all the 3D stages and objects remade in Blender**, with priority on:
 1. **Historical accuracy.** Model from the real record: excavated objects, tomb murals, surviving buildings and
    foundations. Check static/research/ (indexed in src/lib/data/research-images.json),
-   src/lib/data/visual-canon.json, docs/brain/, and the web (WebSearch; museum and encyclopedia pages:
+   the entry's own file (node scripts/wiki-notes.mjs <id>), worlds/king-for-all/look/canon.json, docs/brain/, and the web (WebSearch; museum and encyclopedia pages:
    National Museum of Korea, Gyeongju and Gongju National Museums, encykorea.aks.ac.kr, Cultural Heritage
    Administration). Mark every model's docstring RECORD / READING / INVENTION as the existing scripts do.
 2. **Accurate physically based materials and textures**: real metal vs dielectric, plausible roughness,

@@ -11,7 +11,6 @@ aliases:
   - Hundred Victories
   - 백승계백
   - 백승
-sobriquets: [Greatest Blade of Samhan, Hundred-Victories Gyebek, Hundred Victories, 백승계백, 백승]
 title: General of Baekje
 kingdom: baekje
 gender: m
@@ -28,6 +27,8 @@ ideology: Apolitical soldier-ethic
 space: virtuous_flowers
 color: "#d9b13a"
 card: { hue: "#d9b13a", power: 98, beautyEstimate: 72 }
+hidden:
+  search: [Greatest Blade of Samhan]
 ---
 
 “I gave my word.”
@@ -38,6 +39,16 @@ card: { hue: "#d9b13a", power: 98, beautyEstimate: 72 }
 
 - Kind: epithet
 - Truth: invention
+
+## Where the name comes from
+
+階 “step, rank”, 伯 “eldest”.
+
+### 한국어
+
+계(階)는 ‘섬돌, 계급’, 백(伯)은 ‘맏이’.
+
+- Truth: characters
 
 ## Nature
 

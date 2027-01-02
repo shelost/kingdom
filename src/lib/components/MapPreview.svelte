@@ -176,7 +176,7 @@
 		display: grid;
 		place-items: center;
 		height: 100%;
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		font-size: clamp(2rem, 5vw, 3.5rem);
 		color: color-mix(in srgb, var(--c) 70%, var(--fg));
 		opacity: 0.6;
@@ -219,7 +219,7 @@
 
 	.ko {
 		margin: 0;
-		font-family: 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif KR', serif;
 		font-size: 1rem;
 		color: var(--fg-dim);
 	}

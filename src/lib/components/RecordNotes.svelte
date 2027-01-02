@@ -80,7 +80,7 @@
 	}
 
 	.ko {
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 	}
 
 	/* The marks raised inside the translations this list explains. */

@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { canonOf } from '../ovid/canon.ts';
 import { write } from '../ovid/pack.ts';
 import { openWorld, worldDir } from '../ovid/world.ts';
 
@@ -31,9 +32,12 @@ const blades = world.get('wiki/by/blades') ?? {};
 export const SWORDS = PAGES.filter((p) => p.entity === 'sword').flatMap((p) => blades[p.id] ?? [p]);
 export const SWORD_LOOK = world.get('look/props/sword') ?? {};
 
-/** Every JSON file of the world, as paths. */
+/** What every picture must keep: the shared kits, and each page's own `## Drawing`. */
+export const CANON = canonOf(world.get('look/canon'), { pages: world.get('wiki/drawing'), places: world.get('map/drawing') }, PAGES, PLACES);
+
+/** Every file of the world, as paths: pages are Markdown, tables are JSON. */
 export const files = () =>
 	fs
 		.readdirSync(DIR, { recursive: true, withFileTypes: true })
-		.filter((e) => e.isFile() && e.name.endsWith('.json'))
+		.filter((e) => e.isFile() && /\.(json|md)$/.test(e.name))
 		.map((e) => path.join(e.parentPath, e.name));

@@ -1171,7 +1171,7 @@
 	/* a realm's name in the records' own characters, set large over its land, above the realm's own name */
 	.realm-han {
 		transform: translate(-50%, -128%);
-		font-family: 'LXGW WenKai TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Batang', serif;
+		font-family: 'Stele Text', 'LXGW WenKai TC', 'Noto Serif TC', 'Noto Serif CJK TC', 'Songti TC', 'STSong', 'Batang', serif;
 		font-size: 4.2em;
 		font-weight: 700;
 		line-height: 1;

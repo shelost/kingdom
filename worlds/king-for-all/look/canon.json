@@ -1,0 +1,215 @@
+{
+	"about": "Visual source of truth for every GenerateImage still. Hand-authored facts only: look, dress, demeanor, presence (how the frame treats them — skipped on a redress era), carry, fighting, horse, eras, never. Derived at build time (do NOT copy here): portrait by year + binyeo + object board from src/lib/people.ts, character hex from CHARACTER_COLORS/COLOR in people.ts, sword tagline + pommel from src/lib/swords.ts, place board from src/lib/places.ts. Costume: the \"costume\" kit attaches each Samhan kingdom's hanbok chart for every person of that kingdom (and for `dress:<kingdom>` extras), plus the kingdom crown for anyone holding a King/Queen title that year out of battle. Headwear: the \"hats\" kit (jougwan) is attached by default to men of Silla, Goguryeo, Baekje and Gaya out of armor and out of a crown; a character \"hat\" field (\"jougwan\" | false, or a year-ranged list) overrides it, and --no-hat / canon { hat: false } drops it for a scene. Kingdom flag ref is derived from KINGDOMS in people.ts (flag_*.svg → flag_*.png via scripts/rasterize-flags.mjs); only the in-world banner text lives here. Build with: node scripts/visual-canon.mjs --year <Y> [--battle|--sword|--mounted|--flags] <ids…> place:<id> flag:<kingdom>. Any field may be a list of { from?, until?, text | id } to change by year; an era with \"redress\": true replaces the portrait's clothing and the base look/dress (face only). A place \"mood\" is that place's default light and hour. Faces: every person in this chronicle has BLACK eyes and a Korean nose — see faces.common.",
+	"faces": {
+		"common": "KOREAN FACES on every person, named or extra: living eyes with WHITE sclera, a small catchlight, and BLACK ink-black iris and pupil (never brown, hazel, amber, honey, gold, blue, grey, green or purple). Never paint the entire eyeball solid black. A low soft Korean nasal bridge, never a high European, Roman or Persian nose. East Asian bone: single-lidded or low-creased eyes, straight or softly arched brows, broad cheekbones, flatter facial planes, warm ivory to sun-browned skin, straight coarse black hair. Never Western, Latin, or mixed-race features, never deep-set double-lidded western eyes."
+	},
+	"armor": {
+		"common": "Battle armor: plates are METALLIC GRAY STEEL lamellar copied from the attached lamellar ref, cloth peeking at collar, sleeves, skirt, sash and plume-cord in the wearer's color only. Ignore labels and watermarks on armor refs. Not Japanese kabuto, not fantasy plate, not a gold-painted suit.",
+		"silla": {
+			"refs": [
+				"/ar_lamellar_steel.png",
+				"/ar_silla_gaya.jpg"
+			],
+			"text": "Silla kit: steel lamellar cuirass and skirt, tall pointed jonghyeongju helm with a short plume."
+		},
+		"baekje": {
+			"refs": [
+				"/ar_lamellar_steel.png",
+				"/ar_kingdoms_diagram.jpg"
+			],
+			"text": "Baekje kit: steel lamellar, rounded Baekje helm with neck guard; yellow cloth peeking, red sash/skirt accent — never a yellow metal cuirass."
+		},
+		"goguryeo": {
+			"refs": [
+				"/ar_lamellar_steel.png",
+				"/ar_silla_goguryeo.jpg"
+			],
+			"text": "Goguryeo kit: steel lamellar with red-edged plates and RED WING shoulder-flaps, peaked helm with plume — red cloth, never gold plate."
+		},
+		"gaya": {
+			"refs": [
+				"/ar_lamellar_steel.png",
+				"/ar_silla_gaya.jpg"
+			],
+			"text": "Gaya kit: steel lamellar, tall conical helm (고깔); purple cloth peek only — no purple cape dump."
+		},
+		"tang": {
+			"refs": [
+				"/ar_tang_taizong_yuanling.jpg"
+			],
+			"text": "Tang kit: Tang lamellar with round polished chest-mirror plates (mingguang), wide shoulder guards — a different silhouette from Korean lamellar."
+		}
+	},
+	"flags": {
+		"common": "Kingdom banners: copy field colour and emblem from the attached flag_*.png ref onto period silk war-banners — tall poles behind each side, long streamers, small pennants on spear-tips and saddle-backs. Painted silk, wind-whipped, torn and smoke-stained in battle; never a flat modern flag graphic. Each side's banner colour is the clearest colour on its half of the frame, so the kingdom reads at a glance.",
+		"silla": "Silla banners: blue silk with a white crescent moon.",
+		"baekje": "Baekje banners: warm yellow silk with a darker gold door-lintel and three gold stars.",
+		"goguryeo": "Goguryeo banners: red silk with the black three-legged crow inside a studded black sun-ring.",
+		"tang": "Tang banners: vermilion silk with a yellow sun disc and a dark brush glyph inside it — painted as an illegible brush mark, never readable text.",
+		"gaya": "Gaya banners: plain purple silk.",
+		"tamla": "Tamla banners: plain orange silk.",
+		"yamato": "Wa banners: red silk with a gold many-petalled sunburst.",
+		"baekjerestoration": "Baekje Restoration Army banners: warm yellow silk with a dark maroon 興 brush-mark — match /flag_baekje_restoration.png; never the plain Baekje yellow or Later Baekje’s dragon ring.",
+		"laterbaekje": "Later Baekje banners: a golden-yellow field and a dark dragon coiled inside a ring.",
+		"taebong": "One kingdom, three banners. Later Goguryeo: a red field and a black bundle of swords. Majin: a white field, an orange band, and a lotus. Taebong: a white field and an orange dharma wheel.",
+		"goryeo": "Goryeo banners: a pale gold field, thin red and blue stripes, and a painted roundel."
+	},
+	"horses": {
+		"common": "HORSE ANATOMY is a centrepiece: the whole horse body reads clearly and beautifully — arched neck, deep chest, sloping shoulder, round haunch, clean long legs in a correct gait, every muscle modelled by the one hard key with a bright edge along the topline and deep shadow under the belly; the horse is never cropped into a blob, never hidden behind dust, never stiff like a toy; mane and tail as flowing painted strokes; the coat colour exactly as the board."
+	},
+	"costume": {
+		"common": "COSTUME CHARTS (attached): cut, collar, sleeve, sash, trouser and skirt shapes of every Samhan figure follow the chart for their kingdom; it is a style chart, so ignore its labels, captions, maps, poses and faces. Named people keep their portrait face and colours; extras and soldiers dress like the chart (a commoner like its commoners, an official like its officials, a soldier like its soldiers). COMMONERS in every Samhan kingdom wear SIMPLE WHITE: plain undyed white or off-white hemp and ramie jackets, wide trousers and skirts, a cloth sash, straw sandals or bare feet, hair in a plain topknot or braid — no dyed silk, no dots, no gold; colour belongs to rank, so a crowd of farmers, porters, servants and townsfolk reads as a field of soft white cloth with the officials' colours standing out of it.",
+		"kingdoms": {
+			"silla": {
+				"name": "Silla",
+				"board": "/ref_hanbok_silla.png",
+				"crown": [
+					"/ref_crown_silla.jpg",
+					"/research/silla-cheonmachong-gold-crown.jpg",
+					"/research/silla-hwangnam-gold-crown.jpg"
+				],
+				"crownText": "Silla gold crown exactly as the attached museum photo (Cheonmachong / Hwangnamdaechong, 27 to 36 cm tall, as tall again as the face): an OPEN crown with no cap or lining, the hair and topknot showing through it. A NARROW flat gold headband (about a thumb wide) sits level on the forehead. Rising from it, THREE flat sheet-gold tree uprights, one at the centre front and one over each ear: each is a straight vertical stem whose short straight side-branches turn UP at right angles in three or four stacked tiers (like 出), every tip a small bud or heart. At the BACK, two shorter flat antler-shaped uprights angle outward with alternating branches, seen behind the tree uprights, never curling out like horns at the sides. Every upright and the band is hung on fine gold wires with hundreds of small round trembling gold spangles and many curved pale-green jade gogok. From the band at each temple, a long pendant chain of gold leaf-shapes falls past the cheek to the collarbone. Thin, bright, pale gold-silver sheet that trembles and catches light. NEVER a solid basket, never a castle battlement or fence, never horns or deer antlers curving at the sides, never a cap inside, never a European spiked crown or tiara."
+			},
+			"baekje": {
+				"name": "Baekje",
+				"board": "/ref_hanbok_baekje_gaya.png",
+				"crownText": "Baekje king, as the attached crown (ignore its studio backdrop and logo): a tall rounded black silk cap (오라관) with a plain black band at the brow, and a pair of tall openwork gold flame-and-leaf ornaments (금제관식) pinned to either side of the cap, rising above it like twin flames — thin gold blades fanning upward with leaf buds and curls; the king’s red robe and wide-sleeved layers as the Baekje king on the costume chart.",
+				"crown": [
+					"/crown_baekje.jpeg"
+				],
+				"noble": {
+					"refs": [
+						"/crown_baekje_noble.jpeg"
+					],
+					"text": "Baekje great-clan lord’s gilt-bronze crown (금동관), as the attached crown (ignore its museum stand and black backdrop): a tall pointed gilt cap shaped like a peaked hood, pierced all over with openwork dragon-and-flame scrolls, a broad engraved band across the brow, a curved openwork crest arching over the top, two small cup-shaped finials on thin stems rising at the back, a pointed bud finial at the crown, and a flat openwork leaf-plume at the front. Worn high over the topknot on court and assembly days; burnished gold-bronze catching the key light. At court audiences and sacrifices a pair of thin GOLD WING ornaments is added, one rising from each side of the cap like swept bird wings; never in war. It replaces the jougwan."
+				}
+			},
+			"gaya": {
+				"name": "Gaya",
+				"board": "/ref_hanbok_baekje_gaya.png",
+				"crown": [
+					"/ref_crown_gaya.png"
+				],
+				"crownText": "Gaya gold crown, as the attached crown: a gold band with tall upright grass-leaf finials and hanging jade gogok."
+			},
+			"goguryeo": {
+				"name": "Goguryeo",
+				"board": "/ref_hanbok_goguryeo.png",
+				"crown": [
+					"/ref_crown_goguryeo.png"
+				],
+				"crownText": "Goguryeo gold crown, as the attached crown: a gold band crowded with upright flame and branch sprays hung with small round gold spangles; at court the king may instead wear the tall silk cap of the king on the costume chart."
+			},
+			"buyeo": {
+				"name": "Buyeo",
+				"board": "/ref_hanbok_goguryeo.png",
+				"note": "Buyeo dresses like early Goguryeo in cut: the traditional left-closing jackets and trousers of the chart's first section. But Buyeo PREFERS WHITE: at home everyone, lords included, wears wide-sleeved robes and trousers of white cloth with leather shoes; only abroad or at feasts do great men add silk, brocade and embroidery, cloaks of fox, white monkey and black sable, and hats trimmed in gold and silver."
+			},
+			"jolbon": {
+				"name": "Jolbon",
+				"board": "/ref_hanbok_goguryeo.png",
+				"note": "Jolbon is early Goguryeo: the traditional left-closing jackets, dotted fabrics and trousers of the chart's first section."
+			},
+			"joseon": {
+				"name": "Gojoseon",
+				"board": "/ref_hanbok_gojoseon.png"
+			}
+		}
+	},
+	"hats": {
+		"jougwan": {
+			"name": "Jougwan (조우관 鳥羽冠, feather cap)",
+			"refs": [
+				"/hat_jougwan_types.png",
+				"/hat_jougwan_rider.png"
+			],
+			"boards": [
+				"/hat_jougwan_types.png",
+				"/hat_jougwan_red.png",
+				"/hat_jougwan_worn.png",
+				"/hat_jougwan_rider.png"
+			],
+			"kingdoms": [
+				"silla",
+				"goguryeo",
+				"baekje",
+				"gaya"
+			],
+			"text": "JOUGWAN (조우관, feather cap) — copy the SHAPE from the attached hat boards and ignore their Korean labels, museum photos, paper-craft gems and dragon medallion: a small black lacquered gauze cap (변형모, a peaked or square-topped crown no bigger than the topknot it covers) set high on the crown of the head over a small knot of gathered hair (any loose hair the portrait shows still falls beneath it); a thin black band round the head with a small square opening at the front; black cords tied under the chin; two long barred pheasant tail feathers (tan with umber bars), or a spray of bird plumes, rising straight up or sweeping back from either side of the cap, much taller than the cap itself. It replaces any other hat or cap on the portrait; headbands and ribbons stay. Real lacquer and feathers lit by the scene key, never a glow.",
+			"hwarang": "As a hwarang he keeps the crescent-moon headband across the brow, its tails trailing; the jougwan sits on the crown of the head above it."
+		}
+	},
+	"characters": {
+		"soldier1": {
+			"look": "A hired man of the scoundrel's host, one of two kinds (attached /ch_soldier_1.png). Young, clean-shaven, flat eyes, a small frown. Wide grey iron helmet with a flat brim, a small ring standing on the crown, two brown feathers. White robe, brown sash, pale steel breastplate and shoulder plates, wrapped forearms, a wooden staff.",
+			"hat": false,
+			"never": [
+				"a named hero's face",
+				"a gat",
+				"the furies' colored robes"
+			]
+		},
+		"soldier2": {
+			"look": "The other hired man (attached /ch_soldier_2.png). Older, heavy grey beard, a squint. Close grey cap with two brown feathers, a beige scarf, white robe, dark sash, grey banded shoulder plates, a black bow. The host is these two kits repeated by the hundred, each man in his own pose.",
+			"hat": false,
+			"never": [
+				"a named hero's face",
+				"a gat",
+				"a single soldier standing in for the army"
+			]
+		}
+	},
+	"animals": {},
+	"places": {
+		"pyongyang_fortress": {
+			"board": "/pl_pyongyang_fortress.png",
+			"dna": "Pyongyang fortress: the same red two-tier munru on the stone ridge in every still."
+		},
+		"jumong_cave": {
+			"board": "/pl_jumong_cave.png",
+			"dna": "The cavern where Jumong prays after the crossing."
+		}
+	},
+	"rooms": {},
+	"ships": {
+		"common": "SHIPS: copy the attached ship board for each kingdom exactly (hull shape, mast count, sail colour and battens) and keep that same ship in every still of the scene. Boards are design only: ignore their bright daylight sky and calm sea, repaint the ship in the scene light. 7th-century timber ships only, never European hulls, cannon or funnels. TRUE SCALE (real 7th-century measures; a man is 1.65 m): ships are drawn life-size against their crews and against each other, never toy boats with giant men. A man standing on deck is about 1/15 the length of a 25 m warship and 1/30 of a 54 m Tang tower-ship; a deck bulwark reaches his chest; the waterline is two men's height below a warship deck. Dozens of men fit along one side of a warship, each one small against the hull, masts four or five men tall. When two kingdoms' ships share a frame, keep their real length ratio.",
+		"kingdoms": {
+			"goguryeo": {
+				"board": "/ship_goguryeo.png",
+				"text": "Goguryeo warship: long high-sided timber hull with an oar-port gallery along the side, raised stern castle, three masts with cream battened sails, red Goguryeo banners at the stern. Size: about 25 m long and 6 m wide, deck about 2.5 m above the water, a one-storey stern castle of red posts under grey tile (never two storeys: only Tang builds higher), about sixty men aboard; half the length of a Tang tower-ship and shorter than a Tang ordinary warship."
+			},
+			"silla": {
+				"board": "/ship_silla.png",
+				"text": "Silla ship: plain broad timber hull with a low deck cabin, two masts with cream battened square sails, small blue Silla pennant. Smaller and lighter than the Goguryeo and Tang warships. Size: about 20 m long and 5 m wide, forty to fifty men."
+			},
+			"baekje": {
+				"board": "/ship_baekje.png",
+				"text": "Baekje ship: the largest and most ornate of Samhan's: an elegant golden-timber hull with a high upswept prow under a gilt phoenix, a vermilion band of gilt lotus roundels down both sides, a gilt-posted red rail, a one-storey red stern pavilion under grey tile with gilt chimi and a balustraded veranda, a gilt parasol on deck, two great cream battened sails and a yellow foresail, yellow pennants and banners. Size: about 28 m long and 6.8 m wide, about eighty men; the largest Samhan hull, still half the length of the Tang tower-ship."
+			},
+			"tang": {
+				"board": "/ship_tang.png",
+				"text": "Tang louchuan tower-ship: a huge dark timber hull carrying a fort of three fighting storeys, each set in from the one below with plank walls, crossbow windows, spear holes and a crenellated parapet, a stone-thrower and a tiled command hall on top, flags at every corner, three masts of deep red battened sails; by far the largest ship on any sea. Size: the tower-ship is about 54 m long and 13 m wide, deck about 3 m above the water, its top deck about 12 m over the water, several hundred men aboard; the ordinary Tang fighting ship is about 32 m long with about a hundred and fifty men, one fighting storey amidships, its deck a man's height higher than any Yamato or Baekje boat. Its broadside looks like a city wall."
+			},
+			"yamato": {
+				"board": "/ship_yamato.png",
+				"text": "Yamato ship: long low white-and-red hull, two masts with pale yellow battened sails, open oared deck. Size: about 15 m long and 3 m wide, gunwale only knee-to-waist high above the water, ten to thirty men rowing standing up; a Tang hull towers over it like a wall."
+			},
+			"tamla": {
+				"board": "/ship_tamla.png",
+				"text": "Tamla boat: small single-mast golden-timber island boat with one cream lug sail. Size: about 10 m long, a dozen men."
+			},
+			"ayuta": {
+				"board": "/ship_ayuta.png",
+				"text": "Heo Hwangok's Ayuta ship, an Indian sea-going ship of the first century, not an East Asian junk: a double-ended hull of dark teak planks sewn edge to edge with coir cord (rows of stitches along every seam), stem and stern rising high, a gilt makara sea-beast figurehead with an upcurled snout, vermilion upper strakes with gilt lotus medallions and a painted eye at each bow, a stupa-style post-and-bar railing, a barrel-vaulted cabin aft with horseshoe chaitya gables on pot-and-bell pillars, a white royal parasol over the princess amidships, two masts each with a tall oblong crimson cotton sail hung from a yard (no battens), two steering oars at the quarters, a small five-storey reddish stone pagoda lashed on the foredeck, a red flag at the stern; the only red sail on the southern sea. (The board image still shows the earlier junk and is to be repainted; where they differ, this text wins.)"
+			}
+		}
+	},
+	"objects": {
+		"jamyeonggo": {
+			"refs": [
+				"/pl_magic_drum.png"
+			],
+			"text": "JAMYEONGGO (자명고): copy the DRUM ONLY from the attached /pl_magic_drum.png place board — it is HUGE, twice a person’s height, standing alone in the MIDDLE of the open Nakrang palace YARD (packed earth, giwa eaves only at the far edges — never indoors, never a hall interior). Solid deep-saturated RED barrel body (NOT black-and-crimson stripes), taut glowing orange-yellow hide edged with dark metal studs/rivets, low dark wooden stand, one mallet. When it sounds alone: a swirling ring of fiery orange-white energy from the hide. Ignore any painted figure on that board. The house’s throat."
+		}
+	}
+}

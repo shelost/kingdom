@@ -114,7 +114,7 @@
 		padding: 0 0.2rem;
 		border-radius: 999px;
 		border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
-		font-family: 'LXGW WenKai TC', 'Nanum Brush Script', serif;
+		font-family: 'Stele Text', 'LXGW WenKai TC', 'Nanum Brush Script', serif;
 		font-weight: 700;
 		font-size: 0.85rem;
 		line-height: 1;

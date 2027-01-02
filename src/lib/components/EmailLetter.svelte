@@ -142,7 +142,7 @@
 		--mail-chip: #e8eaed;
 		margin: var(--widget-gap) 0;
 		padding: 1rem 1.15rem;
-		font-family: 'Google Sans', Roboto, -apple-system, system-ui, 'Noto Sans KR', sans-serif;
+		font-family: 'Google Sans', Roboto, -apple-system, system-ui, 'Stele Text', 'Noto Sans KR', sans-serif;
 		color: var(--mail-ink);
 		background: var(--mail-bg);
 		border: 1px solid var(--mail-rule);
@@ -305,7 +305,7 @@
 	.mail-forward .mail-original {
 		margin: 0.2rem 0 0;
 		padding-left: 0.7rem;
-		font-family: 'Noto Serif TC', 'Noto Serif KR', serif;
+		font-family: 'Stele Text', 'Noto Serif TC', 'Noto Serif KR', serif;
 		color: var(--mail-dim);
 		border-left: 2px solid var(--mail-rule);
 	}

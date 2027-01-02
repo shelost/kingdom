@@ -140,7 +140,7 @@
 	.title-ko {
 		display: block;
 		margin: 0.1rem 0 0;
-		font-family: 'Noto Serif KR', var(--serif);
+		font-family: 'Stele Text', 'Noto Serif KR', var(--serif);
 	}
 
 	.arrow {

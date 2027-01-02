@@ -70,6 +70,7 @@ import { LANGUAGE_SHELVES } from '$lib/languages';
 
 import CONFIG from '$world/wiki/config';
 import ROLES from '$world/wiki/by/role';
+import SEARCH_WORDS from '$world/wiki/by/search';
 import NO_WARRIOR from '$world/wiki/by/notWarrior';
 import SHELVES from '$world/wiki/by/shelf';
 import POWER from '$world/wiki/by/power';
@@ -1686,6 +1687,7 @@ export function filterProfiles(filters: WikiFilters): Person[] {
 			...(p.personality ?? []),
 			...p.aliases,
 			...(p.sobriquets ?? []),
+			...((SEARCH_WORDS as Record<string, string[]> | undefined)?.[p.id] ?? []),
 			...(p.tags ?? [])
 		]
 			.filter(Boolean)

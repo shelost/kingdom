@@ -14,7 +14,6 @@ aliases:
   - Blue Moon
   - 푸른 달
   - 청월
-sobriquets: [the Woman King, 여왕, the Blue Moon, 푸른 달, 청월]
 epithet: The Woman King
 title: "27th sovereign of Silla"
 kingdom: silla
@@ -26,11 +25,12 @@ died: 647
 tags: [gen-i]
 avatar: /ch_dukman.png
 poster: /temp/poster_sunduk.jpg
-binyeo: Gold crescent binyeo — amber sun in engraved moon, jade at the tail; sharp as kindness, never ostentatious.
 binyeoImage: /bn_sunduk.png
 boneRank: Sacred Bone (성골)
 ideology: Soft-power progressive
 card: { hue: "#E8552B", beauty: 85, seat: 27 }
+hidden:
+  search: [여왕]
 ---
 
 “A country that does not count people as people — how is that meant to last a thousand years?”
@@ -70,6 +70,16 @@ card: { hue: "#E8552B", beauty: 85, seat: 27 }
 
 - Kind: epithet
 - Truth: invention
+
+## Where the name comes from
+
+德 “virtue”. 曼 is the ending of Buddhist names such as Śrīmālā, 勝曼.
+
+### 한국어
+
+덕(德)은 ‘덕’. 만(曼)은 승만(勝曼) 같은 불교 이름에 쓰이는 글자다.
+
+- Truth: characters
 
 ## Nature
 
@@ -141,6 +151,10 @@ Warm, perceptive, quietly ironic. She asks the question that ends the argument a
 ## What they hold to
 
 Moral authority and clever mercy as statecraft; opens the age without asking Chang’an for a mirror.
+
+## Hairpin
+
+Gold crescent binyeo — amber sun in engraved moon, jade at the tail; sharp as kindness, never ostentatious.
 
 ## Offices
 

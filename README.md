@@ -13,7 +13,7 @@ SvelteKit 2 · Svelte 5 (runes) · Vite · three.js / Threlte · deployed on Ver
 | `src/lib/data/story.json` | The chronicle: parts → episodes → blocks, plus image slots. Types in `src/lib/story.ts`. |
 | `worlds/<id>/` | One folder per world: its wiki pages, places and settings. King for All is `worlds/king-for-all` (each character's `voice` is the dialogue bible). See `worlds/README.md`. |
 | `ovid/` | Reads, checks, exports and imports a world. |
-| `src/lib/data/visual-canon.json` | Visual facts every generated still must follow. |
+| `worlds/king-for-all/look/canon.json` | Visual facts every generated still must follow; each entry's own are in its file, under `## Drawing`. |
 | `.cursor/rules/` | Writing voice, worldbuilding and still-image rules for agents. |
 | `src/routes/api/` | Dev-only edit endpoints (they write files under `src/` and refuse on a deployed build), plus `ask` and `tts`. |
 | `scripts/` | Art install, R2 upload, canon, terrain and scoring tools. `scripts/.cache` holds one-off passes and working refs. |

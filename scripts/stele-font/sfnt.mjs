@@ -2,7 +2,7 @@
  * A small TrueType and WOFF writer for Stele: simple glyphs made of straight-edged contours,
  * every advance one em, a format-4 cmap. Enough for a CJK web font and nothing more.
  */
-import { deflateSync } from 'node:zlib';
+import { deflateSync, inflateSync } from 'node:zlib';
 
 const UPM = 1000;
 const ASCENT = 880;
@@ -215,4 +215,56 @@ export function toWOFF(ttf) {
 		u32(ttf.length), u16(1), u16(0), u32(0), u32(0), u32(0), u32(0), u32(0)
 	]);
 	return Buffer.concat([header, ...dir, ...body]);
+}
+
+/** Read back a WOFF written here: code point -> contours, in the form `buildTTF` takes. */
+export function readWOFF(woff) {
+	const table = {};
+	for (let i = 0; i < woff.readUInt16BE(12); i++) {
+		const p = 44 + 20 * i;
+		const off = woff.readUInt32BE(p + 4), packed = woff.readUInt32BE(p + 8), len = woff.readUInt32BE(p + 12);
+		const data = woff.subarray(off, off + packed);
+		table[woff.toString('latin1', p, p + 4).trim()] = packed < len ? inflateSync(data) : data;
+	}
+	const { cmap, loca, glyf } = table;
+	const sub = cmap.subarray(20), segX2 = sub.readUInt16BE(6);
+	const out = new Map();
+	for (let s = 0; s < segX2; s += 2) {
+		const end = sub.readUInt16BE(14 + s), start = sub.readUInt16BE(16 + segX2 + s), delta = sub.readUInt16BE(16 + 2 * segX2 + s);
+		if (start === 0xffff) continue;
+		for (let code = start; code <= end; code++) {
+			const id = (code + delta) & 0xffff;
+			out.set(code, contoursOf(glyf.subarray(loca.readUInt32BE(id * 4), loca.readUInt32BE(id * 4 + 4))));
+		}
+	}
+	return out;
+}
+
+/** The contours of one simple glyph, turned back from TrueType's winding. */
+function contoursOf(g) {
+	const count = g.readInt16BE(0), ends = Array.from({ length: count }, (_, i) => g.readUInt16BE(10 + 2 * i));
+	const n = ends[count - 1] + 1;
+	let p = 10 + 2 * count + 2;
+	const flags = [];
+	while (flags.length < n) {
+		const f = g[p++];
+		flags.push(f);
+		if (f & 0x08) for (let r = g[p++]; r > 0; r--) flags.push(f);
+	}
+	const axis = (short, same) => {
+		let v = 0;
+		return flags.map((f) => {
+			if (f & short) v += f & same ? g[p++] : -g[p++];
+			else if (!(f & same)) (v += g.readInt16BE(p)), (p += 2);
+			return v;
+		});
+	};
+	const xs = axis(0x02, 0x10), ys = axis(0x04, 0x20);
+	let from = 0;
+	return ends.map((end) => {
+		const flat = [];
+		for (let i = end; i >= from; i--) flat.push(xs[i], ys[i]);
+		from = end + 1;
+		return flat;
+	});
 }

@@ -146,7 +146,7 @@
 		--li-blue: #0a66c2;
 		margin: var(--widget-gap) 0;
 		overflow: hidden;
-		font-family: -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans KR', sans-serif;
+		font-family: -apple-system, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', 'Stele Text', 'Noto Sans KR', sans-serif;
 		color: var(--li-ink);
 		background: var(--li-bg);
 		border: 1px solid var(--li-rule);

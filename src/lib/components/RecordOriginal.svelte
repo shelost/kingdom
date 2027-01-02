@@ -27,8 +27,7 @@
 	.original {
 		--track: 0.06em;
 		margin: 0;
-		/* A Korean record sets --record-face to Stele; others read in the printed face. */
-		font-family: var(--record-face, 'Noto Serif KR'), var(--serif);
+		font-family: var(--stele);
 		font-size: 1rem;
 		line-height: 1.6;
 		letter-spacing: 0.14em;
