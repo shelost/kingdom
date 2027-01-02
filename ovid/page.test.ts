@@ -107,4 +107,15 @@ describe('a page file', () => {
 		const shown = JSON.stringify(w.get('wiki/entries'));
 		for (const key of ['"drawing"', '"meta"', '"_notes"', '"behind"']) expect(shown).not.toContain(key);
 	});
+
+	it('keeps a name that is not shown behind the scenes, and where a name comes from', () => {
+		const names = [
+			{ name: 'Wren', korean: '렌', sinoKorean: '초료', kind: 'name', truth: 'record' },
+			{ name: 'The Old Bird', kind: 'epithet', hidden: true }
+		];
+		const etymology = { en: 'From the bird.', ko: '새에서 온 이름.', truth: 'reading', source: 'A book', sourceKo: '어느 책' };
+		const md = writePage({ record: { id: 'wren', name: 'Wren', names, etymology } });
+		expect(md.indexOf('The Old Bird')).toBeGreaterThan(md.indexOf('# Behind the scenes'));
+		expect(readPage('wren', md).record).toMatchObject({ names, etymology });
+	});
 });

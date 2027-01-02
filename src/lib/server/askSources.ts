@@ -18,7 +18,8 @@ import { THREADS, KINDS } from '$lib/callbacks';
 import { LEITMOTIFS, INSTRUMENT_LABELS, tempsOf } from '$lib/leitmotifs';
 import { OUTLINES } from '$lib/outlines';
 import { RHYMES, SCRIPTURE_TYPES, TITLE_TYPES } from '$lib/parallels';
-import { PERSON_NAMES } from '$lib/personNames';
+import { EPITHETS } from '$lib/epithets';
+import { PERSON_NAMES, originOf } from '$lib/personNames';
 import { KINGDOMS, byId, nameOf, type Person } from '$lib/people';
 import { TOPICS } from '$lib/research';
 import { SCENES } from '$lib/scenes';
@@ -110,7 +111,9 @@ function profileExtras(p: Person): string[] {
 	for (const s of p.lifeArc ?? []) add(`Inner journey${s.year != null ? `, ${s.year}` : ''}`, `${s.title}: ${text(s.summary)}`);
 	for (const x of p.examples ?? []) add('Example', `${x.name}: ${x.note}`);
 	if (p.parody) add('Parody of', `${p.parody.of} (${p.parody.from})`);
-	for (const n of PERSON_NAMES[p.id] ?? []) {
+	const origin = originOf(p.id);
+	if (origin) add('Where the name comes from', `${origin.en} (${origin.truth}${origin.source ? `, ${origin.source}` : ''})`);
+	for (const n of [...(PERSON_NAMES[p.id] ?? []), ...(EPITHETS[p.id] ?? [])]) {
 		if (n.spoiler) continue;
 		add('Name', [n.name, n.korean, n.hanja, n.meaning && `“${n.meaning}”`, n.from, n.truth && `(${n.truth}${n.source ? `, ${n.source}` : ''})`, n.note].filter(Boolean).join(' · '));
 	}

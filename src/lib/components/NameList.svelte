@@ -8,9 +8,10 @@
 		GROUP_LABEL,
 		KIND,
 		ORIGIN,
+		ORIGIN_TRUTH,
 		TRUTH,
+		type EtymologyTruth,
 		type NameGroup,
-		type NameTruth,
 		type PersonName
 	} from '$lib/personNames';
 
@@ -43,7 +44,7 @@
 			: GROUPS.map((g) => ({ g, rows: shown.filter((r) => KIND[r.kind].group === g) })).filter((x) => x.rows.length)
 	);
 	let truths = $derived(
-		(Object.keys(TRUTH) as NameTruth[]).filter((t) => shown.some((r) => r.truth === t))
+		(Object.keys(ORIGIN_TRUTH) as EtymologyTruth[]).filter((t) => shown.some((r) => r.truth === t || r.etymology?.truth === t))
 	);
 
 	const key = (r: PersonName, i: number) => `${entryId}:${r.name}:${i}`;
@@ -54,7 +55,7 @@
 		open = next;
 	}
 	const foreign = (r: PersonName) => r.origin === 'chinese' || r.origin === 'japanese' || r.origin === 'turkic';
-	const hasMore = (r: PersonName) => !!(r.from || r.note || r.source || r.id);
+	const hasMore = (r: PersonName) => !!(r.from || r.note || r.source || r.id || r.etymology?.source);
 </script>
 
 <section class="names">
@@ -94,13 +95,19 @@
 							<span class="sub">
 								{#if sub}
 									<span class="reading">
-										{#if foreign(r)}<span class="reading-tag">{r.hanja ? (ko ? '우리 음' : 'Korean reading') : ko ? '한글 표기' : 'In Hangul'}</span>{/if}{sub}
+										{#if foreign(r)}<span class="reading-tag">{r.hanja && r.origin !== 'japanese' && !r.sinoKorean ? (ko ? '우리 음' : 'Korean reading') : ko ? '한글 표기' : 'In Hangul'}</span>{/if}{sub}
 									</span>
 								{/if}
 								{#if r.native}
 									{#if r.origin === 'turkic'}<span class="native runes" dir="rtl" lang="otk">{r.native}</span>{:else}<span class="native" lang={r.origin === 'japanese' ? 'ja' : undefined}>{r.native}</span>{/if}
 								{/if}
 								{#if ko ? r.meaningKo : r.meaning}<span class="meaning">“{ko ? r.meaningKo : r.meaning}”</span>{/if}
+							</span>
+						{/if}
+						{#if r.etymology}
+							{@const e = r.etymology}
+							<span class="etymology">
+								{ko ? e.ko : e.en}<span class="seal seal-{e.truth}" title={ko ? ORIGIN_TRUTH[e.truth].ko : ORIGIN_TRUTH[e.truth].en}>{ORIGIN_TRUTH[e.truth].seal}</span>
 							</span>
 						{/if}
 						{#if o}
@@ -114,7 +121,14 @@
 						<div class="more">
 							{#if ko ? r.fromKo : r.from}<p>{ko ? r.fromKo : r.from}</p>{/if}
 							{#if ko ? r.noteKo : r.note}<p class="note">{ko ? r.noteKo : r.note}</p>{/if}
+							{#if r.etymology?.source}
+								<p class="foot">
+									<span class="foot-truth">{ko ? '이름의 유래' : 'Where the name comes from'}</span>
+									<span>{ko ? (r.etymology.sourceKo ?? r.etymology.source) : r.etymology.source}</span>
+								</p>
+							{/if}
 							<p class="foot">
+								{#if r.etymology?.source && (r.truth || r.source)}<span class="foot-truth">{ko ? '이름' : 'The name'}</span>{/if}
 								{#if r.truth}<span class="foot-truth">{ko ? TRUTH[r.truth].ko : TRUTH[r.truth].en}</span>{/if}
 								{#if ko ? r.sourceKo : r.source}<span>{ko ? r.sourceKo : r.source}</span>{/if}
 								{#if r.id}
@@ -131,7 +145,7 @@
 
 	<p class="foot-line">
 		{#each truths as t (t)}
-			<span class="key"><span class="seal seal-{t}">{TRUTH[t].seal}</span>{ko ? TRUTH[t].ko : TRUTH[t].en}</span>
+			<span class="key"><span class="seal seal-{t}">{ORIGIN_TRUTH[t].seal}</span>{ko ? ORIGIN_TRUTH[t].ko : ORIGIN_TRUTH[t].en}</span>
 		{/each}
 		{#if hidden}
 			<button type="button" class="linkish reveal" onclick={() => (revealedFor = entryId)}>
@@ -183,7 +197,8 @@
 		grid-template-areas:
 			'kind origin'
 			'title title'
-			'sub sub';
+			'sub sub'
+			'etymology etymology';
 		row-gap: 0.15rem;
 		width: 100%;
 		padding: 0.7rem 0.95rem 0.75rem;
@@ -260,6 +275,23 @@
 		font-size: 0.85rem;
 		color: var(--fg-dim);
 	}
+	/* Where the name comes from: a plain sentence, with how sure it is at its end. */
+	.etymology {
+		grid-area: etymology;
+		max-width: 60ch;
+		margin-top: 0.3rem;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: var(--fg);
+		text-wrap: pretty;
+		& .seal {
+			width: 1.05rem;
+			height: 1.05rem;
+			margin-left: 0.4rem;
+			font-size: 0.65rem;
+			vertical-align: -0.1rem;
+		}
+	}
 	.reading {
 		font-size: 1.05rem;
 		color: var(--fg);
@@ -328,7 +360,9 @@
 		color: #fff4e6;
 	}
 	.seal-reading,
-	.seal-late {
+	.seal-late,
+	.seal-characters,
+	.seal-unknown {
 		color: var(--fg-faint);
 	}
 	.seal-invention {

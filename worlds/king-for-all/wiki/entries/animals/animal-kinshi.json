@@ -1,7 +1,7 @@
 {
 	"id": "animal-kinshi",
 	"name": "Kinshi",
-	"korean": "금치",
+	"korean": "긴시",
 	"hanja": "金鵄",
 	"title": "Golden kite of the East",
 	"entity": "animal",
@@ -20,7 +20,7 @@
 	],
 	"aliases": [
 		"Kinshi",
-		"금치",
+		"긴시",
 		"金鵄"
 	],
 	"owners": [
@@ -34,6 +34,7 @@
 			],
 			"names": [
 				"Kinshi",
+				"긴시",
 				"금치"
 			]
 		}

@@ -2,14 +2,14 @@
 id: abe
 kind: character
 name: "Abe no Hirafu"
-korean: "아베노 히라부"
+korean: "아베노 히라후"
 hanja: "阿倍比羅夫"
 kingdom: yamato
-aliases: ["Hirafu", "Abe"]
+aliases: ["Hirafu", "Abe", "아베노 히라후", "아베노히라후", "히라후", "아베노 히라부"]
 wiki: /wiki?id=abe
 ---
 
-# Abe no Hirafu 아베노 히라부
+# Abe no Hirafu 아베노 히라후
 
 the East’s admiral of the cold north, sent west as rear general for Baekje.
 

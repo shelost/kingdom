@@ -155,6 +155,26 @@ function items(title: string, field: string, [head, headKo]: [string, string?], 
 	};
 }
 
+/** Where a name comes from: a line in each language, then how sure it is and who says so. */
+const ORIGIN_ROWS: Row[] = [
+	['Truth', 'truth'],
+	['Source', 'source', 'sourceKo'],
+	['Hidden', 'hidden', undefined, 'yes']
+];
+const etymology: Section = {
+	title: 'Where the name comes from',
+	fields: ['etymology'],
+	write(r, name) {
+		const list = ORIGIN_ROWS.map((t) => rowText(r.etymology, t, name)).filter(Boolean).join('\n');
+		return [r.etymology.en, `### ${KOREAN}\n\n${r.etymology.ko}`, list].join('\n\n');
+	},
+	read(body) {
+		const at = body.search(/^- /m);
+		const [en, ko] = (at < 0 ? body : body.slice(0, at)).split(new RegExp(`^### ${KOREAN}$`, 'm')).map((s) => s.trim());
+		return { etymology: Object.assign(filled({ en, ko }), ...(at < 0 ? [] : bullets(body.slice(at)).map((row) => readRow(row, ORIGIN_ROWS)))) };
+	}
+};
+
 /** Several short fields, each a labelled row. Some hold `{ en, ko }`. */
 const labelled = (title: string, table: [label: string, field: string, inside: boolean][]): Section => ({
 	title,
@@ -296,22 +316,27 @@ const notes: Section = {
 	})
 };
 
+/** One name a page goes by. Names kept for reference alone stand behind the scenes, in the same form. */
+const NAME_ROWS: Row[] = [
+	['Kind', 'kind'],
+	['Called', 'label', 'labelKo'],
+	['Hanja', 'hanja'],
+	['Hanja read in Korean (not shown)', 'sinoKorean'],
+	['In its own script', 'native'],
+	['Meaning', 'meaning', 'meaningKo'],
+	['Origin', 'origin'],
+	['Given', 'from', 'fromKo'],
+	['Truth', 'truth'],
+	['Source', 'source', 'sourceKo'],
+	['Note', 'note', 'noteKo'],
+	['Page', 'id', undefined, 'id'],
+	['Spoiler', 'spoiler', undefined, 'yes']
+];
+
 /** Every section the app knows, in the order a page file keeps. */
 export const SECTIONS: Section[] = [
-	items('Names', 'names', ['name', 'korean'], [], [
-		['Kind', 'kind'],
-		['Called', 'label', 'labelKo'],
-		['Hanja', 'hanja'],
-		['In its own script', 'native'],
-		['Meaning', 'meaning', 'meaningKo'],
-		['Origin', 'origin'],
-		['Given', 'from', 'fromKo'],
-		['Truth', 'truth'],
-		['Source', 'source', 'sourceKo'],
-		['Note', 'note', 'noteKo'],
-		['Page', 'id', undefined, 'id'],
-		['Spoiler', 'spoiler', undefined, 'yes']
-	]),
+	items('Names', 'names', ['name', 'korean'], [], NAME_ROWS),
+	etymology,
 	prose('Summary', 'summary', { inside: true }),
 	ids('Between', 'between'),
 	prose('What runs between them', 'dynamic', { inside: true }),
@@ -355,6 +380,7 @@ export const SECTIONS: Section[] = [
 		['Look only', 'lookOnly', undefined, 'yes']
 	]),
 	prose('Chat prompt', 'prompt'),
+	{ ...items('Names not shown', 'unshown', ['name', 'korean'], [], NAME_ROWS), behind: true },
 	drawing,
 	notes
 ];
@@ -429,6 +455,10 @@ export function readPage(id: string, source: string): Page {
 		}
 	}
 	if (sections.length) record.sections = sections;
+	if (record.unshown) {
+		record.names = [...(record.names ?? []), ...record.unshown.map((n: Fields) => ({ ...n, hidden: true }))];
+		delete record.unshown;
+	}
 	return { record, behind };
 }
 
@@ -438,6 +468,11 @@ const SAFE = /^(?!.*^#{1,3} )(?!.*<!--)/ms;
 
 export function writePage({ record, behind = {} }: { record: Fields; behind?: Record<string, string> }, name: NameOf = () => undefined): string {
 	const { id: _id, tagline, meta, sections, ...rest } = record;
+	if (rest.names?.some((n: Fields) => n.hidden)) {
+		rest.unshown = rest.names.filter((n: Fields) => n.hidden).map(({ hidden: _, ...n }: Fields) => n);
+		rest.names = rest.names.filter((n: Fields) => !n.hidden);
+		if (!rest.names.length) delete rest.names;
+	}
 	const body: string[] = [];
 	const back: string[] = [];
 	if (tagline !== undefined) body.push(tagline);

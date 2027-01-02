@@ -19774,5 +19774,980 @@
 		"local": "/concept/alex-ross/hwanung-under-the-sacred-tree-01.jpg",
 		"ratio": 1.5,
 		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-white-horse-at-nangbi-01",
+		"title": "The white horse at Nangbi",
+		"kind": "scene",
+		"subject": "Young Yushin and his white horse hang in the air over the whole Goguryeo line",
+		"person": "yushin",
+		"year": 629,
+		"episode": "Nangbi",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"goguryeo"
+		],
+		"people": [
+			"yushin"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/e8cd1beb-67bc-4471-80b6-f41a4cae6af4/0_2.png",
+		"local": "/concept/alex-ross/the-white-horse-at-nangbi-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-hill-at-ansi-falls-01",
+		"title": "The hill at Ansi falls",
+		"kind": "scene",
+		"subject": "The hill of earth the Tang built has slid onto the wall, and the defenders run up it and set its whole crest on fire",
+		"year": 645,
+		"episode": "Lord of Ansi",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/0b6217b2-6aee-4059-86f3-271880ce539f/0_2.png",
+		"local": "/concept/alex-ross/the-hill-at-ansi-falls-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-shot-from-ansi-01",
+		"title": "The shot from Ansi",
+		"kind": "scene",
+		"subject": "From a broken corner of the wall the lord of Ansi looks over his bow at the army that fills the valley",
+		"person": "yangmanchun",
+		"year": 645,
+		"episode": "Lord of Ansi",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"yangmanchun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/27084fe9-3eae-4e9a-8897-02d53d6adbbb/0_0.png",
+		"local": "/concept/alex-ross/the-shot-from-ansi-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-salsu-comes-down-01",
+		"title": "The Salsu comes down",
+		"kind": "scene",
+		"subject": "Munduk sits his horse on the bank while a wall of water rises behind the army wading the river",
+		"person": "munduk",
+		"year": 612,
+		"episode": "Eulji Mundeok",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"sui"
+		],
+		"people": [
+			"munduk"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/9e81dc5f-7ecd-458a-98b0-43b825271671/0_2.png",
+		"local": "/concept/alex-ross/the-salsu-comes-down-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "four-hundred-ships-burn-01",
+		"title": "Four hundred ships burn",
+		"kind": "scene",
+		"subject": "At the mouth of the White River the fleet that came to save Baekje burns from shore to shore, and one small boat slips away from it",
+		"person": "pung",
+		"year": 663,
+		"episode": "White River",
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"baekje",
+			"yamato",
+			"tang"
+		],
+		"people": [
+			"pung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/91840fab-41ad-44a6-9344-8419a101f3d2/0_2.png",
+		"local": "/concept/alex-ross/four-hundred-ships-burn-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-beacon-and-the-sails-01",
+		"title": "The beacon and the sails",
+		"kind": "scene",
+		"subject": "A Baekje lookout fumbles a flame into his beacon as sail after sail comes up over the sea below him",
+		"year": 660,
+		"episode": "Sunchung",
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"baekje",
+			"tang"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/efeb9a21-fdae-49c3-b7e0-ba88f7c3b206/0_2.png",
+		"local": "/concept/alex-ross/the-beacon-and-the-sails-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "yushin-sends-the-star-back-01",
+		"title": "Yushin sends the star back",
+		"kind": "scene",
+		"subject": "In the black palace yard Yushin leans on the line of a burning kite so that the fallen star will seem to climb home",
+		"person": "yushin",
+		"year": 647,
+		"episode": "Jeon",
+		"themes": [
+			"war",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/5aaaf028-4478-471d-b3f0-7e543a80f4d1/0_3.png",
+		"local": "/concept/alex-ross/yushin-sends-the-star-back-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-ring-at-jade-gate-valley-01",
+		"title": "The ring at Jade Gate Valley",
+		"kind": "scene",
+		"subject": "Around a snowbound valley at midnight the torches catch one from another until the Baekje camp is shut in a ring of fire",
+		"year": 636,
+		"episode": "Jade Gate Valley",
+		"themes": [
+			"war",
+			"omen"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/34ef6b70-4418-4bf9-9a52-b2735e758cf0/0_2.png",
+		"local": "/concept/alex-ross/the-ring-at-jade-gate-valley-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-great-drum-cut-open-01",
+		"title": "The great drum cut open",
+		"kind": "scene",
+		"subject": "The princess of Nakrang stands at the great war drum with its skin torn open, and her father is in the doorway",
+		"person": "nakrangso",
+		"year": 32,
+		"era": "tribes",
+		"episode": "Hodong",
+		"themes": [
+			"love",
+			"war",
+			"death"
+		],
+		"nations": [
+			"nakrang",
+			"goguryeo"
+		],
+		"people": [
+			"nakrangso"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/06205e83-3b33-4b05-a07a-3040f263b830/0_2.png",
+		"local": "/concept/alex-ross/the-great-drum-cut-open-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gwanchang-under-the-ridge-01",
+		"title": "Gwanchang under the ridge",
+		"kind": "scene",
+		"subject": "Gwanchang gallops out by himself under the ridge where all of Gyebek’s men are waiting",
+		"person": "gwanchang",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"gwanchang"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/2b012412-0237-41f5-a55b-299ce331cefa/0_1.png",
+		"local": "/concept/alex-ross/gwanchang-under-the-ridge-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-horse-he-must-give-01",
+		"title": "The horse he must give",
+		"kind": "scene",
+		"subject": "Before dawn, on the ground where the star fell, Yushin holds his white horse’s head against him one last time",
+		"person": "yushin",
+		"year": 647,
+		"episode": "Jeon",
+		"themes": [
+			"rite",
+			"death"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"yushin"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/401f708c-8881-4a19-b9a5-778ccc89c7d4/0_1.png",
+		"local": "/concept/alex-ross/the-horse-he-must-give-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-fall-of-pyongyang-01",
+		"title": "The fall of Pyongyang",
+		"kind": "scene",
+		"subject": "The gate towers burn one after another along the hill, and Yeon Namgun is still standing in front of them",
+		"person": "namgun",
+		"year": 668,
+		"episode": "Yeon Namgun",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"goguryeo",
+			"tang",
+			"silla"
+		],
+		"people": [
+			"namgun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/8829fe36-ea7d-476a-b23c-d81430492bb2/0_2.png",
+		"local": "/concept/alex-ross/the-fall-of-pyongyang-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-night-of-the-revolt-01",
+		"title": "The night of the revolt",
+		"kind": "scene",
+		"subject": "Gesomun stands at the far end of the banquet hall among a hundred lamps, and nobody else is standing",
+		"person": "gesomun",
+		"year": 642,
+		"episode": "The Revolt",
+		"themes": [
+			"court",
+			"death"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/8e169e15-e8a7-44d2-816a-bd3d7940b3e6/0_2.png",
+		"local": "/concept/alex-ross/the-night-of-the-revolt-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "two-generals-at-noon-01",
+		"title": "Two generals at noon",
+		"kind": "scene",
+		"subject": "Between the two armies at Hwangsan, Yushin and Gyebek sit their horses nose to nose and talk",
+		"person": "yushin",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"silla",
+			"baekje"
+		],
+		"people": [
+			"yushin",
+			"gyebek"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/b362e813-c4bd-4517-9b48-526b1dd305fa/0_0.png",
+		"local": "/concept/alex-ross/two-generals-at-noon-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-crown-comes-down-01",
+		"title": "The crown comes down",
+		"kind": "scene",
+		"subject": "On a winter morning, in front of all Silla, an old lord lowers the gold crown onto Sunduk’s head",
+		"person": "sunduk",
+		"year": 632,
+		"episode": "The Crowning",
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/3ee4ca73-e5ce-4ed2-a55c-f0312d852c80/0_1.png",
+		"local": "/concept/alex-ross/the-crown-comes-down-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "haemosu-drives-the-five-dragons-01",
+		"title": "Haemosu drives the five dragons",
+		"kind": "scene",
+		"subject": "Haemosu leans out over the rail of his gold chariot as the dragons pull it past the sun",
+		"person": "haemosu",
+		"year": -59,
+		"era": "descent",
+		"sub": "north",
+		"episode": "Haemosu",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/505e35a5-e05a-4430-b0d1-13f75b683f6e/0_2.png",
+		"local": "/concept/alex-ross/haemosu-drives-the-five-dragons-01.jpg",
+		"ratio": 2.286,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-branch-of-the-crown-01",
+		"title": "What is left of the crown",
+		"kind": "scene",
+		"subject": "In a cave under the snow peaks a father unfolds a red cloth by a small fire to show his son what was saved from Goguryeo",
+		"person": "gulgul",
+		"year": 668,
+		"episode": "Balhae",
+		"themes": [
+			"family",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"balhae"
+		],
+		"people": [
+			"gulgul",
+			"daejoyoung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/5a96479e-adfa-4e75-acc6-719dd35c1a3b/0_0.png",
+		"local": "/concept/alex-ross/the-branch-of-the-crown-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-goblins-build-a-bridge-01",
+		"title": "The goblins build a bridge",
+		"kind": "scene",
+		"subject": "In one night, under blue ghost lights, the dokkaebi lay a bridge of stone while pale Bihyung stands over the water",
+		"person": "bihyung",
+		"year": 600,
+		"episode": "Bihyung",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"bihyung"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/6de48238-5a68-4019-a3c5-7917fb369708/0_1.png",
+		"local": "/concept/alex-ross/the-goblins-build-a-bridge-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-snake-river-breaks-01",
+		"title": "The Snake River breaks",
+		"kind": "scene",
+		"subject": "Old Gesomun walks out over the broken ice with his captains behind him and torches all along the bank",
+		"person": "gesomun",
+		"year": 662,
+		"era": "kingfall",
+		"sub": "goguryeo",
+		"episode": "Snake River",
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo",
+			"tang"
+		],
+		"people": [
+			"gesomun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/5af76cb7-0dc6-43ec-9405-fa3a9f0eaa0b/0_2.png",
+		"local": "/concept/alex-ross/the-snake-river-breaks-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-fleet-in-the-mud-01",
+		"title": "The fleet in the mud",
+		"kind": "scene",
+		"subject": "The tide has gone out at Gibulpo, and small Silla boats cross the shining mud to the stranded ships of the Tang",
+		"year": 676,
+		"episode": "Gibulpo",
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"silla",
+			"tang"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/35e08318-b2c7-450f-9aa8-f01286419b4b/0_2.png",
+		"local": "/concept/alex-ross/the-fleet-in-the-mud-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "jumong-against-the-moon-01",
+		"title": "Jumong against the moon",
+		"kind": "scene",
+		"subject": "Jumong’s horse leaps the river on the backs of the turtles, and he turns in the saddle with the bow bent",
+		"person": "jumong",
+		"year": -37,
+		"era": "descent",
+		"sub": "north",
+		"episode": "Jumong",
+		"themes": [
+			"war",
+			"founding"
+		],
+		"nations": [
+			"goguryeo",
+			"buyeo"
+		],
+		"people": [
+			"jumong"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/e9202cd4-98c7-4142-a138-85e77b2dbe9c/0_2.png",
+		"local": "/concept/alex-ross/jumong-against-the-moon-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "hwarang-against-the-red-sun-01",
+		"title": "Hwarang against the red sun",
+		"kind": "scene",
+		"subject": "Five hwarang ride the ridge at daybreak, two long feathers on every cap",
+		"era": "hwarang",
+		"sub": "yushin",
+		"themes": [
+			"training",
+			"war"
+		],
+		"nations": [
+			"silla"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/95bcca4a-7dcf-403a-8c8d-cac91c0b6025/0_0.png",
+		"local": "/concept/alex-ross/hwarang-against-the-red-sun-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gesomun-against-the-fire-01",
+		"title": "Gesomun against the fire",
+		"kind": "scene",
+		"subject": "Five sword hilts and a torn cape: Gesomun comes over the hill with a city burning behind him",
+		"person": "gesomun",
+		"year": 642,
+		"themes": [
+			"war"
+		],
+		"nations": [
+			"goguryeo"
+		],
+		"people": [
+			"gesomun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c467f6c7-025f-4765-9a72-c59ec19b4157/0_2.png",
+		"local": "/concept/alex-ross/gesomun-against-the-fire-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "bari-against-the-flower-field-01",
+		"title": "Bari against the flower field",
+		"kind": "scene",
+		"subject": "Bari walks home from the land of the dead with the branch that brings back life, the red field behind her",
+		"person": "bari",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death",
+			"family"
+		],
+		"people": [
+			"bari"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/182e6143-f2a8-45e2-a905-d991851162c6/0_1.png",
+		"local": "/concept/alex-ross/bari-against-the-flower-field-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "wang-geon-against-the-burning-fleet-01",
+		"title": "Wang Geon against the burning fleet",
+		"kind": "scene",
+		"subject": "On his own high deck Wang Geon holds out a hand to the wind that is burning the other fleet",
+		"person": "wanggun",
+		"year": 909,
+		"themes": [
+			"war",
+			"sea"
+		],
+		"nations": [
+			"taebong",
+			"laterbaekje"
+		],
+		"people": [
+			"wanggun"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/e779181b-b57a-48cb-ab5e-a12244664200/0_1.png",
+		"local": "/concept/alex-ross/wang-geon-against-the-burning-fleet-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gyebek-against-the-yellow-sun-01",
+		"title": "Gyebek against the yellow sun",
+		"kind": "scene",
+		"subject": "After the battle Gyebek goes down on one knee, and his black horse lowers its head to him",
+		"person": "gyebek",
+		"year": 660,
+		"episode": "Hwangsan Field",
+		"themes": [
+			"war",
+			"death"
+		],
+		"nations": [
+			"baekje"
+		],
+		"people": [
+			"gyebek"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/7b3096c3-a383-4fc8-b730-85dfc595ec64/0_0.png",
+		"local": "/concept/alex-ross/gyebek-against-the-yellow-sun-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "kangrim-against-the-far-bank-01",
+		"title": "Kangrim against the far bank",
+		"kind": "scene",
+		"subject": "A wide black hat in the bow of a ferry: Kangrim lifts one hand to call a name over the river of the dead",
+		"person": "kangrim",
+		"era": "folk",
+		"sub": "dead",
+		"themes": [
+			"gods",
+			"death"
+		],
+		"people": [
+			"kangrim"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c759ff3b-c734-4712-a933-3549d8e7d2a4/0_1.png",
+		"local": "/concept/alex-ross/kangrim-against-the-far-bank-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "haemosu-against-the-sun-01",
+		"title": "Haemosu against the sun",
+		"kind": "scene",
+		"subject": "Two crow feathers and a straight sword, black on the disk of his own sun",
+		"person": "haemosu",
+		"year": -59,
+		"era": "descent",
+		"sub": "north",
+		"episode": "Haemosu",
+		"themes": [
+			"gods"
+		],
+		"nations": [
+			"buyeo"
+		],
+		"people": [
+			"haemosu"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/c1419025-4b15-44a1-b94f-15c8e6342866/0_1.png",
+		"local": "/concept/alex-ross/haemosu-against-the-sun-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "sunduk-against-the-moon-01",
+		"title": "Sunduk against the moon",
+		"kind": "scene",
+		"subject": "The gold branches of the Silla crown fill the full moon, and the queen’s face stays in the dark",
+		"person": "sunduk",
+		"era": "queen",
+		"sub": "court",
+		"themes": [
+			"court",
+			"omen"
+		],
+		"nations": [
+			"silla"
+		],
+		"people": [
+			"sunduk"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/198ce55c-fa09-4b5b-9149-2aed9772c6b8/0_0.png",
+		"local": "/concept/alex-ross/sunduk-against-the-moon-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "ure-against-the-lightning-01",
+		"title": "Uré against the lightning",
+		"kind": "scene",
+		"subject": "Uré hauls back a bolt as long as the storm, the trident on his helmet white with it",
+		"person": "beongae",
+		"era": "primordial",
+		"sub": "greatwar",
+		"themes": [
+			"gods",
+			"war"
+		],
+		"nations": [
+			"myth"
+		],
+		"people": [
+			"beongae"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/9889598e-0b72-43a4-ac52-147a00135ac1/0_2.png",
+		"local": "/concept/alex-ross/ure-against-the-lightning-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "gung-ye-cuts-the-painted-king-01",
+		"title": "Gung Ye cuts the painted king",
+		"kind": "scene",
+		"subject": "By one torch at Buseoksa, one-eyed Gung Ye lays the wall painting of a Silla king open to the plaster",
+		"person": "gungye",
+		"year": 901,
+		"themes": [
+			"court"
+		],
+		"nations": [
+			"silla",
+			"taebong"
+		],
+		"people": [
+			"gungye"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/52a6b494-61d4-4b7d-b181-287f5290a0a2/0_2.png",
+		"local": "/concept/alex-ross/gung-ye-cuts-the-painted-king-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-roof-at-wansan-01",
+		"title": "The roof at Wansan",
+		"kind": "scene",
+		"subject": "A tiny figure on the gate roof, arms up under the storm: Gyeon Hwon promises to bring Baekje back",
+		"person": "kyunhwon",
+		"year": 900,
+		"themes": [
+			"founding",
+			"court"
+		],
+		"nations": [
+			"laterbaekje"
+		],
+		"people": [
+			"kyunhwon"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/922de47f-a136-45a4-b5a1-aa28b770c6d4/0_0.png",
+		"local": "/concept/alex-ross/the-roof-at-wansan-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-army-turns-at-wihwa-01",
+		"title": "The army turns at Wihwa",
+		"kind": "scene",
+		"subject": "Knee-deep in the flooded Yalu, fifty thousand men start back the way they came",
+		"year": 1388,
+		"themes": [
+			"war",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/6d693172-e095-442a-b61f-7fa90abb8dab/0_0.png",
+		"local": "/concept/alex-ross/the-army-turns-at-wihwa-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-white-horse-on-the-bridge-01",
+		"title": "The white horse on the bridge",
+		"kind": "scene",
+		"subject": "Jeong Mong-ju rides alone onto Seonjuk bridge, and everything past the far end is black",
+		"year": 1392,
+		"themes": [
+			"death",
+			"court"
+		],
+		"nations": [
+			"goryeo"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/5f3478b2-aeec-496c-b211-b75c68effd10/0_1.png",
+		"local": "/concept/alex-ross/the-white-horse-on-the-bridge-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-drum-at-the-palace-gate-01",
+		"title": "The drum at the palace gate",
+		"kind": "scene",
+		"subject": "In falling snow someone small swings at the petitioners’ drum, and the guards turn round",
+		"year": 1401,
+		"themes": [
+			"court",
+			"freedom"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/d53a134f-6663-4502-9c8d-a46456cff012/0_3.png",
+		"local": "/concept/alex-ross/the-drum-at-the-palace-gate-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "white-coats-up-the-snow-01",
+		"title": "White coats up the snow",
+		"kind": "scene",
+		"subject": "Ten thousand farmers in white climb the pass at Ugeumchi toward a thin black line of rifles, and two have stopped to help each other",
+		"year": 1894,
+		"themes": [
+			"war",
+			"freedom"
+		],
+		"nations": [
+			"joseon-dynasty"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/f68eb153-606e-484f-8b05-b90b5530eb0e/0_3.png",
+		"local": "/concept/alex-ross/white-coats-up-the-snow-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-train-comes-in-at-harbin-01",
+		"title": "The train comes in at Harbin",
+		"kind": "scene",
+		"subject": "An Jung-geun stands by himself on the platform, lit by the headlamp of the train he is waiting for",
+		"year": 1909,
+		"themes": [
+			"freedom",
+			"death"
+		],
+		"nations": [
+			"korea"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/8c350b9a-833f-4a88-a519-50701a7e494d/0_2.png",
+		"local": "/concept/alex-ross/the-train-comes-in-at-harbin-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-page-he-will-not-write-01",
+		"title": "The page he will not write",
+		"kind": "scene",
+		"subject": "Ham Seok-heon stands over the blank apology on the principal’s desk, the street behind him full of people shouting",
+		"person": "hamseokheon",
+		"year": 1919,
+		"themes": [
+			"freedom"
+		],
+		"nations": [
+			"korea"
+		],
+		"people": [
+			"hamseokheon"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/447b64a1-f633-47df-8762-b6160bb0df8b/0_1.png",
+		"local": "/concept/alex-ross/the-page-he-will-not-write-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
+	},
+	{
+		"id": "the-seed-in-his-hand-01",
+		"title": "The seed in his hand",
+		"kind": "scene",
+		"subject": "Under one hanging lamp old Ham Seok-heon bends down to show a hall full of students what he is holding",
+		"person": "hamseokheon",
+		"year": 1970,
+		"themes": [
+			"training",
+			"freedom"
+		],
+		"nations": [
+			"korea"
+		],
+		"people": [
+			"hamseokheon"
+		],
+		"styles": [
+			"alex-ross"
+		],
+		"url": "https://cdn.midjourney.com/1adf584d-aeba-4f6c-be73-d04ac0a185dd/0_2.png",
+		"local": "/concept/alex-ross/the-seed-in-his-hand-01.jpg",
+		"ratio": 2.0,
+		"model": "Midjourney V9"
 	}
 ]

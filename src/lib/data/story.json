@@ -114080,7 +114080,7 @@
 						"kind": "card",
 						"person": "abe",
 						"caption": "Abe no Hirafu. Loud, fur at the collar, and already laughing.",
-						"ko": "아베노 히라부. 목덜미에 털. 벌써 웃고 있다."
+						"ko": "아베노 히라후. 목덜미에 털. 벌써 웃고 있다."
 					},
 					{
 						"kind": "card",
@@ -174015,13 +174015,13 @@
 					{
 						"kind": "p",
 						"html": "The board begins with Boksin. The order lasts until <b>Abe no Hirafu</b>, who is not on it, leaps from the gunwale of the first boat into surf up to his knees, flings his arms wide in his wolf-fur and his red cape, and introduces himself to the fortress, the gulls and the Western scouts on the far ridge.",
-						"ko": "목간은 복신으로 시작한다. 그 순서는, 목간에 이름도 없는 <b>아베노 히라부</b>가 첫 배 뱃전에서 무릎까지 오는 파도 속으로 뛰어내릴 때까지만 간다. 늑대 모피와 붉은 망토 차림으로 두 팔을 활짝 벌리고, 그는 성채와 갈매기들과 건너편 능선의 서국 척후들에게 자기를 소개한다."
+						"ko": "목간은 복신으로 시작한다. 그 순서는, 목간에 이름도 없는 <b>아베노 히라후</b>가 첫 배 뱃전에서 무릎까지 오는 파도 속으로 뛰어내릴 때까지만 간다. 늑대 모피와 붉은 망토 차림으로 두 팔을 활짝 벌리고, 그는 성채와 갈매기들과 건너편 능선의 서국 척후들에게 자기를 소개한다."
 					},
 					{
 						"kind": "dialogue",
 						"person": "abe",
 						"lines": [
-							"아베노 히라부요! 북쪽 찬 바다의 장군!",
+							"아베노 히라후요! 북쪽 찬 바다의 장군!",
 							"배 백팔십 척으로 에미시를 쓸었고, 숙신 놈들 화살은 이빨로 받았소! 다음은 서국요! 하하!"
 						],
 						"en": [
@@ -178973,7 +178973,7 @@
 					{
 						"kind": "p",
 						"html": "That night the Eastern captains and the king of Baekje hold council on a deck, and nobody looks at the sky. Abe no Hirafu does most of the talking. He has the rear of the fleet and the front of every conversation, and he has the habit of men who have lived through bad water: he believes the sea gives way to whoever moves first.",
-						"ko": "그날 밤 동국의 장수들과 백제왕은 갑판 위에서 군의를 연다. 아무도 하늘을 보지 않는다. 말은 대부분 아베노 히라부가 한다. 배는 맨 뒤를 맡았고, 말은 맨 앞을 맡았다. 험한 물에서 살아 돌아온 사람들의 버릇이 그에게도 있다. 바다는 먼저 움직이는 쪽에 길을 내준다고 믿는 것이다."
+						"ko": "그날 밤 동국의 장수들과 백제왕은 갑판 위에서 군의를 연다. 아무도 하늘을 보지 않는다. 말은 대부분 아베노 히라후가 한다. 배는 맨 뒤를 맡았고, 말은 맨 앞을 맡았다. 험한 물에서 살아 돌아온 사람들의 버릇이 그에게도 있다. 바다는 먼저 움직이는 쪽에 길을 내준다고 믿는 것이다."
 					},
 					{
 						"kind": "dialogue",
@@ -179228,7 +179228,7 @@
 					{
 						"kind": "p",
 						"html": "At the back of the fleet Abe no Hirafu’s ships are still afloat. He has seen a lost tide before, on a colder sea. He turns them for home and hauls in every swimmer the hulls will carry, men in half their armour, men with no oars, and he does not laugh again until Tsukushi.",
-						"ko": "함대 맨 뒤에서 아베노 히라부의 배들은 아직 떠 있다. 진 물때는 전에도 본 적이 있다. 더 찬 바다에서. 그는 뱃머리를 고향으로 돌리고, 배가 버틸 수 있는 만큼 헤엄치는 자들을 끌어올린다. 갑옷을 반쯤 벗은 자, 노도 없는 자. 그리고 쓰쿠시에 닿을 때까지 다시는 웃지 않는다."
+						"ko": "함대 맨 뒤에서 아베노 히라후의 배들은 아직 떠 있다. 진 물때는 전에도 본 적이 있다. 더 찬 바다에서. 그는 뱃머리를 고향으로 돌리고, 배가 버틸 수 있는 만큼 헤엄치는 자들을 끌어올린다. 갑옷을 반쯤 벗은 자, 노도 없는 자. 그리고 쓰쿠시에 닿을 때까지 다시는 웃지 않는다."
 					},
 					{
 						"kind": "scene",

@@ -49,6 +49,37 @@ card: { hue: "#141C2E", power: 89, beautyEstimate: 92 }
 
 “If only three of the Sacred Bone remain, then I choose the cleverest of the three.”
 
+## Names
+
+### Bidam / 비담
+
+- Kind: name
+- Hanja: 毗曇
+- Origin: buddhist
+- Truth: record
+- Source: Samguk Sagi / 삼국사기
+
+### Second Blade of Samhan / 삼한제이검
+
+- Kind: epithet
+- Truth: invention
+
+### The Black-Robed Gentleman / 흑의군자
+
+- Kind: epithet
+- Truth: invention
+
+## Where the name comes from
+
+A Buddhist name. 毗曇 is short for 阿毗曇, the Abhidharma: the “higher teaching”.
+
+### 한국어
+
+불교에서 온 이름. 毗曇은 아비담(阿毗曇), 곧 ‘더 높은 가르침’을 뜻하는 아비달마를 줄인 말이다.
+
+- Truth: reading
+- Source: Lee Ki-dong, Silla Sahakbo 13 (2008) / 이기동, 『신라사학보』 13 (2008)
+
 ## Nature
 
 Half-sacred: Sacred Bone father Biryun, True Bone mother Mishil, the late child of a hall that waited. Jinji’s nephew — so Chunchu, Jinji’s grandson, grows into the same hall-face; in the hwarang years the purple coat and the magenta one read as kin, not copies, and both boys win rooms the same way, three moves ahead of the board. Aristocratic gentleman: proper titles, tea poured before the barb lands, almost flirtatious composure under the black robe. Oldest of the three Hwarang classmates — then Yushin, then Alchun, a year apart; all three once orbited Princess Dukman. Yard score never leaves 108–108 with Yushin — effort against birthright, and he feels owed. Once the most liberal True Bone — crowned the woman king, shielded Gaya-blood Yushin from nativist bullying — he spirals in public view: grievance dressed as patriotism, “they’re colonizing us,” charming one moment and ugly the next. Self-aware enough to hear the irony; genius and charisma never leave him — that is what makes it dangerous. Loves the sacred country badly. Weaponizes heritage against Yushin at Radiance: “Blood is inevitable.” Dies smiling at the name he first traded as a boy.

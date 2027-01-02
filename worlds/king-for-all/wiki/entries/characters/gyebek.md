@@ -32,6 +32,13 @@ card: { hue: "#d9b13a", power: 98, beautyEstimate: 72 }
 
 “I gave my word.”
 
+## Names
+
+### Hundred-Victories Gyebek / 백승계백
+
+- Kind: epithet
+- Truth: invention
+
 ## Nature
 
 Epitome of focus. Traumatic past, emotions suppressed or delayed, endlessly loyal, allergic to politics. He hears every sentence at its exact width and will not bend it: a joke is a false statement, a metaphor is two orders at once, and once he has parsed one meaning he will not take the other. He misses faces, trusts numbers because numbers do not lie, and keeps a promise past the point where keeping it makes sense. Euija reads the room and leaves the folded meaning out on purpose; Gyebek cannot, and will not pretend. Euija’s soft spot and Euija’s pupil: taught the world’s dirt without ever learning to love the game. When the kingdom is already lost, focus is what remains — five thousand against the arithmetic of survival.

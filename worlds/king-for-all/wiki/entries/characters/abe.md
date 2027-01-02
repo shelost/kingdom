@@ -1,8 +1,8 @@
 ---
 name: Abe no Hirafu
-korean: 아베노 히라부
+korean: 아베노 히라후
 hanja: 阿倍比羅夫
-aliases: [Abe no Hirafu, Hirafu, Abe]
+aliases: [Abe no Hirafu, Hirafu, Abe, 아베노 히라후, 아베노히라후, 히라후, 아베노 히라부]
 kingdom: yamato
 gender: m
 tags: [gen-ii]
@@ -14,15 +14,26 @@ the East’s admiral of the cold north, sent west as rear general for Baekje.
 
 ## Names
 
-### Abe no Hirafu / 아배비라부
+### Abe no Hirafu / 아베노 히라후
 
 - Kind: birth
 - Hanja: 阿倍比羅夫
+- Hanja read in Korean (not shown): 아배비라부
 - In its own script: あべのひらふ
-- Meaning: Hirafu of the Abe clan / 아베 가문의 히라부
+- Meaning: Hirafu of the Abe clan / 아베 가문의 히라후
 - Origin: japanese
 - Truth: record
 - Source: Nihon Shoki / 일본서기
+
+## Where the name comes from
+
+Hirafu of the Abe, a great house of Yamato. The characters 比羅夫 only spell the sound; what it meant is not recorded.
+
+### 한국어
+
+야마토의 큰 집안 아베 씨의 히라후. 比羅夫는 소리만 적은 글자이고, 뜻은 전하지 않는다.
+
+- Truth: unknown
 
 ## Voice
 

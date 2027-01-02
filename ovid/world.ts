@@ -40,7 +40,7 @@ export const DETAIL_FIELDS = new Set([
 export const DETAIL_SHELVES = new Set(['characters', 'gods', 'peoples', 'organizations', 'groups', 'clans', 'nations', 'concepts']);
 
 /** Parts of a page that are asked for by name (`wiki/names`), so a card never carries them. */
-const APART = ['names', 'given', 'drawing'];
+const APART = ['names', 'given', 'etymology', 'drawing'];
 
 // A world's JSON is whatever its files say; each reader names the shape it expects.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

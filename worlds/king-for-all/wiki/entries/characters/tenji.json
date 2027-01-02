@@ -51,7 +51,7 @@
 			"id": "prince",
 			"until": 668,
 			"name": "Kazuraki",
-			"korean": "카즈라키",
+			"korean": "가즈라키",
 			"hanja": "葛城",
 			"title": "Crown Prince of the East",
 			"titleKo": "태자",
@@ -71,6 +71,7 @@
 	],
 	"aliases": [
 		"Kazuraki",
+		"가즈라키",
 		"카즈라키",
 		"葛城",
 		"Emperor Tenji",
