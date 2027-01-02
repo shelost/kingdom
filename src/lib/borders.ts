@@ -15,8 +15,8 @@
  */
 
 import { Delaunay } from 'd3-delaunay';
-import riversNe from './data/rivers-ne.json' with { type: 'json' };
-import borderCurves from './data/border-curves.json' with { type: 'json' };
+import riversNe from '$world/map/baked/rivers';
+import borderCurves from '$world/map/baked/border-curves';
 import { MAP_TERRAIN } from './mapTerrain';
 import DATA from '$world/map/borders';
 
@@ -522,7 +522,9 @@ const BANK_REACH = 18;
  * holder history, the east bank another, so the Voronoi seam between them is the river.
  */
 function riverBanks(river: string, [south, north]: [number, number], west: Hold[], east: Hold[]): SiteDef[] {
-	const course = (riversNe.book as unknown as Record<string, [number, number][]>)[river]
+	const drawn = (riversNe?.book as Record<string, [number, number][]> | undefined)?.[river];
+	if (!drawn) return [];
+	const course = drawn
 		.filter(([, lat]) => lat > south && lat <= north)
 		.map(([lon, lat]) => project(lon, lat));
 	const samples: Pt[] = [course[0]];
@@ -590,7 +592,7 @@ export function borderGeometry() {
  * site ids; each holds its side's two corners, so a moved site falls back to the straight side.
  */
 type Curve = { a: Pt; b: Pt; p: Pt[] };
-const CURVES = borderCurves as unknown as Record<string, Curve>;
+const CURVES = (borderCurves ?? {}) as unknown as Record<string, Curve>;
 const close = (p: Pt, q: Pt) => Math.abs(p[0] - q[0]) < 0.15 && Math.abs(p[1] - q[1]) < 0.15;
 function sidePath(idI: string, idJ: string, a: Pt, b: Pt): Pt[] {
 	const c = CURVES[idI < idJ ? `${idI}|${idJ}` : `${idJ}|${idI}`];

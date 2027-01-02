@@ -5,7 +5,7 @@
 	import { MAP_OUTER, MAP_OUTER_BOX, MAP_SHEET_BOX, MAP_VIEW, MAP_VIEWBOX } from '$lib/places';
 	import { reading } from '$lib/readingState.svelte';
 	import { worldAt } from '$lib/worldLayer.svelte';
-	import riversNe from '$lib/data/rivers-ne.json';
+	import riversNe from '$world/map/baked/rivers';
 
 	let {
 		year,
@@ -42,7 +42,7 @@
 
 	/** Every site's land, all at once: the world layer stays off the ground the book dates itself. */
 	const SITE_LAND = BORDER_SITES.map((s) => s.d).join('');
-	const OUTER_RIVERS = (riversNe.outer as [number, number][][]).map((l) => l.map(([x, y]) => `${x},${y}`).join(' '));
+	const OUTER_RIVERS = ((riversNe?.outer ?? []) as [number, number][][]).map((l) => l.map(([x, y]) => `${x},${y}`).join(' '));
 
 	/** World labels: the big polities only, never on top of the peninsula's own. */
 	let worldLabels = $derived(

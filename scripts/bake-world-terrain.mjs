@@ -11,7 +11,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { elevation } from './lib/terrarium.mjs';
-import { WORLD_DEM, cosmosUnbase } from '../src/lib/cosmos.ts';
+import './world-modules.mjs';
+
+const { WORLD_DEM, cosmosUnbase } = await import('../src/lib/cosmos.ts');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'static/map-world-terrain.bin');

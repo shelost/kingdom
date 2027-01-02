@@ -12,7 +12,7 @@ import { EAST_MYTH_LANDS, HALF_DISC, LIVING_DISC, PASSES_RANGE, WORLD_DEM, cosmo
 import { landRaster, type CosmosData, type ReliefLayers } from '$lib/cosmosLayer';
 import { loadDetailDem } from '$lib/detailDem';
 import { MAP_TERRAIN, MAP_TERRAIN_DETAIL, MAP_TERRAIN_FINE, MAP_TERRAIN_TILES, riverHalf, riverWide } from '$lib/mapTerrain';
-import riversTraced from '$lib/data/rivers-traced.json' with { type: 'json' };
+import riversTraced from '$world/map/baked/rivers-traced';
 
 export interface WorldDem {
 	world: Int16Array;
@@ -446,7 +446,7 @@ function livingMetres(dem: WorldDem, x: number, y: number, land: boolean): numbe
 
 /**
  * The rivers' channels over the close bake's window, 0..1 (1 on the water), five samples per sheet unit:
- * each traced river (src/lib/data/rivers-traced.json) drawn a thread at its source and an estuary at its
+ * each traced river (`map/baked/rivers-traced.json` of the world) drawn a thread at its source and an estuary at its
  * mouth, softened at the banks.
  */
 const CH_STEP = 0.2;
@@ -465,7 +465,7 @@ function channelRaster() {
 	g.lineCap = g.lineJoin = 'round';
 	g.strokeStyle = '#fff';
 	g.filter = 'blur(1.2px)';
-	for (const pts of Object.values(riversTraced as unknown as Record<string, [number, number][]>)) {
+	for (const pts of Object.values((riversTraced ?? {}) as unknown as Record<string, [number, number][]>)) {
 		const along: number[] = [0];
 		for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));
 		const total = along[along.length - 1] || 1;
@@ -563,7 +563,7 @@ function floorAt(dem: WorldDem, fx: number, fy: number): number {
 
 function riverCourses(dem: WorldDem) {
 	if (courses && coursesFor === dem) return courses;
-	const list = Object.values(riversTraced as unknown as Record<string, [number, number][]>);
+	const list = Object.values((riversTraced ?? {}) as unknown as Record<string, [number, number][]>);
 	const rivers: RiverCourse[] = list.map((pts) => {
 		const along: number[] = [0];
 		for (let n = 1; n < pts.length; n++) along.push(along[n - 1] + Math.hypot(pts[n][0] - pts[n - 1][0], pts[n][1] - pts[n - 1][1]));

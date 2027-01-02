@@ -6,7 +6,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { project } from '../../src/lib/borders.ts';
+import '../world-modules.mjs';
+
+const { project } = await import('../../src/lib/borders.ts');
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
 const CACHE = path.join(ROOT, 'scripts/.cache/dem');

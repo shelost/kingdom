@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Traces every river on the Samhan map down the real ground: src/lib/data/rivers-traced.json holds,
+ * Traces every river on the Samhan map down the real ground: the world's map/baked/rivers-traced.json holds,
  * for each river in the world's map/rivers.json, its course in sheet units, source → mouth, as the
  * cheapest path through the close relief bake (static/map-terrain-fine.bin, ~700 m a sample).
  * Low ground is cheap and climbing is dear, so the line keeps to the valley floor; it may not stray
@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { MAP_TERRAIN_FINE as F } from '../src/lib/mapTerrain.ts';
-import { world } from './world.mjs';
+import { save, world } from './world.mjs';
 
 /** The border map's lon/lat → sheet fit (`project` in src/lib/borders.ts), copied: that module needs the bundler. */
 const PX = [308.0639, 41.7308, 0.6657, -0.1233, -0.1548, 0.1738];
@@ -26,7 +26,7 @@ function project(lon, lat) {
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const dem = new Int16Array(fs.readFileSync(path.join(ROOT, 'static/map-terrain-fine.bin')).buffer.slice(0));
-const ne = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/lib/data/rivers-ne.json'), 'utf8')).book;
+const ne = world.get('map/baked/rivers').book;
 const cell = F.w / (F.nx - 1);
 
 /* the drawn courses, source to mouth */
@@ -184,7 +184,7 @@ const PARENT = { namgang: 'nakdong', geumho: 'nakdong', bukhan: 'han' };
 const order = Object.keys(drawn).sort((a, b) => (PARENT[a] ? 1 : 0) - (PARENT[b] ? 1 : 0));
 /** `--far`: leave the traced valleys as they are and only (re)write the far rivers. */
 const FAR_ONLY = process.argv.includes('--far');
-const out = FAR_ONLY ? JSON.parse(fs.readFileSync(path.join(ROOT, 'src/lib/data/rivers-traced.json'), 'utf8')) : {};
+const out = FAR_ONLY ? world.get('map/baked/rivers-traced') : {};
 for (const id of FAR_ONLY ? [] : order) {
 	const guide = ne[id]?.length ? orient(ne[id], drawn[id]) : drawn[id];
 	const band = ne[id]?.length ? 2.5 : 6;
@@ -251,7 +251,8 @@ function spline(pts) {
 let farProject = project;
 if (FAR.length) {
 	const { createServer } = await import('vite');
-	const vite = await createServer({ root: ROOT, configFile: false, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true } });
+	const { world } = await import('../vite-plugin-world.ts');
+	const vite = await createServer({ root: ROOT, configFile: false, plugins: [world()], server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'silent', optimizeDeps: { noDiscovery: true } });
 	farProject = (await vite.ssrLoadModule('/src/lib/cosmos.ts')).cosmosBase;
 	await vite.close();
 }
@@ -264,5 +265,5 @@ function orient(line, drawnLine) {
 	const gap = (p) => Math.hypot(p[0] - m[0], p[1] - m[1]);
 	return gap(line[0]) < gap(line[line.length - 1]) ? [...line].reverse() : line;
 }
-fs.writeFileSync(path.join(ROOT, 'src/lib/data/rivers-traced.json'), JSON.stringify(out));
-console.log('wrote src/lib/data/rivers-traced.json');
+save('map/baked/rivers-traced', out);
+console.log('wrote map/baked/rivers-traced.json');

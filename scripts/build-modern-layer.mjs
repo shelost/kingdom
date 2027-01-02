@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Today's map over the old one (src/lib/data/modern-map.json): the map's Modern toggle draws these
+ * Today's map over the old one (`map/baked/modern-map.json` of the world): the map's Modern toggle draws these
  * thin and grey over the chronicle's borders, so a reader sees where Sabi is in today's Buyeo county,
  * that Goguryeo's capitals lie in China, where the line across the peninsula runs now.
  *
@@ -12,6 +12,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { mesh } from 'topojson-client';
+import { save } from './world.mjs';
 
 const LON = [70, 160];
 const LAT = [14, 60];
@@ -134,7 +135,7 @@ for (const f of feature(topo50, topo50.objects.countries).features) {
 }
 
 const out = { source: 'Natural Earth 1:10m borders (world-atlas); cities by hand', borders: lines, countries, cities };
-writeFileSync('src/lib/data/modern-map.json', JSON.stringify(out));
+save('map/baked/modern-map', out);
 /* the fills are fetched only when Modern is switched on */
 writeFileSync('static/modern-areas.json', JSON.stringify({ source: 'Natural Earth 1:50m (world-atlas countries-50m)', areas }));
 console.log(`${areas.length} areas, ${areas.reduce((s, a) => s + a.rings.reduce((t, r) => t + r.length, 0), 0)} area points, ${lines.length} border lines, ${lines.reduce((s, l) => s + l.length, 0)} points, ${cities.length} cities`);

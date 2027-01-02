@@ -12,6 +12,7 @@
  *   wiki/names, wiki/given  the rows of every name a page goes by; a ruler's own given name
  *   wiki/drawing            what a picture of each must keep
  *   map/places              every place record, in map order
+ *   map/battles             every battle's map
  *   <file>[/<key>…]         a JSON file, or a value inside it: wiki/config/nations
  *
  * `_notes` (why a value is what it is) is for whoever edits the file and never reaches the app.
@@ -28,7 +29,7 @@ export const activeWorld = () => process.env.OVID_WORLD || DEFAULT_WORLD;
 export const worldDir = (id = activeWorld()): string => path.join(WORLDS_DIR, id);
 
 /** Folders whose files are one record each. */
-const COLLECTIONS: Record<string, string> = { 'wiki/entries': 'wiki/order.json', 'map/places': 'map/order.json' };
+const COLLECTIONS: Record<string, string> = { 'wiki/entries': 'wiki/order.json', 'map/places': 'map/order.json', 'map/battles': 'map/battles.json' };
 
 /** Profile prose the browser fetches only when a profile opens. */
 export const DETAIL_FIELDS = new Set([
@@ -159,6 +160,7 @@ export function openWorld(dir: string) {
 			if (at === 'wiki/detail') return options.lite ? detail() : {};
 			if (parts[0] === 'wiki' && parts.length === 2 && APART.includes(parts[1])) return apart(parts[1]);
 			if (at === 'map/places') return this.places();
+			if (at === 'map/battles') return collection(at).map((b) => b.record);
 			for (let n = parts.length; n > 0; n--) {
 				const rel = parts.slice(0, n).join('/') + '.json';
 				if (!fs.existsSync(path.join(dir, rel))) continue;

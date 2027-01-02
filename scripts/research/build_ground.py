@@ -3,7 +3,7 @@
       picks up to 3 photos per place (the Wikidata main image first, then the most used on wiki pages, varied in kind)
       and saves small thumbnails to thumbsdir so they can be looked at before they are kept.
   python3 scripts/research/build_ground.py build stage1.json picks.json rejects.json
-      downloads the kept photos at 800 px as webp into static/places/ and writes src/lib/data/place-ground.json.
+      downloads the kept photos at 800 px as webp into static/places/ and writes worlds/king-for-all/map/baked/place-ground.json.
       rejects.json is {"reject": ["id-n", ...], "kind": {"id-n": "reconstruction"}} from looking at the thumbnails (n = the photo's number in picks.json).
 Every kept photo keeps its author, licence and Commons page. Nothing is kept that is not freely licensed."""
 import json, os, re, sys, time, urllib.request
@@ -114,5 +114,5 @@ if __name__ == '__main__':
                 nm = names[id_]
                 photos.append({'src': '/' + dst[len('static/'):], 'w': im.size[0], 'h': im.size[1], 'kind': c['kind'], 'caption': caption(c, nm, c['kind'], caps.get(f'{id_}-{i}')), 'credit': credit(c['artist']), 'license': c['license'], 'url': c['page']})
             if photos or links: data[id_] = {'photos': photos, 'links': links}
-        json.dump(data, open('src/lib/data/place-ground.json', 'w'), ensure_ascii=False, indent=1)
+        json.dump(data, open('worlds/king-for-all/map/baked/place-ground.json', 'w'), ensure_ascii=False, indent='\t')
         print('places with data', len(data), 'photos', sum(len(v['photos']) for v in data.values()))

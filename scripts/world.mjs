@@ -4,10 +4,14 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { write } from '../ovid/pack.ts';
 import { openWorld, worldDir } from '../ovid/world.ts';
 
 export const DIR = worldDir();
 export const world = openWorld(DIR);
+
+/** Write one JSON file of the world, in the house form. `map/baked/rivers`, no ending. */
+export const save = (rel, value) => fs.writeFileSync(path.join(DIR, `${rel}.json`), write(value));
 
 /** Every wiki page, in the world's order, without its page settings. */
 export const PAGES = world.get('wiki/entries');

@@ -24,7 +24,9 @@
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { feature } from 'topojson-client';
-import { cosmosBase } from '../src/lib/cosmos.ts';
+import './world-modules.mjs';
+
+const { cosmosBase } = await import('../src/lib/cosmos.ts');
 
 const LAND_ONLY = process.argv.includes('--land');
 const MARBLE = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '../marble';

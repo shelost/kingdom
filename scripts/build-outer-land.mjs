@@ -13,8 +13,10 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { feature } from 'topojson-client';
-import { MAP_OUTER } from '../src/lib/places.ts';
-import { project } from '../src/lib/borders.ts';
+import './world-modules.mjs';
+
+const { MAP_OUTER } = await import('../src/lib/places.ts');
+const { project } = await import('../src/lib/borders.ts');
 
 const PAPER = '#F6EDE1';
 const SEA = '#D7E1F4';

@@ -1,8 +1,9 @@
 /**
- * Battle maps: one JSON file per battle in `data/battles/`, drawn by BattleMap.
+ * Battle maps: one JSON file per battle in the world's `map/battles/`, drawn by BattleMap.
  * The field is a local 1000 × 560 sheet (x east, y south). Troops are dots at one
  * fixed rate for the whole book, so the odds read at a glance from battle to battle.
  */
+import FILES from '$world/map/battles';
 import { KINGDOMS } from '$lib/people';
 import { expandModel } from '$lib/fortresses';
 import type { Pt } from '$lib/mapPaths';
@@ -156,11 +157,9 @@ export type Battle = {
 	noteKo?: string;
 };
 
-const files = import.meta.glob<Battle>('./data/battles/*.json', { eager: true, import: 'default' });
-
 /** Shared fortress models (`model` on a terrain item) expand into their town and wall here, so every view sees the same place. */
 export const BATTLES: Record<string, Battle> = Object.fromEntries(
-	Object.values(files).map((b) => [b.id, { ...b, terrain: b.terrain.flatMap((t) => expandModel(t)) }])
+	((FILES ?? []) as Battle[]).map((b) => [b.id, { ...b, terrain: b.terrain.flatMap((t) => expandModel(t)) }])
 );
 
 /** The winning side ids, in the order the battle lists its sides. */

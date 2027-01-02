@@ -15,10 +15,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { elevation, unproject } from './lib/terrarium.mjs';
-import { PLACES } from './world.mjs';
+import { DIR, PLACES } from './world.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const BATTLES = path.join(ROOT, 'src/lib/data/battles');
+const BATTLES = path.join(DIR, 'map/battles');
 const OUT = path.join(ROOT, 'static/battles/terrain');
 const FIELD = { w: 1000, h: 560 };
 const GRID = { nx: 161, ny: 161 };

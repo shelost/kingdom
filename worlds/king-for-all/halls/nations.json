@@ -1,0 +1,88 @@
+{
+	"nations": {
+		"silla": {
+			"en": "Silla",
+			"ko": "신라",
+			"silk": "#1f4c9e",
+			"sheen": "#7fb0ff"
+		},
+		"baekje": {
+			"en": "Baekje",
+			"ko": "백제",
+			"silk": "#b8741a",
+			"sheen": "#ffd57e"
+		},
+		"goguryeo": {
+			"en": "Goguryeo",
+			"ko": "고구려",
+			"silk": "#8d1217",
+			"sheen": "#f0646a"
+		},
+		"gaya": {
+			"en": "Gaya",
+			"ko": "가야",
+			"silk": "#572da2",
+			"sheen": "#b99cff"
+		},
+		"buyeo": {
+			"en": "Buyeo",
+			"ko": "부여",
+			"silk": "#e4decd",
+			"sheen": "#ffffff"
+		},
+		"hans": {
+			"en": "The Three Han",
+			"ko": "마한·진한·변한",
+			"silk": "#8a6a3c",
+			"sheen": "#f0d6a0"
+		},
+		"samhan": {
+			"en": "All Samhan",
+			"ko": "삼한 공통",
+			"silk": "#121216",
+			"sheen": "#7c7c92"
+		},
+		"tang": {
+			"en": "Tang",
+			"ko": "당",
+			"silk": "#96391a",
+			"sheen": "#f39a62"
+		},
+		"yamato": {
+			"en": "Yamato",
+			"ko": "왜",
+			"silk": "#952759",
+			"sheen": "#f58cbc"
+		},
+		"joseon": {
+			"en": "Old Joseon",
+			"ko": "고조선",
+			"silk": "#15465f",
+			"sheen": "#66b2dc"
+		},
+		"tamla": {
+			"en": "Tamla",
+			"ko": "탐라",
+			"silk": "#b34a16",
+			"sheen": "#fc9f5a"
+		},
+		"abroad": {
+			"en": "Tibet & Persia",
+			"ko": "토번·파사",
+			"silk": "#1f6f78",
+			"sheen": "#7fe0e8"
+		},
+		"north": {
+			"en": "Northern Peoples",
+			"ko": "북방",
+			"silk": "#5b6b45",
+			"sheen": "#c4dc9a"
+		},
+		"myth": {
+			"en": "Myth & Legend",
+			"ko": "신화·전설",
+			"silk": "#5f9c8c",
+			"sheen": "#e2fff3"
+		}
+	}
+}

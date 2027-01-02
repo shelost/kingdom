@@ -4,7 +4,7 @@
  * from Wikipedia, Wikidata and Wikimedia Commons; every photo carries its author and licence.
  * Files live in `static/places/`. Keyed by place id, or tomb id for a tomb's own page (`tomb-<id>`).
  */
-import ground from '$lib/data/place-ground.json';
+import ground from '$world/map/baked/place-ground';
 
 export type GroundPhotoKind = 'today' | 'ruin' | 'reconstruction' | 'replica' | 'aerial';
 export type GroundPhoto = {
@@ -24,7 +24,7 @@ export type GroundLinkKind = 'official' | 'wikipedia' | 'wikipedia-ko' | 'wikida
 export type GroundLink = { kind: GroundLinkKind; label: string; url?: string };
 export type Ground = { photos: GroundPhoto[]; links: GroundLink[] };
 
-const DATA = ground as unknown as Record<string, Ground>;
+const DATA = (ground ?? {}) as unknown as Record<string, Ground>;
 
 export const GROUND_KIND_LABEL: Record<GroundPhotoKind, { en: string; ko: string }> = {
 	today: { en: 'Today', ko: '오늘의 모습' },

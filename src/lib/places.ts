@@ -17,8 +17,8 @@ import type { LifeEvent, Person } from '$lib/people';
 import type { Pt } from '$lib/mapPaths';
 import { project } from './borders.ts';
 import { MAP_TERRAIN } from './mapTerrain.ts';
-import riversNe from './data/rivers-ne.json' with { type: 'json' };
-import riversTraced from './data/rivers-traced.json' with { type: 'json' };
+import riversNe from '$world/map/baked/rivers';
+import riversTraced from '$world/map/baked/rivers-traced';
 import WORLD_PLACES from '$world/map/places';
 import RIVER_FACTS from '$world/map/rivers';
 
@@ -213,9 +213,9 @@ export interface RiverLine {
 type LonLat = [number, number];
 
 /** Natural Earth 1:10m centerlines (scripts/build-world-layer.mjs) where it has the river; the drawn course otherwise. */
-const DETAILED = riversNe.book as unknown as Record<string, LonLat[]>;
+const DETAILED = (riversNe?.book ?? {}) as unknown as Record<string, LonLat[]>;
 /** Courses in sheet units, source → mouth, traced along the valley floors of the close relief bake. */
-const TRACED = riversTraced as unknown as Record<string, [number, number][]>;
+const TRACED = (riversTraced ?? {}) as unknown as Record<string, [number, number][]>;
 
 /** The detailed line, turned so it runs the same way as the drawn one (source → mouth). */
 function detailedCourse(id: string, drawn: LonLat[]): LonLat[] {

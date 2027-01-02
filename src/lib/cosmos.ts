@@ -19,6 +19,7 @@
  */
 import { project } from './borders.ts';
 import { MAP_TERRAIN } from './mapTerrain.ts';
+import DATA from '$world/map/cosmos';
 
 type Pt = [number, number];
 type LonLat = [number, number];
@@ -33,7 +34,7 @@ type LonLat = [number, number];
  * farther west they lie. The rim of 이승 stays put, so Europe and Africa still run
  * on into the biomes and the lens.
  */
-const HOME_LL: LonLat = [127, 38];
+const HOME_LL: LonLat = DATA?.home ?? [];
 /** Degrees from Korea where the blend starts and ends. */
 const BLEND = [12, 30] as const;
 /**
@@ -60,22 +61,7 @@ export const FISH_EYES: readonly {
 ];
 
 /** Places the core must hold whole: the edges of China, Korea and Japan. */
-const CORE_LL: readonly LonLat[] = [
-	[103.8, 36],
-	[104, 30.6],
-	[102.7, 25],
-	[108, 22],
-	[110, 19],
-	[113, 23],
-	[121.5, 31],
-	[116.4, 39.9],
-	[126.6, 45.7],
-	[131.9, 43.1],
-	[143, 43.5],
-	[141, 38],
-	[130.5, 31],
-	[126.5, 33.4]
-];
+const CORE_LL: readonly LonLat[] = DATA?.core ?? [];
 /** Breathing room round the core, and how far toward the rim of 이승 the enlarged core may reach. */
 const CORE_PAD = 1.06;
 const CORE_REACH = 0.93;
@@ -502,51 +488,13 @@ export const LIVING_DISC: Disc = { x: LIVING_BAKE.x + LIVING_EAST_PAD / 2, y: LI
  * Mist curtain east of Japan, between the known Pacific and the myth lands.
  * Painted soft only; never punched into the land mask.
  */
-export const EAST_MIST_ARC: LonLat[] = [
-	[148, 68], [149.5, 62], [150.5, 56], [151.5, 50], [152, 44], [152.5, 38], [152, 32], [151, 26], [149.5, 20], [147.5, 14], [145, 8], [143, 2]
-];
+export const EAST_MIST_ARC: LonLat[] = DATA?.eastMist ?? [];
 
 /**
  * Five mythical eastern countries past that mist, north to south. Soft islands only.
  * Stacked on the Pacific, not slid out to the rim of the padded disc.
  */
-export const EAST_MYTH_LANDS: { id: string; ring: LonLat[]; fill: string }[] = [
-	{
-		id: 'yugwiguk',
-		fill: 'rgba(196, 210, 224, 0.55)',
-		ring: [
-			[160.5, 64.4], [164.5, 66.2], [168.5, 65.4], [170.6, 63.2], [169.2, 60.6], [165, 59.6], [161, 60.4], [159.4, 62.4]
-		]
-	},
-	{
-		id: 'moinguk',
-		fill: 'rgba(186, 168, 148, 0.55)',
-		ring: [
-			[164.2, 58.2], [167.2, 57.4], [169.6, 54.2], [171.4, 50.4], [169.6, 47.2], [166.2, 46.4], [163.6, 48.6], [163.2, 53.2], [163.6, 56.4]
-		]
-	},
-	{
-		id: 'janginguk',
-		fill: 'rgba(210, 188, 164, 0.55)',
-		ring: [
-			[161.2, 43.6], [165.5, 44.8], [169.5, 43.2], [172.4, 40.2], [171.2, 36.6], [167, 34.8], [162.8, 36.2], [160.2, 39.6]
-		]
-	},
-	{
-		id: 'sasoguk',
-		fill: 'rgba(228, 210, 168, 0.55)',
-		ring: [
-			[158.5, 31.2], [163, 32.4], [167.5, 30.6], [170.2, 27.2], [168.4, 23.4], [163.5, 21.8], [159, 23.2], [157.2, 27]
-		]
-	},
-	{
-		id: 'siiguk',
-		fill: 'rgba(176, 198, 168, 0.55)',
-		ring: [
-			[154.2, 18.6], [158.5, 19.6], [162.8, 18], [165.8, 15.2], [164.6, 11.6], [160.5, 10.2], [156.2, 11.4], [153.4, 14.2], [153.2, 16.8]
-		]
-	}
-];
+export const EAST_MYTH_LANDS: { id: string; ring: LonLat[]; fill: string }[] = DATA?.mythLands ?? [];
 
 /**
  * The world elevation bake (scripts/bake-world-terrain.mjs → static/map-world-terrain.bin):
@@ -751,11 +699,7 @@ function bowAt(disc: Disc, r: number, bow: { a0: number; a1: number; ccw: boolea
  * Their ends fade out, so the names stand near the middle of the bow, stepped down
  * and clear of the crossroads.
  */
-const LIVING_WATERS: { id: FieldRiver['id']; out: number; t: number }[] = [
-	{ id: 'baek', out: 96, t: 0.3 },
-	{ id: 'hwang', out: 80, t: 0.38 },
-	{ id: 'jeok', out: 64, t: 0.46 }
-];
+const LIVING_WATERS: { id: FieldRiver['id']; out: number; t: number }[] = DATA?.livingWaters ?? [];
 const SAMDO_OUT = 110;
 
 export function fieldRivers(): FieldRiver[] {
@@ -903,14 +847,18 @@ export function layoutSpots(layout: CosmosLayout): Record<MythSpot, [number, num
 }
 
 /** 극락 stands on the mirror of the tundra, 지옥 on Africa's, 명부 on the desert's. */
-const BLISS_AT: LonLat = [92, 72];
-const HELL_GATE_AT: LonLat = [16, 7];
-const GATEWAY_AT: LonLat = [12, 21];
+const BLISS_AT: LonLat = DATA?.blissAt ?? [];
+
+const HELL_GATE_AT: LonLat = DATA?.hellGateAt ?? [];
+
+const GATEWAY_AT: LonLat = DATA?.gatewayAt ?? [];
+
 /** The Ten Peoples' name sits just outside their border, north of the steppe. */
-const PEOPLES_AT: LonLat = [96, 64];
+const PEOPLES_AT: LonLat = DATA?.peoplesAt ?? [];
+
 /** Twelve Mountain Passes: middle of the chain on the western arc, just before the three rivers. */
 /** On the land stripe, just before the three rivers — not in the flower fields. */
-export const PASSES_AT: LonLat = [-24, 33];
+export const PASSES_AT: LonLat = DATA?.passesAt ?? [];
 
 /** Tight box around the discs (padded). Two circles is wide; halves is square. */
 export function discsBox(discs: Disc[], pad = 1.06): SheetBox {
@@ -976,16 +924,13 @@ export function viewDiscs(layout: CosmosLayout, split = cosmosSplit): Disc[] {
 }
 
 /** Heaven hangs over the mountain at the head of the peninsula. */
-export const SKY_AT: LonLat = [128.08, 42.0];
+export const SKY_AT: LonLat = DATA?.skyAt ?? [];
 
 /** Tamla (Jeju): the island's pin, and the orange beacon on the 3D cosmos map. */
-export const TAMLA_AT: LonLat = [126.55, 33.38];
+export const TAMLA_AT: LonLat = DATA?.tamlaAt ?? [];
 
 /** Off-sheet stage sites, at their real coordinates. */
-export const ABROAD_AT: Record<string, LonLat> = {
-	changan: [108.94, 34.27],
-	asuka: [135.82, 34.47]
-};
+export const ABROAD_AT: Record<string, LonLat> = DATA?.abroadAt ?? {};
 
 /* —————————————— regions —————————————— */
 
@@ -998,20 +943,7 @@ export type CosmosRegion = 'samhan' | 'hwa' | 'wa' | 'nomads' | 'tibet' | 'india
 export type CosmosScope = 'samhan' | 'sphere' | 'world' | 'cosmos';
 
 /** Wash colours. China and Japan match the sheet's own frontier colours. */
-export const REGION_COLOR: Record<CosmosRegion, string> = {
-	/** Signature red from world scope on — the peninsula reads as one people. */
-	samhan: '#C30000',
-	hwa: '#b45309',
-	wa: '#ec4899',
-	nomads: '#5e5240',
-	tibet: '#8a4a5c',
-	india: '#c9a227',
-	persia: '#2f8f83',
-	arabia: '#141414',
-	rome: '#7b4fa0',
-	sea: '#3f7f9e',
-	other: '#6f6354'
-};
+export const REGION_COLOR: Record<CosmosRegion, string> = DATA?.regionColors ?? {};
 
 /**
  * Civilizations Samhan knew by one name whatever dynasty ruled them: one wash,
@@ -1019,7 +951,7 @@ export const REGION_COLOR: Record<CosmosRegion, string> = {
  * steppe is not: its khaganates (Eastern and Western Turks, the Uyghurs) are the
  * powers Goguryeo and Tang dealt with one by one, so each keeps its own shade.
  */
-export const ONE_NAME: ReadonlySet<CosmosRegion> = new Set(['tibet', 'india', 'persia', 'arabia', 'rome']);
+export const ONE_NAME: ReadonlySet<CosmosRegion> = new Set<CosmosRegion>(DATA?.oneName ?? []);
 
 /** The baked world file still says `steppe` for the nomad band. */
 export const regionOf = (r: string): CosmosRegion => (r === 'steppe' ? 'nomads' : (r as CosmosRegion));
@@ -1089,385 +1021,13 @@ export type CosmosLabelKind = 'biome' | 'river' | 'ocean';
  * The names on the wide map. An attested name added here (with `years` when it only
  * held for a while) appears; a `tag` label follows its polity through the data.
  */
-export const COSMOS_LABELS: CosmosLabel[] = [
-	/**
-	 * World/cosmos: one civilization name. Ecumene (`*-states`) names every
-	 * standing court instead — Wei and Shu beside each other, not “Tang”.
-	 */
-	{
-		id: 'hwa',
-		nation: 'hwa',
-		region: 'hwa',
-		han: '華夏',
-		ko: '화하',
-		en: 'Huaxia',
-		native: '華夏',
-		at: [108, 32.5],
-		scopes: ['world', 'cosmos']
-	},
-	{
-		id: 'hwa-states',
-		nation: 'hwa',
-		region: 'hwa',
-		han: '',
-		ko: '',
-		en: '',
-		states: true,
-		scopes: ['sphere']
-	},
-	/** 왜국 — Yamato / Waeguk. The civilization wash covers Hokkaido; the Yamato state does not yet. */
-	{
-		id: 'japan-wa',
-		nation: 'wa',
-		region: 'wa',
-		han: '倭國',
-		ko: '왜국',
-		en: 'Yamato',
-		native: '倭國',
-		at: [138.5, 36.5],
-		scopes: ['world', 'cosmos']
-	},
-	/**
-	 * Ecumene: Yamato / Emishi / Kumaso / Hayato come from the border sites
-	 * (realmsAt), not a single Cliopatria wash — so the kingship can grow.
-	 */
-	{
-		id: 'northern-nomads',
-		nation: 'northern-nomads',
-		region: 'nomads',
-		han: '北狄',
-		ko: '북적',
-		en: 'Bukjeok',
-		native: '𐱅𐰇𐰼𐰚',
-		at: [112, 47.2],
-		scopes: ['world', 'cosmos']
-	},
-	/** Samhan as one people only from World out; Ecumene reads Goguryeo / Baekje / Silla / Gaya. */
-	{ id: 'samhan', nation: 'samhan', region: 'samhan', han: '三韓', ko: '삼한', en: 'Samhan', at: [127.4, 36.6], home: true, scopes: ['world', 'cosmos'] },
-	/** Plateau heart (Lhasa-ish); do not ride Cliopatria's tag — that pinned Tobun on the east rim. */
-	{ id: 'tubo', nation: 'tubo', region: 'tibet', han: '吐蕃', ko: '토번', en: 'Tobun', native: 'བོད', at: [88, 31.5], scopes: ['world', 'cosmos'] },
-	/**
-	 * The Turkic khaganates, each in its own years, on every wide frame: the steppe
-	 * empires Goguryeo courted, Sui and Tang broke and then fought again. Record
-	 * (Sui shu, Jiu Tang shu, the Orkhon inscriptions), dated by their own khagans.
-	 * The Ecumene pins the first one to Cliopatria's shape; the rest stand at their
-	 * ordu, the khagan's camp.
-	 */
-	{
-		id: 'turks',
-		nation: 'northern-nomads',
-		region: 'nomads',
-		han: '突厥',
-		ko: '돌궐',
-		en: 'Göktürks',
-		epithet: { en: 'the first khaganate', ko: '제1 카간국' },
-		people: true,
-		tag: 'turks',
-		at: [100, 47.4],
-		years: [552, 602],
-		scopes: ['sphere']
-	},
-	...(
-		[
-			['turks-first', '突厥', '돌궐', 'Göktürks', 'the first khaganate', '제1 카간국', [100, 47.4], [552, 602]],
-			['turks-east', '東突厥', '동돌궐', 'Eastern Turks', 'khaganate', '카간국', [106, 46.6], [603, 630]],
-			['turks-west', '西突厥', '서돌궐', 'Western Turks', 'khaganate', '카간국', [74, 45], [603, 657]],
-			['xueyantuo', '薛延陀', '설연타', 'Xueyantuo', 'khaganate', '카간국', [104, 48.2], [629, 646]],
-			['turks-simo', '阿史那思摩', '아사나사마', 'Turks under Ashina Simo', 'Tang’s shield khaganate', '당의 방패 카간국', [111, 41.3], [639, 644]],
-			['turks-second', '後突厥', '후돌궐', 'Second Turkic Khaganate', 'the Orkhon khagans', '오르혼의 카간', [104, 47.6], [682, 744]],
-			['turgesh', '突騎施', '돌기시', 'Türgesh', 'khaganate', '카간국', [76, 44.2], [699, 766]],
-			['uyghur', '回紇', '위구르', 'Uyghur Khaganate', 'the Orkhon khagans', '오르혼의 카간', [103, 48.4], [744, 840]],
-			['khazar', '可薩', '하자르', 'Khazar Khaganate', 'khaganate', '카간국', [46, 47.6], [650, 969]]
-		] as const
-	).map(
-		([id, han, ko, en, epEn, epKo, at, years]): CosmosLabel => ({
-			id,
-			region: 'nomads',
-			han,
-			ko,
-			en,
-			epithet: { en: epEn, ko: epKo },
-			at: [at[0], at[1]],
-			years: [years[0], years[1]],
-			scopes: id === 'turks-first' ? ['world', 'cosmos'] : ['sphere', 'world', 'cosmos']
-		})
-	),
-	{
-		id: 'khitan',
-		nation: 'khitan',
-		region: 'nomads',
-		han: '契丹',
-		ko: '거란',
-		en: 'Khitan',
-		epithet: { en: 'steppe tribes', ko: '초원 부족' },
-		/** Kitan in Mongolian script: a Mongolic people. INVENTION for the age (the script is from 1204). */
-		native: '\u182c\u1822\u1832\u1820\u1828',
-		people: true,
-		at: [120, 44.5],
-		scopes: ['sphere']
-	},
-	{
-		id: 'mohe',
-		nation: 'mohe',
-		region: 'nomads',
-		han: '靺鞨',
-		ko: '말갈',
-		en: 'Malgal',
-		epithet: { en: 'river tribes', ko: '강 부족' },
-		/** Mohe in Manchu script: the Jurchen and the Manchu are their heirs. INVENTION for the age (the script is from 1599). */
-		native: '\u182e\u1823\u1865\u185d',
-		people: true,
-		at: [130, 45.5],
-		years: [480, 697],
-		scopes: ['sphere']
-	},
-	{
-		/** The Malgal Balhae never took: the Black River tribes on the Amur. */
-		id: 'heishui',
-		nation: 'mohe',
-		region: 'nomads',
-		han: '黑水靺鞨',
-		ko: '흑수말갈',
-		en: 'Black River Malgal',
-		epithet: { en: 'river tribes', ko: '강 부족' },
-		/** Sahaliyan Ula, the Manchu name of the Amur: the Black River. */
-		native: '\u1830\u1820\u1865\u1820\u182f\u1873\u1836\u1820\u1828 \u1860\u182f\u1820',
-		people: true,
-		at: [132.6, 47.7],
-		years: [698, 926],
-		scopes: ['sphere']
-	},
-	{
-		id: 'suksin',
-		nation: 'suksin',
-		region: 'nomads',
-		han: '肅慎',
-		ko: '숙신',
-		en: 'Sukshin',
-		epithet: { en: 'forest tribes', ko: '숲 부족' },
-		people: true,
-		at: [133, 48],
-		years: [-400, 480],
-		scopes: ['sphere']
-	},
-	{
-		id: 'emishi',
-		nation: 'emishi',
-		region: 'wa',
-		han: '蝦夷',
-		ko: '에미시',
-		en: 'Emishi',
-		epithet: { en: 'stag tribes', ko: '사슴 부족' },
-		people: true,
-		at: [140.8, 39.6],
-		scopes: ['sphere']
-	},
-	{
-		id: 'kumaso',
-		nation: 'kumaso',
-		region: 'wa',
-		han: '熊襲',
-		ko: '구마소',
-		en: 'Kumaso',
-		epithet: { en: 'bear tribes', ko: '곰 부족' },
-		people: true,
-		at: [130.7, 32.1],
-		years: [-400, 528],
-		scopes: ['sphere']
-	},
-	{
-		id: 'hayato',
-		nation: 'hayato',
-		region: 'wa',
-		han: '隼人',
-		ko: '하야토',
-		en: 'Hayato',
-		epithet: { en: 'falcon tribes', ko: '매 부족' },
-		people: true,
-		at: [130.9, 31.4],
-		years: [-200, 721],
-		scopes: ['sphere']
-	},
-	{ id: 'dongyi', region: 'hwa', han: '東夷都護府', en: 'Dongyi Protectorate', ko: '동이도호부', at: [120.2, 43.2], years: [649, 660], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'anbei-yanran', region: 'hwa', han: '燕然都護府', en: 'Yanran Protectorate', ko: '연연도호부', at: [108, 48.6], years: [647, 662], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'anbei-hanhai', region: 'hwa', han: '瀚海都護府', en: 'Hanhai Protectorate', ko: '한해도호부', at: [108, 48.6], years: [663, 668], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'anbei', region: 'hwa', han: '安北都護府', en: 'Anbei Protectorate', ko: '안북도호부', at: [108, 48.6], years: [669, 682], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'anxi-xi', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [89.2, 42.7], years: [640, 657], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'anxi', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [82.9, 41.6], years: [658, 670], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'anxi-restored', region: 'hwa', han: '安西都護府', en: 'Anxi Protectorate', ko: '안서도호부', at: [82.9, 41.6], years: [692, 790], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'kunling', region: 'hwa', han: '崑陵都護府', en: 'Kunling Protectorate', ko: '곤릉도호부', at: [81.5, 44.8], years: [658, 662], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'mengchi', region: 'hwa', han: '濛池都護府', en: 'Mengchi Protectorate', ko: '몽지도호부', at: [68, 45.2], years: [657, 667], protectorate: true, scopes: ['world', 'cosmos'] },
-	{ id: 'anxi-west', region: 'hwa', han: '安西羈縻', en: "Anxi's western commands", ko: '안서 기미주', at: [67.2, 38.6], years: [661, 665], protectorate: true, scopes: ['world', 'cosmos'] },
-	{ id: 'beiting', region: 'hwa', han: '北庭都護府', en: 'Beiting Protectorate', ko: '북정도호부', at: [89.2, 44.2], years: [702, 790], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'seonu', region: 'hwa', han: '單于都護府', en: 'Seonu Protectorate', ko: '선우도호부', at: [111.2, 41.2], years: [663, 698], protectorate: true, host: 'northern-nomads', scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'andong', region: 'hwa', han: '安東都護府', en: 'Andong Protectorate', ko: '안동도호부', at: [123.4, 41.3], years: [668, 756], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'annam', region: 'hwa', han: '安南都護府', en: 'Annam Protectorate', ko: '안남도호부', at: [105.8, 21.0], years: [679, 866], protectorate: true, scopes: ['sphere', 'world', 'cosmos'] },
-	{ id: 'cheonchuk', nation: 'cheonchuk', region: 'india', han: '天竺', ko: '천축', en: 'Chunchuk', native: 'भारतम्', at: [78, 22], scopes: ['world', 'cosmos'] },
-	/** Ērān in Inscriptional Pahlavi, the Sasanian script before the conquest. */
-	{ id: 'persia', nation: 'persia', region: 'persia', han: '波斯', ko: '파사', en: 'Pasa', native: '𐭠𐭩𐭫𐭠𐭭', at: [57, 32], scopes: ['world', 'cosmos'] },
-	{
-		id: 'daesik',
-		nation: 'daesik',
-		region: 'arabia',
-		han: '大食',
-		ko: '대식',
-		en: 'Daesik',
-		native: 'العرب',
-		at: [45, 23],
-		scopes: ['world', 'cosmos']
-	},
-	/** Ῥώμη — western edge of the known world: Europe and North Africa. */
-	{ id: 'bullim', nation: 'bullim', region: 'rome', han: '拂菻', ko: '불림', en: 'Bulim', native: 'Ῥώμη', at: [12, 42], scopes: ['world', 'cosmos'] },
-	{ id: 'eastern-ocean', han: '', ko: '대동양', en: 'Eastern Ocean', at: [150, 22], sea: true, kind: 'ocean', tint: '#a9d4f2', scopes: ['world', 'cosmos'] },
-	{ id: 'western-ocean', han: '', ko: '소서양', en: 'Western Ocean', at: [72, -6], sea: true, kind: 'ocean', tint: '#a9d4f2', scopes: ['world', 'cosmos'] },
-	{
-		id: 'southern-seas',
-		nation: 'southern-seas',
-		region: 'sea',
-		han: '南洋',
-		ko: '남양',
-		en: 'Namyang',
-		native: 'दक्षिणसागर',
-		at: [112, 4],
-		scopes: ['world', 'cosmos']
-	},
-	/* Wu's Yizhou (夷州, 230); the Sui Shu's Liuqiu (流求), raided in 607 and 610, is most often read as Taiwan (some read the Ryukyus) */
-	{ id: 'yizhou', region: 'sea', han: '夷州', ko: '이주', en: 'Yizhou', native: 'इयु', at: [121.1, 23.7], sub: true, years: [-300, 606], scopes: ['sphere'] },
-	{ id: 'liuqiu', region: 'sea', han: '流求', ko: '유구', en: 'Liuqiu', at: [121.1, 23.7], sub: true, years: [607, 1400], scopes: ['sphere'] },
-	{ id: 'funan', region: 'sea', han: '', ko: '부남', en: 'Funan', native: 'फुनान', at: [105.4, 11], sub: true, scopes: ['sphere'] },
-	{ id: 'champa', region: 'sea', han: '', ko: '임읍', en: 'Champa', native: 'चम्पा', at: [108.8, 14.4], sub: true, scopes: ['sphere'] },
-	{ id: 'chenla', region: 'sea', han: '', ko: '진랍', en: 'Chenla', native: 'ចេនឡា', at: [104.2, 13], sub: true, scopes: ['sphere'] },
-	{ id: 'langkasuka', region: 'sea', han: '', ko: '낭아수', en: 'Langkasuka', native: 'लङ्कासुका', at: [101, 6.6], sub: true, scopes: ['sphere'] },
-	{ id: 'barus', region: 'sea', han: '', ko: '바루스', en: 'Barus', native: 'बरुस', at: [98.4, 2.1], sub: true, scopes: ['sphere'] },
-	{ id: 'malayu', region: 'sea', han: '', ko: '말라유', en: 'Malayu', native: 'ملايو', at: [103.2, -1.6], sub: true, scopes: ['sphere'] },
-	{ id: 'srivijaya', region: 'sea', han: '', ko: '실리불서', en: 'Srivijaya', native: 'श्रीविजय', at: [104.8, -3.1], sub: true, scopes: ['sphere'] },
-	{ id: 'suvarna', region: 'sea', han: '', ko: '금주', en: 'Sumatra', native: 'सुवर्णद्वीप', at: [101.2, -0.6], sub: true, scopes: ['sphere'] },
-	{ id: 'shepo', region: 'sea', han: '', ko: '사바', en: 'Java', native: 'यवद्वीप', at: [110.6, -7.5], sub: true, scopes: ['sphere'] },
-	{ id: 'hannim', nation: 'hwanin', han: '', ko: '한님', en: 'Hannim', spot: 'hannim', pin: true, scopes: ['cosmos'] },
-	{
-		id: 'heaven-earth-king',
-		nation: 'heavenearthking',
-		han: '',
-		ko: '천지왕',
-		en: 'Heaven–Earth King',
-		spot: 'hek',
-		pin: true,
-		scopes: ['cosmos']
-	},
-	{
-		id: 'sara-father',
-		nation: 'saradoryeong',
-		han: '',
-		ko: '사라',
-		en: 'Sara',
-		epithet: { ko: '아버지', en: 'The Father' },
-		role: { ko: '정원사', en: 'The Gardener' },
-		spot: 'sara',
-		pin: true,
-		scopes: ['cosmos']
-	},
-	{ id: 'iseung', nation: 'iseung', han: '', ko: '이승', en: 'Life Realm', spot: 'living', realm: true, scopes: ['cosmos'] },
-	{ id: 'jeoseung', nation: 'jeoseung', han: '', ko: '저승', en: 'Death Realm', spot: 'dead', realm: true, scopes: ['cosmos'] }
-];
+export const COSMOS_LABELS: CosmosLabel[] = DATA?.labels ?? [];
 
 /** Stations on the road west. Placed by `layoutSpots`. Hidden when those places are markers. */
-export const MYTH_LABELS: CosmosLabel[] = [
-	{ id: 'western-heavens', nation: 'western-heavens', han: '西天', ko: '서천', en: 'Western Heavens', spot: 'heavens', realm: true, scopes: ['cosmos'] },
-	{ id: 'flower-fields', nation: 'flower-fields', han: '西天花田', ko: '서천꽃밭', en: 'Western Flower Fields', spot: 'flowers', scopes: ['cosmos'] },
-	/** The whole Western Heavens bar the flower fields — Bari's three thousand li of weak water. */
-	{ id: 'yaksu', nation: 'yaksu', han: '弱水三千里', ko: '약수', en: 'Ocean of Life', spot: 'yaksu', kind: 'ocean', tint: '#bff0ff', scopes: ['cosmos'] },
-	/** Living fork: paradise / hell / Seocheon. */
-	{ id: 'threefold-path', nation: 'threefold_path', han: '三岐路', ko: '세갈래길', en: 'Three Way Path', spot: 'threefold', scopes: ['cosmos'] },
-	/** Bifrost mouth on the heavens' dead lip — one way is the underworld road. */
-	{ id: 'seventy-eight-path', nation: 'seventy_eight_paths', han: '七十八岐路', ko: '일흔여덟갈래길', en: '78 Diverging Roads', spot: 'seventyEight', scopes: ['cosmos'] },
-	{ id: 'twelve-passes', nation: 'twelve_passes', han: '十二峠', ko: '열두고개', en: 'Twelve Mountain Passes', spot: 'passes', scopes: ['cosmos'] },
-	{ id: 'three-colored-rivers', nation: 'three_colored_rivers', han: '三色川', ko: '삼색천', en: 'Three Colored Rivers', spot: 'coloredRivers', scopes: ['cosmos'] },
-	/**
-	 * Rabbit King’s palace on the clouds — just above 삼색천, west end of the living world.
-	 * Wiki place: `western_palace`.
-	 */
-	{
-		id: 'western_palace',
-		nation: 'western_palace',
-		han: '西天明眞國',
-		ko: '서천명진국',
-		en: 'Western Sky Kingdom',
-		spot: 'westernSky',
-		scopes: ['cosmos']
-	},
-	{ id: 'tundra', nation: 'tundra', han: '', ko: '동토', en: 'Tundra', at: [70, 72], kind: 'biome', tint: '#d4e8ff', scopes: ['cosmos'] },
-	{ id: 'desert', nation: 'desert', han: '', ko: '사막', en: 'Desert', at: [12, 21], kind: 'biome', tint: '#f3d58e', scopes: ['cosmos'] },
-	{ id: 'ten-peoples', nation: 'ten-peoples', han: '', ko: '열 겨레', en: 'Ten Peoples', spot: 'peoples', scopes: ['cosmos'] },
-	{ id: 'ten-hells', nation: 'ten-hells', han: '十大地獄', ko: '십대지옥', en: 'Ten Hells', spot: 'ten', scopes: ['cosmos'] },
-	/** The biomes in the mirror: the tundra's is Bliss, Africa's Pain, the desert's the Gateway. */
-	{ id: 'bliss', nation: 'bliss', han: '極樂', ko: '극락', en: 'Bliss', spot: 'bliss', kind: 'biome', tint: '#e6d6a6', scopes: ['cosmos'] },
-	{ id: 'hell-gate', nation: 'hell-gate', han: '地獄', ko: '지옥', en: 'Pain', spot: 'hellGate', kind: 'biome', tint: '#ef8a72', scopes: ['cosmos'] },
-	{ id: 'gateway', nation: 'gateway', han: '冥府', ko: '명부', en: 'Gateway', spot: 'gateway', kind: 'biome', tint: '#c7b4dc', scopes: ['cosmos'] },
-	/** The three waters of the living approach, outermost first. 황강 is not the Yellow Springs. */
-	{ id: 'baek', nation: 'baek', han: '白川', ko: '백천', en: 'White River', spot: 'baek', kind: 'river', tint: '#f2f7fd', scopes: ['cosmos'] },
-	{ id: 'hwang-river', nation: 'hwang-river', han: '黃江', ko: '황강', en: 'Yellow River', spot: 'hwang', kind: 'river', tint: '#f2c14e', scopes: ['cosmos'] },
-	{ id: 'jeok', nation: 'jeok', han: '赤川', ko: '적천', en: 'Red River', spot: 'jeok', kind: 'river', tint: '#f08080', scopes: ['cosmos'] },
-	{ id: 'samdo', nation: 'samdo', han: '三途川', ko: '삼도천', en: 'Samdo River', spot: 'samdo', kind: 'river', tint: '#9fd4f0', scopes: ['cosmos'] },
-	/** Island on the western lip, where the heavens step into the death realm. */
-	{
-		id: 'bottomless_lake',
-		nation: 'bottomless_lake',
-		han: '無底潭',
-		ko: '헹기못',
-		en: 'Infinite Pond',
-		spot: 'pond',
-		scopes: ['cosmos']
-	},
-	/** Near bank of the Samdo — before the crossing. */
-	{
-		id: 'weighing_tree',
-		nation: 'weighing_tree',
-		han: '衣領樹',
-		ko: '의령수',
-		en: 'Weighing Tree',
-		spot: 'weighing',
-		scopes: ['cosmos']
-	},
-	/** Far bank of the Samdo — the door just after the river. */
-	{
-		id: 'yunchu_gate',
-		nation: 'yunchu_gate',
-		han: '延秋門',
-		ko: '연추문',
-		en: 'Yunchu Gate',
-		spot: 'yunchu',
-		scopes: ['cosmos']
-	},
-	{ id: 'yellow-springs', nation: 'yellow-springs', han: '黃泉', ko: '황천', en: 'The Yellow Springs', spot: 'springs', scopes: ['cosmos'] },
-	/**
-	 * Dragon King’s hall on the floor of the East Sea, west of Japan.
-	 * Wiki place: `dragon_palace`.
-	 */
-	{
-		id: 'dragon_palace',
-		nation: 'dragon_palace',
-		han: '東海東眞國',
-		ko: '동해동진국',
-		en: 'Eastern Sea Kingdom',
-		at: [132.6, 38.2],
-		scopes: ['samhan', 'sphere', 'world', 'cosmos']
-	},
-	/**
-	 * Classical eastern myth-countries past the Pacific mist (산해경 / 해동지도 style).
-	 * Soft overlays only — not in LAND_ADDS — so real geography stays untouched.
-	 * Cosmos only: the World frame is the same living disc without the myth fringe.
-	 */
-	{ id: 'yugwiguk', han: '流鬼國', ko: '유귀국', en: 'Land of Drifting Ghosts', at: [158, 62], scopes: ['cosmos'] },
-	{ id: 'moinguk', han: '毛人國', ko: '모인국', en: 'Land of Hairy Beasts', at: [160, 50], scopes: ['cosmos'] },
-	{ id: 'janginguk', han: '長人國', ko: '장인국', en: 'Land of Giant Men', at: [162, 38], scopes: ['cosmos'] },
-	{ id: 'sasoguk', han: '沙小國', ko: '사소국', en: 'Land of Sand Dwarves', at: [160, 25], scopes: ['cosmos'] },
-	{ id: 'siiguk', han: '豕耳國', ko: '시이국', en: 'Land of Pig Ears', at: [156, 14], scopes: ['cosmos'] }
-];
+export const MYTH_LABELS: CosmosLabel[] = DATA?.mythLabels ?? [];
 
 /** Persia's heartland: the plateau and Mesopotamia. Its year shapes are cut to it, conquest or not. */
-export const PERSIA_LANDS: LonLat[] = [
-	[42, 37], [46, 39.5], [52, 38.5], [58, 36.5], [63, 32], [63, 26], [58, 25], [52, 26.5], [46, 30], [43, 33], [42, 35.5]
-];
+export const PERSIA_LANDS: LonLat[] = DATA?.persiaLands ?? [];
 
 /* —————————————— civilization spheres —————————————— */
 
@@ -1493,106 +1053,49 @@ export type CivSphere = {
 };
 
 /** Goguryeo's Liaodong and the Buyeo plain down to Tamla: no neighbour's wash crosses it. */
-export const SAMHAN_CORE: LonLat[] = [
-	[121.8, 40.6], [122.3, 41.8], [123.5, 43.2], [125.5, 44.3], [127.5, 44.5], [129.5, 44], [131, 43],
-	[130.8, 42.4], [130, 40], [129.6, 37], [129.5, 35], [128, 34.2], [126, 33], [124.5, 34], [124.5, 37.5],
-	[124, 39.4], [122.5, 39], [121, 38.8]
-];
+export const SAMHAN_CORE: LonLat[] = DATA?.samhanCore ?? [];
 
 /**
  * Japan civilization: Kyushu, Shikoku, Honshu and Hokkaido. Hokkaido is inside the
  * civilizational wash; the Yamato / Wa *state* of this story's years still stops
  * short of it (Cliopatria borders), so the Emishi north is wash without a state line.
  */
-const WA_CORE: LonLat[] = [
-	[129.5, 31], [129.6, 33.6], [131, 34.6], [133, 35.7], [136, 36.3], [137, 37.6], [139.5, 38.6],
-	[140, 40.5], [141.4, 41.5], [141.8, 43.2], [145.2, 44.2], [145.5, 45.5], [143.2, 45.6],
-	[141.2, 45.4], [140.2, 44.2], [139.6, 42.8], [140.2, 41.4], [142.2, 39.5], [141, 37],
-	[140.9, 35.5], [139.9, 34.8], [138.5, 34.5], [136.8, 33.4], [135, 33.4], [132.8, 32.6],
-	[131.5, 31], [130.5, 30.8]
-];
+const WA_CORE: LonLat[] = DATA?.waCore ?? [];
 
 /** China proper from the Gansu corridor to the coast, and Annam down to the Ngang pass. */
-const HWA_CORE: LonLat[] = [
-	/** Northwest and southwest corners pulled in, so the wash reads round rather than boxed. */
-	[99.2, 38.4], [102.4, 40], [106, 40.8], [108, 41.2], [111, 41.5], [114, 41.3], [117, 41],
-	[119.5, 41.2], [121.3, 40.9], [121.3, 39.6], [122.8, 38.5], [123, 35], [122.5, 30.5], [121, 26.5],
-	[118, 23.5], [114.5, 21.3], [111, 19.2], [110.2, 16.6], [108.2, 16.2], [106.2, 16.6], [105.2, 18.4],
-	[105.6, 21.6], [105.2, 24.4], [104.4, 27.2], [103.2, 29.4], [102.4, 31.6],
-	[102.2, 33.6], [101.2, 35.6], [100.2, 37.2]
-];
+const HWA_CORE: LonLat[] = DATA?.hwaCore ?? [];
 
 /** The plateau, Kham and the Himalayan wall. */
-const TIBET_CORE: LonLat[] = [
-	[72.5, 36.5], [75.5, 37.2], [79, 36.2], [84, 36.3], [89, 36.6], [94, 36.8], [98, 37.5], [101, 36.3],
-	[102, 33.8], [101.5, 31], [100, 28.3], [98.8, 26.5], [97.5, 27.5], [95.5, 28.2], [92, 27.3], [89, 27.3],
-	[86, 27.6], [83, 28.6], [80.5, 29.8], [78.5, 31.3], [76.5, 33], [74, 34.8]
-];
+const TIBET_CORE: LonLat[] = DATA?.tibetCore ?? [];
 
 /**
  * Greater India heartland ≈ modern India + Pakistan + Bangladesh (and the near
  * Himalayan wall). Sri Lanka stays in the civilizational reach via `reach`.
  */
-const INDIA_CORE: LonLat[] = [
-	[61.2, 25.1], [62.5, 28.2], [66.5, 30.2], [69.5, 31.5], [71.2, 33.8], [73.2, 36.2], [74.8, 37],
-	[77.5, 35.5], [79.2, 32.8], [81, 30.5], [83.5, 29.2], [86.5, 28.2], [88.8, 27.8], [91.2, 27.2],
-	[92.6, 26.5], [92.5, 24.8], [91.8, 22.8], [91.5, 21.2], [90.2, 21.8], [88.5, 21.6], [87, 20.8],
-	[85, 19.5], [82.5, 16.5], [80.5, 13.2], [79.5, 10.5], [78.2, 8.2], [77.5, 8], [76.2, 10],
-	[74.5, 13.5], [73.2, 16.5], [72.5, 19.5], [71.2, 21.2], [69.5, 22.8], [67.2, 24], [64.5, 24.8],
-	[62.5, 24.6]
-];
+const INDIA_CORE: LonLat[] = DATA?.indiaCore ?? [];
 
 /** Southern Seas: mainland Southeast Asia south of Annam, the straits, the islands, Taiwan, and their seas. */
-const NAMYANG_CORE: LonLat[] = [
-	[93.5, 21.2], [96, 23.4], [99, 23.6], [101.8, 23], [103.5, 22.4], [105.4, 21], [106.8, 19.6],
-	[108.2, 18.6], [110, 17.8], [113, 16.4], [117, 19], [120.5, 21.8], [121.5, 25.4], [123.2, 25.3],
-	[124.5, 21], [126.5, 14], [130, 8], [135, 3], [141, -2.5], [141, -9.5], [132, -10.5], [124, -11.8],
-	[115, -10.5], [105, -8], [98, -2], [94, 4], [92.5, 8], [93, 13], [94, 16]
-];
+const NAMYANG_CORE: LonLat[] = DATA?.namyangCore ?? [];
 
 /** Greater Iran: Armenia, Mesopotamia, the plateau, Khorasan, Afghanistan and Transoxiana. */
-const PERSIA_CORE: LonLat[] = [
-	[38, 41.5], [41.5, 43], [45, 43], [48, 42.5], [50.5, 40.5], [53, 41], [56, 42.5], [60, 43.8],
-	[64, 43.5], [68, 42.5], [71.5, 41.5], [73.5, 39.5], [74.5, 37], [72, 35.3], [71, 33], [69.5, 30.5],
-	[67.5, 28], [66.5, 25.5], [62, 25.2], [57.5, 25.6], [54, 26.5], [51, 27.8], [49, 29.8], [48, 30.5],
-	[46.5, 30.5], [44.5, 31.5], [42, 33.5], [40, 35.5], [38.5, 37], [37.5, 38.5]
-];
+const PERSIA_CORE: LonLat[] = DATA?.persiaCore ?? [];
 
 /** Daesik, Arabia in its own right: the whole peninsula, Sinai to Oman and Yemen. */
-const ARABIA_CORE: LonLat[] = [
-	[34.6, 29.6], [36.4, 31.6], [39, 32.6], [42, 31.6], [45, 30.6], [47.6, 30], [50.2, 27.4], [51.6, 24.6],
-	[54.2, 24.1], [56.3, 26.4], [59.8, 22.6], [58.2, 18.9], [55.2, 17], [52.2, 15.7], [48.6, 14], [45, 12.6],
-	[43.2, 12.7], [42.7, 15.6], [40.6, 19.6], [38.8, 22.4], [37, 25.8], [35.6, 27.6]
-];
+const ARABIA_CORE: LonLat[] = DATA?.arabiaCore ?? [];
 
 /**
  * Greater Rome as the western edge of the known world: Britain and the Rhine in the
  * north, Iberia to Anatolia, and the whole of North Africa down through the Sahara
  * to the Sahel. Arabia and the Horn stay out — the south edge turns west at Sinai.
  */
-const ROME_CORE: LonLat[] = [
-	[-8, 58.2], [-5, 58.6], [-2, 57.4], [0.5, 54], [1.2, 52.2], [2.5, 51.2], [4.5, 52.8], [7, 53.6],
-	[9.5, 54.2], [12, 54.8], [14.5, 54.2], [17, 53], [19.5, 51.5], [22, 49.5], [25, 48], [28, 47],
-	[30, 45.5], [32, 43.5], [35, 42.5], [38, 41.5], [39.5, 40.5], [39.5, 38.5], [38.5, 37], [37.2, 36.5],
-	[36.6, 35], [35.5, 32], [34.2, 28], [33, 24], [32, 20], [30, 16.5],
-	[24, 15.5], [16, 15.5], [8, 16], [0, 16.5], [-6, 17.5], [-10, 20],
-	[-12, 26], [-12, 32], [-11, 37], [-9.5, 42], [-8, 44], [-6, 46], [-5, 48], [-5, 51], [-6, 54], [-7, 56.5]
-];
+const ROME_CORE: LonLat[] = DATA?.romeCore ?? [];
 
 /**
  * The Türk khaganate's steppe band at its height: the Black Sea steppe and the Volga,
  * the Kazakh grass, Dzungaria and the Tarim, the Altai, Mongolia up to Baikal, and
  * east to the Greater Khingan. Manchuria's forests stay outside it.
  */
-const NOMAD_CORE: LonLat[] = [
-	[28, 46.6], [30, 48.2], [33, 50.2], [38, 51.8], [44, 53.4], [50, 54.6], [56, 55], [62, 54.8],
-	[68, 54.6], [74, 54.4], [80, 53.4], [85, 52.2], [89, 51.2], [94, 51.8], [99, 52.4], [104, 53.2],
-	[109, 53.4], [113, 52.4], [117, 50.8], [120, 49.6], [122.2, 47.6], [122.4, 45.6], [121.2, 43.4],
-	[118.5, 42.3], [114, 41.6], [108, 41.4], [101, 41.4], [96, 41.2], [92, 40.2], [88, 39], [84, 38.6],
-	[80, 38], [76.5, 38.4], [74.5, 39.6], [72.5, 41.8], [68, 43.4], [64, 44.1], [60, 44.5], [56.5, 43.8],
-	[53, 44.6], [50.5, 45.2], [47.5, 44.2], [45, 43.6], [42, 44.4], [39, 45.2], [36, 45.4], [33, 45.9],
-	[30.5, 46.2]
-];
+const NOMAD_CORE: LonLat[] = DATA?.nomadCore ?? [];
 
 /** First match wins where cores overlap, so the smaller, firmer cores come first. */
 export const CIV_SPHERES: CivSphere[] = [
@@ -1619,123 +1122,53 @@ const WEST_LON = -36;
  * Western Heavens — Britain in the north, the Maghreb sliding a short way west
  * with no Atlantic coast. Past that the south of the sheet is the western ocean.
  */
-export const WEST_LANDS: LonLat[] = [
-	[20, 72], [14, 70], [8, 68], [2, 66], [-2, 64], [-6, 62], [-8, 60], [-9, 58], [-8, 55], [-6, 53],
-	[-4, 51], [-2, 49.5], [-1, 48], [-3, 46.5], [-5, 45], [-8, 43.5], [-9.5, 41], [-10, 38],
-	/** Maghreb: a short run west into the flower fields, no Atlantic notch. */
-	[-24, 34], [WEST_LON, 30], [WEST_LON, 160], [20, 160]
-];
+export const WEST_LANDS: LonLat[] = DATA?.westLands ?? [];
 
 /**
  * From Nigeria south along the Gulf: that coast does not exist. The land continues
  * a short way west and joins the flower fields. The Cape stays ocean.
  */
-export const GULF_LAND: LonLat[] = [
-	[14, 17], [6, 15], [-4, 14], [-16, 16], [WEST_LON, 16], [WEST_LON, 0], [18, 0], [18, 6], [12, 12], [14, 17]
-];
+export const GULF_LAND: LonLat[] = DATA?.gulfLand ?? [];
 
 /**
  * Lands no civilization claims: Africa south of Bulim's Sahara, the
  * snowy north, and Australia. The Horn is ocean.
  */
-export const UNKNOWN_LANDS: LonLat[][] = [
-	[
-		/** Africa past Bulim's Sahara, closed just west of the gulf — no Atlantic coast, no Horn. */
-		[WEST_LON, 14], [-6, 14.2], [4, 14.6], [14, 14.8], [24, 14.4], [32, 13.6], [36, 12],
-		[40, 10], [38, 6], [30, 3.5], [18, 2.2], [WEST_LON, 2]
-	],
-	[
-		[-30, 55], [-5, 56.5], [5, 57.5], [12, 55.5], [22, 55.5], [32, 56], [45, 57], [60, 57.5], [75, 56],
-		[90, 55.5], [105, 54.5], [120, 54], [135, 53], [145, 51], [160, 50], [200, 50], [200, 160], [-30, 160]
-	],
-	WEST_LANDS
-];
+export const UNKNOWN_LANDS: LonLat[][] = DATA?.unknownLands ?? [];
 
 /**
  * Desert, one of the three biomes of 이승: the Sahara from the Atlas down through the
  * Sahel to Lake Chad's latitude, and the Arabian sand. Its way leads to the flower fields.
  */
-export const DESERT_LANDS: LonLat[][] = [
-	[
-		[WEST_LON, 18], [-8, 18.2], [2, 18.6], [12, 18.2], [22, 17.4], [30, 16.2], [34, 15],
-		[36, 14], [33, 13.4], [27, 12.6],
-		[21, 12.2], [15, 12.4], [9, 12.8], [3, 13.2], [-4, 13.4], [-11, 13.8], [-17.5, 14.2], [WEST_LON, 14.2]
-	],
-	[
-		[34.8, 29.4], [37, 30.8], [40, 31.8], [43, 31], [46, 30], [48, 29.8], [50.5, 27], [56, 26.2],
-		[59.8, 22.5], [57, 18], [52, 15.5], [45, 12.5], [43, 12.6], [42.5, 15], [39, 21], [36.5, 26], [34.8, 28]
-	]
-];
+export const DESERT_LANDS: LonLat[][] = DATA?.desertLands ?? [];
 
 /** Africa and the short run into the flower fields: mirrored, the way down into 지옥. No Atlantic west coast. */
-export const AFRICA_LANDS: LonLat[] = [
-	[WEST_LON, 32], [-12, 34], [-6, 35.8], [10, 37], [11, 33.4], [20, 31], [32, 31.4], [34.5, 28], [38, 21],
-	[40, 14], [36, 8], [28, 4], [16, 2.2], [0, 2], [WEST_LON, 2]
-];
+export const AFRICA_LANDS: LonLat[] = DATA?.africaLands ?? [];
 
 /**
  * Twelve Mountain Passes: a short, low chain on the mythic western land, the last
  * ground before the three colored rivers. Small on purpose — they are a gate on
  * that stripe, not a range filling the Western Heavens.
  */
-export const PASSES_RANGE: LonLat[][] = [
-	/** Low bar, the northern gate of the stripe. */
-	[
-		[-30.4, 37.6], [-27.2, 38.4], [-24.6, 37.5], [-25.4, 36.2], [-29.2, 36.1]
-	],
-	/** Short kidney. */
-	[
-		[-27.6, 35.2], [-24.8, 35.8], [-23.2, 34.6], [-24.2, 33.4], [-27.2, 33.2], [-28.4, 34.2]
-	],
-	/** Wedge pointing back toward the known world. */
-	[
-		[-21.6, 33.8], [-25.2, 34.4], [-26.4, 32.8], [-24.6, 31.8], [-21.8, 32.2]
-	],
-	/** Small triangle. */
-	[
-		[-30.2, 32.6], [-27.4, 33.2], [-28.2, 30.8], [-31.2, 31]
-	],
-	/** Crescent, the last climb before the rivers. */
-	[
-		[-23.6, 30.6], [-21.2, 31.2], [-20.2, 29.8], [-21.4, 28.6], [-23.8, 28.6], [-24.6, 29.6]
-	]
-];
+export const PASSES_RANGE: LonLat[][] = DATA?.passesRange ?? [];
 
 /**
  * Tundra, the first biome of 이승: Scandinavia and the far north of Europe and Siberia.
  * Its cold way leads to Bliss.
  */
-export const SNOW_LANDS: LonLat[][] = [
-	[
-		[-12, 58], [-6, 56.8], [2, 57.2], [8, 57.6], [12, 56], [20, 56.2], [30, 56.8], [45, 57.6], [60, 57.2],
-		[75, 56.2], [95, 55.2], [110, 54.4], [130, 54.2], [145, 52], [165, 55], [200, 60], [200, 160], [WEST_LON, 160],
-		[WEST_LON, 58]
-	]
-];
+export const SNOW_LANDS: LonLat[][] = DATA?.snowLands ?? [];
 
 /** Tibetan steppe / highland: the plateau itself (brown-grey grass, not jungle). */
-export const STEPPE_LANDS: LonLat[][] = [
-	[
-		[73, 36], [78, 36.5], [84, 36.5], [90, 36.8], [96, 37], [100, 36], [102, 33.5], [101, 30.5],
-		[98, 28], [94, 28], [88, 28.5], [82, 30], [77, 32], [74, 34]
-	]
-];
+export const STEPPE_LANDS: LonLat[][] = DATA?.steppeLands ?? [];
 
 /**
  * Himalayan wall: a thin band along Tobun's southern lip —
  * Clash-of-Clans-style peak piles, not a flat biome wash.
  */
-export const HIMALAYA_LANDS: LonLat[][] = [
-	[
-		[74, 34.8], [76, 33.5], [78, 32.1], [80, 30.8], [82, 29.8], [84, 28.9], [86, 28.3], [88, 27.9],
-		[90, 27.8], [92, 27.7], [94, 27.9], [96, 28.1], [98, 28.5], [98, 27.6], [96, 27.2], [94, 27],
-		[92, 26.9], [90, 27], [88, 27.1], [86, 27.4], [84, 28], [82, 28.9], [80, 29.9], [78, 31.2],
-		[76, 32.6], [74, 34]
-	]
-];
+export const HIMALAYA_LANDS: LonLat[][] = DATA?.himalayaLands ?? [];
 
 /** The gold Samhan outline is painted for this year only, so the slider leaves it alone. */
-export const SAMHAN_GOLD_YEAR = 642;
+export const SAMHAN_GOLD_YEAR = DATA?.goldYear;
 
 /* —————————————— the ten hells (저승 as a mirrored mortal world) —————————————— */
 
@@ -1762,109 +1195,7 @@ export type HellCourt = {
  * (monsoon seafarers). Boiling Cauldrons (2nd) holds India. Blade Trees (4th) holds
  * Daesik, the Land of Metal.
  */
-export const TEN_HELLS: HellCourt[] = [
-	{
-		court: 1,
-		id: 'hell-jingwang',
-		judge: { han: '秦廣大王', ko: '진광대왕', en: 'King Jingwang' },
-		hell: { ko: '도산지옥', en: 'Mountain Knives' },
-		icon: 'swords',
-		sphere: 'japan-wa',
-		color: '#c45a78',
-		at: [140, 38.5]
-	},
-	{
-		court: 2,
-		id: 'hell-chogang',
-		judge: { han: '初江大王', ko: '초강대왕', en: 'King Chogang' },
-		hell: { ko: '화탕지옥', en: 'Boiling Cauldrons' },
-		icon: 'skillet',
-		sphere: 'cheonchuk',
-		color: '#d06030',
-		at: [78, 22]
-	},
-	{
-		court: 3,
-		id: 'hell-songje',
-		judge: { han: '宋帝大王', ko: '송제대왕', en: 'King Songje' },
-		hell: { ko: '한빙지옥', en: 'Freezing Ice' },
-		icon: 'ac_unit',
-		sphere: 'tubo',
-		color: '#7a9ec8',
-		at: [86, 32.5]
-	},
-	{
-		court: 4,
-		id: 'hell-ogwan',
-		judge: { han: '五官大王', ko: '오관대왕', en: 'King Ogwan' },
-		hell: { ko: '검수지옥', en: 'Blade Trees' },
-		icon: 'forest',
-		sphere: 'daesik',
-		color: '#8d939c',
-		at: [45, 23]
-	},
-	{
-		court: 5,
-		id: 'hell-yumla',
-		judge: { han: '閻羅大王', ko: '염라대왕', en: 'King Yumla' },
-		hell: { ko: '발설지옥', en: 'Tongue Plowing' },
-		icon: 'record_voice_over',
-		sphere: 'samhan',
-		color: '#e8b24a',
-		at: [127, 40],
-		yumla: true
-	},
-	{
-		court: 6,
-		id: 'hell-byeonseong',
-		judge: { han: '變成大王', ko: '변성대왕', en: 'King Byeonseong' },
-		hell: { ko: '독사지옥', en: 'Venomous Snakes' },
-		icon: 'pest_control',
-		sphere: 'persia',
-		color: '#2a8a78',
-		at: [55, 32]
-	},
-	{
-		court: 7,
-		id: 'hell-taesan',
-		judge: { han: '泰山大王', ko: '태산대왕', en: 'King Taesan' },
-		hell: { ko: '거해지옥', en: 'Large Saws' },
-		icon: 'carpenter',
-		sphere: 'hwa',
-		color: '#b45309',
-		at: [103.5, 26]
-	},
-	{
-		court: 8,
-		id: 'hell-pyeongdeung',
-		judge: { han: '平等大王', ko: '평등대왕', en: 'King Pyeongdeung' },
-		hell: { ko: '철상지옥', en: 'Scorching Ironbeds' },
-		icon: 'hotel',
-		sphere: 'bullim',
-		color: '#7b4fa0',
-		at: [29, 39]
-	},
-	{
-		court: 9,
-		id: 'hell-dosi',
-		judge: { han: '都市大王', ko: '도시대왕', en: 'King Dosi' },
-		hell: { ko: '풍도지옥', en: 'Raging Winds' },
-		icon: 'air',
-		sphere: 'southern-seas',
-		color: '#3f7f9e',
-		at: [110, -1]
-	},
-	{
-		court: 10,
-		id: 'hell-odo',
-		judge: { han: '五道轉輪大王', ko: '오도전륜대왕', en: 'King Odo Jeonryun' },
-		hell: { ko: '흑암지옥', en: 'Pitch Darkness' },
-		icon: 'dark_mode',
-		sphere: 'northern-nomads',
-		color: '#3a3430',
-		at: [100, 47.5]
-	}
-];
+export const TEN_HELLS: HellCourt[] = DATA?.hells ?? [];
 
 /** Mirror of a living-world sheet point across the lens into 저승 (the discs are the same size). */
 export function flipToDead(x: number, y: number): [number, number] {
@@ -2217,14 +1548,7 @@ export function gazesFor(scope: CosmosScope): readonly { id: CosmosGaze; en: str
  * edge is cut by it. Protectorates are drawn on their own rings (tangProtectorates),
  * not as overflow past this line.
  */
-const TANG_PROPER: LonLat[] = [
-	[93.5, 40.7], [95.5, 40.9], [97.8, 40.2], [99.8, 39.8], [101.8, 39.0], [103.5, 39.6], [105.8, 39.4], [106.6, 40.4],
-	[107.4, 41.2], [109.8, 40.9], [111.3, 40.2], [113.2, 40.6], [114.9, 41.0], [116.6, 40.9], [118.6, 40.8], [120.0, 42.0],
-	[121.6, 41.6], [121.2, 40.7], [120.6, 39.6], [120.3, 38.2], [123.2, 37.6], [123.4, 34.5], [122.8, 30.5], [121.6, 27.3],
-	[120.1, 24.8], [117.8, 22.6], [114.5, 21.4], [111.8, 20.6], [111.6, 18.0], [108.4, 17.6], [106.4, 17.2], [105.0, 18.8], [104.6, 20.8], [105.6, 21.8], [106.8, 22.3],
-	[105.6, 23.2], [104.1, 24.4], [103.0, 26.0], [102.3, 27.8], [102.1, 29.6], [102.6, 31.3], [103.3, 32.8], [102.8, 34.5],
-	[101.4, 35.9], [100.6, 37.0], [99.6, 38.4], [97.8, 39.2], [95.6, 39.6], [93.5, 39.9]
-];
+const TANG_PROPER: LonLat[] = DATA?.tangProper ?? [];
 
 export type CosmosClip = {
 	/** Which standing polities it cuts: by data name, or a whole region. */
@@ -2278,108 +1602,7 @@ export const TANG_PROTECTORATES: {
 	id: string;
 	ring: LonLat[];
 	spans: [number, number][];
-}[] = [
-	{
-		id: 'xi',
-		spans: [[640, 790]],
-		ring: [
-			[86.2, 43.4], [89.6, 43.6], [93.8, 43.2], [94.4, 41.6], [91.2, 41.2], [87.4, 41.0], [85.4, 41.8]
-		]
-	},
-	{
-		id: 'anxi',
-		spans: [
-			[648, 657]
-		],
-		ring: [
-			[79.6, 42.8], [84.0, 43.4], [89.0, 43.6], [94.2, 43.0], [94.4, 41.2], [88.0, 40.4], [82.0, 40.6], [79.2, 41.4]
-		]
-	},
-	{
-		id: 'anxi-four',
-		spans: [
-			[658, 670],
-			[692, 790]
-		],
-		ring: [
-			[73.8, 39.6], [75.4, 41.4], [79.0, 42.0], [83.0, 42.8], [87.0, 43.2], [90.2, 42.8], [93.2, 42.2],
-			[94.0, 40.8], [93.0, 38.8], [89.6, 37.0], [85.4, 36.4], [80.8, 36.6], [77.4, 37.4], [75.2, 38.4]
-		]
-	},
-	{
-		id: 'kunling',
-		spans: [[658, 662]],
-		ring: [
-			[76.0, 46.8], [80.0, 48.2], [86.0, 48.4], [90.0, 46.8], [90.5, 44.2], [86.0, 42.8], [80.0, 42.6], [75.5, 43.6]
-		]
-	},
-	{
-		id: 'mengchi',
-		spans: [[657, 667]],
-		ring: [
-			[60.0, 46.4], [66.0, 47.2], [72.0, 46.6], [76.0, 44.8], [75.5, 42.6], [70.0, 42.0], [64.0, 42.4], [59.5, 43.8]
-		]
-	},
-	{
-		id: 'anxi-west',
-		spans: [[661, 665]],
-		ring: [
-			[73.6, 40.6], [71.0, 42.2], [66.0, 42.4], [61.0, 41.6], [60.0, 39.4], [63.0, 37.2], [67.5, 36.6], [71.5, 36.8], [74.2, 38.4]
-		]
-	},
-	{
-		id: 'beiting',
-		spans: [[702, 790]],
-		ring: [
-			[74.5, 46.4], [80.0, 48.4], [86.0, 48.6], [92.0, 47.0], [95.5, 44.6], [94.0, 42.6], [88.0, 42.4], [82.0, 42.8], [76.0, 43.6]
-		]
-	},
-	{
-		id: 'anbei',
-		spans: [[647, 682]],
-		ring: [
-			[90.0, 46.2], [94.0, 50.0], [100.0, 53.2], [106.0, 54.6], [112.0, 54.2], [118.0, 51.6],
-			[121.0, 48.2], [119.0, 45.2], [112.0, 43.8], [104.0, 43.4], [96.0, 43.8], [91.0, 44.8]
-		]
-	},
-	{
-		id: 'chanyu',
-		spans: [[663, 698]],
-		ring: [
-			[106.2, 42.4], [109.0, 42.8], [113.2, 42.4], [114.6, 41.2], [112.0, 39.6], [108.2, 39.2], [106.0, 40.4]
-		]
-	},
-	{
-		id: 'dongyi',
-		spans: [[649, 660]],
-		ring: [
-			[117.2, 44.0], [120.4, 44.6], [123.0, 43.6], [122.2, 42.0], [119.4, 41.4], [116.8, 42.2]
-		]
-	},
-	{
-		id: 'andong',
-		spans: [[668, 676]],
-		ring: [
-			[120.2, 43.4], [124.0, 44.0], [128.2, 43.0], [130.2, 41.4], [128.4, 39.4], [125.6, 38.7], [123.2, 39.4], [121.2, 40.8], [119.8, 42.2]
-		]
-	},
-	{
-		/** The Red River delta and the coast south of it: Jiaozhou, renamed the Protectorate to Pacify the South in 679. */
-		id: 'annam',
-		spans: [[679, 866]],
-		ring: [
-			[102.8, 21.6], [104.0, 23.0], [105.6, 22.9], [106.8, 22.5], [108.0, 21.5], [107.2, 20.2], [106.4, 18.6], [106.0, 17.4],
-			[105.2, 17.2], [104.4, 18.2], [103.6, 19.6], [103.0, 20.6]
-		]
-	},
-	{
-		id: 'andong-liaodong',
-		spans: [[676, 756]],
-		ring: [
-			[119.2, 42.6], [122.8, 43.0], [124.4, 41.6], [123.0, 40.2], [120.2, 40.4], [118.8, 41.6]
-		]
-	}
-];
+}[] = DATA?.protectorates ?? [];
 
 export function tangProtectorates(year: number): (typeof TANG_PROTECTORATES)[number][] {
 	return TANG_PROTECTORATES.filter((p) => p.spans.some(([a, b]) => a <= year && year <= b));
@@ -2397,17 +1620,10 @@ export function sheetRing(ring: LonLat[]): Pt[] {
 /* —————————————— the gold line round Samhan —————————————— */
 
 /** The sheet's polities that are Samhan (Balhae and the West's commanderies are not). */
-export const SAMHAN_POLITIES: ReadonlySet<string> = new Set([
-	'gojoseon', 'jin', 'buyeo', 'jolbon', 'dongbuyeo', 'galsa', 'goguryeo', 'baekje', 'silla', 'gaya',
-	'mahan', 'jinhan', 'byeonhan', 'okjeo', 'dongye', 'tamla', 'usan'
-]);
+export const SAMHAN_POLITIES: ReadonlySet<string> = new Set<string>(DATA?.samhanPolities ?? []);
 
 /** Islands always inside the line, whoever holds them that year; `r` is the least they draw as, in sheet units. */
-export const SAMHAN_ISLES: { id: string; han: string; en: string; ko: string; at: LonLat; r: number }[] = [
-	{ id: 'tamla', han: '耽羅', en: 'Tamla', ko: '탐라', at: TAMLA_AT, r: 3 },
-	{ id: 'usan', han: '鬱陵島', en: 'Ulleungdo', ko: '울릉도', at: [130.87, 37.5], r: 1.6 },
-	{ id: 'dokdo', han: '獨島', en: 'Dokdo', ko: '독도', at: [131.87, 37.24], r: 0.9 }
-];
+export const SAMHAN_ISLES: { id: string; han: string; en: string; ko: string; at: LonLat; r: number }[] = DATA?.isles ?? [];
 
 /** The line's gap off the coast and its width, in sheet units, per scope: wider the farther out. */
 export const SAMHAN_LINE: Record<Exclude<CosmosScope, 'samhan'>, { gap: number; width: number }> = {

@@ -1,5 +1,5 @@
 /**
- * Bakes the frontiers between neighbouring border sites to the ground (→ src/lib/data/border-curves.json).
+ * Bakes the frontiers between neighbouring border sites to the ground (→ the world's map/baked/border-curves.json).
  *
  * The straight Voronoi side between two fortresses is the line equally far from both as the crow
  * flies. Real frontiers ran where the way from each was equally hard: along watersheds, over the
@@ -14,7 +14,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'vitest';
 import { borderGeometry, project } from '../src/lib/borders';
 import { MAP_TERRAIN } from '../src/lib/mapTerrain';
-import rivers from '../src/lib/data/rivers-ne.json' with { type: 'json' };
+import rivers from '$world/map/baked/rivers';
+import { save } from './world.mjs';
 
 type Pt = [number, number];
 
@@ -198,6 +199,6 @@ test('bake border curves', () => {
 		const flip = ids[i] > ids[j];
 		out[key] = flip ? { a: [r1(b[0]), r1(b[1])], b: [r1(a[0]), r1(a[1])], p: p.reverse() } : { a: [r1(a[0]), r1(a[1])], b: [r1(b[0]), r1(b[1])], p };
 	}
-	writeFileSync('src/lib/data/border-curves.json', JSON.stringify(out));
+	save('map/baked/border-curves', out);
 	console.log('sides baked', Object.keys(out).length, 'of', sides.length);
 }, 600000);

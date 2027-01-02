@@ -8,15 +8,18 @@
  *   Korean polities stay with the hand-dated sites in borders.ts.
  * - static/map-outer-land.svg: Natural Earth land, white on transparent, in MAP_OUTER,
  *   the luminance mask that clips those polities to the coast.
- * - src/lib/data/rivers-ne.json: Natural Earth 1:10m centerlines for the rivers the
+ * - the world's map/baked/rivers.json: Natural Earth 1:10m centerlines for the rivers the
  *   book names (lon/lat, source → mouth), plus the great rivers beyond the sheet.
  *
  *   node scripts/build-world-layer.mjs [path/to/marble]
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { feature } from 'topojson-client';
-import { MAP_OUTER } from '../src/lib/places.ts';
-import { YEAR_MAX, YEAR_MIN, project } from '../src/lib/borders.ts';
+import './world-modules.mjs';
+import { save } from './world.mjs';
+
+const { MAP_OUTER } = await import('../src/lib/places.ts');
+const { YEAR_MAX, YEAR_MIN, project } = await import('../src/lib/borders.ts');
 
 const MARBLE = process.argv[2] ?? '../marble';
 const DATA = `${MARBLE}/static/data`;
@@ -177,8 +180,8 @@ if (existsSync(NE_RIVERS)) {
 	const outer = OUTER.flatMap((nm) =>
 		lines(nm).map((l) => l.map(clampProject).map(([px, py]) => [+fmt(px), +fmt(py)]))
 	);
-	writeFileSync('src/lib/data/rivers-ne.json', JSON.stringify({ book, outer }));
-	console.log(`rivers-ne.json: ${Object.keys(book).join(', ')} + ${outer.length} outer lines`);
+	save('map/baked/rivers', { book, outer });
+	console.log(`rivers.json: ${Object.keys(book).join(', ')} + ${outer.length} outer lines`);
 } else {
 	console.log(`skipped rivers: ${NE_RIVERS} missing`);
 }

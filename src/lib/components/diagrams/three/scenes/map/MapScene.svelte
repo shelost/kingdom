@@ -64,7 +64,7 @@
 	import MapForest from './MapForest.svelte';
 	import { WOODS } from '$lib/woods';
 	import PeakGlow from './PeakGlow.svelte';
-	import MODERN from '$lib/data/modern-map.json';
+	import TODAY from '$world/map/baked/modern-map';
 	import { FORT_IDS, FORT_RANK, PASSES, PLACE_GEO, PORT_IDS, ROUTE_TINT, ROUTE_TRAFFIC, SHIP_SAIL, STRATEGIC_PLACE_IDS, SUB_SITE_IDS, TRADE_ROUTES, WESTERN_WALL } from '$lib/mapFeatures';
 	import MapMinis from './MapMinis.svelte';
 	import MapForts from './MapForts.svelte';
@@ -88,6 +88,10 @@
 	import CosmosSky from './CosmosSky.svelte';
 	import RoadThread from './RoadThread.svelte';
 	import StageSites from './StageSites.svelte';
+
+	/** Today's borders, countries and cities over the old map. */
+	type Spot = { id: string; en: string; ko: string; at: [number, number] };
+	const MODERN = (TODAY ?? { borders: [], countries: [], cities: [] }) as { borders: [number, number][][]; countries: Spot[]; cities: (Spot & { rank: number })[] };
 
 	let {
 		year,
@@ -1997,7 +2001,7 @@
 	const modernLines = $derived.by(() => {
 		if (!modernOn) return [];
 		void closeOn;
-		return (MODERN.borders as [number, number][][]).map((l) => alongGround(l, fitWidth * 0.0014, true));
+		return MODERN.borders.map((l) => alongGround(l, fitWidth * 0.0014, true));
 	});
 	const modernNames = $derived.by(() => {
 		if (!modernOn) return { countries: [], cities: [] };

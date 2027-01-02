@@ -375,7 +375,7 @@ export type Block = PanelNote &
 			note?: string;
 			sides: { name: string; color: string; units: { label: string; sub?: string }[] }[];
 	  }
-	// A battle map from `data/battles/<battle>.json` (one dot = 1,000 men). In the script it
+	// A battle map from the world's `map/battles/<battle>.json` (one dot = 1,000 men). In the script it
 	// plays one `phase` as a scene; `full` is the whole battle, with controls, at the episode's end.
 	| { kind: 'battle'; battle: string; phase?: string; full?: boolean }
 	// The lesson a told story leaves behind — set apart, the way the islanders say it.
