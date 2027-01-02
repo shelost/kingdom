@@ -14,7 +14,6 @@ export const amo: Outline = {
 	ko: '아모',
 	hanja: '某',
 	shelf: 'Amo',
-	badge: 'Goryeo under the Yuan',
 	tagline: 'A horse hand from Tamna whose name means “anyone”, told by the interpreter who sold him',
 	era: 'Goryeo under the Yuan',
 	years: '1271–1301',
