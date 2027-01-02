@@ -13,7 +13,7 @@ Three things hold it now:
 
 - **Navigation preload** in `src/service-worker.ts`: the browser makes the page request itself, so the cookie is renewed on every visit. Never go back to a bare `fetch(request)` for pages.
 - **A second try without the cookie** when a file of ours is missing, which asks the live deploy.
-- **A short script in `src/app.html`**, for browsers that still run the older worker. They cannot fetch the new one, because that request is tied to the old deploy as well. When the page's code or styles fail to load, it drops the worker and reloads, once in ten minutes at most.
+- **A short script in `src/app.html`**, for browsers that still run the older worker. They cannot fetch the new one, because that request is tied to the old deploy as well. When the page's code or styles fail to load, it drops the worker and loads the page again, once in ten minutes at most. The second load carries `?fresh=` and is tidied away at once: a plain reload comes back 304 (unchanged), and a 304 does not renew the cookie.
 
 ## Checking a live page
 

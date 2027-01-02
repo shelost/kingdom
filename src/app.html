@@ -28,9 +28,14 @@
 			if (navigator.userAgent.indexOf('KingForAllApp') !== -1)
 				document.documentElement.classList.add('native-app');
 			/* A returning browser whose older service worker still hands it the last deploy's files
-			   cannot load this page's code or styles. Drop that worker and load once more.
-			   docs/brain/working/stale-deploys.md */
+			   cannot load this page's code or styles. Drop that worker and load once more, at an
+			   address the browser holds no copy of: an unchanged page (304) does not renew the
+			   deploy cookie. docs/brain/working/stale-deploys.md */
 			(function () {
+				if (/[?&]fresh=\d+/.test(location.search)) {
+					var kept = location.search.replace(/([?&])fresh=\d+&?/, '$1').replace(/[?&]$/, '');
+					history.replaceState(history.state, '', location.pathname + kept + location.hash);
+				}
 				var sw = navigator.serviceWorker;
 				if (!sw || !sw.controller) return;
 				var done = false;
@@ -38,8 +43,8 @@
 					if (done || navigator.onLine === false) return;
 					done = true;
 					try {
-						if (Date.now() - Number(sessionStorage.getItem('kingdom:healed') || 0) < 600000) return;
-						sessionStorage.setItem('kingdom:healed', String(Date.now()));
+						if (Date.now() - Number(sessionStorage.getItem('kingdom:fresh') || 0) < 600000) return;
+						sessionStorage.setItem('kingdom:fresh', String(Date.now()));
 					} catch (_) {
 						return;
 					}
@@ -48,7 +53,8 @@
 							return reg && reg.unregister();
 						})
 						.then(function () {
-							location.reload();
+							var q = location.search;
+							location.replace(location.pathname + q + (q ? '&' : '?') + 'fresh=' + Date.now() + location.hash);
 						});
 				}
 				addEventListener(
