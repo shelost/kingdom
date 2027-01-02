@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { browser } from '$app/environment';
 	import { resolve } from '$app/paths';
+	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import Lifespan from '$lib/components/Lifespan.svelte';
 	import { ordinalSuffix } from '$lib/names';
@@ -132,6 +133,8 @@
 	import { effectsOnPerson } from '$lib/episodeArcs';
 	import StagePreview from './stage/StagePreview.svelte';
 	import WikiNear from './WikiNear.svelte';
+	import WikiSource from './WikiSource.svelte';
+	import { MD_QUERY } from '$lib/wikiRaw';
 	import GodIdCard from './GodIdCard.svelte';
 	import { GOD_DEPARTMENTS, GRADE_TITLES, godCardOf, tierOfGrade } from '$lib/godRanks';
 	import { placeView, placeYear, stageSiteOf } from '$lib/stage/placeStage';
@@ -161,6 +164,25 @@
 		onCollapse?: () => void;
 		onScrollEl?: (el: HTMLElement | null) => void;
 	} = $props();
+
+	/**
+	 * The panel turned over to the entry's own markdown file. It stays turned while the reader goes from entry to
+	 * entry, and `?md=1` keeps it in the address wherever the address already names the entry.
+	 */
+	let raw = $state((browser ? new URLSearchParams(location.search) : page.url.searchParams).get(MD_QUERY) === '1');
+	function turn() {
+		raw = !raw;
+		const url = new URL(location.href);
+		if (url.searchParams.get('id') !== entry.id) return;
+		if (raw) url.searchParams.set(MD_QUERY, '1');
+		else url.searchParams.delete(MD_QUERY);
+		try {
+			// eslint-disable-next-line svelte/no-navigation-without-resolve -- the address this page is already at
+			replaceState(url, page.state);
+		} catch {
+			/* the router is not up yet: the panel still turns */
+		}
+	}
 
 	/** The bar gets its hairline only once the page has scrolled under it. */
 	let scrolled = $state(false);
@@ -253,6 +275,9 @@
 		entry.conceptKind === 'belief' ? beliefRostersOf(entry) : []
 	);
 	let royalKo = $derived(royal?.korean);
+	/** The line under the name is often the entry's own quote, which already stands above it. */
+	const bare = (t: string) => t.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+	let saidAlready = $derived(!!entry.quote && !!entry.tagline && bare(entry.quote).includes(bare(entry.tagline)));
 	let royalHanja = $derived(royal?.hanja);
 	let isBond = $derived(entry.entity === 'relationship');
 	let isPlace = $derived(entry.entity === 'place');
@@ -601,15 +626,30 @@
 			<span class="apps" title="Appearances in the chronicle">{apps}</span>
 		{/if}
 		<div class="bar-actions">
+			<button
+				type="button"
+				class="text-btn raw-btn"
+				aria-pressed={raw}
+				title={raw ? (koMode ? '항목으로 돌아가기' : 'Back to the entry') : koMode ? '마크다운 파일 그대로 보기' : 'Read the raw md file'}
+				onclick={turn}
+			>
+				{#if raw}
+					<span class="material-symbols-outlined" aria-hidden="true">article</span>
+					<span class="word">{koMode ? '항목' : 'Page'}</span>
+				{:else}
+					<span class="material-symbols-outlined" aria-hidden="true">markdown</span>
+					<span class="word">{koMode ? '원본' : 'Raw'}</span>
+				{/if}
+			</button>
 			{#if expanded}
 				<button type="button" class="text-btn" onclick={() => onCollapse?.()}>
 					<span class="material-symbols-outlined" aria-hidden="true">close_fullscreen</span>
-					Peek
+					<span class="word">Peek</span>
 				</button>
 			{:else}
 				<button type="button" class="text-btn expand" onclick={() => onExpand?.()}>
 					<span class="material-symbols-outlined" aria-hidden="true">open_in_full</span>
-					Expand
+					<span class="word">Expand</span>
 				</button>
 			{/if}
 			<a class="text-btn" href={resolve('/read')} title="Back to the chronicle">Chronicle</a>
@@ -617,6 +657,9 @@
 	</header>
 
 	<div class="detail-scroll" {@attach bindScroll}>
+		{#if raw}
+			<WikiSource id={entry.id} {onOpen} />
+		{:else}
 		{#key entry.id}
 		<div class="body" class:split={expanded}>
 		<div class="info">
@@ -862,7 +905,7 @@
 		{#if isSlogan}
 			<p class="phrase-mark">{ui('Parody · a slogan of our own age in seventh-century dress. Nobody is recorded saying it.')}</p>
 		{/if}
-		{#if entry.tagline}
+		{#if entry.tagline && !saidAlready}
 			<p class="tagline"><WikiText text={entry.tagline} selfId={entry.id} {onOpen} /></p>
 		{/if}
 
@@ -2460,6 +2503,7 @@
 		</div><!-- text -->
 		</div><!-- body -->
 		{/key}
+		{/if}
 	</div>
 </article>
 
@@ -2480,6 +2524,7 @@
 		background: var(--panel);
 		&.expanded {
 			--column-pad: max(2rem, calc((100% - var(--script-measure)) / 2));
+			--source-ground: var(--bg);
 			background: var(--bg);
 		}
 	}
@@ -2579,6 +2624,12 @@
 		letter-spacing: 0.04em;
 	}
 
+	@media (max-width: 30rem) {
+		.apps {
+			display: none;
+		}
+	}
+
 	.bar-actions {
 		margin-left: auto;
 		display: flex;
@@ -2604,6 +2655,23 @@
 		transition: color 180ms var(--ease), background 180ms var(--ease);
 		& .material-symbols-outlined {
 			font-size: 1rem;
+		}
+		/* On a phone the bar keeps the pictures and says the words only to a screen reader. */
+		@media (max-width: 30rem) {
+			&:has(.word) {
+				padding-inline: 0.55rem;
+			}
+			& .material-symbols-outlined {
+				font-size: 1.2rem;
+			}
+			& .word {
+				position: absolute;
+				width: 1px;
+				height: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
 		}
 		&:hover, &.expand:hover {
 			color: var(--fg-strong);

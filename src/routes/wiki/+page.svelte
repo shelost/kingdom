@@ -132,6 +132,7 @@
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import { storyImg } from '$lib/img';
 	import { cardLight } from '$lib/cardLight';
+	import { MD_QUERY } from '$lib/wikiRaw';
 	import GodIdCard from '$lib/components/GodIdCard.svelte';
 	import { godCardOf } from '$lib/godRanks';
 	import { ui } from '$lib/uiLang';
@@ -698,6 +699,8 @@
 		if (q.trim()) params.set(PARAM.q, q.trim());
 		if (id) params.set(PARAM.id, id);
 		if (id && expanded) params.set(PARAM.full, '1');
+		/* The entry turned over to its md file (WikiDetail) stays turned from one entry to the next. */
+		if (id && browser && new URL(location.href).searchParams.get(MD_QUERY) === '1') params.set(MD_QUERY, '1');
 		if (editUi.enabled) params.set(EDIT_QUERY, 'true');
 		return params.toString();
 	}
