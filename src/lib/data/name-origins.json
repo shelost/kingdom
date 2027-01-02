@@ -6,9 +6,2078 @@
 		"source": "Lee Ki-dong, Silla Sahakbo 13 (2008)",
 		"sourceKo": "이기동, 『신라사학보』 13 (2008)"
 	},
+	"hyukgose": {
+		"en": "The Yusa also writes him 弗矩內 and explains it: “to rule the world with light”. Park comes from pak, a gourd, the shape of the egg he was born from.",
+		"ko": "『삼국유사』는 불구내(弗矩內)라고도 적고 ‘빛으로 세상을 다스린다’로 푼다. 성은 박처럼 생긴 알에서 나왔다 하여 박.",
+		"truth": "record",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"alyoung": {
+		"en": "She is named after the well where she was found, Alyoung.",
+		"ko": "태어난 우물 알영(閼英)의 이름을 그대로 땄다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"talhae": {
+		"en": "脫 “take off” and 解 “open”: he came out of an egg, in a chest someone opened. Suk 昔 is the magpie 鵲 with the bird left out.",
+		"ko": "궤를 풀고(解) 알을 벗고(脫) 나왔다 하여 탈해. 성은 까치 작(鵲)에서 새 조(鳥)를 떼어 석(昔).",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"alji": {
+		"en": "Alji was the native word for a small child. Kim, “gold”, is for the gold chest he was found in.",
+		"ko": "알지는 우리말로 어린아이를 이르던 말. 금궤에서 나왔다 하여 성은 김(金).",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"hogong": {
+		"en": "瓠 is a gourd. He crossed the sea with one tied at his waist, and people called him Lord Gourd.",
+		"ko": "호(瓠)는 박. 허리에 박을 차고 바다를 건너와서 호공이라 불렀다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"namhae": {
+		"en": "What Namhae meant is not recorded. His title, Chachaung, was the native word for a shaman, says Kim Daemun.",
+		"ko": "남해의 뜻은 전하지 않는다. 칭호 차차웅은 무당을 이르던 우리말이라고 김대문이 풀었다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"aejin": {
+		"en": "Ajin is the shore where she lived and found the chest. What Uiseon meant is not recorded.",
+		"ko": "아진은 궤를 건진 바닷가 아진포. 의선의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"jumong": {
+		"en": "In the speech of Buyeo a good archer was called jumong, and that became his name.",
+		"ko": "부여말로 활 잘 쏘는 이를 주몽이라 했고, 그것이 이름이 되었다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"geumwa": {
+		"en": "金蛙 is “golden frog”. He was found under a stone, a golden child in the shape of a frog.",
+		"ko": "금와(金蛙)는 금빛 개구리. 돌 밑에서 개구리 모양의 금빛 아이로 발견되었다.",
+		"truth": "legend",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"hodong": {
+		"en": "好童 is “fine boy”. He was so handsome that his father, who loved him, gave him the name.",
+		"ko": "호동(好童)은 ‘고운 아이’. 얼굴이 아름다워 왕이 몹시 사랑하여 지은 이름이다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"yushin": {
+		"en": "His father dreamed of him on a 庚辰 night. 庚 looks like 庾 and 辰 sounds like 信, and an old sage was named Yu Xin 庾信.",
+		"ko": "아버지가 경진(庚辰)일 밤에 태몽을 꾸었다. 경(庚)은 유(庾)와 닮고 진(辰)은 신(信)과 소리가 비슷하며, 옛 현인 유신(庾信)도 있었다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"jukjuk": {
+		"en": "Bamboo, twice. His father named him so that he would not wither in the cold, and might break but never bend.",
+		"ko": "대 죽(竹)을 두 번 썼다. 추위에도 시들지 말고, 꺾일지언정 굽히지 말라고 아버지가 지은 이름이다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"jukji": {
+		"en": "Named for the pass called Jukji, “Bamboo Ridge”. His father met a hermit there, and dreamed of him the night the boy was conceived.",
+		"ko": "대나무 고개 죽지령에서 땄다. 아버지가 고갯길에서 만난 거사를 꿈에 보고 얻은 아들이다.",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"wonhyo": {
+		"en": "元 “first” and 曉 “dawn”. He chose it himself, for the first light of the Buddha’s day; people called him Dawn in native speech.",
+		"ko": "원(元)은 ‘처음’, 효(曉)는 ‘새벽’. 부처의 해를 처음 빛낸다는 뜻으로 스스로 지었고, 사람들은 우리말로 새벽이라 불렀다.",
+		"truth": "record",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"yoseok": {
+		"en": "Yoseok, 瑤石 “jade stone”, is the name of her palace. Her own name is not recorded.",
+		"ko": "요석(瑤石)은 공주가 살던 궁의 이름. 본명은 전하지 않는다.",
+		"truth": "record",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"geodeuk": {
+		"en": "車 was read “suri”. Traveling in disguise, he gave his name as Dano, because the Dano feast was called 車衣, “suri”.",
+		"ko": "차(車)는 ‘수리’로 읽었다. 몰래 다닐 때 이름을 단오라 했는데, 단오를 우리말로 수리(車衣)라 했기 때문이다.",
+		"truth": "record",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"dohwa": {
+		"en": "桃花 is “peach blossom”. She was so lovely that people called her that. Her own name is not recorded.",
+		"ko": "도화(桃花)는 복숭아꽃. 얼굴이 고와 사람들이 그렇게 불렀다. 본명은 전하지 않는다.",
+		"truth": "record",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"chisul": {
+		"en": "Named for Chisul Pass, the ridge where she waited for her husband. Her own name is not recorded.",
+		"ko": "남편을 기다리던 고개 치술령에서 온 이름. 본명은 전하지 않는다.",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"suro": {
+		"en": "首露 is “first to appear”: he hatched before the other five eggs. Kim, “gold”, is for the golden eggs.",
+		"ko": "수로(首露)는 ‘처음 나타났다’는 뜻. 여섯 알 가운데 먼저 나왔다. 금빛 알에서 나와 성은 김(金).",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"kingmu": {
+		"en": "His birth name 璋 is a jade tablet. As a boy he dug yams for a living, so people called him Seodong, “yam boy”.",
+		"ko": "본명 장(璋)은 옥으로 만든 홀. 어려서 마를 캐어 팔아 사람들이 서동, 곧 ‘마 캐는 아이’라 불렀다.",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"jangsu": {
+		"en": "長壽 is “long life”. He died at ninety-eight, and the title says so.",
+		"ko": "장수(長壽)는 ‘오래 살다’. 아흔여덟에 세상을 떠나 그렇게 불렀다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"gwanggaeto": {
+		"en": "His title says what he did: 廣開土, “broad opener of lands”. His own name was Damduk.",
+		"ko": "광개토(廣開土)는 ‘땅을 널리 열다’. 한 일이 그대로 칭호가 되었다. 본명은 담덕.",
+		"truth": "record",
+		"source": "Stele of King Gwanggaeto, 414",
+		"sourceKo": "광개토왕릉비 (414)"
+	},
+	"suchun": {
+		"en": "Goguryeo named its dead kings for where they lay. He was buried at 西川, “west river”.",
+		"ko": "고구려는 묻힌 땅으로 왕호를 지었다. 서천(西川), 곧 ‘서쪽 내’에 묻혔다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"micheon": {
+		"en": "Goguryeo named its dead kings for where they lay. He was buried at 美川, “fair river”.",
+		"ko": "고구려는 묻힌 땅으로 왕호를 지었다. 미천(美川), 곧 ‘고운 내’에 묻혔다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"bongsang": {
+		"en": "Goguryeo named its dead kings for where they lay. He was buried at 烽山, “Beacon Hill”.",
+		"ko": "고구려는 묻힌 땅으로 왕호를 지었다. 봉산(烽山), 곧 ‘봉화 산’에 묻혔다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"gogugwon": {
+		"en": "Goguryeo named its dead kings for where they lay. He was buried at 故國原, “field of the old capital”.",
+		"ko": "고구려는 묻힌 땅으로 왕호를 지었다. 고국원(故國原), 곧 ‘옛 도읍의 들’에 묻혔다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"bojang": {
+		"en": "He lost the country, so he was given no title after death. Bojang, 寶藏 “treasure store”, is the name he had in life.",
+		"ko": "나라를 잃어 시호가 없다. 보장(寶藏)은 살아서 쓰던 이름이고, 글자로는 ‘보배 곳간’이다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"galsa": {
+		"en": "Named for the river Galsa. He settled on its bank and made himself king there.",
+		"ko": "갈사수라는 물 이름에서 왔다. 그 물가에 나라를 세우고 왕이 되었다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"narim": {
+		"en": "She is the goddess of Mount Narim and carries its name. The three guardians tell Kim Yushin so themselves.",
+		"ko": "나림산의 신이라 산 이름(奈林)을 그대로 쓴다. 세 호국신이 김유신에게 직접 밝힌 이름이다.",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"hyulle": {
+		"en": "She is the goddess of Mount Hyullé and carries its name. The three guardians tell Kim Yushin so themselves.",
+		"ko": "혈례산의 신이라 산 이름(穴禮)을 그대로 쓴다. 세 호국신이 김유신에게 직접 밝힌 이름이다.",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"golhwa": {
+		"en": "She is the goddess of Mount Golhwa and carries its name. The three guardians tell Kim Yushin so themselves.",
+		"ko": "골화산의 신이라 산 이름(骨火)을 그대로 쓴다. 세 호국신이 김유신에게 직접 밝힌 이름이다.",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"ungnyeo": {
+		"en": "熊女 is “bear woman”. She was a bear, and became a woman after twenty-one days of garlic and mugwort in the dark.",
+		"ko": "웅녀(熊女)는 ‘곰 여자’. 곰이 어둠 속에서 쑥과 마늘로 스무하루를 견디고 사람이 되었다.",
+		"truth": "legend",
+		"source": "Samguk Yusa",
+		"sourceKo": "『삼국유사』"
+	},
+	"sobi": {
+		"en": "Sobi, 小妃, is “junior queen”, a rank. Her own name is not recorded.",
+		"ko": "소비(小妃)는 작은 왕비라는 자리 이름. 본명은 전하지 않는다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"ladyye": {
+		"en": "The record gives only her family, Ye 禮.",
+		"ko": "기록에는 예(禮)라는 성만 남아 있다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"pyeonggang": {
+		"en": "Her own name is not recorded. Pyeonggang is her father, King Pyeonggang of Goguryeo.",
+		"ko": "본명은 전하지 않는다. 평강은 아버지 평강왕의 이름이다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"nakrangso": {
+		"en": "Her own name is not recorded. Nakrang is her father’s country.",
+		"ko": "본명은 전하지 않는다. 낙랑은 아버지가 다스리던 나라 이름이다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"queenwon": {
+		"en": "Won, 元妃, is “first queen”, a rank. Her own name is not recorded.",
+		"ko": "원비(元妃)는 첫째 왕비라는 자리 이름. 본명은 전하지 않는다.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"ondal": {
+		"en": "溫達 only spells the sound, and its meaning is not recorded. In the street they called him Fool Ondal.",
+		"ko": "온달(溫達)은 소리만 적은 글자이고 뜻은 전하지 않는다. 거리에서는 바보 온달이라 불렀다.",
+		"truth": "unknown"
+	},
+	"sangji": {
+		"en": "Heukchi, 黑齒 “black teeth”, was the land his family held. They were Buyeo royalty until it became their name.",
+		"ko": "흑치(黑齒)는 ‘검은 이’. 본래 부여씨였으나 흑치 땅에 봉해져 땅 이름을 성으로 삼았다.",
+		"truth": "record",
+		"source": "Epitaph of Heukchi Sangji",
+		"sourceKo": "흑치상지 묘지명"
+	},
+	"kyunhwon": {
+		"en": "He was born a Lee and later took the surname Kyun 甄. 萱 is the daylily.",
+		"ko": "본래 이씨였으나 나중에 견(甄)을 성으로 삼았다. 훤(萱)은 원추리.",
+		"truth": "record",
+		"source": "Samguk Sagi",
+		"sourceKo": "『삼국사기』"
+	},
+	"wanggun": {
+		"en": "王 “king” and 建 “build”. The monk Dosun told his father to give him the name.",
+		"ko": "왕(王)은 ‘임금’, 건(建)은 ‘세우다’. 도선이 아버지에게 이렇게 지으라 일렀다고 한다.",
+		"truth": "legend",
+		"source": "Goryeosa",
+		"sourceKo": "『고려사』"
+	},
+	"choejeu": {
+		"en": "He changed 濟宣 to 濟愚, “to save the foolish”, when he set out to seek the Way.",
+		"ko": "제선(濟宣)을 제우(濟愚), 곧 ‘어리석은 이를 건지다’로 고쳐 도를 구하는 결심을 보였다.",
+		"truth": "record",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"sona": {
+		"en": "Sona is “iron stream” in native speech: the record writes it by sound, 素那, and by meaning, 金川.",
+		"ko": "소나는 우리말로 ‘쇠내’. 소리로 素那, 뜻으로 金川이라 적었다.",
+		"truth": "reading",
+		"source": "Lee Ki-mun, Saegugeo Saenghwal 11-3 (2001)",
+		"sourceKo": "이기문, 『새국어생활』 11-3 (2001)"
+	},
+	"sam": {
+		"en": "He was the minister, 相, of a place called Nigye. Sam is all the record keeps of his own name.",
+		"ko": "니계 땅의 상(相)이었다. 본인 이름은 삼(參) 한 글자만 전한다.",
+		"truth": "record",
+		"source": "Records of the Grand Historian",
+		"sourceKo": "『사기』"
+	},
+	"yeoksa": {
+		"en": "力士 is “strongman”. Zhang Liang found him through the Lord of Changhae, 滄海, “the blue sea”. His own name is not recorded.",
+		"ko": "역사(力士)는 ‘힘센 장사’. 장량이 창해군(滄海君)을 만나 얻은 사람이고, 본명은 전하지 않는다.",
+		"truth": "record",
+		"source": "Records of the Grand Historian",
+		"sourceKo": "『사기』"
+	},
+	"yangmanchun": {
+		"en": "The old histories say his name was lost. “Yang Manchun” first appears in a Ming novel and reached Joseon about the time of the Imjin War.",
+		"ko": "옛 사서는 이름이 전하지 않는다고 적었다. ‘양만춘’은 명나라 소설에 처음 보이고, 임진왜란 무렵 조선에 알려졌다.",
+		"truth": "late",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"sobuldori": {
+		"en": "Dori, 都利, is an old word for a lord; it survives as the -dori in boys’ names. Sobul, 蘇伐, spells a sound.",
+		"ko": "도리(都利)는 어른을 높이던 옛말로, 사내 이름의 ‘돌이’로 이어졌다. 소벌(蘇伐)은 소리를 적은 것이다.",
+		"truth": "reading",
+		"source": "Do Su-hui, Saegugeo Saenghwal 9-4 (1999)",
+		"sourceKo": "도수희, 『새국어생활』 9-4 (1999)"
+	},
+	"yuri": {
+		"en": "Yuri is read as nuri, the native word for “world”.",
+		"ko": "유리는 세상을 뜻하는 우리말 ‘누리’로 읽는다.",
+		"truth": "reading",
+		"source": "Do Su-hui, Saegugeo Saenghwal 9-4 (1999)",
+		"sourceKo": "도수희, 『새국어생활』 9-4 (1999)"
+	},
+	"yuri_isageum": {
+		"en": "Nuri is the native word for “world”. Do takes it from the end of Hyukgosé’s name, 世.",
+		"ko": "누리는 ‘세상’이라는 우리말. 혁거세의 세(世)에서 따온 이름으로 본다.",
+		"truth": "reading",
+		"source": "Do Su-hui, Saegugeo Saenghwal 9-4 (1999)",
+		"sourceKo": "도수희, 『새국어생활』 9-4 (1999)"
+	},
+	"nulji": {
+		"en": "The nul may be a worn-down nuri, “world”, as in the names of earlier kings.",
+		"ko": "눌은 앞선 왕들의 이름에 보이는 ‘누리’, 곧 세상이 줄어든 꼴일 수 있다.",
+		"truth": "reading",
+		"source": "Do Su-hui, Saegugeo Saenghwal 9-4 (1999)",
+		"sourceKo": "도수희, 『새국어생활』 9-4 (1999)"
+	},
+	"jinji": {
+		"en": "舍輪, also 金輪, is read as the native name Soedori: soe “iron” and the boy’s-name ending dori.",
+		"ko": "사륜(舍輪), 금륜(金輪)은 우리말 이름 ‘쇠돌이’로 읽는다. 쇠에 사내 이름의 돌이를 붙인 것.",
+		"truth": "reading",
+		"source": "Do Su-hui, Saegugeo Saenghwal 9-4 (1999)",
+		"sourceKo": "도수희, 『새국어생활』 9-4 (1999)"
+	},
+	"biryu": {
+		"en": "Probably from the Biryu river, where the kingdom began.",
+		"ko": "나라가 시작된 비류수라는 물 이름에서 온 것으로 본다.",
+		"truth": "reading",
+		"source": "Do Su-hui, Saegugeo Saenghwal 9-4 (1999)",
+		"sourceKo": "도수희, 『새국어생활』 9-4 (1999)"
+	},
+	"haemosu": {
+		"en": "The surname 解, Hae, was taken because he was the son of the Lord of Heaven. What Mosu meant is not recorded.",
+		"ko": "천제의 아들이라 하여 해(解)를 성으로 삼았다고 본다. 모수의 뜻은 전하지 않는다.",
+		"truth": "reading",
+		"source": "Do Su-hui, Saegugeo Saenghwal 9-4 (1999)",
+		"sourceKo": "도수희, 『새국어생활』 9-4 (1999)"
+	},
+	"isabu": {
+		"en": "Isa is the native word for moss. The record also writes him 苔宗, “moss” by meaning.",
+		"ko": "이사는 ‘이끼’의 옛말. 기록은 이끼 태(苔)를 써서 태종(苔宗)이라고도 적는다.",
+		"truth": "reading",
+		"source": "Nam Pung-hyun, Saegugeo Saenghwal (1991)",
+		"sourceKo": "남풍현, 『새국어생활』 (1991)"
+	},
+	"geochilbu": {
+		"en": "Geochil is the native word for “rough”. The record also writes him 荒宗, “rough” by meaning.",
+		"ko": "거칠은 우리말 그대로 ‘거칠다’. 기록은 거칠 황(荒)을 써서 황종(荒宗)이라고도 적는다.",
+		"truth": "reading",
+		"source": "Lee Ki-mun, Saegugeo Saenghwal 11-3 (2001)",
+		"sourceKo": "이기문, 『새국어생활』 11-3 (2001)"
+	},
+	"gesomun": {
+		"en": "In Japan they wrote his surname iri, a Goguryeo word for deep water; 淵 “deep pool” gives the meaning. 蘇 may be soe, “iron”.",
+		"ko": "일본은 성을 ‘이리’로 적었다. 깊은 물을 뜻하는 고구려말이고, 연(淵)은 그 뜻을 쓴 글자다. 소(蘇)는 ‘쇠’로 본다.",
+		"truth": "reading",
+		"source": "Nam Pung-hyun, Saegugeo Saenghwal (1991)",
+		"sourceKo": "남풍현, 『새국어생활』 (1991)"
+	},
+	"munhee": {
+		"en": "文姬 is “lettered lady”. Her childhood name, Aji, was the native word for a child.",
+		"ko": "문희(文姬)는 ‘글 아는 아씨’. 어릴 때 이름 아지는 아이를 이르던 우리말이다.",
+		"truth": "reading",
+		"source": "Nam Pung-hyun, Saegugeo Saenghwal (1991)",
+		"sourceKo": "남풍현, 『새국어생활』 (1991)"
+	},
+	"bohee": {
+		"en": "寶姬 is “treasured lady”. Her childhood name, Ahae, is the old word for a child.",
+		"ko": "보희(寶姬)는 ‘보배로운 아씨’. 어릴 때 이름 아해는 아이의 옛말이다.",
+		"truth": "reading",
+		"source": "Nam Pung-hyun, Saegugeo Saenghwal (1991)",
+		"sourceKo": "남풍현, 『새국어생활』 (1991)"
+	},
+	"baekban": {
+		"en": "Taken from an uncle of the Buddha. His elder brother the king had the name of the Buddha’s father.",
+		"ko": "석가모니의 작은아버지 이름에서 땄다. 형 진평왕은 석가모니 아버지의 이름을 썼다.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"gukban": {
+		"en": "Taken, like his brother Baekban’s, from an uncle of the Buddha.",
+		"ko": "형 백반과 함께 석가모니의 작은아버지 이름에서 땄다.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"utae": {
+		"en": "優台 sounds the same as a Goguryeo office, 于台, which meant an elder or the head of a house.",
+		"ko": "우태(優台)는 고구려 벼슬 우태(于台)와 소리가 같다. 그 말은 집안의 어른을 뜻했다.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"munduk": {
+		"en": "文德 is “letters and virtue”. Ulchi, 乙支, may be a word for an elder, or Ul with a respectful ending; nobody is sure.",
+		"ko": "문덕(文德)은 ‘글과 덕’. 을지(乙支)는 집안 어른을 뜻한다고도, 을에 높임말 지가 붙었다고도 하나 정해지지 않았다.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"samsin": {
+		"en": "Sam was an old word for the womb; it survives in the word for the birth cord. Samsin is the god of birth.",
+		"ko": "‘삼’은 태를 이르던 옛말로 ‘삼줄’, ‘삼가르다’에 남아 있다. 삼신은 아기를 점지하는 신이다.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"bari": {
+		"en": "From bari-, an old form of “throw away”: the princess who was cast out.",
+		"ko": "‘버리다’의 옛말 ‘바리다’에서 왔다. 버려진 공주라는 뜻이다.",
+		"truth": "reading",
+		"source": "Yoon In-sun, Journal of Digital Convergence 12-3 (2014)",
+		"sourceKo": "윤인선, 『디지털융복합연구』 12-3 (2014)"
+	},
+	"dangun": {
+		"en": "Dangun is read as a priest’s title, the one who leads the rites. Wanggeom, 王儉, is a ruler’s.",
+		"ko": "단군은 제사를 이끄는 무당 임금, 왕검(王儉)은 나라를 다스리는 군장의 칭호로 본다.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"jacheongbi": {
+		"en": "Jacheong is “of her own accord”, and bi is “rain”: the goddess who calls the rain herself.",
+		"ko": "자청해서 비를 부르는 신이라는 뜻으로 푼다. 농사에는 비가 있어야 한다.",
+		"truth": "reading",
+		"source": "Academy of Korean Studies, “Segyeong Bonpuri”",
+		"sourceKo": "한국학중앙연구원, 「세경본풀이」"
+	},
+	"sara": {
+		"en": "What Hallakgungi meant is not recorded. The old Buddhist tale behind his song calls the boy Anrakguk, 安樂國, “land of bliss”.",
+		"ko": "할락궁이의 뜻은 전하지 않는다. 뿌리가 같은 불교 이야기는 아이를 안락국(安樂國)이라 부른다.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"saradoryeong": {
+		"en": "Close to King Sarasu, 沙羅樹, “sal tree”, in the old Buddhist tale behind his song.",
+		"ko": "노래와 뿌리가 같은 불교 이야기의 사라수대왕(沙羅樹大王)과 닮은 이름이다. 사라수는 나무 이름.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"wongang": {
+		"en": "Close to Lady Wonang, 鴛鴦, “mandarin ducks”, in the old Buddhist tale behind her song.",
+		"ko": "노래와 뿌리가 같은 불교 이야기의 원앙부인(鴛鴦夫人)과 닮은 이름이다. 원앙은 짝을 지키는 새.",
+		"truth": "reading",
+		"source": "Encyclopedia of Korean Culture",
+		"sourceKo": "『한국민족문화대백과사전』"
+	},
+	"sunduk": {
+		"en": "德 “virtue”. 曼 is the ending of Buddhist names such as Śrīmālā, 勝曼.",
+		"ko": "덕(德)은 ‘덕’. 만(曼)은 승만(勝曼) 같은 불교 이름에 쓰이는 글자다.",
+		"truth": "characters"
+	},
+	"jinduk": {
+		"en": "勝曼 is how Chinese sutras write Śrīmālā, a queen who taught the Buddha’s law.",
+		"ko": "승만(勝曼)은 부처의 가르침을 설한 왕비 슈리말라를 불경이 적은 이름이다.",
+		"truth": "characters"
+	},
+	"jinpyung": {
+		"en": "白淨 is how Chinese sutras write Śuddhodana, “pure white”, the Buddha’s father. His queen was called Maya.",
+		"ko": "백정(白淨)은 석가모니의 아버지 정반왕을 적은 이름으로, ‘희고 맑다’는 뜻. 왕비의 이름도 마야였다.",
+		"truth": "characters"
+	},
+	"maya": {
+		"en": "摩耶 is how the sutras write Māyā, the Buddha’s mother. Her husband had the name of his father.",
+		"ko": "마야(摩耶)는 석가모니의 어머니 이름. 남편 진평왕은 석가모니 아버지의 이름을 썼다.",
+		"truth": "characters"
+	},
+	"dongnyun": {
+		"en": "銅 “bronze”, 輪 “wheel”. In Buddhism the world’s true kings roll a wheel of gold, silver, bronze or iron.",
+		"ko": "동(銅)은 ‘구리’, 륜(輪)은 ‘바퀴’. 불교에서 세상을 다스리는 전륜왕은 금, 은, 구리, 쇠 바퀴를 굴린다.",
+		"truth": "characters"
+	},
+	"sukwon": {
+		"en": "輪 is “wheel”, the character he shares with his brothers Dongnyun and Saryun.",
+		"ko": "륜(輪)은 ‘바퀴’. 형 동륜, 사륜과 함께 쓰는 글자다.",
+		"truth": "characters"
+	},
+	"yongsu": {
+		"en": "龍樹, “dragon tree”, is how the sutras write Nāgārjuna, the great Buddhist teacher.",
+		"ko": "용수(龍樹), ‘용 나무’는 불교의 큰 스승 나가르주나를 불경이 적은 이름이다.",
+		"truth": "characters"
+	},
+	"chunchu": {
+		"en": "春秋 is “spring and autumn”, and the title of Confucius’ history. In our story his father takes it from that book.",
+		"ko": "춘추(春秋)는 ‘봄과 가을’이자 공자가 엮은 역사책의 이름. 이야기에서는 아버지가 그 책에서 땄다.",
+		"truth": "characters"
+	},
+	"munmu": {
+		"en": "法 “law, the Dharma”, 敏 “quick”.",
+		"ko": "법(法)은 ‘부처의 법’, 민(敏)은 ‘빠르다’.",
+		"truth": "characters"
+	},
+	"chunmyung": {
+		"en": "天 “heaven”, 明 “bright”.",
+		"ko": "천(天)은 ‘하늘’, 명(明)은 ‘밝다’.",
+		"truth": "characters"
+	},
+	"sunhwa": {
+		"en": "善 “good”, 花 “flower”. The Yusa also writes 善化.",
+		"ko": "선(善)은 ‘착하다’, 화(花)는 ‘꽃’. 『삼국유사』는 善化로도 적는다.",
+		"truth": "characters"
+	},
+	"jinheung": {
+		"en": "深麥, or 彡麥, only spells the sound. What the name meant is not recorded. His king’s name 眞興 is “true rising”.",
+		"ko": "심맥(深麥), 삼맥(彡麥)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다. 왕호 진흥(眞興)은 ‘참되게 일어나다’.",
+		"truth": "unknown"
+	},
+	"beopheung": {
+		"en": "原 “origin”. The -jong, 宗, is an honoring ending. His king’s name 法興 is “the Dharma rises”.",
+		"ko": "원(原)은 ‘근본’. 종(宗)은 높이는 말끝이다. 왕호 법흥(法興)은 ‘불법이 일어나다’.",
+		"truth": "characters"
+	},
+	"jijeung": {
+		"en": "The record writes him three ways: 智大路, 智度路 and 智哲老. All spell one native name whose meaning is not recorded.",
+		"ko": "기록은 지대로(智大路), 지도로(智度路), 지철로(智哲老) 세 가지로 적는다. 같은 우리말 이름이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"michu": {
+		"en": "The record writes him several ways, 味鄒, 未鄒 and 未祖. All spell one native name whose meaning is not recorded.",
+		"ko": "미추(味鄒, 未鄒), 미조(未祖)로 여러 가지로 적는다. 같은 우리말 이름이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"pasa": {
+		"en": "婆娑 only spells the sound. What the name meant is not recorded.",
+		"ko": "파사(婆娑)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"sinmun": {
+		"en": "政 “government”, 明 “bright”.",
+		"ko": "정(政)은 ‘나라를 다스리다’, 명(明)은 ‘밝다’.",
+		"truth": "characters"
+	},
+	"jayi": {
+		"en": "慈 “loving”, 儀 “bearing”.",
+		"ko": "자(慈)는 ‘사랑하다’, 의(儀)는 ‘몸가짐’.",
+		"truth": "characters"
+	},
+	"jinsung": {
+		"en": "眞 “true”, 聖 “holy”.",
+		"ko": "진(眞)은 ‘참되다’, 성(聖)은 ‘거룩하다’.",
+		"truth": "characters"
+	},
+	"sado": {
+		"en": "思 “think”, 道 “the way”.",
+		"ko": "사(思)는 ‘생각하다’, 도(道)는 ‘길’.",
+		"truth": "characters"
+	},
+	"bodo": {
+		"en": "保 “keep”, 道 “the way”.",
+		"ko": "보(保)는 ‘지키다’, 도(道)는 ‘길’.",
+		"truth": "characters"
+	},
+	"yeonje": {
+		"en": "延 “prolong”, 帝 “emperor”.",
+		"ko": "연(延)은 ‘늘이다’, 제(帝)는 ‘임금’.",
+		"truth": "characters"
+	},
+	"manho": {
+		"en": "萬 “ten thousand”, 呼 “call”.",
+		"ko": "만(萬)은 ‘일만’, 호(呼)는 ‘부르다’.",
+		"truth": "characters"
+	},
+	"wolmyeong": {
+		"en": "月 “moon”, 明 “bright”.",
+		"ko": "월(月)은 ‘달’, 명(明)은 ‘밝다’.",
+		"truth": "characters"
+	},
+	"manmyung": {
+		"en": "萬 “ten thousand”, 明 “bright”.",
+		"ko": "만(萬)은 ‘일만’, 명(明)은 ‘밝다’.",
+		"truth": "characters"
+	},
+	"jiso": {
+		"en": "只召 only spells the sound. What the name meant is not recorded.",
+		"ko": "지소(只召)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"kimjiso": {
+		"en": "智 “wisdom”, 炤 “shine”.",
+		"ko": "지(智)는 ‘슬기’, 소(炤)는 ‘밝게 비추다’.",
+		"truth": "characters"
+	},
+	"ipjong": {
+		"en": "立 “stand”. The -jong, 宗, is an honoring ending.",
+		"ko": "입(立)은 ‘서다’. 종(宗)은 높이는 말끝이다.",
+		"truth": "characters"
+	},
+	"sukhuljong": {
+		"en": "首乙 only spells the sound. The record adds the honoring ending -bu, 夫.",
+		"ko": "수을(首乙)은 소리만 적은 글자이고 뜻은 전하지 않는다. 기록은 높이는 말끝 부(夫)를 붙인다.",
+		"truth": "unknown"
+	},
+	"noribu": {
+		"en": "The record calls him Nojong, 奴宗, with the honoring ending -jong. Reading the name as Nori is ours; its meaning is not recorded.",
+		"ko": "기록의 이름은 노종(奴宗)이고 종은 높이는 말끝이다. 노리라는 읽기는 창작이며 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"mishil": {
+		"en": "美 “beautiful”, 室 “chamber”.",
+		"ko": "미(美)는 ‘아름답다’, 실(室)은 ‘방’.",
+		"truth": "characters"
+	},
+	"gotaso": {
+		"en": "古陀炤 only spells the sound. What the name meant is not recorded.",
+		"ko": "고타소(古陀炤)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"pumsuk": {
+		"en": "品 “rank”, 釋 “explain”.",
+		"ko": "품(品)은 ‘품계’, 석(釋)은 ‘풀다’.",
+		"truth": "characters"
+	},
+	"gumil": {
+		"en": "黔 “black”, 日 “sun, day”.",
+		"ko": "검(黔)은 ‘검다’, 일(日)은 ‘해, 날’.",
+		"truth": "characters"
+	},
+	"gumilwife": {
+		"en": "Maehwa is the plum blossom. The record calls her only Gumil’s wife; the name is ours.",
+		"ko": "매화는 이른 봄에 피는 꽃. 기록에는 검일의 아내라고만 있고, 이름은 창작이다.",
+		"truth": "invention"
+	},
+	"mochuk": {
+		"en": "毛尺 only spells the sound. What the name meant is not recorded.",
+		"ko": "모척(毛尺)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"daeto": {
+		"en": "大吐 only spells the sound. What the name meant is not recorded.",
+		"ko": "대토(大吐)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"kimpunghun": {
+		"en": "風 “wind”, 訓 “teach”.",
+		"ko": "풍(風)은 ‘바람’, 훈(訓)은 ‘가르치다’.",
+		"truth": "characters"
+	},
+	"inmun": {
+		"en": "仁 “humane”, 問 “ask”.",
+		"ko": "인(仁)은 ‘어질다’, 문(問)은 ‘묻다’.",
+		"truth": "characters"
+	},
+	"munwang": {
+		"en": "文 “letters”, 王 “king”. King Wen, 文王, was the model ruler of the Chinese classics.",
+		"ko": "문(文)은 ‘글’, 왕(王)은 ‘임금’. 문왕(文王)은 중국 고전이 본보기로 삼은 임금의 이름이기도 하다.",
+		"truth": "characters"
+	},
+	"nocha": {
+		"en": "老且 only spells the sound. What the name meant is not recorded.",
+		"ko": "노차(老且)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"intae": {
+		"en": "仁 “humane”, 泰 “great, calm”.",
+		"ko": "인(仁)은 ‘어질다’, 태(泰)는 ‘크고 편안하다’.",
+		"truth": "characters"
+	},
+	"jigyeong": {
+		"en": "智 “wisdom”, 鏡 “mirror”.",
+		"ko": "지(智)는 ‘슬기’, 경(鏡)은 ‘거울’.",
+		"truth": "characters"
+	},
+	"gaewon": {
+		"en": "愷 “at ease”, 元 “first”.",
+		"ko": "개(愷)는 ‘편안하다’, 원(元)은 ‘으뜸’.",
+		"truth": "characters"
+	},
+	"gaejimun": {
+		"en": "皆知文 only spells the sound. What the name meant is not recorded.",
+		"ko": "개지문(皆知文)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"madeuk": {
+		"en": "馬 “horse”, 得 “gain”.",
+		"ko": "마(馬)는 ‘말’, 득(得)은 ‘얻다’.",
+		"truth": "characters"
+	},
+	"seolchong": {
+		"en": "聰 “sharp of ear, clever”. Seol is his father Wonhyo’s family.",
+		"ko": "총(聰)은 ‘귀가 밝다, 총명하다’. 설(薛)은 아버지 원효의 성이다.",
+		"truth": "characters"
+	},
+	"alchun": {
+		"en": "閼川, Alchun, is also the name of a stream in Surabol, where the six founding chiefs met.",
+		"ko": "알천(閼川)은 서라벌의 냇물 이름이기도 하다. 여섯 촌장이 그 냇가에 모였다.",
+		"truth": "characters"
+	},
+	"yungcheon": {
+		"en": "融 “melt, harmonize”, 天 “heaven”.",
+		"ko": "융(融)은 ‘녹아 어우러지다’, 천(天)은 ‘하늘’.",
+		"truth": "characters"
+	},
+	"ongunhae": {
+		"en": "溫君解 only spells the sound. What the name meant is not recorded.",
+		"ko": "온군해(溫君解)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"seonpum": {
+		"en": "善 “good”, 品 “rank”.",
+		"ko": "선(善)은 ‘착하다’, 품(品)은 ‘품계’.",
+		"truth": "characters"
+	},
+	"supum": {
+		"en": "水 “water”, 品 “rank”.",
+		"ko": "수(水)는 ‘물’, 품(品)은 ‘품계’.",
+		"truth": "characters"
+	},
+	"pumil": {
+		"en": "品 “rank”, 日 “sun, day”.",
+		"ko": "품(品)은 ‘품계’, 일(日)은 ‘해, 날’.",
+		"truth": "characters"
+	},
+	"murim": {
+		"en": "無 “without”, 林 “forest”.",
+		"ko": "무(無)는 ‘없다’, 림(林)은 ‘숲’.",
+		"truth": "characters"
+	},
+	"imjong": {
+		"en": "琳 “fine jade”. The -jong, 宗, began as an honoring ending.",
+		"ko": "임(琳)은 ‘아름다운 옥’. 종(宗)은 본래 높이는 말끝이다.",
+		"truth": "characters"
+	},
+	"suljong": {
+		"en": "述 “carry on, tell”. The -jong, 宗, began as an honoring ending.",
+		"ko": "술(述)은 ‘이어받아 말하다’. 종(宗)은 본래 높이는 말끝이다.",
+		"truth": "characters"
+	},
+	"yumjong": {
+		"en": "染 “dye”. The -jong, 宗, began as an honoring ending.",
+		"ko": "염(染)은 ‘물들이다’. 종(宗)은 본래 높이는 말끝이다.",
+		"truth": "characters"
+	},
+	"yumjang": {
+		"en": "染 “dye”, 璋 “jade tablet”.",
+		"ko": "염(染)은 ‘물들이다’, 장(璋)은 ‘옥홀’.",
+		"truth": "characters"
+	},
+	"eulje": {
+		"en": "乙祭 only spells the sound. What the name meant is not recorded.",
+		"ko": "을제(乙祭)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"euljae": {
+		"en": "The record writes him 乙祭, by sound. What the name meant is not recorded.",
+		"ko": "기록은 소리대로 을제(乙祭)라 적는다. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"gujincheon": {
+		"en": "仇珍川 only spells the sound. What the name meant is not recorded.",
+		"ko": "구진천(仇珍川)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"jomigon": {
+		"en": "The record spells him by sound. What the name meant is not recorded.",
+		"ko": "기록은 소리대로 적었을 뿐이다. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"cheongwan": {
+		"en": "天 “heaven”, 官 “office”.",
+		"ko": "천(天)은 ‘하늘’, 관(官)은 ‘벼슬’.",
+		"truth": "characters"
+	},
+	"gwanchang": {
+		"en": "官 “office”, 昌 “flourish”.",
+		"ko": "관(官)은 ‘벼슬’, 창(昌)은 ‘번창하다’.",
+		"truth": "characters"
+	},
+	"bangul": {
+		"en": "盤 “tray”, 屈 “bend”.",
+		"ko": "반(盤)은 ‘소반’, 굴(屈)은 ‘굽다’.",
+		"truth": "characters"
+	},
+	"wonsul": {
+		"en": "元 “first”, 述 “carry on”.",
+		"ko": "원(元)은 ‘으뜸’, 술(述)은 ‘이어받다’.",
+		"truth": "characters"
+	},
+	"gwisan": {
+		"en": "貴 “noble”, 山 “mountain”.",
+		"ko": "귀(貴)는 ‘귀하다’, 산(山)은 ‘산’.",
+		"truth": "characters"
+	},
+	"chuhang": {
+		"en": "箒 “broom”, 項 “nape”.",
+		"ko": "추(箒)는 ‘비’, 항(項)은 ‘목덜미’.",
+		"truth": "characters"
+	},
+	"geomgun": {
+		"en": "劍 “sword”, 君 “lord”.",
+		"ko": "검(劍)은 ‘칼’, 군(君)은 ‘임금’.",
+		"truth": "characters"
+	},
+	"geunrang": {
+		"en": "近 “near”. -rang, 郎, is a young lord of the hwarang.",
+		"ko": "근(近)은 ‘가깝다’. 랑(郎)은 화랑을 부르는 말이다.",
+		"truth": "characters"
+	},
+	"sadaham": {
+		"en": "斯多含 only spells the sound. What the name meant is not recorded.",
+		"ko": "사다함(斯多含)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"mugwan": {
+		"en": "武官 is “military officer”. -rang, 郎, is a young lord of the hwarang.",
+		"ko": "무관(武官)은 군사를 맡은 벼슬. 랑(郎)은 화랑을 부르는 말이다.",
+		"truth": "characters"
+	},
+	"begun": {
+		"en": "白 “white”, 雲 “cloud”.",
+		"ko": "백(白)은 ‘희다’, 운(雲)은 ‘구름’.",
+		"truth": "characters"
+	},
+	"jehu": {
+		"en": "際 “edge, meeting”, 厚 “thick, kind”.",
+		"ko": "제(際)는 ‘사이, 만남’, 후(厚)는 ‘두텁다’.",
+		"truth": "characters"
+	},
+	"cheon": {
+		"en": "闡 “open up, make clear”.",
+		"ko": "천(闡)은 ‘열어 밝히다’.",
+		"truth": "characters"
+	},
+	"xuejitou": {
+		"en": "罽頭 only spells the sound. What the name meant is not recorded.",
+		"ko": "계두(罽頭)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"uisang": {
+		"en": "義 “right”, 湘 “the river Xiang”.",
+		"ko": "의(義)는 ‘옳다’, 상(湘)은 ‘상수라는 강’.",
+		"truth": "characters"
+	},
+	"gyeongae": {
+		"en": "景 “bright view”, 哀 “sorrow”. It was given after his death at Kyun Hwon’s hands.",
+		"ko": "경(景)은 ‘볕, 경치’, 애(哀)는 ‘슬픔’. 견훤에게 죽은 뒤 받은 시호다.",
+		"truth": "characters"
+	},
+	"gyeongsun": {
+		"en": "敬 “respectful”, 順 “yielding”. Goryeo gave it to him after his death.",
+		"ko": "경(敬)은 ‘공경하다’, 순(順)은 ‘따르다’. 나라를 고려에 넘긴 그에게 죽은 뒤 올린 시호다.",
+		"truth": "characters"
+	},
+	"cheoyong": {
+		"en": "Nobody knows what Cheoyong meant. The characters 處容 may only spell the sound.",
+		"ko": "처용의 뜻은 알려지지 않았다. 處容은 소리만 적은 글자일 수 있다.",
+		"truth": "unknown"
+	},
+	"gildal": {
+		"en": "吉達 only spells the sound. What the name meant is not recorded.",
+		"ko": "길달(吉達)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"duduri": {
+		"en": "A native word written by sound. Where it comes from is not settled.",
+		"ko": "우리말을 소리대로 적은 이름. 어디서 온 말인지는 정해지지 않았다.",
+		"truth": "unknown"
+	},
+	"wonjong": {
+		"en": "元 “first”. The -jong, 宗, was once an honoring ending.",
+		"ko": "원(元)은 ‘으뜸’. 종(宗)은 본래 높이는 말끝이다.",
+		"truth": "characters"
+	},
+	"aeno": {
+		"en": "哀 “pitiful”, 奴 “slave”.",
+		"ko": "애(哀)는 ‘가엾다’, 노(奴)는 ‘종’.",
+		"truth": "characters"
+	},
+	"yeonggi": {
+		"en": "令 “order”, 奇 “strange, rare”.",
+		"ko": "영(令)은 ‘명령’, 기(奇)는 ‘기이하다’.",
+		"truth": "characters"
+	},
+	"dodo": {
+		"en": "都刀 only spells the sound. What the name meant is not recorded.",
+		"ko": "도도(都刀)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"talgi": {
+		"en": "脫 “shed”, 起 “rise”.",
+		"ko": "탈(脫)은 ‘벗다’, 기(起)는 ‘일어나다’.",
+		"truth": "characters"
+	},
+	"hanseon": {
+		"en": "漢 “Han”, 宣 “proclaim”.",
+		"ko": "한(漢)은 ‘한나라’, 선(宣)은 ‘널리 알리다’.",
+		"truth": "characters"
+	},
+	"ayang": {
+		"en": "阿 “a prefix”, 陽 “sunlight”.",
+		"ko": "아(阿)는 ‘말머리’, 양(陽)은 ‘볕’.",
+		"truth": "characters"
+	},
+	"alpyung": {
+		"en": "Written 謁平 or 閼平. Two spellings of one sound; what the name meant is not recorded.",
+		"ko": "알평은 謁平, 閼平 두 가지로 적는다. 소리를 적은 글자이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"gurema": {
+		"en": "Written 俱禮馬 or 仇禮摩. Two spellings of one sound; what the name meant is not recorded.",
+		"ko": "구례마는 俱禮馬, 仇禮摩 두 가지로 적는다. 소리를 적은 글자이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"jita": {
+		"en": "Written 祇沱 or 支陀. Two spellings of one sound; what the name meant is not recorded.",
+		"ko": "지타는 祇沱, 支陀 두 가지로 적는다. 소리를 적은 글자이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"hojin": {
+		"en": "Written 虎珍 or 戶珍. Two spellings of one sound; what the name meant is not recorded.",
+		"ko": "호진은 虎珍, 戶珍 두 가지로 적는다. 소리를 적은 글자이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"jibekho": {
+		"en": "Written 智伯虎 or 支伯忽. Two spellings of one sound; what the name meant is not recorded.",
+		"ko": "지백호는 智伯虎, 支伯忽 두 가지로 적는다. 소리를 적은 글자이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"soundking": {
+		"en": "陁鄒 only spells the sound. What the name meant is not recorded. Kan is a chief.",
+		"ko": "타추(陁鄒)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다. 간(干)은 우두머리.",
+		"truth": "unknown"
+	},
+	"bokho": {
+		"en": "The Yusa writes 寶海 and the Sagi 卜好: two spellings of one sound. What the name meant is not recorded.",
+		"ko": "『삼국유사』는 보해(寶海), 『삼국사기』는 복호(卜好). 같은 소리를 달리 적은 것으로, 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"miseheun": {
+		"en": "The Yusa writes 美海 and the Sagi 未斯欣: two spellings of one sound. What the name meant is not recorded.",
+		"ko": "『삼국유사』는 미해(美海), 『삼국사기』는 미사흔(未斯欣). 같은 소리를 달리 적은 것으로, 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"jesang": {
+		"en": "The Sagi gives him two names, Jesang 堤上 and Momal 毛末. Momal spells a native name by sound; its meaning is not recorded.",
+		"ko": "『삼국사기』는 제상(堤上)과 모말(毛末) 두 이름을 적는다. 모말은 우리말 이름을 소리로 적은 것이고, 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"heohwangok": {
+		"en": "黃 “yellow”, 玉 “jade”. She says her name herself on landing in Gaya.",
+		"ko": "황(黃)은 ‘누렇다’, 옥(玉)은 ‘옥’. 가야에 닿아 스스로 밝힌 이름이다.",
+		"truth": "characters"
+	},
+	"jeonggyeon": {
+		"en": "正見 is “right view”, the first step of the Buddha’s Eightfold Path. 母主 is “mother lord”.",
+		"ko": "정견(正見)은 ‘바르게 보다’, 부처가 가르친 팔정도의 첫걸음. 모주(母主)는 어머니 신을 이른다.",
+		"truth": "characters"
+	},
+	"ibiga": {
+		"en": "夷毗訶 only spells the sound. What the name meant is not recorded.",
+		"ko": "이비가(夷毗訶)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"ijinasi": {
+		"en": "His other name, Noejil Juil, holds a red sun: 朱日. What Ijinasi meant is not recorded.",
+		"ko": "다른 이름 뇌질주일에는 붉은 해(朱日)가 들어 있다. 이진아시의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"guhae": {
+		"en": "The record writes him 仇亥 and 仇衡: two spellings of one sound. What the name meant is not recorded.",
+		"ko": "구해(仇亥)로도 구형(仇衡)으로도 적는다. 소리를 적은 이름이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"muryuk": {
+		"en": "武 “martial”, 力 “strength”.",
+		"ko": "무(武)는 ‘무예’, 력(力)은 ‘힘’.",
+		"truth": "characters"
+	},
+	"muduk": {
+		"en": "武 “martial”, 德 “virtue”.",
+		"ko": "무(武)는 ‘무예’, 덕(德)은 ‘덕’.",
+		"truth": "characters"
+	},
+	"seohyeon": {
+		"en": "A stone wrote him 逍衍, not 舒玄. The Sagi wonders if it was a second name. What it meant is not recorded.",
+		"ko": "비석에는 서현(舒玄)이 아니라 소연(逍衍)이라 적혀 있었다. 『삼국사기』는 고친 이름인가 묻는다. 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"tamhari": {
+		"en": "耽下里 only spells the sound. What the name meant is not recorded.",
+		"ko": "탐하리(耽下里)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"habek": {
+		"en": "河 “river” and 伯 “lord”. Habaek was also the old Chinese name for the god of the Yellow River.",
+		"ko": "하(河)는 ‘강’, 백(伯)은 ‘어른’. 중국에서 황하의 신을 부르던 이름이기도 하다.",
+		"truth": "characters"
+	},
+	"yuhwa": {
+		"en": "柳 “willow”, 花 “flower”.",
+		"ko": "유(柳)는 ‘버들’, 화(花)는 ‘꽃’.",
+		"truth": "characters"
+	},
+	"hwahye": {
+		"en": "萱 “daylily”, 花 “flower”.",
+		"ko": "훤(萱)은 ‘원추리’, 화(花)는 ‘꽃’.",
+		"truth": "characters"
+	},
+	"wihye": {
+		"en": "葦 “reed”, 花 “flower”.",
+		"ko": "위(葦)는 ‘갈대’, 화(花)는 ‘꽃’.",
+		"truth": "characters"
+	},
+	"haeburu": {
+		"en": "夫婁 only spells the sound. What the name meant is not recorded. He has the Hae, 解, of Haemosu’s house.",
+		"ko": "부루(夫婁)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다. 성은 해모수와 같은 해(解).",
+		"truth": "unknown"
+	},
+	"yeontabal": {
+		"en": "延陀勃 only spells the sound. What the name meant is not recorded.",
+		"ko": "연타발(延陀勃)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"cowchief": {
+		"en": "A title, not a name. 牛 is “cow” and ka, 加, a great chief: Buyeo named its lords for animals.",
+		"ko": "이름이 아니라 벼슬. 우(牛)는 ‘소’, 가(加)는 큰 우두머리다. 부여는 짐승 이름으로 어른들을 불렀다.",
+		"truth": "characters"
+	},
+	"pigchief": {
+		"en": "A title, not a name. 豬 is “pig” and ka, 加, a great chief: Buyeo named its lords for animals.",
+		"ko": "이름이 아니라 벼슬. 저(豬)는 ‘돼지’, 가(加)는 큰 우두머리다. 부여는 짐승 이름으로 어른들을 불렀다.",
+		"truth": "characters"
+	},
+	"dogchief": {
+		"en": "A title, not a name. 狗 is “dog” and ka, 加, a great chief: Buyeo named its lords for animals.",
+		"ko": "이름이 아니라 벼슬. 구(狗)는 ‘개’, 가(加)는 큰 우두머리다. 부여는 짐승 이름으로 어른들을 불렀다.",
+		"truth": "characters"
+	},
+	"horsechief": {
+		"en": "A title, not a name. 馬 is “horse” and ka, 加, a great chief: Buyeo named its lords for animals.",
+		"ko": "이름이 아니라 벼슬. 마(馬)는 ‘말’, 가(加)는 큰 우두머리다. 부여는 짐승 이름으로 어른들을 불렀다.",
+		"truth": "characters"
+	},
+	"daeso": {
+		"en": "帶素 only spells the sound. What the name meant is not recorded.",
+		"ko": "대소(帶素)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"oi": {
+		"en": "烏伊 only spells the sound. What the name meant is not recorded.",
+		"ko": "오이(烏伊)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"mari": {
+		"en": "摩離 only spells the sound. What the name meant is not recorded.",
+		"ko": "마리(摩離)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"hyupbo": {
+		"en": "陜父 only spells the sound. What the name meant is not recorded.",
+		"ko": "협보(陜父)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"songyang": {
+		"en": "松 “pine”, 讓 “yield”.",
+		"ko": "송(松)은 ‘소나무’, 양(讓)은 ‘내주다’.",
+		"truth": "characters"
+	},
+	"daemusin": {
+		"en": "無 “without”, 恤 “pity”. His king’s name 大武神 is “great god of war”.",
+		"ko": "무(無)는 ‘없다’, 휼(恤)은 ‘가엾이 여기다’. 왕호 대무신(大武神)은 ‘크나큰 싸움의 신’.",
+		"truth": "characters"
+	},
+	"choiri": {
+		"en": "理 “order, reason”.",
+		"ko": "리(理)는 ‘다스림, 이치’.",
+		"truth": "characters"
+	},
+	"buyeojashin": {
+		"en": "子 “son”, 申 “stretch”.",
+		"ko": "자(子)는 ‘아들’, 신(申)은 ‘펴다’.",
+		"truth": "characters"
+	},
+	"dongchun": {
+		"en": "憂位居 only spells the sound. What the name meant is not recorded.",
+		"ko": "우위거(憂位居)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"ilu": {
+		"en": "逸友 only spells the sound. What the name meant is not recorded.",
+		"ko": "일우(逸友)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"sobal": {
+		"en": "素勃 only spells the sound. What the name meant is not recorded.",
+		"ko": "소발(素勃)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"dalga": {
+		"en": "達賈 only spells the sound. What the name meant is not recorded.",
+		"ko": "달가(達賈)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"dolgo": {
+		"en": "咄固 only spells the sound. What the name meant is not recorded.",
+		"ko": "돌고(咄固)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"changjori": {
+		"en": "倉助利 only spells the sound. What the name meant is not recorded.",
+		"ko": "창조리(倉助利)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"jaemo": {
+		"en": "再牟 only spells the sound. What the name meant is not recorded.",
+		"ko": "재모(再牟)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"eummo": {
+		"en": "陰牟 only spells the sound. What the name meant is not recorded.",
+		"ko": "음모(陰牟)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"jobul": {
+		"en": "祖弗 only spells the sound. What the name meant is not recorded.",
+		"ko": "조불(祖弗)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"sou": {
+		"en": "蕭友 only spells the sound. What the name meant is not recorded.",
+		"ko": "소우(蕭友)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"yeongnyu": {
+		"en": "建 “build”, 武 “martial strength”.",
+		"ko": "건(建)은 ‘세우다’, 무(武)는 ‘무예’.",
+		"truth": "characters"
+	},
+	"yeonjayu": {
+		"en": "子 “son”, 遊 “roam”.",
+		"ko": "자(子)는 ‘아들’, 유(遊)는 ‘노닐다’.",
+		"truth": "characters"
+	},
+	"yeontaejo": {
+		"en": "太 “great”, 祚 “blessing, throne”.",
+		"ko": "태(太)는 ‘크다’, 조(祚)는 ‘복, 임금 자리’.",
+		"truth": "characters"
+	},
+	"jungto": {
+		"en": "淨 “pure”, 土 “land”. The Pure Land, 淨土, is the Buddhist paradise.",
+		"ko": "정(淨)은 ‘맑다’, 토(土)는 ‘땅’. 정토(淨土)는 불교에서 말하는 극락이다.",
+		"truth": "characters"
+	},
+	"namseng": {
+		"en": "男 “man”, 生 “be born”. The three brothers share 男.",
+		"ko": "남(男)은 ‘사내’, 생(生)은 ‘나다’. 세 형제가 남(男) 자를 함께 쓴다.",
+		"truth": "characters"
+	},
+	"namgun": {
+		"en": "男 “man”, 建 “build”. The three brothers share 男.",
+		"ko": "남(男)은 ‘사내’, 건(建)은 ‘세우다’. 세 형제가 남(男) 자를 함께 쓴다.",
+		"truth": "characters"
+	},
+	"namsan": {
+		"en": "男 “man”, 産 “bring forth”. The three brothers share 男.",
+		"ko": "남(男)은 ‘사내’, 산(産)은 ‘낳다’. 세 형제가 남(男) 자를 함께 쓴다.",
+		"truth": "characters"
+	},
+	"shinsung": {
+		"en": "信 “faithful”, 誠 “sincere”.",
+		"ko": "신(信)은 ‘믿음’, 성(誠)은 ‘정성’.",
+		"truth": "characters"
+	},
+	"mojam": {
+		"en": "Written 劍牟岑 or 鉗牟岑: two spellings of one sound. What the name meant is not recorded.",
+		"ko": "검모잠(劍牟岑), 겸모잠(鉗牟岑) 두 가지로 적는다. 소리를 적은 이름이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"ansung": {
+		"en": "安 “peace”, 勝 “victory”.",
+		"ko": "안(安)은 ‘편안하다’, 승(勝)은 ‘이기다’.",
+		"truth": "characters"
+	},
+	"goyunmu": {
+		"en": "延 “prolong”, 武 “martial”.",
+		"ko": "연(延)은 ‘늘이다’, 무(武)는 ‘무예’.",
+		"truth": "characters"
+	},
+	"goyeonsu": {
+		"en": "延 “prolong”, 壽 “life”.",
+		"ko": "연(延)은 ‘늘이다’, 수(壽)는 ‘목숨’.",
+		"truth": "characters"
+	},
+	"gohyejin": {
+		"en": "惠 “grace”, 眞 “true”.",
+		"ko": "혜(惠)는 ‘은혜’, 진(眞)은 ‘참되다’.",
+		"truth": "characters"
+	},
+	"seondohae": {
+		"en": "先 “first”, 道 “the way”, 解 “untie”.",
+		"ko": "선(先)은 ‘먼저’, 도(道)는 ‘길’, 해(解)는 ‘풀다’.",
+		"truth": "characters"
+	},
+	"yomyo": {
+		"en": "饒苗 only spells the sound. What the name meant is not recorded.",
+		"ko": "요묘(饒苗)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"onjo": {
+		"en": "Written 溫祚 or 殷祚: two spellings of one sound. What the name meant is not recorded.",
+		"ko": "온조(溫祚), 은조(殷祚) 두 가지로 적는다. 소리를 적은 이름이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"sosuno": {
+		"en": "召西奴 only spells the sound. What the name meant is not recorded.",
+		"ko": "소서노(召西奴)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"ogan": {
+		"en": "烏干 only spells the sound. What the name meant is not recorded.",
+		"ko": "오간(烏干)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"maryeo": {
+		"en": "馬黎 only spells the sound. What the name meant is not recorded.",
+		"ko": "마려(馬黎)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"gyeonggeunchogo": {
+		"en": "肖古 was an earlier king’s name, and 近, “near”, marks him as the later one.",
+		"ko": "초고(肖古)는 앞선 왕의 이름이고, 근(近)을 붙여 뒤의 왕임을 나타냈다.",
+		"truth": "characters"
+	},
+	"gaero": {
+		"en": "慶 “blessing”, 司 “take charge”. What his king’s name, Gaero, meant is not recorded.",
+		"ko": "경(慶)은 ‘경사’, 사(司)는 ‘맡다’. 왕호 개로의 뜻은 전하지 않는다.",
+		"truth": "characters"
+	},
+	"kingsung": {
+		"en": "明 “bright” and 襛 “rich, full”. His king’s name 聖 is “holy”.",
+		"ko": "명(明)은 ‘밝다’, 농(襛)은 ‘두텁고 탐스럽다’. 왕호 성(聖)은 ‘거룩하다’.",
+		"truth": "characters"
+	},
+	"euija": {
+		"en": "義 “righteous”, 慈 “loving”.",
+		"ko": "의(義)는 ‘의롭다’, 자(慈)는 ‘사랑하다’.",
+		"truth": "characters"
+	},
+	"gyogi": {
+		"en": "翹岐 only spells the sound. What the name meant is not recorded.",
+		"ko": "교기(翹岐)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"kimi": {
+		"en": "岐味 only spells the sound. What the name meant is not recorded.",
+		"ko": "기미(岐味)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"hyo": {
+		"en": "孝 “devotion to parents”.",
+		"ko": "효(孝)는 ‘효도’.",
+		"truth": "characters"
+	},
+	"tae": {
+		"en": "泰 “great, calm”.",
+		"ko": "태(泰)는 ‘크고 편안하다’.",
+		"truth": "characters"
+	},
+	"yung": {
+		"en": "隆 “high, flourishing”.",
+		"ko": "융(隆)은 ‘높고 번성하다’.",
+		"truth": "characters"
+	},
+	"yun": {
+		"en": "演 “spread out”.",
+		"ko": "연(演)은 ‘펼치다’.",
+		"truth": "characters"
+	},
+	"pung": {
+		"en": "豐 “plenty”.",
+		"ko": "풍(豐)은 ‘넉넉하다’.",
+		"truth": "characters"
+	},
+	"munsa": {
+		"en": "文 “letters”, 思 “think”.",
+		"ko": "문(文)은 ‘글’, 사(思)는 ‘생각하다’.",
+		"truth": "characters"
+	},
+	"boksin": {
+		"en": "福 “blessing”, 信 “faith”. His surname Gwisil, 鬼室, is “spirit chamber”.",
+		"ko": "복(福)은 ‘복’, 신(信)은 ‘믿음’. 성 귀실(鬼室)은 ‘귀신의 방’.",
+		"truth": "characters"
+	},
+	"gyebek": {
+		"en": "階 “step, rank”, 伯 “eldest”.",
+		"ko": "계(階)는 ‘섬돌, 계급’, 백(伯)은 ‘맏이’.",
+		"truth": "characters"
+	},
+	"seongchung": {
+		"en": "成 “complete”, 忠 “loyalty”.",
+		"ko": "성(成)은 ‘이루다’, 충(忠)은 ‘충성’.",
+		"truth": "characters"
+	},
+	"heungsu": {
+		"en": "興 “rise”, 首 “head”.",
+		"ko": "흥(興)은 ‘일어나다’, 수(首)는 ‘머리’.",
+		"truth": "characters"
+	},
+	"yunchung": {
+		"en": "允 “true, fitting”, 忠 “loyalty”.",
+		"ko": "윤(允)은 ‘미덥다’, 충(忠)은 ‘충성’.",
+		"truth": "characters"
+	},
+	"unsang": {
+		"en": "殷 “abundant”, 相 “minister”.",
+		"ko": "은(殷)은 ‘넉넉하다’, 상(相)은 ‘재상’.",
+		"truth": "characters"
+	},
+	"dochim": {
+		"en": "道 “the way”, 琛 “treasure”.",
+		"ko": "도(道)는 ‘길’, 침(琛)은 ‘보배’.",
+		"truth": "characters"
+	},
+	"imja": {
+		"en": "任 “entrust”, 子 “son, master”.",
+		"ko": "임(任)은 ‘맡기다’, 자(子)는 ‘아들, 어른’.",
+		"truth": "characters"
+	},
+	"eldersatek": {
+		"en": "積 “pile up”, 德 “virtue”. Satek was one of the eight great houses.",
+		"ko": "적(積)은 ‘쌓다’, 덕(德)은 ‘덕’. 사택은 백제의 여덟 큰 집안 가운데 하나다.",
+		"truth": "characters"
+	},
+	"ministersatek": {
+		"en": "智 “wisdom”, 積 “pile up”. Satek was one of the eight great houses.",
+		"ko": "지(智)는 ‘슬기’, 적(積)은 ‘쌓다’. 사택은 백제의 여덟 큰 집안 가운데 하나다.",
+		"truth": "characters"
+	},
+	"sateksondung": {
+		"en": "孫 “grandson”, 登 “climb”.",
+		"ko": "손(孫)은 ‘손자’, 등(登)은 ‘오르다’.",
+		"truth": "characters"
+	},
+	"chunbok": {
+		"en": "千 “thousand”, 福 “blessing”.",
+		"ko": "천(千)은 ‘천’, 복(福)은 ‘복’.",
+		"truth": "characters"
+	},
+	"sateksangya": {
+		"en": "相 “each other”, 如 “like”. It is also the name of Lin Xiangru, a hero of the Chinese histories.",
+		"ko": "상(相)은 ‘서로’, 여(如)는 ‘같다’. 중국 역사에 이름난 인상여(藺相如)와 같은 이름이다.",
+		"truth": "characters"
+	},
+	"ladysatek": {
+		"en": "翰 “brush, writing”, 娥 “fair”.",
+		"ko": "한(翰)은 ‘붓, 글’, 아(娥)는 ‘어여쁘다’.",
+		"truth": "characters"
+	},
+	"yunbihana": {
+		"en": "翰 “brush, writing”, 娥 “fair”.",
+		"ko": "한(翰)은 ‘붓, 글’, 아(娥)는 ‘어여쁘다’.",
+		"truth": "characters"
+	},
+	"elderyunbi": {
+		"en": "文 “letters”, 進 “go forward”.",
+		"ko": "문(文)은 ‘글’, 진(進)은 ‘나아가다’.",
+		"truth": "characters"
+	},
+	"ministeryunbi": {
+		"en": "智 “wisdom”, 積 “pile up”.",
+		"ko": "지(智)는 ‘슬기’, 적(積)은 ‘쌓다’.",
+		"truth": "characters"
+	},
+	"queensatek": {
+		"en": "Satek is her family, one of Baekje’s eight great houses. Her own name is not recorded.",
+		"ko": "사택은 친정의 성으로, 백제의 여덟 큰 집안 가운데 하나다. 본명은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"ungo": {
+		"en": "恩古 only spells the sound. What the name meant is not recorded.",
+		"ko": "은고(恩古)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"abiji": {
+		"en": "阿非知 only spells the sound. What the name meant is not recorded.",
+		"ko": "아비지(阿非知)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"manamun": {
+		"en": "麻奈文 only spells the sound. What the name meant is not recorded.",
+		"ko": "마나문(麻奈文)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"insa": {
+		"en": "因斯 only spells the sound. What the name meant is not recorded.",
+		"ko": "인사(因斯)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"mojin": {
+		"en": "After 眞毛津, the Baekje seamstress sent to Yamato in the Nihon Shoki.",
+		"ko": "『일본서기』에서 백제가 왜에 보낸 옷 짓는 여인 진모진(眞毛津)의 이름을 이었다.",
+		"truth": "invention"
+	},
+	"gwangmo": {
+		"en": "光 “light”, 毛 “hair”.",
+		"ko": "광(光)은 ‘빛’, 모(毛)는 ‘털’.",
+		"truth": "characters"
+	},
+	"baekyeonsu": {
+		"en": "延須 only spells the sound. What the name meant is not recorded.",
+		"ko": "연수(延須)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"baekmaesun": {
+		"en": "昧 “daybreak”, 淳 “pure”.",
+		"ko": "매(昧)는 ‘먼동’, 순(淳)은 ‘순박하다’.",
+		"truth": "characters"
+	},
+	"yesikjin": {
+		"en": "寔 “truly”, 進 “go forward”.",
+		"ko": "식(寔)은 ‘참으로’, 진(進)은 ‘나아가다’.",
+		"truth": "characters"
+	},
+	"yegun": {
+		"en": "軍 “army”.",
+		"ko": "군(軍)은 ‘군사’.",
+		"truth": "characters"
+	},
+	"wangin": {
+		"en": "仁 “humane”.",
+		"ko": "인(仁)은 ‘어질다’.",
+		"truth": "characters"
+	},
+	"hwanin": {
+		"en": "Hannim is Hananim, the Korean word for God: the sky, haneul, with the ending -nim that honors a person.",
+		"ko": "한님은 하나님. 하늘에 높이는 말 ‘-님’을 붙인 우리말이다.",
+		"truth": "characters"
+	},
+	"hwanung": {
+		"en": "雄 “hero, male”. 桓 is the Hwan of his father Hwanin, 桓因.",
+		"ko": "웅(雄)은 ‘영웅, 수컷’. 환(桓)은 아버지 환인(桓因)에게서 받은 글자다.",
+		"truth": "characters"
+	},
+	"jun": {
+		"en": "準 “level, measure”.",
+		"ko": "준(準)은 ‘수평, 본보기’.",
+		"truth": "characters"
+	},
+	"ugeo": {
+		"en": "右 “right-hand”, 渠 “channel”.",
+		"ko": "우(右)는 ‘오른쪽’, 거(渠)는 ‘개천’.",
+		"truth": "characters"
+	},
+	"noin": {
+		"en": "路 “road”, 人 “person”.",
+		"ko": "노(路)는 ‘길’, 인(人)은 ‘사람’.",
+		"truth": "characters"
+	},
+	"choi": {
+		"en": "最 “most”.",
+		"ko": "최(最)는 ‘가장’.",
+		"truth": "characters"
+	},
+	"janghang": {
+		"en": "長降 only spells the sound. What the name meant is not recorded.",
+		"ko": "장항(長降)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"daejoyoung": {
+		"en": "祚 “blessing, throne”, 榮 “glory”.",
+		"ko": "조(祚)는 ‘복, 임금 자리’, 영(榮)은 ‘영화롭다’.",
+		"truth": "characters"
+	},
+	"gulgul": {
+		"en": "乞乞 only spells the sound. What the name meant is not recorded.",
+		"ko": "걸걸(乞乞)은 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"daegwanghyun": {
+		"en": "光 “light”, 顯 “show forth”.",
+		"ko": "광(光)은 ‘빛’, 현(顯)은 ‘드러나다’.",
+		"truth": "characters"
+	},
+	"jeonbongjun": {
+		"en": "琫 “jade on a scabbard”, 準 “level, measure”.",
+		"ko": "봉(琫)은 ‘칼집의 옥 장식’, 준(準)은 ‘수평, 본보기’.",
+		"truth": "characters"
+	},
+	"hamseokheon": {
+		"en": "錫 “tin; bestow”, 憲 “law”.",
+		"ko": "석(錫)은 ‘주석, 베풀다’, 헌(憲)은 ‘법’.",
+		"truth": "characters"
+	},
+	"gungye": {
+		"en": "弓 “bow”, 裔 “descendant”.",
+		"ko": "궁(弓)은 ‘활’, 예(裔)는 ‘후손’.",
+		"truth": "characters"
+	},
+	"yanggil": {
+		"en": "吉 “good fortune”.",
+		"ko": "길(吉)은 ‘길하다’.",
+		"truth": "characters"
+	},
+	"singeom": {
+		"en": "神 “divine”, 劍 “sword”. The three brothers share the sword.",
+		"ko": "신(神)은 ‘신령하다’, 검(劍)은 ‘칼’. 세 형제가 검(劍) 자를 함께 쓴다.",
+		"truth": "characters"
+	},
+	"yanggeom": {
+		"en": "良 “good”, 劍 “sword”. The three brothers share the sword.",
+		"ko": "양(良)은 ‘어질다’, 검(劍)은 ‘칼’. 세 형제가 검(劍) 자를 함께 쓴다.",
+		"truth": "characters"
+	},
+	"yonggeom": {
+		"en": "龍 “dragon”, 劍 “sword”. The three brothers share the sword.",
+		"ko": "용(龍)은 ‘용’, 검(劍)은 ‘칼’. 세 형제가 검(劍) 자를 함께 쓴다.",
+		"truth": "characters"
+	},
+	"geumgang": {
+		"en": "金剛 is “diamond”, the thunderbolt of the Buddhist guardians.",
+		"ko": "금강(金剛)은 무엇에도 깨지지 않는 금강석. 불법을 지키는 신장의 무기이기도 하다.",
+		"truth": "characters"
+	},
+	"neungye": {
+		"en": "能 “able”, 乂 “govern”.",
+		"ko": "능(能)은 ‘능하다’, 예(乂)는 ‘다스리다’.",
+		"truth": "characters"
+	},
+	"aebok": {
+		"en": "哀 “sorrow”, 福 “blessing”.",
+		"ko": "애(哀)는 ‘슬픔’, 복(福)은 ‘복’.",
+		"truth": "characters"
+	},
+	"gihwon": {
+		"en": "箕 “winnowing basket”, 萱 “daylily”.",
+		"ko": "기(箕)는 ‘키’, 훤(萱)은 ‘원추리’.",
+		"truth": "characters"
+	},
+	"wangryung": {
+		"en": "隆 “high, flourishing”.",
+		"ko": "륭(隆)은 ‘높고 번성하다’.",
+		"truth": "characters"
+	},
+	"ajagae": {
+		"en": "阿慈介 only spells the sound. What the name meant is not recorded.",
+		"ko": "아자개(阿慈介)는 소리만 적은 글자. 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"yuchungung": {
+		"en": "天 “heaven”, 弓 “bow”.",
+		"ko": "천(天)은 ‘하늘’, 궁(弓)은 ‘활’.",
+		"truth": "characters"
+	},
+	"odaryeon": {
+		"en": "多 “much”, 憐 “pity, love”.",
+		"ko": "다(多)는 ‘많다’, 련(憐)은 ‘가엾이 여기다’.",
+		"truth": "characters"
+	},
+	"yugungdal": {
+		"en": "兢 “careful”, 達 “reach”.",
+		"ko": "긍(兢)은 ‘삼가다’, 달(達)은 ‘이르다’.",
+		"truth": "characters"
+	},
+	"hwangbojegong": {
+		"en": "悌 “respect for elders”, 恭 “respectful”.",
+		"ko": "제(悌)는 ‘공손하다’, 공(恭)은 ‘공손히 받들다’.",
+		"truth": "characters"
+	},
+	"kimeokryeom": {
+		"en": "億 “hundred million”, 廉 “honest”.",
+		"ko": "억(億)은 ‘억’, 렴(廉)은 ‘청렴하다’.",
+		"truth": "characters"
+	},
+	"yudeokyeong": {
+		"en": "德 “virtue”, 英 “flower; hero”.",
+		"ko": "덕(德)은 ‘덕’, 영(英)은 ‘꽃부리, 뛰어나다’.",
+		"truth": "characters"
+	},
+	"pyeongjun": {
+		"en": "準 “level, measure”.",
+		"ko": "준(準)은 ‘수평, 본보기’.",
+		"truth": "characters"
+	},
+	"wanggyeong": {
+		"en": "景 “bright view”.",
+		"ko": "경(景)은 ‘볕, 경치’.",
+		"truth": "characters"
+	},
+	"yugeumpil": {
+		"en": "黔 “black”, 弼 “assist”.",
+		"ko": "금(黔)은 ‘검다’, 필(弼)은 ‘돕다’.",
+		"truth": "characters"
+	},
+	"imeon": {
+		"en": "彦 “man of worth”.",
+		"ko": "언(彦)은 ‘훌륭한 선비’.",
+		"truth": "characters"
+	},
+	"honggyu": {
+		"en": "規 “rule, compass”.",
+		"ko": "규(規)는 ‘규범’.",
+		"truth": "characters"
+	},
+	"yiwonhap": {
+		"en": "元 “first”.",
+		"ko": "원(元)은 ‘으뜸’.",
+		"truth": "characters"
+	},
+	"wangye": {
+		"en": "乂 “govern”.",
+		"ko": "예(乂)는 ‘다스리다’.",
+		"truth": "characters"
+	},
+	"wanggyu": {
+		"en": "規 “rule, compass”.",
+		"ko": "규(規)는 ‘규범’.",
+		"truth": "characters"
+	},
+	"parkyounggyu": {
+		"en": "英 “flower; hero”, 規 “rule, compass”.",
+		"ko": "영(英)은 ‘꽃부리, 뛰어나다’, 규(規)는 ‘규범’.",
+		"truth": "characters"
+	},
+	"wangyu": {
+		"en": "柔 “gentle”.",
+		"ko": "유(柔)는 ‘부드럽다’.",
+		"truth": "characters"
+	},
+	"kimhaengpa": {
+		"en": "行 “go”, 波 “wave”.",
+		"ko": "행(行)은 ‘가다’, 파(波)는 ‘물결’.",
+		"truth": "characters"
+	},
+	"ganggiju": {
+		"en": "起 “rise”, 珠 “pearl”.",
+		"ko": "기(起)는 ‘일어나다’, 주(珠)는 ‘구슬’.",
+		"truth": "characters"
+	},
+	"parkjiyun": {
+		"en": "智 “wisdom”, 胤 “heir”.",
+		"ko": "지(智)는 ‘슬기’, 윤(胤)은 ‘맏아들, 후손’.",
+		"truth": "characters"
+	},
+	"hongyu": {
+		"en": "儒 “scholar”.",
+		"ko": "유(儒)는 ‘선비’.",
+		"truth": "characters"
+	},
+	"parksumun": {
+		"en": "守 “guard”, 文 “letters”.",
+		"ko": "수(守)는 ‘지키다’, 문(文)은 ‘글’.",
+		"truth": "characters"
+	},
+	"parksugyeong": {
+		"en": "守 “guard”, 卿 “minister”.",
+		"ko": "수(守)는 ‘지키다’, 경(卿)은 ‘벼슬아치’.",
+		"truth": "characters"
+	},
+	"baehyeongyeong": {
+		"en": "玄 “dark, deep”, 慶 “blessing”.",
+		"ko": "현(玄)은 ‘검고 깊다’, 경(慶)은 ‘경사’.",
+		"truth": "characters"
+	},
+	"bokjikgyeom": {
+		"en": "智 “wisdom”, 謙 “humble”.",
+		"ko": "지(智)는 ‘슬기’, 겸(謙)은 ‘겸손하다’.",
+		"truth": "characters"
+	},
+	"sinsunggyeom": {
+		"en": "崇 “lofty”, 謙 “humble”.",
+		"ko": "숭(崇)은 ‘높다’, 겸(謙)은 ‘겸손하다’.",
+		"truth": "characters"
+	},
+	"parksulhui": {
+		"en": "述 “carry on, tell”, 希 “hope”.",
+		"ko": "술(述)은 ‘이어받아 말하다’, 희(希)는 ‘바라다’.",
+		"truth": "characters"
+	},
+	"taizong": {
+		"en": "When he was a small boy a visitor said he would “save the world and calm the people”, 濟世安民. His father took Shimin from it.",
+		"ko": "어렸을 때 찾아온 이가 ‘세상을 구하고 백성을 편안히 하리라(濟世安民)’ 했고, 아버지가 거기서 세민을 땄다.",
+		"truth": "legend",
+		"source": "Old Book of Tang",
+		"sourceKo": "『구당서』"
+	},
+	"gaozong": {
+		"en": "治 “govern”.",
+		"ko": "치(治)는 ‘다스리다’.",
+		"truth": "characters"
+	},
+	"wuzetian": {
+		"en": "She made the character 曌 for herself: the sun and the moon, 明, over the sky, 空.",
+		"ko": "조(曌)는 스스로 만든 글자다. 하늘(空) 위에 해와 달(明)을 얹었다.",
+		"truth": "record",
+		"source": "Old Book of Tang",
+		"sourceKo": "『구당서』"
+	},
+	"weizheng": {
+		"en": "徵 “summon; proof”.",
+		"ko": "징(徵)은 ‘부르다, 증거’.",
+		"truth": "characters"
+	},
+	"chusuiliang": {
+		"en": "遂 “achieve”, 良 “good”.",
+		"ko": "수(遂)는 ‘이루다’, 량(良)은 ‘좋다’.",
+		"truth": "characters"
+	},
+	"xueliu": {
+		"en": "The record keeps only her surname, Liu, 柳, “willow”. The name Yingchun comes from later plays.",
+		"ko": "기록에는 버들 류(柳), 성만 있다. 영춘이라는 이름은 후대 희곡에서 왔다.",
+		"truth": "unknown"
+	},
+	"xuerengui": {
+		"en": "禮 “rite, courtesy”. The name he is known by, 仁貴, is “humane and noble”.",
+		"ko": "례(禮)는 ‘예의’. 널리 알려진 인귀(仁貴)는 ‘어질고 귀하다’.",
+		"truth": "characters"
+	},
+	"ashinasheer": {
+		"en": "Ashina is the royal clan of the Türks. 社爾 spells his own name by sound; its meaning is not recorded.",
+		"ko": "아사나는 돌궐 왕족의 성. 사이(社爾)는 이름의 소리를 적은 글자이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"qibiheli": {
+		"en": "Qibi is his tribe. 何力 spells his own name by sound; its meaning is not recorded.",
+		"ko": "계필은 그가 속한 부족의 이름. 하력(何力)은 소리를 적은 글자이고 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"sudingfang": {
+		"en": "烈 “blazing, fierce”. The name he is known by, 定方, is “settle the lands”.",
+		"ko": "열(烈)은 ‘세차다’. 널리 알려진 정방(定方)은 ‘사방을 평정하다’.",
+		"truth": "characters"
+	},
+	"lishiji": {
+		"en": "世 “world”, 勣 “merit”.",
+		"ko": "세(世)는 ‘세상’, 적(勣)은 ‘공적’.",
+		"truth": "characters"
+	},
+	"zhangsunwuji": {
+		"en": "無 “without”, 忌 “shun, fear”.",
+		"ko": "무(無)는 ‘없다’, 기(忌)는 ‘꺼리다’.",
+		"truth": "characters"
+	},
+	"liurengui": {
+		"en": "仁 “humane”, 軌 “track of a wheel, rule”.",
+		"ko": "인(仁)은 ‘어질다’, 궤(軌)는 ‘바큇자국, 법도’.",
+		"truth": "characters"
+	},
+	"pangxiaotai": {
+		"en": "孝 “devotion to parents”, 泰 “great, calm”.",
+		"ko": "효(孝)는 ‘효도’, 태(泰)는 ‘크고 편안하다’.",
+		"truth": "characters"
+	},
+	"simayi": {
+		"en": "懿 “fine, admirable”. Sima, 司馬, was first an office: master of the horse.",
+		"ko": "의(懿)는 ‘아름답다’. 사마(司馬)는 본래 말과 군사를 맡은 벼슬 이름이다.",
+		"truth": "characters"
+	},
+	"gongsunyuan": {
+		"en": "淵 “deep pool”. Gongsun, 公孫, is “grandson of a duke”.",
+		"ko": "연(淵)은 ‘깊은 못’. 공손(公孫)은 ‘제후의 손자’.",
+		"truth": "characters"
+	},
+	"zhangliang": {
+		"en": "良 “good”.",
+		"ko": "량(良)은 ‘어질다’.",
+		"truth": "characters"
+	},
+	"zhangtong": {
+		"en": "統 “unite, lead”.",
+		"ko": "통(統)은 ‘거느리다’.",
+		"truth": "characters"
+	},
+	"wangqi": {
+		"en": "頎 “tall”.",
+		"ko": "기(頎)는 ‘키가 크다’.",
+		"truth": "characters"
+	},
 	"abe": {
 		"en": "Hirafu of the Abe, a great house of Yamato. The characters 比羅夫 only spell the sound; what it meant is not recorded.",
 		"ko": "야마토의 큰 집안 아베 씨의 히라후. 比羅夫는 소리만 적은 글자이고, 뜻은 전하지 않는다.",
 		"truth": "unknown"
+	},
+	"tenji": {
+		"en": "Kazuraki is a place in Yamato. Its characters, 葛城, are “arrowroot fort”.",
+		"ko": "가즈라키는 야마토의 땅 이름. 글자로는 칡 갈(葛), 성 성(城)이다.",
+		"truth": "characters"
+	},
+	"saimei": {
+		"en": "Takara is the Japanese word for “treasure”, 寶.",
+		"ko": "다카라는 보배를 뜻하는 일본말. 글자도 보배 보(寶)를 쓴다.",
+		"truth": "characters"
+	},
+	"suiko": {
+		"en": "Nukatabe was the name of a service group, a be, at the Yamato court.",
+		"ko": "누카타베는 야마토 조정에 딸린 무리, 곧 부(部)의 이름이다.",
+		"truth": "characters"
+	},
+	"jomei": {
+		"en": "田村, Tamura, is “field village”.",
+		"ko": "다무라(田村)는 ‘밭 마을’.",
+		"truth": "characters"
+	},
+	"kotoku": {
+		"en": "輕, Karu, is “light” in weight.",
+		"ko": "가루(輕)는 ‘가볍다’는 일본말.",
+		"truth": "characters"
+	},
+	"nintoku": {
+		"en": "Ōsazaki is “great wren”. A wren flew into the house where a minister’s son was born that day, and the fathers traded the signs.",
+		"ko": "오사자키는 ‘큰 굴뚝새’. 같은 날 태어난 대신의 아들 집에 굴뚝새가 날아들었고, 두 아버지가 징조를 맞바꾸어 이름 지었다.",
+		"truth": "legend",
+		"source": "Nihon Shoki",
+		"sourceKo": "『일본서기』"
+	},
+	"katsuragi": {
+		"en": "Sotsuhiko of Katsuragi, a place in Yamato. Hiko, 彦, is an old word for a noble man.",
+		"ko": "야마토의 땅 가쓰라기의 소쓰히코. 히코(彦)는 귀한 남자를 이르던 옛말이다.",
+		"truth": "characters"
+	},
+	"shotoku": {
+		"en": "Umayado is “stable door”. His mother gave birth at the door of the stables as she walked the palace grounds.",
+		"ko": "우마야도는 ‘마구간 문’. 어머니가 궁을 돌아보다가 마구간 문 앞에서 낳았다고 한다.",
+		"truth": "legend",
+		"source": "Nihon Shoki",
+		"sourceKo": "『일본서기』"
+	},
+	"kuromaro": {
+		"en": "Takamuko is his family. Kuro is “black”, written 玄, and -maro is an ending for men’s names.",
+		"ko": "다카무코는 집안 이름. 구로는 ‘검다’로 검을 현(玄)을 쓰고, 마로는 남자 이름의 말끝이다.",
+		"truth": "characters"
+	},
+	"takutsu": {
+		"en": "Takutsu of Echi, a district of Ōmi. What his own name meant is not recorded.",
+		"ko": "오미의 고을 에치 사람 다쿠쓰. 본인 이름의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"yongnyeo": {
+		"en": "Gu, 舊, is “old”: the earlier Samsin, who lost the flower trial.",
+		"ko": "구(舊)는 ‘옛’. 꽃 겨루기에서 진 먼저의 삼신이라는 뜻이다.",
+		"truth": "characters"
+	},
+	"suhoryong": {
+		"en": "Mir is the old Korean word for a dragon. This is the dragon of Sabi.",
+		"ko": "미르는 용을 뜻하는 옛 우리말. 사비의 미르라는 뜻이다.",
+		"truth": "invention"
+	},
+	"dragonking": {
+		"en": "Mir is the old Korean word for a dragon, and han an old word for “great”.",
+		"ko": "미르는 용, 한은 크다는 뜻의 옛 우리말이다.",
+		"truth": "invention"
+	},
+	"dakmir": {
+		"en": "Dak is a chicken and mir the old word for a dragon. The record calls it 雞龍, “chicken dragon”.",
+		"ko": "닭과 미르, 곧 용을 붙인 말. 기록은 계룡(雞龍)이라 적는다.",
+		"truth": "invention"
+	},
+	"heavenearthking": {
+		"en": "天 “heaven”, 地 “earth”, 王 “king”.",
+		"ko": "천(天)은 ‘하늘’, 지(地)는 ‘땅’, 왕(王)은 ‘임금’.",
+		"truth": "characters"
+	},
+	"daebyeol": {
+		"en": "Dae, 大, is “great”, and byul is the native word for a star: the elder of the twin stars.",
+		"ko": "대(大)는 ‘크다’, 별은 하늘의 별. 쌍둥이 가운데 큰 별이다.",
+		"truth": "characters"
+	},
+	"sobyeol": {
+		"en": "So, 小, is “small”, and byul is the native word for a star: the younger of the twin stars.",
+		"ko": "소(小)는 ‘작다’, 별은 하늘의 별. 쌍둥이 가운데 작은 별이다.",
+		"truth": "characters"
+	},
+	"chongmyeong": {
+		"en": "Chongmyung, 聰明, is “clever”.",
+		"ko": "총명(聰明)은 ‘영리하고 슬기롭다’.",
+		"truth": "characters"
+	},
+	"sumyeongjangja": {
+		"en": "A jangja, 長者, is the rich man of old tales. What Sumyung meant is not recorded.",
+		"ko": "장자(長者)는 옛이야기 속 큰 부자. 수명의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"beongae": {
+		"en": "Uré is the native word for thunder.",
+		"ko": "우레는 천둥을 이르는 우리말이다.",
+		"truth": "characters"
+	},
+	"byeorak": {
+		"en": "Byurak is the native word for a thunderbolt.",
+		"ko": "벼락은 하늘에서 내리치는 번개를 이르는 우리말이다.",
+		"truth": "characters"
+	},
+	"hwadeok": {
+		"en": "Bul is the native word for fire.",
+		"ko": "불은 타오르는 불 그대로의 우리말이다.",
+		"truth": "characters"
+	},
+	"pungbaek": {
+		"en": "Baram is the native word for wind. The Samguk Yusa writes him 風伯, “Lord of Wind”.",
+		"ko": "바람은 우리말 그대로다. 『삼국유사』는 풍백(風伯), 곧 ‘바람의 어른’이라 적는다.",
+		"truth": "characters"
+	},
+	"usa": {
+		"en": "Bí is the native word for rain. The Samguk Yusa writes him 雨師, “Master of Rain”.",
+		"ko": "비는 우리말 그대로다. 『삼국유사』는 우사(雨師), 곧 ‘비의 스승’이라 적는다.",
+		"truth": "characters"
+	},
+	"unsa": {
+		"en": "Gurum is the native word for cloud. The Samguk Yusa writes 雲師, “Master of Cloud”.",
+		"ko": "구름은 우리말 그대로다. 『삼국유사』는 운사(雲師), 곧 ‘구름의 스승’이라 적는다.",
+		"truth": "characters"
+	},
+	"yumla": {
+		"en": "Yumla, 閻羅, is the Chinese spelling of Yama, the Sanskrit name of the king of the dead.",
+		"ko": "염라(閻羅)는 저승의 왕을 이르는 산스크리트 이름 야마를 한자로 적은 것이다.",
+		"truth": "characters"
+	},
+	"kangrim": {
+		"en": "What Kangrim meant is not recorded.",
+		"ko": "강림의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"haewonmek": {
+		"en": "What Haewonmek meant is not recorded.",
+		"ko": "해원맥의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"taripa": {
+		"en": "奪衣婆 is “the old woman who strips the clothes”, which is her work.",
+		"ko": "탈의파(奪衣婆)는 ‘옷을 벗기는 할멈’. 하는 일이 그대로 이름이다.",
+		"truth": "characters"
+	},
+	"hyuniong": {
+		"en": "懸衣翁 is “the old man who hangs the clothes”, which is his work.",
+		"ko": "현의옹(懸衣翁)은 ‘옷을 거는 할아범’. 하는 일이 그대로 이름이다.",
+		"truth": "characters"
+	},
+	"mujangsung": {
+		"en": "武裝僧 is “armed monk”.",
+		"ko": "무장승(武裝僧)은 ‘무장한 중’.",
+		"truth": "characters"
+	},
+	"sulmun": {
+		"en": "Jeju says it many ways: Seolmundae, Seonmundae, Seolmyeongdu. What it meant is not recorded. Halmang is “grandmother”.",
+		"ko": "설문대, 선문대, 설명두로 부르는 이름이 여럿이고 뜻은 전하지 않는다. 할망은 할머니의 제주말이다.",
+		"truth": "unknown"
+	},
+	"mundoryeong": {
+		"en": "Mun is his family, and a doryung is a young gentleman not yet married.",
+		"ko": "문은 집안의 성, 도령은 아직 장가들지 않은 젊은이를 이르는 말이다.",
+		"truth": "characters"
+	},
+	"gameunjang": {
+		"en": "Her sisters are silver, Eunjang, and brass, Notjang. What Gameunjang meant is not settled. Agi is “child”.",
+		"ko": "언니들은 은장, 놋장. 가믄장의 뜻은 정해지지 않았다. 아기는 어린아이.",
+		"truth": "unknown"
+	},
+	"baekjuto": {
+		"en": "What Bekjuto meant is not recorded.",
+		"ko": "백주또의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"socheonguk": {
+		"en": "What Socheon-guk meant is not recorded.",
+		"ko": "소천국의 뜻은 전하지 않는다.",
+		"truth": "unknown"
+	},
+	"sanbangdeok": {
+		"en": "Named for Sanbang, the mountain with a cave like a room: 山房.",
+		"ko": "방처럼 생긴 굴이 있는 산방산(山房山)에서 온 이름이다.",
+		"truth": "characters"
+	},
+	"go_tamla": {
+		"en": "Go is the family that comes down from him. The three founders share Ulna, 乙那; what it meant is not settled.",
+		"ko": "고는 그에게서 이어진 성. 을나(乙那)는 세 시조가 함께 쓰는 말이고 뜻은 정해지지 않았다.",
+		"truth": "unknown"
+	},
+	"yang_tamla": {
+		"en": "Yang is the family that comes down from him. The three founders share Ulna, 乙那; what it meant is not settled.",
+		"ko": "양은 그에게서 이어진 성. 을나(乙那)는 세 시조가 함께 쓰는 말이고 뜻은 정해지지 않았다.",
+		"truth": "unknown"
+	},
+	"bu_tamla": {
+		"en": "Bu is the family that comes down from him. The three founders share Ulna, 乙那; what it meant is not settled.",
+		"ko": "부는 그에게서 이어진 성. 을나(乙那)는 세 시조가 함께 쓰는 말이고 뜻은 정해지지 않았다.",
+		"truth": "unknown"
+	},
+	"chunnyun": {
+		"en": "Chunnyun, 千年, is “a thousand years”, and a jangja, 長者, is the rich man of old tales.",
+		"ko": "천년(千年)은 천 해. 장자(長者)는 옛이야기 속 큰 부자다.",
+		"truth": "characters"
+	},
+	"beknyun": {
+		"en": "Beknyun, 百年, is “a hundred years”. Father and daughters are a thousand, a hundred, fifty and ten.",
+		"ko": "백년(百年)은 백 해. 아버지와 딸들의 이름이 천, 백, 쉰, 열로 줄어든다.",
+		"truth": "characters"
+	},
+	"swinyun": {
+		"en": "Swin is “fifty” in native Korean: fifty years. Father and daughters are a thousand, a hundred, fifty and ten.",
+		"ko": "쉰 해라는 뜻. 아버지와 딸들의 이름이 천, 백, 쉰, 열로 줄어든다.",
+		"truth": "characters"
+	},
+	"sipnyun": {
+		"en": "Sipnyun, 十年, is “ten years”. Father and daughters are a thousand, a hundred, fifty and ten.",
+		"ko": "십년(十年)은 열 해. 아버지와 딸들의 이름이 천, 백, 쉰, 열로 줄어든다.",
+		"truth": "characters"
+	},
+	"buddha": {
+		"en": "Śākyamuni is “sage of the Śākya”, his people. Buddha is “the one who woke”.",
+		"ko": "석가모니는 ‘석가족의 성자’, 붓다는 ‘깨어난 이’라는 산스크리트 말이다.",
+		"truth": "characters"
+	},
+	"amitabha": {
+		"en": "Amitābha is Sanskrit for “light without measure”.",
+		"ko": "아미타바는 ‘헤아릴 수 없는 빛’이라는 산스크리트 말이다.",
+		"truth": "characters"
+	},
+	"yuanshi": {
+		"en": "元 “first”, 始 “beginning”, 天尊 “honored one of heaven”.",
+		"ko": "원(元)은 ‘으뜸’, 시(始)는 ‘비롯하다’, 천존(天尊)은 ‘하늘의 높은 이’.",
+		"truth": "characters"
+	},
+	"lingbao": {
+		"en": "靈 “numinous”, 寶 “treasure”, 天尊 “honored one of heaven”.",
+		"ko": "영(靈)은 ‘신령하다’, 보(寶)는 ‘보배’, 천존(天尊)은 ‘하늘의 높은 이’.",
+		"truth": "characters"
+	},
+	"daode": {
+		"en": "道 “the Way”, 德 “its power, virtue”, 天尊 “honored one of heaven”.",
+		"ko": "도(道)는 ‘길’, 덕(德)은 ‘덕’, 천존(天尊)은 ‘하늘의 높은 이’.",
+		"truth": "characters"
+	},
+	"jadeemperor": {
+		"en": "玉 “jade”, 皇 “emperor”, 上帝 “lord above”.",
+		"ko": "옥(玉)은 ‘옥’, 황(皇)은 ‘임금’, 상제(上帝)는 ‘하늘의 임금’.",
+		"truth": "characters"
+	},
+	"godfather": {
+		"en": "Haneunim is the sky, haneul, with -nim, the ending that honors. 天主 is “Lord of Heaven”.",
+		"ko": "하늘에 높이는 말 ‘-님’을 붙인 우리말. 천주(天主)는 ‘하늘의 주인’.",
+		"truth": "characters"
+	},
+	"holyspirit": {
+		"en": "聖 “holy”, 靈 “spirit”.",
+		"ko": "성(聖)은 ‘거룩하다’, 령(靈)은 ‘영’.",
+		"truth": "characters"
+	},
+	"jesus": {
+		"en": "Jesus is Hebrew Yeshua, “the Lord saves”. Christ is Greek for “the anointed one”.",
+		"ko": "예수는 히브리말 예슈아, ‘주께서 구원하신다’. 그리스도는 ‘기름 부음 받은 이’라는 그리스말이다.",
+		"truth": "record",
+		"source": "Matthew 1:21",
+		"sourceKo": "마태복음 1:21"
 	}
 }
