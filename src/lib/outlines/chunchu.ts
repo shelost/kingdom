@@ -5,7 +5,7 @@ export const chunchu: Outline = {
 	title: 'Spring & Autumn',
 	ko: '춘추오패',
 	hanja: '春秋五霸',
-	shelf: 'China',
+	shelf: 'Huaxia',
 	tagline: 'Guan Zhong and Bao Shuya · the first hegemon of the Spring and Autumn',
 	era: 'Spring and Autumn China',
 	years: '694–632 BC',

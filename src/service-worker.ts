@@ -14,6 +14,12 @@
  *   else the network, else the old copy.
  * - Everything else (the API, video and sound, other sites) is left alone.
  *
+ * Vercel ties a browser to one deploy with a cookie, and renews it only on a real page
+ * request. A page fetched from in here does not count as one, so the worker uses the
+ * browser's own request (navigation preload), and asks again without the cookie when a file
+ * is missing: otherwise a returning reader gets the new page with the old deploy's files,
+ * and new pictures, styles and code come back 404. See docs/brain/working/stale-deploys.md.
+ *
  * Off in dev, where a cached file would hide an edit.
  */
 const sw = self as unknown as ServiceWorkerGlobalScope;
@@ -45,6 +51,7 @@ sw.addEventListener('activate', (event) => {
 	event.waitUntil(
 		(async () => {
 			for (const name of await caches.keys()) if (!KEEP.has(name)) await caches.delete(name);
+			await sw.registration.navigationPreload?.enable();
 			await sw.clients.claim();
 		})()
 	);
@@ -69,11 +76,23 @@ async function keep(name: string, request: Request, response: Response): Promise
 	}
 }
 
+/** A file of this site; if the deploy this browser is tied to lacks it, the live deploy's. */
+async function file(request: Request): Promise<Response> {
+	const response = await fetch(request);
+	if (response.status !== 404 || new URL(request.url).origin !== sw.location.origin) return response;
+	try {
+		const live = await fetch(new Request(request, { credentials: 'omit', cache: 'no-cache' }));
+		return live.ok ? live : response;
+	} catch {
+		return response;
+	}
+}
+
 /** Named by its contents, so a kept copy is always right. */
 async function fromCacheFirst(event: FetchEvent, name: string): Promise<Response> {
 	const cached = await caches.match(event.request);
 	if (cached) return cached;
-	const response = await fetch(event.request);
+	const response = await file(event.request);
 	event.waitUntil(keep(name, event.request, response.clone()));
 	return response;
 }
@@ -86,7 +105,7 @@ async function freshOrNetwork(event: FetchEvent, name: string): Promise<Response
 		if (Number.isFinite(kept) && Date.now() - kept < ART_FRESH) return cached;
 	}
 	try {
-		const response = await fetch(event.request);
+		const response = await file(event.request);
 		event.waitUntil(keep(name, event.request, response.clone()));
 		return response.ok || !cached ? response : cached;
 	} catch (err) {
@@ -108,10 +127,12 @@ async function page(event: FetchEvent): Promise<Response> {
 	const request = event.request;
 	const cache = await caches.open(PAGES);
 	const cached = await cache.match(request);
-	const network = fetch(request).then((response) => {
+	const network = (async () => {
+		const preloaded = (await event.preloadResponse) as Response | undefined;
+		const response = preloaded ?? (await fetch(request));
 		event.waitUntil(keep(PAGES, request, response.clone()));
 		return response;
-	});
+	})();
 	if (!cached) {
 		return network.catch(() => new Response(OFFLINE, { status: 503, headers: { 'content-type': 'text/html; charset=utf-8' } }));
 	}

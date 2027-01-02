@@ -7,6 +7,8 @@
 	import { REIGNMAKER_PARTS, REIGNMAKER_VOLUMES } from '$lib/reignmakerBooks';
 	import { OURLAND_PARTS, OURLAND_VOLUMES } from '$lib/ourLandBooks';
 	import { SEED_PARTS, SEED_VOLUMES } from '$lib/seedBooks';
+	import { KINGS_PARTS, KINGS_VOLUMES } from '$lib/kingsBooks';
+	import Named from '$lib/components/Named.svelte';
 	import { ALL_SECTIONS } from '$lib/allBooks';
 	import type { StoryPart } from '$lib/storyShelf';
 	import { PARTS, type DirectoryEpisode } from '$lib/episodeDirectory';
@@ -38,17 +40,18 @@
 		series?: BookSeries;
 	} = $props();
 
-	type StoryShelfId = 'godking' | 'reignmaker' | 'ourland' | 'seed';
+	type StoryShelfId = 'godking' | 'reignmaker' | 'ourland' | 'seed' | 'kings';
 	const STORY: Record<StoryShelfId, { parts: StoryPart[]; volumes: BookVolume[] }> = {
 		godking: { parts: GODKING_PARTS, volumes: GODKING_VOLUMES },
 		reignmaker: { parts: REIGNMAKER_PARTS, volumes: REIGNMAKER_VOLUMES },
 		ourland: { parts: OURLAND_PARTS, volumes: OURLAND_VOLUMES },
-		seed: { parts: SEED_PARTS, volumes: SEED_VOLUMES }
+		seed: { parts: SEED_PARTS, volumes: SEED_VOLUMES },
+		kings: { parts: KINGS_PARTS, volumes: KINGS_VOLUMES }
 	};
 
 	let ko = $derived(reading.lang === 'ko');
 	let story = $derived(
-		series === 'godking' || series === 'reignmaker' || series === 'ourland' || series === 'seed'
+		series === 'godking' || series === 'reignmaker' || series === 'ourland' || series === 'seed' || series === 'kings'
 			? STORY[series]
 			: null
 	);
@@ -239,12 +242,12 @@
 												<span class="main">
 													<span class="num">{ep.number}</span>
 													<span class="title-cluster">
-														<span class="title">{ko && ep.ko ? ep.ko : ep.title}</span>
-														{#if ep.hook && ep.hook !== ep.title}<span class="blurb">{ep.hook}</span>{/if}
+														<span class="title">{#if ko && ep.ko}{ep.ko}{:else if series === 'kings'}<Named text={ep.title} />{:else}{ep.title}{/if}</span>
+														{#if ep.hook && ep.hook !== ep.title}<span class="blurb">{#if series === 'kings'}<Named text={ep.hook} before={ko ? [] : [ep.title]} />{:else}{ep.hook}{/if}</span>{/if}
 													</span>
 												</span>
 												<span class="aside">
-													{#if ep.year}<span class="year">{ep.year}</span>{/if}
+													{#if ep.year}<span class="year">{#if series === 'kings'}<Named text={ep.year} />{:else}{ep.year}{/if}</span>{/if}
 												</span>
 											</a>
 										</li>
@@ -677,6 +680,10 @@
 		font-size: 0.75rem;
 		line-height: 1.35;
 		color: var(--ink-dim);
+		/* room for the small English under an original name */
+		&:has(:global(ruby)) {
+			line-height: 1.85;
+		}
 	}
 
 	.type-mark,

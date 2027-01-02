@@ -151,6 +151,16 @@ export type Outline = {
 	hanja?: string;
 	/** Shelf on the index page. */
 	shelf: string;
+	/**
+	 * People, places and books of the Bible go by their original names, from `$lib/kings/names`, with the
+	 * English small underneath. An object says so too, and gives this story’s own English for a name that
+	 * belongs to two people: `{ Hoshea: 'Hosea' }`, where the last king of Israel is Hoshea in English too.
+	 */
+	originalNames?: boolean | Record<string, string>;
+	/** Korean Bible forms for the names in `originalNames` that belong to two people. */
+	koreanNames?: Record<string, string>;
+	/** Only a short outline so far: parts with a summary and no episodes. The pages say so. */
+	sketch?: boolean;
 	/** Short era chip, separate from the book title. */
 	badge?: string;
 	/** Genre line under the title. */

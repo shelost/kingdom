@@ -440,81 +440,103 @@ export const STORY_LORE: Record<string, StoryLore> = {
 
 	judges: {
 		creeds: {
-			Joshua: { stance: 'Covenant conquest', wants: 'The land promised to Moses, and the people faithful in it.', verdict: 'partly', history: 'The book of Joshua tells a swift conquest; Judges and archaeology suggest a slow settlement over generations. The outline plays the tension.' },
-			Deborah: { stance: 'Prophetic judgment', wants: 'Israel to stop waiting for a man to save it.', verdict: 'backed', history: 'Judges 4–5; the Song of Deborah is among the oldest Hebrew poetry.' },
-			Gideon: { stance: 'Reluctant deliverer', wants: 'Proof, and then more proof.', verdict: 'backed', history: 'Judges 6–8: the fleece, three hundred men, and his refusal of the crown (while naming his son “my father is king”).' },
-			Samson: { stance: 'Strength without discipline', wants: 'Whatever he sees.', verdict: 'backed', history: 'Judges 13–16; the folk-hero texture is the text’s own.' }
+			Yehoshua: { stance: 'Covenant conquest', wants: 'The land promised to Moshe, and the people faithful in it.', verdict: 'partly', history: 'The book of Yehoshua tells a swift conquest; Shopetim and archaeology suggest a slow settlement over generations. The outline plays the tension.' },
+			Debora: { stance: 'Prophetic judgment', wants: 'Yisrael to stop waiting for a man to save it.', verdict: 'backed', history: 'Shopetim 4–5; the Song of Debora is among the oldest Hebrew poetry.' },
+			Gidon: { stance: 'Reluctant deliverer', wants: 'Proof, and then more proof.', verdict: 'backed', history: 'Shopetim 6–8: the fleece, three hundred men, and his refusal of the crown (while naming his son “my father is king”).' },
+			Shimshon: { stance: 'Strength without discipline', wants: 'Whatever he sees.', verdict: 'backed', history: 'Shopetim 13–16; the folk-hero texture is the text’s own.' }
 		},
 		sobriquets: {
-			Joshua: ['Son of Nun', 'Moses’ servant'],
-			Deborah: ['Mother in Israel'],
-			Gideon: ['Jerubbaal, “let Baal contend”', 'Mighty man of valour (said sarcastically by an angel)'],
-			Samson: ['The Nazirite', 'The Danite strongman']
+			Yehoshua: ['Son of Nun', 'Moshe’ servant'],
+			Debora: ['Mother in Yisrael'],
+			Gidon: ['Yerubbaal, “let Baal contend”', 'Mighty man of valour (said sarcastically by an angel)'],
+			Shimshon: ['The Nazirite', 'The strongman of Dan']
 		},
 		legends: [
-			{ name: 'The Exodus', body: 'Slavery in Egypt, the sea parted, the generation that died in the desert.' },
+			{ name: 'The Exodus', body: 'Slavery in Mitsrayim, the sea parted, the generation that died in the desert.' },
 			{ name: 'Abraham’s promise', body: 'Land and descendants like the stars. Every battle cashes it in.' },
 			{ name: 'Sinai', body: 'The covenant and the law: blessing for obedience, curses for the rest.' },
-			{ name: 'The Anakim', body: 'The giants the spies saw in Canaan, which kept a generation out of the land.' }
+			{ name: 'The Anaqim', body: 'The giants the spies saw in Kenaan, which kept a generation out of the land.' }
 		],
 		concepts: [
 			{ name: 'The twelve tribes', body: 'A confederation with no king, no capital and no army except who answers the trumpet.' },
-			{ name: 'The ban', ko: '헤렘', body: 'Herem: a city devoted entirely to God, nothing taken. Achan takes something.' },
+			{ name: 'The ban', ko: '헤렘', body: 'Herem: a city devoted entirely to God, nothing taken. Akan takes something.' },
 			{ name: 'The judge', ko: '사사', body: 'Shofet: a deliverer raised for one crisis, not a dynasty.' },
-			{ name: 'The Nazirite vow', body: 'No wine, no corpses, no razor. Samson breaks all three.' },
-			{ name: 'The Ark of the Covenant', body: 'The gold chest that goes before the army. It crosses the Jordan first.' }
+			{ name: 'The Nazirite vow', body: 'No wine, no corpses, no razor. Shimshon breaks all three.' },
+			{ name: 'The Ark of the Covenant', body: 'The gold chest that goes before the army. It crosses the Yarden first.' }
 		]
 	},
 
-	'lord-and-shepherd': {
+	kingdom: {
 		creeds: {
-			David: { stance: 'The anointed outlaw', wants: 'God’s favour, and everything he looks at.', verdict: 'backed', history: 'Samuel’s books are unusually frank: the giant, the outlaw years, Bathsheba, Absalom. The Tel Dan stele names a “House of David”.' },
-			Saul: { stance: 'The first king, unchosen twice', wants: 'To keep a crown he never asked for.', verdict: 'backed', history: '1 Samuel: anointed, then rejected, then haunted.' },
-			Jonathan: { stance: 'Love over succession', wants: 'David to have what was his.', verdict: 'backed', history: 'He gives David his robe, sword and bow, and dies beside his father at Gilboa.' }
+			Dawid: { stance: 'The anointed outlaw', wants: 'God’s favour, and everything he looks at.', verdict: 'backed', history: 'Shemuel’s books are unusually frank: the giant, the outlaw years, Bat-Sheba, Abshalom. The Tel Dan stele names a “House of Dawid”.' },
+			'Sha’ul': { stance: 'The first king, unchosen twice', wants: 'To keep a crown he never asked for.', verdict: 'backed', history: '1 Shemuel: anointed, then rejected, then haunted.' },
+			Yehonatan: { stance: 'Love over succession', wants: 'Dawid to have what was his.', verdict: 'backed', history: 'He gives Dawid his robe, sword and bow, and dies beside his father at Gilboa.' },
+			Shelomo: { stance: 'Wisdom as statecraft', wants: 'Peace, a temple, and every alliance a marriage can buy.', verdict: 'partly', history: 'The scale of his kingdom is debated by archaeologists; the text itself criticises the wives, horses and forced labour.' },
+			Eliyahu: { stance: 'YHWH alone', wants: 'Baal gone from Yisrael.', verdict: 'backed', history: '1 Melakim 17–19, 21 and 2 Melakim 2.' },
+			Izebel: { stance: 'Royal absolutism', wants: 'Baal’s kingdom, and a king who acts like one.', verdict: 'partly', history: 'The text is hostile; a princess of the Tsidonim raised where kings simply took vineyards.' },
+			Yirmeyahu: { stance: 'Submit to Babel', wants: 'Yehuda to live, even in chains.', verdict: 'backed', history: 'His book records the scroll burned, the cistern and the siege. Called a traitor for telling the truth.' }
 		},
 		sobriquets: {
-			David: ['The Sweet Singer of Israel', 'The man after God’s own heart', 'Son of Jesse'],
-			Saul: ['Head and shoulders above the rest'],
-			Jonathan: ['The bowman of Michmash']
+			Dawid: ['The Sweet Singer of Yisrael', 'The man after God’s own heart', 'Son of Yishai'],
+			'Sha’ul': ['Head and shoulders above the rest'],
+			Yehonatan: ['The bowman of Mikmas'],
+			Shelomo: ['Yedidyah, Beloved of YHWH', 'The Wise'],
+			Eliyahu: ['The Tishbi', 'The Troubler of Yisrael (said by Ahab)'],
+			Izebel: ['Daughter of the Tsidonim'],
+			Yirmeyahu: ['The Weeping Prophet']
 		},
 		legends: [
-			{ name: 'Moses and the Exodus', body: 'The founding memory everyone swears by.' },
-			{ name: 'The judges', body: 'Samson, Gideon, Deborah: the heroes Israel’s elders want replaced with a king.' },
-			{ name: 'Ruth of Moab', body: 'David’s great-grandmother, a foreigner. It comes up when it is useful.' },
-			{ name: 'The Ark at Shiloh', body: 'Captured by the Philistines, returned with plagues. David will dance it into Jerusalem.' }
+			{ name: 'The judges', body: 'Shimshon, Gidon, Debora: the heroes Yisrael’s elders want replaced with a king.' },
+			{ name: 'Rut of Moab', body: 'Dawid’s great-grandmother, a foreigner. It comes up when it is useful.' },
+			{ name: 'The Ark at Shilo', body: 'Captured by the Pelishtim, returned with plagues. Dawid will dance it into Yerushalayim.' },
+			{ name: 'Dawid’s lamp', body: 'The promise that Dawid’s line will never lose the throne. Every disaster is measured against it.' },
+			{ name: 'Moshe and the Exodus', body: 'The founding memory everyone swears by, and the law that the scroll found in the Temple claims to be.' },
+			{ name: 'The Exodus calves', body: 'Yarobam’s golden calves echo Aharon’s; the text does not miss it.' }
 		],
 		concepts: [
-			{ name: 'Anointing', body: 'Oil poured by a prophet: the mashiach. Saul and David are both anointed, at the same time.' },
-			{ name: 'The prophet as kingmaker', body: 'Samuel makes and unmakes; Nathan rebukes. Kings answer to someone.' },
-			{ name: 'The Mighty Men', body: 'David’s outlaw band turned royal guard. Uriah is one of them.' },
-			{ name: 'Philistine iron', body: 'The Philistines control the smiths; Israel sharpens its ploughs at their forges.' }
-		]
-	},
-
-	kings: {
-		creeds: {
-			Solomon: { stance: 'Wisdom as statecraft', wants: 'Peace, a temple, and every alliance a marriage can buy.', verdict: 'partly', history: 'The scale of his kingdom is debated by archaeologists; the text itself criticises the wives, horses and forced labour.' },
-			Elijah: { stance: 'Yahweh alone', wants: 'Baal gone from Israel.', verdict: 'backed', history: '1 Kings 17–19, 21 and 2 Kings 2.' },
-			Jezebel: { stance: 'Royal absolutism', wants: 'Baal’s kingdom, and a king who acts like one.', verdict: 'partly', history: 'The text is hostile; a Phoenician princess raised where kings simply took vineyards.' },
-			Jeremiah: { stance: 'Submit to Babylon', wants: 'Judah to live, even in chains.', verdict: 'backed', history: 'His book records the scroll burned, the cistern and the siege. Called a traitor for telling the truth.' }
-		},
-		sobriquets: {
-			Solomon: ['Jedidiah, Beloved of the Lord', 'The Wise'],
-			Elijah: ['The Tishbite', 'The Troubler of Israel (said by Ahab)'],
-			Jezebel: ['Daughter of the Sidonians'],
-			Jeremiah: ['The Weeping Prophet']
-		},
-		legends: [
-			{ name: 'David’s lamp', body: 'The promise that David’s line will never lose the throne. Every disaster is measured against it.' },
-			{ name: 'Moses and Sinai', body: 'The law the scroll found in the Temple claims to be.' },
-			{ name: 'The Exodus calves', body: 'Jeroboam’s golden calves echo Aaron’s; the text does not miss it.' }
-		],
-		concepts: [
-			{ name: 'The Temple', body: 'Solomon’s house for God in Jerusalem. The centre the north refuses.' },
+			{ name: 'Anointing', body: 'Oil poured by a prophet: the mashiach. Sha’ul and Dawid are both anointed, at the same time.' },
+			{ name: 'The prophet as kingmaker', body: 'Shemuel makes and unmakes; Natan rebukes. Kings answer to someone.' },
+			{ name: 'The Mighty Men', body: 'Dawid’s outlaw band turned royal guard. Uriya is one of them.' },
+			{ name: 'Pelishti iron', body: 'The Pelishtim control the smiths; Yisrael sharpens its ploughs at their forges.' },
+			{ name: 'The Temple', body: 'Shelomo’s house for God in Yerushalayim. The centre the north refuses.' },
 			{ name: 'The high places', body: 'Local altars on hills. Kings are graded by whether they tore them down.' },
-			{ name: 'Baal and Asherah', body: 'The storm god and the mother goddess of Canaan, rivals for Israel’s worship.' },
-			{ name: 'Sons of the prophets', body: 'Prophetic guilds attached to Elijah and Elisha.' },
-			{ name: 'Assyrian deportation', body: 'Whole populations moved across the empire. Samaria ends this way.' }
+			{ name: 'Baal and Ashera', body: 'The storm god and the mother goddess of Kenaan, rivals for Yisrael’s worship.' },
+			{ name: 'Sons of the prophets', body: 'Prophetic guilds attached to Eliyahu and Elisha.' },
+			{ name: 'Deportation', body: 'Whole populations moved across the empire. Shomeron ends this way.' }
+		]
+	},
+
+	prophets: {
+		creeds: {
+			Daniyel: { stance: 'Serve the city, bow to nobody', wants: 'To do honest work for a bad empire and still be himself at the end of it.', verdict: 'backed', history: 'Daniyel 1–6. Yirmeyahu’s letter told the exiles to “seek the peace of the city”, and Daniyel is what that looks like at the top.' },
+			'Nabu-kudurri-usur': { stance: 'Everyone under one tree', wants: 'A Babel that outlives him.', verdict: 'partly', history: 'The builder and conqueror are in his own inscriptions. The dreams, the furnace and the grass are only in Daniyel.' },
+			Yehezqel: { stance: 'It’s already over, so listen', wants: 'For them to stop waiting for the city to be saved.', verdict: 'backed', history: 'His book is the most carefully dated of the prophets, fourteen dates from 593 to 571 BC.' },
+			'Bel-shar-usur': { stance: 'After us, nobody', wants: 'One good night.', verdict: 'partly', history: 'Babylonian records show a capable regent. The feast is told by Daniyel, and Greek writers also say the city was at a festival when it fell.' },
+			Hoshea: { stance: 'God is a wronged husband', wants: 'Her back, and Yisrael back.', verdict: 'partly', history: 'Hoshea 1–3. Readers have argued for two thousand years about how much of the marriage is a parable.' },
+			Mika: { stance: 'Justice before incense', wants: 'The big houses to give the fields back.', verdict: 'backed', history: 'Mika 2–3 and 6. The elders of the land quote him a century later in Yirmeyahu 26.' },
+			Daryawesh: { stance: 'A quiet kingdom', wants: 'To be liked by everybody at once.', verdict: 'dramatized', history: 'Known only from Daniyel. See “What’s argued about”.' },
+			Kurush: { stance: 'Every god in his own house', wants: 'Peoples who are grateful.', verdict: 'backed', history: 'His clay cylinder says he sent gods and peoples home all over the empire. It doesn’t mention Yehuda, and Ezra does.' },
+			Haggai: { stance: 'Build it first', wants: 'A roof by winter.', verdict: 'backed', history: 'Haggai 1–2, five dated messages in four months of 520 BC.' }
+		},
+		sobriquets: {
+			Daniyel: ['Belteshatsar, on the payroll', 'Man Greatly Beloved (Gabriel’s name for him)'],
+			'Nabu-kudurri-usur': ['King of Kings', '“Nebukadnetsar”, as the captives heard it'],
+			Yehezqel: ['Son of Man (what God calls him, ninety-odd times)'],
+			Gabriel: ['The Man in the Vision']
+		},
+		legends: [
+			{ name: 'Yosep in Mitsrayim', body: 'Every child from Yehuda knows the one about the captive who read a foreign king’s dreams. Daniyel’s friends tease him with it.' },
+			{ name: 'Marduk and the sea', body: 'Babel’s own creation story: the god kills the sea and makes the world out of her. It’s read aloud every New Year. Daniyel’s beasts come up out of that same sea.' },
+			{ name: 'The seven wise ones', body: 'Fish-cloaked sages who taught people everything before the Flood. The king’s school says its lessons go back to them.' },
+			{ name: 'Tammuz', body: 'The shepherd god who dies in the summer heat and is wept for. Yehezqel finds the women of Yerushalayim crying for him at the Temple gate.' }
+		],
+		concepts: [
+			{ name: 'The exile', body: 'Babel took the leaders, the smiths and the clever, and left the poor to farm. Those taken weren’t slaves. They were settled in villages, taxed, and never allowed to forget it.' },
+			{ name: 'The Kasdim', body: 'A people of the southern marshes who took over Babel, and then, because they were known for reading the sky, the word for astrologers.' },
+			{ name: 'The law of Madai and Paras', body: 'In the story, a royal decree that not even the king can undo. Everyone’s scheme depends on it.' },
+			{ name: 'A prophet’s sign', body: 'Not a prediction so much as a performance: a brick, a shaved head, a marriage, a field.' },
+			{ name: 'Weeks of years', body: 'Seven years as one “week”. Every seventh the land rests. Seventy years of ruin gives it back the rests it was owed (2 Dibre-Hayamim 36:21).' },
+			{ name: 'Apocalypse', body: 'A Greek word for pulling off a cover. Animals for empires, numbers for time, an angel to explain, and the promise that somebody’s keeping count.' }
 		]
 	},
 

@@ -1,17 +1,25 @@
 <script lang="ts">
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import NsfwToggle from '$lib/components/NsfwToggle.svelte';
+	import KingsNames from '$lib/components/KingsNames.svelte';
+	import Named from '$lib/components/Named.svelte';
 	import StoryWorldMap from '$lib/components/StoryWorldMap.svelte';
 	import { staticAsset } from '$lib/staticAsset.svelte';
 	import { filterNsfw } from '$lib/nsfwUi.svelte';
 	import { resolve } from '$app/paths';
 	import { episodeCount, heroStill } from '$lib/outlines';
+	import { namesIn, originalName } from '$lib/kings/names';
 	import { EPISODE_KIND_META } from '$lib/episodeKindMeta';
 	import { plateTab, reading } from '$lib/readingState.svelte';
 	import type { Lore, Note, Outline, Person, RenderedMap, Still, Verdict } from '$lib/outlines/types';
 
-	let { outline, maps = [] }: { outline: Outline; maps?: RenderedMap[] } = $props();
+	/** `of` is the story this is a book of, when it is one of several. */
+	let { outline, of, maps = [] }: { outline: Outline; of?: { slug: string; title: string; ko: string }; maps?: RenderedMap[] } = $props();
 
+	/** The Bible stories: people and places keep their original names, with the English small underneath. */
+	const named = $derived(!!outline.originalNames);
+	const english = $derived(typeof outline.originalNames === 'object' ? outline.originalNames : {});
+	const names = $derived(named ? namesIn(JSON.stringify(outline)) : []);
 	const hero = $derived(heroStill(outline));
 	const stills = $derived(filterNsfw(outline.images));
 	const hasIntimate = $derived(outline.images.some((s) => s.nsfw));
@@ -43,10 +51,11 @@
 			{ id: 'stills', label: plateTab('Stills', '장면'), show: outline.images.length > 1 },
 			{ id: 'leads', label: plateTab('Leads', '주역'), show: leads.length > 0 },
 			{ id: 'cast', label: plateTab('Characters', '인물'), show: supporting.length > 0 },
+			{ id: 'names', label: plateTab('Names', '이름'), show: named },
 			{ id: 'creeds', label: plateTab('Where they stand', '입장'), show: creeds.length > 0 },
 			{ id: 'bonds', label: plateTab('Bonds', '인연'), show: outline.bonds.length > 0 },
 			{ id: 'quotes', label: plateTab('Quotes', '인용'), show: outline.quotes.length > 0 },
-			{ id: 'chapters', label: plateTab('Chapters', '장'), show: outline.parts.length > 0 },
+			{ id: 'chapters', label: outline.sketch ? plateTab('Parts', '부') : plateTab('Chapters', '장'), show: outline.parts.length > 0 },
 			{ id: 'arcs', label: plateTab('Arcs', '궤적'), show: outline.arcs.length > 0 },
 			{ id: 'themes', label: plateTab('Themes', '주제'), show: outline.themes.length > 0 },
 			{ id: 'legends', label: plateTab('Legends', '전설'), show: legends.length > 0 },
@@ -61,11 +70,13 @@
 	);
 </script>
 
+{#snippet say(text: string, before?: string[])}{#if named}<Named {text} {before} {english} />{:else}{text}{/if}{/snippet}
+
 {#snippet bi(en: string, ko?: string, extra?: string)}
 	{#if reading.lang === 'ko' && ko}
 		{ko}{extra ? ` ${extra}` : ''}
 	{:else}
-		{en}
+		{@render say(en)}
 		{#if reading.lang === 'both' && ko}
 			<span class="ko">{ko}{extra ? ` ${extra}` : ''}</span>
 		{/if}
@@ -78,36 +89,50 @@
 			{#if c.portrait}
 				<img src={staticAsset(c.portrait)} alt={c.name} loading="lazy" />
 			{:else}
-				<span aria-hidden="true">{c.ko.slice(0, 1)}</span>
+				<span aria-hidden="true">{(named && reading.lang !== 'ko' ? c.name : c.ko).slice(0, 1)}</span>
 			{/if}
 		</div>
 		<div class="person-text">
-			<h3>
-				{@render bi(c.name, c.ko, c.hanja)}
-			</h3>
-			<p class="epithet">{c.epithet}</p>
+			{#if named && originalName(c.name)}
+				{@const own = originalName(c.name)}
+				{@const small = english[c.name] ?? own?.en}
+				<h3>
+					{reading.lang === 'ko' ? c.ko : c.name}
+					{#if own?.script}<span class="script" lang={own.lang} dir="auto">{own.script}</span>{/if}
+				</h3>
+				{#if reading.lang !== 'en' || small !== c.name}
+					<p class="english">
+						{reading.lang === 'ko' ? c.name : small}{#if reading.lang === 'both'}{' · '}{c.ko}{/if}
+					</p>
+				{/if}
+			{:else}
+				<h3>
+					{@render bi(c.name, c.ko, c.hanja)}
+				</h3>
+			{/if}
+			<p class="epithet">{@render say(c.epithet, [c.name])}</p>
 			{#if c.sobriquets?.length}
 				<ul class="sobriquets">
-					{#each c.sobriquets as s (s)}<li>{s}</li>{/each}
+					{#each c.sobriquets as s (s)}<li>{@render say(s, [c.name])}</li>{/each}
 				</ul>
 			{/if}
-			<p class="person-meta"><span class="swatch"></span>{c.side} · {c.life}</p>
-			<blockquote class="line">{c.line}</blockquote>
+			<p class="person-meta"><span class="swatch"></span><span>{@render say(c.side, [c.name])} · {@render say(c.life)}</span></p>
+			<blockquote class="line">{@render say(c.line, [c.name])}</blockquote>
 			<dl>
 				{#if c.creed}
 					<dt>Creed</dt>
-					<dd><b>{c.creed.stance}.</b> {c.creed.wants}</dd>
+					<dd><b>{@render say(c.creed.stance, [c.name])}.</b> {@render say(c.creed.wants, [c.name])}</dd>
 				{/if}
 				{#if c.look}
 					<dt>Look</dt>
-					<dd>{c.look}</dd>
+					<dd>{@render say(c.look, [c.name, c.line])}</dd>
 				{/if}
 				<dt>Wants</dt>
-				<dd>{c.want}</dd>
+				<dd>{@render say(c.want, [c.name, c.line, c.look ?? ''])}</dd>
 				<dt>Voice</dt>
-				<dd>{c.voice}</dd>
+				<dd>{@render say(c.voice, [c.name, c.line, c.look ?? '', c.want])}</dd>
 				<dt>Arc</dt>
-				<dd>{c.arc}</dd>
+				<dd>{@render say(c.arc, [c.name, c.line, c.look ?? '', c.want, c.voice])}</dd>
 			</dl>
 		</div>
 	</li>
@@ -120,7 +145,7 @@
 				<dt>
 					{@render bi(l.name, [l.ko, l.hanja].filter(Boolean).join(' '))}
 				</dt>
-				<dd>{l.body}</dd>
+				<dd>{@render say(l.body, [l.name])}</dd>
 			</div>
 		{/each}
 	</dl>
@@ -129,15 +154,15 @@
 {#snippet notes(list: Note[])}
 	<dl class="notes">
 		{#each list as n (n.title)}
-			<dt>{n.title}</dt>
+			<dt>{@render say(n.title)}</dt>
 			{#each n.body as para, i (i)}
-				<dd>{para}</dd>
+				<dd>{@render say(para, [n.title, ...n.body.slice(0, i)])}</dd>
 			{/each}
 		{/each}
 	</dl>
 {/snippet}
 
-<main class="outline" style:--accent={outline.accent}>
+<main class={['outline', { named }]} style:--accent={outline.accent}>
 	<SiteNavSpace />
 
 	{#if hero}
@@ -148,7 +173,11 @@
 
 	<div class="layout">
 		<nav class="toc" aria-label="Outline sections">
-			<a class="back" href={resolve('/stories')}>{plateTab('← All stories', '← 모든 이야기')}</a>
+			{#if of}
+				<a class="back" href={resolve('/stories/[slug]', { slug: of.slug })}>{plateTab(`← ${of.title}`, `← ${of.ko}`)}</a>
+			{:else}
+				<a class="back" href={resolve('/stories')}>{plateTab('← All stories', '← 모든 이야기')}</a>
+			{/if}
 			<ol>
 				{#each sections as s (s.id)}
 					<li><a href={`#${s.id}`}>{s.label}</a></li>
@@ -159,27 +188,38 @@
 		<article class="column">
 			<header class="head">
 				<p class="eyebrow">
-					{outline.shelf} · {outline.era}
+					{outline.shelf} · {@render say(outline.era)}
 					{#if outline.badge}<span class="badge">{outline.badge}</span>{/if}
 				</p>
 				<h1>
 					{@render bi(outline.title, outline.ko, outline.hanja)}
 				</h1>
-				<p class="tagline">{outline.tagline}</p>
-				<p class="meta">{outline.years} · {outline.parts.length} parts · {episodes} episodes</p>
+				<p class="tagline">{@render say(outline.tagline)}</p>
+				<p class="meta">{outline.years} · {outline.parts.length} parts{outline.sketch ? '' : ` · ${episodes} episodes`}</p>
+				{#if outline.sketch}
+					<p class="sketch">
+						{plateTab('This is a short outline. Its episodes haven’t been written yet.', '짧은 개요다. 각 편은 아직 쓰지 않았다.')}
+					</p>
+				{/if}
+				{#if outline.slug === 'kingdom'}
+					<p class="factions-link">
+						<a href={resolve('/kingdom-of-yhwh')}>{plateTab('Kings and sides', '왕들과 세력')}</a>
+						· <a href={`${resolve('/books')}?shelf=kings`}>{plateTab('On the shelf', '서가')}</a>
+					</p>
+				{/if}
 				{#if outline.slug === 'our-land'}
 					<p class="factions-link">
 						<a href={resolve('/breaking')}>{plateTab('Factions and the years', '세력과 연표')}</a>
 					</p>
 				{/if}
-				<p class="logline">{outline.logline}</p>
-				<p class="opening">{outline.opening}</p>
+				<p class="logline">{@render say(outline.logline)}</p>
+				<p class="opening">{@render say(outline.opening, [outline.logline])}</p>
 			</header>
 
 			<section id="synopsis">
 				<h2>{plateTab('Synopsis', '줄거리')}</h2>
 				{#each outline.synopsis as para, i (i)}
-					<p>{para}</p>
+					<p>{@render say(para)}</p>
 				{/each}
 			</section>
 
@@ -188,7 +228,7 @@
 					<h2>{plateTab('Maps', '지도')}</h2>
 					<div class="maps">
 						{#each maps as m (m.id)}
-							<StoryWorldMap map={m} />
+							<StoryWorldMap map={m} {named} {english} />
 						{/each}
 					</div>
 				</section>
@@ -209,7 +249,7 @@
 										{#if still.kind}<span class="tag">{still.kind}</span>{/if}
 										{#if still.nsfw}<span class="tag">intimate</span>{/if}
 										{#if still.year}<span class="years">{still.year}</span>{/if}
-										{still.caption}
+										{@render say(still.caption)}
 									</figcaption>
 								</figure>
 							</li>
@@ -245,6 +285,13 @@
 				</section>
 			{/if}
 
+			{#if named}
+				<section id="names">
+					<h2>{plateTab('Names', '이름')}</h2>
+					<KingsNames {names} {english} korean={outline.koreanNames} />
+				</section>
+			{/if}
+
 			{#if creeds.length}
 				<section id="creeds">
 					<h2>{plateTab('Where they stand', '입장')}</h2>
@@ -258,11 +305,11 @@
 									<div class="creed-head">
 										<span class="swatch"></span>
 										<b>{@render bi(c.name, c.ko)}</b>
-										<span class="stance">{c.creed.stance}</span>
+										<span class="stance">{@render say(c.creed.stance, [c.name])}</span>
 										<span class={`verdict ${c.creed.verdict}`}>{VERDICT[c.creed.verdict]}</span>
 									</div>
-									<p class="creed-wants">{c.creed.wants}</p>
-									<p class="creed-history">{c.creed.history}</p>
+									<p class="creed-wants">{@render say(c.creed.wants, [c.name])}</p>
+									<p class="creed-history">{@render say(c.creed.history, [c.name, c.creed.wants])}</p>
 								</li>
 							{/if}
 						{/each}
@@ -276,9 +323,9 @@
 					<ul class="bonds">
 						{#each outline.bonds as b (b.a + b.b)}
 							<li>
-								<h3>{b.a} <span class="amp">&amp;</span> {b.b}</h3>
-								<p class="kind">{b.kind}</p>
-								<p>{b.body}</p>
+								<h3>{@render say(b.a)} <span class="amp">&amp;</span> {@render say(b.b)}</h3>
+								<p class="kind">{@render say(b.kind, [b.a, b.b])}</p>
+								<p>{@render say(b.body, [b.a, b.b, b.kind])}</p>
 							</li>
 						{/each}
 					</ul>
@@ -293,9 +340,9 @@
 							<li>
 								<blockquote>
 									{#if q.original}<p class="original">{q.original}</p>{/if}
-									<p>“{q.text}”</p>
+									<p>“{@render say(q.text)}”</p>
 								</blockquote>
-								<p class="cite">{q.who}{q.source ? ` · ${q.source}` : ''}</p>
+								<p class="cite">{@render say(q.who, [q.text])}{#if q.source}{' · '}{@render say(q.source, [q.text, q.who])}{/if}</p>
 							</li>
 						{/each}
 					</ul>
@@ -303,21 +350,21 @@
 			{/if}
 
 			<section id="chapters">
-				<h2>{plateTab('Chapters', '장')}</h2>
-				<p class="lede">
+				<h2>{outline.sketch ? plateTab('Parts', '부') : plateTab('Chapters', '장')}</h2>
+				{#if !outline.sketch}<p class="lede">
 					{plateTab(
 						'Each episode opens on one short hook line and ends on a bold next-episode card. † marks a named death; flashbacks are told as memory inside the episode around them.',
 						'각 편은 짧은 첫 줄로 열고, 굵은 다음 편 카드로 닫는다. †는 이름이 있는 죽음이고, 회상은 그 편 안의 기억이다.'
 					)}
-				</p>
+				</p>{/if}
 				{#each numbered as part (part.id)}
 					<section class="part">
 						<header class="part-head">
 							<h3>{@render bi(part.title, part.ko)}</h3>
-							<span class="years">{part.years}</span>
+							<span class="years">{@render say(part.years)}</span>
 						</header>
-						<p class="part-summary">{part.summary}</p>
-						<ol class="episodes">
+						<p class="part-summary">{@render say(part.summary)}</p>
+						{#if part.episodes.length}<ol class="episodes">
 							{#each part.episodes as ep (ep.n)}
 								<li
 									id={`ep-${ep.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`}
@@ -344,7 +391,7 @@
 													>
 												{/if}
 											</span>
-											<span class="years">{ep.year}</span>
+											<span class="years">{@render say(ep.year)}</span>
 										</summary>
 										<div class="ep-body">
 											{#each stillsByEpisode.get(ep.title) ?? [] as still (still.src)}
@@ -352,22 +399,22 @@
 													<img src={staticAsset(still.src)} alt={still.alt} loading="lazy" />
 													<figcaption>
 														{#if still.nsfw}<span class="tag">intimate</span>{/if}
-														{still.caption}
+														{@render say(still.caption)}
 													</figcaption>
 												</figure>
 											{/each}
-											<p class="hook">{ep.hook}</p>
+											<p class="hook">{@render say(ep.hook)}</p>
 											<ul class="beats">
 												{#each ep.beats as beat, i (i)}
-													<li>{beat}</li>
+													<li>{@render say(beat, [ep.hook, ...ep.beats.slice(0, i)])}</li>
 												{/each}
 											</ul>
-											<p class="next"><b>{ep.next}</b></p>
+											<p class="next"><b>{@render say(ep.next, [ep.hook, ...ep.beats])}</b></p>
 										</div>
 									</details>
 								</li>
 							{/each}
-						</ol>
+						</ol>{/if}
 					</section>
 				{/each}
 			</section>
@@ -378,13 +425,13 @@
 					<ul class="arcs">
 						{#each outline.arcs as a (a.who)}
 							<li>
-								<h3>{a.who}</h3>
+								<h3>{@render say(a.who)}</h3>
 								<ol class="steps">
 									{#each a.steps as step, i (i)}
-										<li>{step}</li>
+										<li>{@render say(step, [a.who, ...a.steps.slice(0, i)])}</li>
 									{/each}
 								</ol>
-								<p class="mirror">Mirror: {a.mirror}</p>
+								<p class="mirror">Mirror: {@render say(a.mirror, [a.who, ...a.steps])}</p>
 							</li>
 						{/each}
 					</ul>
@@ -423,7 +470,7 @@
 						</thead>
 						<tbody>
 							{#each outline.plants as p (p.plant)}
-								<tr><td>{p.plant}</td><td>{p.payoff}</td></tr>
+								<tr><td>{@render say(p.plant)}</td><td>{@render say(p.payoff, [p.plant])}</td></tr>
 							{/each}
 						</tbody>
 					</table>
@@ -438,7 +485,7 @@
 							{#if e.group && e.group !== outline.timeline[i - 1]?.group}
 								<li class="tl-group">{e.group}</li>
 							{/if}
-							<li><span class="years">{e.year}</span><span>{e.text}</span></li>
+							<li><span class="years">{@render say(e.year)}</span><span>{@render say(e.text)}</span></li>
 						{/each}
 					</ol>
 				</section>
@@ -458,7 +505,7 @@
 					<h3 class="sub">Contested or legendary</h3>
 					<ul class="plain">
 						{#each outline.contested as c (c)}
-							<li>{c}</li>
+							<li>{@render say(c)}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -466,7 +513,7 @@
 					<h3 class="sub">Invented for the book</h3>
 					<ul class="plain">
 						{#each outline.invented as c (c)}
-							<li>{c}</li>
+							<li>{@render say(c)}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -484,7 +531,7 @@
 								<tr>
 									<td><b>{@render bi(p.name, p.ko)}</b></td>
 									<td>{p.now}</td>
-									<td>{p.note}</td>
+									<td>{@render say(p.note)}</td>
 								</tr>
 							{/each}
 						</tbody>
@@ -505,7 +552,7 @@
 					<dl class="notes">
 						{#each outline.altTitles as t (t.title)}
 							<dt>{@render bi(t.title, t.ko)}</dt>
-							<dd>{t.note}</dd>
+							<dd>{@render say(t.note)}</dd>
 						{/each}
 					</dl>
 				</section>
@@ -639,6 +686,13 @@
 		font-family: var(--ui);
 		font-size: 0.85rem;
 		color: var(--fg-faint);
+	}
+
+	.sketch {
+		margin: 0.55rem 0 0;
+		font-family: var(--ui);
+		font-size: 0.9rem;
+		color: var(--fg-strong);
 	}
 
 	.factions-link {
@@ -1091,6 +1145,32 @@
 		}
 	}
 
+	.script {
+		margin-left: 0.45rem;
+		font-family: 'David', 'Times New Roman', serif;
+		font-size: 1.1em;
+		font-weight: 400;
+		letter-spacing: 0;
+		color: var(--fg-dim);
+	}
+
+	.english {
+		margin: 0;
+		font-family: var(--ui);
+		font-size: 0.8rem;
+		color: var(--fg-faint);
+	}
+
+	/* The small English sits under its name, so these lines need the room. */
+	.named {
+		& :is(p, dd, li, td) {
+			line-height: 1.95;
+		}
+		& :is(.english, .person-meta, .meta, .factions-link) {
+			line-height: 1.5;
+		}
+	}
+
 	.person h3 .ko {
 		margin-left: 0.35rem;
 		font-size: 0.85em;
@@ -1157,7 +1237,7 @@
 		font-weight: 400;
 	}
 
-	.kind {
+	.bonds .kind {
 		margin: 0.1rem 0 0.35rem;
 		font-family: var(--serif);
 		font-style: italic;

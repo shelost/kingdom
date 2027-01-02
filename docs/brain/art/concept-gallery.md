@@ -44,7 +44,7 @@ To save many at once: download them from midjourney.com into one folder, then `n
 
 ## Story order: twelve ages, with sub-eras
 
-CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages (a thirteenth, After the Kingdoms, was added 2026-12-17; see below), each tied to an era of the Bonpuri Cycle (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
+CANON (Heewon, 2026-12-16). In story order the gallery walks through twelve ages (a thirteenth, After the Kingdoms, was added 2026-12-17; see below), each tied to an era of Samhan (see [the seven eras](../world/the-seven-eras.md)): Primordial Age, Folk Tales, First Kingdom, Descent of the Gods, Early Tribes, Great Kings, The First Hwarang, The Woman King, Kingfall, The Final War, North & South, The God King. The names are Heewon's; the sub-eras inside them and the year each age starts and ends are an agent's cut, open to change.
 
 - The ages and sub-eras are `CONCEPT_ERAS` in `src/lib/concept.ts`.
 - A picture is placed by its `era` and `sub` in `concept.json` when it has them, else by its `year`. Myths, folk gods and undated scenes have no year, so they need `era` (and `sub` where the age has sub-eras).
@@ -121,12 +121,13 @@ On 2026-12-17 an agent read the whole Midjourney archive through the signed-in s
 - **The note:** right-click, "Tell it more…" (or N in the menu). `/api/pictures/note` gives a model the picture as it stands, the ids it may use and the characters the note names. What comes back is cleaned to known ids, laid over the picture as one undoable step, and the wall moves it. It uses the server's OpenAI or OpenRouter key. There is none on Heewon's machine, so in dev the card says so.
 - Edits made in dev change the file without reloading the page: `$lib/pictureEditsUi.svelte.ts` takes the file's own updates.
 
-## The Kingdom of the Lord tab (2026-12-17)
+## The Kingdom of YHWH tab (2026-12-17)
 
-**CANON** (Heewon, 2026-12-17): a new series, **Kingdom of the Lord** (first called Kings), covers 1 and 2 Kings with flashbacks back through Creation, Genesis, Exodus and the Judges. Its key-moment stills hang on `/images?tab=kings`.
+**CANON** (Heewon, 2026-12-17): a new series, **Kingdom of the Lord** (first called Kings, and Kingdom of YHWH since 2027-01-01), covers 1 and 2 Kings with flashbacks back through Creation, Genesis, Exodus and the Judges. Its key-moment stills hang on `/images?tab=kings`.
 
 - They live in `src/lib/data/kings.json`, one entry per picture in the concept shape (`id`, `title`, `kind`, `subject`, `year` negative for BC, `file` in the concept bucket or `url`, `ratio`, `model`). Put the files in their own folder in the bucket (`kings/<id>.jpg`).
 - Without an age of the chronicle they hang by year, so the Genesis flashbacks sort before Solomon. Their edits go into `picture-edits.json` as `kings:<id>`.
+- The tab is called **YHWH** since 2027-01-02 (an agent's choice): it now holds pictures of all five YHWH stories, from Creation to Patmos. A year under 100 shows as AD 30.
 
 **RECORD** (concept wall, 2026-12-17): every concept picture's `episode` was checked against story.json. 262 of 422 now name the episode whose events they show. Guesses, later ages and scenes the story does not tell have no episode.
 
@@ -229,3 +230,11 @@ The 16 picks just before P683, added at Heewon's word ("Do both"): King Michu's 
 - **CANON** (Heewon, 2026-12-29: "can we have a number flow for the year on the side in chronological view?"): in story order the Concept tab shows the year at the right edge, above the rail of ages, and its digits roll as the reader scrolls. No other order shows it.
 - **How it reads** (an agent's choices, open to change): the year is that of the last picture to start above a line a third of the way down the screen, the same line that picks the age on the rail. An undated picture keeps the last year of its own age. The myths, the folk tales and undated pictures not yet placed in an age show no year. Digits roll upward as time goes on, BC years too. The first century is written AD 32, since a bare 32 does not read as a year.
 - The code is `src/lib/wallYear.ts` and `src/lib/components/YearFlow.svelte`, on `@number-flow/svelte`, which the map's timeline already used.
+
+## A tag for the style, and the painted set (2026-12-29)
+
+- **CANON** (Heewon, 2026-12-29: "add all of these to the images page under the tag of the style “Alex Ross”"): a picture made in one look on purpose carries a style tag, `styles` on its entry (ids in `CONCEPT_STYLES`). View has a **Style** filter on the Concept tab, the search finds a style by name, and `/images?tab=concept&style=alex-ross` opens the wall on it. Like the other tags it is never printed on a tile. It names the inspiration: no title or caption may read as if that artist painted the picture.
+- **The set:** realistic painted-comic portraits of the leads made in Midjourney V9 from each character's own sheet, some of them tenebrist (one hard light, black everywhere else); 28 hung first, ten more the same day (Heewon: "also add more images"), then 25 more ("more images, 25 more"), then 29 of the gods ("more especially from the gods"), 92 in all. On 2027-01-02 Heewon asked for the YHWH stories too ("gnerating more alex ross stills for thos as well"): 31 stills, Moshe on Nebo to Yohanan on Patmos, hang on the YHWH tab (`kings.json`, `/images?tab=kings&style=alex-ross`), and twelve of them also give Prophets, Son and Apostles the pictures on their story pages. A second take of a scene is marked "(variant)", as elsewhere. The scenes, and the years where a scene has no episode, are an agent's choices (INVENTION).
+- **Where the files are, for now:** in the repo, `static/concept/alex-ross/<id>.jpg`, named by `local` on the entry. This is an exception to "Where the pictures are kept": the session that hung them had no Cloudflare sign-in. **To finish the job** on a machine where wrangler is signed in: put each file in `kingforall-concept` as `<id>.jpg`, set `file` on the entry, then drop `local` and the copy in `static/`.
+- **Period check:** every lamp is an open clay dish or a candle, never a glass lantern; rice is stacked in round woven sacks tied with straw rope, never loose bales; a Silla crown has flat tree-shaped uprights, never a dome. Bari's lamp and Gumil's sacks were repainted for this (Heewon: "Fix those two"); the replaced files end in `-fixed`, so no browser shows the old ones.
+- Their prompts are not in `concept-prompts.json` yet; read them from the Midjourney archive by job id (`concept-mj.json`).

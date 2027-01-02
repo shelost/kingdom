@@ -59,6 +59,7 @@
 		CONCEPT_KINDS,
 		CONCEPT_NATIONS,
 		CONCEPT_PERIODS,
+		CONCEPT_STYLES,
 		CONCEPT_THEMES,
 		conceptColumn,
 		conceptJobLink,
@@ -97,6 +98,7 @@
 		source = '';
 		kind = '';
 		theme = '';
+		style = '';
 		selecting = false;
 		selected.clear();
 		animating = false;
@@ -104,6 +106,7 @@
 		const url = new URL(page.url);
 		if (t !== 'stills') url.searchParams.set('tab', t);
 		else url.searchParams.delete('tab');
+		url.searchParams.delete('style');
 		replaceState(url, page.state);
 		window.scrollTo({ top: 0 });
 	}
@@ -139,7 +142,7 @@
 		const at = conceptPlace(a);
 		return at.era < 0 ? LAST : at.era * 100 + at.sub + 1;
 	}
-	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : `${y}`);
+	const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : y < 100 ? `AD ${y}` : `${y}`);
 
 	/*
 	 * Every picture is its base (concept.json, or the chronicle for a still) with Heewon's edits laid
@@ -148,7 +151,7 @@
 	 */
 	const artBase = conceptPictures(CONCEPT_ART);
 	const art = $derived(artBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
-	/** Kingdom of the Lord (1 and 2 Kings, with flashbacks back to Creation). Hung by year, BC. */
+	/** Kingdom of YHWH (1 and 2 Kings, with flashbacks back to Creation). Hung by year, BC. */
 	const kingsBase = kingsPictures();
 	const kings = $derived(kingsBase.map((p) => applyEdit(p, pictureEdits.edits[p.ek])));
 	/** Among pictures of one place and year, the edited `rank`, else the place in the list it came in. */
@@ -191,6 +194,9 @@
 
 	/** Filters; '' is no filter. `source` is a shelf (or "starred") on the stills tab, a model on the concept tab. */
 	let theme = $state('');
+	/** `?style=alex-ross` opens the Concept or YHWH tab on that style, so a style has a link of its own. */
+	const styleParam = page.url.searchParams.get('style');
+	let style = $state((tabParam === 'concept' || tabParam === 'kings') && CONCEPT_STYLES.some((s) => s.id === styleParam) ? styleParam! : '');
 	let nation = $state('');
 	let who = $state('');
 	let period = $state('');
@@ -205,6 +211,8 @@
 		return !!e && (e.title != null || e.ko != null);
 	};
 	const peopleOf = (a: Picture) => a.people ?? (a.person ? [a.person] : []);
+	/** The style's name in both languages, so the search finds it. */
+	const stylesOf = (a: Picture) => CONCEPT_STYLES.filter((s) => a.styles?.includes(s.id)).flatMap((s) => [s.en, s.ko]);
 	const starred = (a: Picture) => !!a.still && isStarred(a.still.starKey);
 	/** The tab's pictures before the filters. Unused files show only when asked for. */
 	const hung = $derived(
@@ -224,17 +232,18 @@
 				(!titled || renamed(a)) &&
 				(!kind || a.kind === kind) &&
 				(!theme || a.themes?.includes(theme)) &&
+				(!style || a.styles?.includes(style)) &&
 				(!nation || a.nations?.includes(nation)) &&
 				(!who || peopleOf(a).includes(who)) &&
 				(!period || conceptPeriod(a) === period) &&
 				(!q ||
-					[a.id, a.title, a.subject, a.episode, a.model, ...peopleOf(a).map(nameOf)]
+					[a.id, a.title, a.subject, a.episode, a.model, ...peopleOf(a).map(nameOf), ...stylesOf(a)]
 						.join(' ')
 						.toLowerCase()
 						.includes(q))
 		);
 	});
-	const filtersOn = $derived([theme, nation, who, period, source, kind, titled].filter(Boolean).length);
+	const filtersOn = $derived([theme, style, nation, who, period, source, kind, titled].filter(Boolean).length);
 	/** What the source filter offers on this tab, with counts. */
 	const sources = $derived.by(() => {
 		if (tab !== 'stills') {
@@ -363,7 +372,7 @@
 		for (const a of hung) for (const id of peopleOf(a)) n.set(id, (n.get(id) ?? 0) + 1);
 		return [...n].toSorted((a, b) => b[1] - a[1]).map(([id, count]) => ({ id, count }));
 	});
-	const tagCount = (key: 'themes' | 'nations', id: string) => hung.filter((a) => a[key]?.includes(id)).length;
+	const tagCount = (key: 'themes' | 'nations' | 'styles', id: string) => hung.filter((a) => a[key]?.includes(id)).length;
 	/** The order the pictures came in, as moved by hand. */
 	const inOrder = $derived(picked.toSorted((a, b) => rankOf(a) - rankOf(b)));
 	/** Sorting by a tag: one group per tag, and a picture hangs in every group it is tagged with. */
@@ -500,7 +509,7 @@
 	/* Back to one stretch when the reader asks for another wall (tab, order or a filter), but not
 	   when a picture on it is starred, renamed or removed: that would cut the wall short under the
 	   reader and drop them far up the page (Heewon, 2026-12-19). */
-	const wallAsked = $derived([tab, order, source, titled, kind, theme, nation, who, period, query.trim()].join('\u0000'));
+	const wallAsked = $derived([tab, order, source, titled, kind, theme, style, nation, who, period, query.trim()].join('\u0000'));
 	$effect(() => {
 		void wallAsked;
 		limit = STRETCH;
@@ -1411,7 +1420,7 @@
 />
 
 <svelte:head>
-	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : tab === 'kings' ? (ko ? ' · 여호와의 나라' : ' · Kingdom of the Lord') : ''} · King for All</title>
+	<title>{ko ? '그림' : 'Images'}{tab === 'concept' ? (ko ? ' · 콘셉트' : ' · Concept') : tab === 'kings' ? (ko ? ' · 야훼' : ' · YHWH') : ''} · King for All</title>
 	<meta
 		name="description"
 		content={ko
@@ -1460,7 +1469,7 @@
 				/>
 			{:else}
 				<span class="missing" style:aspect-ratio={a.ratio ?? 0.8}>
-					{#if a.url && !a.file}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
+					{#if a.url && !a.file && !a.local}<span class="missing-note">Not saved yet: Midjourney blocks its images off its own site</span>{/if}
 				</span>
 			{/if}
 			{#if a.video}<span class="clip-watch" use:nearScreen={a.key}></span>{/if}
@@ -1534,8 +1543,8 @@
 		<p>
 			{#if tab === 'kings'}
 				{ko
-					? '새 이야기 「여호와의 나라」: 열왕기를 따라 솔로몬부터 바벨론 포로까지, 창조와 창세기, 출애굽, 사사 시대까지 거슬러 오르는 회상과 함께. 중요한 순간들을 그린 장면이다.'
-					: 'A new series, Kingdom of the Lord: 1 and 2 Kings, from Solomon to the exile in Babylon, with flashbacks back through Creation, Genesis, Exodus and the Judges. Its key moments, in the order they happened.'}
+					? '「야훼」 다섯 이야기: 사사들, 나라, 선지자들, 아들, 사도들. 창조부터 밧모 섬까지, 중요한 순간들을 일어난 순서대로.'
+					: 'The five stories of YHWH: Judges, Kingdom, Prophets, Son and Apostles. Their key moments in the order they happened, from Creation to Patmos.'}
 			{:else if tab === 'concept'}
 				{ko
 					? '하늘과 땅이 열린 날부터 북쪽 굴의 마지막 밤까지, 일어난 순서대로. 정식 그림이 아니라 미드저니로 그린 밑그림이다.'
@@ -1567,7 +1576,7 @@
 						{ko ? '콘셉트' : 'Concept'} <span class="n">{tabCount.concept}</span>
 					</button>
 					<button type="button" role="tab" aria-selected={tab === 'kings'} onclick={() => setTab('kings')}>
-						<span class="long">{ko ? '여호와의 나라' : 'Kingdom of the Lord'}</span><span class="short">{ko ? '여호와' : 'Kingdom'}</span>
+						{ko ? '야훼' : 'YHWH'}
 						<span class="n">{tabCount.kings}</span>
 					</button>
 				</div>
@@ -1698,6 +1707,15 @@
 								{/each}
 							</select>
 						</label>
+						<label hidden={tab === 'stills'}>
+							<span>{ko ? '화풍' : 'Style'}</span>
+							<select bind:value={style} class:on={style}>
+								<option value="">{ko ? '모든 화풍' : 'Any style'}</option>
+								{#each CONCEPT_STYLES as t (t.id)}
+									<option value={t.id}>{ko ? t.ko : t.en} · {tagCount('styles', t.id)}</option>
+								{/each}
+							</select>
+						</label>
 						<label>
 							<span>{ko ? '나라' : 'Nation'}</span>
 							<select bind:value={nation} class:on={nation}>
@@ -1729,7 +1747,7 @@
 							<button
 								type="button"
 								class="clear"
-								onclick={() => ((theme = ''), (nation = ''), (who = ''), (period = ''), (source = ''), (kind = ''), (titled = ''))}
+								onclick={() => ((theme = ''), (style = ''), (nation = ''), (who = ''), (period = ''), (source = ''), (kind = ''), (titled = ''))}
 							>
 								{ko ? '모두 지우기' : 'Clear all'} <span class="n">{picked.length}</span>
 							</button>
@@ -1823,7 +1841,7 @@
 		<section class="empty">
 			<p>
 				{#if tab === 'kings'}
-					{ko ? '「여호와의 나라」의 장면을 그리는 중이다. 곧 여기 걸린다.' : 'The stills for Kingdom of the Lord are being painted. They will hang here soon.'}
+					{ko ? '「야훼의 나라」의 장면을 그리는 중이다. 곧 여기 걸린다.' : 'The stills for Kingdom of YHWH are being painted. They will hang here soon.'}
 				{:else}
 					{ko ? '아직 걸린 그림이 없다. 고른 그림이 곧 여기 걸린다.' : 'Nothing is hung here yet. The starred pieces are on their way.'}
 				{/if}
@@ -3380,9 +3398,6 @@
 		font-size: 0.7rem;
 		font-variant-numeric: tabular-nums;
 	}
-	.kinds .short {
-		display: none;
-	}
 	.search {
 		flex: 0 1 auto;
 		min-width: 0;
@@ -3517,12 +3532,6 @@
 	@media (max-width: 1100px) {
 		.dock {
 			max-width: calc(100vw - 2rem);
-		}
-		.kinds .long {
-			display: none;
-		}
-		.kinds .short {
-			display: inline;
 		}
 	}
 	@media (max-width: 720px) {

@@ -5,7 +5,7 @@ export const sijo: Outline = {
 	title: 'Founders',
 	ko: '시조',
 	hanja: '始祖',
-	shelf: 'China',
+	shelf: 'Huaxia',
 	tagline: 'Six dynasties, six founders, one cursed inheritance',
 	era: 'Imperial China',
 	years: '221 BC – 1644',

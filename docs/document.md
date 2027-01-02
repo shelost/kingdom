@@ -98,7 +98,7 @@ The work as it stands is the first of five planned shelves, each following a sma
 | Breaking | 대한사람 | Parties and movements, and the politics they are caught in | 3 | the 1800s–1900s |
 | Seed | 씨알소리 | One man again, and the idea he will not put down | 1 | the 1900s |
 
-This thesis treats only the first shelf, King for All: a bilingual chronicle of the Three Kingdoms from 632 to 698, with a mythic prologue that reaches back to the opening of the world. The mythos as a whole, from creation to the unification wars, is titled **the Bonpuri Cycle**; King for All is its last and largest book.
+This thesis treats only the first shelf, King for All: a bilingual chronicle of the Three Kingdoms from 632 to 698, with a mythic prologue that reaches back to the opening of the world. The mythos as a whole, from creation to the unification wars, is titled **Samhan**; King for All is its last and largest book.
 
 ### 1.5 Contribution
 
@@ -119,7 +119,7 @@ In a 1951 letter to Milton Waldman, Tolkien described his wish to make "a body o
 King for All takes four things from Tolkien.
 
 - **One author, a whole people.** The work is a deliberate mythology, built by one person for a people, with its own ages, its own languages of speech and its own losses.
-- **Ages.** The Bonpuri Cycle runs through seven eras, from creation to the unification wars, and the project's own notes set each era beside its counterpart in Tolkien's legendarium (Chapter 6).
+- **Ages.** Samhan runs through seven eras, from creation to the unification wars, and the project's own notes set each era beside its counterpart in Tolkien's legendarium (Chapter 6).
 - **Long defeat and eucatastrophe.** Tolkien's world is full of things lost; its hope is a sudden joyous turn that no one earns. The ending of King for All is built on that turn (Chapter 12).
 - **The brain as legendarium.** Tolkien's real legacy was a vast body of notes, drafts and genealogies that his son edited for decades. King for All keeps its equivalent in the open, as a set of short notes that every later chapter, picture and model must read.
 
@@ -170,7 +170,7 @@ Wagner is also a warning. A national myth can be bent toward blood-and-soil poli
 
 Hesiod's *Theogony* tells the gods' origins in order: Chaos, Earth, the Titans, the war in heaven, the reign of Zeus. Ovid's *Metamorphoses* runs from the creation to the deification of Caesar, one story melting into the next. Both make myth *chronological*, a history of the gods leading down to the present.
 
-King for All is built the same way. Its prologue opens with the separation of heaven and earth and runs, through the descent of Hwanung, the fall of Old Joseon and the founding of the kingdoms, down to the seventh century. The name chosen for the whole, *the Bonpuri Cycle*, borrows the musok word for a song of origins.
+King for All is built the same way. Its prologue opens with the separation of heaven and earth and runs, through the descent of Hwanung, the fall of Old Joseon and the founding of the kingdoms, down to the seventh century. The name chosen for the whole, *Samhan*, is the old one for all the lands of the Korean peoples.
 
 ### 2.6 Romance of the Three Kingdoms: character drama of rival courts
 
@@ -272,7 +272,7 @@ A mythology needs a map of the world before it needs heroes. The musok tradition
 
 ### 4.1 Creation by separation
 
-The Bonpuri Cycle opens not with a word or a song but with a cut. Hannim opens a gap between Heaven and Earth, and life fills the gap at once. (RECORD: Hwanung's father is Hwanin, 桓因, in the first book of the Samguk Yusa. INVENTION: the Gap, and Hannim as the one who opens it.)
+Samhan opens not with a word or a song but with a cut. Hannim opens a gap between Heaven and Earth, and life fills the gap at once. (RECORD: Hwanung's father is Hwanin, 桓因, in the first book of the Samguk Yusa. INVENTION: the Gap, and Hannim as the one who opens it.)
 
 The first problem of the new world is that it has **no lines**. The living and the dead share the road. Human and animal are not yet distinct. Two suns and two moons kill people by day and by night. Tolkien's evil begins as domination; this world's evil begins as erasure. The work of the gods is to draw lines: between the realms, between birth and death, between bear and woman.
 
@@ -285,7 +285,7 @@ Heaven sends two houses down to set the chaos right.
 - **Chunjiwang, the Heaven–Earth King**, comes down with three elemental warriors: Byurak the lightning, Uré the thunder and Bul the fire. He beats the Immortal, Sumyung Jangja, who has made himself rich on the confusion, and closes an iron headband on his skull. He fathers twins on an earthly woman, and the twins shoot down the extra sun and moon with arrows of melted iron. (LEGEND: the Jeju *Cheonjiwang bonpuri*.)
 - **Hwanung, the Son of Heaven**, comes down to the holy tree on Mount Taebek with the three sages he made: Baram the wind, Bí the rain and Gurum the clouds, and three thousand followers. He founds Sinsi, the first divine city, and takes charge of "three hundred and sixty human matters". A tiger and a bear ask to become human. The bear endures, becomes Ungnyeo, and bears him a son, Dangun, the first Wanggeom, who founds Joseon. (RECORD as legend: Samguk Yusa 1.)
 
-The two descents are two houses with two jobs. Chunjiwang orders the cosmos; Hwanung founds a people. Tolkien's Valar are one council with divided domains; the Bonpuri Cycle has two lineages, and their difference matters later, when the living world turns out to be governed badly.
+The two descents are two houses with two jobs. Chunjiwang orders the cosmos; Hwanung founds a people. Tolkien's Valar are one council with divided domains; Samhan has two lineages, and their difference matters later, when the living world turns out to be governed badly.
 
 ### 4.3 Why the living world is unjust
 
@@ -431,7 +431,7 @@ The test of a pantheon is whether a reader can name the gods in a crowded painti
 
 ## Chapter 6. The ages and the historical register
 
-The Bonpuri Cycle runs, like the *Theogony* and the *Metamorphoses*, from the first gods down to a human present. This chapter sets out its seven eras, the shape of the chronicle that tells the last of them, and the canon of blood, ancestry and land that ties the ages together.
+Samhan runs, like the *Theogony* and the *Metamorphoses*, from the first gods down to a human present. This chapter sets out its seven eras, the shape of the chronicle that tells the last of them, and the canon of blood, ancestry and land that ties the ages together.
 
 ### 6.1 The seven eras
 
