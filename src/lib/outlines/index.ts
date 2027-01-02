@@ -15,6 +15,7 @@ import { kingdom } from './kingdom';
 import { prophets } from './prophets';
 import { son } from './son';
 import { apostles } from './apostles';
+import { yesu } from './yesu';
 import { STORY_MAPS } from './maps';
 import { STORY_LORE } from './lore';
 
@@ -71,6 +72,7 @@ export const OUTLINES: Outline[] = [
 	prophets,
 	son,
 	apostles,
+	yesu,
 	commandLine
 ].map(withExtras);
 
