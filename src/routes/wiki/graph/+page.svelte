@@ -15,6 +15,7 @@
 	import { zoom as d3zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 	import SiteNavSpace from '$lib/components/SiteNavSpace.svelte';
 	import WikiPeek from '$lib/components/WikiPeek.svelte';
+	import { LINK_TYPES, SHELF_COLOR, SHELVES } from '$lib/wikiGraph';
 	import { koChrome } from '$lib/uiLang';
 
 	type Raw = { types: string[]; nodes: [string, string, string, string, string, number][]; links: [number, number, number][] };
@@ -22,46 +23,12 @@
 	/** `entry` marks a line that is itself a wiki entry: a bond between its two people. */
 	type L = { source: N; target: N; type: string; entry?: N };
 
-	/** Every dot is a circle; its kind shows as its colour and as the icon before its name (Material Symbols). */
-	const SHELVES: { id: string; en: string; ko: string; color: string; icon: string }[] = [
-		{ id: 'characters', en: 'Characters', ko: '인물', color: '#d8b26a', icon: 'person' },
-		{ id: 'gods', en: 'Gods', ko: '신', color: '#e07a5f', icon: 'auto_awesome' },
-		{ id: 'places', en: 'Places', ko: '장소', color: '#6fa8dc', icon: 'location_on' },
-		{ id: 'items', en: 'Items', ko: '물건', color: '#c9a0dc', icon: 'diamond' },
-		{ id: 'bonds', en: 'Bonds', ko: '관계', color: '#e88fb0', icon: 'favorite' },
-		{ id: 'groups', en: 'Groups', ko: '무리', color: '#93c47d', icon: 'groups' },
-		{ id: 'clans', en: 'Clans', ko: '가문', color: '#b6d7a8', icon: 'family_history' },
-		{ id: 'organizations', en: 'Orders', ko: '조직', color: '#76a5af', icon: 'account_balance' },
-		{ id: 'nations', en: 'Nations', ko: '나라', color: '#f6b26b', icon: 'flag' },
-		{ id: 'peoples', en: 'Peoples', ko: '겨레', color: '#ffd966', icon: 'diversity_3' },
-		{ id: 'animals', en: 'Animals', ko: '동물', color: '#a2c4c9', icon: 'pets' },
-		{ id: 'flowers', en: 'Flowers', ko: '꽃', color: '#ea9999', icon: 'local_florist' },
-		{ id: 'events', en: 'Events', ko: '사건', color: '#cc6666', icon: 'event' },
-		{ id: 'concepts', en: 'Ideas', ko: '개념', color: '#b4a7d6', icon: 'lightbulb' },
-		{ id: 'culture', en: 'Culture', ko: '문화', color: '#d5a6bd', icon: 'palette' },
-		{ id: 'languages', en: 'Tongues', ko: '말', color: '#9fc5e8', icon: 'translate' },
-		{ id: 'other', en: 'Other', ko: '기타', color: '#999999', icon: 'more_horiz' }
-	];
-	const COLOR = new Map(SHELVES.map((s) => [s.id, s.color]));
+	const COLOR = SHELF_COLOR;
 	const ICON = new Map(SHELVES.map((s) => [s.id, s.icon]));
 	const ICON_FONT = '"Material Symbols Outlined"';
 	/** Rest length and pull of each kind of link: kin and bonds hold close, a nation holds loosely, so its people cluster round it. */
 	const LINK_DISTANCE: Record<string, number> = { family: 22, between: 40, owner: 22, maker: 26, place: 30, member: 34, note: 30, nation: 70, mention: 46, scene: 52 };
 	const LINK_STRENGTH: Record<string, number> = { family: 0.5, between: 0.5, owner: 0.5, maker: 0.4, place: 0.3, member: 0.2, note: 0.3, nation: 0.12, mention: 0.06, scene: 0.04 };
-	const LINK_TYPES: { id: string; en: string; ko: string; on: boolean }[] = [
-		{ id: 'family', en: 'Family', ko: '가족', on: true },
-		{ id: 'between', en: 'Bonds', ko: '관계', on: true },
-		{ id: 'owner', en: 'Held by', ko: '소유', on: true },
-		{ id: 'maker', en: 'Made by', ko: '제작', on: true },
-		{ id: 'place', en: 'Where', ko: '장소', on: true },
-		{ id: 'member', en: 'Belongs to', ko: '소속', on: true },
-		{ id: 'note', en: 'Written links', ko: '손으로 쓴 링크', on: true },
-		{ id: 'nation', en: 'Nation', ko: '나라', on: true },
-		/* The two loose kinds start off: with them on, the whole graph is one hairball. */
-		{ id: 'mention', en: 'Named in its entry', ko: '본문에 나옴', on: false },
-		{ id: 'scene', en: 'Same episodes', ko: '같은 회차', on: false }
-	];
-
 	let ko = $derived(koChrome());
 	let canvas = $state<HTMLCanvasElement>();
 	let wrap = $state<HTMLDivElement>();

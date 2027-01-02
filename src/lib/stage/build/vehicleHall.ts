@@ -14,7 +14,7 @@ import { swapGlb } from '../glbSwap';
  * The hall of vehicles: the gods' cars and boats, and the ships of every kingdom on the sea, each at
  * true size afloat on a river, so a reader sees a Yamato boat beside a Tang tower ship and knows why
  * Baekje's allies lost at the White River. The ships are the fleets' own models (`boats.ts`), cut to
- * the canon's boards and sizes (visual-canon.json → ships); the hall is `hall.ts`.
+ * the canon's boards and sizes (the world’s look/canon.json → ships); the hall is `hall.ts`.
  */
 
 /** The flags on the ships wave on this clock. */

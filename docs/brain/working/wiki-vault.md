@@ -20,6 +20,25 @@ Heewon's words on the links (2026-12-17): interactions between characters and it
 
 `node scripts/wiki-notes.mjs gyebek hwangsan` prints each one whole: its file's facts, its drawing and fighting rules, and what only the other files know (who links to it, which episodes name it). Nothing of that is kept on disk, so it cannot go stale. Run the script with no id after changing entries or the story's cast: it rebuilds `src/lib/data/wiki-graph.json`, and `--check` fails when the graph is out of date.
 
+## The links, and the graph they draw
+
+| Heading | Built from | Graph type |
+|---|---|---|
+| Family | `family` | `family` |
+| Bonds / Between | relationship profiles (`between`, `bond`, `tie`) | `between` |
+| Belongs to / Members | `groups`, `orgs`, `clan`, `clans`, `tribe`, `career[].org` | `member` |
+| Where / Here | `cityId`, `placeId` | `place` |
+| Held by / Holds | `owners` | `owner` |
+| Made by / Made | `madeBy` | `maker` |
+| Nation | `kingdom` (a Later Three Kingdoms lord with no kingdom of his own is tied to Goryeo; a hojok lord is family to Wang Geon) | `nation` |
+| Named in its entry | every other entry its own text names (title, tagline, summary, arc, events), found the way the wiki page links them inline | `mention` |
+| Often in the same episodes | the six entries sharing the most episodes (two or more) | `scene` |
+| (`## Rules`, `## With others`) | `[[links]]` written by hand | `note` |
+
+Every entry has at least one link (Heewon, 2026-12-17): an entry that still has none after the rules above is joined to the entries its text names in any case, then to its nation, and the script warns about any left over. On the graph at `/wiki/graph` a bond is drawn as the line between its two people, not as a dot, since the bond is the edge; its own other links stay in its file. Every dot is a circle, sized by its number of links as in Obsidian, coloured by shelf, with the shelf's icon before its name. Silla, Goguryeo and Baekje are pinned at three corners in the whole graph, so their entries gather in three clusters. Clicking a dot or a bond line opens the entry's wiki panel beside the graph.
+
+**The piece of graph on every entry** (CANON, Heewon, 2027-01-02: "include a snippet of the node in the larger graph for each entry", "to show the nearest related entries as well"): each wiki panel draws its entry with the eight nearest round it (six on a phone), `WikiNear.svelte`. `nearest()` in `src/lib/wikiGraph.ts` picks them by kind of link: family, then bonds, what it holds or who holds it, who made it, where it is, what it belongs to, its nation, and last the entries its text names or shares episodes with. Entries with many neighbours in common come closer, and no kind takes more than three places (family four) while another waits.
+
 ## Why one file
 
 The facts about an entry used to stand in five places (the cast list, the names list, the visual canon, a built note, a built rules file), and a change had to reach them all. Heewon also sees this as the template for Ovid: each entity an agent with its own rules, memory and relationships. So the format is general, and nothing in the app names this world.

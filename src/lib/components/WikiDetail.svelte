@@ -132,6 +132,7 @@
 	import ArcEffects from './ArcEffects.svelte';
 	import { effectsOnPerson } from '$lib/episodeArcs';
 	import StagePreview from './stage/StagePreview.svelte';
+	import WikiNear from './WikiNear.svelte';
 	import GodIdCard from './GodIdCard.svelte';
 	import { GOD_DEPARTMENTS, GRADE_TITLES, godCardOf, tierOfGrade } from '$lib/godRanks';
 	import { placeView, placeYear, stageSiteOf } from '$lib/stage/placeStage';
@@ -699,7 +700,7 @@
 							</span>
 						{/if}
 					</h1>
-					{#if entry.epithet && !koMode}
+					{#if entry.epithet && entry.epithet !== royal?.english && !koMode}
 						<p class="epithet">{entry.epithet}</p>
 					{/if}
 					{#if role && (isGod || entry.godTier === 'demigod')}
@@ -866,6 +867,11 @@
 		{/if}
 		{#if entry.tagline}
 			<p class="tagline"><WikiText text={entry.tagline} selfId={entry.id} {onOpen} /></p>
+		{/if}
+
+		<!-- On the graph page itself the same neighbours are already drawn beside the panel. -->
+		{#if page.route.id !== '/wiki/graph'}
+			<WikiNear id={entry.id} {onOpen} />
 		{/if}
 
 		<dl class="props">

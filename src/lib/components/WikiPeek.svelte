@@ -157,7 +157,7 @@
 		right: 0.85rem;
 		bottom: 0.85rem;
 		z-index: 115;
-		width: min(40rem, calc(100vw - 1.7rem));
+		width: min(46rem, calc(100vw - 1.7rem));
 		overflow: hidden;
 		border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent);
 		border-radius: 18px;
@@ -180,7 +180,7 @@
 		}
 		&.docked:not(.full) {
 			top: 4.4rem;
-			width: min(32rem, 44vw);
+			width: min(36rem, 46vw);
 			box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.25);
 			/* a phone: the lower half, the scene above it */
 			@media (max-width: 760px) {

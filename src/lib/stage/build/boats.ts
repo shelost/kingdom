@@ -8,7 +8,7 @@ import { shipMaterial, type ShipStuff } from './shipSurface';
 
 /**
  * Stylized 7th-century ships for /stage, one per kingdom board (static/ship_*.png) at the canon's
- * real sizes (visual-canon.json → ships): flat-bottomed timber hulls with raked transom ends (never
+ * real sizes (the world’s look/canon.json → ships): flat-bottomed timber hulls with raked transom ends (never
  * a European keel), battened lug sails, oar galleries, stern castles and the kingdom banner. Plus
  * the river craft every capital had: ferries and fishing skiffs, and Jeju's log raft (teu).
  * Crews are baked into the hull at true size (a man is 1.65 m), so the scale reads at a glance.
