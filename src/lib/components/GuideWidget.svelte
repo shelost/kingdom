@@ -1,7 +1,6 @@
 <script lang="ts">
 	/** One inline card in the guide's answer, chosen by the widget's `type`. */
-	import { fly } from 'svelte/transition';
-	import { cubicOut } from 'svelte/easing';
+	import { unroll } from '$lib/guideMotion';
 	import { reading } from '$lib/readingState.svelte';
 	import { storyAsk } from '$lib/storyAsk.svelte';
 	import { guideRefs } from '$lib/guideRefs.svelte';
@@ -64,7 +63,7 @@
 		<span class="shimmer">{ko ? pendingCopy.ko : pendingCopy.en}</span>
 	</div>
 {:else}
-	<div class="widget" in:fly={{ y: 10, duration: 420, easing: cubicOut }}>
+	<div class="widget" in:unroll>
 		{#if widget.type === 'split'}
 			<GuideSplit {widget} />
 		{:else if widget.type === 'story'}

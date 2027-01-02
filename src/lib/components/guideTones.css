@@ -23,3 +23,36 @@
 .guide :is(textarea, input):focus-visible {
 	outline: none;
 }
+
+/* Fresh words of an answer, darkest first (freshInk in guideMotion.ts). */
+::highlight(guide-ink-0) {
+	color: rgba(240, 228, 203, 0.04);
+}
+::highlight(guide-ink-1) {
+	color: rgba(244, 200, 140, 0.22);
+}
+::highlight(guide-ink-2) {
+	color: rgba(244, 200, 140, 0.45);
+}
+::highlight(guide-ink-3) {
+	color: rgba(243, 208, 160, 0.66);
+}
+::highlight(guide-ink-4) {
+	color: rgba(242, 216, 180, 0.84);
+}
+::highlight(guide-ink-5) {
+	color: rgba(240, 226, 198, 0.95);
+}
+
+@keyframes guide-breathe {
+	50% {
+		opacity: 0.4;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.guide .md::after,
+	.guide .md *::after {
+		animation: none !important;
+	}
+}
