@@ -9,7 +9,7 @@ korean: 굴뚝새
 born: -57
 aliases: [Wren, "the 3rd, of the harbor"]   # short ones too
 card: { power: 40 }
-hidden: { hue: "#7eb8c9" }
+hidden: { weight: 2, shelf: crew }
 ---
 
 Keeps the harbor count.
@@ -78,7 +78,8 @@ describe('a page file', () => {
 			],
 			sections: [{ title: 'What she carries', titleKo: '지닌 것', text: '- A rope.\n- A book for [[tobin]].' }],
 			drawing: { never: ['a hat'] },
-			meta: { power: 40, hue: '#7eb8c9' }
+			weight: 2,
+			meta: { power: 40, shelf: 'crew' }
 		});
 		expect(behind).toEqual({ Rules: '- She never runs. CANON.' });
 	});

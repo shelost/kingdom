@@ -43,8 +43,8 @@ poster: /temp/poster_bidam.jpg
 swordImage: /sword_horse.png
 boneRank: True Bone (진골)
 ideology: Radical nativist
-card: { power: 89, beautyEstimate: 92 }
-hidden: { color: "#141C2E", hue: "#141C2E" }
+color: "#141C2E"
+card: { hue: "#141C2E", power: 89, beautyEstimate: 92 }
 ---
 
 “If only three of the Sacred Bone remain, then I choose the cleverest of the three.”

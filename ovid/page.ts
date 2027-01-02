@@ -3,7 +3,7 @@
  *
  *   ---
  *   name: Bidam                      short facts, one per line
- *   hidden: { hue: "#141C2E" }       what the app uses and never prints
+ *   hidden: { weight: 2 }            what the app uses and never prints
  *   ---
  *   The line under the name.
  *
@@ -226,7 +226,7 @@ const timeline = rows(
 	'647 (Surabol): What happened.',
 	(e) => `${e.year === undefined ? '' : year(e.year)}${e.where === undefined ? '' : ` (${e.where})`}${e.year === undefined ? '' : ': '}${e.label}`,
 	(row) => {
-		const m = row.match(new RegExp(String.raw`^(${YEAR})(?: \(([^()]+)\))?: (.+)$`));
+		const m = row.match(new RegExp(String.raw`^(${YEAR})(?: \((.+?)\))?: (.+)$`));
 		return m ? filled({ year: toYear(m[1]), where: m[2], label: m[3] }) : { label: row };
 	}
 );
@@ -361,9 +361,9 @@ export const SECTIONS: Section[] = [
 const SECTION = new Map(SECTIONS.map((s) => [s.title, s]));
 
 /** Facts the app works with and never prints. They stand under `hidden:` beside the page's settings. */
-const HIDDEN_FIELDS = new Set(['color', 'colorSecondary', 'chart', 'weight', 'hojokOrder', 'rosterBy']);
-/** Settings that do show somewhere: a score, a rank, a role. They stand under `card:`. */
-const CARD = new Set(['power', 'beauty', 'beautyEstimate', 'role', 'domain', 'court', 'origin', 'famous', 'post', 'seat', 'chief']);
+const HIDDEN_FIELDS = new Set(['chart', 'weight', 'hojokOrder', 'rosterBy']);
+/** Settings that do show somewhere: a colour, a score, a rank, a role. They stand under `card:`. */
+const CARD = new Set(['hue', 'power', 'beauty', 'beautyEstimate', 'role', 'domain', 'court', 'origin', 'famous', 'post', 'seat', 'chief']);
 
 const TOP = [
 	'name', 'korean', 'hanja', 'given', 'wikiName', 'aliases', 'sobriquets', 'epithet', 'title', 'entity', 'kingdom', 'gender',

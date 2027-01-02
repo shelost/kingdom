@@ -6,8 +6,8 @@ kingdom: other
 gender: m
 tags: [l3k]
 seal: 운
+color: "#7eb8c9"
 card: { role: hojok }
-hidden: { color: "#7eb8c9" }
 ---
 
 A name at Anbyeon. The annals do not give him a surname.

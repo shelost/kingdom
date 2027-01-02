@@ -24,18 +24,10 @@ avatar: /ch_gyebek.png
 poster: https://pub-5124ab5db2944603a07562ea9fafdd76.r2.dev/stills/poster_gyebek.jpg?v=1794202707918
 stills: [/temp/space-gyebek.jpg]
 swordImage: /sword_lotus.png
-events:
-  - year: 620
-    where: Hanbat (Usul County)
-    label: Born under Gyejoksan, in a house that will not last the decade (the chronicle’s).
-  - { year: 632, label: Named by the crown prince Euija. }
-  - { year: 655, label: Clans exile him to Tamla while Euija mourns; Euija learns and rages. }
-  - year: 660
-    label: Returns from Tamla. Finds Sunchung dead, Hungsu posted. Kills Elder Satek and Elder Yunbi. Scrapes ten thousand; kills his family; five thousand stay. Dies at Yellow Mountain — names Kangrim & Haewonmek from 「차사본풀이」.
 ideology: Apolitical soldier-ethic
 space: virtuous_flowers
-card: { power: 98, beautyEstimate: 72 }
-hidden: { color: "#d9b13a", hue: "#d9b13a" }
+color: "#d9b13a"
+card: { hue: "#d9b13a", power: 98, beautyEstimate: 72 }
 ---
 
 “I gave my word.”
@@ -119,6 +111,13 @@ Single-edged phoenix blade — curved like an eastern sword, phoenix on the ring
 ## Offices
 
 - General (달솔, 達率), [[ministersassembly|The Ministers’ Assembly]], from 660
+
+## Timeline
+
+- 620 (Hanbat (Usul County)): Born under Gyejoksan, in a house that will not last the decade (the chronicle’s).
+- 632: Named by the crown prince Euija.
+- 655: Clans exile him to Tamla while Euija mourns; Euija learns and rages.
+- 660: Returns from Tamla. Finds Sunchung dead, Hungsu posted. Kills Elder Satek and Elder Yunbi. Scrapes ten thousand; kills his family; five thousand stay. Dies at Yellow Mountain — names Kangrim & Haewonmek from 「차사본풀이」.
 
 ## Belongs to
 

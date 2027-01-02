@@ -30,8 +30,7 @@ binyeo: Gold crescent binyeo — amber sun in engraved moon, jade at the tail; s
 binyeoImage: /bn_sunduk.png
 boneRank: Sacred Bone (성골)
 ideology: Soft-power progressive
-card: { beauty: 85, seat: 27 }
-hidden: { hue: "#E8552B" }
+card: { hue: "#E8552B", beauty: 85, seat: 27 }
 ---
 
 “A country that does not count people as people — how is that meant to last a thousand years?”

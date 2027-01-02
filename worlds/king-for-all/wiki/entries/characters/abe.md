@@ -7,8 +7,7 @@ kingdom: yamato
 gender: m
 tags: [gen-ii]
 avatar: /ch_abe.png
-card: { power: 92, beautyEstimate: 55 }
-hidden: { hue: "#c8463c" }
+card: { hue: "#c8463c", power: 92, beautyEstimate: 55 }
 ---
 
 the East’s admiral of the cold north, sent west as rear general for Baekje.
