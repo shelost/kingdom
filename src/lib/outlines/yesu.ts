@@ -14,7 +14,6 @@ export const yesu: Outline = {
 	ko: '예수',
 	hanja: '濊蘇',
 	shelf: 'Yesu',
-	badge: 'Four commanderies',
 	tagline: 'A house builder from the Ye country, told by the tax clerk who wrote the board over his head',
 	era: 'Joseon under the four Han commanderies',
 	years: '110–82 BC',
@@ -44,7 +43,7 @@ export const yesu: Outline = {
 			],
 			routes: [
 				{ via: ['asadal', [37.6, 126.8], 'jin'], kind: 'flight', label: 'With the two thousand households' },
-				{ via: ['nasae', 'ford', 'wanggum'], kind: 'journey', label: 'The road up to the feast' }
+				{ via: ['nasae', 'ford', 'wanggum'], kind: 'journey' }
 			]
 		}
 	],
